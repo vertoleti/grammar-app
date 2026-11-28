@@ -161,10 +161,11 @@ body.noscroll{overflow:hidden}
 
 /* language dropdown */
 .langsel{position:relative;display:flex;align-items:center;flex:none}
-.langsel svg{position:absolute;left:10px;width:16px;height:16px;fill:none;stroke:var(--mute);stroke-width:1.7;pointer-events:none}
+.langsel .flag{position:absolute;left:10px;top:50%;width:21px;height:14px;margin-top:-7px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.12);pointer-events:none;display:block}
+.langsel .flag svg{display:block;width:100%;height:100%}
 .langsel::after{content:"";position:absolute;right:12px;top:50%;width:6px;height:6px;margin-top:-5px;border-right:1.8px solid var(--mute);border-bottom:1.8px solid var(--mute);transform:rotate(45deg);pointer-events:none}
-.langsel select{appearance:none;-webkit-appearance:none;font:600 14px Inter,sans-serif;color:var(--ink);background:var(--sunk);border:0;border-radius:10px;min-height:40px;padding:0 30px 0 32px;cursor:pointer}
-@media(max-width:430px){.hm{display:none}.hh .hw{gap:8px}.langsel svg{display:none}.langsel select{padding-left:12px;padding-right:26px}.hh h1{font-size:18px}}
+.langsel select{appearance:none;-webkit-appearance:none;font:600 15px Inter,sans-serif;color:var(--ink);background:var(--sunk);border:0;border-radius:10px;min-height:40px;padding:0 30px 0 39px;cursor:pointer;-webkit-font-smoothing:antialiased}
+@media(max-width:430px){.hm{display:none}.hh .hw{gap:8px}.langsel select{padding-right:26px}.hh h1{font-size:18px}}
 
 /* sync status */
 #me{position:relative}
@@ -197,3 +198,19 @@ main.hw{min-height:calc(100vh - 60px);min-height:calc(100lvh - 60px)}
 .mrow2 b{min-width:32px;font-size:20px;color:var(--bad);text-align:right}
 .mrow2 span{flex:1;font-size:14px;line-height:1.35}
 .mrow2 i{font-style:normal;font-weight:600;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:5px 12px}
+
+/* One spacing rhythm for every tab: 14px between blocks, a little more before a section heading */
+main.hw{padding-top:16px;padding-bottom:28px}
+.tab:not([hidden]){display:flex;flex-direction:column;gap:14px}
+.tab>*{margin-top:0!important;margin-bottom:0!important}
+.tab>[hidden],.tab>:empty:not(input){display:none}
+.tab>h2{margin:2px 0 0!important}
+.tab>.sh,.tab .sh{margin:10px 0 -4px!important}
+#gram{display:flex;flex-direction:column;gap:14px}
+#gram>.sh:first-child{margin-top:0!important}
+.lvnote{margin-top:-6px!important}
+.syncbar{padding:9px 12px;font-size:13px;line-height:1.4}
+.hero,.sess,.mist,.goal,.nxl,.ws{border-radius:16px}
+.wstats{display:flex;flex-direction:column;gap:10px}
+.wstats .ws{margin:0}
+.wstats .sh{margin:0 0 -2px!important}
