@@ -214,3 +214,16 @@ main.hw{padding-top:16px;padding-bottom:28px}
 .wstats{display:flex;flex-direction:column;gap:10px}
 .wstats .ws{margin:0}
 .wstats .sh{margin:0 0 -2px!important}
+
+/* Header: the language is the title, and tapping it switches language */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hh .hw{gap:8px}
+.hh .langsel{position:relative;display:flex;align-items:center;gap:10px;min-width:0;cursor:pointer;margin-right:auto}
+.hh .langsel .flag{position:static;margin:0;width:30px;height:20px;border-radius:4px;flex:none}
+.hh .langsel::after{display:none}
+.hh .langsel select{font:650 21px/1.2 Inter,sans-serif;letter-spacing:-.01em;background:transparent;padding:6px 26px 6px 0;min-height:44px;border-radius:8px;color:var(--ink);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23888' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 4px center;background-size:12px 8px}
+.hh .langsel select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.hh .iconbtn{margin-left:0}
+@media(max-width:430px){.hh .langsel select{padding-right:24px;font-size:20px}}

@@ -52,9 +52,9 @@ def page(L):
     code = L['cfg']['code']
     ru_first = code == 'ru'
     to = lambda t: ('./?ru' if t == 'ru' else t + '/') if ru_first else ('../?ru' if t == 'ru' else ('./' if t == code else '../' + t + '/'))
-    sw = (f'<span class="langsel"><span class="flag" aria-hidden="true">{FLAGS[code]}</span>'
+    sw = (f'<label class="langsel"><span class="flag" aria-hidden="true">{FLAGS[code]}</span>'
           f'<select id="langsel" aria-label="Language" data-ru="{to("ru")}" data-de="{to("de")}" data-tr="{to("tr")}">'
-          + ''.join(f'<option value="{k}"{" selected" if k == code else ""}>{n}</option>' for k, n in (('ru', 'Русский'), ('de', 'Deutsch'), ('tr', 'Türkçe'))) + '</select></span>')
+          + ''.join(f'<option value="{k}"{" selected" if k == code else ""}>{n}</option>' for k, n in (('ru', 'Russian'), ('de', 'German'), ('tr', 'Turkish'))) + '</select></label>')
     tabs = ''.join(f'<a href="#{k}" data-tab="{k}"><svg viewBox="0 0 24 24" aria-hidden="true">{ICON[k]}</svg>{n}</a>' for k, n in TABS)
     h = L['h']
     return f'''<!DOCTYPE html>
@@ -85,10 +85,9 @@ def page(L):
 </head>
 <body>
 <header class="hh"><div class="hw">
-  <span class="hm" aria-hidden="true">{L['mark']}</span>
-  <div><h1>{L['title']}</h1><p class="hsub">{L['sub']}</p></div>
-  <button id="sbtn" class="iconbtn" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+  <h1 class="vh">{L['title']} practice</h1>
   {sw}
+  <button id="sbtn" class="iconbtn" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
   <a id="me" href="{L['cfg']['profile']}" aria-label="Profile and daily goal"></a>
 </div></header>
 <nav class="tabs" aria-label="Sections">{tabs}</nav>
