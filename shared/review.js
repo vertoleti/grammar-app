@@ -1,5 +1,6 @@
 /* Weekly review: what you practised, what changed since last week, what is due, and a plan. */
 (function () {
+  (window.CATALOG || []).forEach(L => { if (!L.native) { L.native = L.ru; L.ru = L.en; } });
   const C = window.GRCoach, CAT = window.CATALOG || [], LG = window.GR_L || { code: 'ru', levelKey: 'gr-level', vocPrefix: 'voc-' };
   const $ = id => document.getElementById(id);
   const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } } };

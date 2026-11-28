@@ -10,8 +10,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const norm = s => LG.norm(s).replace(/[.,!?;:«»"“”„()]/g, ' ').replace(/\s[—–-]\s/g, ' ').replace(/\s+/g, ' ').trim();
 const words = s => norm(s).split(' ').filter(Boolean);
 const ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
-const MODES = LG.code === 'tr' ? { tr: 'Çeviri · Translate', order: 'Kelime sırası · Word order', dict: 'Dikte · Dictation', err: 'Hatayı bul · Find the mistake' } : DE ? { tr: 'Übersetzen · Translate', order: 'Satzbau · Word order', dict: 'Diktat · Dictation', err: 'Fehler finden · Find the mistake' } : { tr: 'Перевод · Translate', order: 'Порядок слов · Word order', dict: 'Диктант · Dictation', err: 'Найди ошибку · Find the mistake' };
-const TOP = Object.assign({ smart: LG.smart || 'Рекомендуем · Recommended' }, MODES);
+const MODES = { tr: 'Translate', order: 'Word order', dict: 'Dictation', err: 'Find the mistake' };
+const TOP = Object.assign({ smart: LG.smart || 'Recommended' }, MODES);
 const TTS = 'speechSynthesis' in window;
 const SIZES = [5, 10, 20];
 

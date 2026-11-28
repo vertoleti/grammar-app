@@ -8,7 +8,7 @@ const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { cons
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const norm = s => LG.norm(s).replace(/[^\p{L} -]/gu, '').replace(/\s+/g, ' ').trim();
 const ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
-const TOP = D.TOP || { smart: 'Рекомендуем · Recommended', pres: 'Спряжение · Present and future', past: 'Прошедшее время · Past tense', noun: 'Склонение · Nouns', pron: 'Местоимения · Pronouns' };
+const TOP = D.TOP ? Object.fromEntries(Object.entries(D.TOP).map(([k, v]) => [k, String(v).split(' · ').pop()])) : { smart: 'Recommended', pres: 'Present and future', past: 'Past tense', noun: 'Nouns', pron: 'Pronouns' };
 const GAPS = { some: 'A few gaps', half: 'Half', all: 'Whole table' };
 const SIZES = [3, 5, 10];
 const CASES = ['Nominative', 'Genitive', 'Dative', 'Accusative', 'Instrumental', 'Prepositional'];
@@ -91,7 +91,7 @@ function qHTML() {
     const u = st.vals[id] || '', good = okCell(v, u);
     return `<td class="${good ? 'c-ok' : 'c-bad'}" lang="${LG.code}">${good ? esc(v.split('/')[0]) : `${u ? `<s>${esc(u)}</s> ` : ''}<b>${esc(v.replace('/', ' / '))}</b>`}</td>`;
   };
-  return `<div class="meta"><span>${x.lv} · ${TOP[x.t].split(' · ')[1]}</span><span>Table ${st.i + 1} of ${st.round.length}</span></div>
+  return `<div class="meta"><span>${x.lv} · ${TOP[x.t]}</span><span>Table ${st.i + 1} of ${st.round.length}</span></div>
 <p class="ru tt" lang="${LG.code}">${esc(x.title)}</p><p class="en">${esc(x.sub)}</p>
 <form id="f" class="tblform"><div class="tbl"><table class="fill"><thead><tr>${x.cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${x.rows.map((row, ri) => `<tr><th scope="row" lang="${LG.code}">${row.h}</th>${row.cells.map((v, ci) => cell(v, ri, ci)).join('')}</tr>`).join('')}</tbody></table></div>
 ${st.checked ? '' : `<div class="row"><button class="btn go">Check</button><span class="note">Tab or Enter moves to the next gap. ${LG.code === 'ru' ? 'ё can be typed as е.' : LG.typeNote}</span></div>`}</form>

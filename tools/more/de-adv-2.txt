@@ -1,0 +1,37 @@
+vp|Ich freue mich schon sehr ___.|I'm really looking forward to the holidays.|die Ferien|akk;dat|akk|auf die Ferien;über die Ferien;an die Ferien;von den Ferien|auf die Ferien|vp_akk|freue mich|Sich freuen auf: looking forward (future); sich freuen über: glad about (now).
+vp|Sie hat sich sehr ___ gefreut.|She was very pleased with the present.|das Geschenk|akk;dat|akk|über das Geschenk;auf das Geschenk;an dem Geschenk;von dem Geschenk|über das Geschenk|vp_akk|gefreut|
+vp|Hast du ___ teilgenommen?|Did you take part in the meeting?|die Besprechung|akk;dat|dat|an der Besprechung;an die Besprechung;bei die Besprechung;in die Besprechung|an der Besprechung|vp_dat|teilgenommen|Teilnehmen an + dative.
+vp|Das hängt ___ ab.|That depends on the weather.|das Wetter|akk;dat|dat|vom Wetter;auf das Wetter;an dem Wetter;über das Wetter|vom Wetter|vp_dat|hängt|Abhängen von + dative.
+vp|Ich interessiere mich sehr ___.|I'm very interested in history.|die Geschichte|akk;dat|akk|für Geschichte;an Geschichte;über Geschichte;auf Geschichte|für Geschichte|vp_akk|interessiere mich|
+vp|Viele Kinder haben Angst ___.|Many children are afraid of the dark.|die Dunkelheit|akk;dat|dat|vor der Dunkelheit;vor die Dunkelheit;von der Dunkelheit;über die Dunkelheit|vor der Dunkelheit|vp_dat|Angst|Angst haben vor + dative.
+vp|Er hat sich ___ beschwert.|He complained about the noise.|der Lärm|akk;dat|akk|über den Lärm;über dem Lärm;von dem Lärm;an den Lärm|über den Lärm|vp_akk|beschwert|Sich beschweren über + accusative.
+vp|Ich muss mich erst ___ gewöhnen.|I first have to get used to the new job.|die neue Arbeit|akk;dat|akk|an die neue Arbeit;an der neuen Arbeit;auf die neue Arbeit;zu der neuen Arbeit|an die neue Arbeit|vp_akk|gewöhnen|
+vp|Die Wohnung besteht ___.|The flat consists of three rooms.|drei Zimmer|akk;dat|dat|aus drei Zimmern;aus drei Zimmer;von drei Zimmern;in drei Zimmer|aus drei Zimmern|vp_dat|besteht|Bestehen aus + dative; dative plural adds -n: Zimmern.
+vp|Wir zweifeln nicht ___.|We don't doubt his honesty.|seine Ehrlichkeit|akk;dat|dat|an seiner Ehrlichkeit;an seine Ehrlichkeit;über seine Ehrlichkeit;von seiner Ehrlichkeit|an seiner Ehrlichkeit|vp_dat|zweifeln|
+nd|Der Arzt untersucht ___.|The doctor examines the patient.|der Patient|ndekl;normal|ndekl|den Patienten;den Patient;dem Patient;des Patients|den Patienten|n_dekl|untersucht|Nouns in -ent are n-nouns: den Patienten.
+nd|Ich habe mit ___ gesprochen.|I spoke to the neighbour.|der Nachbar|ndekl;normal|ndekl|dem Nachbarn;dem Nachbar;den Nachbar;des Nachbars|dem Nachbarn|n_dekl|mit|
+nd|Das ist das Büro ___.|That is the president's office.|der Präsident|ndekl;normal|ndekl|des Präsidenten;des Präsidents;dem Präsident;der Präsident|des Präsidenten|n_dekl|das Büro|
+nd|Wir sprechen über ___.|We're talking about the colleague.|der Kollege|ndekl;normal|ndekl|den Kollegen;den Kollege;dem Kollege;des Kolleges|den Kollegen|n_dekl|über|
+nd|Ich vertraue ___.|I trust the doctor.|der Arzt|ndekl;normal|normal|dem Arzt;dem Arzten;den Arzten;des Arzten|dem Arzt|n_normal|vertraue|Arzt is a normal masculine noun: dem Arzt.
+nd|Kennst du ___ von nebenan?|Do you know the boy from next door?|der Junge|ndekl;normal|ndekl|den Jungen;den Junge;dem Junge;des Junges|den Jungen|n_dekl|Kennst du|
+nd|Die Polizei sucht ___.|The police are looking for the witness.|der Zeuge|ndekl;normal|ndekl|den Zeugen;den Zeuge;dem Zeuge;des Zeuges|den Zeugen|n_dekl|sucht||C1
+gf|Innerhalb ___ müssen Sie antworten.|You must reply within a week.|eine Woche|akk;dat;gen|gen|einer Woche;eine Woche;einem Woche|einer Woche|formal_gen|Innerhalb|
+gf|Infolge ___ wurde die Straße gesperrt.|As a result of the accident, the road was closed.|der Unfall|akk;dat;gen|gen|des Unfalls;dem Unfall;den Unfall|des Unfalls|formal_gen|Infolge|
+gf|Anstelle ___ kam sein Stellvertreter.|His deputy came instead of the boss.|der Chef|akk;dat;gen|gen|des Chefs;dem Chef;den Chef|des Chefs|formal_gen|Anstelle|
+gf|Außerhalb ___ ist es ruhiger.|It's quieter outside the city.|die Stadt|akk;dat;gen|gen|der Stadt;die Stadt;dem Stadt|der Stadt|formal_gen|Außerhalb|
+gf|Mithilfe ___ fanden wir das Hotel.|With the help of a map, we found the hotel.|eine Karte|akk;dat;gen|gen|einer Karte;eine Karte;einem Karte|einer Karte|formal_gen|Mithilfe|
+gf|Laut ___ wird es morgen regnen.|According to the weather report, it will rain tomorrow.|der Wetterbericht|akk;dat;gen|dat|dem Wetterbericht;des Wetterberichts;den Wetterbericht|dem Wetterbericht|formal_dat|Laut|Laut usually takes the dative with an article: laut dem Wetterbericht.|C1
+gf|Bezüglich ___ melden wir uns bald.|We'll be in touch soon regarding your enquiry.|Ihre Anfrage|akk;dat;gen|gen|Ihrer Anfrage;Ihre Anfrage;Ihrem Anfrage|Ihrer Anfrage|formal_gen|Bezüglich|
+k1|Der Minister erklärte, er ___ nichts davon gewusst.|The minister stated that he had known nothing about it.|haben|k1;k2e;ind|k1|habe;hätte;hat;hatte|habe|konj1|erklärte|Past in reported speech: Konjunktiv I of haben + participle.
+k1|Sie behauptet, sie ___ nie in Berlin gewesen.|She claims she has never been to Berlin.|sein|k1;k2e;ind|k1|sei;wäre;ist;war|sei|konj1|behauptet|
+k1|In der Zeitung steht, der Preis ___ bald steigen.|The paper says the price will rise soon.|werden|k1;k2e;ind|k1|werde;würde;wird;wurde|werde|konj1|steht|
+k1|Er fragte, ob wir morgen Zeit ___.|He asked whether we had time tomorrow.|haben|k1;k2e;ind|k2e|hätten;haben;hatten;habe|hätten|konj1_ersatz|fragte|Konjunktiv I (wir haben) looks like the indicative, so the Konjunktiv II replaces it: hätten.|C1
+k1|Die Experten meinen, die Firmen ___ mehr investieren.|The experts think companies should invest more.|müssen|k1;k2e;ind|k2e|müssten;müssen;mussten;müsse|müssten|konj1_ersatz|meinen|Konjunktiv I (sie müssen) looks like the indicative, so the Konjunktiv II replaces it.|C1
+k1|Laut Polizei ___ der Fahrer zu schnell gefahren.|According to the police, the driver had been driving too fast.|sein|k1;k2e;ind|k1|sei;wäre;ist;war|sei|konj1|Laut Polizei|
+k1|Ich weiß, dass er heute ___.|I know that he's coming today.|kommen|k1;k2e;ind|ind|kommt;komme;käme;kam|kommt|konj1_ind|weiß|The speaker presents a fact: indicative.
+pa|Das ___ Kind schlief sofort ein.|The crying child fell asleep at once.|weinen|p1;p2;p1zu|p1|weinende;geweinte;zu weinende;weinenden|weinende|part_attr|Kind|Partizip I: ongoing, active.
+pa|Die ___ Briefe liegen auf dem Tisch.|The letters that have been written are on the table.|schreiben|p1;p2;p1zu|p2|geschriebenen;schreibenden;zu schreibenden;geschriebene|geschriebenen|part_attr|Briefe|
+pa|Das ist ein schwer ___ Problem.|That is a problem that is hard to solve.|lösen|p1;p2;p1zu|p1zu|zu lösendes;gelöstes;lösendes;zu lösende|zu lösendes|part_gerundiv|schwer|zu + Partizip I: something that can or must be done.|C1
+pa|Wir suchen einen gut ___ Mitarbeiter.|We're looking for a well-trained employee.|ausbilden|p1;p2;p1zu|p2|ausgebildeten;ausbildenden;auszubildenden;ausgebildete|ausgebildeten|part_attr|gut|
+pa|Die noch ___ Rechnungen müssen bis Montag bezahlt werden.|The invoices still to be paid must be paid by Monday.|bezahlen|p1;p2;p1zu|p1zu|zu bezahlenden;bezahlten;bezahlenden;zu bezahlende|zu bezahlenden|part_gerundiv|noch|With separable verbs the zu goes inside: die abzuholenden Pakete.|C1
+pa|Der vor einer Stunde ___ Zug hatte Verspätung.|The train that arrived an hour ago was late.|ankommen|p1;p2;p1zu|p2|angekommene;ankommende;anzukommende;angekommenen|angekommene|part_attr|vor einer Stunde|

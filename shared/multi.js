@@ -2,7 +2,7 @@
    for the Daily mix and the placement test. Verbs of motion is not included: its forms are
    generated on its own page. */
 (function () {
-  const LG = window.GR_L || { code: 'ru', levelKey: 'gr-level', placedKey: 'gr-placed', vocPrefix: 'voc-', mix: 'Ежедневно · Daily mix', place: 'Тест на уровень · Placement test' };
+  const LG = window.GR_L || { code: 'ru', levelKey: 'gr-level', placedKey: 'gr-placed', vocPrefix: 'voc-', mix: 'Daily mix', place: 'Placement test' };
   const PFX = LG.code === 'ru' ? '' : LG.code + '-';
   const ALL = window.ALL || [], CAT = window.CATALOG || [], COACH = window.GRCoach;
   const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -13,15 +13,28 @@
     Object.entries(E.opts).forEach(([k, v]) => { opts[E.id + ':' + k] = v; });
     Object.entries(E.rules).forEach(([k, v]) => { rules[E.id + ':' + k] = v; });
     E.items.forEach(q => items.push(Object.assign({}, q, {
-      ex: E.id, ot: q.t, t: E.id, lv: q.lv || E.levels[q.t], tname: E.topics[q.t], line: line.ru,
+      ex: E.id, ot: q.t, t: E.id, lv: q.lv || E.levels[q.t], tname: E.topics[q.t], line: line.ru, lineEn: line.en || line.ru,
       rule: E.id + ':' + q.rule, o1: q.o1.map(o => ({ label: o.label, kind: E.id + ':' + o.kind })),
       gp: !!E.gapPrefix, two: !!E.twoStepOnly, s1: E.step1, s1s: E.step1Short, ko: !!E.keepOrder1
     })));
   });
-  const label = q => `${q.line}: ${q.tname}`;
+  const label = q => `${q.lineEn}: ${String(q.tname).split(' · ').pop()}`;
   const ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
+  // every grammar mistake not yet put right, from every line page and from earlier mixes
+  const lsArr = k => { try { return JSON.parse(localStorage.getItem(k) || '[]'); } catch (e) { return []; } };
+  function openMistakes() {
+    const own = new Set(lsArr(PFX + 'mix-miss')), out = [];
+    items.forEach((q, k) => { if (own.has(q.ru) || lsArr(q.ex + '-miss').includes(q.ru)) out.push(k); });
+    return out;
+  }
+  window.GRMistakes = { count: () => openMistakes().length };
+  const MISTAKES = location.hash === '#mistakes';
   function mixPick(want, seen, level) {
+    if (MISTAKES) {
+      const ids = ALL.map(E => E.id), due = new Set(ids.flatMap(id => COACH.dueReviews(id))), all = openMistakes();
+      return { picks: shuf(all).sort((a, b) => (due.has(items[b].ru) ? 1 : 0) - (due.has(items[a].ru) ? 1 : 0)).slice(0, Math.max(want, 20)) };
+    }
     const out = [], ids = ALL.map(E => E.id);
     // 1. grammar mistakes that are due come first (up to a third of the round)
     const due = [];
@@ -46,7 +59,7 @@
 
   window.buildMix = function () {
     window.EXERCISE = {
-      id: PFX + 'mix', multi: true, step1: 'Which rule?', step1Short: 'Rule', scoreLabel: 'Rules right', smartName: LG.mix,
+      id: PFX + 'mix', multi: true, step1: 'Which rule?', step1Short: 'Rule', scoreLabel: 'Rules right', smartName: MISTAKES ? 'My mistakes from every line' : LG.mix, lockTopic: MISTAKES,
       topics, levels: {}, opts, rules, items, label, pick: mixPick,
       after() { const n = flashcardsDue(); return n ? `<p class="coachline">You also have ${n} flashcard${n > 1 ? 's' : ''} due today. <a href="../vocabulary/">Review them →</a></p>` : ''; }
     };

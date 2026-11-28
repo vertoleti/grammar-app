@@ -12,37 +12,37 @@ window.CATALOG = [
   "topics": [
    {
     "k": "pres",
-    "name": "Şimdiki zaman · Present: -iyor",
+    "name": "Present: -iyor",
     "lv": "A1",
     "count": 20
    },
    {
     "k": "past",
-    "name": "Geçmiş zaman · Past: -di",
+    "name": "Past: -di",
     "lv": "A1",
     "count": 20
    },
    {
     "k": "fut",
-    "name": "Gelecek zaman · Future: -ecek",
+    "name": "Future: -ecek",
     "lv": "A2",
     "count": 18
    },
    {
     "k": "aor",
-    "name": "Geniş zaman · Habits and offers: -r",
+    "name": "Habits and offers: -r",
     "lv": "A2",
     "count": 20
    },
    {
     "k": "neg",
-    "name": "Olumsuz · Negative forms",
+    "name": "Negative forms",
     "lv": "A2",
     "count": 19
    },
    {
     "k": "evid",
-    "name": "Duyulan geçmiş · Heard or found out: -miş",
+    "name": "Heard or found out: -miş",
     "lv": "B1",
     "count": 18
    }
@@ -61,25 +61,25 @@ window.CATALOG = [
   "topics": [
    {
     "k": "loc",
-    "name": "Nerede, nereye, nereden · In, to, from",
+    "name": "In, to, from",
     "lv": "A1",
     "count": 22
    },
    {
     "k": "acc",
-    "name": "Belirtme hâli · The definite object",
+    "name": "The definite object",
     "lv": "A2",
     "count": 21
    },
    {
     "k": "mix",
-    "name": "Bütün hâller · All six cases",
+    "name": "All six cases",
     "lv": "A2",
     "count": 20
    },
    {
     "k": "verb",
-    "name": "Fiil ve hâl · Which case a verb needs",
+    "name": "Which case a verb needs",
     "lv": "B1",
     "count": 22
    }
@@ -98,19 +98,19 @@ window.CATALOG = [
   "topics": [
    {
     "k": "poss",
-    "name": "İyelik ekleri · My, your, his",
+    "name": "My, your, his",
     "lv": "A1",
     "count": 22
    },
    {
     "k": "tam",
-    "name": "Ad tamlaması · Ali’s car, Turkish coffee",
+    "name": "Ali’s car, Turkish coffee",
     "lv": "A2",
     "count": 21
    },
    {
     "k": "pcase",
-    "name": "İyelik + hâl · In my room, to your house",
+    "name": "In my room, to your house",
     "lv": "A2",
     "count": 21
    }
@@ -129,25 +129,25 @@ window.CATALOG = [
   "topics": [
    {
     "k": "cop",
-    "name": "Ben öğretmenim · I am, you are",
+    "name": "I am, you are",
     "lv": "A1",
     "count": 18
    },
    {
     "k": "q",
-    "name": "Soru eki mi · Questions with mi",
+    "name": "Questions with mi",
     "lv": "A1",
     "count": 20
    },
    {
     "k": "neg",
-    "name": "değil, yok, -ma · Three kinds of “not”",
+    "name": "Three kinds of “not”",
     "lv": "A1",
     "count": 19
    },
    {
     "k": "was",
-    "name": "Ben hastaydım · I was, you were",
+    "name": "I was, you were",
     "lv": "A2",
     "count": 17
    }
@@ -166,13 +166,13 @@ window.CATALOG = [
   "topics": [
    {
     "k": "which",
-    "name": "ile, için, gibi, göre · With, for, like, according to",
+    "name": "With, for, like, according to",
     "lv": "A2",
     "count": 20
    },
    {
     "k": "place",
-    "name": "Konum · Under, next to, in front of",
+    "name": "Under, next to, in front of",
     "lv": "A2",
     "count": 20
    },
@@ -203,19 +203,19 @@ window.CATALOG = [
   "topics": [
    {
     "k": "abil",
-    "name": "Yapabilirim · Can and can’t",
+    "name": "Can and can’t",
     "lv": "A2",
     "count": 19
    },
    {
     "k": "mali",
-    "name": "Yapmalıyım, yapalım · Must and let’s",
+    "name": "Must and let’s",
     "lv": "A2",
     "count": 18
    },
    {
     "k": "sa",
-    "name": "Keşke, -sa · Wishes and suggestions",
+    "name": "Wishes and suggestions",
     "lv": "B1",
     "count": 18
    }
@@ -234,25 +234,25 @@ window.CATALOG = [
   "topics": [
    {
     "k": "zarf",
-    "name": "Zarf-fiiller · When, while, after, without",
+    "name": "When, while, after, without",
     "lv": "B1",
     "count": 21
    },
    {
     "k": "sifat",
-    "name": "Sıfat-fiiller · The man who, the book that",
+    "name": "The man who, the book that",
     "lv": "B1",
     "count": 19
    },
    {
     "k": "isim",
-    "name": "İsim-fiiller · That he came, to swim",
+    "name": "That he came, to swim",
     "lv": "B2",
     "count": 20
    },
    {
     "k": "cat",
-    "name": "Ettirgen ve edilgen · Have it done, it was done",
+    "name": "Have it done, it was done",
     "lv": "B2",
     "count": 16
    }
@@ -272,19 +272,19 @@ window.CATALOG = [
   "modes": [
    {
     "k": "tr",
-    "name": "Çeviri · Translate"
+    "name": "Translate"
    },
    {
     "k": "order",
-    "name": "Kelime sırası · Word order"
+    "name": "Word order"
    },
    {
     "k": "dict",
-    "name": "Dikte · Dictation"
+    "name": "Dictation"
    },
    {
     "k": "err",
-    "name": "Hatayı bul · Find the mistake"
+    "name": "Find the mistake"
    }
   ],
   "total": 104,
@@ -309,23 +309,23 @@ window.CATALOG = [
   "modes": [
    {
     "k": "pres",
-    "name": "Şimdiki ve geçmiş · Present and past"
+    "name": "Present and past"
    },
    {
     "k": "fut",
-    "name": "Gelecek ve geniş · Future and aorist"
+    "name": "Future and aorist"
    },
    {
     "k": "case",
-    "name": "Hâller · Noun cases"
+    "name": "Noun cases"
    },
    {
     "k": "poss",
-    "name": "İyelik · Possessives"
+    "name": "Possessives"
    },
    {
     "k": "pron",
-    "name": "Zamirler · Pronouns"
+    "name": "Pronouns"
    }
   ],
   "total": 56,

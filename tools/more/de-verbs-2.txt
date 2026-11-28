@@ -1,0 +1,12 @@
+praet|Plötzlich ___ das Telefon.|Suddenly the phone rang.|klingeln|weak;strong;mixed;aux|weak|klingelte;klang;klingelt;geklingelt|klingelte|praet_weak|Plötzlich|
+praet|Sie ___ den ganzen Abend kein Wort.|She didn't say a word all evening.|sagen|weak;strong;mixed;aux|weak|sagte;sag;sagt;gesagt|sagte|praet_weak|den ganzen Abend|
+praet|Nach dem Essen ___ wir einen Spaziergang.|After the meal we went for a walk.|machen|weak;strong;mixed;aux|weak|machten;machen;mochten;macht|machten|praet_weak|Nach dem Essen|
+praet|Der Zug ___ pünktlich ab.|The train left on time.|fahren|weak;strong;mixed;aux|strong|fuhr;fahrte;fährt;fuhrt|fuhr|praet_strong|pünktlich|
+praet|Wir ___ uns im Urlaub kennen.|We got to know each other on holiday.|lernen|weak;strong;mixed;aux|weak|lernten;lernen;lernte;gelernt|lernten|praet_weak|im Urlaub|
+praet|Er ___ nicht, was er sagen sollte.|He didn't know what to say.|wissen|weak;strong;mixed;aux|mixed|wusste;wisste;weißte;wüsste|wusste|praet_mixed|sagen sollte|
+praet|Ich ___ an dich.|I was thinking of you.|denken|weak;strong;mixed;aux|mixed|dachte;denkte;dächte;dacht|dachte|praet_mixed|an dich|
+praet|Die Kinder ___ im Garten.|The children were playing in the garden.|spielen|weak;strong;mixed;aux|weak|spielten;spielte;spielen;gespielt|spielten|praet_weak|im Garten|
+praet|Sie ___ ihm einen Brief.|She wrote him a letter.|schreiben|weak;strong;mixed;aux|strong|schrieb;schreibte;schrieben;schreibt|schrieb|praet_strong|einen Brief|
+praet|Damals ___ wir noch keine Kinder.|Back then we didn't have children yet.|haben|weak;strong;mixed;aux|aux|hatten;habten;hätten;hattet|hatten|praet_aux|Damals|
+praet|Er ___ früher Lehrer werden.|He wanted to become a teacher in the past.|wollen|weak;strong;mixed;aux|aux|wollte;willte;wollt;wöllte|wollte|praet_aux|früher|Modals lose the umlaut in the Präteritum: konnte, musste, durfte.
+praet|Wir ___ lange auf den Bus.|We waited a long time for the bus.|warten|weak;strong;mixed;aux|weak|warteten;wartten;warten;wartet|warteten|praet_weak|lange|Stems in -t add -e-: warteten.

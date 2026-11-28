@@ -10,14 +10,8 @@ SWAP = [
   ('"../shared/', '"../../shared/'), ('"../icons/', '"../../icons/'), ('"../manifest.webmanifest"', '"../../manifest.webmanifest"'),
   ('<script src="../../shared/lang.js"></script>\n', ''),
   ('<script src="../../shared/progress.js"></script>\n', '<script src="../../shared/progress.js"></script>\n' + HEAD),
-  ('<h3>Level · Уровень</h3>', '<h3>Level · Niveau</h3>'), ('<h3>Topic · Тема</h3>', '<h3>Topic · Thema</h3>'),
-  ('<h3>Answer by · Как отвечать</h3>', '<h3>Answer by · Antworten</h3>'), ('<h3>Steps · Шаги</h3>', '<h3>Steps · Schritte</h3>'),
-  ('<h3>Questions per round · Вопросов в раунде</h3>', '<h3>Questions per round · Fragen pro Runde</h3>'),
-  ('<a href="../#progress">Back it up or sync it between devices · Сохранить прогресс</a>', '<a href="../../profile/">Sign in to keep it on every device · Profil</a>'),
   (' Tap any Russian word to look it up.', ' Tap any German word to look it up.'),
-  ('Quick reference <a href="../grammar/">Full grammar guide →</a>', 'Spickzettel · Quick reference <a href="../grammar/">Grammatik · Full guide →</a>'),
-  ('<p class="home"><a href="../">← All exercises</a> · <a href="../grammar/">Grammar guide</a></p>', '<p class="home"><a href="../">← Alle Übungen · All exercises</a> · <a href="../grammar/">Grammatik · Guide</a></p>'),
-  ('<h3>Translation · Перевод</h3>', '<h3>Translation · Übersetzung</h3>'),
+  ('href="../profile/"', 'href="../../profile/"'),
 ]
 def de(h):
     for a, b in SWAP: h = h.replace(a, b)
@@ -78,17 +72,17 @@ def practice(slug, appdir, v, aside, keys):
     h = h.replace('<script src="../../shared/engine.js"></script>', f'<script src="../../{appdir}/app.js"></script>')
     h = re.sub(r'<p class="keys">.*?</p>', '<p class="keys">' + keys + '</p>', h)
     os.makedirs(f'de/{slug}', exist_ok=True); open(f'de/{slug}/index.html', 'w').write(h)
-LV = '<section class="grp" data-all="All levels" data-fmt="Level {v}"><h3>Level · Niveau</h3><div class="seg segctl" id="lvls" role="group" aria-label="Level"></div></section>'
-NOTE = '<p class="note">Progress is saved in this browser. <a href="../../profile/">Sign in to keep it on every device · Profil</a></p>'
+LV = '<section class="grp" data-all="All levels" data-fmt="Level {v}"><h3>Level</h3><div class="seg segctl" id="lvls" role="group" aria-label="Level"></div></section>'
+NOTE = '<p class="note">Progress is saved in this browser. <a href="../../profile/">Sign in to keep it on every device</a></p>'
 practice('saetze', 'sentences', dict(num='8', color='#3949ab', title='Sätze', en='Sentences', sub='translate, order, dictation, mistakes', desc='Whole-sentence German practice: translate, put words in order, write what you hear, find the mistake.',
   cheat=C2('<h3>How answers are checked</h3><p>Translations are checked word by word. In German, word order is grammar (the verb goes second, or to the end), so only correct orders count; common alternatives are accepted. Capital letters don’t matter for the check, and a one-letter slip in a long word counts as right. You can type ss for ß and ae, oe, ue for umlauts. If your translation is right but different from ours, tap <b>My answer was right too</b>.</p>',
    '<h3>Finding mistakes</h3><p>Every sentence has exactly one mistake: usually an ending (case, gender, person), sometimes word order (verb second, verb at the end), haben or sein, or a preposition. Check the verb position first, then what the verb or preposition needs.</p>')),
-  LV + '<section class="grp" data-all="Recommended"><h3>Exercise · Übung</h3><div class="seg list" id="topics" role="group" aria-label="Exercise"></div></section><section class="grp" data-fmt="{v} per round"><h3>Questions per round · Fragen pro Runde</h3><div class="seg segctl" id="sizes" role="group" aria-label="Questions per round"></div></section>' + NOTE,
+  LV + '<section class="grp" data-all="Recommended"><h3>Exercise</h3><div class="seg list" id="topics" role="group" aria-label="Exercise"></div></section><section class="grp" data-fmt="{v} per round"><h3>Questions per round</h3><div class="seg segctl" id="sizes" role="group" aria-label="Questions per round"></div></section>' + NOTE,
   'Keyboard: <kbd>Enter</kbd> to check and for the next station')
 practice('tabellen', 'tables', dict(num='9', color='#5d7a00', title='Tabellen', en='Tables', sub='conjugation and declension', desc='Fill in German conjugation and declension tables: verbs, articles, adjective endings and pronouns.',
   cheat=C2('<h3>Verbs</h3><p>Present: vowel changes only in du and er/sie/es (fährst, liest, nimmt). Modals have no ending in ich and er (ich kann, er muss). Präteritum: strong verbs change the vowel and have no ending in ich and er (ging, kam); weak verbs add -te (machte).</p>',
    '<h3>Articles and endings</h3><p>Only the masculine accusative differs from the nominative (den, einen). Every dative plural adds -n. After der the adjective takes -e or -en; after ein it shows the gender where ein can’t (ein guter Mann, ein gutes Kind).</p>')),
-  LV + '<section class="grp" data-all="Recommended"><h3>Table · Tabelle</h3><div class="seg list" id="topics" role="group" aria-label="Table"></div></section><section class="grp" data-fmt="{v}"><h3>Gaps · Lücken</h3><div class="seg segctl" id="gaps" role="group" aria-label="Gaps"></div></section><section class="grp" data-fmt="{v} per round"><h3>Tables per round · Tabellen pro Runde</h3><div class="seg segctl" id="sizes" role="group" aria-label="Tables per round"></div></section>' + NOTE,
+  LV + '<section class="grp" data-all="Recommended"><h3>Table</h3><div class="seg list" id="topics" role="group" aria-label="Table"></div></section><section class="grp" data-fmt="{v}"><h3>Gaps</h3><div class="seg segctl" id="gaps" role="group" aria-label="Gaps"></div></section><section class="grp" data-fmt="{v} per round"><h3>Tables per round</h3><div class="seg segctl" id="sizes" role="group" aria-label="Tables per round"></div></section>' + NOTE,
   '<kbd>Enter</kbd> moves to the next gap, then checks the table')
 print('German pages ok')
 

@@ -173,3 +173,27 @@ body.noscroll{overflow:hidden}
 .syncbar{font-size:13px;color:var(--mute);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
 .syncbar.err{color:var(--ink);border-color:color-mix(in srgb,var(--bad) 45%,transparent);background:var(--badbg)}
 .syncbar a{color:var(--ink);font-weight:600}
+/* the tab bar stays at the very bottom even on short tabs */
+main.hw{min-height:calc(100vh - 60px);min-height:calc(100lvh - 60px)}
+.lvnote{font-size:13px;color:var(--mute);line-height:1.45;margin:-4px 0 14px}
+.lvnote b{color:var(--ink)}
+.wstats{margin-bottom:6px}
+.ws{display:block;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.wsh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;align-items:baseline}
+.wsh>b{font-size:16px}
+.wsn{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute)}
+.wsn b{color:var(--ink);font-size:15px}
+.wsn .k b{color:var(--ok)}.wsn .r b{color:var(--bad)}
+.wsbar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--sunk);margin-top:10px}
+.wsbar i{display:block;min-width:0}
+.wsbar i.k{background:var(--ok)}.wsbar i.p{background:#e0a400}.wsbar i.r{background:var(--bad)}.wsbar i.n{background:transparent}
+.wsf{display:block;font-size:12px;color:var(--mute);margin-top:8px;line-height:1.4}
+.wsf b{color:var(--ink)}
+.mist{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 14px}
+.mist .shead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.mist .shead span{font-size:12px;color:var(--mute)}
+.mrow2{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.mrow2:first-of-type{border-top:0}
+.mrow2 b{min-width:32px;font-size:20px;color:var(--bad);text-align:right}
+.mrow2 span{flex:1;font-size:14px;line-height:1.35}
+.mrow2 i{font-style:normal;font-weight:600;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:5px 12px}

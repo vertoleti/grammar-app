@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Глаголы движения</title>
+<title>Verbs of motion</title>
 <meta name="description" content="Practise Russian verbs of motion: pick the right verb, then the right form, with a full explanation for every answer.">
 <meta name="theme-color" content="#f6f6f4">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -175,7 +175,7 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 <header class="top band">
   <div class="wrap">
     <div class="head">
-      <div class="brand"><a class="m" href="../" aria-label="All exercises" title="All exercises">1</a><div><p class="home"><a href="../">← All exercises</a> · <a href="../grammar/#motion">Grammar guide</a></p><h1>Глаголы движения</h1><p class="sub" id="sub">Verbs of motion: pick the verb, then the form</p></div></div>
+      <div class="brand"><a class="m" href="../" aria-label="All exercises" title="All exercises">1</a><div><p class="home"><a href="../">← All exercises</a> · <a href="../grammar/#motion">Grammar guide</a></p><h1>Verbs of motion</h1><p class="sub" id="sub">Pick the verb, then the form</p></div></div>
       <div class="score" id="score"></div>
     </div>
     <div class="track" id="track" aria-hidden="true"></div>
@@ -189,12 +189,12 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
       <p class="keys">Keyboard: <kbd>1</kbd>–<kbd>6</kbd> to choose, <kbd>Enter</kbd> for the next station. Tap any Russian word to look it up.</p>
     </div>
     <aside class="ctrls" data-sheet>
-      <section class="grp" data-all="All levels" data-fmt="Level {v}"><h3>Level · Уровень</h3><div class="seg segctl" id="lvls" role="group" aria-label="Level"></div></section>
-      <section class="grp" data-all="All topics"><h3>Topic · Тема</h3><div class="seg list" id="topics" role="group" aria-label="Topic"></div></section>
-      <section class="grp" data-fmt="{v} the form"><h3>Answer by · Как отвечать</h3><div class="seg segctl" id="modes" role="group" aria-label="Answer mode"><button id="m-pick" data-m="pick">Choose</button><button id="m-type" data-m="type">Type</button></div></section>
-      <section class="grp" data-fmt="{v}"><h3>Steps · Шаги</h3><div class="seg segctl" id="steps" role="group" aria-label="Steps"><button id="s-one" data-s="one">One step</button><button id="s-two" data-s="two">Two steps</button></div></section>
-      <section class="grp" data-fmt="{v} per round" data-all="Every question"><h3>Questions per round · Вопросов в раунде</h3><div class="seg segctl" id="sizes" role="group" aria-label="Questions per round"></div></section>
-      <p class="note">Progress is saved in this browser. <a href="../#progress">Back it up or sync it between devices · Сохранить прогресс</a></p>
+      <section class="grp" data-all="All levels" data-fmt="Level {v}"><h3>Level</h3><div class="seg segctl" id="lvls" role="group" aria-label="Level"></div></section>
+      <section class="grp" data-all="All topics"><h3>Topic</h3><div class="seg list" id="topics" role="group" aria-label="Topic"></div></section>
+      <section class="grp" data-fmt="{v} the form"><h3>Answer by</h3><div class="seg segctl" id="modes" role="group" aria-label="Answer mode"><button id="m-pick" data-m="pick">Choose</button><button id="m-type" data-m="type">Type</button></div></section>
+      <section class="grp" data-fmt="{v}"><h3>Steps</h3><div class="seg segctl" id="steps" role="group" aria-label="Steps"><button id="s-one" data-s="one">One step</button><button id="s-two" data-s="two">Two steps</button></div></section>
+      <section class="grp" data-fmt="{v} per round" data-all="Every question"><h3>Questions per round</h3><div class="seg segctl" id="sizes" role="group" aria-label="Questions per round"></div></section>
+      <p class="note">Progress is saved in this browser. <a href="../#progress">Back it up or sync it between devices</a></p>
     </aside>
   </div>
 </main>
@@ -536,7 +536,7 @@ aspect|Он ___ и закрыл за собой дверь.|He came in and shut 
 aspect|Он часто ___ ко мне за советом.|He often comes to me for advice.|приходить|n|2|прийти,уходить,входить|impf_pref|часто|`;
 const Q=DATA.split('\n').map(l=>{const [t,ru,en,v,tn,i,d,rule,cue,note]=l.split('|');return{t,ru,en,v,tn,i:+i,d:d.split(','),rule,cue:cue||'',note:note||''}});
 
-const TOP={smart:'Рекомендуем · Recommended',all:'Все темы · All topics',walk:'идти / ходить · on foot',ride:'ехать / ездить · by transport',move:'бежать, лететь, плыть · run, fly, swim',carry:'нести, везти, вести · carry, lead',pref:'С приставками · With prefixes',aspect:'приходить или прийти? · Prefixed aspect',miss:'Мои ошибки · My mistakes'};
+const TOP={smart:'Recommended',all:'All topics',walk:'on foot',ride:'by transport',move:'run, fly, swim',carry:'carry, lead',pref:'With prefixes',aspect:'Prefixed aspect',miss:'My mistakes'};
 const TLV={walk:'A2',ride:'A2',move:'B1',carry:'B1',pref:'B1',aspect:'B2'};
 Q.forEach(q=>{q.lv=TLV[q.t]});
 const COACH=window.GRCoach;
@@ -549,7 +549,7 @@ const PREFT=[['по-','пойти, поехать','set off'],['при-','при
 const $=id=>document.getElementById(id);
 $('pairs').innerHTML=PAIRS.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
 $('prefs').innerHTML=PREFT.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
-$('sub').textContent=`Verbs of motion · pick the verb, then the form · ${Q.length} sentences`;
+$('sub').textContent=`Pick the verb, then the form · ${Q.length} sentences`;
 
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const norm=s=>s.toLowerCase().trim().replace(/ё/g,'е').replace(/\s+/g,' ');
@@ -709,7 +709,7 @@ function report(){
   const rows=tops.map(t=>{const a=COACH.state('vom',t,s),b=st.before?st.before[t]:null;const ch=b==null?'':a.pct>b?' up':a.pct<b?' down':'';
     return`<li><span>${NAMES[t]}</span><span class="mstate" data-st="${a.st}">${b==null?'':b+'% → '}<b class="${ch}">${a.pct}%</b> · ${COACH.LABEL[a.st]}</span></li>`}).join('');
   st.next=COACH.nextStep('vom',Q,NAMES,st.level);
-  return`<h3 class="rh">How you’re doing · Ваш уровень</h3><ul class="mlist">${rows}</ul><p class="coachline">${st.next.text}</p>`;
+  return`<h3 class="rh">How you’re doing</h3><ul class="mlist">${rows}</ul><p class="coachline">${st.next.text}</p>`;
 }
 function nextButtons(){
   const nx=st.next;if(!nx)return'';

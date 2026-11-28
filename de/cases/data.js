@@ -105,5 +105,12 @@ gen|Statt ___ nehmen wir den Zug.|Instead of the car we'll take the train.|das A
 gen|Am Anfang ___ war alles neu.|At the beginning of the year everything was new.|das Jahr||gen|das Jahr;das Jahr;dem Jahr;des Jahres||gen_poss|Am Anfang|
 gen|Innerhalb ___ bekommen Sie eine Antwort.|You'll get an answer within a week.|eine Woche||gen|eine Woche;eine Woche;einer Woche;einer Woche||gen_prep|Innerhalb|
 gen|Das Zimmer ___ ist sehr klein.|The children's room is very small.|die Kinder||gen|die Kinder;die Kinder;den Kindern;der Kinder||gen_poss|Das Zimmer|
+gen|Das ist die Meinung ___.|That is my colleague's opinion.|mein Kollege||gen|mein Kollege;meinen Kollegen;meinem Kollegen;meines Kollegen||gen_poss|die Meinung|Kollege is an n-noun: genitive -n, not -s.
+gen|Am Ende ___ sind alle müde.|At the end of the day everyone is tired.|der Tag||gen|der Tag;den Tag;dem Tag;des Tages||gen_poss|Am Ende|
+gen|Das Ergebnis ___ war überraschend.|The result of the study was surprising.|die Studie||gen|die Studie;die Studie;der Studie;der Studie||gen_poss|Das Ergebnis|Feminine genitive: der, with no ending on the noun.
+gen|Die Zimmer ___ sind sehr modern.|The rooms of the hotel are very modern.|das Hotel||gen|das Hotel;das Hotel;dem Hotel;des Hotels||gen_poss|Die Zimmer|
+gen|Die Eltern ___ wohnen in Wien.|My friends' parents live in Vienna.|meine Freunde||gen|meine Freunde;meine Freunde;meinen Freunden;meiner Freunde||gen_poss|Die Eltern|Plural genitive: meiner, no ending on the noun.|B2
+dat|Das Kleid steht ___ sehr gut.|The dress really suits your sister.|deine Schwester||dat|deine Schwester;deine Schwester;deiner Schwester;deiner Schwester||dat_verb|steht|Stehen (to suit) takes the dative.|B1
+dat|Er hat ___ die Wahrheit verschwiegen.|He hid the truth from his parents.|seine Eltern||dat|seine Eltern;seine Eltern;seinen Eltern;seiner Eltern||dat_io|verschwiegen||B2
 `
 });

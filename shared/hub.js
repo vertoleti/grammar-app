@@ -5,6 +5,7 @@
   const H = window.HUB, $ = id => document.getElementById(id);
   const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  (window.CATALOG || []).forEach(L => { L.native = L.ru; L.ru = L.en; });   // interface names in English
   const C = window.GRCoach, CAT = window.CATALOG, ORDER = C.ORDER, TEXTS = window.TEXTS || [];
   const GRAM = CAT.filter(x => x.topics), VOC = CAT.find(x => x.vocab), PRAC = CAT.filter(x => x.practice);
   const by = p => CAT.find(x => x.practice === p);
@@ -41,7 +42,7 @@
   }
 
   // ---------- "continue" and suggestions ----------
-  const EXTRA = { mix: { ru: H.mix, en: 'Daily mix', c: '#1b1b1f', n: '★' }, dictionary: { ru: H.dict, en: 'Dictionary', c: '#7b5ea7', n: 'Aa' } };
+  const EXTRA = { mix: { ru: 'Daily mix', en: 'Grammar from every line', c: '#1b1b1f', n: '★' }, dictionary: { ru: 'Dictionary', en: 'Every word in the app', c: '#7b5ea7', n: 'Aa' } };
   function lastPlace() {
     const l = LS.get(H.last, null); if (!l || Date.now() - l.at > 60 * 86400000) return null;
     const e = CAT.find(x => x.href === l.p + '/'), x = e || EXTRA[l.p]; if (!x) return null;
@@ -49,7 +50,7 @@
     if (e && e.topics) { const s = lineState(e); note = `${s.mastered} of ${e.topics.length} topics mastered`; }
     else if (e && e.vocab) { const v = vocab(); note = v.due ? `${v.due} card${v.due > 1 ? 's' : ''} due` : `${v.learned} words learned`; }
     else if (e && e.practice === 'reading') { note = `${Object.keys(readDone()).length} of ${TEXTS.length} texts done`; }
-    return { c: x.c, n: x.n, title: x.ru, en: x.en, detail: l.d, href: l.p + '/' + (l.h ? '#' + l.h : ''), at: l.at, note };
+    return { c: x.c, n: x.n, title: x.ru, en: x.d || x.en, detail: l.d, href: l.p + '/' + (l.h ? '#' + l.h : ''), at: l.at, note };
   }
   function suggestions(est) {
     const out = [], lvl = level(), target = lvl !== 'all' ? lvl : (est.working || 'A1'), v = vocab();
@@ -89,15 +90,15 @@
   // ---------- cards ----------
   function lineCard(L) {
     const s = lineState(L), lvs = ORDER.filter(c => L.topics.some(t => t.lv === c));
-    return `<a class="lc" href="${L.href}" style="--c:${L.c}"><span class="lch"><span class="nd">${L.n}</span><span class="lt"><b lang="${H.code}">${esc(L.ru)}</b><small>${esc(L.en)} · ${lvs[0]}${lvs.length > 1 ? '–' + lvs[lvs.length - 1] : ''}</small></span><span class="chev" aria-hidden="true"></span></span>
+    return `<a class="lc" href="${L.href}" style="--c:${L.c}"><span class="lch"><span class="nd">${L.n}</span><span class="lt"><b>${esc(L.ru)}</b><small>${lvs[0]}${lvs.length > 1 ? '–' + lvs[lvs.length - 1] : ''}${L.d ? ' · ' + esc(L.d) : ''}</small></span><span class="chev" aria-hidden="true"></span></span>
 <span class="bar" aria-hidden="true">${s.st.map(x => `<i class="${x.st === 'new' ? '' : x.st}"></i>`).join('')}</span><span class="lf">${s.started ? `${s.mastered} of ${L.topics.length} topics mastered` : `${L.topics.length} topics`}</span></a>`;
   }
   function pracCard(L, sub) {
     const s = C.stats(L.id), ms = (L.modes || []).map(m => C.state(L.id, m.k, s)), n = ms.reduce((a, x) => a + x.n, 0);
-    return `<a class="lc" href="${L.href}" style="--c:${L.c}"><span class="lch"><span class="nd">${L.n}</span><span class="lt"><b lang="${H.code}">${esc(L.ru)}</b><small>${esc(L.en)}${L.total ? ` · ${L.total} ${L.unit}` : ''}</small></span><span class="chev" aria-hidden="true"></span></span><span class="lf">${sub || (n ? `${n} answers so far` : esc(L.d || ''))}</span></a>`;
+    return `<a class="lc" href="${L.href}" style="--c:${L.c}"><span class="lch"><span class="nd">${L.n}</span><span class="lt"><b>${esc(L.ru)}</b><small>${L.total ? `${L.total} ${L.unit}` : esc(L.d || '')}</small></span><span class="chev" aria-hidden="true"></span></span><span class="lf">${sub || (n ? `${n} answers so far` : esc(L.d || ''))}</span></a>`;
   }
   function simpleCard(href, c, n, title, en, sub) {
-    return `<a class="lc" href="${href}" style="--c:${c}"><span class="lch"><span class="nd">${n}</span><span class="lt"><b lang="${H.code}">${esc(title)}</b><small>${esc(en)}</small></span><span class="chev" aria-hidden="true"></span></span><span class="lf">${sub}</span></a>`;
+    return `<a class="lc" href="${href}" style="--c:${c}"><span class="lch"><span class="nd">${n}</span><span class="lt"><b>${esc(title)}</b><small>${esc(en)}</small></span><span class="chev" aria-hidden="true"></span></span><span class="lf">${sub}</span></a>`;
   }
 
   // ---------- tabs ----------
@@ -131,6 +132,20 @@
     $('sess').innerHTML = `<div class="shead"><b>Today’s session</b><span>${nDone} of ${ss.length} done</span></div>
 <ol class="steps">${ss.map((x, i) => `<li><a class="step${x.done ? ' done' : ''}${x === nxt ? ' now' : ''}" href="${withS(x.href)}"><span class="ck">${x.done ? '✓' : i + 1}</span><span class="nt"><b ${x.lang ? `lang="${x.lang}"` : ''}>${esc(x.title)}</b><small>${esc(x.why)}</small></span><span class="chev" aria-hidden="true"></span></a></li>`).join('')}</ol>
 ${nxt ? `<a class="hbtn" href="${withS(nxt.href)}">${nDone ? 'Next step' : 'Start the session'}</a>` : '<p class="sdone">All done for today. Well done!</p>'}`;
+    // Mistakes to review: grammar, flashcards and the noun / ending drill, in one place
+    {
+      const mixKey = (H.code === 'ru' ? '' : H.code + '-') + 'mix-miss', gm = new Set(LS.get(mixKey, []));
+      GRAM.forEach(L => LS.get(L.id + '-miss', []).forEach(x => gm.add(x)));
+      const gdue = GRAM.reduce((a, L) => a + C.dueReviews(L.id).length, 0);
+      const srs = LS.get(H.vp + 'srs', {}), fm = new Set(Object.entries(srs).filter(([k, s]) => s.q === 'relearn' || (s.lap || 0) > 0).map(([k]) => k.split('|')[0]));
+      const bx = GENUS ? LS.get(H.read + (GENUS.practice === 'harmony' ? 'uyum' : 'genus') + '-box', {}) : {}, gr = Object.values(bx).filter(b => b === 0).length;
+      const rows = [
+        gm.size ? `<a class="mrow2" href="mix/#mistakes"><b>${gm.size}</b><span>grammar sentence${gm.size > 1 ? 's' : ''} you got wrong${gdue ? ` · ${gdue} due today` : ''}</span><i>Review</i></a>` : '',
+        fm.size ? `<a class="mrow2" href="${VOC.href}#study=miss"><b>${fm.size}</b><span>flashcard${fm.size > 1 ? 's' : ''} you forgot</span><i>Review</i></a>` : '',
+        gr ? `<a class="mrow2" href="${GENUS.href}#repeat"><b>${gr}</b><span>${GENUS.practice === 'harmony' ? 'endings' : 'nouns (der · die · das)'} you got wrong last time</span><i>Repeat</i></a>` : ''].join('');
+      $('mist').hidden = !rows;
+      $('mist').innerHTML = rows ? `<div class="shead"><b>Mistakes to review</b><span>they come back until you get them right</span></div>${rows}` : '';
+    }
     $('goal').innerHTML = `<div class="gtxt"><b>${td.met ? 'Daily goal reached' : `${td.done} of ${td.goal}`}</b><span>${td.met ? `${td.done} answers today` : 'answers today'}</span></div><div class="gbar"><i style="width:${Math.round(fr * 100)}%"></i></div><div class="gstreak"><b>${sk.now}</b><span>day streak</span></div>`;
     const inSession = h => ['mix/', VOC.href, READ && READ.href, CLOZE && CLOZE.href].includes(h.split('#')[0]);
     const extra = rest.filter(x => !inSession(x.href)).slice(0, 2);
@@ -138,17 +153,36 @@ ${nxt ? `<a class="hbtn" href="${withS(nxt.href)}">${nDone ? 'Next step' : 'Star
 
     // Grammar
     const lvl = level();
+    $('lvnote').innerHTML = lvl === 'all'
+      ? 'Set to <b>All</b>: exercises show every level, and Recommended rounds start from the level the app estimates from your answers. Pick a level to focus on it.'
+      : `Set to <b>${lvl}</b>. This is used by: grammar exercises (only ${lvl} questions, plus the next level in Recommended rounds once ${lvl} is solid), the daily mix and Today’s session, new flashcards (only ${lvl} words), and the next text to read.`;
     $('lvrow').innerHTML = `<button data-l="all" aria-pressed="${lvl === 'all'}">All</button>` + (window.CEFR || []).map(l => `<button data-l="${l.code}" aria-pressed="${lvl === l.code}">${l.code}</button>`).join('');
     const order = H.groups.map(g => g[0]);
     $('gram').innerHTML = H.groups.map(([k, name]) => { const ls = GRAM.filter(L => L.group === k); return ls.length ? `<h3 class="sh">${esc(name)}</h3><div class="cards">${ls.map(lineCard).join('')}</div>` : ''; }).join('') +
       (GRAM.some(L => !order.includes(L.group)) ? `<div class="cards">${GRAM.filter(L => !order.includes(L.group)).map(lineCard).join('')}</div>` : '');
     $('skills').innerHTML = SKILLS.map(L => pracCard(L)).join('');
 
-    // Words
+    // Words: what is done and what is left
+    {
+      const allIds = [], srs = LS.get(H.vp + 'srs', {}), byId = {};
+      Object.entries(srs).forEach(([k, s]) => { const id = k.split('|')[0]; (byId[id] = byId[id] || []).push(s); });
+      const cls = Object.values(byId).map(a => a.some(s => s.q === 'relearn') ? 'r' : a.some(s => s.q === 'review') ? 'k' : 'p');
+      const fcLearned = cls.filter(c => c === 'k').length, fcLapsed = cls.filter(c => c === 'r').length, fcStarted = cls.length;
+      const row = (name, href, segs, foot) => { const tot = segs.reduce((a, s) => a + s[1], 0) || 1; return `<a class="ws" href="${href}"><span class="wsh"><b>${name}</b><span class="wsn">${segs.map(s => `<span class="${s[2]}"><b>${s[1]}</b> ${s[0]}</span>`).join('')}</span></span><span class="wsbar">${segs.map(s => `<i class="${s[2]}" style="flex:${s[1]}"></i>`).join('')}</span>${foot ? `<span class="wsf">${foot}</span>` : ''}</a>`; };
+      let html = row('Flashcards', VOC.href, [['learned', fcLearned, 'k'], ['learning', Math.max(0, fcStarted - fcLearned - fcLapsed), 'p'], ['to relearn', fcLapsed, 'r'], ['not started', Math.max(0, VOC.total - fcStarted), 'n']],
+        `${v.due ? `<b>${v.due} due today</b> · ` : ''}Learned = passed the learning steps; a card you forget goes back to relearning.`);
+      if (GENUS) {
+        const bx = LS.get(H.read + (GENUS.practice === 'harmony' ? 'uyum' : 'genus') + '-box', {}), vals = Object.values(bx);
+        const known = vals.filter(b => b >= 3).length, rep = vals.filter(b => b === 0).length, prac = vals.length - known - rep;
+        html += row(GENUS.ru, GENUS.href, [['known', known, 'k'], ['practising', prac, 'p'], ['to repeat', rep, 'r'], ['not seen', Math.max(0, GENUS.total - vals.length), 'n']],
+          'Known = right 3 times in a row. Ones you get wrong come back about 8 times as often.');
+      }
+      $('wstats').innerHTML = `<h3 class="sh">Your words</h3>${html}`;
+    }
     const dictN = LS.get(H.vp + 'custom', []).length;
-    $('words').innerHTML = `<a class="lc" href="${VOC.href}" style="--c:${VOC.c}"><span class="lch"><span class="nd">${VOC.n}</span><span class="lt"><b lang="${H.code}">${esc(VOC.ru)}</b><small>Flashcards · spaced repetition</small></span><span class="chev" aria-hidden="true"></span></span>
+    $('words').innerHTML = `<a class="lc" href="${VOC.href}" style="--c:${VOC.c}"><span class="lch"><span class="nd">${VOC.n}</span><span class="lt"><b>Flashcards</b><small>Spaced repetition, like Anki</small></span><span class="chev" aria-hidden="true"></span></span>
 <span class="bar" aria-hidden="true"><i class="mastered" style="flex:${v.learned}"></i><i class="started" style="flex:${Math.max(0, v.started - v.learned)}"></i><i style="flex:${Math.max(1, VOC.total - v.started)}"></i></span><span class="lf">${v.due ? `<b class="due">${v.due} due today</b> · ` : ''}${v.learned} learned · ${v.started} started · ${VOC.total} in the decks</span></a>` +
-      simpleCard('dictionary/', '#7b5ea7', 'Aa', H.dict, 'Dictionary · every word, searchable', `${VOC.total + dictN} words${dictN ? ` · ${dictN} of your own` : ''}`) +
+      simpleCard('dictionary/', '#7b5ea7', 'Aa', 'Dictionary', 'Every word, searchable', `${VOC.total + dictN} words${dictN ? ` · ${dictN} of your own` : ''}`) +
       (CLOZE ? pracCard(CLOZE, `${CLOZE.total} sentences · learning words first`) : '') +
       (GENUS ? pracCard(GENUS, GENUS.practice === 'harmony' ? `${GENUS.total} words · endings by vowel harmony` : `${GENUS.total} nouns · ending rules`) : '');
 
@@ -224,7 +258,7 @@ ${wp ? `<p class="note">Working on <b>${est.working}</b>: ${wp.solid} of ${wp.to
     if (start < now) start.setDate(start.getDate() + 1);
     const end = new Date(start.getTime() + d * 60000), f = x => `${x.getFullYear()}${String(x.getMonth() + 1).padStart(2, '0')}${String(x.getDate()).padStart(2, '0')}T${String(x.getHours()).padStart(2, '0')}${String(x.getMinutes()).padStart(2, '0')}00`;
     const url = location.href.split('#')[0].split('?')[0] + '#today', st = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-    const name = ({ de: 'Deutsch üben · Grammatik', tr: 'Türkçe pratik · Dilbilgisi' })[H.code] || 'Русский: практика · Грамматика';
+    const name = ({ de: 'German practice', tr: 'Turkish practice' })[H.code] || 'Russian practice';
     return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Grammatika//Reminder//EN', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', `UID:grammatika-${H.code}-daily@vertoleti.github.io`, `DTSTAMP:${st}`,
       `DTSTART:${f(start)}`, `DTEND:${f(end)}`, 'RRULE:FREQ=DAILY', `SUMMARY:${name}`, `DESCRIPTION:Today’s session (${d} min): ${url}`, `URL:${url}`,
       'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${name}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n') + '\r\n';

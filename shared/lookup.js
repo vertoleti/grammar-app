@@ -4,7 +4,7 @@
 (function () {
   const ROOT = new URL('../', document.currentScript.src);
   const CFG = {
-    ru: { decks: ['vocabulary/decks/ru-core.tsv', 'vocabulary/decks/ru-levels.tsv'], prefix: 'voc-', word: /[А-Яа-яЁё́-]/, has: /[А-Яа-яЁё]/, level: 'gr-level', vocab: 'Словарь · Vocabulary' },
+    ru: { decks: ['vocabulary/decks/ru-core.tsv', 'vocabulary/decks/ru-levels.tsv'], prefix: 'voc-', word: /[А-Яа-яЁё́-]/, has: /[А-Яа-яЁё]/, level: 'gr-level', vocab: 'Vocabulary' },
     de: { decks: ['de/vocabulary/decks/de-core.tsv'], prefix: 'de-voc-', word: /[A-Za-zÄÖÜäöüß-]/, has: /[A-Za-zÄÖÜäöüß]/, level: 'de-level', vocab: 'Wortschatz · Vocabulary' },
     tr: { decks: ['tr/vocabulary/decks/tr-core.tsv'], prefix: 'tr-voc-', word: /[A-Za-zÇçĞğİıÖöŞşÜüÂâÎîÛû’'-]/, has: /[A-Za-zÇçĞğİıÖöŞşÜüÂâÎîÛû]/, level: 'tr-level', vocab: 'Kelimeler · Vocabulary' }
   };

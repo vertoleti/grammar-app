@@ -104,8 +104,20 @@
   // ---------- queue ----------
   const dirs = () => cfg.dir === 'both' ? ['r', 'p'] : [cfg.dir];
   const pinned = c => ['r', 'p'].some(d => srs[c.id + '|' + d] && srs[c.id + '|' + d].pin);
-  const inScope = (c, scope) => !scope ? ((cfg.levels.includes(c.level) && (cfg.theme === 'all' || c.theme === cfg.theme)) || pinned(c) || isMine(c)) : scope === 'mine' ? isMine(c) : c.level === scope;
+  // “My mistakes”: every card you have forgotten at least once (pressed Again after learning it), in either direction
+  const missedKey = k => { const s = srs[k]; return !!s && (s.q === 'relearn' || (s.lap || 0) > 0); };
+  const isMissed = c => ['r', 'p'].some(d => missedKey(c.id + '|' + d));
+  const inScope = (c, scope) => !scope ? ((cfg.levels.includes(c.level) && (cfg.theme === 'all' || c.theme === cfg.theme)) || pinned(c) || isMissed(c) || isMine(c)) : scope === 'mine' ? isMine(c) : scope === 'miss' ? isMissed(c) : c.level === scope;
   function queue(scope, now = Date.now()) {
+    if (scope === 'miss') {
+      // Practise forgotten cards now, whether or not they are due. Cards not yet due keep their schedule unless you press Again.
+      const done = (S && S.missDone) || new Set(), keys = [];
+      cards.forEach(c => ['r', 'p'].forEach(d => { const k = c.id + '|' + d; if (missedKey(k) && !done.has(k)) keys.push(k); }));
+      const learn = keys.filter(k => srs[k].q === 'relearn' && srs[k].due <= now).sort((a, b) => srs[a].due - srs[b].due);
+      const review = keys.filter(k => !learn.includes(k) && !(srs[k].q === 'relearn' && srs[k].due > now)).sort((a, b) => (srs[b].lap || 0) - (srs[a].lap || 0));
+      const ahead = keys.filter(k => srs[k].q === 'relearn' && srs[k].due > now).sort((a, b) => srs[a].due - srs[b].due);
+      return { learn, review, newCards: [], ahead, locked: 0, counts: { n: 0, l: learn.length + ahead.length, r: review.length }, nextDue: Infinity };
+    }
     const end = endOfDay(), day = dayInfo();
     const newLeft = Math.max(0, cfg.perDay + (day.extra || 0) - day.n);                       // new words (recognition)
     const prodLeft = Math.max(0, cfg.perDay + (day.extra || 0) - (day.np || 0));              // newly unlocked production cards
@@ -177,7 +189,7 @@ ${opts.bare ? '' : `<nav class="fc-nav" aria-label="Flashcards">${NAV.map(([k, n
     const deckRow = (scope, name, sub) => {
       const list = cards.filter(c => inScope(c, scope)); if (!list.length) return '';
       const qq = queue(scope), learned = list.filter(c => ['young', 'mature'].includes(status(c))).length, pct = Math.round(learned / list.length * 100);
-      return `<li><a class="fc-deck" href="#study=${scope}"><span class="fc-dl">${esc(scope === 'mine' ? '★' : scope)}</span><span class="fc-dt"><b>${esc(name)}</b><small>${esc(sub)} · ${list.length} cards · ${pct}% learned</small><i class="fc-bar"><i style="width:${pct}%"></i></i></span>
+      return `<li><a class="fc-deck" href="#study=${scope}"><span class="fc-dl">${esc(scope === 'mine' ? '★' : scope === 'miss' ? '↻' : scope)}</span><span class="fc-dt"><b>${esc(name)}</b><small>${sub ? esc(sub) + ' · ' : ''}${list.length} cards · ${pct}% learned</small><i class="fc-bar"><i style="width:${pct}%"></i></i></span>
 <span class="fc-dc"><em class="n">${qq.counts.n}</em><em class="l">${qq.counts.l}</em><em class="r">${qq.counts.r}</em></span></a></li>`;
     };
     const mine = cards.filter(isMine).length;
@@ -188,7 +200,8 @@ ${opts.bare ? '' : `<nav class="fc-nav" aria-label="Flashcards">${NAV.map(([k, n
     frame('decks', VC.name, `${hero}
 ${cfg.dir === 'both' && q.locked ? `<p class="fc-note">${q.locked} EN → ${TL} card${q.locked > 1 ? 's' : ''} will unlock once you recognise the words.</p>` : ''}
 <h2 class="fc-sh">Decks <small>new · learning · review</small></h2>
-<ul class="fc-decks">${LEVELS.map(l => deckRow(l.code, `${l.code} · ${l.en}`, l[L] || l.ru)).join('')}${mine ? deckRow('mine', 'My cards', 'added by you') : ''}</ul>
+${cards.some(isMissed) ? `<ul class="fc-decks fc-miss">${deckRow('miss', 'My mistakes', 'cards you forgot at least once')}</ul>` : ''}
+<ul class="fc-decks">${LEVELS.map(l => deckRow(l.code, `${l.code} · ${l.en}`, '')).join('')}${mine ? deckRow('mine', 'My cards', 'added by you') : ''}</ul>
 <p class="fc-note">“Study now” mixes every deck in your settings (levels: ${cfg.levels.length === LV.length ? 'all' : cfg.levels.join(', ')}${cfg.theme !== 'all' ? ', theme: ' + esc(String(THEMES[cfg.theme] || cfg.theme).split(' · ').pop()) : ''}). Tap a deck to study only that one.</p>`,
       { right: `<a class="fc-icon" href="#settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M4.2 7.5l2 1.2M17.8 15.3l2 1.2M4.2 16.5l2-1.2M17.8 8.7l2-1.2"/></svg></a>` });
   }
@@ -257,6 +270,10 @@ ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe 
   function rate(r) {
     if (!S.cur) return;
     const now = Date.now(), wasNew = !srs[S.cur];
+    if (S.scope === 'miss' && r !== 1) {
+      S.missDone = S.missDone || new Set(); S.missDone.add(S.cur);
+      if (srs[S.cur] && srs[S.cur].due > now && srs[S.cur].q === 'review') { logReview(r, false); if (C) C.logCard(); S.done++; pickNext(); viewStudy(); return; }   // early extra practice: schedule unchanged
+    }
     S.undo.push({ k: S.cur, prev: srs[S.cur] ? Object.assign({}, srs[S.cur]) : null, wasNew, dir: S.cur.split('|')[1] });
     const dir = S.cur.split('|')[1];
     srs[S.cur] = next(srs[S.cur], r, now, dir); LS.set(K('srs'), srs);
@@ -428,7 +445,7 @@ ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe 
   function route() {
     srs = LS.get(K('srs'), {});
     const h = location.hash.slice(1);
-    if (h.startsWith('study')) { S = { scope: h.split('=')[1] || '', undo: [], done: 0 }; pickNext(); viewStudy(); if (!forms) loadForms(); }
+    if (h.startsWith('study')) { S = { scope: h.split('=')[1] || '', undo: [], done: 0, missDone: new Set() }; pickNext(); viewStudy(); if (!forms) loadForms(); }
     else if (h === 'browse') viewBrowse();
     else if (h.startsWith('card=')) viewCard(decodeURIComponent(h.slice(5)));
     else if (h === 'stats') viewStats();

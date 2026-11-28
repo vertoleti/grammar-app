@@ -1,0 +1,9 @@
+gen|Das ist die Meinung ___.|That is my colleague's opinion.|mein Kollege||gen|mein Kollege;meinen Kollegen;meinem Kollegen;meines Kollegen||gen_poss|die Meinung|Kollege is an n-noun: genitive -n, not -s.
+gen|Am Ende ___ sind alle müde.|At the end of the day everyone is tired.|der Tag||gen|der Tag;den Tag;dem Tag;des Tages||gen_poss|Am Ende|
+gen|Das Ergebnis ___ war überraschend.|The result of the study was surprising.|die Studie||gen|die Studie;die Studie;der Studie;der Studie||gen_poss|Das Ergebnis|Feminine genitive: der, with no ending on the noun.
+gen|Die Zimmer ___ sind sehr modern.|The rooms of the hotel are very modern.|das Hotel||gen|das Hotel;das Hotel;dem Hotel;des Hotels||gen_poss|Die Zimmer|
+gen|Wegen ___ bleiben wir zu Hause.|We're staying at home because of the heat.|die Hitze||gen|die Hitze;die Hitze;der Hitze;der Hitze||gen_prep|Wegen|
+gen|Die Eltern ___ wohnen in Wien.|My friends' parents live in Vienna.|meine Freunde||gen|meine Freunde;meine Freunde;meinen Freunden;meiner Freunde||gen_poss|Die Eltern|Plural genitive: meiner, no ending on the noun.|B2
+dat|Das Kleid steht ___ sehr gut.|The dress really suits your sister.|deine Schwester||dat|deine Schwester;deine Schwester;deiner Schwester;deiner Schwester||dat_verb|steht|Stehen (to suit) takes the dative.|B1
+dat|Wir gratulieren ___ zum Geburtstag.|We congratulate our grandmother on her birthday.|unsere Oma||dat|unsere Oma;unsere Oma;unserer Oma;unserer Oma||dat_verb|gratulieren|
+dat|Er hat ___ die Wahrheit verschwiegen.|He hid the truth from his parents.|seine Eltern||dat|seine Eltern;seine Eltern;seinen Eltern;seiner Eltern||dat_io|verschwiegen||B2

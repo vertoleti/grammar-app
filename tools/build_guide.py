@@ -15,13 +15,44 @@
 import os, re, glob, json, html
 
 LANGS = {
-  'ru': dict(src='guide/ru', out='grammar/index.html', root='../', home='../', lang='ru', title='Русская грамматика', en='Russian grammar reference',
-             back='← Все упражнения · All exercises', search='Search the guide · Поиск', toc='Contents · Содержание'),
-  'de': dict(src='guide/de', out='de/grammar/index.html', root='../../', home='../', lang='de', title='Deutsche Grammatik', en='German grammar reference',
-             back='← Alle Übungen · All exercises', search='Search the guide · Suchen', toc='Contents · Inhalt'),
-  'tr': dict(src='guide/tr', out='tr/grammar/index.html', root='../../', home='../', lang='tr', title='Türkçe Dilbilgisi', en='Turkish grammar reference',
-             back='← Tüm alıştırmalar · All exercises', search='Search the guide · Ara', toc='Contents · İçindekiler'),
+  'ru': dict(src='guide/ru', out='grammar/index.html', root='../', home='../', lang='ru', title='Russian grammar', en='Russian grammar reference',
+             back='← All exercises', search='Search the guide', toc='Contents'),
+  'de': dict(src='guide/de', out='de/grammar/index.html', root='../../', home='../', lang='de', title='German grammar', en='German grammar reference',
+             back='← All exercises', search='Search the guide', toc='Contents'),
+  'tr': dict(src='guide/tr', out='tr/grammar/index.html', root='../../', home='../', lang='tr', title='Turkish grammar', en='Turkish grammar reference',
+             back='← All exercises', search='Search the guide', toc='Contents'),
 }
+
+# Rule-level links: after a wrong answer, “Grammar guide” opens the section for that exact rule (line#rule).
+RULES = {
+  'de': {
+    'de-verbs': {'praes_reg': 'praesens', 'praes_stem': 'stem-change', 'praes_irr': 'irregular-present', 'modal': 'modal', 'modal_neg': 'modal', 'modal_polite': 'modal',
+                 'perf_haben': 'haben-sein', 'perf_sein': 'haben-sein', 'perf_object': 'haben-sein', 'part_weak': 'partizip', 'part_strong': 'partizip', 'part_mixed': 'partizip',
+                 'part_noge': 'partizip', 'part_sep': 'partizip', 'praet_weak': 'praeteritum', 'praet_strong': 'praeteritum', 'praet_mixed': 'praeteritum', 'praet_aux': 'praeteritum'},
+    'de-cases': {'nom_subj': 'nom', 'nom_pred': 'nom', 'akk_obj': 'akk', 'akk_es_gibt': 'akk', 'dat_io': 'dat', 'dat_verb': 'dat', 'dat_es': 'dat', 'gen_poss': 'gen', 'gen_prep': 'prep-gen',
+                 'pron_akk': 'personal', 'pron_dat': 'personal'},
+    'de-prep': {'akk_prep': 'prep-akk', 'dat_prep': 'prep-dat', 'wechsel_akk': 'wechsel', 'wechsel_dat': 'wechsel', 'gen_prep': 'prep-gen'},
+    'de-adj': {'adj_weak': 'weak', 'adj_mixed': 'mixed', 'adj_strong': 'strong', 'adj_quant': 'adj-quant', 'adj_nom': 'adj-nouns'},
+    'de-conn': {'conn_coord': 'three-orders', 'conn_sub': 'three-orders', 'conn_adv': 'three-orders', 'conn_sondern': 'contrast', 'conn_als': 'als-wenn', 'conn_wenn': 'als-wenn',
+                'conn_wann': 'als-wenn', 'conn_nachdem': 'als-wenn', 'conn_damit': 'purpose', 'conn_um': 'purpose', 'conn_inf': 'zu', 'conn_dass': 'dass-ob', 'conn_ob': 'dass-ob', 'conn_two': 'two-part'},
+    'de-konj': {'k2_unreal': 'konj2-uses', 'k2_real': 'konj2-uses', 'k2_polite': 'konj2-uses', 'k2_advice': 'konj2-uses', 'k2_wish': 'konj2-uses', 'k2_als_ob': 'als-ob', 'k2_past': 'konj2-past',
+                'k2_fast': 'konj2-past', 'k2_modal_past': 'konj2-past', 'pass': 'passiv-forms', 'pass_perf': 'passiv-forms', 'pass_state': 'zustandspassiv', 'pass_modal': 'passiv-forms'},
+    'de-adv': {'vp_akk': 'verb-prep', 'vp_dat': 'verb-prep', 'n_dekl': 'n-dekl', 'n_normal': 'n-dekl', 'formal_gen': 'formal-gen', 'formal_dat': 'formal-gen', 'konj1': 'konj1',
+               'konj1_ersatz': 'konj1', 'konj1_ind': 'konj1', 'part_attr': 'part-attr', 'part_gerundiv': 'part-attr'},
+  },
+  'tr': {
+    'tr-cases': {'loc_where': 'loc-dat-abl', 'loc_time': 'loc-dat-abl', 'dat_to': 'loc-dat-abl', 'abl_from': 'loc-dat-abl', 'acc_def': 'accusative', 'nom_indef': 'accusative', 'nom_subj': 'cases',
+                 'gen_owner': 'compounds', 'dat_verb': 'verb-case', 'abl_verb': 'verb-case', 'acc_verb': 'verb-case'},
+    'tr-poss': {'poss_end': 'possessive', 'poss_soft': 'consonants', 'tam_gen': 'compounds', 'tam_bare': 'compounds', 'pc_n': 'poss-case', 'pc_case': 'poss-case'},
+    'tr-verbs': {'pres_now': 'present', 'pres_plan': 'present', 'past_di': 'past', 'fut_ecek': 'future', 'aor_hab': 'aorist', 'aor_offer': 'aorist', 'neg_ma': 'negative', 'evid_mis': 'evidential'},
+    'tr-be': {'cop_end': 'copula', 'cop_loc': 'copula', 'q_mi': 'questions', 'q_past': 'questions', 'neg_degil': 'negation', 'neg_yok': 'negation', 'neg_ma': 'negation', 'was_di': 'copula-past'},
+    'tr-post': {'pp_nom': 'pp-case', 'pp_gen': 'ile-icin', 'pp_dat': 'pp-case', 'pp_abl': 'pp-case', 'pp_place': 'location', 'pp_which': 'ile-icin'},
+    'tr-modal': {'abil_can': 'ability', 'abil_cant': 'ability', 'mali_must': 'necessity', 'opt_let': 'optative', 'sa_wish': 'optative'},
+    'tr-clause': {'cv_ince': 'converbs', 'cv_ken': 'converbs', 'cv_dik': 'converbs', 'cv_madan': 'converbs', 'cv_ip': 'converbs', 'rel_an': 'participles', 'rel_dik': 'participles',
+                  'nom_mak': 'verbal-nouns', 'nom_masi': 'verbal-nouns', 'nom_dik': 'verbal-nouns', 'cat_act': 'voice', 'cat_caus': 'voice', 'cat_pass': 'voice'},
+  },
+}
+TITLES = {}
 
 def inline(s):
     s = html.escape(s, quote=False)
@@ -155,8 +186,13 @@ def build(code, cfg):
 '''
     os.makedirs(os.path.dirname(cfg['out']), exist_ok=True)
     open(cfg['out'], 'w', encoding='utf-8').write(page)
+    for line, rules in RULES.get(code, {}).items():
+        for rule, sec in rules.items():
+            if sec not in ids: raise SystemExit(f'{code}: rule {line}#{rule} points to missing section {sec}')
+            gmap[line + '#' + rule] = sec
+    TITLES[code] = {a: re.sub(r'[*_]', '', t) for a, t, subs in toc for a, t in [(a, t)] + subs}
     print(f'{code}: {len(toc)} chapters, {sum(len(t[2]) for t in toc)} sections, {words} words, {len(gmap)} exercise links')
     return gmap
 
 maps = {code: build(code, cfg) for code, cfg in LANGS.items() if glob.glob(cfg['src'] + '/*.txt')}
-open('shared/guide-map.js', 'w').write('/* Generated by tools/build_guide.py: exercise line:topic -> guide section. */\nwindow.GUIDE_MAP = ' + json.dumps(maps, ensure_ascii=False, indent=1) + ';\n')
+open('shared/guide-map.js', 'w').write('/* Generated by tools/build_guide.py: exercise line:topic and line#rule -> guide section, and section titles. */\nwindow.GUIDE_MAP = ' + json.dumps(maps, ensure_ascii=False, indent=1) + ';\nwindow.GUIDE_TITLES = ' + json.dumps(TITLES, ensure_ascii=False) + ';\n')

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dilbilgisi</title>
+<title>Turkish</title>
 <meta name="description" content="Turkish grammar, vocabulary and reading practice with a coach that tracks your level.">
 <meta name="theme-color" content="#f6f6f4">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -28,7 +28,7 @@
 <body>
 <header class="hh"><div class="hw">
   <span class="hm" aria-hidden="true">T</span>
-  <div><h1>Dilbilgisi</h1><p class="hsub">Turkish · Türkçe</p></div>
+  <div><h1>Turkish</h1><p class="hsub">Grammar, words, reading</p></div>
   <button id="sbtn" class="iconbtn" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
   <span class="langsel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><select id="langsel" aria-label="Language" data-ru="../?ru" data-de="../de/" data-tr="./"><option value="ru">Русский</option><option value="de">Deutsch</option><option value="tr" selected>Türkçe</option></select></span>
   <a id="me" href="../profile/" aria-label="Profile and daily goal"></a>
@@ -41,14 +41,16 @@
   <div class="syncbar" id="syncbar" hidden></div>
   <div id="hero"></div>
   <div class="sess" id="sess"></div>
+  <section class="mist" id="mist" hidden aria-label="Mistakes to review"></section>
   <div class="goal" id="goal"></div>
   <h3 class="sh" id="sugh">Also suggested</h3>
   <ul class="nxl" id="sugs"></ul>
 </section>
 
 <section class="tab" id="t-grammar" aria-label="Grammar" hidden>
-  <h2>Grammar <small lang="tr">Dilbilgisi</small></h2>
+  <h2>Grammar</h2>
   <div class="lvpick"><span>My level</span><div class="seg" id="lvrow" role="group" aria-label="My level"></div></div>
+  <p class="lvnote" id="lvnote"></p>
   <a class="guidecard" href="grammar/"><span class="gi" aria-hidden="true">§</span><span><b>Grammar guide</b><span class="s">Every rule explained, with tables and examples</span></span><span class="go">Open →</span></a>
   <div id="gram"></div>
   <h3 class="sh">Whole sentences and tables</h3>
@@ -56,19 +58,20 @@
 </section>
 
 <section class="tab" id="t-words" aria-label="Words" hidden>
-  <h2>Words <small lang="tr">Kelimeler</small></h2>
+  <h2>Words</h2>
+  <section class="wstats" id="wstats" aria-label="Your words"></section>
   <div class="cards" id="words"></div>
 </section>
 
 <section class="tab" id="t-reading" aria-label="Reading" hidden>
-  <h2>Reading, writing, speaking <small lang="tr">Okuma</small></h2>
+  <h2>Reading, writing, speaking</h2>
   <div id="rnext"></div>
   <h3 class="sh">Read, write, speak</h3>
   <div class="cards" id="reading"></div>
 </section>
 
 <section class="tab" id="t-progress" aria-label="Progress" hidden>
-  <h2>Progress <small lang="tr">İlerleme</small></h2>
+  <h2>Progress</h2>
   <div class="panel" id="lvl"></div>
   <div class="nums" id="nums"></div>
   <h3 class="sh">Check and test yourself</h3>
@@ -96,7 +99,7 @@
 </section>
 </main>
 
-<script>window.HUB={"code": "tr", "levelKey": "tr-level", "placedKey": "tr-placed", "vp": "tr-voc-", "read": "tr-", "last": "tr-last", "exams": "tr-exams", "me": "B", "mix": "Günlük", "dict": "Sözlük", "profile": "../profile/", "sw": "../sw.js", "examName": "TYS", "groups": [["basics", "Temel · The basics"], ["nouns", "İsimler · Cases, possession, postpositions"], ["verbs", "Fiiller · Verbs and tenses"], ["adv", "İleri · Linking clauses"]]}</script>
+<script>window.HUB={"code": "tr", "levelKey": "tr-level", "placedKey": "tr-placed", "vp": "tr-voc-", "read": "tr-", "last": "tr-last", "exams": "tr-exams", "me": "B", "mix": "Günlük", "dict": "Sözlük", "profile": "../profile/", "sw": "../sw.js", "examName": "TYS", "groups": [["basics", "The basics"], ["nouns", "Cases, possession, postpositions"], ["verbs", "Verbs and tenses"], ["adv", "Linking clauses"]]}</script>
 <script src="../shared/levels.js"></script>
 <script src="../shared/catalog-tr.js"></script>
 <script src="../shared/coach.js"></script>

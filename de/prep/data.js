@@ -98,5 +98,14 @@ genp|Trotz ___ hat sie die Prüfung bestanden.|She passed the exam despite her i
 genp|Innerhalb ___ war alles geregelt.|Within a few days everything was settled.|wenige Tage|akk;dat;gen|gen|wenige Tage;wenigen Tagen;weniger Tage|weniger Tage|gen_prep|Innerhalb|
 genp|Unterhalb ___ fließt ein Bach.|A stream flows below the castle.|die Burg|akk;dat;gen|gen|die Burg;der Burg;der Burg|der Burg|gen_prep|Unterhalb|
 genp|Infolge ___ fiel der Strom aus.|As a result of the storm the power went out.|das Unwetter|akk;dat;gen|gen|das Unwetter;dem Unwetter;des Unwetters|des Unwetters|gen_prep|Infolge|
+wech|Er hängt das Bild an ___.|He's hanging the picture on the wall.|die Wand|akk;dat|akk|die Wand;der Wand|die Wand|wechsel_akk|hängt|
+wech|Stell die Flaschen in ___!|Put the bottles in the fridge!|der Kühlschrank|akk;dat|akk|den Kühlschrank;dem Kühlschrank|den Kühlschrank|wechsel_akk|Stell|
+wech|Das Flugzeug fliegt über ___.|The plane is flying over the city.|die Stadt|akk;dat|akk|die Stadt;der Stadt|die Stadt|wechsel_akk|fliegt|Movement across: accusative.|B2
+genp|Während ___ darf man nicht telefonieren.|You mustn't phone during the film.|der Film|akk;dat;gen|gen|den Film;dem Film;des Films|des Films|gen_prep|Während|
+genp|Statt ___ hat er mir Blumen geschenkt.|Instead of a card he gave me flowers.|eine Karte|akk;dat;gen|gen|eine Karte;einer Karte;eines Karte|einer Karte|gen_prep|Statt|
+genp|Trotz ___ sind wir spazieren gegangen.|We went for a walk despite the rain.|der Regen|akk;dat;gen|gen|den Regen;dem Regen;des Regens|des Regens|gen_prep|Trotz|
+genp|Wegen ___ müssen wir den Termin verschieben.|Because of the strike we have to postpone the appointment.|der Streik|akk;dat;gen|gen|den Streik;dem Streik;des Streiks|des Streiks|gen_prep|Wegen|
+genp|Während ___ arbeitete sie in einer Bank.|During her studies she worked in a bank.|ihr Studium|akk;dat;gen|gen|ihr Studium;ihrem Studium;ihres Studiums|ihres Studiums|gen_prep|Während|
+genp|Trotz ___ gab er nicht auf.|Despite all the problems he didn't give up.|alle Probleme|akk;dat;gen|gen|alle Probleme;allen Problemen;aller Probleme|aller Probleme|gen_prep|Trotz||C1
 `
 });

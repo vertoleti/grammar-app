@@ -10,17 +10,17 @@
   const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const ORDER = ['A1', 'A2', 'B1', 'B2', 'C1'];
   const NAME = TR
-    ? { A1: 'TYS A1 · Temel', A2: 'TYS A2 · Temel', B1: 'TYS B1 · Orta', B2: 'TYS B2 · Orta', C1: 'TYS C1 · İleri' }
+    ? { A1: 'TYS A1 · Temel', A2: 'TYS A2 · Temel', B1: 'TYS B1 · Orta', B2: 'TYS B2 · Orta', C1: 'TYS C1' }
     : DE
     ? { A1: 'Goethe-Zertifikat A1 (Start Deutsch 1)', A2: 'Goethe-Zertifikat A2', B1: 'Goethe-Zertifikat B1', B2: 'Goethe-Zertifikat B2', C1: 'Goethe-Zertifikat C1' }
-    : { A1: 'ТЭУ · Элементарный уровень', A2: 'ТБУ · Базовый уровень', B1: 'ТРКИ-1 · Первый уровень', B2: 'ТРКИ-2 · Второй уровень', C1: 'ТРКИ-3 · Третий уровень' };
+    : { A1: 'TORFL Elementary (A1)', A2: 'TORFL Basic (A2)', B1: 'TORFL-1 (B1)', B2: 'TORFL-2 (B2)', C1: 'TORFL-3 (C1)' };
   const PASS = DE || TR ? 60 : 66;                      // Goethe: 60 % per module; ТРКИ: 66 % per subtest
   const MIN = { A1: 25, A2: 30, B1: 35, B2: 40, C1: 45 };
   const PARTS = [
-    { k: 'gram', name: TR ? 'Dilbilgisi · Grammar' : DE ? 'Grammatik · Grammar' : 'Грамматика · Grammar', n: 15 },
-    { k: 'voc', name: TR ? 'Kelime · Vocabulary' : DE ? 'Wortschatz · Vocabulary' : 'Лексика · Vocabulary', n: 10 },
-    { k: 'read', name: TR ? 'Okuma · Reading' : DE ? 'Lesen · Reading' : 'Чтение · Reading' },
-    { k: 'listen', name: TR ? 'Dinleme · Listening' : DE ? 'Hören · Listening' : 'Аудирование · Listening', n: 8 }];
+    { k: 'gram', name: TR ? 'Dilbilgisi · Grammar' : DE ? 'Grammatik · Grammar' : 'Grammar', n: 15 },
+    { k: 'voc', name: TR ? 'Kelime · Vocabulary' : DE ? 'Wortschatz · Vocabulary' : 'Vocabulary', n: 10 },
+    { k: 'read', name: TR ? 'Okuma · Reading' : DE ? 'Lesen · Reading' : 'Reading' },
+    { k: 'listen', name: TR ? 'Dinleme · Listening' : DE ? 'Listening' : 'Listening', n: 8 }];
   const HIST = P + 'exams';
   let ex = null, timer = null;
 

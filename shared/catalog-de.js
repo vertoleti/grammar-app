@@ -12,36 +12,36 @@ window.CATALOG = [
   "topics": [
    {
     "k": "praes",
-    "name": "Präsens · Present tense",
+    "name": "Present tense",
     "lv": "A1",
     "count": 22
    },
    {
     "k": "modal",
-    "name": "Modalverben · Modal verbs",
+    "name": "Modal verbs",
     "lv": "A2",
     "count": 19
    },
    {
     "k": "perf",
-    "name": "Perfekt: haben oder sein · Perfect: haben or sein",
+    "name": "Perfect: haben or sein",
     "lv": "A2",
     "count": 20
    },
    {
     "k": "part",
-    "name": "Partizip II · Past participle",
+    "name": "Past participle",
     "lv": "A2",
     "count": 20
    },
    {
     "k": "praet",
-    "name": "Präteritum · Simple past",
+    "name": "Simple past",
     "lv": "B1",
-    "count": 21
+    "count": 31
    }
   ],
-  "total": 102
+  "total": 112
  },
  {
   "id": "de-cases",
@@ -55,30 +55,30 @@ window.CATALOG = [
   "topics": [
    {
     "k": "akk",
-    "name": "Nominativ oder Akkusativ · Subject or object",
+    "name": "Subject or object",
     "lv": "A1",
     "count": 19
    },
    {
     "k": "dat",
-    "name": "Dativ · Dative",
+    "name": "Dative",
     "lv": "A2",
-    "count": 17
+    "count": 19
    },
    {
     "k": "pron",
-    "name": "Pronomen · Pronouns",
+    "name": "Pronouns",
     "lv": "A2",
     "count": 18
    },
    {
     "k": "gen",
-    "name": "Genitiv · Genitive",
+    "name": "Genitive",
     "lv": "B1",
-    "count": 21
+    "count": 26
    }
   ],
-  "total": 75
+  "total": 82
  },
  {
   "id": "de-prep",
@@ -104,18 +104,18 @@ window.CATALOG = [
    },
    {
     "k": "wech",
-    "name": "Wechselpräpositionen · Two-way prepositions",
+    "name": "Two-way prepositions",
     "lv": "B1",
-    "count": 21
+    "count": 24
    },
    {
     "k": "genp",
     "name": "Mit Genitiv · wegen, trotz, während, statt",
     "lv": "B2",
-    "count": 20
+    "count": 26
    }
   ],
-  "total": 75
+  "total": 84
  },
  {
   "id": "de-adj",
@@ -129,30 +129,30 @@ window.CATALOG = [
   "topics": [
    {
     "k": "weak",
-    "name": "Nach der, die, das · After the definite article",
+    "name": "After the definite article",
     "lv": "A2",
     "count": 19
    },
    {
     "k": "mixed",
-    "name": "Nach ein, kein, mein · After ein-words",
+    "name": "After ein-words",
     "lv": "B1",
-    "count": 19
+    "count": 23
    },
    {
     "k": "strong",
-    "name": "Ohne Artikel · No article",
+    "name": "No article",
     "lv": "B1",
-    "count": 19
+    "count": 23
    },
    {
     "k": "quant",
-    "name": "Nach viele, alle, etwas · After quantifiers",
+    "name": "After quantifiers",
     "lv": "B2",
-    "count": 20
+    "count": 24
    }
   ],
-  "total": 77
+  "total": 89
  },
  {
   "id": "de-conn",
@@ -166,30 +166,30 @@ window.CATALOG = [
   "topics": [
    {
     "k": "cause",
-    "name": "Grund und Folge · Cause and result",
+    "name": "Cause and result",
     "lv": "A2",
-    "count": 20
+    "count": 23
    },
    {
     "k": "contrast",
-    "name": "Gegensatz · Contrast",
+    "name": "Contrast",
     "lv": "B1",
-    "count": 20
+    "count": 24
    },
    {
     "k": "time",
-    "name": "Zeit · Time",
+    "name": "Time",
     "lv": "B1",
-    "count": 19
+    "count": 23
    },
    {
     "k": "purpose",
-    "name": "Zweck, dass, ob · Purpose and reported questions",
+    "name": "Purpose and reported questions",
     "lv": "B1",
-    "count": 22
+    "count": 26
    }
   ],
-  "total": 81
+  "total": 96
  },
  {
   "id": "de-konj",
@@ -203,24 +203,24 @@ window.CATALOG = [
   "topics": [
    {
     "k": "k2",
-    "name": "Konjunktiv II · Would, could, if",
+    "name": "Would, could, if",
     "lv": "B1",
-    "count": 22
+    "count": 33
    },
    {
     "k": "pas",
-    "name": "Passiv · Passive",
+    "name": "Passive",
     "lv": "B1",
-    "count": 23
+    "count": 30
    },
    {
     "k": "k2p",
-    "name": "Konjunktiv II der Vergangenheit · Would have",
+    "name": "Would have",
     "lv": "B2",
-    "count": 22
+    "count": 28
    }
   ],
-  "total": 67
+  "total": 91
  },
  {
   "id": "de-adv",
@@ -234,36 +234,36 @@ window.CATALOG = [
   "topics": [
    {
     "k": "vp",
-    "name": "Verben mit Präposition · Verbs with prepositions",
+    "name": "Verbs with prepositions",
     "lv": "B2",
-    "count": 25
+    "count": 31
    },
    {
     "k": "nd",
-    "name": "n-Deklination · Weak masculine nouns",
+    "name": "Weak masculine nouns",
     "lv": "B2",
-    "count": 24
+    "count": 29
    },
    {
     "k": "gf",
-    "name": "Formelle Präpositionen · Formal prepositions",
+    "name": "Formal prepositions",
     "lv": "C1",
-    "count": 24
+    "count": 30
    },
    {
     "k": "k1",
-    "name": "Konjunktiv I · Reported speech",
+    "name": "Reported speech",
     "lv": "C1",
-    "count": 24
+    "count": 30
    },
    {
     "k": "pa",
-    "name": "Partizipialattribute · Participles as adjectives",
+    "name": "Participles as adjectives",
     "lv": "C1",
-    "count": 23
+    "count": 27
    }
   ],
-  "total": 120
+  "total": 147
  },
  {
   "id": "de-sent",
@@ -278,19 +278,19 @@ window.CATALOG = [
   "modes": [
    {
     "k": "tr",
-    "name": "Übersetzen · Translate"
+    "name": "Translate"
    },
    {
     "k": "order",
-    "name": "Satzbau · Word order"
+    "name": "Word order"
    },
    {
     "k": "dict",
-    "name": "Diktat · Dictation"
+    "name": "Dictation"
    },
    {
     "k": "err",
-    "name": "Fehler finden · Find the mistake"
+    "name": "Find the mistake"
    }
   ],
   "total": 104,
@@ -316,19 +316,19 @@ window.CATALOG = [
   "modes": [
    {
     "k": "praes",
-    "name": "Präsens · Present tense"
+    "name": "Present tense"
    },
    {
     "k": "praet",
-    "name": "Präteritum & Perfekt · Past tenses"
+    "name": "Past tenses"
    },
    {
     "k": "art",
-    "name": "Artikel & Adjektive · Articles and adjectives"
+    "name": "Articles and adjectives"
    },
    {
     "k": "pron",
-    "name": "Pronomen · Pronouns"
+    "name": "Pronouns"
    }
   ],
   "total": 48,

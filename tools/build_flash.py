@@ -2,27 +2,27 @@
 Behaviour: shared/flash.js. Styles: shared/flash.css. Run: python3 tools/build_flash.py"""
 import json
 
-RU_THEMES = {'basic': 'Основное · Basics', 'people': 'Люди · People', 'feelings': 'Чувства · Feelings', 'health': 'Здоровье · Health',
-  'society': 'Общество · Society', 'communication': 'Общение · Communication', 'abstract': 'Понятия · Ideas', 'home': 'Дом · Home',
-  'city': 'Город · City', 'travel': 'Путешествия · Travel', 'shopping': 'Покупки · Shopping', 'food': 'Еда · Food', 'work': 'Работа · Work',
-  'study': 'Учёба · Study', 'time': 'Время · Time', 'qualities': 'Качества · Qualities', 'linking': 'Связки · Linking words',
-  'nature': 'Природа · Nature', 'economy': 'Экономика · Economy', 'general': 'Общее · General', 'imported': 'Мои · Mine'}
-DE_THEMES = {'basic': 'Grundlagen · Basics', 'people': 'Menschen · People', 'feelings': 'Gefühle · Feelings', 'health': 'Gesundheit · Health', 'society': 'Gesellschaft · Society',
-  'communication': 'Kommunikation · Communication', 'abstract': 'Begriffe · Ideas', 'home': 'Wohnen · Home', 'city': 'Stadt · City', 'travel': 'Reisen · Travel',
-  'shopping': 'Einkaufen · Shopping', 'food': 'Essen · Food', 'work': 'Arbeit · Work', 'study': 'Lernen · Study', 'time': 'Zeit · Time', 'qualities': 'Eigenschaften · Qualities',
-  'linking': 'Verbindungswörter · Linking words', 'nature': 'Natur · Nature', 'economy': 'Wirtschaft · Economy', 'transport': 'Verkehr · Transport', 'weather': 'Wetter · Weather',
-  'leisure': 'Freizeit · Leisure', 'environment': 'Umwelt · Environment', 'media': 'Medien · Media', 'science': 'Wissenschaft · Science', 'general': 'Allgemein · General', 'imported': 'Meine · Mine'}
+RU_THEMES = {'basic': 'Basics', 'people': 'People', 'feelings': 'Feelings', 'health': 'Health',
+  'society': 'Society', 'communication': 'Communication', 'abstract': 'Ideas', 'home': 'Home',
+  'city': 'City', 'travel': 'Travel', 'shopping': 'Shopping', 'food': 'Food', 'work': 'Work',
+  'study': 'Study', 'time': 'Time', 'qualities': 'Qualities', 'linking': 'Linking words',
+  'nature': 'Nature', 'economy': 'Economy', 'general': 'General', 'imported': 'Mine'}
+DE_THEMES = {'basic': 'Basics', 'people': 'People', 'feelings': 'Feelings', 'health': 'Health', 'society': 'Society',
+  'communication': 'Communication', 'abstract': 'Ideas', 'home': 'Home', 'city': 'City', 'travel': 'Travel',
+  'shopping': 'Shopping', 'food': 'Food', 'work': 'Work', 'study': 'Study', 'time': 'Time', 'qualities': 'Qualities',
+  'linking': 'Linking words', 'nature': 'Nature', 'economy': 'Economy', 'transport': 'Transport', 'weather': 'Weather',
+  'leisure': 'Leisure', 'environment': 'Environment', 'media': 'Media', 'science': 'Science', 'general': 'General', 'imported': 'Mine'}
 
-TR_THEMES = {'home': 'Ev · Home', 'family': 'Aile · Family', 'people': 'İnsanlar · People', 'food': 'Yemek · Food', 'time': 'Zaman · Time', 'city': 'Şehir · City',
-  'travel': 'Yolculuk · Travel', 'nature': 'Doğa · Nature', 'body': 'Vücut · Body', 'health': 'Sağlık · Health', 'work': 'İş · Work', 'school': 'Okul · Study',
-  'things': 'Eşyalar · Things', 'shopping': 'Alışveriş · Shopping', 'free-time': 'Boş zaman · Free time', 'world': 'Dünya · World', 'verbs': 'Fiiller · Verbs',
-  'adjectives': 'Sıfatlar · Adjectives', 'feelings': 'Duygular · Feelings', 'colours': 'Renkler · Colours', 'numbers': 'Sayılar · Numbers', 'questions': 'Sorular · Questions',
-  'pronouns': 'Zamirler · Pronouns', 'place': 'Yer · Place', 'basics': 'Temel · Basics', 'imported': 'Benim · Mine'}
+TR_THEMES = {'home': 'Home', 'family': 'Family', 'people': 'People', 'food': 'Food', 'time': 'Time', 'city': 'City',
+  'travel': 'Travel', 'nature': 'Nature', 'body': 'Body', 'health': 'Health', 'work': 'Work', 'school': 'Study',
+  'things': 'Things', 'shopping': 'Shopping', 'free-time': 'Free time', 'world': 'World', 'verbs': 'Verbs',
+  'adjectives': 'Adjectives', 'feelings': 'Feelings', 'colours': 'Colours', 'numbers': 'Numbers', 'questions': 'Questions',
+  'pronouns': 'Pronouns', 'place': 'Place', 'basics': 'Basics', 'imported': 'Mine'}
 
 PAGES = [
-  dict(path='vocabulary/index.html', R='../', head='', title='Карточки', cfg=dict(decks=['decks/ru-core.tsv', 'decks/ru-levels.tsv'], forms='decks/ru-forms.json', prefix='voc-', lang='ru', tts='ru-RU', name='Карточки · Flashcards', home='../', themes=RU_THEMES)),
-  dict(path='de/vocabulary/index.html', R='../../', head="<script>window.GR_LANG='de'</script>\n", title='Karteikarten', cfg=dict(decks=['decks/de-core.tsv'], forms='decks/de-forms.json', prefix='de-voc-', lang='de', tts='de-DE', name='Karteikarten · Flashcards', home='../', themes=DE_THEMES)),
-  dict(path='tr/vocabulary/index.html', R='../../', head="<script>window.GR_LANG='tr'</script>\n", title='Kelime kartları', cfg=dict(decks=['decks/tr-core.tsv'], forms='decks/tr-forms.json', prefix='tr-voc-', lang='tr', tts='tr-TR', name='Kelime kartları · Flashcards', home='../', themes=TR_THEMES)),
+  dict(path='vocabulary/index.html', R='../', head='', title='Flashcards', cfg=dict(decks=['decks/ru-core.tsv', 'decks/ru-levels.tsv'], forms='decks/ru-forms.json', prefix='voc-', lang='ru', tts='ru-RU', name='Flashcards', home='../', themes=RU_THEMES)),
+  dict(path='de/vocabulary/index.html', R='../../', head="<script>window.GR_LANG='de'</script>\n", title='Flashcards', cfg=dict(decks=['decks/de-core.tsv'], forms='decks/de-forms.json', prefix='de-voc-', lang='de', tts='de-DE', name='Flashcards', home='../', themes=DE_THEMES)),
+  dict(path='tr/vocabulary/index.html', R='../../', head="<script>window.GR_LANG='tr'</script>\n", title='Flashcards', cfg=dict(decks=['decks/tr-core.tsv'], forms='decks/tr-forms.json', prefix='tr-voc-', lang='tr', tts='tr-TR', name='Flashcards', home='../', themes=TR_THEMES)),
 ]
 
 for P in PAGES:

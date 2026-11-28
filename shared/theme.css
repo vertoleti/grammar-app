@@ -225,3 +225,21 @@ html::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .sessnext p{margin:0;font-size:14px;color:var(--ink)}.sessnext p b{color:var(--ok)}
 .sessgo{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;background:var(--ink);color:var(--surface)!important;font:600 16px Inter,sans-serif;text-decoration:none}
 .sesshome{text-align:center;font-size:14px;color:var(--mute)!important}
+/* Answer feedback: what you answered next to what is right */
+.fb .cmp{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0 0;font-size:16px;align-items:baseline}
+.fb .cmp dt{color:var(--mute);font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.fb .cmp dd{margin:0;font-weight:650}
+.fb .cmp dd.yours{color:var(--bad);text-decoration:line-through;text-decoration-thickness:1.5px}
+.fb .cmp dd.right{color:var(--ok)}
+.fb .kind{font-weight:500;font-size:13px;color:var(--mute);text-decoration:none;display:inline-block;margin-left:4px}
+.fb .cmp dd.yours .kind{text-decoration:none}
+.fb .why b{font-weight:650}
+.fb .links{align-items:center}
+.fb .links button{color:var(--ink)!important;font-weight:600;text-decoration:none!important;border:1px solid var(--line)!important;border-radius:999px!important;padding:6px 14px!important}
+/* Repeats of earlier mistakes, made visible */
+.repbadge{display:inline-block;font-size:12px;font-weight:650;color:var(--bad);background:var(--badbg);border-radius:999px;padding:2px 8px;margin-right:6px}
+.coachline.rep{border-left:3px solid var(--bad)}
+.gtag{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 8px;background:var(--sunk);color:var(--mute)}
+.gtag.new{background:var(--sunk);color:var(--ink)}
+.gtag.rep{background:var(--badbg);color:var(--bad)}
+.gtag.ok{background:var(--okbg);color:var(--ok)}

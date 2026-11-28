@@ -7,13 +7,13 @@ def shell(path, lang, title, en, num, color, body, scripts, sub='', score=True):
     R = '../' * depth
     de = lang == 'de'
     head_lang = f"<script>window.GR_LANG='{lang}'</script>\n" if lang != 'ru' else ''
-    home = {'de': '← Alle Übungen · All exercises', 'tr': '← Tüm alıştırmalar · All exercises'}.get(lang, '← All exercises')
+    home = '← All exercises'
     page = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{title}</title>
+<title>{en}</title>
 <meta name="description" content="{en}">
 <meta name="theme-color" content="#f6f6f4">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -40,7 +40,7 @@ def shell(path, lang, title, en, num, color, body, scripts, sub='', score=True):
 <header class="top band">
   <div class="wrap">
     <div class="head">
-      <div class="brand"><a class="m" href="../" aria-label="All exercises">{num}</a><div><p class="home"><a href="../">{home}</a> · <a href="../grammar/">{({'de': 'Grammatik · Guide', 'tr': 'Dilbilgisi · Guide'}).get(lang, 'Grammar guide')}</a></p><h1>{title}</h1><p class="sub">{en}{(' · ' + sub) if sub else ''}</p></div></div>
+      <div class="brand"><a class="m" href="../" aria-label="All exercises">{num}</a><div><p class="home"><a href="../">{home}</a> · <a href="../grammar/">Grammar guide</a></p><h1>{en}</h1><p class="sub">{sub}</p></div></div>
       {'<div class="score" id="score"></div>' if score else ''}
     </div>
     {'<div class="track" id="track" aria-hidden="true"></div>' if score else ''}

@@ -15,14 +15,8 @@ SWAP = [
   ('"../shared/', '"../../shared/'), ('"../icons/', '"../../icons/'), ('"../manifest.webmanifest"', '"../../manifest.webmanifest"'),
   ('<script src="../../shared/lang.js"></script>\n', ''),
   ('<script src="../../shared/progress.js"></script>\n', '<script src="../../shared/progress.js"></script>\n' + HEAD),
-  ('<h3>Level · Уровень</h3>', '<h3>Level · Seviye</h3>'), ('<h3>Topic · Тема</h3>', '<h3>Topic · Konu</h3>'),
-  ('<h3>Answer by · Как отвечать</h3>', '<h3>Answer by · Cevap</h3>'), ('<h3>Steps · Шаги</h3>', '<h3>Steps · Adımlar</h3>'),
-  ('<h3>Questions per round · Вопросов в раунде</h3>', '<h3>Questions per round · Tur başına soru</h3>'),
-  ('<a href="../#progress">Back it up or sync it between devices · Сохранить прогресс</a>', '<a href="../../profile/">Sign in to keep it on every device · Profil</a>'),
   (' Tap any Russian word to look it up.', ' Tap any Turkish word to look it up.'),
-  ('Quick reference <a href="../grammar/">Full grammar guide →</a>', 'Özet · Quick reference <a href="../grammar/">Dilbilgisi · Full guide →</a>'),
-  ('<p class="home"><a href="../">← All exercises</a> · <a href="../grammar/">Grammar guide</a></p>', '<p class="home"><a href="../">← Tüm alıştırmalar · All exercises</a> · <a href="../grammar/">Dilbilgisi · Guide</a></p>'),
-  ('<h3>Translation · Перевод</h3>', '<h3>Translation · Çeviri</h3>'),
+  ('href="../profile/"', 'href="../../profile/"'),
 ]
 
 
@@ -126,17 +120,17 @@ def practice(slug, appdir, v, aside, keys):
     open(f'tr/{slug}/index.html', 'w').write(h)
 
 
-LV = '<section class="grp" data-all="All levels" data-fmt="Level {v}"><h3>Level · Seviye</h3><div class="seg segctl" id="lvls" role="group" aria-label="Level"></div></section>'
-NOTE = '<p class="note">Progress is saved in this browser. <a href="../../profile/">Sign in to keep it on every device · Profil</a></p>'
+LV = '<section class="grp" data-all="All levels" data-fmt="Level {v}"><h3>Level</h3><div class="seg segctl" id="lvls" role="group" aria-label="Level"></div></section>'
+NOTE = '<p class="note">Progress is saved in this browser. <a href="../../profile/">Sign in to keep it on every device</a></p>'
 practice('cumleler', 'sentences', dict(num='8', color='#3949ab', title='Cümleler', en='Sentences', sub='translate, order, dictation, mistakes', desc='Whole-sentence Turkish practice: translate, put words in order, write what you hear, find the mistake.',
   cheat=C2('<h3>How answers are checked</h3><p>Translations are checked word by word. Turkish word order is flexible as long as the verb comes last, so other orders of the same words count too, and you can leave out ben, sen and so on. Capital letters don’t matter, and a one-letter slip in a long word counts as right. You can type c, s, g for ç, ş, ğ. If your translation is right but different from ours, tap <b>My answer was right too</b>.</p>',
    '<h3>Finding mistakes</h3><p>Every sentence has exactly one mistake: usually vowel harmony (evda for evde), a missing or wrong case ending, a wrong personal ending, or a softened consonant (kitapı for kitabı). Check the endings against the last vowel of the word first.</p>')),
-  LV + '<section class="grp" data-all="Recommended"><h3>Exercise · Alıştırma</h3><div class="seg list" id="topics" role="group" aria-label="Exercise"></div></section><section class="grp" data-fmt="{v} per round"><h3>Questions per round · Tur başına soru</h3><div class="seg segctl" id="sizes" role="group" aria-label="Questions per round"></div></section>' + NOTE,
+  LV + '<section class="grp" data-all="Recommended"><h3>Exercise</h3><div class="seg list" id="topics" role="group" aria-label="Exercise"></div></section><section class="grp" data-fmt="{v} per round"><h3>Questions per round</h3><div class="seg segctl" id="sizes" role="group" aria-label="Questions per round"></div></section>' + NOTE,
   'Keyboard: <kbd>Enter</kbd> to check and for the next station')
 practice('tablolar', 'tables', dict(num='9', color='#5d7a00', title='Tablolar', en='Tables', sub='conjugation and endings', desc='Fill in Turkish tables: verb tenses, case endings, possessives and pronouns.',
   cheat=C2('<h3>Verbs</h3><p>Personal endings after -iyor, -ecek and the aorist: -um, -sun, –, -uz, -sunuz, -lar (with harmony). After the past -di: -m, -n, –, -k, -nız, -lar. The k of -ecek becomes ğ before a vowel: geleceğim.</p>',
    '<h3>Nouns</h3><p>Every ending follows the last vowel: a-type (a/e) or i-type (ı/i/u/ü). After a vowel a buffer letter comes in: y for cases (arabaya), s for -ı (arabası), n for the genitive (arabanın) and for cases after -ı (arabasında).</p>')),
-  LV + '<section class="grp" data-all="Recommended"><h3>Table · Tablo</h3><div class="seg list" id="topics" role="group" aria-label="Table"></div></section><section class="grp" data-fmt="{v}"><h3>Gaps · Boşluklar</h3><div class="seg segctl" id="gaps" role="group" aria-label="Gaps"></div></section><section class="grp" data-fmt="{v} per round"><h3>Tables per round · Tur başına tablo</h3><div class="seg segctl" id="sizes" role="group" aria-label="Tables per round"></div></section>' + NOTE,
+  LV + '<section class="grp" data-all="Recommended"><h3>Table</h3><div class="seg list" id="topics" role="group" aria-label="Table"></div></section><section class="grp" data-fmt="{v}"><h3>Gaps</h3><div class="seg segctl" id="gaps" role="group" aria-label="Gaps"></div></section><section class="grp" data-fmt="{v} per round"><h3>Tables per round</h3><div class="seg segctl" id="sizes" role="group" aria-label="Tables per round"></div></section>' + NOTE,
   '<kbd>Enter</kbd> moves to the next gap, then checks the table')
 
 # ---------- tables data ----------

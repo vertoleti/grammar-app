@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{var gl=JSON.parse(localStorage.getItem('gr-lang')||'"ru"');if((gl==='de'||gl==='tr')&&!/[?&]ru\b/.test(location.search))location.replace(gl+'/'+location.hash)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Грамматика</title>
+<title>Russian</title>
 <meta name="description" content="Russian grammar, vocabulary and reading practice with a coach that tracks your level.">
 <meta name="theme-color" content="#f6f6f4">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -28,7 +28,7 @@
 <body>
 <header class="hh"><div class="hw">
   <span class="hm" aria-hidden="true">Р</span>
-  <div><h1>Грамматика</h1><p class="hsub">Russian · Русский</p></div>
+  <div><h1>Russian</h1><p class="hsub">Grammar, words, reading</p></div>
   <button id="sbtn" class="iconbtn" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
   <span class="langsel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg><select id="langsel" aria-label="Language" data-ru="./?ru" data-de="de/" data-tr="tr/"><option value="ru" selected>Русский</option><option value="de">Deutsch</option><option value="tr">Türkçe</option></select></span>
   <a id="me" href="profile/" aria-label="Profile and daily goal"></a>
@@ -41,14 +41,16 @@
   <div class="syncbar" id="syncbar" hidden></div>
   <div id="hero"></div>
   <div class="sess" id="sess"></div>
+  <section class="mist" id="mist" hidden aria-label="Mistakes to review"></section>
   <div class="goal" id="goal"></div>
   <h3 class="sh" id="sugh">Also suggested</h3>
   <ul class="nxl" id="sugs"></ul>
 </section>
 
 <section class="tab" id="t-grammar" aria-label="Grammar" hidden>
-  <h2>Grammar <small lang="ru">Грамматика</small></h2>
+  <h2>Grammar</h2>
   <div class="lvpick"><span>My level</span><div class="seg" id="lvrow" role="group" aria-label="My level"></div></div>
+  <p class="lvnote" id="lvnote"></p>
   <a class="guidecard" href="grammar/"><span class="gi" aria-hidden="true">§</span><span><b>Grammar guide</b><span class="s">Every rule explained, with tables and examples</span></span><span class="go">Open →</span></a>
   <div id="gram"></div>
   <h3 class="sh">Whole sentences and tables</h3>
@@ -56,19 +58,20 @@
 </section>
 
 <section class="tab" id="t-words" aria-label="Words" hidden>
-  <h2>Words <small lang="ru">Слова</small></h2>
+  <h2>Words</h2>
+  <section class="wstats" id="wstats" aria-label="Your words"></section>
   <div class="cards" id="words"></div>
 </section>
 
 <section class="tab" id="t-reading" aria-label="Reading" hidden>
-  <h2>Reading, writing, speaking <small lang="ru">Чтение</small></h2>
+  <h2>Reading, writing, speaking</h2>
   <div id="rnext"></div>
   <h3 class="sh">Read, write, speak</h3>
   <div class="cards" id="reading"></div>
 </section>
 
 <section class="tab" id="t-progress" aria-label="Progress" hidden>
-  <h2>Progress <small lang="ru">Прогресс</small></h2>
+  <h2>Progress</h2>
   <div class="panel" id="lvl"></div>
   <div class="nums" id="nums"></div>
   <h3 class="sh">Check and test yourself</h3>
@@ -96,7 +99,7 @@
 </section>
 </main>
 
-<script>window.HUB={"code": "ru", "levelKey": "gr-level", "placedKey": "gr-placed", "vp": "voc-", "read": "gr-", "last": "gr-last", "exams": "gr-exams", "me": "Я", "mix": "Ежедневно", "dict": "Словарь", "profile": "profile/", "sw": "sw.js", "examName": "ТРКИ", "groups": [["verbs", "Глаголы · Verbs"], ["nouns", "Существительные · Nouns and prepositions"], ["adj", "Прилагательные · Adjectives"], ["adv", "Продвинутый · Advanced"]]}</script>
+<script>window.HUB={"code": "ru", "levelKey": "gr-level", "placedKey": "gr-placed", "vp": "voc-", "read": "gr-", "last": "gr-last", "exams": "gr-exams", "me": "Я", "mix": "Ежедневно", "dict": "Словарь", "profile": "profile/", "sw": "sw.js", "examName": "ТРКИ", "groups": [["verbs", "Verbs"], ["nouns", "Nouns and prepositions"], ["adj", "Adjectives"], ["adv", "Advanced"]]}</script>
 <script src="shared/levels.js"></script>
 <script src="shared/catalog.js"></script>
 <script src="shared/coach.js"></script>

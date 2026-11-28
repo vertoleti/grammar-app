@@ -23,11 +23,13 @@
 
   const box = LS.get('de-genus-box', {});
   let st = { level: LS.get('de-genus-level', 'all'), set: [], i: 0, res: [], picked: null };
-  const pool = () => N.filter(x => st.level === 'all' || x.lv === st.level);
+  const REP = () => location.hash === '#repeat';
+  const pool = () => REP() ? N.filter(x => box[x.w] === 0) : N.filter(x => st.level === 'all' || x.lv === st.level);
   function newRound() {
-    const p = pool(), w = p.map(x => ({ x, w: [8, 5, 3, 2, 1, 0.5][Math.min(5, box[x.w] || 0)] * (box[x.w] === undefined ? 1.2 : 1) }));
+    let p = pool(); if (REP() && !p.length) { history.replaceState(null, '', location.pathname); p = pool(); }
+    const w = p.map(x => ({ x, w: [8, 5, 3, 2, 1, 0.5][Math.min(5, box[x.w] || 0)] * (box[x.w] === undefined ? 1.2 : 1) }));
     const out = []; while (out.length < 20 && w.length) { const tot = w.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot, i = 0; while (i < w.length - 1 && (r -= w[i].w) > 0) i++; out.push(w[i].x); w.splice(i, 1); }
-    st.set = out; st.i = 0; st.res = []; st.picked = null; render();
+    st.set = out; st.i = 0; st.res = []; st.picked = null; st.boxAt = out.map(x => box[x.w]); render();
   }
   function answer(g) {
     const x = st.set[st.i]; if (!x || st.picked) return;
@@ -36,6 +38,10 @@
     if (C) C.record(ID, 'genus', ok, x.w);
     render();
     if (ok) setTimeout(() => { if (st.picked && st.set[st.i] === x) next(); }, 650);
+  }
+  function roundLine() {
+    const b = st.boxAt, rep = b.filter(v => v === 0).length, nw = b.filter(v => v === undefined).length;
+    return `<p class="coachline rep">This round: ${rep ? `<b>${rep} you got wrong before</b> · ` : ''}${nw} new · ${b.length - rep - nw} to practise. Nouns you get wrong come back about 8 times as often as nouns you know, until you get them right 3 times in a row.</p>`;
   }
   function next() { st.i++; st.picked = null; render(); }
 
@@ -47,12 +53,13 @@
     const card = $('card');
     if (st.i >= n) {
       const miss = st.set.filter((x, i) => !st.res[i]);
-      card.innerHTML = `<p class="meta"><span>Round complete</span></p><p class="big">${ok}/${n}</p>${miss.length ? `<h3 class="rh">To remember</h3><ul class="glist">${miss.map(x => `<li><b>${ART[x.g]} ${x.w}</b> <span>${x.en}</span></li>`).join('')}</ul>` : '<p>Every article right.</p>'}<div class="row" style="margin-top:16px"><button class="btn go" data-act="new">New round</button><a class="btn" href="../">All exercises</a></div>`;
+      card.innerHTML = `<p class="meta"><span>Round complete</span></p><p class="big">${ok}/${n}</p><p class="note">${N.filter(x => box[x.w] === 0).length} nouns to repeat · ${N.filter(x => (box[x.w] || 0) >= 3).length} known · ${N.filter(x => box[x.w] === undefined).length} not seen yet, of ${N.length}</p>${miss.length ? `<h3 class="rh">To remember</h3><ul class="glist">${miss.map(x => `<li><b>${ART[x.g]} ${x.w}</b> <span>${x.en}</span></li>`).join('')}</ul>` : '<p>Every article right.</p>'}<div class="row" style="margin-top:16px"><button class="btn go" data-act="new">New round</button>${N.filter(x => box[x.w] === 0).length ? `<a class="btn" href="#repeat">Repeat my mistakes (${N.filter(x => box[x.w] === 0).length})</a>` : ''}<a class="btn" href="../">All exercises</a></div>`;
       return;
     }
-    const x = st.set[st.i], r = st.res[st.i], rule = ruleFor(x);
+    const x = st.set[st.i], r = st.res[st.i], rule = ruleFor(x), b0 = st.boxAt[st.i];
+    const tag = b0 === undefined ? '<span class="gtag new">New</span>' : b0 === 0 ? '<span class="gtag rep">↻ Wrong last time</span>' : b0 >= 3 ? `<span class="gtag ok">Known · ${b0} right in a row</span>` : `<span class="gtag">Practising · ${b0} right in a row</span>`;
     const btn = g => { let c = ''; if (st.picked) { if (g === x.g) c = 'ok'; else if (g === st.picked) c = 'bad'; } return `<button class="art ${c}" data-g="${g}" ${st.picked ? 'aria-disabled="true"' : ''}>${ART[g]}</button>`; };
-    card.innerHTML = `<div class="meta"><span>${st.picked ? x.lv : ''}</span><span>${st.i + 1} / ${n}</span></div>
+    card.innerHTML = `${st.i === 0 && !st.picked ? roundLine() : ''}<div class="meta"><span>${tag}</span><span>${st.i + 1} / ${n}</span></div>
 <p class="gnoun" lang="de">${x.w}</p><p class="en">${x.en}</p>
 <div class="arts">${btn('m')}${btn('f')}${btn('n')}</div>
 ${st.picked ? `<div class="fb"><p class="verdict ${r ? 'ok' : 'bad'}">${r ? '✓' : '✗'} <b>${ART[x.g]} ${x.w}</b>${x.pl !== '–' ? ` · die ${x.pl}` : ''}</p>${!r ? `<p class="why">${rule && rule.hit ? rule.t : rule ? `No reliable rule: ${rule.t.replace(/\.$/, '')}, yet this one is ${ART[x.g]}. Learn it with its article.` : 'No ending rule for this one: learn it with its article.'}</p>` : ''}${!r ? `<div class="dock"><span>${st.i + 1} / ${n}</span><button class="btn go" id="next" data-act="next">Next</button></div>` : ''}</div>` : ''}`;
@@ -69,6 +76,7 @@ ${st.picked ? `<div class="fb"><p class="verdict ${r ? 'ok' : 'bad'}">${r ? '✓
     if (k && !st.picked) answer(k); else if (e.key === 'Enter' && st.picked) next();
   });
   $('lvls').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.level = b.dataset.l; LS.set('de-genus-level', st.level); newRound(); });
+  addEventListener('hashchange', () => newRound());
   window.__gr = { noun: () => st.set[st.i] };   // used by the automated tests
   newRound();
 })();

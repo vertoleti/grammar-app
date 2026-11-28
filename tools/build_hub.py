@@ -12,30 +12,30 @@ ICON = {
 TABS = [('today', 'Today'), ('grammar', 'Grammar'), ('words', 'Words'), ('reading', 'Reading'), ('progress', 'Progress')]
 
 LANGS = {
-  'ru': dict(path='index.html', R='', title='Грамматика', mark='Р', sub='Russian · Русский', color='#c8102e',
+  'ru': dict(path='index.html', R='', title='Russian', mark='Р', sub='Grammar, words, reading', color='#c8102e',
              catalog='catalog.js', texts='reading/texts.js',
              cur=('./?ru', 'ru'), other=('de/', 'de'),
              head='', redirect='<script>try{var gl=JSON.parse(localStorage.getItem(\'gr-lang\')||\'"ru"\');if((gl===\'de\'||gl===\'tr\')&&!/[?&]ru\\b/.test(location.search))location.replace(gl+\'/\'+location.hash)}catch(e){}</script>\n',
              h=dict(today='Сегодня', grammar='Грамматика', words='Слова', reading='Чтение', progress='Прогресс'),
              cfg=dict(code='ru', levelKey='gr-level', placedKey='gr-placed', vp='voc-', read='gr-', last='gr-last', exams='gr-exams', me='Я',
                       mix='Ежедневно', dict='Словарь', profile='profile/', sw='sw.js', examName='ТРКИ',
-                      groups=[['verbs', 'Глаголы · Verbs'], ['nouns', 'Существительные · Nouns and prepositions'], ['adj', 'Прилагательные · Adjectives'], ['adv', 'Продвинутый · Advanced']])),
-  'de': dict(path='de/index.html', R='../', title='Grammatik', mark='D', sub='German · Deutsch', color='#1f2937',
+                      groups=[['verbs', 'Verbs'], ['nouns', 'Nouns and prepositions'], ['adj', 'Adjectives'], ['adv', 'Advanced']])),
+  'de': dict(path='de/index.html', R='../', title='German', mark='D', sub='Grammar, words, reading', color='#1f2937',
              catalog='catalog-de.js', texts='reading/texts.js',
              cur=('./', 'de'), other=('../?ru', 'ru'),
              head="<script>window.GR_LANG='de'</script>\n", redirect='',
              h=dict(today='Heute', grammar='Grammatik', words='Wörter', reading='Lesen', progress='Fortschritt'),
              cfg=dict(code='de', levelKey='de-level', placedKey='de-placed', vp='de-voc-', read='de-', last='de-last', exams='de-exams', me='I',
                       mix='Täglich', dict='Wörterbuch', profile='../profile/', sw='../sw.js', examName='Goethe',
-                      groups=[['verbs', 'Verben · Verbs'], ['nouns', 'Nomen · Nouns and prepositions'], ['adj', 'Adjektive · Adjectives'], ['syntax', 'Satzbau · Sentence structure'], ['adv', 'Fortgeschritten · Advanced']])),
-  'tr': dict(path='tr/index.html', R='../', title='Dilbilgisi', mark='T', sub='Turkish · Türkçe', color='#b4232a',
+                      groups=[['verbs', 'Verbs'], ['nouns', 'Nouns and prepositions'], ['adj', 'Adjectives'], ['syntax', 'Sentence structure'], ['adv', 'Advanced']])),
+  'tr': dict(path='tr/index.html', R='../', title='Turkish', mark='T', sub='Grammar, words, reading', color='#b4232a',
              catalog='catalog-tr.js', texts='reading/texts.js',
              cur=('./', 'tr'), other=('../?ru', 'ru'),
              head="<script>window.GR_LANG='tr'</script>\n", redirect='',
              h=dict(today='Bugün', grammar='Dilbilgisi', words='Kelimeler', reading='Okuma', progress='İlerleme'),
              cfg=dict(code='tr', levelKey='tr-level', placedKey='tr-placed', vp='tr-voc-', read='tr-', last='tr-last', exams='tr-exams', me='B',
                       mix='Günlük', dict='Sözlük', profile='../profile/', sw='../sw.js', examName='TYS',
-                      groups=[['basics', 'Temel · The basics'], ['nouns', 'İsimler · Cases, possession, postpositions'], ['verbs', 'Fiiller · Verbs and tenses'], ['adv', 'İleri · Linking clauses']])),
+                      groups=[['basics', 'The basics'], ['nouns', 'Cases, possession, postpositions'], ['verbs', 'Verbs and tenses'], ['adv', 'Linking clauses']])),
 }
 
 
@@ -55,7 +55,7 @@ def page(L):
 <meta charset="utf-8">
 {L['redirect']}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{L['title']}</title>
-<meta name="description" content="{L['sub'].split(' · ')[0]} grammar, vocabulary and reading practice with a coach that tracks your level.">
+<meta name="description" content="{L['title']} grammar, vocabulary and reading practice with a coach that tracks your level.">
 <meta name="theme-color" content="#f6f6f4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -91,14 +91,16 @@ def page(L):
   <div class="syncbar" id="syncbar" hidden></div>
   <div id="hero"></div>
   <div class="sess" id="sess"></div>
+  <section class="mist" id="mist" hidden aria-label="Mistakes to review"></section>
   <div class="goal" id="goal"></div>
   <h3 class="sh" id="sugh">Also suggested</h3>
   <ul class="nxl" id="sugs"></ul>
 </section>
 
 <section class="tab" id="t-grammar" aria-label="Grammar" hidden>
-  <h2>Grammar <small lang="{L['cfg']['code']}">{h['grammar']}</small></h2>
+  <h2>Grammar</h2>
   <div class="lvpick"><span>My level</span><div class="seg" id="lvrow" role="group" aria-label="My level"></div></div>
+  <p class="lvnote" id="lvnote"></p>
   <a class="guidecard" href="grammar/"><span class="gi" aria-hidden="true">§</span><span><b>Grammar guide</b><span class="s">Every rule explained, with tables and examples</span></span><span class="go">Open →</span></a>
   <div id="gram"></div>
   <h3 class="sh">Whole sentences and tables</h3>
@@ -106,19 +108,20 @@ def page(L):
 </section>
 
 <section class="tab" id="t-words" aria-label="Words" hidden>
-  <h2>Words <small lang="{L['cfg']['code']}">{h['words']}</small></h2>
+  <h2>Words</h2>
+  <section class="wstats" id="wstats" aria-label="Your words"></section>
   <div class="cards" id="words"></div>
 </section>
 
 <section class="tab" id="t-reading" aria-label="Reading" hidden>
-  <h2>Reading, writing, speaking <small lang="{L['cfg']['code']}">{h['reading']}</small></h2>
+  <h2>Reading, writing, speaking</h2>
   <div id="rnext"></div>
   <h3 class="sh">Read, write, speak</h3>
   <div class="cards" id="reading"></div>
 </section>
 
 <section class="tab" id="t-progress" aria-label="Progress" hidden>
-  <h2>Progress <small lang="{L['cfg']['code']}">{h['progress']}</small></h2>
+  <h2>Progress</h2>
   <div class="panel" id="lvl"></div>
   <div class="nums" id="nums"></div>
   <h3 class="sh">Check and test yourself</h3>

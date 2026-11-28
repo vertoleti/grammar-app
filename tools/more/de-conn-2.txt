@@ -1,0 +1,17 @@
+contrast|Er ist nicht dumm, ___ nur faul.|He isn't stupid, just lazy.|||coord|aber;sondern;obwohl|sondern|conn_sondern|nicht|After a negation, “but rather” is sondern.
+contrast|___ er viel gelernt hat, hat er die Prüfung nicht bestanden.|Although he studied a lot, he didn't pass the exam.|||sub|Obwohl;Trotzdem;Aber|Obwohl|conn_sub|hat|
+contrast|Er hat viel gelernt. ___ hat er die Prüfung nicht bestanden.|He studied a lot. Even so, he didn't pass the exam.|||adv|Obwohl;Trotzdem;Aber|Trotzdem|conn_adv|hat er|
+contrast|Sie wohnt in der Stadt, ___ ihr Bruder auf dem Land lebt.|She lives in the city, whereas her brother lives in the country.|||sub|während;aber;trotzdem|während|conn_sub|lebt|Während can mean “whereas” as well as “while”.|B2
+time|Ruf mich an, ___ du angekommen bist.|Call me as soon as you've arrived.|||sub|sobald;als;wann|sobald|conn_sub|bist|
+time|___ wir gegessen hatten, gingen wir spazieren.|After we had eaten, we went for a walk.|||sub|Nachdem;Bevor;Als ob|Nachdem|conn_nachdem|hatten|Nachdem + one tense further back: Plusquamperfekt with a past main clause.|B2
+time|___ du gehst, mach bitte das Licht aus.|Before you leave, please switch off the light.|||sub|Bevor;Nachdem;Seitdem|Bevor|conn_sub|gehst|
+time|___ sie in Berlin wohnt, fährt sie Fahrrad.|Since she has been living in Berlin, she cycles.|||sub|Seit;Als;Wann|Seit|conn_sub|wohnt|
+time|Ich weiß nicht, ___ der Zug ankommt.|I don't know when the train arrives.|||sub|wann;wenn;als|wann|conn_wann|weiß nicht|An indirect question about time: wann.
+time|___ ich in Rom war, habe ich viel Eis gegessen.|When I was in Rome, I ate a lot of ice cream.|||sub|Als;Wenn;Wann|Als|conn_als|war|One stay in the past: als.
+purpose|Er arbeitet nachts, ___ er tagsüber studieren kann.|He works at night so that he can study during the day.|||sub|damit;um;dass|damit|conn_damit|kann|
+purpose|Sie ging, ___ sich zu verabschieden.|She left without saying goodbye.|||inf|ohne;um;damit|ohne|conn_inf|zu verabschieden|
+purpose|___ ins Kino zu gehen, blieben wir zu Hause.|Instead of going to the cinema, we stayed at home.|||inf|Statt;Um;Damit|Statt|conn_inf|zu gehen|
+purpose|Ich frage mich, ___ sie die Wahrheit gesagt hat.|I wonder whether she told the truth.|||sub|ob;dass;wenn|ob|conn_ob|frage mich|
+cause|Es regnete stark, ___ das Spiel abgesagt wurde.|It rained so heavily that the match was cancelled.|||sub|sodass;deshalb;denn|sodass|conn_sub|wurde|
+cause|Er war krank. ___ konnte er nicht kommen.|He was ill. That's why he couldn't come.|||adv|Deshalb;Weil;Denn|Deshalb|conn_adv|konnte er|
+cause|___ der Zug Verspätung hatte, kamen wir zu spät.|Because the train was late, we arrived too late.|||sub|Da;Denn;Deshalb|Da|conn_sub|hatte|Da, like weil, sends the verb to the end; it often starts the sentence.|B2

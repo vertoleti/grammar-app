@@ -1,0 +1,26 @@
+k2|Wenn ich mehr Zeit ___, würde ich öfter Sport machen.|If I had more time, I'd do sport more often.|haben|k2hs;k2w;k2m;ind|k2hs|hätte;hatte;habe;würde|hätte|k2_unreal|würde|
+k2|Wenn es nicht so kalt ___, würden wir draußen sitzen.|If it weren't so cold, we'd sit outside.|sein|k2hs;k2w;k2m;ind|k2hs|wäre;war;ist;sei|wäre|k2_unreal|würden|
+k2|An deiner Stelle ___ ich mit ihm reden.|If I were you, I'd talk to him.|reden|k2hs;k2w;k2m;ind|k2w|würde;wurde;werde;wird|würde|k2_advice|An deiner Stelle|
+k2|Du ___ weniger arbeiten, du siehst müde aus.|You should work less; you look tired.|sollen|k2hs;k2w;k2m;ind|k2m|solltest;sollst;würdest;hättest|solltest|k2_advice|siehst müde aus|
+k2|Wenn ich die Antwort ___, würde ich es dir sagen.|If I knew the answer, I'd tell you.|wissen|k2hs;k2w;k2m;ind|k2m|wüsste;wusste;weiß;würde|wüsste|k2_unreal|würde|Wissen has its own Konjunktiv II: wüsste.
+k2|Wenn ich Zeit habe, ___ ich dich morgen.|If I have time, I'll visit you tomorrow.|besuchen|k2hs;k2w;k2m;ind|ind|besuche;würde besuchen;besuchte;hätte besucht|besuche|k2_real|habe|A real possibility: indicative in both parts.
+k2|___ du mir kurz dein Handy leihen?|Could you lend me your phone for a moment?|können|k2hs;k2w;k2m;ind|k2m|Könntest;Konntest;Kannst;Würdest|Könntest|k2_polite|kurz|
+k2|Ich wünschte, du ___ hier.|I wish you were here.|sein|k2hs;k2w;k2m;ind|k2hs|wärst;warst;bist;würdest|wärst|k2_wish|wünschte|
+k2|Er spricht, als ob er der Chef ___.|He talks as if he were the boss.|sein|k2hs;k2w;k2m;ind|k2hs|wäre;war;ist;sei|wäre|k2_als_ob|als ob||B2
+k2|Es ___ schön, wenn du mitkommen könntest.|It would be nice if you could come along.|sein|k2hs;k2w;k2m;ind|k2hs|wäre;war;ist;würde|wäre|k2_unreal|könntest|
+k2|Wenn er jetzt ___, käme er noch rechtzeitig.|If he left now, he would still arrive on time.|losfahren|k2hs;k2w;k2m;ind|k2m|losführe;losfuhr;losfährt;losfahre|losführe|k2_unreal|käme|Strong verbs have old Konjunktiv II forms (führe, käme); in speech: wenn er jetzt losfahren würde.|C1
+k2p|Wenn ich früher aufgestanden ___, hätte ich den Bus nicht verpasst.|If I had got up earlier, I wouldn't have missed the bus.|sein|k2hs;k2w;k2m;ind|k2hs|wäre;hätte;war;bin|wäre|k2_past|aufgestanden|Aufstehen takes sein in the Perfekt, so: wäre.
+k2p|Ohne deine Hilfe ___ ich das nie geschafft.|Without your help I'd never have managed it.|haben|k2hs;k2w;k2m;ind|k2hs|hätte;wäre;hatte;habe|hätte|k2_past|geschafft|
+k2p|Wir ___ fast den Zug verpasst.|We almost missed the train.|haben|k2hs;k2w;k2m;ind|k2hs|hätten;haben;hatten;wären|hätten|k2_fast|fast|Fast and beinahe: something that almost happened takes Konjunktiv II past.
+k2p|Du hättest mich anrufen ___.|You should have called me.|sollen|k2hs;k2w;k2m;ind|k2m|sollen;gesollt;sollten;sollst|sollen|k2_modal_past|hättest|With a modal in the past unreal: hätte + infinitive + modal infinitive (double infinitive).
+k2p|Wenn sie das gewusst hätte, ___ sie nicht gekommen.|If she had known that, she wouldn't have come.|sein|k2hs;k2w;k2m;ind|k2hs|wäre;hätte;war;würde|wäre|k2_past|gekommen|Kommen takes sein: wäre gekommen.
+k2p|Ich hätte das Buch gern gelesen, aber ich ___ keine Zeit.|I'd have liked to read the book, but I didn't have time.|haben|k2hs;k2w;k2m;ind|ind|hatte;hätte;habe;wäre|hatte|k2_real|aber|After aber comes a real fact: indicative past.|B2
+k2p|Er hätte das nicht sagen ___.|He shouldn't have said that.|dürfen|k2hs;k2w;k2m;ind|k2m|dürfen;gedurft;durfte;dürfte|dürfen|k2_modal_past|hätte|
+pas|Die Briefe ___ gestern verschickt.|The letters were sent yesterday.|werden|pp;ppt;pperf;zust|ppt|wurden;wurde;werden;sind|wurden|pass|gestern|Plural subject: wurden.
+pas|In Deutschland ___ viel Brot gegessen.|A lot of bread is eaten in Germany.|werden|pp;ppt;pperf;zust|pp|wird;wurde;ist;werden|wird|pass|In Deutschland|
+pas|Das Museum ist letztes Jahr renoviert ___.|The museum was renovated last year.|werden|pp;ppt;pperf;zust|pperf|worden;geworden;wurde;gewesen|worden|pass_perf|ist|In the passive Perfekt the participle of werden is worden, not geworden.|B2
+pas|Die Rechnung ___ schon bezahlt, du musst nichts mehr tun.|The bill is already paid; you don't need to do anything.|sein|pp;ppt;pperf;zust|zust|ist;wird;wurde;worden|ist|pass_state|schon|The state now, not the action: Zustandspassiv.|B2
+pas|Die Aufgabe muss bis Freitag erledigt ___.|The task must be done by Friday.|werden|pp;ppt;pmod;zust|pmod|werden;worden;wird;sein|werden|pass_modal|muss|
+pas|Hier darf nicht geparkt ___.|Parking is not allowed here.|werden|pp;ppt;pmod;zust|pmod|werden;worden;wird;sein|werden|pass_modal|darf|
+pas|Der Vertrag ___ von beiden Seiten unterschrieben.|The contract was signed by both sides.|werden|pp;ppt;pperf;zust|ppt|wurde;wird;ist;war|wurde|pass|von beiden Seiten|The agent comes with von + dative.|B2
+pas|Das Restaurant ___ seit Montag geschlossen.|The restaurant has been closed since Monday.|sein|pp;ppt;pperf;zust|zust|ist;wird;wurde;worden|ist|pass_state|seit Montag|A state that lasts: Zustandspassiv.|B2

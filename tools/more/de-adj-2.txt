@@ -1,0 +1,13 @@
+mixed|Wir haben einen ___ Hund.|We have a big dog.|groß||mixed|große;großen;großer;großes;großem|großen|adj_mixed|einen|Einen shows the case (accusative masculine): -en.
+mixed|Sie wohnt in einer ___ Wohnung.|She lives in a small flat.|klein||mixed|kleine;kleinen;kleiner;kleines;kleinem|kleinen|adj_mixed|einer|
+mixed|Das ist kein ___ Wetter.|This isn't nice weather.|schön||mixed|schöne;schönen;schöner;schönes;schönem|schönes|adj_mixed|kein|Neuter nominative after kein: -es.
+mixed|Er kommt mit seinem ___ Auto.|He's coming in his new car.|neu||mixed|neue;neuen;neuer;neues;neuem|neuen|adj_mixed|seinem|
+mixed|Das ist die Tasche meiner ___ Schwester.|That is my older sister's bag.|alt (älter)||mixed|ältere;älteren;älterer;älteres;älterem|älteren|adj_mixed|meiner|Genitive: -en after any article.|B2
+strong|Mit ___ Grüßen|With kind regards|freundlich||strong|freundliche;freundlichen;freundlicher;freundliches;freundlichem|freundlichen|adj_strong|Mit|Dative plural without article: -en.
+strong|Er trinkt gern ___ Tee.|He likes drinking black tea.|schwarz||strong|schwarze;schwarzen;schwarzer;schwarzes;schwarzem|schwarzen|adj_strong|trinkt|
+strong|Bei ___ Wetter bleiben wir zu Hause.|In bad weather we stay at home.|schlecht||strong|schlechte;schlechten;schlechter;schlechtes;schlechtem|schlechtem|adj_strong|Bei|Neuter dative without article: -em, like dem.
+strong|Das ist ein Zeichen ___ Interesses.|That's a sign of great interest.|groß||strong|großen;großes;großem;großer;große|großen|adj_strong|Zeichen|Genitive masculine and neuter without article: -en, because the noun already shows -s.|C1
+quant|Wir haben einige ___ Ideen.|We have some new ideas.|neu||strong|neue;neuen;neuer;neues;neuem|neue|adj_quant|einige|After einige, viele, mehrere: strong endings.
+quant|Mit allen ___ Kollegen bin ich zufrieden.|I'm happy with all my new colleagues.|neu||weak|neue;neuen;neuer;neues;neuem|neuen|adj_quant|allen|After alle: weak endings, like after die.
+quant|Wir haben etwas ___ gehört.|We've heard something interesting.|interessant||strong|Interessantes;interessantes;Interessante;interessante;Interessanten|Interessantes|adj_nom|etwas|After etwas, nichts, viel: capital letter and -es.
+quant|Ich wünsche dir alles ___.|I wish you all the best.|gut||weak|Gute;Gutes;gute;Guten;guten|Gute|adj_nom|alles|After alles: weak ending -e and a capital letter.

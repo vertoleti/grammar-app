@@ -1,0 +1,14 @@
+wech|Er hängt das Bild an ___.|He's hanging the picture on the wall.|die Wand|akk;dat|akk|die Wand;der Wand|die Wand|wechsel_akk|hängt|
+wech|Das Bild hängt an ___.|The picture is hanging on the wall.|die Wand|akk;dat|dat|die Wand;der Wand|der Wand|wechsel_dat|hängt|Hängen without an object (it hangs): location, dative.
+wech|Die Katze springt auf ___.|The cat jumps onto the sofa.|das Sofa|akk;dat|akk|das Sofa;dem Sofa|das Sofa|wechsel_akk|springt|
+wech|Wir treffen uns vor ___.|We'll meet in front of the cinema.|das Kino|akk;dat|dat|das Kino;dem Kino|dem Kino|wechsel_dat|treffen uns|
+wech|Stell die Flaschen in ___!|Put the bottles in the fridge!|der Kühlschrank|akk;dat|akk|den Kühlschrank;dem Kühlschrank|den Kühlschrank|wechsel_akk|Stell|
+wech|Zwischen ___ steht ein Baum.|There's a tree between the houses.|die Häuser|akk;dat|dat|die Häuser;den Häusern|den Häusern|wechsel_dat|steht|Dative plural adds -n: den Häusern.
+wech|Das Flugzeug fliegt über ___.|The plane is flying over the city.|die Stadt|akk;dat|akk|die Stadt;der Stadt|die Stadt|wechsel_akk|fliegt|Movement across: accusative.|B2
+wech|Er setzt sich neben ___.|He sits down next to me.|ich|akk;dat|akk|mich;mir|mich|wechsel_akk|setzt sich|Sich setzen: movement, accusative. Neben mir sitzen: location, dative.
+genp|Während ___ darf man nicht telefonieren.|You mustn't phone during the film.|der Film|akk;dat;gen|gen|den Film;dem Film;des Films|des Films|gen_prep|Während|
+genp|Statt ___ hat er mir Blumen geschenkt.|Instead of a card he gave me flowers.|eine Karte|akk;dat;gen|gen|eine Karte;einer Karte;eines Karte|einer Karte|gen_prep|Statt|
+genp|Trotz ___ sind wir spazieren gegangen.|We went for a walk despite the rain.|der Regen|akk;dat;gen|gen|den Regen;dem Regen;des Regens|des Regens|gen_prep|Trotz|
+genp|Wegen ___ müssen wir den Termin verschieben.|Because of the strike we have to postpone the appointment.|der Streik|akk;dat;gen|gen|den Streik;dem Streik;des Streiks|des Streiks|gen_prep|Wegen|
+genp|Während ___ arbeitete sie in einer Bank.|During her studies she worked in a bank.|ihr Studium|akk;dat;gen|gen|ihr Studium;ihrem Studium;ihres Studiums|ihres Studiums|gen_prep|Während|
+genp|Trotz ___ gab er nicht auf.|Despite all the problems he didn't give up.|alle Probleme|akk;dat;gen|gen|alle Probleme;allen Problemen;aller Probleme|aller Probleme|gen_prep|Trotz||C1

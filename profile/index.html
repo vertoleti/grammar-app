@@ -68,16 +68,16 @@ code{font-size:14px;background:var(--bg);padding:1px 5px;border-radius:5px;overf
 </header>
 <main class="band">
   <div class="wrap grid">
-    <section class="box s5" aria-labelledby="h-today"><h2 id="h-today">Today · Сегодня</h2><div class="ring" id="ring"></div></section>
-    <section class="box s7" aria-labelledby="h-tot"><h2 id="h-tot">Totals · Итоги</h2><div class="nums" id="nums"></div></section>
+    <section class="box s5" aria-labelledby="h-today"><h2 id="h-today">Today</h2><div class="ring" id="ring"></div></section>
+    <section class="box s7" aria-labelledby="h-tot"><h2 id="h-tot">Totals</h2><div class="nums" id="nums"></div></section>
 
-    <section class="box s12" aria-labelledby="h-cal"><h2 id="h-cal">Practice calendar · Календарь</h2><div class="cal" id="cal"></div>
+    <section class="box s12" aria-labelledby="h-cal"><h2 id="h-cal">Practice calendar</h2><div class="cal" id="cal"></div>
       <div class="legend2"><span><i style="background:var(--line)"></i>no practice</span><span><i style="background:color-mix(in srgb,var(--red) 40%,var(--bg))"></i>some</span><span><i style="background:var(--red)"></i>goal met</span></div></section>
 
     <section class="box s8" aria-labelledby="h-act"><h2 id="h-act">Last 30 days · Answers and accuracy</h2><div class="fig" id="act"></div></section>
-    <section class="box s4" aria-labelledby="h-lvl"><h2 id="h-lvl">Level over time · Уровень</h2><div class="fig" id="lvl"></div></section>
+    <section class="box s4" aria-labelledby="h-lvl"><h2 id="h-lvl">Level over time</h2><div class="fig" id="lvl"></div></section>
 
-    <section class="box s6" aria-labelledby="h-me"><h2 id="h-me">About you · О вас</h2>
+    <section class="box s6" aria-labelledby="h-me"><h2 id="h-me">About you</h2>
       <label class="f" for="p-name">Name</label><input class="t" id="p-name" autocomplete="given-name" placeholder="Your name">
       <div class="row2"><div><label class="f" for="p-target">Target level</label><select class="t" id="p-target"></select></div>
       <div><label class="f" for="p-by">By</label><input class="t" id="p-by" type="month"></div></div>
@@ -85,8 +85,8 @@ code{font-size:14px;background:var(--bg);padding:1px 5px;border-radius:5px;overf
       <p class="msg" id="p-msg">Saved automatically.</p>
     </section>
 
-    <section class="box s6" aria-labelledby="h-look"><h2 id="h-look">Appearance · Вид</h2><div class="seg segctl themepick" role="group" aria-label="Appearance"><button data-th="auto">Like my phone</button><button data-th="light">Light</button><button data-th="dark">Dark</button></div><p class="note">Saved with your progress, so it follows you to other devices once you sign in.</p></section>
-    <section class="box s6 acct" aria-labelledby="h-acct"><h2 id="h-acct">Account · Аккаунт</h2><div id="acct"></div></section>
+    <section class="box s6" aria-labelledby="h-look"><h2 id="h-look">Appearance</h2><div class="seg segctl themepick" role="group" aria-label="Appearance"><button data-th="auto">Like my phone</button><button data-th="light">Light</button><button data-th="dark">Dark</button></div><p class="note">Saved with your progress, so it follows you to other devices once you sign in.</p></section>
+    <section class="box s6 acct" aria-labelledby="h-acct"><h2 id="h-acct">Account</h2><div id="acct"></div></section>
   </div>
 </main>
 <script src="../shared/levels.js"></script>
@@ -105,7 +105,7 @@ function saveProfile(p){LS.set('gr-profile',p);$('p-msg').textContent='Saved.';d
 
 function draw(){
   const p=profile(),t=C.today(),sk=C.streak();
-  $('hello').textContent=p.name?`Привет, ${p.name}! Profile · goal, streak and progress`:'Profile · goal, streak and progress';
+  $('hello').textContent=p.name?`goal, streak and progress`:'Profile · goal, streak and progress';
   const frac=Math.min(1,t.done/t.goal),R=46,L=2*Math.PI*R;
   $('ring').innerHTML=`<svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="${R}" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="56" cy="56" r="${R}" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-frac)}" transform="rotate(-90 56 56)"/><text x="56" y="62" text-anchor="middle" style="font:700 20px Unbounded,sans-serif;fill:var(--ink)">${Math.round(frac*100)}%</text></svg>
 <div><span class="v">${t.done}<small style="font-size:16px;color:var(--mute)"> / ${t.goal}</small></span><p>${t.met?'Goal met today. Отлично!':`${t.goal-t.done} more to reach today’s goal.`}</p><p><b style="color:var(--ink)">${sk.now} day${sk.now===1?'':'s'}</b> streak · best ${sk.best}</p></div>`;

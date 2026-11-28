@@ -12,37 +12,37 @@ window.CATALOG = [
   "topics": [
    {
     "k": "walk",
-    "name": "идти / ходить · on foot",
+    "name": "on foot",
     "lv": "A2",
     "count": 31
    },
    {
     "k": "ride",
-    "name": "ехать / ездить · by transport",
+    "name": "by transport",
     "lv": "A2",
     "count": 27
    },
    {
     "k": "move",
-    "name": "бежать, лететь, плыть · run, fly, swim",
+    "name": "run, fly, swim",
     "lv": "B1",
     "count": 28
    },
    {
     "k": "carry",
-    "name": "нести, везти, вести · carry, lead",
+    "name": "carry, lead",
     "lv": "B1",
     "count": 35
    },
    {
     "k": "pref",
-    "name": "С приставками · With prefixes",
+    "name": "With prefixes",
     "lv": "B1",
     "count": 44
    },
    {
     "k": "aspect",
-    "name": "приходить или прийти? · Prefixed aspect",
+    "name": "Prefixed aspect",
     "lv": "B2",
     "count": 29
    }
@@ -61,25 +61,25 @@ window.CATALOG = [
   "topics": [
    {
     "k": "past",
-    "name": "Прошедшее время · Past",
+    "name": "Past",
     "lv": "B1",
     "count": 22
    },
    {
     "k": "fut",
-    "name": "Будущее время · Future",
+    "name": "Future",
     "lv": "B1",
     "count": 20
    },
    {
     "k": "imp",
-    "name": "Повелительное наклонение · Imperative",
+    "name": "Imperative",
     "lv": "A2",
     "count": 18
    },
    {
     "k": "irr",
-    "name": "Неправильные глаголы · Irregular verbs",
+    "name": "Irregular verbs",
     "lv": "A2",
     "count": 19
    }
@@ -98,49 +98,49 @@ window.CATALOG = [
   "topics": [
    {
     "k": "place",
-    "name": "Где? О чём? · Location and “about”",
+    "name": "Location and “about”",
     "lv": "A1",
     "count": 17
    },
    {
     "k": "object",
-    "name": "Что? Куда? · Objects and direction",
+    "name": "Objects and direction",
     "lv": "A1",
     "count": 18
    },
    {
     "k": "gen",
-    "name": "Родительный · Genitive",
+    "name": "Genitive",
     "lv": "A2",
     "count": 18
    },
    {
     "k": "dat",
-    "name": "Дательный · Dative",
+    "name": "Dative",
     "lv": "A2",
     "count": 17
    },
    {
     "k": "ins",
-    "name": "Творительный · Instrumental",
+    "name": "Instrumental",
     "lv": "A2",
     "count": 18
    },
    {
     "k": "pron",
-    "name": "Местоимения · Pronouns",
+    "name": "Pronouns",
     "lv": "A2",
     "count": 16
    },
    {
     "k": "adj",
-    "name": "Прилагательные · Adjectives",
+    "name": "Adjectives",
     "lv": "B1",
     "count": 22
    },
    {
     "k": "plur",
-    "name": "Множественное число · Plural",
+    "name": "Plural",
     "lv": "B1",
     "count": 23
    }
@@ -159,37 +159,37 @@ window.CATALOG = [
   "topics": [
    {
     "k": "where",
-    "name": "Где? · Where",
+    "name": "Where",
     "lv": "A1",
     "count": 17
    },
    {
     "k": "whereto",
-    "name": "Куда? · Where to",
+    "name": "Where to",
     "lv": "A1",
     "count": 17
    },
    {
     "k": "from",
-    "name": "Откуда? · Where from",
+    "name": "Where from",
     "lv": "A2",
     "count": 17
    },
    {
     "k": "person",
-    "name": "У, к, от · People",
+    "name": "People",
     "lv": "A2",
     "count": 16
    },
    {
     "k": "time",
-    "name": "Когда? · Time",
+    "name": "Time",
     "lv": "B1",
     "count": 17
    },
    {
     "k": "other",
-    "name": "О, с, без, для… · Other",
+    "name": "Other",
     "lv": "A2",
     "count": 20
    }
@@ -208,31 +208,31 @@ window.CATALOG = [
   "topics": [
    {
     "k": "count",
-    "name": "Счёт · Counting",
+    "name": "Counting",
     "lv": "A1",
     "count": 23
    },
    {
     "k": "age",
-    "name": "Возраст · Age",
+    "name": "Age",
     "lv": "A1",
     "count": 11
    },
    {
     "k": "time",
-    "name": "Время · Time",
+    "name": "Time",
     "lv": "A1",
     "count": 14
    },
    {
     "k": "money",
-    "name": "Деньги · Money",
+    "name": "Money",
     "lv": "A2",
     "count": 12
    },
    {
     "k": "qty",
-    "name": "Много, мало, сколько · Quantity",
+    "name": "Quantity",
     "lv": "A2",
     "count": 18
    }
@@ -251,25 +251,25 @@ window.CATALOG = [
   "topics": [
    {
     "k": "comp",
-    "name": "Сравнение · Comparatives",
+    "name": "Comparatives",
     "lv": "B1",
     "count": 22
    },
    {
     "k": "sup",
-    "name": "Самый… · Superlatives",
+    "name": "Superlatives",
     "lv": "B1",
     "count": 18
    },
    {
     "k": "short",
-    "name": "Краткие формы · Short forms",
+    "name": "Short forms",
     "lv": "B1",
     "count": 20
    },
    {
     "k": "adv",
-    "name": "Хороший или хорошо? · Adjective or adverb",
+    "name": "Adjective or adverb",
     "lv": "A2",
     "count": 19
    }
@@ -288,13 +288,13 @@ window.CATALOG = [
   "topics": [
    {
     "k": "part",
-    "name": "Причастия · Participles",
+    "name": "Participles",
     "lv": "B2",
     "count": 31
    },
    {
     "k": "adv",
-    "name": "Деепричастия · Verbal adverbs",
+    "name": "Verbal adverbs",
     "lv": "B2",
     "count": 25
    },
@@ -306,7 +306,7 @@ window.CATALOG = [
    },
    {
     "k": "cond",
-    "name": "Бы и чтобы · Conditional and purpose",
+    "name": "Conditional and purpose",
     "lv": "B2",
     "count": 25
    }
@@ -466,37 +466,37 @@ window.CATALOG = [
   "topics": [
    {
     "k": "gen",
-    "name": "Глаголы + Р. п. · Verbs with the genitive",
+    "name": "Verbs with the genitive",
     "lv": "B2",
     "count": 21
    },
    {
     "k": "dat",
-    "name": "Глаголы + Д. п. · Verbs with the dative",
+    "name": "Verbs with the dative",
     "lv": "B2",
     "count": 20
    },
    {
     "k": "ins",
-    "name": "Глаголы + Т. п. · Verbs with the instrumental",
+    "name": "Verbs with the instrumental",
     "lv": "B2",
     "count": 21
    },
    {
     "k": "prepv",
-    "name": "Глаголы с предлогами · Verbs with prepositions",
+    "name": "Verbs with prepositions",
     "lv": "C1",
     "count": 24
    },
    {
     "k": "formal",
-    "name": "Отымённые предлоги · Formal prepositions",
+    "name": "Formal prepositions",
     "lv": "C1",
     "count": 23
    },
    {
     "k": "book",
-    "name": "Книжные предлоги · Bookish prepositions",
+    "name": "Bookish prepositions",
     "lv": "C2",
     "count": 21
    }
@@ -516,19 +516,19 @@ window.CATALOG = [
   "modes": [
    {
     "k": "tr",
-    "name": "Перевод · Translate"
+    "name": "Translate"
    },
    {
     "k": "order",
-    "name": "Порядок слов · Word order"
+    "name": "Word order"
    },
    {
     "k": "dict",
-    "name": "Диктант · Dictation"
+    "name": "Dictation"
    },
    {
     "k": "err",
-    "name": "Найди ошибку · Find the mistake"
+    "name": "Find the mistake"
    }
   ],
   "total": 117,
@@ -554,19 +554,19 @@ window.CATALOG = [
   "modes": [
    {
     "k": "pres",
-    "name": "Спряжение · Present and future"
+    "name": "Present and future"
    },
    {
     "k": "past",
-    "name": "Прошедшее время · Past tense"
+    "name": "Past tense"
    },
    {
     "k": "noun",
-    "name": "Склонение · Nouns"
+    "name": "Nouns"
    },
    {
     "k": "pron",
-    "name": "Местоимения · Pronouns"
+    "name": "Pronouns"
    }
   ],
   "total": 72,
