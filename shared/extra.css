@@ -189,3 +189,9 @@ li.open .dm{white-space:normal}
 .rdone{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--line);margin-top:16px;padding-top:14px}
 .rdone p{margin:0;flex-basis:100%;font-size:14px;color:var(--mute)}.rdone p b{color:var(--ok)}
 .rdone .sessnext{flex-basis:100%}
+/* Ek uyumu (Turkish vowel-harmony drill) */
+#kinds{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#kinds::-webkit-scrollbar{display:none}
+#kinds button{flex:none;white-space:nowrap}
+.gnoun .plus{color:var(--mute);font-weight:500;font-size:.62em;letter-spacing:0}
+.arts.arts4,.arts.arts2{grid-template-columns:repeat(2,1fr)}

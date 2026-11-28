@@ -1,6 +1,7 @@
 # Builds the grammar guides from plain-text chapters:
 #   guide/ru/*.txt  -> grammar/index.html      (Russian)
 #   guide/de/*.txt  -> de/grammar/index.html   (German)
+#   guide/tr/*.txt  -> tr/grammar/index.html   (Turkish)
 # and shared/guide-map.js, which tells each exercise topic which section explains it.
 #
 # Source syntax (one block per paragraph, blocks separated by blank lines):
@@ -18,6 +19,8 @@ LANGS = {
              back='← Все упражнения · All exercises', search='Search the guide · Поиск', toc='Contents · Содержание'),
   'de': dict(src='guide/de', out='de/grammar/index.html', root='../../', home='../', lang='de', title='Deutsche Grammatik', en='German grammar reference',
              back='← Alle Übungen · All exercises', search='Search the guide · Suchen', toc='Contents · Inhalt'),
+  'tr': dict(src='guide/tr', out='tr/grammar/index.html', root='../../', home='../', lang='tr', title='Türkçe Dilbilgisi', en='Turkish grammar reference',
+             back='← Tüm alıştırmalar · All exercises', search='Search the guide · Ara', toc='Contents · İçindekiler'),
 }
 
 def inline(s):
@@ -137,7 +140,7 @@ def build(code, cfg):
   const sync = () => {{ box.open = wide.matches; }}; sync(); wide.addEventListener('change', sync);
   box.addEventListener('click', e => {{ if (e.target.closest('a') && !wide.matches) box.open = false; }});
   const q = document.getElementById('q'), secs = [...document.querySelectorAll('#guide section')];
-  const norm = s => s.toLowerCase().replace(/ё/g, 'е');
+  const norm = s => s.replace(/İ/g, 'i').toLowerCase().replace(/ё/g, 'е');
   q.addEventListener('input', () => {{
     const t = norm(q.value.trim()); let any = false;
     document.querySelectorAll('#guide section.sec').forEach(s => {{ const hit = !t || norm(s.textContent).includes(t); s.hidden = !hit; any = any || hit; }});

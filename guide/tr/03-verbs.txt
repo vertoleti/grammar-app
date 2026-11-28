@@ -1,0 +1,188 @@
+# To be, questions and “not” {#be}
+
+## Personal endings for “to be” {#copula}
+
+@for tr-be:cop
+
+There is no separate verb “to be” in the present. The noun or adjective takes a personal ending.
+
+| | after a consonant | after a vowel | öğretmen | hasta | evde |
+| ben | -ım | -yım | öğretmenim | hastayım | evdeyim |
+| sen | -sın | -sın | öğretmensin | hastasın | evdesin |
+| o | – (-dır) | – (-dır) | öğretmen | hasta | evde |
+| biz | -ız | -yız | öğretmeniz | hastayız | evdeyiz |
+| siz | -sınız | -sınız | öğretmensiniz | hastasınız | evdesiniz |
+| onlar | -lar | -lar | öğretmenler | hastalar | evdeler |
+
+The third person has no ending in speech. _-dır_ (_öğretmendir_) appears in writing, in general statements and for “probably”: _Şimdi evdedir_ (He’s probably at home now).
+
+## Was, were: -(y)dı {#copula-past}
+
+@for tr-be:was
+
+The past of “to be” is _-dı_ (with harmony, _y_ after a vowel, _t_ after a voiceless consonant) plus the short endings _-m, -n, –, -k, -nız, -lar_:
+
+| | yorgun | hasta | küçük |
+| ben | yorgundum | hastaydım | küçüktüm |
+| sen | yorgundun | hastaydın | küçüktün |
+| o | yorgundu | hastaydı | küçüktü |
+| biz | yorgunduk | hastaydık | küçüktük |
+| siz | yorgundunuz | hastaydınız | küçüktünüz |
+| onlar | yorgundular | hastaydılar | küçüktüler |
+
+## Questions with mi {#questions}
+
+@for tr-be:q
+
+Yes/no questions add the particle _mı, mi, mu, mü_ (written separately, with harmony) after the word you are asking about. Personal endings move onto the particle:
+
+> Hasta mısın? — Are you ill?
+> Öğretmen misiniz? — Are you a teacher?
+> Geliyor musun? — Are you coming? (after -yor, always mu)
+> Yarın gelecek misin? — Will you come tomorrow?
+> Çay içer misiniz? — Would you like some tea?
+
+With the _-dı_ past and with _-sa_, the personal ending stays on the verb and _mi_ comes last: _Geldin mi? Yediniz mi?_
+
+!! Putting _mi_ after a different word changes the question: _Ali mi geldi?_ (Was it Ali who came?) — _Ali geldi mi?_ (Has Ali come?)
+
+## Three kinds of “not”: değil, yok, -ma {#negation}
+
+@for tr-be:neg
+
+| Word | Used with | Example |
+| değil | nouns and adjectives: is not | Hasta değilim. Bu benim değil. |
+| yok | existence and having: there isn’t, I haven’t got | Evde ekmek yok. Vaktim yok. |
+| -ma / -me | verbs, right after the stem | Gelmiyorum. İçmedim. Gitmeyeceğiz. |
+
+_Değil_ takes the personal endings: _değilim, değilsin, değil, değiliz, değilsiniz, değiller_. _Var_ (there is) and _yok_ (there isn’t) don’t change for person; the possessive on the noun shows who has it.
+
+# Verb tenses {#tenses}
+
+## The present: -iyor {#present}
+
+@for tr-verbs:pres, tr-tables:pres
+
+Stem (infinitive minus _-mak / -mek_) + _-ıyor, -iyor, -uyor, -üyor_ + personal ending. A stem ending in _a_ or _e_ drops it: _başla → başlıyor_, _bekle → bekliyor_. _Demek, yemek → diyor, yiyor_.
+
+| | gelmek | yapmak | okumak | görmek |
+| ben | geliyorum | yapıyorum | okuyorum | görüyorum |
+| sen | geliyorsun | yapıyorsun | okuyorsun | görüyorsun |
+| o | geliyor | yapıyor | okuyor | görüyor |
+| biz | geliyoruz | yapıyoruz | okuyoruz | görüyoruz |
+| siz | geliyorsunuz | yapıyorsunuz | okuyorsunuz | görüyorsunuz |
+| onlar | geliyorlar | yapıyorlar | okuyorlar | görüyorlar |
+
+Use it for what is happening now, for current habits (_Türkçe öğreniyorum_) and for fixed plans (_Yarın Ankara’ya gidiyoruz_).
+
+## The past: -dı {#past}
+
+@for tr-verbs:past, tr-tables:pres
+
+Stem + _-dı, -di, -du, -dü_ (_-tı …_ after a voiceless consonant) + _-m, -n, –, -k, -nız, -lar_.
+
+| | gelmek | gitmek | okumak | yapmak |
+| ben | geldim | gittim | okudum | yaptım |
+| sen | geldin | gittin | okudun | yaptın |
+| o | geldi | gitti | okudu | yaptı |
+| biz | geldik | gittik | okuduk | yaptık |
+| siz | geldiniz | gittiniz | okudunuz | yaptınız |
+| onlar | geldiler | gittiler | okudular | yaptılar |
+
+## The future: -acak {#future}
+
+@for tr-verbs:fut, tr-tables:fut
+
+Stem + _-acak / -ecek_ (_-yacak_ after a vowel) + personal ending. The _k_ becomes _ğ_ before _-ım_ and _-ız_.
+
+| | gelmek | okumak |
+| ben | geleceğim | okuyacağım |
+| sen | geleceksin | okuyacaksın |
+| o | gelecek | okuyacak |
+| biz | geleceğiz | okuyacağız |
+| siz | geleceksiniz | okuyacaksınız |
+| onlar | gelecekler | okuyacaklar |
+
+## The aorist: habits, facts, offers {#aorist}
+
+@for tr-verbs:aor, tr-tables:fut
+
+The aorist (_geniş zaman_) is for habits and general truths, polite offers and requests, and possible future actions.
+
+> Her sabah kahve içerim. — I drink coffee every morning.
+> Su yüz derecede kaynar. — Water boils at a hundred degrees.
+> Kapıyı açar mısın? — Could you open the door?
+> Belki yarın gelirim. — Maybe I’ll come tomorrow.
+
+| Stem | Ending | Examples |
+| ends in a vowel | -r | okur, bekler, başlar |
+| one syllable | -ar / -er | yapar, gider, içer, sever |
+| one syllable, 13 exceptions: al, bil, bul, dur, gel, gör, kal, ol, öl, san, var, ver, vur | -ır / -ir / -ur / -ür | alır, bilir, gelir, görür, olur |
+| more than one syllable | -ır / -ir / -ur / -ür | çalışır, oturur, öğrenir |
+
+Personal endings: _-ım, -sın, –, -ız, -sınız, -lar_: _gelirim, gelirsin, gelir, geliriz, gelirsiniz, gelirler_.
+
+The **negative aorist** is irregular: _gelmem, gelmezsin, gelmez, gelmeyiz, gelmezsiniz, gelmezler_.
+
+## Negative forms {#negative}
+
+@for tr-verbs:neg
+
+| Tense | Negative (ben) | Negative (o) |
+| -iyor | gelmiyorum | gelmiyor |
+| -dı | gelmedim | gelmedi |
+| -acak | gelmeyeceğim | gelmeyecek |
+| aorist | gelmem | gelmez |
+| -miş | gelmemişim | gelmemiş |
+
+## -miş: heard or found out {#evidential}
+
+@for tr-verbs:evid
+
+_-mış, -miş, -muş, -müş_ is a past for things you didn’t witness: you heard about them, read them, or realised them from the result. It also expresses surprise.
+
+> Ali Ankara’ya taşınmış. — (I hear) Ali has moved to Ankara.
+> Gece kar yağmış. — It snowed in the night. (I see the snow now.)
+> Vay, çok büyümüşsün! — Wow, you’ve grown so much!
+
+Compare: _Dün Ali’yi gördüm_ (I saw Ali yesterday — I was there).
+
+# Can, must, let’s {#modality}
+
+## Can and can’t: -abil, -ama {#ability}
+
+@for tr-modal:abil
+
+| | can | can’t |
+| ben | gelebilirim | gelemem |
+| sen | gelebilirsin | gelemezsin |
+| o | gelebilir | gelemez |
+| biz | gelebiliriz | gelemeyiz |
+| siz | gelebilirsiniz | gelemezsiniz |
+| onlar | gelebilirler | gelemezler |
+
+_-abil / -ebil_ takes the aorist _-ir_; the negative is _-ama / -eme_ with the negative aorist. Past: _gelebildim_ (I managed to come), _gelemedim_ (I couldn’t come). After a vowel: _okuyabilir, okuyamaz_.
+
+## Must, should: -malı; lazım, gerek {#necessity}
+
+@for tr-modal:mali
+
+> Doktora gitmelisin. — You must / should go to the doctor.
+> Ekmek almam lazım. — I need to buy bread.
+> Acele etmene gerek yok. — There’s no need for you to hurry.
+
+_-malı / -meli_ takes the to-be endings: _gitmeliyim, gitmelisin, gitmeli, gitmeliyiz, gitmelisiniz, gitmeliler_.
+
+## Let me, let’s; wishes and suggestions with -sa {#optative}
+
+@for tr-modal:sa
+
+| Form | Meaning | Example |
+| -(y)ayım | let me | Kapıyı açayım. Açayım mı? |
+| (stem) | do! (sen) | Gel! Otur! |
+| -sın | let him / her | Ali gelsin. |
+| -(y)alım | let’s | Gidelim! Gidelim mi? |
+| -(y)ın | do! (siz) | Gelin, oturun. |
+| -sa + -m, -n, –, -k, -nız, -lar | if only; how about | Keşke bilsem. Biraz dinlensen iyi olur. Çıksak mı? |
+
+The real “if” clause uses the aorist + _-sa_: _Yağmur yağarsa evde kalırız_ (If it rains, we’ll stay at home).

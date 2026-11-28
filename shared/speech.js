@@ -33,18 +33,18 @@ window.GRASR = (function () {
   }
   async function transcribe(blob, lang, onProgress) {
     const p = await load(onProgress), audio = await pcm(blob);
-    const out = await p(audio, { language: lang === 'de' ? 'german' : 'russian', task: 'transcribe' });
+    const out = await p(audio, { language: ({ de: 'german', tr: 'turkish' })[lang] || 'russian', task: 'transcribe' });
     return String((out && out.text) || '').trim();
   }
   return { supported, state, load, transcribe, on: () => state() === 'on' };
 })();
 
 window.GRSpeech = (function () {
-  const LANG = { ru: 'ru-RU', de: 'de-DE' };
+  const LANG = { ru: 'ru-RU', de: 'de-DE', tr: 'tr-TR' };
   const TTS = 'speechSynthesis' in window;
   const REC = window.SpeechRecognition || window.webkitSpeechRecognition || null;
   let voices = {};
-  const pick = () => { if (!TTS) return; const all = speechSynthesis.getVoices(); ['ru', 'de'].forEach(l => { const v = all.filter(x => x.lang && x.lang.toLowerCase().startsWith(l)); voices[l] = v.find(x => /google|milena|yuri|katya|anna|helena|markus|petra/i.test(x.name)) || v[0] || null; }); };
+  const pick = () => { if (!TTS) return; const all = speechSynthesis.getVoices(); ['ru', 'de', 'tr'].forEach(l => { const v = all.filter(x => x.lang && x.lang.toLowerCase().startsWith(l)); voices[l] = v.find(x => /google|milena|yuri|katya|anna|helena|markus|petra/i.test(x.name)) || v[0] || null; }); };
   if (TTS) { pick(); speechSynthesis.onvoiceschanged = pick; }
   function say(text, lang, slow, onend) {
     if (!TTS) return false;

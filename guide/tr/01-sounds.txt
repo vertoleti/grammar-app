@@ -1,0 +1,84 @@
+# How to use this guide {#start}
+
+## Reading the tables {#reading}
+
+Each chapter gives the idea first, then the forms in tables, then examples. Turkish is in the tables and example lines; English follows a dash. After a wrong answer in an exercise, **Rule** opens the section that explains it. Use the search box to find any word or ending.
+
+In endings, capital letters stand for letters that change: **A** is _a_ or _e_, **I** is _ı, i, u_ or _ü_, **D** is _d_ or _t_. A letter in brackets appears only after a vowel: _-(y)I_ is _-yı_ after a vowel and _-ı_ after a consonant. The guide spells the endings out, but the shorthand helps when you meet it in books.
+
+| Abbreviation | Meaning |
+| acc, dat, loc, abl, gen | the cases: belirtme, yönelme, bulunma, ayrılma, tamlayan |
+| ben, sen, o, biz, siz, onlar | I, you, he/she/it, we, you (plural or polite), they |
+| poss | possessive ending (my, your …) |
+
+# Letters, sounds and vowel harmony {#sounds}
+
+## The alphabet {#alphabet}
+
+@for tr-uyum
+
+Turkish is written exactly as it is spoken. Every letter is pronounced, always the same way.
+
+| Letter | Sound | Example |
+| c | like English j in “jam” | _cami_ (mosque) |
+| ç | like ch in “church” | _çay_ (tea) |
+| ğ | silent; lengthens the vowel before it | _dağ_ (mountain), _öğretmen_ |
+| ı | like the a in “about”, unrounded | _ışık_ (light), _kız_ |
+| i | like ee in “see” | _iki_ (two) |
+| ö | like German ö, French eu | _göz_ (eye) |
+| ü | like German ü, French u | _gün_ (day) |
+| ş | like sh in “ship” | _şehir_ (city) |
+| j | like s in “pleasure” (rare) | _jandarma_ |
+
+- The dotted and dotless i are two different letters, in capitals too: _i → İ_, _ı → I_. _İstanbul_, _Işık_.
+- Stress is usually on the last syllable: _arkadaş, arkadaşlar, arkadaşlarım_. Place names and some little words are exceptions: _Ankara, İstanbul, şimdi, nasıl_.
+- A circumflex (_â, î, û_) marks a long vowel or a soft consonant in some loanwords: _kâğıt, hâlâ_.
+
+## Vowel harmony {#harmony}
+
+@for tr-uyum
+
+Turkish adds endings to words, and the vowel of almost every ending changes to match the **last vowel of the word**. There are two kinds of ending.
+
+| Last vowel of the word | a-type ending (a / e) | i-type ending (ı / i / u / ü) |
+| a, ı | a | ı |
+| o, u | a | u |
+| e, i | e | i |
+| ö, ü | e | ü |
+
+> evler, okullar — houses, schools (plural -lar / -ler)
+> evde, okulda — at home, at school (-da / -de)
+> evi, okulu, gözü, kapıyı — the house, the school, the eye, the door (-ı / -i / -u / -ü)
+> Geliyor musun? Hasta mısın? — Are you coming? Are you ill?
+
+!! The vowel of the ending looks at the **last** vowel only: _öğretmen-ler_, _kitap-lar_, _otobüs-ler_. Each new ending looks at the ending before it: _ev-ler-im-de_, _okul-lar-ım-da_.
+
+A few loanwords break harmony and take front endings although their last vowel is a, o or u: _saat → saati, saatte_; _harf → harfi_; _kalp → kalbi_; _meşgul → meşgulüm_; _alkol → alkolü_.
+
+## Consonant changes {#consonants}
+
+@for tr-uyum
+
+**d becomes t** at the start of an ending after a voiceless consonant: f, s, t, k, ç, ş, h, p (remember them as _fıstıkçı şahap_).
+
+> parkta, sokakta, Türkiye’de — in the park, in the street, in Turkey
+> gittim, yaptık, içti — I went, we did, he drank
+> kitaptan, mektuptan — from the book, from the letter
+
+**p, ç, t, k soften** to b, c, d, ğ before an ending that starts with a vowel. This happens in most words of more than one syllable ending in p, ç, k, and in a few in t; most one-syllable words don’t change.
+
+| Word | + vowel ending | Example |
+| kitap | kitab- | kitabı, kitabım |
+| ağaç | ağac- | ağacı |
+| çocuk | çocuğ- | çocuğu, çocuğum |
+| renk | reng- | rengi (nk → ng) |
+| gitmek, etmek | gid-, ed- | gidiyorum, ediyor |
+| top, süt, saç | (no change) | topu, sütü, saçı |
+
+**Some words drop a vowel** before a vowel ending: _şehir → şehri_, _oğul → oğlu_, _ağız → ağzı_, _fikir → fikri_, _vakit → vaktim_, _isim → ismi_.
+
+**Buffer letters.** Two vowels never meet at a word boundary inside Turkish words. After a vowel, endings that start with a vowel take a buffer: _y_ for the cases and to be (_arabaya, hastayım_), _s_ for the third-person possessive (_arabası_), _n_ for the genitive (_arabanın_) and for cases after -(s)ı (_arabasında_).
+
+## Names and apostrophes {#apostrophe}
+
+Endings on proper names are written after an apostrophe: _İstanbul’da, Ankara’ya, Ali’nin, Ayşe’yi, Türkiye’den_. The harmony and consonant rules still apply: _Mehmet’e, Paris’te_. Words made from names with _-li, -ce_ are written together: _İzmirli, Türkçe_.

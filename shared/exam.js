@@ -2,23 +2,25 @@
    four scored parts: grammar, vocabulary, reading, listening. Nothing is marked until you hand in.
    Page provides: window.ALL (line data), window.TEXTS (reading texts), window.PHRASES (phrasebook), GRLookup (decks). */
 (function () {
-  const LG = window.GR_L || { code: 'ru' }, L = LG.code, DE = L === 'de', P = DE ? 'de-' : 'gr-';
+  const LG = window.GR_L || { code: 'ru' }, L = LG.code, DE = L === 'de', TR = L === 'tr', P = LG.P;
   const ALL = window.ALL || [], TEXTS = window.TEXTS || [], PB = window.PHRASES || [], C = window.GRCoach, S = window.GRSpeech;
   const $ = id => document.getElementById(id);
   const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const ORDER = ['A1', 'A2', 'B1', 'B2', 'C1'];
-  const NAME = DE
+  const NAME = TR
+    ? { A1: 'TYS A1 · Temel', A2: 'TYS A2 · Temel', B1: 'TYS B1 · Orta', B2: 'TYS B2 · Orta', C1: 'TYS C1 · İleri' }
+    : DE
     ? { A1: 'Goethe-Zertifikat A1 (Start Deutsch 1)', A2: 'Goethe-Zertifikat A2', B1: 'Goethe-Zertifikat B1', B2: 'Goethe-Zertifikat B2', C1: 'Goethe-Zertifikat C1' }
     : { A1: 'ТЭУ · Элементарный уровень', A2: 'ТБУ · Базовый уровень', B1: 'ТРКИ-1 · Первый уровень', B2: 'ТРКИ-2 · Второй уровень', C1: 'ТРКИ-3 · Третий уровень' };
-  const PASS = DE ? 60 : 66;                       // Goethe: 60 % per module; ТРКИ: 66 % per subtest
+  const PASS = DE || TR ? 60 : 66;                      // Goethe: 60 % per module; ТРКИ: 66 % per subtest
   const MIN = { A1: 25, A2: 30, B1: 35, B2: 40, C1: 45 };
   const PARTS = [
-    { k: 'gram', name: DE ? 'Grammatik · Grammar' : 'Грамматика · Grammar', n: 15 },
-    { k: 'voc', name: DE ? 'Wortschatz · Vocabulary' : 'Лексика · Vocabulary', n: 10 },
-    { k: 'read', name: DE ? 'Lesen · Reading' : 'Чтение · Reading' },
-    { k: 'listen', name: DE ? 'Hören · Listening' : 'Аудирование · Listening', n: 8 }];
+    { k: 'gram', name: TR ? 'Dilbilgisi · Grammar' : DE ? 'Grammatik · Grammar' : 'Грамматика · Grammar', n: 15 },
+    { k: 'voc', name: TR ? 'Kelime · Vocabulary' : DE ? 'Wortschatz · Vocabulary' : 'Лексика · Vocabulary', n: 10 },
+    { k: 'read', name: TR ? 'Okuma · Reading' : DE ? 'Lesen · Reading' : 'Чтение · Reading' },
+    { k: 'listen', name: TR ? 'Dinleme · Listening' : DE ? 'Hören · Listening' : 'Аудирование · Listening', n: 8 }];
   const HIST = P + 'exams';
   let ex = null, timer = null;
 
@@ -76,8 +78,8 @@
     stopTimer();
     const h = LS.get(HIST, []), lv = LS.get(LG.levelKey || (P + 'level'), 'B1');
     const def = ORDER.includes(lv) ? lv : 'B1';
-    $('main').innerHTML = `<section class="xcard"><h2>${DE ? 'Prüfungstraining · Mock exam' : 'Пробный экзамен · Mock exam'}</h2>
-<p class="note">A timed practice exam in the style of ${DE ? 'the Goethe-Zertifikat' : 'ТРКИ, the Russian state test for foreigners'}. Four scored parts; you see the answers only after you hand in. Pass mark: <b>${PASS}%</b> in every part, as in the real exam.</p>
+    $('main').innerHTML = `<section class="xcard"><h2>${LG.t.examTitle}</h2>
+<p class="note">A timed practice exam in the style of ${TR ? 'the TYS, the Turkish proficiency exam of the Yunus Emre Institute' : DE ? 'the Goethe-Zertifikat' : 'ТРКИ, the Russian state test for foreigners'}. Four scored parts; you see the answers only after you hand in. Pass mark: <b>${PASS}%</b> in every part, as in the real exam.</p>
 <div class="seg segctl" id="xl" role="group" aria-label="Level">${ORDER.map(l => `<button data-l="${l}" aria-pressed="${l === def}">${l}</button>`).join('')}</div>
 <p class="exname" id="xn">${esc(NAME[def])}</p>
 <ol class="plan">${PARTS.map(p => `<li>${esc(p.name)}${p.k === 'gram' ? ' · 15 questions' : p.k === 'voc' ? ' · 10 questions' : p.k === 'read' ? ' · 2 texts' : S && S.tts ? ' · 8 recordings, each can be played twice' : ' · not available: this browser can’t play speech'}</li>`).join('')}</ol>
@@ -115,7 +117,7 @@ ${h.length ? `<section class="xcard"><h2>History</h2><ul class="tl">${h.slice(0,
   }
   function result(ps) {
     const rows = ps.map(p => ({ p, c: count(p.k) })), pass = rows.every(r => r.c.right / r.c.n * 100 >= PASS);
-    return `<section class="xcard xres ${pass ? 'pass' : 'fail'}"><p class="big">${pass ? (DE ? 'Bestanden' : 'Сдано') : (DE ? 'Noch nicht bestanden' : 'Пока не сдано')}</p>
+    return `<section class="xcard xres ${pass ? 'pass' : 'fail'}"><p class="big">${pass ? LG.t.passed : LG.t.failed}</p>
 <p class="note">${pass ? `You reached at least ${PASS}% in every part at ${ex.level}.` : `You need ${PASS}% in every part. Review the marked answers below, then practise the weak part.`}</p>
 <div class="nums4">${rows.map(({ p, c }) => `<div><b class="${c.right / c.n * 100 >= PASS ? 'up' : 'down'}">${Math.round(c.right / c.n * 100)}%</b><span>${p.name.split(' · ').pop()}<br>${c.right}/${c.n}</span></div>`).join('')}</div>
 <p class="note">${ps.some(p => p.k === 'gram') ? 'Grammar answers also count toward the coach, so missed ones come back in Mistake review.' : ''}</p></section>`;
@@ -130,7 +132,7 @@ ${h.length ? `<section class="xcard"><h2>History</h2><ul class="tl">${h.slice(0,
     const ps = parts(), r = {}; ps.forEach(p => { const c = count(p.k); r[p.k] = Math.round(c.right / c.n * 100); });
     const tot = ps.reduce((a, p) => a + count(p.k).right, 0), all = ps.reduce((a, p) => a + count(p.k).n, 0);
     const h = LS.get(HIST, []); h.unshift({ at: Date.now(), level: ex.level, parts: r, pct: Math.round(tot / all * 100), pass: ps.every(p => r[p.k] >= PASS), mins: Math.round((Date.now() - ex.start) / 60000) }); LS.set(HIST, h.slice(0, 50));
-    if (C) C.record(DE ? 'de-exam' : 'exam', 'exam', h[0].pass, 'exam:' + ex.level + ':' + h[0].at);
+    if (C) C.record(LG.id('exam'), 'exam', h[0].pass, 'exam:' + ex.level + ':' + h[0].at);
     show(); window.scrollTo(0, 0);
   }
   // ---------- timer ----------

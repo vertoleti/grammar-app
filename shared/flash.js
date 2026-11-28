@@ -5,6 +5,7 @@
    Config: window.VOC_CFG { decks, prefix, lang, tts, name, themes, forms }. */
 (function () {
   const VC = window.VOC_CFG, L = VC.lang, DE = L === 'de', K = n => VC.prefix + n;
+  const LGX = (window.GR_LANGS || {})[L] || window.GR_L, LNAME = LGX.en, LOW = LGX.low || (s => s.toLowerCase());
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const strip = s => String(s || '').replace(/<[^>]+>/g, '');
@@ -23,7 +24,7 @@
   const UNLOCK = 3;   // days
   const LEVELS = window.CEFR || [], LV = LEVELS.map(l => l.code);
   const THEMES = VC.themes || {};
-  const TL = (DE ? 'DE' : 'RU');
+  const TL = L.toUpperCase();
   const dk = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const C = window.GRCoach;
 
@@ -187,7 +188,7 @@ ${opts.bare ? '' : `<nav class="fc-nav" aria-label="Flashcards">${NAV.map(([k, n
     frame('decks', VC.name, `${hero}
 ${cfg.dir === 'both' && q.locked ? `<p class="fc-note">${q.locked} EN → ${TL} card${q.locked > 1 ? 's' : ''} will unlock once you recognise the words.</p>` : ''}
 <h2 class="fc-sh">Decks <small>new · learning · review</small></h2>
-<ul class="fc-decks">${LEVELS.map(l => deckRow(l.code, `${l.code} · ${l.en}`, DE && l.de ? l.de : l.ru)).join('')}${mine ? deckRow('mine', 'My cards', 'added by you') : ''}</ul>
+<ul class="fc-decks">${LEVELS.map(l => deckRow(l.code, `${l.code} · ${l.en}`, l[L] || l.ru)).join('')}${mine ? deckRow('mine', 'My cards', 'added by you') : ''}</ul>
 <p class="fc-note">“Study now” mixes every deck in your settings (levels: ${cfg.levels.length === LV.length ? 'all' : cfg.levels.join(', ')}${cfg.theme !== 'all' ? ', theme: ' + esc(String(THEMES[cfg.theme] || cfg.theme).split(' · ').pop()) : ''}). Tap a deck to study only that one.</p>`,
       { right: `<a class="fc-icon" href="#settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M4.2 7.5l2 1.2M17.8 15.3l2 1.2M4.2 16.5l2-1.2M17.8 8.7l2-1.2"/></svg></a>` });
   }
@@ -210,7 +211,7 @@ ${cfg.dir === 'both' && q.locked ? `<p class="fc-note">${q.locked} EN → ${TL} 
   function viewStudy() {
     if (!S.cur) {
       const q = queue(S.scope);
-      if (!S.scope && C) LS.set((DE ? 'de-' : 'gr-') + 'done-cards', C.dkey());
+      if (!S.scope && C) LS.set(LGX.P + 'done-cards', C.dkey());
       frame('study', '', `<div class="fc-studytop"><a class="fc-x" href="#decks" aria-label="Close">✕</a><span></span></div>
 <div class="fc-empty"><p class="fc-big">${S.done ? 'Well done!' : 'Nothing due'}</p><p class="fc-sub">${S.done ? `You studied ${S.done} card${S.done > 1 ? 's' : ''}.` : ''} ${isFinite(q.nextDue) ? `The next card is due in ${fmt(q.nextDue - Date.now())}.` : ''}</p>
 <div class="fc-row"><a class="fc-btn" href="#decks">Back to decks</a><button class="fc-btn" data-act="more">Learn 10 more</button></div></div>`, { bare: true });
@@ -221,7 +222,7 @@ ${cfg.dir === 'both' && q.locked ? `<p class="fc-note">${q.locked} EN → ${TL} 
     const state = !s ? 'new' : s.q === 'review' ? 'review' : 'learning';
     const front = d === 'r'
       ? `<p class="fc-term" lang="${L}">${esc(c.term)}</p><p class="fc-info">${esc(info(c))}</p>${TTS ? `<button class="fc-say" data-act="say" aria-label="Listen">▶</button>` : ''}`
-      : `<p class="fc-mean">${esc(c.meaning)}</p><p class="fc-info">${esc(c.cat || '')}${c.cat ? ' · ' : ''}say it in ${DE ? 'German' : 'Russian'}${DE && c.cat === 'noun' ? ', with der, die or das' : ''}</p>${cfg.type && !S.shown ? `<form class="fc-type" id="ftype"><input id="fans" lang="${L}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type it in ${DE ? 'German' : 'Russian'}"><button class="fc-btn">Check</button></form>` : ''}${S.typed ? typedView(c) : ''}`;
+      : `<p class="fc-mean">${esc(c.meaning)}</p><p class="fc-info">${esc(c.cat || '')}${c.cat ? ' · ' : ''}say it in ${LNAME}${DE && c.cat === 'noun' ? ', with der, die or das' : ''}</p>${cfg.type && !S.shown ? `<form class="fc-type" id="ftype"><input id="fans" lang="${L}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type it in ${DE ? 'German' : 'Russian'}"><button class="fc-btn">Check</button></form>` : ''}${S.typed ? typedView(c) : ''}`;
     const back = !S.shown ? '' : `<div class="fc-back-side">
 ${d === 'r' ? `<p class="fc-mean">${esc(c.meaning)}</p>` : `<p class="fc-term" lang="${L}">${esc(c.term)}</p>${TTS ? `<button class="fc-say" data-act="say" aria-label="Listen">▶</button>` : ''}`}
 ${formTable(c)}
@@ -300,7 +301,7 @@ ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe 
     const cnt = { all: cards.length, new: 0, learning: 0, young: 0, mature: 0, hard: 0, mine: 0 };
     cards.forEach(c => { const s = status(c); cnt[s]++; if (hardCard(c)) cnt.hard++; if (isMine(c)) cnt.mine++; });
     const F = [['all', 'All'], ['new', 'New'], ['learning', 'Learning'], ['young', 'Young'], ['mature', 'Mature'], ['hard', 'Hard'], ['mine', 'Mine']].filter(([k]) => k === 'all' || cnt[k]);
-    frame('browse', 'Browse', `<div class="fc-search"><input id="bq" type="search" placeholder="Search ${DE ? 'German' : 'Russian'} or English" value="${esc(B.q)}" autocomplete="off" lang="${L}"></div>
+    frame('browse', 'Browse', `<div class="fc-search"><input id="bq" type="search" placeholder="Search ${LNAME} or English" value="${esc(B.q)}" autocomplete="off" lang="${L}"></div>
 <div class="fc-chips" id="bf">${F.map(([k, n]) => `<button data-f="${k}" aria-pressed="${B.f === k}">${n} <small>${cnt[k]}</small></button>`).join('')}</div>
 <ul class="fc-list" id="bl"></ul><button class="fc-btn wide" id="bm" hidden>Show more</button>`);
     list();
@@ -366,11 +367,11 @@ ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe 
 <label class="fc-lab">Levels in “Study now”</label><div class="fc-seg multi" id="slv">${LV.map(l => `<button data-v="${l}" aria-pressed="${cfg.levels.includes(l)}">${l}</button>`).join('')}</div>
 <label class="fc-lab">Theme</label><select id="sth" class="fc-select"><option value="all">All themes</option>${Object.keys(THEMES).filter(t => themeCounts[t]).map(t => `<option value="${t}" ${cfg.theme === t ? 'selected' : ''}>${esc(String(THEMES[t]).split(' · ').pop())} (${themeCounts[t]})</option>`).join('')}</select>
 <label class="fc-check"><input type="checkbox" id="stype" ${cfg.type ? 'checked' : ''}> Type the answer on EN → ${TL} cards</label>
-<label class="fc-check"><input type="checkbox" id="sauto" ${cfg.auto ? 'checked' : ''}> Read ${DE ? 'German' : 'Russian'} words aloud automatically</label>
+<label class="fc-check"><input type="checkbox" id="sauto" ${cfg.auto ? 'checked' : ''}> Read ${LNAME} words aloud automatically</label>
 <p class="fc-note"><b>${TL} → EN (recognise)</b> is the easier direction: steps 1 and 10 minutes, then 1 day, “Easy” 4 days. <b>EN → ${TL} (recall)</b> is harder, so it has an extra 1-hour step, starts with a lower ease, “Easy” gives 3 days and intervals grow a little more slowly. A word’s EN → ${TL} card only appears once you recognise it reliably (its ${TL} → EN card is due in ${UNLOCK} days or more).</p></section>
-<section class="fc-panel"><h3>Add cards</h3><form id="addf" class="fc-form"><input id="at" required placeholder="${DE ? 'Wort, e.g. die Brücke' : 'Слово, e.g. мост'}" lang="${L}"><input id="am" required placeholder="Meaning in English"><div class="lk-sugs" id="asug"></div><input id="ae" placeholder="Example sentence (optional)" lang="${L}"><button class="fc-go">Add card</button></form><p class="fc-msg" id="amsg"></p></section>
-<section class="fc-panel"><h3>Import from Anki</h3><p class="fc-note">Paste or open an Anki text export (.txt or .tsv). With a <code>#columns:</code> header all fields are kept; otherwise column 1 is ${DE ? 'German' : 'Russian'} and column 2 English.</p>
-<input type="file" id="ifile" accept=".txt,.tsv,.csv,text/plain"><textarea id="itext" rows="4" placeholder="${DE ? 'das Haus&#9;house' : 'дом&#9;house'}"></textarea>
+<section class="fc-panel"><h3>Add cards</h3><form id="addf" class="fc-form"><input id="at" required placeholder="${LGX.t.word}" lang="${L}"><input id="am" required placeholder="Meaning in English"><div class="lk-sugs" id="asug"></div><input id="ae" placeholder="Example sentence (optional)" lang="${L}"><button class="fc-go">Add card</button></form><p class="fc-msg" id="amsg"></p></section>
+<section class="fc-panel"><h3>Import from Anki</h3><p class="fc-note">Paste or open an Anki text export (.txt or .tsv). With a <code>#columns:</code> header all fields are kept; otherwise column 1 is ${LNAME} and column 2 English.</p>
+<input type="file" id="ifile" accept=".txt,.tsv,.csv,text/plain"><textarea id="itext" rows="4" placeholder="${LGX.t.ex}"></textarea>
 <div class="fc-row"><select id="ilevel" class="fc-select">${LEVELS.map(l => `<option ${l.code === 'B1' ? 'selected' : ''}>${l.code}</option>`).join('')}</select><button class="fc-btn" id="ido">Import</button></div><p class="fc-msg" id="imsg"></p></section>
 <section class="fc-panel"><h3>Export to Anki</h3><p class="fc-note">Download the words you’ve practised as an Anki file (note type Vocab). Cards keep their id, so importing again updates them in Anki instead of making copies.</p>
 <div class="fc-row"><button class="fc-btn" data-x="all">All practised</button><button class="fc-btn" data-x="hard">Only hard</button><button class="fc-btn" data-x="mine">Only mine</button></div><p class="fc-msg" id="xmsg"></p>
@@ -386,7 +387,7 @@ ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe 
     $('at').addEventListener('input', () => { clearTimeout(st2); const w = $('at').value.trim(); if (w.length < 2 || !window.GRMeanings) { $('asug').innerHTML = ''; return; } st2 = setTimeout(() => { if (!$('asug')) return; $('asug').innerHTML = '<span class="lk-wait">Finding meanings…</span>'; GRMeanings.suggest(L, w, []).then(r => { if ($('at') && $('asug') && $('at').value.trim() === w) GRMeanings.chips($('asug'), r, m => { $('am').value = m; }, lemma => { $('at').value = lemma; $('at').dispatchEvent(new Event('input')); }); }); }, 600); });
     $('addf').addEventListener('submit', e => {
       e.preventDefault(); const t = $('at').value.trim(), m = $('am').value.trim(); if (!t || !m) return;
-      const id = (DE ? 'de-my-' : 'my-') + hash(t + '|' + m), list = custom();
+      const id = (L === 'ru' ? 'my-' : L + '-my-') + hash(t + '|' + m), list = custom();
       if (!list.some(c => c.id === id)) list.push({ id, term: t, kind: /\s/.test(t) ? 'phrase' : 'word', cat: '', gender: '', forms: '', grammar: '', meaning: m, ex: $('ae').value.trim(), exEn: '', mistake: '', notes: 'Added in the flashcards', ipa: '', level: cfg.levels[0] || 'B1', theme: 'imported', src: 'import' });
       LS.set(K('custom'), list); setCards(cards.concat(list));
       $('at').value = ''; $('am').value = ''; $('ae').value = ''; $('amsg').textContent = `Added “${t}”. It’s in the deck “My cards”.`;
@@ -394,7 +395,7 @@ ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe 
     $('ifile').addEventListener('change', async () => { const f = $('ifile').files[0]; if (f) $('itext').value = await f.text(); });
     $('ido').addEventListener('click', () => {
       const got = parseTSV($('itext').value, $('ilevel').value, 'import');
-      if (!got.length) { $('imsg').textContent = `No cards found. Each line needs the ${DE ? 'German' : 'Russian'} word, a tab, then English.`; return; }
+      if (!got.length) { $('imsg').textContent = `No cards found. Each line needs the ${LNAME} word, a tab, then English.`; return; }
       const list = custom(), ids = new Set(list.map(c => c.id)); let added = 0;
       got.forEach(c => { if (!ids.has(c.id) && !byId[c.id]) { list.push(c); added++; } });
       LS.set(K('custom'), list); setCards(cards.concat(list));
@@ -415,9 +416,9 @@ ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe 
       rows.push(XCOLS.map(k => String(r[k] == null ? '' : r[k]).replace(/[\t\n\r]+/g, ' ')).join('\t'));
     });
     if (!rows.length) { $('xmsg').textContent = which === 'hard' ? 'No hard words yet.' : which === 'mine' ? 'You haven’t added any cards yet.' : 'Study some cards first: only cards you’ve seen are exported.'; return; }
-    const head = ['#separator:tab', '#html:true', '#notetype:Vocab', '#deck:Languages::' + (DE ? 'German' : 'Russian'), '#guid column:24', '#tags column:25', '#columns:' + XCOLS.join('\t')];
+    const head = ['#separator:tab', '#html:true', '#notetype:Vocab', '#deck:Languages::' + LNAME, '#guid column:24', '#tags column:25', '#columns:' + XCOLS.join('\t')];
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([head.concat(rows).join('\n') + '\n'], { type: 'text/tab-separated-values' }));
-    a.download = `${DE ? 'german' : 'russian'}-${which}-${dk()}.tsv`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    a.download = `${LNAME.toLowerCase()}-${which}-${dk()}.tsv`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
     $('xmsg').textContent = `Exported ${rows.length} card${rows.length > 1 ? 's' : ''}.`;
   }
 

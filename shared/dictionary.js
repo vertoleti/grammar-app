@@ -2,8 +2,8 @@
    searchable and filterable, with your learning status. Tap a word for forms, an example, audio, and to learn it. */
 (function () {
   const LG = window.GR_L || { code: 'ru', root: '../' }, L = LG.code, DE = L === 'de';
-  const ROOT = LG.root || '../', VP = DE ? 'de-voc-' : 'voc-';
-  const DECKS = DE ? ['de/vocabulary/decks/de-core.tsv'] : ['vocabulary/decks/ru-core.tsv', 'vocabulary/decks/ru-levels.tsv'];
+  const ROOT = LG.root || '../', VP = LG.vp;
+  const DECKS = LG.decks;
   const FLASH = '../vocabulary/';
   const S = window.GRSpeech;
   const $ = id => document.getElementById(id);
@@ -13,7 +13,7 @@
   const fold = s => strip(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ё/g, 'е').replace(/ß/g, 'ss');
   const ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
   const PAGE = 60;
-  const FORMS = DE ? 'de/vocabulary/decks/de-forms.json' : 'vocabulary/decks/ru-forms.json';
+  const FORMS = LG.forms;
   let forms = null, formsP = null;
   const loadForms = () => formsP || (formsP = fetch(new URL(FORMS, new URL(ROOT, location.href))).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => (forms = j)));
   function table(f) {
@@ -76,13 +76,13 @@
 
   function page() {
     $('main').innerHTML = `<section class="xcard dict">
-<div class="dsearch"><input id="dq" type="search" placeholder="${DE ? 'Search German or English' : 'Search Russian or English'}" aria-label="Search" autocomplete="off" lang="${L}"><span id="dcount" class="mute"></span></div>
+<div class="dsearch"><input id="dq" type="search" placeholder="Search ${LG.en} or English" aria-label="Search" autocomplete="off" lang="${L}"><span id="dcount" class="mute"></span></div>
 <div class="seg segctl dseg" id="dstat" role="group" aria-label="Status"></div>
 <div class="seg segctl dseg" id="dlv" role="group" aria-label="Level"></div>
 <ul class="dlist" id="dlist"><li class="empty">Loading…</li></ul>
 <button class="btn" id="dmore" hidden></button></section>
 <section class="xcard"><details class="refbox" id="dadd"><summary>Add your own word</summary><div class="refin"><form id="daf" class="impf">
-<input id="dat" required placeholder="${DE ? 'Wort, e.g. die Stadtbibliothek' : 'Слово, e.g. библиотека'}" lang="${L}" aria-label="Word"><input id="dam" required placeholder="Meaning in English" aria-label="Meaning"><div class="lk-sugs" id="dsug"></div>
+<input id="dat" required placeholder="${LG.t.word2}" lang="${L}" aria-label="Word"><input id="dam" required placeholder="Meaning in English" aria-label="Meaning"><div class="lk-sugs" id="dsug"></div>
 <div class="row"><button class="btn go">Add to dictionary and flashcards</button></div></form></div></details>
 <p class="note">Learning happens in the <a href="${FLASH}">flashcards</a>. Words you add while reading also appear here.</p></section>`;
     let t = null;

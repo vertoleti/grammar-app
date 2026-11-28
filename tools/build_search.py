@@ -1,4 +1,4 @@
-"""Builds the search index of the grammar guides: shared/search-ru.js and shared/search-de.js.
+"""Builds the search index of the grammar guides: shared/search-ru.js, shared/search-de.js and shared/search-tr.js.
 Each section: id, title, chapter, a short snippet and its plain text for matching.
 Run after editing guide/*.txt: python3 tools/build_search.py"""
 import glob, json, re
@@ -38,4 +38,4 @@ def build(code):
 
 
 if __name__ == '__main__':
-    build('ru'); build('de')
+    build('ru'); build('de'); build('tr')

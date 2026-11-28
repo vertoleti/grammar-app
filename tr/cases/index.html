@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hâller</title>
+<meta name="description" content="Turkish cases: accusative, dative, locative, ablative and genitive, with vowel harmony.">
+<meta name="theme-color" content="#f6f6f4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Грамматика">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script src="../../shared/progress.js"></script>
+<script>window.GR_LANG='tr'</script>
+<script src="../../shared/lang.js"></script>
+<script src="../../shared/config.js"></script>
+<script src="../../shared/account.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/engine.css">
+<link rel="stylesheet" href="../../shared/ui.css">
+<style>:root{--red:#1f8a3b}</style>
+<link rel="stylesheet" href="../../shared/theme.css">
+</head>
+<body>
+<header class="top band">
+  <div class="wrap">
+    <div class="head">
+      <div class="brand"><a class="m" href="../" aria-label="All exercises" title="All exercises">2</a><div><p class="home"><a href="../">← Tüm alıştırmalar · All exercises</a> · <a href="../grammar/">Dilbilgisi · Guide</a></p><h1>Hâller</h1><p class="sub">Cases<span id="count" hidden></span></p></div></div>
+      <div class="score" id="score"></div>
+    </div>
+    <div class="track" id="track" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap layout">
+    <div class="maincol">
+      <section class="card" id="card" aria-live="polite"></section>
+      <p class="keys">Keyboard: <kbd>1</kbd>–<kbd>6</kbd> to choose, <kbd>Enter</kbd> for the next station. Tap any Turkish word to look it up.</p>
+    </div>
+    <aside class="ctrls" data-sheet>
+      <section class="grp" data-all="All levels" data-fmt="Level {v}"><h3>Level · Seviye</h3><div class="seg segctl" id="lvls" role="group" aria-label="Level"></div></section>
+      <section class="grp" data-all="All topics"><h3>Topic · Konu</h3><div class="seg list" id="topics" role="group" aria-label="Topic"></div></section>
+      <section class="grp" data-fmt="{v} the form"><h3>Answer by · Cevap</h3><div class="seg segctl" id="modes" role="group" aria-label="Answer mode"><button id="m-pick" data-m="pick">Choose</button><button id="m-type" data-m="type">Type</button><button id="m-listen" data-m="listen">Listen</button></div></section>
+      <section class="grp" data-fmt="Translation {v}"><h3>Translation · Çeviri</h3><div class="seg segctl" id="ens" role="group" aria-label="Translation"><button id="e-after" data-e="after">after answering</button><button id="e-always" data-e="always">always</button></div></section>
+      <section class="grp" data-fmt="{v}"><h3>Steps · Adımlar</h3><div class="seg segctl" id="steps" role="group" aria-label="Steps"><button id="s-one" data-s="one">One step</button><button id="s-two" data-s="two">Two steps</button></div></section>
+      <section class="grp" data-fmt="{v} per round" data-all="Every question"><h3>Questions per round · Tur başına soru</h3><div class="seg segctl" id="sizes" role="group" aria-label="Questions per round"></div></section>
+      <p class="note">Progress is saved in this browser. <a href="../../profile/">Sign in to keep it on every device · Profil</a></p>
+    </aside>
+  </div>
+</main>
+
+<section class="band ref">
+  <div class="wrap">
+    <details class="refbox"><summary>Özet · Quick reference <a href="../grammar/">Dilbilgisi · Full guide →</a></summary><div class="refin">
+<div class="cols"><div><h3>The six cases</h3><div class="tbl"><table><thead><tr><th>Case</th><th>Ending</th><th>ev</th><th>okul</th><th>araba</th></tr></thead><tbody><tr><td>Yalın</td><td>–</td><td>ev</td><td>okul</td><td>araba</td></tr><tr><td>Belirtme (acc)</td><td>-(y)ı</td><td>evi</td><td>okulu</td><td>arabayı</td></tr><tr><td>Yönelme (dat)</td><td>-(y)a</td><td>eve</td><td>okula</td><td>arabaya</td></tr><tr><td>Bulunma (loc)</td><td>-da</td><td>evde</td><td>okulda</td><td>arabada</td></tr><tr><td>Ayrılma (abl)</td><td>-dan</td><td>evden</td><td>okuldan</td><td>arabadan</td></tr><tr><td>Tamlayan (gen)</td><td>-(n)ın</td><td>evin</td><td>okulun</td><td>arabanın</td></tr></tbody></table></div></div><div><h3>Vowel harmony</h3><div class="tbl"><table><thead><tr><th>Last vowel</th><th>2-way (a/e)</th><th>4-way (ı/i/u/ü)</th></tr></thead><tbody><tr><td>a, ı</td><td>a</td><td>ı</td></tr><tr><td>o, u</td><td>a</td><td>u</td></tr><tr><td>e, i</td><td>e</td><td>i</td></tr><tr><td>ö, ü</td><td>e</td><td>ü</td></tr></tbody></table></div><p class="note">-da and -dan become -ta and -tan after f, s, t, k, ç, ş, h, p (parkta, sokaktan). Longer words in p, ç, k soften before a vowel: kitap → kitabı, ağaç → ağacı, çocuk → çocuğu. Names take an apostrophe: İstanbul’da.</p></div></div>
+    </div></details>
+  </div>
+</section>
+<script src="../../shared/levels.js"></script>
+<script src="../../shared/guide-map.js"></script>
+<script src="../../shared/lines.js"></script>
+<script src="data.js"></script>
+<script src="../../shared/coach.js"></script>
+<script src="../../shared/ui.js"></script>
+<script src="../../shared/engine.js"></script>
+<script src="../../shared/lookup.js"></script>
+</body>
+</html>

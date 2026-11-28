@@ -1,0 +1,84 @@
+# Sentences {#sentences}
+
+## Word order {#word-order}
+
+@for tr-sent
+
+The basic order is **subject – object – verb**: _Ali kitabı okudu_ (Ali read the book). The verb comes last. Time and place usually come early: _Dün akşam evde film izledik_.
+
+Before the verb, the order is flexible, and the word just before the verb gets the focus: _Ali kitabı dün okudu_ (Ali read the book **yesterday**). Question words also go right before the verb: _Sen nereye gidiyorsun?_
+
+Modifiers always come before what they modify: adjectives before nouns (_güzel bir ev_), and whole clauses before nouns too (_dün okuduğum kitap_, the book I read yesterday).
+
+## And, but, because {#connectors}
+
+| Word | Meaning | Example |
+| ve | and | Ali ve Ayşe |
+| ama, fakat | but | Yorgunum ama mutluyum. |
+| veya, ya da | or | Çay veya kahve? |
+| çünkü | because | Gelemedim çünkü hastaydım. |
+| bu yüzden, o yüzden | so, that’s why | Hastaydım, bu yüzden gelemedim. |
+| de / da | too, also | Ben de geliyorum. |
+| ki | that (from Persian, in speech) | Duydum ki taşınmışsın. |
+
+Turkish often joins clauses with verb endings instead of words like “when, after, because”. The next sections show them.
+
+# Joining clauses {#clauses}
+
+## When, while, after, without {#converbs}
+
+@for tr-clause:zarf
+
+These endings turn a verb into an adverb clause. The tense comes from the main verb at the end.
+
+| Ending | Meaning | Example |
+| -(y)ınca | when, once | Eve gelince yemek yedim. — When I got home, I ate. |
+| -(ı)rken (aorist + ken) | while | Yürürken müzik dinlerim. — I listen to music while walking. |
+| -dıktan sonra | after | İşten çıktıktan sonra spor yapıyorum. — After leaving work I do sport. |
+| -madan (önce) | without (before) | Kahvaltı yapmadan çıktım. — I left without breakfast. Yemeden önce … — Before eating … |
+| -(y)ıp | and (then) | Markete gidip ekmek aldım. — I went to the shop and bought bread. |
+| -dığı için | because | Hasta olduğum için gelemedim. — Because I was ill I couldn’t come. |
+
+## The man who, the book that {#participles}
+
+@for tr-clause:sifat
+
+English relative clauses (“the man who …”, “the book that …”) come **before** the noun in Turkish, as participles.
+
+| When the noun … | Ending | Example | Meaning |
+| does the action (subject) | -(y)an | kapıda bekleyen adam | the man (who is) waiting at the door |
+| is the object or place, past/present | -dık + possessive | dün okuduğum kitap | the book (that) I read yesterday |
+| is the object or place, future | -(y)acak + possessive | yarın izleyeceğimiz film | the film (that) we will watch tomorrow |
+
+The possessive on _-dık_ / _-acak_ shows who does the action: _okuduğum_ (that I read), _okuduğun_ (that you read), _okuduğu_ (that he read), _okuduğumuz_ (that we read). The _k_ softens to _ğ_ before the vowel.
+
+> Partiye gelen herkes eğlendi. — Everyone who came to the party had fun.
+> Oturduğum ev çok eski. — The house I live in is very old.
+
+## To swim, that he came: verbal nouns {#verbal-nouns}
+
+@for tr-clause:isim
+
+| Form | Use | Example |
+| -mak / -mek | an activity, your own action; with a case if the verb needs one | Yüzmeyi seviyorum. Gitmek istiyorum. Öğrenmeye başladım. Beklemekten yoruldum. |
+| -ma + possessive | someone else’s action that is wanted, needed, asked for | Gelmeni istiyorum. — I want you to come. |
+| -dık + possessive | a fact: know, hear, say, realise that | Geldiğini biliyorum. — I know that you came. |
+| -acak + possessive | a future fact | Geleceğini bilmiyordum. — I didn’t know you would come. |
+
+> Doktor sigarayı bırakmamı söyledi. — The doctor told me to stop smoking.
+> Onların evlendiklerini duydum. — I heard they got married.
+
+## Have it done, it was done: causative and passive {#voice}
+
+@for tr-clause:cat
+
+| Voice | Ending | Example |
+| Causative (have / make someone do) | -dır (-tır), -t after a vowel or after l, r; some verbs -ır, -ar | kesmek → kestirmek (have cut), yapmak → yaptırmak, okumak → okutmak, yatmak → yatırmak |
+| Passive (be done) | -ıl after most consonants, -ın after l, -n after a vowel | yapmak → yapılmak, bilmek → bilinmek, okumak → okunmak, beklemek → beklenmek |
+
+> Dün saçımı kestirdim. — I had my hair cut yesterday.
+> Öğretmen bize ödev yaptırdı. — The teacher made us do homework.
+> Bu ev 1920’de yapıldı. — This house was built in 1920.
+> Türkiye’de çok çay içilir. — A lot of tea is drunk in Turkey.
+
+The person made to do something takes the dative (_bize yaptırdı_); in the passive, the doer can be added with _tarafından_ (_herkes tarafından bilinir_).

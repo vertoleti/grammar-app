@@ -1,4 +1,4 @@
-"""Builds the two home pages, index.html (Russian) and de/index.html (German), from one template.
+"""Builds the home pages, index.html (Russian), de/index.html (German) and tr/index.html (Turkish), from one template.
 Behaviour lives in shared/hub.js, styles in shared/hub.css. Run: python3 tools/build_hub.py"""
 import json
 
@@ -15,7 +15,7 @@ LANGS = {
   'ru': dict(path='index.html', R='', title='Грамматика', mark='Р', sub='Russian · Русский', color='#c8102e',
              catalog='catalog.js', texts='reading/texts.js',
              cur=('./?ru', 'ru'), other=('de/', 'de'),
-             head='', redirect='<script>try{if(JSON.parse(localStorage.getItem(\'gr-lang\')||\'"ru"\')===\'de\'&&!/[?&]ru\\b/.test(location.search))location.replace(\'de/\'+location.hash)}catch(e){}</script>\n',
+             head='', redirect='<script>try{var gl=JSON.parse(localStorage.getItem(\'gr-lang\')||\'"ru"\');if((gl===\'de\'||gl===\'tr\')&&!/[?&]ru\\b/.test(location.search))location.replace(gl+\'/\'+location.hash)}catch(e){}</script>\n',
              h=dict(today='Сегодня', grammar='Грамматика', words='Слова', reading='Чтение', progress='Прогресс'),
              cfg=dict(code='ru', levelKey='gr-level', placedKey='gr-placed', vp='voc-', read='gr-', last='gr-last', exams='gr-exams', me='Я',
                       mix='Ежедневно', dict='Словарь', profile='profile/', sw='sw.js', examName='ТРКИ',
@@ -28,15 +28,25 @@ LANGS = {
              cfg=dict(code='de', levelKey='de-level', placedKey='de-placed', vp='de-voc-', read='de-', last='de-last', exams='de-exams', me='I',
                       mix='Täglich', dict='Wörterbuch', profile='../profile/', sw='../sw.js', examName='Goethe',
                       groups=[['verbs', 'Verben · Verbs'], ['nouns', 'Nomen · Nouns and prepositions'], ['adj', 'Adjektive · Adjectives'], ['syntax', 'Satzbau · Sentence structure'], ['adv', 'Fortgeschritten · Advanced']])),
+  'tr': dict(path='tr/index.html', R='../', title='Dilbilgisi', mark='T', sub='Turkish · Türkçe', color='#b4232a',
+             catalog='catalog-tr.js', texts='reading/texts.js',
+             cur=('./', 'tr'), other=('../?ru', 'ru'),
+             head="<script>window.GR_LANG='tr'</script>\n", redirect='',
+             h=dict(today='Bugün', grammar='Dilbilgisi', words='Kelimeler', reading='Okuma', progress='İlerleme'),
+             cfg=dict(code='tr', levelKey='tr-level', placedKey='tr-placed', vp='tr-voc-', read='tr-', last='tr-last', exams='tr-exams', me='B',
+                      mix='Günlük', dict='Sözlük', profile='../profile/', sw='../sw.js', examName='TYS',
+                      groups=[['basics', 'Temel · The basics'], ['nouns', 'İsimler · Cases, possession, postpositions'], ['verbs', 'Fiiller · Verbs and tenses'], ['adv', 'İleri · Linking clauses']])),
 }
 
 
 def page(L):
     R = L['R']
-    ru_first = L['cfg']['code'] == 'ru'
+    code = L['cfg']['code']
+    ru_first = code == 'ru'
+    to = lambda t: ('./?ru' if t == 'ru' else t + '/') if ru_first else ('../?ru' if t == 'ru' else ('./' if t == code else '../' + t + '/'))
     sw = (f'<span class="langsel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>'
-          f'<select id="langsel" aria-label="Language" data-ru="{"./?ru" if ru_first else "../?ru"}" data-de="{"de/" if ru_first else "./"}">'
-          f'<option value="ru"{" selected" if ru_first else ""}>Русский</option><option value="de"{"" if ru_first else " selected"}>Deutsch</option></select></span>')
+          f'<select id="langsel" aria-label="Language" data-ru="{to("ru")}" data-de="{to("de")}" data-tr="{to("tr")}">'
+          + ''.join(f'<option value="{k}"{" selected" if k == code else ""}>{n}</option>' for k, n in (('ru', 'Русский'), ('de', 'Deutsch'), ('tr', 'Türkçe'))) + '</select></span>')
     tabs = ''.join(f'<a href="#{k}" data-tab="{k}"><svg viewBox="0 0 24 24" aria-hidden="true">{ICON[k]}</svg>{n}</a>' for k, n in TABS)
     h = L['h']
     return f'''<!DOCTYPE html>

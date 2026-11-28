@@ -1,5 +1,5 @@
 // Offline support for Грамматика. Bump VERSION whenever files change.
-const VERSION = 'grammar-v37';
+const VERSION = 'grammar-v38';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'verbs-of-motion/', 'verbs-of-motion/index.html',
@@ -9,6 +9,9 @@ const SHELL = [
   'shared/lang.js', 'shared/theme.css', 'shared/extra.css', 'shared/review.js', 'shared/speech.js', 'shared/reading.js', 'shared/phrases.js', 'shared/exam.js', 'shared/hub.js', 'shared/flash.js', 'shared/flash.css', 'shared/search.js', 'shared/search-ru.js', 'shared/search-de.js', 'shared/cloze.js', 'shared/writing.js', 'writing/', 'writing/tasks.js', 'de/writing/', 'de/writing/tasks.js', 'cloze/', 'de/cloze/', 'vocabulary/decks/ru-cloze.json', 'de/vocabulary/decks/de-cloze.json', 'shared/hub.css', 'shared/dictionary.js', 'vocabulary/decks/ru-forms.json', 'de/vocabulary/decks/de-forms.json', 'dictionary/', 'de/dictionary/', 'exam/', 'de/exam/', 'phrases/', 'phrases/data.js', 'de/phrases/', 'de/phrases/data.js', 'reading/', 'reading/texts.js', 'reading/series.js', 'de/reading/', 'de/reading/texts.js', 'de/reading/series.js', 'review/', 'de/review/', 'de/genus/', 'de/genus/data.js', 'de/genus/app.js', 'shared/guide.css', 'shared/guide-map.js', 'grammar/', 'de/grammar/', 'shared/lines.js', 'shared/catalog-de.js',
   'de/', 'de/vocabulary/', 'de/vocabulary/decks/de-core.tsv', 'de/mix/', 'de/placement/', 'de/saetze/', 'de/saetze/data.js', 'de/tabellen/', 'de/tabellen/data.js',
   'de/verbs/', 'de/verbs/data.js', 'de/cases/', 'de/cases/data.js', 'de/prep/', 'de/prep/data.js', 'de/adj/', 'de/adj/data.js', 'de/conn/', 'de/conn/data.js', 'de/konj/', 'de/konj/data.js', 'de/adv/', 'de/adv/data.js',
+  'tr/', 'tr/vocabulary/', 'tr/vocabulary/decks/tr-core.tsv', 'tr/mix/', 'tr/placement/', 'tr/cumleler/', 'tr/cumleler/data.js', 'tr/tablolar/', 'tr/tablolar/data.js',
+  'tr/verbs/', 'tr/verbs/data.js', 'tr/cases/', 'tr/cases/data.js', 'tr/poss/', 'tr/poss/data.js', 'tr/be/', 'tr/be/data.js', 'tr/post/', 'tr/post/data.js', 'tr/modal/', 'tr/modal/data.js', 'tr/clause/', 'tr/clause/data.js',
+  'tr/reading/', 'tr/reading/texts.js', 'tr/reading/series.js', 'tr/phrases/', 'tr/phrases/data.js', 'tr/uyum/', 'tr/uyum/data.js', 'tr/uyum/app.js', 'tr/grammar/', 'shared/catalog-tr.js', 'shared/search-tr.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'
 ];
 

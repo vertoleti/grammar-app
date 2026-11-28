@@ -2,7 +2,7 @@
 {
 const LG = window.GR_L || { code: 'ru', tts: 'ru-RU', levelKey: 'gr-level', listen: '${LG.listen}', how: '${LG.how}', norm: s => String(s).toLowerCase().replace(/ё/g, 'е') };
 const DE = LG.code === 'de';
-const D = window.SENTENCES, COACH = window.GRCoach, ID = DE ? 'de-sent' : 'sent';
+const D = window.SENTENCES, COACH = window.GRCoach, ID = LG.id ? LG.id('sent') : 'sent';
 const $ = id => document.getElementById(id);
 const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -10,7 +10,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const norm = s => LG.norm(s).replace(/[.,!?;:«»"“”„()]/g, ' ').replace(/\s[—–-]\s/g, ' ').replace(/\s+/g, ' ').trim();
 const words = s => norm(s).split(' ').filter(Boolean);
 const ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
-const MODES = DE ? { tr: 'Übersetzen · Translate', order: 'Satzbau · Word order', dict: 'Diktat · Dictation', err: 'Fehler finden · Find the mistake' } : { tr: 'Перевод · Translate', order: 'Порядок слов · Word order', dict: 'Диктант · Dictation', err: 'Найди ошибку · Find the mistake' };
+const MODES = LG.code === 'tr' ? { tr: 'Çeviri · Translate', order: 'Kelime sırası · Word order', dict: 'Dikte · Dictation', err: 'Hatayı bul · Find the mistake' } : DE ? { tr: 'Übersetzen · Translate', order: 'Satzbau · Word order', dict: 'Diktat · Dictation', err: 'Fehler finden · Find the mistake' } : { tr: 'Перевод · Translate', order: 'Порядок слов · Word order', dict: 'Диктант · Dictation', err: 'Найди ошибку · Find the mistake' };
 const TOP = Object.assign({ smart: LG.smart || 'Рекомендуем · Recommended' }, MODES);
 const TTS = 'speechSynthesis' in window;
 const SIZES = [5, 10, 20];
@@ -149,11 +149,11 @@ function qHTML() {
   const meta = `<div class="meta"><span>${q.lv}${r ? ' · ' + MODES[q.m].split(' · ')[1] : ''}</span><span>Station ${st.i + 1} of ${st.round.length}</span></div>`;
   let body = '', fb = '';
   if (q.m === 'tr') {
-    body = `<p class="en big-en">${esc(q.en)}</p><h2 class="ask">Translate into ${DE ? 'German' : 'Russian'}</h2>` + (r ? '' : `<form class="type" id="f"><input id="ans" lang="${LG.code}" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="${DE ? 'Auf Deutsch schreiben…' : 'Напишите по-русски…'}" value="${esc(st.typed)}"><button class="btn go">Check</button></form>`);
+    body = `<p class="en big-en">${esc(q.en)}</p><h2 class="ask">Translate into ${LG.en || 'Russian'}</h2>` + (r ? '' : `<form class="type" id="f"><input id="ans" lang="${LG.code}" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="${LG.t ? LG.t.translateTo : 'Напишите по-русски…'}" value="${esc(st.typed)}"><button class="btn go">Check</button></form>`);
   } else if (q.m === 'dict') {
-    body = `<div class="listen"><button class="btn go" data-act="say">${LG.listen}</button><button class="btn" data-act="slow">Slower</button></div><h2 class="ask">Write what you hear</h2>` + (r ? '' : `<form class="type" id="f"><input id="ans" lang="${LG.code}" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="${DE ? 'Schreib, was du hörst…' : 'Пишите…'}"><button class="btn go">Check</button></form>`);
+    body = `<div class="listen"><button class="btn go" data-act="say">${LG.listen}</button><button class="btn" data-act="slow">Slower</button></div><h2 class="ask">Write what you hear</h2>` + (r ? '' : `<form class="type" id="f"><input id="ans" lang="${LG.code}" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="${LG.t ? LG.t.write : 'Пишите…'}"><button class="btn go">Check</button></form>`);
   } else if (q.m === 'order') {
-    if (!st.bank) { const t = q.ru.replace(/[.,!?]/g, '').split(/\s+/).filter(w => w && !/^[—–-]$/.test(w)); if (DE ? DE_LOWER.has(t[0].toLowerCase()) : !/^(Анна|Москв|Санкт|Петербург|Россия)/.test(t[0])) t[0] = t[0].toLowerCase(); let b; do { b = shuf(t.map((w, i) => ({ w, i }))); } while (t.length > 2 && b.every((x, k) => x.i === k)); st.bank = b; }
+    if (!st.bank) { const t = q.ru.replace(/[.,!?]/g, '').split(/\s+/).filter(w => w && !/^[—–-]$/.test(w)); if (LG.code === 'tr' ? !/^(Ali|Ayşe|Anna|Ahmet|Mehmet|Elif|İstanbul|Ankara|İzmir|Türk|Bodrum|Antalya)/.test(t[0]) : DE ? DE_LOWER.has(t[0].toLowerCase()) : !/^(Анна|Москв|Санкт|Петербург|Россия)/.test(t[0])) t[0] = LG.low ? LG.low(t[0]) : t[0].toLowerCase(); let b; do { b = shuf(t.map((w, i) => ({ w, i }))); } while (t.length > 2 && b.every((x, k) => x.i === k)); st.bank = b; }
     const used = new Set(st.ans);
     body = `<p class="en big-en">${esc(q.en)}</p><h2 class="ask">Put the words in order</h2>
 <div class="build${r ? '' : ' live'}" id="build" aria-label="Your sentence">${st.ans.length ? st.ans.map(i => `<button class="tile" data-act="out" data-i="${i}" ${r ? 'disabled' : ''}>${esc(st.bank[i].w)}</button>`).join('') : '<span class="ph">Tap the words below</span>'}</div>

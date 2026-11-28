@@ -8,4 +8,6 @@ window.CEFR = [
   { code: 'C2', en: 'Proficient', ru: 'Четвёртый', test: 'ТРКИ-4', de: 'Annähernd muttersprachlich', testDe: 'Goethe-Zertifikat C2' }
 ];
 // On German pages the native-language name fields show the German names.
+window.CEFR.forEach((l, i) => { l.tr = ['Başlangıç', 'Temel', 'Orta', 'Orta üstü', 'İleri', 'Üst düzey'][i]; l.testTr = 'TYS ' + l.code; });
 if (window.GR_LANG === 'de') window.CEFR.forEach(l => { l.ru = l.de; l.test = l.testDe; });
+if (window.GR_LANG === 'tr') window.CEFR.forEach(l => { l.ru = l.tr; l.test = l.testTr; });

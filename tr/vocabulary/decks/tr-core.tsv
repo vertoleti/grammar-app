@@ -1,0 +1,425 @@
+#separator:tab
+#html:true
+#notetype:Vocab
+#deck:Languages::Turkish
+#guid column:24
+#tags column:25
+#columns:term	language	kind	category	article	gender	forms	grammar	meaning_en	example_target	example_en	common_mistake	register	cefr	frequency	notes	ipa	image	audio	audio_sentence	voice	headword	partner_word	id	tags
+ev	tr	word	noun			evi, evler, evde		house, home	Evimiz çok büyük değil.	Our house isn’t very big.			A1							tr_TR			tr-wrd-0001	tr word home a1
+oda	tr	word	noun			odayı, odalar, odada		room	Odam çok aydınlık.	My room is very bright.			A1							tr_TR			tr-wrd-0002	tr word home a1
+kapı	tr	word	noun			kapıyı, kapılar, kapıda		door	Kapıyı kapatır mısın?	Could you close the door?			A1							tr_TR			tr-wrd-0003	tr word home a1
+pencere	tr	word	noun			pencereyi, pencereler, pencerede		window	Pencereyi aç, lütfen.	Open the window, please.			A1							tr_TR			tr-wrd-0004	tr word home a1
+masa	tr	word	noun			masayı, masalar, masada		table	Kitaplar masanın üstünde.	The books are on the table.			A1							tr_TR			tr-wrd-0005	tr word home a1
+sandalye	tr	word	noun			sandalyeyi, sandalyeler, sandalyede		chair	Bu sandalye çok rahat.	This chair is very comfortable.			A1							tr_TR			tr-wrd-0006	tr word home a1
+yatak	tr	word	noun			yatağı, yataklar, yatakta		bed	Yatağım çok rahat.	My bed is very comfortable.			A1							tr_TR			tr-wrd-0007	tr word home a1
+mutfak	tr	word	noun			mutfağı, mutfaklar, mutfakta		kitchen	Annem mutfakta.	My mum is in the kitchen.			A1							tr_TR			tr-wrd-0008	tr word home a1
+banyo	tr	word	noun			banyoyu, banyolar, banyoda		bathroom	Banyo nerede?	Where is the bathroom?			A1							tr_TR			tr-wrd-0009	tr word home a1
+bahçe	tr	word	noun			bahçeyi, bahçeler, bahçede		garden	Bahçede çiçekler var.	There are flowers in the garden.			A1							tr_TR			tr-wrd-0010	tr word home a1
+anahtar	tr	word	noun			anahtarı, anahtarlar, anahtarda		key	Anahtarımı bulamıyorum.	I can’t find my key.			A1							tr_TR			tr-wrd-0011	tr word home a1
+daire	tr	word	noun			daireyi, daireler, dairede		flat, apartment	Üç odalı bir daire arıyoruz.	We’re looking for a three-room flat.			A2							tr_TR			tr-wrd-0012	tr word home a2
+kira	tr	word	noun			kirayı, kiralar, kirada		rent	Kira çok yüksek.	The rent is very high.			A2							tr_TR			tr-wrd-0013	tr word home a2
+komşu	tr	word	noun			komşuyu, komşular, komşuda		neighbour	Komşumuz çok kibar.	Our neighbour is very polite.			A2							tr_TR			tr-wrd-0014	tr word home a2
+duvar	tr	word	noun			duvarı, duvarlar, duvarda		wall	Duvarda bir resim var.	There’s a picture on the wall.			A2							tr_TR			tr-wrd-0015	tr word home a2
+dolap	tr	word	noun			dolabı, dolaplar, dolapta		cupboard, wardrobe	Bardaklar dolapta.	The glasses are in the cupboard.			A2							tr_TR			tr-wrd-0016	tr word home a2
+buzdolabı	tr	word	noun			buzdolabını, buzdolabında		fridge	Süt buzdolabında.	The milk is in the fridge.			A2							tr_TR			tr-wrd-0017	tr word home a2
+halı	tr	word	noun			halıyı, halılar, halıda		carpet	Yeni bir halı aldık.	We bought a new carpet.			B1							tr_TR			tr-wrd-0018	tr word home b1
+merdiven	tr	word	noun			merdiveni, merdivenler, merdivende		stairs	Asansör yok, merdivenden çıkıyoruz.	There’s no lift, we take the stairs.			B1							tr_TR			tr-wrd-0019	tr word home b1
+anne	tr	word	noun			anneyi, anneler, annede		mother	Annem öğretmen.	My mother is a teacher.			A1							tr_TR			tr-wrd-0020	tr word family a1
+baba	tr	word	noun			babayı, babalar, babada		father	Babam her gün çalışıyor.	My father works every day.			A1							tr_TR			tr-wrd-0021	tr word family a1
+kardeş	tr	word	noun			kardeşi, kardeşler, kardeşte		brother or sister (usually younger)	İki kardeşim var.	I have two siblings.			A1							tr_TR			tr-wrd-0022	tr word family a1
+abla	tr	word	noun			ablayı, ablalar, ablada		older sister	Ablam İzmir’de yaşıyor.	My older sister lives in Izmir.			A1							tr_TR			tr-wrd-0023	tr word family a1
+ağabey	tr	word	noun			ağabeyi, ağabeyler, ağabeyde		older brother (spoken: abi)	Ağabeyim doktor.	My older brother is a doctor.			A1							tr_TR			tr-wrd-0024	tr word family a1
+oğul	tr	word	noun			oğlu, oğullar, oğulda		son	Oğlum yedi yaşında.	My son is seven.			A1							tr_TR			tr-wrd-0025	tr word family a1
+kız	tr	word	noun			kızı, kızlar, kızda		girl, daughter	Kızımız üniversitede okuyor.	Our daughter is at university.			A1							tr_TR			tr-wrd-0026	tr word family a1
+çocuk	tr	word	noun			çocuğu, çocuklar, çocukta		child	Çocuklar bahçede oynuyor.	The children are playing in the garden.			A1							tr_TR			tr-wrd-0027	tr word family a1
+aile	tr	word	noun			aileyi, aileler, ailede		family	Ailem Ankara’da yaşıyor.	My family lives in Ankara.			A1							tr_TR			tr-wrd-0028	tr word family a1
+arkadaş	tr	word	noun			arkadaşı, arkadaşlar, arkadaşta		friend	Arkadaşımla sinemaya gittim.	I went to the cinema with my friend.			A1							tr_TR			tr-wrd-0029	tr word family a1
+adam	tr	word	noun			adamı, adamlar, adamda		man	Kapıda bir adam var.	There’s a man at the door.			A1							tr_TR			tr-wrd-0030	tr word family a1
+kadın	tr	word	noun			kadını, kadınlar, kadında		woman	O kadın benim öğretmenim.	That woman is my teacher.			A1							tr_TR			tr-wrd-0031	tr word family a1
+bebek	tr	word	noun			bebeği, bebekler, bebekte		baby	Bebek uyuyor.	The baby is sleeping.			A1							tr_TR			tr-wrd-0032	tr word family a1
+eş	tr	word	noun			eşi, eşler, eşte		husband or wife, spouse	Eşim de Türkçe öğreniyor.	My husband is learning Turkish too.			A2							tr_TR			tr-wrd-0033	tr word family a2
+büyükanne	tr	word	noun			büyükanneyi, büyükanneler, büyükannede		grandmother (also anneanne, babaanne)	Büyükannem köyde yaşıyor.	My grandmother lives in the village.			A2							tr_TR			tr-wrd-0034	tr word family a2
+dede	tr	word	noun			dedeyi, dedeler, dedede		grandfather	Dedem çok güzel hikâyeler anlatır.	My grandfather tells wonderful stories.			A2							tr_TR			tr-wrd-0035	tr word family a2
+amca	tr	word	noun			amcayı, amcalar, amcada		uncle (father’s brother)	Amcam bize geliyor.	My uncle is coming to us.			A2							tr_TR			tr-wrd-0036	tr word family a2
+teyze	tr	word	noun			teyzeyi, teyzeler, teyzede		aunt (mother’s sister)	Teyzem çok güzel yemek yapar.	My aunt cooks really well.			A2							tr_TR			tr-wrd-0037	tr word family a2
+kuzen	tr	word	noun			kuzeni, kuzenler, kuzende		cousin	Kuzenim Almanya’da oturuyor.	My cousin lives in Germany.			A2							tr_TR			tr-wrd-0038	tr word family a2
+akraba	tr	word	noun			akrabayı, akrabalar, akrabada		relative	Bayramda akrabaları ziyaret ederiz.	At the holiday we visit relatives.			B1							tr_TR			tr-wrd-0039	tr word family b1
+insan	tr	word	noun			insanı, insanlar, insanda		person, human being	Burada çok insan var.	There are a lot of people here.			A1							tr_TR			tr-wrd-0040	tr word people a1
+ad	tr	word	noun			adı, adlar, adda		name	Adın ne?	What’s your name?			A1							tr_TR			tr-wrd-0041	tr word people a1
+yaş	tr	word	noun			yaşı, yaşlar, yaşta		age	Kaç yaşındasın?	How old are you?			A1							tr_TR			tr-wrd-0042	tr word people a1
+öğrenci	tr	word	noun			öğrenciyi, öğrenciler, öğrencide		student	Ben öğrenciyim.	I’m a student.			A1							tr_TR			tr-wrd-0043	tr word people a1
+öğretmen	tr	word	noun			öğretmeni, öğretmenler, öğretmende		teacher	Öğretmenimiz çok sabırlı.	Our teacher is very patient.			A1							tr_TR			tr-wrd-0044	tr word people a1
+doktor	tr	word	noun			doktoru, doktorlar, doktorda		doctor	Doktora gitmen lazım.	You need to go to the doctor.			A1							tr_TR			tr-wrd-0045	tr word people a1
+misafir	tr	word	noun			misafiri, misafirler, misafirde		guest	Bu akşam misafirimiz var.	We have guests tonight.			A2							tr_TR			tr-wrd-0046	tr word people a2
+müdür	tr	word	noun			müdürü, müdürler, müdürde		manager, director	Müdür toplantıda.	The manager is in a meeting.			B1							tr_TR			tr-wrd-0047	tr word people b1
+su	tr	word	noun			suyu, sular, suda		water	Bir bardak su, lütfen.	A glass of water, please.			A1							tr_TR			tr-wrd-0048	tr word food a1
+çay	tr	word	noun			çayı, çaylar, çayda		tea	Çay içer misin?	Would you like some tea?			A1							tr_TR			tr-wrd-0049	tr word food a1
+kahve	tr	word	noun			kahveyi, kahveler, kahvede		coffee	Sabahları kahve içerim.	I drink coffee in the mornings.			A1							tr_TR			tr-wrd-0050	tr word food a1
+süt	tr	word	noun			sütü, sütler, sütte		milk	Süt bitti.	The milk has run out.			A1							tr_TR			tr-wrd-0051	tr word food a1
+ekmek	tr	word	noun			ekmeği, ekmekler, ekmekte		bread	Fırından ekmek aldım.	I bought bread at the bakery.			A1							tr_TR			tr-wrd-0052	tr word food a1
+peynir	tr	word	noun			peyniri, peynirler, peynirde		cheese	Kahvaltıda peynir yeriz.	We eat cheese at breakfast.			A1							tr_TR			tr-wrd-0053	tr word food a1
+yumurta	tr	word	noun			yumurtayı, yumurtalar, yumurtada		egg	İki yumurta yedim.	I ate two eggs.			A1							tr_TR			tr-wrd-0054	tr word food a1
+et	tr	word	noun			eti, etler, ette		meat	Ben et yemem.	I don’t eat meat.			A1							tr_TR			tr-wrd-0055	tr word food a1
+tavuk	tr	word	noun			tavuğu, tavuklar, tavukta		chicken	Tavuk çorbası çok güzel.	The chicken soup is really good.			A1							tr_TR			tr-wrd-0056	tr word food a1
+balık	tr	word	noun			balığı, balıklar, balıkta		fish	Akşam balık yiyelim.	Let’s have fish this evening.			A1							tr_TR			tr-wrd-0057	tr word food a1
+elma	tr	word	noun			elmayı, elmalar, elmada		apple	Bir kilo elma istiyorum.	I’d like a kilo of apples.			A1							tr_TR			tr-wrd-0058	tr word food a1
+meyve	tr	word	noun			meyveyi, meyveler, meyvede		fruit	Her gün meyve yiyorum.	I eat fruit every day.			A1							tr_TR			tr-wrd-0059	tr word food a1
+sebze	tr	word	noun			sebzeyi, sebzeler, sebzede		vegetable	Pazardan sebze aldık.	We bought vegetables at the market.			A1							tr_TR			tr-wrd-0060	tr word food a1
+yemek	tr	word	noun			yemeği, yemekler, yemekte		food, meal, dish	Yemek hazır!	Dinner’s ready!			A1							tr_TR			tr-wrd-0061	tr word food a1
+kahvaltı	tr	word	noun			kahvaltıyı, kahvaltılar, kahvaltıda		breakfast	Kahvaltı yaptın mı?	Have you had breakfast?			A1							tr_TR			tr-wrd-0062	tr word food a1
+şeker	tr	word	noun			şekeri, şekerler, şekerde		sugar	Çayına şeker koyar mısın?	Do you take sugar in your tea?			A1							tr_TR			tr-wrd-0063	tr word food a1
+tuz	tr	word	noun			tuzu, tuzlar, tuzda		salt	Tuzu uzatır mısın?	Could you pass the salt?			A2							tr_TR			tr-wrd-0064	tr word food a2
+pirinç	tr	word	noun			pirinci, pirinçler, pirinçte		rice	Pilav pirinçten yapılır.	Pilaf is made from rice.			A2							tr_TR			tr-wrd-0065	tr word food a2
+domates	tr	word	noun			domatesi, domatesler, domateste		tomato	Salataya domates koydum.	I put tomatoes in the salad.			A2							tr_TR			tr-wrd-0066	tr word food a2
+patates	tr	word	noun			patatesi, patatesler, patateste		potato	Patates kızartması istiyorum.	I’d like chips.			A2							tr_TR			tr-wrd-0067	tr word food a2
+çorba	tr	word	noun			çorbayı, çorbalar, çorbada		soup	Mercimek çorbası içtim.	I had lentil soup.			A2							tr_TR			tr-wrd-0068	tr word food a2
+tatlı	tr	word	noun			tatlıyı, tatlılar, tatlıda		dessert; also adj. sweet	Tatlı olarak baklava var.	For dessert there’s baklava.			A2							tr_TR			tr-wrd-0069	tr word food a2
+bardak	tr	word	noun			bardağı, bardaklar, bardakta		glass	Bir bardak çay, lütfen.	A glass of tea, please.			A2							tr_TR			tr-wrd-0070	tr word food a2
+tabak	tr	word	noun			tabağı, tabaklar, tabakta		plate	Tabakları masaya koy.	Put the plates on the table.			A2							tr_TR			tr-wrd-0071	tr word food a2
+hesap	tr	word	noun			hesabı, hesaplar, hesapta		bill; account	Hesap, lütfen.	The bill, please.			A2							tr_TR			tr-wrd-0072	tr word food a2
+lokanta	tr	word	noun			lokantayı, lokantalar, lokantada		restaurant (traditional)	Bu lokantanın yemekleri çok güzel.	The food at this restaurant is very good.			A2							tr_TR			tr-wrd-0073	tr word food a2
+zaman	tr	word	noun			zamanı, zamanlar, zamanda		time	Zamanım yok.	I don’t have time.			A1							tr_TR			tr-wrd-0074	tr word time a1
+saat	tr	word	noun			saati, saatler, saatte		hour; clock, watch	Saat kaç?	What time is it?			A1							tr_TR			tr-wrd-0075	tr word time a1
+gün	tr	word	noun			günü, günler, günde		day	Bugün güzel bir gün.	Today is a beautiful day.			A1							tr_TR			tr-wrd-0076	tr word time a1
+hafta	tr	word	noun			haftayı, haftalar, haftada		week	Haftada iki gün çalışıyorum.	I work two days a week.			A1							tr_TR			tr-wrd-0077	tr word time a1
+ay	tr	word	noun			ayı, aylar, ayda		month; moon	Gelecek ay tatile gidiyoruz.	We’re going on holiday next month.			A1							tr_TR			tr-wrd-0078	tr word time a1
+yıl	tr	word	noun			yılı, yıllar, yılda		year	Bu yıl Türkiye’ye gideceğim.	I’ll go to Turkey this year.			A1							tr_TR			tr-wrd-0079	tr word time a1
+sabah	tr	word	noun			sabahı, sabahlar, sabahta		morning	Sabahları erken kalkarım.	I get up early in the mornings.			A1							tr_TR			tr-wrd-0080	tr word time a1
+akşam	tr	word	noun			akşamı, akşamlar, akşamda		evening	Akşam ne yapıyorsun?	What are you doing this evening?			A1							tr_TR			tr-wrd-0081	tr word time a1
+gece	tr	word	noun			geceyi, geceler, gecede		night	İyi geceler!	Good night!			A1							tr_TR			tr-wrd-0082	tr word time a1
+bugün	tr	word	adverb					today	Bugün çok yorgunum.	I’m very tired today.			A1							tr_TR			tr-wrd-0083	tr word time a1
+yarın	tr	word	adverb					tomorrow	Yarın görüşürüz.	See you tomorrow.			A1							tr_TR			tr-wrd-0084	tr word time a1
+dün	tr	word	adverb					yesterday	Dün sinemaya gittim.	Yesterday I went to the cinema.			A1							tr_TR			tr-wrd-0085	tr word time a1
+şimdi	tr	word	adverb					now	Şimdi neredesin?	Where are you now?			A1							tr_TR			tr-wrd-0086	tr word time a1
+sonra	tr	word	adverb				+ ablative: dersten sonra	later, after (+ ablative)	Dersten sonra kahve içelim.	Let’s have a coffee after the lesson.			A1							tr_TR			tr-wrd-0087	tr word time a1
+önce	tr	word	adverb				+ ablative: yemekten önce	before (+ ablative); first	Yemekten önce ellerini yıka.	Wash your hands before the meal.			A1							tr_TR			tr-wrd-0088	tr word time a1
+pazartesi	tr	word	noun			pazartesiyi, pazartesiler, pazarteside		Monday	Pazartesi işe başlıyorum.	I start work on Monday.			A1							tr_TR			tr-wrd-0089	tr word time a1
+cumartesi	tr	word	noun			cumartesiyi, cumartesiler, cumarteside		Saturday	Cumartesi günü pazara gideriz.	On Saturdays we go to the market.			A1							tr_TR			tr-wrd-0090	tr word time a1
+pazar	tr	word	noun			pazarı, pazarlar, pazarda		Sunday; market	Pazar günü dinleniyorum.	I rest on Sunday.			A1							tr_TR			tr-wrd-0091	tr word time a1
+hafta sonu	tr	word	noun			hafta sonunu, hafta sonunda		weekend	Hafta sonu ne yaptın?	What did you do at the weekend?			A1							tr_TR			tr-wrd-0092	tr word time a1
+dakika	tr	word	noun			dakikayı, dakikalar, dakikada		minute	Beş dakika bekler misin?	Could you wait five minutes?			A1							tr_TR			tr-wrd-0093	tr word time a1
+yaz	tr	word	noun			yazı, yazlar, yazda		summer	Yazın denize gideriz.	In summer we go to the seaside.			A2							tr_TR			tr-wrd-0094	tr word time a2
+kış	tr	word	noun			kışı, kışlar, kışta		winter	Kışın burada çok kar yağar.	It snows a lot here in winter.			A2							tr_TR			tr-wrd-0095	tr word time a2
+erken	tr	word	adverb					early	Erken yatmak istiyorum.	I want to go to bed early.			A2							tr_TR			tr-wrd-0096	tr word time a2
+geç	tr	word	adverb					late	Geç kaldım, özür dilerim.	I’m late, I’m sorry.			A2							tr_TR			tr-wrd-0097	tr word time a2
+her zaman	tr	word	adverb					always	Her zaman sana yardım ederim.	I’ll always help you.			A2							tr_TR			tr-wrd-0098	tr word time a2
+bazen	tr	word	adverb					sometimes	Bazen yürüyerek işe giderim.	Sometimes I walk to work.			A2							tr_TR			tr-wrd-0099	tr word time a2
+hiç	tr	word	adverb					never, not at all; ever (in questions)	Hiç İstanbul’a gittin mi?	Have you ever been to Istanbul?			A2							tr_TR			tr-wrd-0100	tr word time a2
+henüz	tr	word	adverb					yet (with a negative)	Henüz bitirmedim.	I haven’t finished yet.			B1							tr_TR			tr-wrd-0101	tr word time b1
+şehir	tr	word	noun			şehri, şehirler, şehirde		city	İstanbul çok büyük bir şehir.	Istanbul is a very big city.			A1							tr_TR			tr-wrd-0102	tr word city a1
+sokak	tr	word	noun			sokağı, sokaklar, sokakta		street	Bu sokak çok sessiz.	This street is very quiet.			A1							tr_TR			tr-wrd-0103	tr word city a1
+yol	tr	word	noun			yolu, yollar, yolda		road, way	Havaalanına giden yol bu mu?	Is this the road to the airport?			A1							tr_TR			tr-wrd-0104	tr word city a1
+okul	tr	word	noun			okulu, okullar, okulda		school	Okul saat sekizde başlıyor.	School starts at eight.			A1							tr_TR			tr-wrd-0105	tr word city a1
+hastane	tr	word	noun			hastaneyi, hastaneler, hastanede		hospital	Hastane nerede?	Where is the hospital?			A1							tr_TR			tr-wrd-0106	tr word city a1
+otel	tr	word	noun			oteli, oteller, otelde		hotel	Otelimiz denize çok yakın.	Our hotel is very close to the sea.			A1							tr_TR			tr-wrd-0107	tr word city a1
+market	tr	word	noun			marketi, marketler, markette		supermarket, shop	Markete gidiyorum, bir şey ister misin?	I’m going to the shop, do you want anything?			A1							tr_TR			tr-wrd-0108	tr word city a1
+banka	tr	word	noun			bankayı, bankalar, bankada		bank	Banka saat beşte kapanıyor.	The bank closes at five.			A1							tr_TR			tr-wrd-0109	tr word city a1
+eczane	tr	word	noun			eczaneyi, eczaneler, eczanede		chemist, pharmacy	En yakın eczane nerede?	Where’s the nearest pharmacy?			A1							tr_TR			tr-wrd-0110	tr word city a1
+otobüs	tr	word	noun			otobüsü, otobüsler, otobüste		bus	Otobüsle işe gidiyorum.	I go to work by bus.			A1							tr_TR			tr-wrd-0111	tr word travel a1
+araba	tr	word	noun			arabayı, arabalar, arabada		car	Arabam bozuldu.	My car has broken down.			A1							tr_TR			tr-wrd-0112	tr word travel a1
+tren	tr	word	noun			treni, trenler, trende		train	Tren saat kaçta kalkıyor?	What time does the train leave?			A1							tr_TR			tr-wrd-0113	tr word travel a1
+uçak	tr	word	noun			uçağı, uçaklar, uçakta		plane	Uçağımız rötar yaptı.	Our plane is delayed.			A1							tr_TR			tr-wrd-0114	tr word travel a1
+bilet	tr	word	noun			bileti, biletler, bilette		ticket	İki bilet istiyorum.	I’d like two tickets.			A1							tr_TR			tr-wrd-0115	tr word travel a1
+istasyon	tr	word	noun			istasyonu, istasyonlar, istasyonda		station	İstasyona nasıl gidebilirim?	How can I get to the station?			A1							tr_TR			tr-wrd-0116	tr word travel a1
+havaalanı	tr	word	noun			havaalanını, havaalanında		airport	Havaalanına taksiyle gittik.	We went to the airport by taxi.			A2							tr_TR			tr-wrd-0117	tr word travel a2
+durak	tr	word	noun			durağı, duraklar, durakta		stop (bus, tram)	Otobüs durağı nerede?	Where’s the bus stop?			A2							tr_TR			tr-wrd-0118	tr word travel a2
+taksi	tr	word	noun			taksiyi, taksiler, takside		taxi	Bir taksi çağırır mısınız?	Could you call a taxi?			A2							tr_TR			tr-wrd-0119	tr word travel a2
+köprü	tr	word	noun			köprüyü, köprüler, köprüde		bridge	Boğaz köprüsünden geçtik.	We crossed the Bosphorus bridge.			A2							tr_TR			tr-wrd-0120	tr word travel a2
+deniz	tr	word	noun			denizi, denizler, denizde		sea	Deniz bugün çok sakin.	The sea is very calm today.			A1							tr_TR			tr-wrd-0121	tr word nature a1
+dağ	tr	word	noun			dağı, dağlar, dağda		mountain	Kışın dağa kayak yapmaya gideriz.	In winter we go to the mountains to ski.			A2							tr_TR			tr-wrd-0122	tr word nature a2
+köy	tr	word	noun			köyü, köyler, köyde		village	Dedem bir köyde yaşıyor.	My grandfather lives in a village.			A2							tr_TR			tr-wrd-0123	tr word nature a2
+ülke	tr	word	noun			ülkeyi, ülkeler, ülkede		country	Hangi ülkeden geliyorsun?	Which country are you from?			A2							tr_TR			tr-wrd-0124	tr word city a2
+harita	tr	word	noun			haritayı, haritalar, haritada		map	Haritaya bakalım.	Let’s look at the map.			A2							tr_TR			tr-wrd-0125	tr word travel a2
+tatil	tr	word	noun			tatili, tatiller, tatilde		holiday, vacation	Tatilde nereye gidiyorsun?	Where are you going on holiday?			A2							tr_TR			tr-wrd-0126	tr word travel a2
+pasaport	tr	word	noun			pasaportu, pasaportlar, pasaportta		passport	Pasaportunuzu görebilir miyim?	May I see your passport?			A2							tr_TR			tr-wrd-0127	tr word travel a2
+bavul	tr	word	noun			bavulu, bavullar, bavulda		suitcase	Bavulum çok ağır.	My suitcase is very heavy.			B1							tr_TR			tr-wrd-0128	tr word travel b1
+müze	tr	word	noun			müzeyi, müzeler, müzede		museum	Müze pazartesi kapalı.	The museum is closed on Mondays.			A2							tr_TR			tr-wrd-0129	tr word city a2
+cami	tr	word	noun			camiyi, camiler, camide		mosque	Bu cami çok eski.	This mosque is very old.			A2							tr_TR			tr-wrd-0130	tr word city a2
+park	tr	word	noun			parkı, parklar, parkta		park	Parkta yürüyüş yaptık.	We went for a walk in the park.			A1							tr_TR			tr-wrd-0131	tr word city a1
+çarşı	tr	word	noun			çarşıyı, çarşılar, çarşıda		market, shopping area	Çarşıya gidip alışveriş yaptık.	We went to the bazaar and did some shopping.			B1							tr_TR			tr-wrd-0132	tr word city b1
+hava	tr	word	noun			havayı, havalar, havada		weather; air	Bugün hava çok güzel.	The weather is very nice today.			A1							tr_TR			tr-wrd-0133	tr word nature a1
+güneş	tr	word	noun			güneşi, güneşler, güneşte		sun	Güneş çok sıcak.	The sun is very hot.			A1							tr_TR			tr-wrd-0134	tr word nature a1
+yağmur	tr	word	noun			yağmuru, yağmurlar, yağmurda		rain	Yağmur yağıyor.	It’s raining.			A1							tr_TR			tr-wrd-0135	tr word nature a1
+kar	tr	word	noun			karı, karlar, karda		snow	Dün gece kar yağdı.	It snowed last night.			A1							tr_TR			tr-wrd-0136	tr word nature a1
+rüzgâr	tr	word	noun			rüzgârı, rüzgârlar, rüzgârda		wind	Bugün çok rüzgâr var.	It’s very windy today.			A2							tr_TR			tr-wrd-0137	tr word nature a2
+ağaç	tr	word	noun			ağacı, ağaçlar, ağaçta		tree	Bahçemizde büyük bir ağaç var.	There’s a big tree in our garden.			A2							tr_TR			tr-wrd-0138	tr word nature a2
+çiçek	tr	word	noun			çiçeği, çiçekler, çiçekte		flower	Sana çiçek aldım.	I bought you flowers.			A2							tr_TR			tr-wrd-0139	tr word nature a2
+kedi	tr	word	noun			kediyi, kediler, kedide		cat	Kedim pencerede uyuyor.	My cat is sleeping by the window.			A1							tr_TR			tr-wrd-0140	tr word nature a1
+köpek	tr	word	noun			köpeği, köpekler, köpekte		dog	Köpeğimiz çok tatlı.	Our dog is very sweet.			A1							tr_TR			tr-wrd-0141	tr word nature a1
+kuş	tr	word	noun			kuşu, kuşlar, kuşta		bird	Ağaçta bir kuş var.	There’s a bird in the tree.			A2							tr_TR			tr-wrd-0142	tr word nature a2
+baş	tr	word	noun			başı, başlar, başta		head	Başım ağrıyor.	I have a headache.			A1							tr_TR			tr-wrd-0143	tr word body a1
+göz	tr	word	noun			gözü, gözler, gözde		eye	Gözleri mavi.	Her eyes are blue.			A1							tr_TR			tr-wrd-0144	tr word body a1
+el	tr	word	noun			eli, eller, elde		hand	Ellerini yıka.	Wash your hands.			A1							tr_TR			tr-wrd-0145	tr word body a1
+ayak	tr	word	noun			ayağı, ayaklar, ayakta		foot	Ayağım ağrıyor.	My foot hurts.			A1							tr_TR			tr-wrd-0146	tr word body a1
+ağız	tr	word	noun			ağzı, ağızlar, ağızda		mouth	Ağzını aç, lütfen.	Open your mouth, please.			A2							tr_TR			tr-wrd-0147	tr word body a2
+diş	tr	word	noun			dişi, dişler, dişte		tooth	Dişimi fırçaladım.	I brushed my teeth.			A2							tr_TR			tr-wrd-0148	tr word body a2
+mide	tr	word	noun			mideyi, mideler, midede		stomach	Midem bulanıyor.	I feel sick.			B1							tr_TR			tr-wrd-0149	tr word body b1
+hasta	tr	word	adjective					ill, sick; also noun patient	Bugün hastayım.	I’m ill today.			A1							tr_TR			tr-wrd-0150	tr word health a1
+ilaç	tr	word	noun			ilacı, ilaçlar, ilaçta		medicine	Bu ilacı günde iki kez alın.	Take this medicine twice a day.			A2							tr_TR			tr-wrd-0151	tr word health a2
+ateş	tr	word	noun			ateşi, ateşler, ateşte		fever, temperature; fire	Ateşim var.	I have a temperature.			A2							tr_TR			tr-wrd-0152	tr word health a2
+sağlık	tr	word	noun			sağlığı, sağlıklar, sağlıkta		health	Sağlığınız için spor yapın.	Do sport for your health.			B1							tr_TR			tr-wrd-0153	tr word health b1
+iş	tr	word	noun			işi, işler, işte		work, job	İşe geç kaldım.	I’m late for work.			A1							tr_TR			tr-wrd-0154	tr word work a1
+ofis	tr	word	noun			ofisi, ofisler, ofiste		office	Ofisim beşinci katta.	My office is on the fifth floor.			A1							tr_TR			tr-wrd-0155	tr word work a1
+para	tr	word	noun			parayı, paralar, parada		money	Yanımda hiç para yok.	I haven’t got any money on me.			A1							tr_TR			tr-wrd-0156	tr word work a1
+kitap	tr	word	noun			kitabı, kitaplar, kitapta		book	Bu kitabı okudun mu?	Have you read this book?			A1							tr_TR			tr-wrd-0157	tr word school a1
+kalem	tr	word	noun			kalemi, kalemler, kalemde		pen, pencil	Kalemin var mı?	Have you got a pen?			A1							tr_TR			tr-wrd-0158	tr word school a1
+defter	tr	word	noun			defteri, defterler, defterde		notebook	Defterime yazdım.	I wrote it in my notebook.			A1							tr_TR			tr-wrd-0159	tr word school a1
+ders	tr	word	noun			dersi, dersler, derste		lesson	Ders saat dokuzda başlıyor.	The lesson starts at nine.			A1							tr_TR			tr-wrd-0160	tr word school a1
+soru	tr	word	noun			soruyu, sorular, soruda		question	Bir sorum var.	I have a question.			A1							tr_TR			tr-wrd-0161	tr word school a1
+cevap	tr	word	noun			cevabı, cevaplar, cevapta		answer	Cevabını bekliyorum.	I’m waiting for your answer.			A2							tr_TR			tr-wrd-0162	tr word school a2
+sınav	tr	word	noun			sınavı, sınavlar, sınavda		exam	Yarın sınavım var.	I have an exam tomorrow.			A2							tr_TR			tr-wrd-0163	tr word school a2
+üniversite	tr	word	noun			üniversiteyi, üniversiteler, üniversitede		university	Üniversitede tarih okuyorum.	I study history at university.			A2							tr_TR			tr-wrd-0164	tr word school a2
+dil	tr	word	noun			dili, diller, dilde		language; tongue	Kaç dil biliyorsun?	How many languages do you speak?			A2							tr_TR			tr-wrd-0165	tr word school a2
+kelime	tr	word	noun			kelimeyi, kelimeler, kelimede		word	Bu kelime ne demek?	What does this word mean?			A2							tr_TR			tr-wrd-0166	tr word school a2
+cümle	tr	word	noun			cümleyi, cümleler, cümlede		sentence	Bu cümleyi anlamadım.	I didn’t understand this sentence.			A2							tr_TR			tr-wrd-0167	tr word school a2
+toplantı	tr	word	noun			toplantıyı, toplantılar, toplantıda		meeting	Toplantı saat üçte.	The meeting is at three.			A2							tr_TR			tr-wrd-0168	tr word work a2
+maaş	tr	word	noun			maaşı, maaşlar, maaşta		salary	Maaşım ayın on beşinde yatıyor.	My salary comes in on the 15th.			B1							tr_TR			tr-wrd-0169	tr word work b1
+şirket	tr	word	noun			şirketi, şirketler, şirkette		company	Büyük bir şirkette çalışıyorum.	I work at a big company.			B1							tr_TR			tr-wrd-0170	tr word work b1
+telefon	tr	word	noun			telefonu, telefonlar, telefonda		telephone	Telefonun çalıyor.	Your phone is ringing.			A1							tr_TR			tr-wrd-0171	tr word things a1
+bilgisayar	tr	word	noun			bilgisayarı, bilgisayarlar, bilgisayarda		computer	Bilgisayarım çok yavaş.	My computer is very slow.			A1							tr_TR			tr-wrd-0172	tr word things a1
+çanta	tr	word	noun			çantayı, çantalar, çantada		bag	Çantam nerede?	Where’s my bag?			A1							tr_TR			tr-wrd-0173	tr word things a1
+fotoğraf	tr	word	noun			fotoğrafı, fotoğraflar, fotoğrafta		photo	Bir fotoğraf çekebilir misiniz?	Could you take a photo?			A2							tr_TR			tr-wrd-0174	tr word things a2
+hediye	tr	word	noun			hediyeyi, hediyeler, hediyede		present, gift	Sana bir hediye aldım.	I bought you a present.			A2							tr_TR			tr-wrd-0175	tr word things a2
+mektup	tr	word	noun			mektubu, mektuplar, mektupta		letter	Dün bir mektup geldi.	A letter came yesterday.			A2							tr_TR			tr-wrd-0176	tr word things a2
+gözlük	tr	word	noun			gözlüğü, gözlükler, gözlükte		glasses	Gözlüğümü göremiyorum.	I can’t see my glasses.			B1							tr_TR			tr-wrd-0177	tr word things b1
+elbise	tr	word	noun			elbiseyi, elbiseler, elbisede		dress	Bu elbise çok güzel.	This dress is very nice.			A2							tr_TR			tr-wrd-0178	tr word shopping a2
+gömlek	tr	word	noun			gömleği, gömlekler, gömlekte		shirt	Beyaz bir gömlek arıyorum.	I’m looking for a white shirt.			A2							tr_TR			tr-wrd-0179	tr word shopping a2
+ayakkabı	tr	word	noun			ayakkabıyı, ayakkabılar, ayakkabıda		shoe	Yeni ayakkabılar aldım.	I bought new shoes.			A2							tr_TR			tr-wrd-0180	tr word shopping a2
+fiyat	tr	word	noun			fiyatı, fiyatlar, fiyatta		price	Fiyatı ne kadar?	How much does it cost?			A2							tr_TR			tr-wrd-0181	tr word shopping a2
+indirim	tr	word	noun			indirimi, indirimler, indirimde		discount, sale	Bu mağazada indirim var.	There’s a sale on in this shop.			B1							tr_TR			tr-wrd-0182	tr word shopping b1
+mağaza	tr	word	noun			mağazayı, mağazalar, mağazada		shop, store	Mağaza saat onda açılıyor.	The shop opens at ten.			A2							tr_TR			tr-wrd-0183	tr word shopping a2
+renk	tr	word	noun			rengi, renkler, renkte		colour	En sevdiğin renk ne?	What’s your favourite colour?			A2							tr_TR			tr-wrd-0184	tr word shopping a2
+müzik	tr	word	noun			müziği, müzikler, müzikte		music	Ne tür müzik seversin?	What kind of music do you like?			A1							tr_TR			tr-wrd-0185	tr word free-time a1
+film	tr	word	noun			filmi, filmler, filmde		film	Bu film çok komik.	This film is very funny.			A1							tr_TR			tr-wrd-0186	tr word free-time a1
+şarkı	tr	word	noun			şarkıyı, şarkılar, şarkıda		song	Bu şarkıyı çok seviyorum.	I love this song.			A2							tr_TR			tr-wrd-0187	tr word free-time a2
+oyun	tr	word	noun			oyunu, oyunlar, oyunda		game; play	Çocuklar oyun oynuyor.	The children are playing a game.			A2							tr_TR			tr-wrd-0188	tr word free-time a2
+spor	tr	word	noun			sporu, sporlar, sporda		sport	Haftada üç gün spor yapıyorum.	I do sport three days a week.			A2							tr_TR			tr-wrd-0189	tr word free-time a2
+futbol	tr	word	noun			futbolu, futbollar, futbolda		football	Futbol maçı saat kaçta?	What time is the football match?			A2							tr_TR			tr-wrd-0190	tr word free-time a2
+sinema	tr	word	noun			sinemayı, sinemalar, sinemada		cinema	Sinemaya gidelim mi?	Shall we go to the cinema?			A1							tr_TR			tr-wrd-0191	tr word free-time a1
+haber	tr	word	noun			haberi, haberler, haberde		news	Haberleri izledin mi?	Did you watch the news?			A2							tr_TR			tr-wrd-0192	tr word free-time a2
+dünya	tr	word	noun			dünyayı, dünyalar, dünyada		world	Dünyayı gezmek istiyorum.	I want to travel the world.			B1							tr_TR			tr-wrd-0193	tr word world b1
+hayat	tr	word	noun			hayatı, hayatlar, hayatta		life	Hayat çok güzel.	Life is beautiful.			B1							tr_TR			tr-wrd-0194	tr word world b1
+problem	tr	word	noun			problemi, problemler, problemde		problem	Hiç problem değil.	It’s no problem at all.			A2							tr_TR			tr-wrd-0195	tr word world a2
+sorun	tr	word	noun			sorunu, sorunlar, sorunda		problem	Sorun yok.	No problem.			A2							tr_TR			tr-wrd-0196	tr word world a2
+fikir	tr	word	noun			fikri, fikirler, fikirde		idea, opinion	Hiç fikrim yok.	I have no idea.			B1							tr_TR			tr-wrd-0197	tr word world b1
+şey	tr	word	noun			şeyi, şeyler, şeyde		thing	Bir şey sorabilir miyim?	Can I ask something?			A1							tr_TR			tr-wrd-0198	tr word world a1
+yer	tr	word	noun			yeri, yerler, yerde		place; floor, ground	Bu yer boş mu?	Is this seat free?			A1							tr_TR			tr-wrd-0199	tr word world a1
+gelmek	tr	word	verb			geliyor, gelir, geldi, gelecek	aorist gelir; + dative: eve gelmek	to come	Yarın bize gelir misin?	Will you come to us tomorrow?			A1							tr_TR			tr-wrd-0200	tr word verbs a1
+gitmek	tr	word	verb			gidiyor, gider, gitti, gidecek	aorist gider; + dative: okula gitmek; t → d before a vowel: gidiyor	to go	Okula otobüsle gidiyorum.	I go to school by bus.			A1							tr_TR			tr-wrd-0201	tr word verbs a1
+yapmak	tr	word	verb			yapıyor, yapar, yaptı, yapacak	aorist yapar	to do, make	Ne yapıyorsun?	What are you doing?			A1							tr_TR			tr-wrd-0202	tr word verbs a1
+etmek	tr	word	verb			ediyor, eder, etti, edecek	aorist eder; t → d before a vowel: ediyor	to do (in compounds: yardım etmek, telefon etmek)	Teşekkür ederim.	Thank you.			A1							tr_TR			tr-wrd-0203	tr word verbs a1
+olmak	tr	word	verb			oluyor, olur, oldu, olacak	aorist olur	to be, become, happen	Ne oldu?	What happened?			A1							tr_TR			tr-wrd-0204	tr word verbs a1
+almak	tr	word	verb			alıyor, alır, aldı, alacak	aorist alır	to take, buy, get	Markete gidip ekmek aldım.	I went to the shop and bought bread.			A1							tr_TR			tr-wrd-0205	tr word verbs a1
+vermek	tr	word	verb			veriyor, verir, verdi, verecek	aorist verir; + dative for the person: bana vermek	to give	Kalemini bana verir misin?	Could you give me your pen?			A1							tr_TR			tr-wrd-0206	tr word verbs a1
+yemek	tr	word	verb			yiyor, yer, yedi, yiyecek	aorist yer; ye- becomes yi- before -iyor and y: yiyor, yiyecek	to eat	Akşam ne yiyelim?	What shall we eat this evening?			A1							tr_TR			tr-wrd-0207	tr word verbs a1
+içmek	tr	word	verb			içiyor, içer, içti, içecek	aorist içer	to drink	Çok su içmelisin.	You should drink a lot of water.			A1							tr_TR			tr-wrd-0208	tr word verbs a1
+okumak	tr	word	verb			okuyor, okur, okudu, okuyacak	aorist okur	to read; to study (at school)	Her akşam kitap okurum.	I read a book every evening.			A1							tr_TR			tr-wrd-0209	tr word verbs a1
+yazmak	tr	word	verb			yazıyor, yazar, yazdı, yazacak	aorist yazar	to write	Bana mesaj yaz.	Write me a message.			A1							tr_TR			tr-wrd-0210	tr word verbs a1
+konuşmak	tr	word	verb			konuşuyor, konuşur, konuştu, konuşacak	aorist konuşur; + ile: biriyle konuşmak	to speak, talk	Türkçe konuşabiliyor musun?	Can you speak Turkish?			A1							tr_TR			tr-wrd-0211	tr word verbs a1
+bilmek	tr	word	verb			biliyor, bilir, bildi, bilecek	aorist bilir	to know	Bilmiyorum.	I don’t know.			A1							tr_TR			tr-wrd-0212	tr word verbs a1
+anlamak	tr	word	verb			anlıyor, anlar, anladı, anlayacak	aorist anlar	to understand	Seni anlamıyorum.	I don’t understand you.			A1							tr_TR			tr-wrd-0213	tr word verbs a1
+sevmek	tr	word	verb			seviyor, sever, sevdi, sevecek	aorist sever	to love, like	Çayı çok severim.	I love tea.			A1							tr_TR			tr-wrd-0214	tr word verbs a1
+istemek	tr	word	verb			istiyor, ister, istedi, isteyecek	aorist ister	to want	Bir kahve istiyorum.	I’d like a coffee.			A1							tr_TR			tr-wrd-0215	tr word verbs a1
+görmek	tr	word	verb			görüyor, görür, gördü, görecek	aorist görür	to see	Seni gördüğüme sevindim.	Nice to see you.			A1							tr_TR			tr-wrd-0216	tr word verbs a1
+bakmak	tr	word	verb			bakıyor, bakar, baktı, bakacak	aorist bakar; + dative: resme bakmak	to look (at)	Şu resme bak!	Look at that picture!			A1							tr_TR			tr-wrd-0217	tr word verbs a1
+çalışmak	tr	word	verb			çalışıyor, çalışır, çalıştı, çalışacak	aorist çalışır	to work; to study	Bir bankada çalışıyorum.	I work at a bank.			A1							tr_TR			tr-wrd-0218	tr word verbs a1
+oturmak	tr	word	verb			oturuyor, oturur, oturdu, oturacak	aorist oturur	to sit; to live (somewhere)	Kadıköy’de oturuyoruz.	We live in Kadıköy.			A1							tr_TR			tr-wrd-0219	tr word verbs a1
+kalkmak	tr	word	verb			kalkıyor, kalkar, kalktı, kalkacak	aorist kalkar	to get up; to leave (train, plane)	Her gün yedide kalkarım.	I get up at seven every day.			A1							tr_TR			tr-wrd-0220	tr word verbs a1
+uyumak	tr	word	verb			uyuyor, uyur, uyudu, uyuyacak	aorist uyur	to sleep	Bebek uyuyor, sessiz ol.	The baby’s asleep, be quiet.			A1							tr_TR			tr-wrd-0221	tr word verbs a1
+başlamak	tr	word	verb			başlıyor, başlar, başladı, başlayacak	aorist başlar; + dative: işe başlamak	to begin, start	Film başladı.	The film has started.			A1							tr_TR			tr-wrd-0222	tr word verbs a1
+bitmek	tr	word	verb			bitiyor, biter, bitti, bitecek	aorist biter	to end, run out	Ders bitti.	The lesson is over.			A2							tr_TR			tr-wrd-0223	tr word verbs a2
+beklemek	tr	word	verb			bekliyor, bekler, bekledi, bekleyecek	aorist bekler	to wait (for)	Seni bekliyorum.	I’m waiting for you.			A1							tr_TR			tr-wrd-0224	tr word verbs a1
+açmak	tr	word	verb			açıyor, açar, açtı, açacak	aorist açar	to open; to turn on	Kapıyı açar mısın?	Could you open the door?			A1							tr_TR			tr-wrd-0225	tr word verbs a1
+kapatmak	tr	word	verb			kapatıyor, kapatır, kapattı, kapatacak	aorist kapatır	to close; to turn off	Telefonunu kapat.	Turn off your phone.			A1							tr_TR			tr-wrd-0226	tr word verbs a1
+söylemek	tr	word	verb			söylüyor, söyler, söyledi, söyleyecek	aorist söyler	to say, tell	Doğruyu söyle.	Tell the truth.			A2							tr_TR			tr-wrd-0227	tr word verbs a2
+demek	tr	word	verb			diyor, der, dedi, diyecek	aorist der; de- becomes di- before -iyor: diyor	to say; to mean	Bu kelime ne demek?	What does this word mean?			A1							tr_TR			tr-wrd-0228	tr word verbs a1
+sormak	tr	word	verb			soruyor, sorar, sordu, soracak	aorist sorar; + dative for the person: öğretmene sormak	to ask	Öğretmene sor.	Ask the teacher.			A2							tr_TR			tr-wrd-0229	tr word verbs a2
+öğrenmek	tr	word	verb			öğreniyor, öğrenir, öğrendi, öğrenecek	aorist öğrenir	to learn	Türkçe öğreniyorum.	I’m learning Turkish.			A1							tr_TR			tr-wrd-0230	tr word verbs a1
+öğretmek	tr	word	verb			öğretiyor, öğretir, öğretti, öğretecek	aorist öğretir	to teach	Bana yüzmeyi öğretir misin?	Will you teach me to swim?			A2							tr_TR			tr-wrd-0231	tr word verbs a2
+dinlemek	tr	word	verb			dinliyor, dinler, dinledi, dinleyecek	aorist dinler	to listen (to)	Müzik dinlemeyi seviyorum.	I like listening to music.			A1							tr_TR			tr-wrd-0232	tr word verbs a1
+izlemek	tr	word	verb			izliyor, izler, izledi, izleyecek	aorist izler	to watch	Dün akşam film izledik.	We watched a film last night.			A1							tr_TR			tr-wrd-0233	tr word verbs a1
+oynamak	tr	word	verb			oynuyor, oynar, oynadı, oynayacak	aorist oynar	to play	Çocuklar parkta oynuyor.	The children are playing in the park.			A1							tr_TR			tr-wrd-0234	tr word verbs a1
+yaşamak	tr	word	verb			yaşıyor, yaşar, yaşadı, yaşayacak	aorist yaşar	to live	Üç yıldır İstanbul’da yaşıyorum.	I’ve been living in Istanbul for three years.			A1							tr_TR			tr-wrd-0235	tr word verbs a1
+düşünmek	tr	word	verb			düşünüyor, düşünür, düşündü, düşünecek	aorist düşünür	to think	Ne düşünüyorsun?	What are you thinking?			A2							tr_TR			tr-wrd-0236	tr word verbs a2
+bulmak	tr	word	verb			buluyor, bulur, buldu, bulacak	aorist bulur	to find	Anahtarımı buldum!	I’ve found my key!			A2							tr_TR			tr-wrd-0237	tr word verbs a2
+kaybetmek	tr	word	verb			kaybediyor, kaybeder, kaybetti, kaybedecek	aorist kaybeder; t → d before a vowel: kaybediyor	to lose	Cüzdanımı kaybettim.	I’ve lost my wallet.			A2							tr_TR			tr-wrd-0238	tr word verbs a2
+unutmak	tr	word	verb			unutuyor, unutur, unuttu, unutacak	aorist unutur	to forget	Şifremi unuttum.	I forgot my password.			A2							tr_TR			tr-wrd-0239	tr word verbs a2
+hatırlamak	tr	word	verb			hatırlıyor, hatırlar, hatırladı, hatırlayacak	aorist hatırlar	to remember	Adını hatırlamıyorum.	I don’t remember his name.			A2							tr_TR			tr-wrd-0240	tr word verbs a2
+satmak	tr	word	verb			satıyor, satar, sattı, satacak	aorist satar	to sell	Arabamızı sattık.	We sold our car.			A2							tr_TR			tr-wrd-0241	tr word verbs a2
+ödemek	tr	word	verb			ödüyor, öder, ödedi, ödeyecek	aorist öder	to pay	Kartla ödeyebilir miyim?	Can I pay by card?			A2							tr_TR			tr-wrd-0242	tr word verbs a2
+binmek	tr	word	verb			biniyor, biner, bindi, binecek	aorist biner; + dative: otobüse binmek	to get on, ride	Otobüse bindik.	We got on the bus.			A2							tr_TR			tr-wrd-0243	tr word verbs a2
+inmek	tr	word	verb			iniyor, iner, indi, inecek	aorist iner; + ablative: otobüsten inmek	to get off, go down	Bir sonraki durakta iniyorum.	I’m getting off at the next stop.			A2							tr_TR			tr-wrd-0244	tr word verbs a2
+dönmek	tr	word	verb			dönüyor, döner, döndü, dönecek	aorist döner	to return; to turn	Sağa dönün.	Turn right.			A2							tr_TR			tr-wrd-0245	tr word verbs a2
+getirmek	tr	word	verb			getiriyor, getirir, getirdi, getirecek	aorist getirir	to bring	Bana bir bardak su getirir misin?	Could you bring me a glass of water?			A2							tr_TR			tr-wrd-0246	tr word verbs a2
+götürmek	tr	word	verb			götürüyor, götürür, götürdü, götürecek	aorist götürür	to take (somewhere)	Çocukları okula götürdüm.	I took the children to school.			A2							tr_TR			tr-wrd-0247	tr word verbs a2
+taşınmak	tr	word	verb			taşınıyor, taşınır, taşındı, taşınacak	aorist taşınır	to move (house)	Yeni bir eve taşındık.	We’ve moved to a new house.			B1							tr_TR			tr-wrd-0248	tr word verbs b1
+yüzmek	tr	word	verb			yüzüyor, yüzer, yüzdü, yüzecek	aorist yüzer	to swim	Denizde yüzdük.	We swam in the sea.			A2							tr_TR			tr-wrd-0249	tr word verbs a2
+koşmak	tr	word	verb			koşuyor, koşar, koştu, koşacak	aorist koşar	to run	Her sabah parkta koşarım.	I run in the park every morning.			A2							tr_TR			tr-wrd-0250	tr word verbs a2
+yürümek	tr	word	verb			yürüyor, yürür, yürüdü, yürüyecek	aorist yürür	to walk	Eve yürüyerek döndük.	We walked home.			A2							tr_TR			tr-wrd-0251	tr word verbs a2
+giymek	tr	word	verb			giyiyor, giyer, giydi, giyecek	aorist giyer	to put on, wear	Ceketini giy, hava soğuk.	Put your jacket on, it’s cold.			A2							tr_TR			tr-wrd-0252	tr word verbs a2
+yıkamak	tr	word	verb			yıkıyor, yıkar, yıkadı, yıkayacak	aorist yıkar	to wash	Bulaşıkları ben yıkarım.	I’ll do the washing up.			A2							tr_TR			tr-wrd-0253	tr word verbs a2
+pişirmek	tr	word	verb			pişiriyor, pişirir, pişirdi, pişirecek	aorist pişirir	to cook	Annem pilav pişiriyor.	My mum is cooking rice.			B1							tr_TR			tr-wrd-0254	tr word verbs b1
+gezmek	tr	word	verb			geziyor, gezer, gezdi, gezecek	aorist gezer	to travel around, stroll	Hafta sonu şehri gezdik.	We looked around the city at the weekend.			A2							tr_TR			tr-wrd-0255	tr word verbs a2
+ağlamak	tr	word	verb			ağlıyor, ağlar, ağladı, ağlayacak	aorist ağlar	to cry	Bebek neden ağlıyor?	Why is the baby crying?			A2							tr_TR			tr-wrd-0256	tr word verbs a2
+gülmek	tr	word	verb			gülüyor, güler, güldü, gülecek	aorist güler	to laugh	Çok güldük.	We laughed a lot.			A2							tr_TR			tr-wrd-0257	tr word verbs a2
+anlatmak	tr	word	verb			anlatıyor, anlatır, anlattı, anlatacak	aorist anlatır	to tell, explain	Bana her şeyi anlat.	Tell me everything.			A2							tr_TR			tr-wrd-0258	tr word verbs a2
+aramak	tr	word	verb			arıyor, arar, aradı, arayacak	aorist arar	to look for; to call (on the phone)	Seni yarın ararım.	I’ll call you tomorrow.			A1							tr_TR			tr-wrd-0259	tr word verbs a1
+yardım etmek	tr	word	verb			yardım ediyor, yardım eder, yardım etti, yardım edecek	aorist yardım eder; + dative: sana yardım etmek	to help	Sana yardım edebilir miyim?	Can I help you?			A2							tr_TR			tr-wrd-0260	tr word verbs a2
+telefon etmek	tr	word	verb			telefon ediyor, telefon eder, telefon etti, telefon edecek	aorist telefon eder; + dative: bana telefon etmek	to phone	Akşam bana telefon et.	Phone me this evening.			A2							tr_TR			tr-wrd-0261	tr word verbs a2
+beğenmek	tr	word	verb			beğeniyor, beğenir, beğendi, beğenecek	aorist beğenir	to like (a thing you see or try)	Bu elbiseyi çok beğendim.	I really like this dress.			A2							tr_TR			tr-wrd-0262	tr word verbs a2
+korkmak	tr	word	verb			korkuyor, korkar, korktu, korkacak	aorist korkar; + ablative: köpeklerden korkmak	to be afraid (of)	Köpeklerden korkarım.	I’m afraid of dogs.			A2							tr_TR			tr-wrd-0263	tr word verbs a2
+hoşlanmak	tr	word	verb			hoşlanıyor, hoşlanır, hoşlandı, hoşlanacak	aorist hoşlanır; + ablative: müzikten hoşlanmak	to like, enjoy	Klasik müzikten hoşlanırım.	I like classical music.			B1							tr_TR			tr-wrd-0264	tr word verbs b1
+hissetmek	tr	word	verb			hissediyor, hisseder, hissetti, hissedecek	aorist hisseder; t → d before a vowel: hissediyor	to feel	Kendimi iyi hissetmiyorum.	I don’t feel well.			B1							tr_TR			tr-wrd-0265	tr word verbs b1
+karar vermek	tr	word	verb			karar veriyor, karar verir, karar verdi, karar verecek	aorist karar verir	to decide	Henüz karar vermedim.	I haven’t decided yet.			B1							tr_TR			tr-wrd-0266	tr word verbs b1
+kazanmak	tr	word	verb			kazanıyor, kazanır, kazandı, kazanacak	aorist kazanır	to win; to earn	Maçı kim kazandı?	Who won the match?			B1							tr_TR			tr-wrd-0267	tr word verbs b1
+denemek	tr	word	verb			deniyor, dener, denedi, deneyecek	aorist dener	to try	Bunu deneyebilir miyim?	Can I try this on?			B1							tr_TR			tr-wrd-0268	tr word verbs b1
+değiştirmek	tr	word	verb			değiştiriyor, değiştirir, değiştirdi, değiştirecek	aorist değiştirir	to change	Planı değiştirdik.	We changed the plan.			B1							tr_TR			tr-wrd-0269	tr word verbs b1
+evlenmek	tr	word	verb			evleniyor, evlenir, evlendi, evlenecek	aorist evlenir; + ile: biriyle evlenmek	to get married	Geçen yıl evlendiler.	They got married last year.			B1							tr_TR			tr-wrd-0270	tr word verbs b1
+iyi	tr	word	adjective					good, well	İyi günler!	Have a good day!			A1							tr_TR			tr-wrd-0271	tr word adjectives a1
+kötü	tr	word	adjective					bad	Hava çok kötü.	The weather is very bad.			A1							tr_TR			tr-wrd-0272	tr word adjectives a1
+güzel	tr	word	adjective					beautiful, nice	Ne güzel bir gün!	What a lovely day!			A1							tr_TR			tr-wrd-0273	tr word adjectives a1
+büyük	tr	word	adjective					big	Büyük bir evleri var.	They have a big house.			A1							tr_TR			tr-wrd-0274	tr word adjectives a1
+küçük	tr	word	adjective					small	Küçük bir kahve, lütfen.	A small coffee, please.			A1							tr_TR			tr-wrd-0275	tr word adjectives a1
+yeni	tr	word	adjective					new	Yeni bir telefon aldım.	I bought a new phone.			A1							tr_TR			tr-wrd-0276	tr word adjectives a1
+eski	tr	word	adjective					old (things), former	Bu bina çok eski.	This building is very old.			A1							tr_TR			tr-wrd-0277	tr word adjectives a1
+genç	tr	word	adjective					young	Öğretmenimiz çok genç.	Our teacher is very young.			A1							tr_TR			tr-wrd-0278	tr word adjectives a1
+yaşlı	tr	word	adjective					old (people)	Yaşlı bir adama yardım ettim.	I helped an old man.			A1							tr_TR			tr-wrd-0279	tr word adjectives a1
+sıcak	tr	word	adjective					hot, warm	Bugün çok sıcak.	It’s very hot today.			A1							tr_TR			tr-wrd-0280	tr word adjectives a1
+soğuk	tr	word	adjective					cold	Su çok soğuk.	The water is very cold.			A1							tr_TR			tr-wrd-0281	tr word adjectives a1
+uzun	tr	word	adjective					long; tall	Saçları çok uzun.	Her hair is very long.			A1							tr_TR			tr-wrd-0282	tr word adjectives a1
+kısa	tr	word	adjective					short	Kısa bir mola verelim.	Let’s take a short break.			A1							tr_TR			tr-wrd-0283	tr word adjectives a1
+pahalı	tr	word	adjective					expensive	İstanbul çok pahalı.	Istanbul is very expensive.			A1							tr_TR			tr-wrd-0284	tr word adjectives a1
+ucuz	tr	word	adjective					cheap	Bu pazarda meyve ucuz.	Fruit is cheap at this market.			A1							tr_TR			tr-wrd-0285	tr word adjectives a1
+kolay	tr	word	adjective					easy	Türkçe kolay mı?	Is Turkish easy?			A1							tr_TR			tr-wrd-0286	tr word adjectives a1
+zor	tr	word	adjective					difficult	Bu soru çok zor.	This question is very hard.			A1							tr_TR			tr-wrd-0287	tr word adjectives a1
+yorgun	tr	word	adjective					tired	Çok yorgunum.	I’m very tired.			A1							tr_TR			tr-wrd-0288	tr word adjectives a1
+mutlu	tr	word	adjective					happy	Seni gördüğüme çok mutluyum.	I’m so happy to see you.			A1							tr_TR			tr-wrd-0289	tr word adjectives a1
+aç	tr	word	adjective					hungry	Çok açım, yemek yiyelim.	I’m starving, let’s eat.			A1							tr_TR			tr-wrd-0290	tr word adjectives a1
+tok	tr	word	adjective					full (after eating)	Teşekkürler, tokum.	Thanks, I’m full.			A2							tr_TR			tr-wrd-0291	tr word adjectives a2
+açık	tr	word	adjective					open; light (colour)	Mağaza açık mı?	Is the shop open?			A2							tr_TR			tr-wrd-0292	tr word adjectives a2
+kapalı	tr	word	adjective					closed	Müze bugün kapalı.	The museum is closed today.			A2							tr_TR			tr-wrd-0293	tr word adjectives a2
+boş	tr	word	adjective					empty, free	Bu masa boş mu?	Is this table free?			A2							tr_TR			tr-wrd-0294	tr word adjectives a2
+dolu	tr	word	adjective					full	Otobüs çok dolu.	The bus is very full.			A2							tr_TR			tr-wrd-0295	tr word adjectives a2
+temiz	tr	word	adjective					clean	Oda çok temiz.	The room is very clean.			A2							tr_TR			tr-wrd-0296	tr word adjectives a2
+kirli	tr	word	adjective					dirty	Gömleğim kirli.	My shirt is dirty.			A2							tr_TR			tr-wrd-0297	tr word adjectives a2
+hızlı	tr	word	adjective					fast	Hızlı konuşma, lütfen.	Don’t speak fast, please.			A2							tr_TR			tr-wrd-0298	tr word adjectives a2
+yavaş	tr	word	adjective					slow; slowly	Daha yavaş konuşur musunuz?	Could you speak more slowly?			A2							tr_TR			tr-wrd-0299	tr word adjectives a2
+yakın	tr	word	adjective				+ dative: denize yakın	near, close	Otel denize yakın.	The hotel is close to the sea.			A2							tr_TR			tr-wrd-0300	tr word adjectives a2
+uzak	tr	word	adjective				+ ablative: buradan uzak	far	Havaalanı buradan uzak mı?	Is the airport far from here?			A2							tr_TR			tr-wrd-0301	tr word adjectives a2
+önemli	tr	word	adjective					important	Bu çok önemli bir konu.	This is a very important matter.			A2							tr_TR			tr-wrd-0302	tr word adjectives a2
+lezzetli	tr	word	adjective					tasty, delicious	Yemek çok lezzetliydi.	The food was delicious.			A2							tr_TR			tr-wrd-0303	tr word adjectives a2
+sessiz	tr	word	adjective					quiet	Kütüphanede sessiz olun.	Be quiet in the library.			A2							tr_TR			tr-wrd-0304	tr word adjectives a2
+meşgul	tr	word	adjective					busy	Şu an meşgulüm.	I’m busy right now.			A2							tr_TR			tr-wrd-0305	tr word adjectives a2
+kibar	tr	word	adjective					polite	Çok kibar birisin.	You’re a very polite person.			B1							tr_TR			tr-wrd-0306	tr word adjectives b1
+sabırlı	tr	word	adjective					patient	Biraz sabırlı ol.	Be a little patient.			B1							tr_TR			tr-wrd-0307	tr word adjectives b1
+üzgün	tr	word	adjective					sad, sorry	Neden üzgünsün?	Why are you sad?			A2							tr_TR			tr-wrd-0308	tr word feelings a2
+sinirli	tr	word	adjective					angry, irritable	Bugün çok sinirlisin.	You’re very irritable today.			B1							tr_TR			tr-wrd-0309	tr word feelings b1
+beyaz	tr	word	adjective					white	Beyaz bir araba aldık.	We bought a white car.			A1							tr_TR			tr-wrd-0310	tr word colours a1
+siyah	tr	word	adjective					black	Siyah çay içerim.	I drink black tea.			A1							tr_TR			tr-wrd-0311	tr word colours a1
+kırmızı	tr	word	adjective					red	Kırmızı elbiseyi beğendim.	I like the red dress.			A1							tr_TR			tr-wrd-0312	tr word colours a1
+mavi	tr	word	adjective					blue	Gökyüzü masmavi.	The sky is bright blue.			A1							tr_TR			tr-wrd-0313	tr word colours a1
+yeşil	tr	word	adjective					green	Yeşil çay sever misin?	Do you like green tea?			A1							tr_TR			tr-wrd-0314	tr word colours a1
+sarı	tr	word	adjective					yellow	Sarı çiçekler çok güzel.	The yellow flowers are lovely.			A1							tr_TR			tr-wrd-0315	tr word colours a1
+bir	tr	word	number					one; a	Bir çay, lütfen.	One tea, please.			A1							tr_TR			tr-wrd-0316	tr word numbers a1
+iki	tr	word	number					two	İki bilet istiyorum.	I’d like two tickets.			A1							tr_TR			tr-wrd-0317	tr word numbers a1
+üç	tr	word	number					three	Üç kardeşiz.	We are three siblings.			A1							tr_TR			tr-wrd-0318	tr word numbers a1
+dört	tr	word	number					four	Dört gün kaldık.	We stayed four days.			A1							tr_TR			tr-wrd-0319	tr word numbers a1
+beş	tr	word	number					five	Saat beşte buluşalım.	Let’s meet at five.			A1							tr_TR			tr-wrd-0320	tr word numbers a1
+on	tr	word	number					ten	On dakika sonra geliyorum.	I’ll be there in ten minutes.			A1							tr_TR			tr-wrd-0321	tr word numbers a1
+yüz	tr	word	number					hundred; also noun face	Yüz lira ödedim.	I paid a hundred lira.			A1							tr_TR			tr-wrd-0322	tr word numbers a1
+bin	tr	word	number					thousand	Bin teşekkürler!	Thanks a million!			A1							tr_TR			tr-wrd-0323	tr word numbers a1
+ne	tr	word	question					what	Ne istiyorsun?	What do you want?			A1							tr_TR			tr-wrd-0324	tr word questions a1
+kim	tr	word	question					who	Bu kim?	Who is this?			A1							tr_TR			tr-wrd-0325	tr word questions a1
+nerede	tr	word	question					where	Tuvalet nerede?	Where is the toilet?			A1							tr_TR			tr-wrd-0326	tr word questions a1
+nereye	tr	word	question					where to	Nereye gidiyorsun?	Where are you going?			A1							tr_TR			tr-wrd-0327	tr word questions a1
+nereden	tr	word	question					where from	Nereden geliyorsun?	Where are you coming from?			A1							tr_TR			tr-wrd-0328	tr word questions a1
+ne zaman	tr	word	question					when	Ne zaman geliyorsun?	When are you coming?			A1							tr_TR			tr-wrd-0329	tr word questions a1
+neden	tr	word	question					why	Neden geç kaldın?	Why are you late?			A1							tr_TR			tr-wrd-0330	tr word questions a1
+nasıl	tr	word	question					how	Nasılsın?	How are you?			A1							tr_TR			tr-wrd-0331	tr word questions a1
+kaç	tr	word	question					how many	Kaç yaşındasın?	How old are you?			A1							tr_TR			tr-wrd-0332	tr word questions a1
+ne kadar	tr	word	question					how much	Bu ne kadar?	How much is this?			A1							tr_TR			tr-wrd-0333	tr word questions a1
+hangi	tr	word	question					which	Hangi otobüs merkeze gidiyor?	Which bus goes to the centre?			A1							tr_TR			tr-wrd-0334	tr word questions a1
+ben	tr	word	pronoun					I	Ben öğrenciyim.	I’m a student.			A1							tr_TR			tr-wrd-0335	tr word pronouns a1
+sen	tr	word	pronoun					you (one person, informal)	Sen nerelisin?	Where are you from?			A1							tr_TR			tr-wrd-0336	tr word pronouns a1
+o	tr	word	pronoun					he, she, it; that	O benim kardeşim.	He is my brother.			A1							tr_TR			tr-wrd-0337	tr word pronouns a1
+biz	tr	word	pronoun					we	Biz de geliyoruz.	We’re coming too.			A1							tr_TR			tr-wrd-0338	tr word pronouns a1
+siz	tr	word	pronoun					you (plural or polite)	Siz nasılsınız?	How are you?			A1							tr_TR			tr-wrd-0339	tr word pronouns a1
+onlar	tr	word	pronoun					they	Onlar evde.	They’re at home.			A1							tr_TR			tr-wrd-0340	tr word pronouns a1
+bu	tr	word	pronoun					this	Bu ne?	What’s this?			A1							tr_TR			tr-wrd-0341	tr word pronouns a1
+şu	tr	word	pronoun					that (nearby)	Şu kitabı verir misin?	Could you give me that book?			A1							tr_TR			tr-wrd-0342	tr word pronouns a1
+burada	tr	word	adverb					here	Burada sigara içilmez.	Smoking isn’t allowed here.			A1							tr_TR			tr-wrd-0343	tr word place a1
+orada	tr	word	adverb					there	Orada kim var?	Who’s there?			A1							tr_TR			tr-wrd-0344	tr word place a1
+var	tr	word	adjective					there is, exists	Evde süt var mı?	Is there milk at home?			A1							tr_TR			tr-wrd-0345	tr word basics a1
+yok	tr	word	adjective					there isn’t, doesn’t exist	Sorun yok.	No problem.			A1							tr_TR			tr-wrd-0346	tr word basics a1
+evet	tr	word	phrase					yes	Evet, anladım.	Yes, I understand.			A1							tr_TR			tr-wrd-0347	tr word basics a1
+hayır	tr	word	phrase					no	Hayır, teşekkürler.	No, thank you.			A1							tr_TR			tr-wrd-0348	tr word basics a1
+merhaba	tr	word	phrase					hello	Merhaba, nasılsın?	Hello, how are you?			A1							tr_TR			tr-wrd-0349	tr word basics a1
+teşekkür ederim	tr	word	phrase					thank you	Yardımın için teşekkür ederim.	Thank you for your help.			A1							tr_TR			tr-wrd-0350	tr word basics a1
+lütfen	tr	word	phrase					please	Bir su, lütfen.	A water, please.			A1							tr_TR			tr-wrd-0351	tr word basics a1
+özür dilerim	tr	word	phrase					I’m sorry	Geç kaldım, özür dilerim.	I’m late, I’m sorry.			A1							tr_TR			tr-wrd-0352	tr word basics a1
+afiyet olsun	tr	word	phrase					enjoy your meal	Buyurun, afiyet olsun!	Here you are, enjoy your meal!			A2							tr_TR			tr-wrd-0353	tr word basics a2
+geçmiş olsun	tr	word	phrase					get well soon; sorry to hear that	Hasta mısın? Geçmiş olsun!	Are you ill? Get well soon!			A2							tr_TR			tr-wrd-0354	tr word basics a2
+kolay gelsin	tr	word	phrase					good luck with your work (said to someone working)	Kolay gelsin, usta!	Hope the work goes well, master!			A2							tr_TR			tr-wrd-0355	tr word basics a2
+tamam	tr	word	phrase					OK	Tamam, yarın görüşürüz.	OK, see you tomorrow.			A1							tr_TR			tr-wrd-0356	tr word basics a1
+ve	tr	word	conjunction					and	Ali ve Ayşe geldi.	Ali and Ayşe came.			A1							tr_TR			tr-wrd-0357	tr word basics a1
+ama	tr	word	conjunction					but	Yorgunum ama mutluyum.	I’m tired but happy.			A1							tr_TR			tr-wrd-0358	tr word basics a1
+veya	tr	word	conjunction					or	Çay veya kahve?	Tea or coffee?			A1							tr_TR			tr-wrd-0359	tr word basics a1
+çünkü	tr	word	conjunction					because	Gelemedim çünkü hastaydım.	I couldn’t come because I was ill.			A2							tr_TR			tr-wrd-0360	tr word basics a2
+de	tr	word	conjunction					too, also (written separately, de/da)	Ben de geliyorum.	I’m coming too.			A1							tr_TR			tr-wrd-0361	tr word basics a1
+için	tr	word	postposition				nouns bare, pronouns genitive: annem için, senin için	for	Bu hediye senin için.	This present is for you.			A1							tr_TR			tr-wrd-0362	tr word basics a1
+ile	tr	word	postposition					with, by (often -la, -le)	Arkadaşımla sinemaya gittim.	I went to the cinema with my friend.			A1							tr_TR			tr-wrd-0363	tr word basics a1
+gibi	tr	word	postposition					like	Kuş gibi hafif.	Light as a bird.			A2							tr_TR			tr-wrd-0364	tr word basics a2
+kadar	tr	word	postposition					until (+ dative); as … as	Akşama kadar çalıştım.	I worked until the evening.			A2							tr_TR			tr-wrd-0365	tr word basics a2
+göre	tr	word	postposition				+ dative: bana göre	according to (+ dative)	Bana göre bu doğru değil.	In my opinion this isn’t right.			A2							tr_TR			tr-wrd-0366	tr word basics a2
+çok	tr	word	adverb					very; a lot	Çok teşekkürler!	Thanks a lot!			A1							tr_TR			tr-wrd-0367	tr word basics a1
+az	tr	word	adverb					a little, few	Çok az zamanım var.	I have very little time.			A2							tr_TR			tr-wrd-0368	tr word basics a2
+biraz	tr	word	adverb					a little, some	Biraz su ister misin?	Would you like some water?			A1							tr_TR			tr-wrd-0369	tr word basics a1
+daha	tr	word	adverb					more; still, yet	Daha yavaş, lütfen.	Slower, please.			A1							tr_TR			tr-wrd-0370	tr word basics a1
+en	tr	word	adverb					most (superlative)	En sevdiğim yemek mantı.	My favourite food is manti.			A2							tr_TR			tr-wrd-0371	tr word basics a2
+her	tr	word	adjective					every	Her gün spor yapıyorum.	I do sport every day.			A1							tr_TR			tr-wrd-0372	tr word basics a1
+hep	tr	word	adverb					always, all	Hep aynı şeyi söylüyorsun.	You always say the same thing.			A2							tr_TR			tr-wrd-0373	tr word basics a2
+belki	tr	word	adverb					maybe	Belki yarın gelirim.	Maybe I’ll come tomorrow.			A2							tr_TR			tr-wrd-0374	tr word basics a2
+artık	tr	word	adverb					now, any more, from now on	Artık sigara içmiyorum.	I don’t smoke any more.			B1							tr_TR			tr-wrd-0375	tr word basics b1
+keşke	tr	word	adverb					if only, I wish	Keşke burada olsan.	I wish you were here.			B1							tr_TR			tr-wrd-0376	tr word basics b1
+hemen	tr	word	adverb					right away	Hemen geliyorum.	I’m coming right away.			A2							tr_TR			tr-wrd-0377	tr word basics a2
+birlikte	tr	word	adverb					together	Birlikte gidelim.	Let’s go together.			A2							tr_TR			tr-wrd-0378	tr word basics a2
+yalnız	tr	word	adjective					alone; only	Yalnız yaşıyorum.	I live alone.			B1							tr_TR			tr-wrd-0379	tr word basics b1
+gerçekten	tr	word	adverb					really	Gerçekten çok güzel.	It’s really beautiful.			B1							tr_TR			tr-wrd-0380	tr word basics b1
+maalesef	tr	word	adverb					unfortunately	Maalesef gelemem.	Unfortunately I can’t come.			A2							tr_TR			tr-wrd-0381	tr word basics a2
+lazım	tr	word	adjective					necessary, needed	Bana biraz para lazım.	I need some money.			A2							tr_TR			tr-wrd-0382	tr word basics a2
+gerek	tr	word	noun			gereği, gerekler, gerekte		need; necessary	Acele etmene gerek yok.	There’s no need to hurry.			B1							tr_TR			tr-wrd-0383	tr word basics b1
+kahvaltı yapmak	tr	word	verb			kahvaltı yapıyor, kahvaltı yapar, kahvaltı yaptı, kahvaltı yapacak	aorist kahvaltı yapar	to have breakfast	Bugün kahvaltı yapmadım.	I didn’t have breakfast today.			A1							tr_TR			tr-wrd-0384	tr word verbs a1
+duş almak	tr	word	verb			duş alıyor, duş alır, duş aldı, duş alacak	aorist duş alır	to have a shower	Sabahları duş alırım.	I take a shower in the mornings.			A2							tr_TR			tr-wrd-0385	tr word verbs a2
+alışveriş yapmak	tr	word	verb			alışveriş yapıyor, alışveriş yapar, alışveriş yaptı, alışveriş yapacak	aorist alışveriş yapar	to go shopping	Cumartesi alışveriş yaptık.	We went shopping on Saturday.			A2							tr_TR			tr-wrd-0386	tr word verbs a2
+yolculuk	tr	word	noun			yolculuğu, yolculuklar, yolculukta		journey, trip	Yolculuk nasıldı?	How was the journey?			B1							tr_TR			tr-wrd-0387	tr word travel b1
+manzara	tr	word	noun			manzarayı, manzaralar, manzarada		view	Buradan manzara harika.	The view from here is wonderful.			B1							tr_TR			tr-wrd-0388	tr word travel b1
+rezervasyon	tr	word	noun			rezervasyonu, rezervasyonlar, rezervasyonda		reservation, booking	İki kişilik bir rezervasyonum var.	I have a reservation for two.			B1							tr_TR			tr-wrd-0389	tr word travel b1
+kahvaltılık	tr	word	noun			kahvaltılığı, kahvaltılıklar, kahvaltılıkta		breakfast foods	Pazardan kahvaltılık aldım.	I bought breakfast things at the market.			B1							tr_TR			tr-wrd-0390	tr word food b1
+deneyim	tr	word	noun			deneyimi, deneyimler, deneyimde		experience	Bu iş için deneyimim var.	I have experience for this job.			B1							tr_TR			tr-wrd-0391	tr word work b1
+başvuru	tr	word	noun			başvuruyu, başvurular, başvuruda		application	Başvurumu dün yaptım.	I sent my application yesterday.			B1							tr_TR			tr-wrd-0392	tr word work b1
+çevre	tr	word	noun			çevreyi, çevreler, çevrede		environment; surroundings	Çevreyi korumalıyız.	We must protect the environment.			B1							tr_TR			tr-wrd-0393	tr word world b1
+ekonomi	tr	word	noun			ekonomiyi, ekonomiler, ekonomide		economy	Ekonomi hakkında konuştuk.	We talked about the economy.			B1							tr_TR			tr-wrd-0394	tr word world b1
+toplum	tr	word	noun			toplumu, toplumlar, toplumda		society	Toplumda kadının yeri önemli.	Women’s place in society is important.			B1							tr_TR			tr-wrd-0395	tr word world b1
+gelecek	tr	word	noun			geleceği, gelecekler, gelecekte		future	Gelecekte ne yapmak istiyorsun?	What do you want to do in the future?			B1							tr_TR			tr-wrd-0396	tr word world b1
+geçmiş	tr	word	noun			geçmişi, geçmişler, geçmişte		past	Geçmişi unutalım.	Let’s forget the past.			B1							tr_TR			tr-wrd-0397	tr word world b1
+tarih	tr	word	noun			tarihi, tarihler, tarihte		history; date	Türk tarihini çok seviyorum.	I love Turkish history.			A2							tr_TR			tr-wrd-0398	tr word school a2
+bilgi	tr	word	noun			bilgiyi, bilgiler, bilgide		information, knowledge	Bu konuda bilgim yok.	I don’t know anything about this.			B1							tr_TR			tr-wrd-0399	tr word school b1
+amaç	tr	word	noun			amacı, amaçlar, amaçta		aim, purpose	Amacım Türkçeyi akıcı konuşmak.	My aim is to speak Turkish fluently.			B1							tr_TR			tr-wrd-0400	tr word world b1
+sebep	tr	word	noun			sebebi, sebepler, sebepte		reason	Bunun sebebi ne?	What’s the reason for this?			B1							tr_TR			tr-wrd-0401	tr word world b1
+sonuç	tr	word	noun			sonucu, sonuçlar, sonuçta		result	Sınav sonuçları açıklandı.	The exam results have been announced.			B1							tr_TR			tr-wrd-0402	tr word school b1
+fark	tr	word	noun			farkı, farklar, farkta		difference	Aralarında ne fark var?	What’s the difference between them?			B1							tr_TR			tr-wrd-0403	tr word world b1
+kural	tr	word	noun			kuralı, kurallar, kuralda		rule	Bu kural herkes için geçerli.	This rule applies to everyone.			B1							tr_TR			tr-wrd-0404	tr word world b1
+izin	tr	word	noun			izni, izinler, izinde		permission; time off	Yarın izinliyim.	I’m off tomorrow.			B1							tr_TR			tr-wrd-0405	tr word work b1
+mesaj	tr	word	noun			mesajı, mesajlar, mesajda		message	Sana bir mesaj attım.	I sent you a message.			A2							tr_TR			tr-wrd-0406	tr word things a2
+şifre	tr	word	noun			şifreyi, şifreler, şifrede		password	Wi-Fi şifresi ne?	What’s the Wi-Fi password?			A2							tr_TR			tr-wrd-0407	tr word things a2
+anlaşmak	tr	word	verb			anlaşıyor, anlaşır, anlaştı, anlaşacak	aorist anlaşır; + ile: biriyle anlaşmak	to get on; to agree	Komşularımızla iyi anlaşıyoruz.	We get on well with our neighbours.			B1							tr_TR			tr-wrd-0408	tr word verbs b1
+katılmak	tr	word	verb			katılıyor, katılır, katıldı, katılacak	aorist katılır; + dative: toplantıya katılmak	to join, take part; to agree	Toplantıya katılacak mısın?	Will you attend the meeting?			B1							tr_TR			tr-wrd-0409	tr word verbs b1
+bahsetmek	tr	word	verb			bahsediyor, bahseder, bahsetti, bahsedecek	aorist bahseder; + ablative: kitaptan bahsetmek	to talk about, mention	Bana bu kitaptan bahsetti.	She told me about this book.			B1							tr_TR			tr-wrd-0410	tr word verbs b1
+alışmak	tr	word	verb			alışıyor, alışır, alıştı, alışacak	aorist alışır; + dative: hayata alışmak	to get used to	Buradaki hayata alıştım.	I’ve got used to life here.			B1							tr_TR			tr-wrd-0411	tr word verbs b1
+özlemek	tr	word	verb			özlüyor, özler, özledi, özleyecek	aorist özler	to miss	Seni çok özledim.	I missed you so much.			A2							tr_TR			tr-wrd-0412	tr word verbs a2
+inanmak	tr	word	verb			inanıyor, inanır, inandı, inanacak	aorist inanır; + dative: sana inanmak	to believe	Sana inanıyorum.	I believe you.			B1							tr_TR			tr-wrd-0413	tr word verbs b1
+tanımak	tr	word	verb			tanıyor, tanır, tanıdı, tanıyacak	aorist tanır	to know (a person)	Ali’yi tanıyor musun?	Do you know Ali?			A2							tr_TR			tr-wrd-0414	tr word verbs a2
+tanışmak	tr	word	verb			tanışıyor, tanışır, tanıştı, tanışacak	aorist tanışır; + ile: biriyle tanışmak	to meet (for the first time)	Tanıştığımıza memnun oldum.	Pleased to meet you.			A2							tr_TR			tr-wrd-0415	tr word verbs a2
+buluşmak	tr	word	verb			buluşuyor, buluşur, buluştu, buluşacak	aorist buluşur; + ile: biriyle buluşmak	to meet up	Saat beşte kafede buluşalım.	Let’s meet at the café at five.			A2							tr_TR			tr-wrd-0416	tr word verbs a2
+kullanmak	tr	word	verb			kullanıyor, kullanır, kullandı, kullanacak	aorist kullanır	to use; to drive	Araba kullanmayı biliyor musun?	Can you drive?			B1							tr_TR			tr-wrd-0417	tr word verbs b1
+ziyaret etmek	tr	word	verb			ziyaret ediyor, ziyaret eder, ziyaret etti, ziyaret edecek	aorist ziyaret eder	to visit	Hafta sonu dedemi ziyaret ettim.	I visited my grandfather at the weekend.			B1							tr_TR			tr-wrd-0418	tr word verbs b1

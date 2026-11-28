@@ -1,4 +1,4 @@
-"""Builds the flashcard app pages: vocabulary/index.html (Russian) and de/vocabulary/index.html (German).
+"""Builds the flashcard app pages: vocabulary/index.html (Russian), de/vocabulary/index.html (German) and tr/vocabulary/index.html (Turkish).
 Behaviour: shared/flash.js. Styles: shared/flash.css. Run: python3 tools/build_flash.py"""
 import json
 
@@ -13,9 +13,16 @@ DE_THEMES = {'basic': 'Grundlagen · Basics', 'people': 'Menschen · People', 'f
   'linking': 'Verbindungswörter · Linking words', 'nature': 'Natur · Nature', 'economy': 'Wirtschaft · Economy', 'transport': 'Verkehr · Transport', 'weather': 'Wetter · Weather',
   'leisure': 'Freizeit · Leisure', 'environment': 'Umwelt · Environment', 'media': 'Medien · Media', 'science': 'Wissenschaft · Science', 'general': 'Allgemein · General', 'imported': 'Meine · Mine'}
 
+TR_THEMES = {'home': 'Ev · Home', 'family': 'Aile · Family', 'people': 'İnsanlar · People', 'food': 'Yemek · Food', 'time': 'Zaman · Time', 'city': 'Şehir · City',
+  'travel': 'Yolculuk · Travel', 'nature': 'Doğa · Nature', 'body': 'Vücut · Body', 'health': 'Sağlık · Health', 'work': 'İş · Work', 'school': 'Okul · Study',
+  'things': 'Eşyalar · Things', 'shopping': 'Alışveriş · Shopping', 'free-time': 'Boş zaman · Free time', 'world': 'Dünya · World', 'verbs': 'Fiiller · Verbs',
+  'adjectives': 'Sıfatlar · Adjectives', 'feelings': 'Duygular · Feelings', 'colours': 'Renkler · Colours', 'numbers': 'Sayılar · Numbers', 'questions': 'Sorular · Questions',
+  'pronouns': 'Zamirler · Pronouns', 'place': 'Yer · Place', 'basics': 'Temel · Basics', 'imported': 'Benim · Mine'}
+
 PAGES = [
   dict(path='vocabulary/index.html', R='../', head='', title='Карточки', cfg=dict(decks=['decks/ru-core.tsv', 'decks/ru-levels.tsv'], forms='decks/ru-forms.json', prefix='voc-', lang='ru', tts='ru-RU', name='Карточки · Flashcards', home='../', themes=RU_THEMES)),
   dict(path='de/vocabulary/index.html', R='../../', head="<script>window.GR_LANG='de'</script>\n", title='Karteikarten', cfg=dict(decks=['decks/de-core.tsv'], forms='decks/de-forms.json', prefix='de-voc-', lang='de', tts='de-DE', name='Karteikarten · Flashcards', home='../', themes=DE_THEMES)),
+  dict(path='tr/vocabulary/index.html', R='../../', head="<script>window.GR_LANG='tr'</script>\n", title='Kelime kartları', cfg=dict(decks=['decks/tr-core.tsv'], forms='decks/tr-forms.json', prefix='tr-voc-', lang='tr', tts='tr-TR', name='Kelime kartları · Flashcards', home='../', themes=TR_THEMES)),
 ]
 
 for P in PAGES:

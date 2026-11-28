@@ -507,7 +507,7 @@
   const sync = () => { box.open = wide.matches; }; sync(); wide.addEventListener('change', sync);
   box.addEventListener('click', e => { if (e.target.closest('a') && !wide.matches) box.open = false; });
   const q = document.getElementById('q'), secs = [...document.querySelectorAll('#guide section')];
-  const norm = s => s.toLowerCase().replace(/ё/g, 'е');
+  const norm = s => s.replace(/İ/g, 'i').toLowerCase().replace(/ё/g, 'е');
   q.addEventListener('input', () => {
     const t = norm(q.value.trim()); let any = false;
     document.querySelectorAll('#guide section.sec').forEach(s => { const hit = !t || norm(s.textContent).includes(t); s.hidden = !hit; any = any || hit; });

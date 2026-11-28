@@ -8,7 +8,7 @@
   const C = window.GRCoach, CAT = window.CATALOG, ORDER = C.ORDER, TEXTS = window.TEXTS || [];
   const GRAM = CAT.filter(x => x.topics), VOC = CAT.find(x => x.vocab), PRAC = CAT.filter(x => x.practice);
   const by = p => CAT.find(x => x.practice === p);
-  const READ = by('reading'), PB = by('phrases'), EXAM = by('exam'), GENUS = by('genus'), CLOZE = by('cloze'), WRITE = by('writing');
+  const READ = by('reading'), PB = by('phrases'), EXAM = by('exam'), GENUS = by('genus') || by('harmony'), CLOZE = by('cloze'), WRITE = by('writing');
   const SKILLS = PRAC.filter(x => x.practice === 'sentences' || x.practice === 'tables');
   const short = n => String(n).split(' · ')[0];
   const ago = t => { const s = Math.round((Date.now() - t) / 1000); return s < 90 ? 'just now' : s < 3600 ? Math.round(s / 60) + ' min ago' : s < 86400 ? Math.round(s / 3600) + ' h ago' : s < 172800 ? 'yesterday' : Math.round(s / 86400) + ' days ago'; };
@@ -78,7 +78,7 @@
     const steps = [];
     if (v.started) steps.push({ title: v.due ? `Review ${v.due} flashcard${v.due > 1 ? 's' : ''}` : 'Flashcards', why: v.due ? 'Due today' : 'Nothing due right now', href: VOC.href + '#study', done: v.due === 0 || done('cards'), keys: [H.read + 'done-cards'] });
     else steps.push({ title: 'Learn your first words', why: 'A few new flashcards', href: VOC.href + '#study', done: (log.c || 0) > 0 || done('cards'), keys: [H.read + 'done-cards'] });
-    steps.push({ title: 'Daily mix', why: dueN ? `${dueN} mistake${dueN > 1 ? 's' : ''} to review, then weak topics` : 'Your weakest grammar, about 10 minutes', href: 'mix/', done: done(H.code === 'de' ? 'de-mix' : 'mix'), keys: [H.read + 'done-' + (H.code === 'de' ? 'de-mix' : 'mix')] });
+    steps.push({ title: 'Daily mix', why: dueN ? `${dueN} mistake${dueN > 1 ? 's' : ''} to review, then weak topics` : 'Your weakest grammar, about 10 minutes', href: 'mix/', done: done(H.code === 'ru' ? 'mix' : H.code + '-mix'), keys: [H.read + 'done-' + (H.code === 'ru' ? 'mix' : H.code + '-mix')] });
     if (CLOZE) steps.push({ title: 'Words in context', why: '10 sentences with your words', href: CLOZE.href, done: done(CLOZE.id), keys: [H.read + 'done-' + CLOZE.id] });
     const nt = nextText();
     if (READ) steps.push({ title: nt ? `Read: ${nt.title}` : 'Read a text', why: nt ? `${nt.lv} · questions, or try the dictation` : 'Any text you like', href: nt ? `${READ.href}#t=${nt.id}` : READ.href, done: done('read') || done('dict'), keys: [H.read + 'done-read', H.read + 'done-dict'], lang: nt ? H.code : '' });
@@ -150,7 +150,7 @@ ${nxt ? `<a class="hbtn" href="${withS(nxt.href)}">${nDone ? 'Next step' : 'Star
 <span class="bar" aria-hidden="true"><i class="mastered" style="flex:${v.learned}"></i><i class="started" style="flex:${Math.max(0, v.started - v.learned)}"></i><i style="flex:${Math.max(1, VOC.total - v.started)}"></i></span><span class="lf">${v.due ? `<b class="due">${v.due} due today</b> · ` : ''}${v.learned} learned · ${v.started} started · ${VOC.total} in the decks</span></a>` +
       simpleCard('dictionary/', '#7b5ea7', 'Aa', H.dict, 'Dictionary · every word, searchable', `${VOC.total + dictN} words${dictN ? ` · ${dictN} of your own` : ''}`) +
       (CLOZE ? pracCard(CLOZE, `${CLOZE.total} sentences · learning words first`) : '') +
-      (GENUS ? pracCard(GENUS, `${GENUS.total} nouns · ending rules`) : '');
+      (GENUS ? pracCard(GENUS, GENUS.practice === 'harmony' ? `${GENUS.total} words · endings by vowel harmony` : `${GENUS.total} nouns · ending rules`) : '');
 
     // Reading
     const nt = nextText(), d = readDone(), my = LS.get(H.read + 'texts', []).length;
@@ -214,7 +214,7 @@ ${wp ? `<p class="note">Working on <b>${est.working}</b>: ${wp.solid} of ${wp.to
   let deferred = null; const ib = $('install');
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; ib.hidden = false; });
   ib.addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); try { await deferred.userChoice; } catch (e) {} deferred = null; ib.hidden = true; });
-  try { if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register(H.sw, H.code === 'de' ? { scope: '../' } : undefined).catch(() => {})); } catch (e) {}
+  try { if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register(H.sw, H.code !== 'ru' ? { scope: '../' } : undefined).catch(() => {})); } catch (e) {}
 
   // ---------- daily reminder (calendar file) and app badge ----------
   const REM = 'gr-reminder';
@@ -224,7 +224,7 @@ ${wp ? `<p class="note">Working on <b>${est.working}</b>: ${wp.solid} of ${wp.to
     if (start < now) start.setDate(start.getDate() + 1);
     const end = new Date(start.getTime() + d * 60000), f = x => `${x.getFullYear()}${String(x.getMonth() + 1).padStart(2, '0')}${String(x.getDate()).padStart(2, '0')}T${String(x.getHours()).padStart(2, '0')}${String(x.getMinutes()).padStart(2, '0')}00`;
     const url = location.href.split('#')[0].split('?')[0] + '#today', st = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-    const name = H.code === 'de' ? 'Deutsch üben · Grammatik' : 'Русский: практика · Грамматика';
+    const name = ({ de: 'Deutsch üben · Grammatik', tr: 'Türkçe pratik · Dilbilgisi' })[H.code] || 'Русский: практика · Грамматика';
     return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Grammatika//Reminder//EN', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', `UID:grammatika-${H.code}-daily@vertoleti.github.io`, `DTSTAMP:${st}`,
       `DTSTART:${f(start)}`, `DTEND:${f(end)}`, 'RRULE:FREQ=DAILY', `SUMMARY:${name}`, `DESCRIPTION:Today’s session (${d} min): ${url}`, `URL:${url}`,
       'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${name}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n') + '\r\n';

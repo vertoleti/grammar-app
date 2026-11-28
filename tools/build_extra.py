@@ -6,8 +6,8 @@ def shell(path, lang, title, en, num, color, body, scripts, sub='', score=True):
     depth = path.count('/')           # 'review/index.html' -> 1, 'de/review/index.html' -> 2
     R = '../' * depth
     de = lang == 'de'
-    head_lang = f"<script>window.GR_LANG='de'</script>\n" if de else ''
-    home = '← Alle Übungen · All exercises' if de else '← All exercises'
+    head_lang = f"<script>window.GR_LANG='{lang}'</script>\n" if lang != 'ru' else ''
+    home = {'de': '← Alle Übungen · All exercises', 'tr': '← Tüm alıştırmalar · All exercises'}.get(lang, '← All exercises')
     page = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -40,7 +40,7 @@ def shell(path, lang, title, en, num, color, body, scripts, sub='', score=True):
 <header class="top band">
   <div class="wrap">
     <div class="head">
-      <div class="brand"><a class="m" href="../" aria-label="All exercises">{num}</a><div><p class="home"><a href="../">{home}</a> · <a href="../grammar/">{'Grammatik · Guide' if de else 'Grammar guide'}</a></p><h1>{title}</h1><p class="sub">{en}{(' · ' + sub) if sub else ''}</p></div></div>
+      <div class="brand"><a class="m" href="../" aria-label="All exercises">{num}</a><div><p class="home"><a href="../">{home}</a> · <a href="../grammar/">{({'de': 'Grammatik · Guide', 'tr': 'Dilbilgisi · Guide'}).get(lang, 'Grammar guide')}</a></p><h1>{title}</h1><p class="sub">{en}{(' · ' + sub) if sub else ''}</p></div></div>
       {'<div class="score" id="score"></div>' if score else ''}
     </div>
     {'<div class="track" id="track" aria-hidden="true"></div>' if score else ''}
@@ -105,9 +105,9 @@ if __name__ == '__main__':
 # ---------- exam ----------
 import re as _re
 def exam_js(lang):
-    place = open(('de/' if lang == 'de' else '') + 'placement/index.html', encoding='utf-8').read()
+    place = open(('' if lang == 'ru' else lang + '/') + 'placement/index.html', encoding='utf-8').read()
     data = ''.join(m + '\n' for m in _re.findall(r'<script src="\.\./[a-z]+/data\.js"></script><script>ALL\.push\(EXERCISE\)</script>', place))
-    lines = '<script src="{R}shared/lines.js"></script>\n' if lang == 'de' else ''
+    lines = '<script src="{R}shared/lines.js"></script>\n' if lang != 'ru' else ''
     return ('<script src="{R}shared/coach.js"></script>\n<script src="{R}shared/speech.js"></script>\n' + lines + '<script>window.ALL=[]</script>\n' + data +
             '<script src="../reading/texts.js"></script>\n<script src="../reading/series.js"></script>\n<script src="../phrases/data.js"></script>\n<script src="{R}shared/lookup.js"></script>\n<script src="{R}shared/exam.js"></script>')
 built.append(shell('exam/index.html', 'ru', 'Экзамен', 'Mock exam', '✓', '#37474f', '<div id="main"></div>', exam_js('ru'), sub='timed, in the style of ТРКИ', score=False))
@@ -135,3 +135,25 @@ built.append(shell('writing/index.html', 'ru', 'Письмо', 'Writing', '✎',
 built.append(shell('de/writing/index.html', 'de', 'Schreiben', 'Writing', '✎', '#8d6e63', '<div id="main"></div>', WR_JS, sub='messages, emails and essays, A2 to C1', score=False))
 if __name__ == '__main__':
     for p in built[-2:]: print('built', p)
+
+# ---------- Turkish ----------
+built.append(shell('tr/review/index.html', 'tr', 'Haftalık özet', 'Weekly review', '↻', '#141414', REVIEW,
+  '<script src="{R}shared/levels.js"></script>\n<script src="{R}shared/catalog-tr.js"></script>\n<script src="{R}shared/coach.js"></script>\n<script src="{R}shared/review.js"></script>', score=False))
+UYUM = '''<div class="seg segctl" id="lvls" role="group" aria-label="Level" style="margin-bottom:10px"></div>
+<div class="seg segctl kinds" id="kinds" role="group" aria-label="Ending" style="margin-bottom:14px"></div>
+<section class="card" id="card" aria-live="polite"></section>
+<p class="note" style="margin-top:12px">Keyboard: <kbd>1</kbd>–<kbd>4</kbd> to choose, <kbd>Enter</kbd> next. Tap the answer again to go on. Wrong ones come back sooner; one counts as known after three right answers in a row.</p>
+<details class="refbox" style="margin-top:16px"><summary>Vowel harmony in one table <a href="../grammar/#harmony">Grammar guide →</a></summary><div class="refin">
+<div class="tw"><table><thead><tr><th>Last vowel</th><th>a-type (-lar, -da, -dan, -a)</th><th>i-type (-ı, -ın, -ım, mı)</th></tr></thead><tbody>
+<tr><td>a, ı</td><td>a</td><td>ı</td></tr><tr><td>o, u</td><td>a</td><td>u</td></tr><tr><td>e, i</td><td>e</td><td>i</td></tr><tr><td>ö, ü</td><td>e</td><td>ü</td></tr>
+</tbody></table></div><p class="note">-da, -dan become -ta, -tan after f, s, t, k, ç, ş, h, p. After a vowel: y before -a and -ı (arabaya, arabayı), n before -ın (arabanın).</p></div></details>'''
+built.append(shell('tr/uyum/index.html', 'tr', 'Ek uyumu', 'Vowel harmony drill', 'ü', '#1f8a3b', UYUM,
+  '<script src="{R}shared/levels.js"></script>\n<script src="{R}shared/coach.js"></script>\n<script src="data.js"></script>\n<script src="app.js"></script>', sub='pick the right ending'))
+built.append(shell('tr/reading/index.html', 'tr', 'Okuma', 'Reading', '¶', '#00796b', '<div id="main"></div>', READ_JS, sub='graded texts and your own', score=False))
+built.append(shell('tr/phrases/index.html', 'tr', 'Konuşma kalıpları', 'Phrasebook', '“', '#5c6bc0', '<div id="main"></div>', PB_JS, sub='situations: phrases, dialogues, drills', score=False))
+built.append(shell('tr/exam/index.html', 'tr', 'Deneme sınavı', 'Mock exam', '✓', '#37474f', '<div id="main"></div>', exam_js('tr'), sub='timed, in the style of the TYS', score=False))
+built.append(shell('tr/dictionary/index.html', 'tr', 'Sözlük', 'Dictionary', 'Aa', '#7b5ea7', '<div id="main"></div>', DICT_JS, sub='every word in the app, with your progress', score=False))
+built.append(shell('tr/cloze/index.html', 'tr', 'Bağlamda kelimeler', 'Words in context', '_', '#b04a8a', '<div id="main"></div>', CZ_JS, sub='choose the word that fits the sentence', score=False))
+built.append(shell('tr/writing/index.html', 'tr', 'Yazma', 'Writing', '✎', '#8d6e63', '<div id="main"></div>', WR_JS, sub='messages, emails and essays, A2 to B2', score=False))
+if __name__ == '__main__':
+    for p in built[-8:]: print('built', p)

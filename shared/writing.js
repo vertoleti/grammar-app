@@ -2,7 +2,7 @@
    which points your text seems to cover (a rough keyword check you confirm yourself) and a model answer.
    Drafts are saved as you type. Data: window.WRITING. */
 (function () {
-  const LG = window.GR_L || { code: 'ru' }, L = LG.code, DE = L === 'de', P = DE ? 'de-' : 'gr-', ID = DE ? 'de-writing' : 'writing';
+  const LG = window.GR_L || { code: 'ru' }, L = LG.code, DE = L === 'de', P = LG.P, ID = LG.id('writing');
   const W = window.WRITING || [], C = window.GRCoach;
   const $ = id => document.getElementById(id);
   const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
@@ -14,20 +14,20 @@
 
   function list() {
     const d = all();
-    $('main').innerHTML = `<section class="xcard"><h2>${DE ? 'Schreiben' : 'Письмо'} · Writing <small>a task, then a model answer to compare</small></h2>
+    $('main').innerHTML = `<section class="xcard"><h2>${LG.t.writing} · Writing <small>a task, then a model answer to compare</small></h2>
 <ul class="tl">${W.map(t => { const x = d[t.id]; return `<li><a href="#w=${t.id}"><b lang="${L}">${esc(t.title)}</b><span>${t.lv} · ${esc(t.en)} · ${t.words[0]}–${t.words[1]} words</span></a>${x && x.done ? `<span class="up">✓ ${x.score}/${t.points.length}</span>` : x && x.text ? '<span class="note">draft</span>' : ''}</li>`; }).join('')}</ul></section>`;
   }
 
   function task(t) {
     const d = all(), x = d[t.id] || {}, txt = x.text || '';
     document.body.dataset.where = t.title;
-    $('main').innerHTML = `<p class="back"><a href="#">← ${DE ? 'Alle Aufgaben · All tasks' : 'Все задания · All tasks'}</a></p>
+    $('main').innerHTML = `<p class="back"><a href="#">← ${LG.t.allTasks}</a></p>
 <section class="xcard wr"><p class="meta"><span>${t.lv}</span><span>${t.words[0]}–${t.words[1]} words</span></p>
 <h2 class="rtitle" lang="${L}">${esc(t.title)}</h2><p class="wtask">${esc(t.task)}</p>
 <h3 class="wh">Cover these points</h3>
 <ul class="wpts">${t.points.map((p, i) => `<li class="${st.checked ? (st.ticks[i] ? 'hit' : 'miss') : ''}"><label><input type="checkbox" data-i="${i}" ${st.checked ? '' : 'disabled'} ${st.ticks[i] ? 'checked' : ''}><span>${esc(p.t)}</span></label></li>`).join('')}</ul>
 <details class="refbox"><summary>Useful phrases</summary><div class="refin"><ul class="wph">${t.phrases.map(([a, b]) => `<li><span lang="${L}">${esc(a)}</span><small>${esc(b)}</small></li>`).join('')}</ul></div></details>
-<textarea id="wt" rows="10" lang="${L}" placeholder="${DE ? 'Schreib hier…' : 'Пишите здесь…'}" spellcheck="true">${esc(txt)}</textarea>
+<textarea id="wt" rows="10" lang="${L}" placeholder="${LG.t.writeLong}" spellcheck="true">${esc(txt)}</textarea>
 <p class="wc" id="wc"></p>
 <div class="row">${st.checked ? '' : '<button class="btn go" data-act="check">Check my text</button>'}${txt && !st.checked ? '<button class="btn" data-act="clear">Start again</button>' : ''}</div>
 ${st.checked ? result(t, txt) : ''}</section>`;
@@ -39,8 +39,8 @@ ${st.checked ? result(t, txt) : ''}</section>`;
     el.className = 'wc' + (n >= a && n <= b * 1.25 ? ' ok' : '');
   }
   function check(t) {
-    const low = $('wt').value.toLowerCase();
-    st.ticks = {}; t.points.forEach((p, i) => { st.ticks[i] = p.k.some(k => low.includes(k.toLowerCase())); });
+    const lc = LG.low || (x => x.toLowerCase()), low = lc($('wt').value);
+    st.ticks = {}; t.points.forEach((p, i) => { st.ticks[i] = p.k.some(k => low.includes(lc(k))); });
     st.checked = true; save(t); task(t);
   }
   function result(t, txt) {

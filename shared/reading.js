@@ -1,7 +1,7 @@
 /* Reading: graded texts with questions, your own imported texts, tap-a-word lookup (shared/lookup.js),
    listening (read aloud) and a speaking check per sentence (shared/speech.js). Data: window.TEXTS. */
 (function () {
-  const LG = window.GR_L || { code: 'ru' }, L = LG.code, P = L === 'de' ? 'de-' : 'gr-', ID = L === 'de' ? 'de-read' : 'read';
+  const LG = window.GR_L || { code: 'ru' }, L = LG.code, P = LG.P, ID = LG.id('read');
   const T = window.TEXTS || [], C = window.GRCoach, S = window.GRSpeech;
   const $ = id => document.getElementById(id);
   const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
@@ -10,7 +10,7 @@
   const WORDS = s => (String(s).match(/[\p{L}́-]+/gu) || []).length;
   const split = p => p.split(/(?<=[.!?…»])\s+(?=[\p{Lu}«„"–—-])/u);
   const DE = L === 'de';
-  const TX = { mine: DE ? 'Meine Texte · My texts' : 'Мои тексты · My texts', lib: DE ? 'Texte · Texts' : 'Тексты · Texts' };
+  const TX = { mine: LG.t.mine, lib: LG.t.lib };
 
   let st = { level: LS.get(P + 'read-level', 'all'), open: null, tr: false, speak: false, playing: false };
   const mine = () => LS.get(P + 'texts', []);
@@ -38,7 +38,7 @@ ${my.length ? `<ul class="tl">${my.map(item).join('')}</ul>` : '<p class="note">
 <details class="refbox" id="imp" style="margin-top:12px"><summary>Import a text</summary><div class="refin">
 <form id="impf" class="impf"><input id="it" placeholder="Title" required maxlength="120" aria-label="Title">
 <select id="il" aria-label="Level"><option value="">Level (optional)</option>${ORDER.map(l => `<option>${l}</option>`).join('')}</select>
-<textarea id="ix" rows="8" required placeholder="${DE ? 'Text auf Deutsch einfügen…' : 'Вставьте текст на русском…'}" aria-label="Text" lang="${L}"></textarea>
+<textarea id="ix" rows="8" required placeholder="${LG.t.paste}" aria-label="Text" lang="${L}"></textarea>
 <div class="row"><button class="btn go">Save text</button><label class="btn" for="if">Open a .txt file</label><input type="file" id="if" accept=".txt,text/plain" hidden></div></form></div></details></section>
 ${series()}<section class="xcard"><h2>${TX.lib} <small>graded A1 to C1, with questions</small></h2>
 <div class="seg segctl" id="rl" role="group" aria-label="Level">${lv.map(l => `<button data-l="${l}" aria-pressed="${st.level === l}">${l === 'all' ? 'All' : l}</button>`).join('')}</div>
@@ -62,7 +62,7 @@ ${series()}<section class="xcard"><h2>${TX.lib} <small>graded A1 to C1, with que
     let sid = 0;
     const body = paras.map(([txt, en]) => `<p class="para">${split(txt).map(s => `<span class="sent" data-s="${sid++}">${esc(s)}</span>${st.speak ? ` <button class="mic" data-act="mic" data-s="${sid - 1}" aria-label="Read this sentence aloud">🎤</button>` : ''}`).join(' ')}</p>${hasTr && st.tr ? `<p class="paraen">${esc(en)}</p>` : ''}`).join('');
     const q = t.q || [], d = done();
-    $('main').innerHTML = `<p class="back"><a href="#">← ${DE ? 'Alle Texte · All texts' : 'Все тексты · All texts'}</a></p>
+    $('main').innerHTML = `<p class="back"><a href="#">← ${LG.t.allTexts}</a></p>
 <article class="xcard reader" lang="${L}"><p class="meta"><span>${t.lv || ''}${t.mine ? (t.lv ? ' · ' : '') + 'my text' : ''}</span><span>${WORDS(paras.map(x => x[0]).join(' '))} words</span></p>
 <h2 class="rtitle">${esc(t.title)}</h2>${t.en ? `<p class="note" lang="en">${esc(t.en)}</p>` : ''}
 <div class="rtools" lang="en">${S.tts ? `<button class="btn" data-act="play">${st.playing ? 'Stop' : '▶ Listen'}</button>` : ''}${hasTr ? `<button class="btn" data-act="tr" aria-pressed="${st.tr}">${st.tr ? 'Hide translation' : 'Translation'}</button>` : ''}${S.tts ? `<button class="btn" data-act="dict" aria-pressed="${!!st.dict}">${st.dict ? 'Stop dictation' : '✎ Dictation'}</button>` : ''}<button class="btn" data-act="speak" aria-pressed="${st.speak}">${st.speak ? 'Stop speaking practice' : '🎤 Speaking practice'}</button>${t.mine ? '<button class="btn" data-act="del">Delete</button>' : ''}</div>
@@ -70,7 +70,7 @@ ${st.speak ? `<p class="note" lang="en">${S.mode() === 'check' ? 'Tap 🎤 after
 ${st.dict ? dictView(paras) : `<div class="rtext">${body}</div>`}
 <p class="note" lang="en">Tap a word to look it up, or select several words to save a phrase.</p>
 <div class="rdone" lang="en">${d[t.id] !== undefined ? `<p><b>✓ Completed</b>${typeof d[t.id] === 'number' ? ` · ${d[t.id]}% of the questions right` : ''}</p><button class="btn" data-act="unread">Mark as not read</button>` : `<button class="btn go" data-act="markread">✓ Mark as read</button>`}${nextIn(t) ? `<a class="btn" href="#t=${encodeURIComponent(nextIn(t).id)}">Next: ${esc(nextIn(t).title)} →</a>` : ''}</div></article>
-${q.length && !st.dict ? `<section class="xcard" lang="en"><h2>${DE ? 'Fragen · Questions' : 'Вопросы · Questions'}${typeof d[t.id] === 'number' ? ` <small>last time ${d[t.id]}%</small>` : ''}</h2><ol class="qs">${q.map((x, i) => `<li><p lang="${L}">${esc(x.q)}</p><div class="opts">${x.o.map((o, k) => `<button class="opt" data-act="ans" data-q="${i}" data-k="${k}" lang="${L}">${esc(o)}</button>`).join('')}</div></li>`).join('')}</ol><p id="qres" class="note"></p></section>` : ''}`;
+${q.length && !st.dict ? `<section class="xcard" lang="en"><h2>${LG.t.questions}${typeof d[t.id] === 'number' ? ` <small>last time ${d[t.id]}%</small>` : ''}</h2><ol class="qs">${q.map((x, i) => `<li><p lang="${L}">${esc(x.q)}</p><div class="opts">${x.o.map((o, k) => `<button class="opt" data-act="ans" data-q="${i}" data-k="${k}" lang="${L}">${esc(o)}</button>`).join('')}</div></li>`).join('')}</ol><p id="qres" class="note"></p></section>` : ''}`;
     st.answers = {};
   }
   function answer(t, i, k) {
@@ -137,7 +137,7 @@ ${q.length && !st.dict ? `<section class="xcard" lang="en"><h2>${DE ? 'Fragen ·
     const s = ss[d.i], r = d.check;
     return `<div class="dict-box"><p class="meta" lang="en"><span>Sentence ${d.i + 1} of ${ss.length}</span><span>${d.res.length ? Math.round(d.res.reduce((a, b) => a + b, 0) / d.res.length) + '% so far' : ''}</span></p>
 <div class="row" lang="en"><button class="btn" data-act="dplay">▶ Play</button><button class="btn" data-act="dslow">Slowly</button></div>
-<textarea id="dtype" rows="3" lang="${L}" placeholder="${DE ? 'Schreib, was du hörst…' : 'Напишите, что слышите…'}" autocomplete="off" autocapitalize="sentences" spellcheck="false" ${r ? 'readonly' : ''}>${esc(d.typed || '')}</textarea>
+<textarea id="dtype" rows="3" lang="${L}" placeholder="${LG.t.hear}" autocomplete="off" autocapitalize="sentences" spellcheck="false" ${r ? 'readonly' : ''}>${esc(d.typed || '')}</textarea>
 ${r ? `<p class="dres">${r.marks.map(m => `<span class="${m.ok ? 'wok' : 'wno'}">${esc(m.w)}</span>`).join(' ')}</p><p class="note" lang="en">${r.pct}% of the words right${r.pct < 100 ? '. Red words were missing or misspelt.' : '.'}</p>` : ''}
 <div class="row" lang="en">${r ? `<button class="btn go" data-act="dnext">${d.i + 1 < ss.length ? 'Next sentence' : 'Finish'}</button>` : '<button class="btn go" data-act="dcheck">Check</button><button class="btn" data-act="dskip">Skip</button>'}</div></div>`;
   }

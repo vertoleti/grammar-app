@@ -1,16 +1,18 @@
-/* Tap a word (Russian or German) in an exercise or a reading text: see it in that language's flashcard decks
+/* Tap a word (Russian, German or Turkish) in an exercise or a reading text: see it in that language's flashcard decks
    and add it to your flashcards with one tap, or add it as your own card. Inflected words are matched to the
    closest dictionary form, so those results are suggestions. */
 (function () {
   const ROOT = new URL('../', document.currentScript.src);
   const CFG = {
     ru: { decks: ['vocabulary/decks/ru-core.tsv', 'vocabulary/decks/ru-levels.tsv'], prefix: 'voc-', word: /[А-Яа-яЁё́-]/, has: /[А-Яа-яЁё]/, level: 'gr-level', vocab: 'Словарь · Vocabulary' },
-    de: { decks: ['de/vocabulary/decks/de-core.tsv'], prefix: 'de-voc-', word: /[A-Za-zÄÖÜäöüß-]/, has: /[A-Za-zÄÖÜäöüß]/, level: 'de-level', vocab: 'Wortschatz · Vocabulary' }
+    de: { decks: ['de/vocabulary/decks/de-core.tsv'], prefix: 'de-voc-', word: /[A-Za-zÄÖÜäöüß-]/, has: /[A-Za-zÄÖÜäöüß]/, level: 'de-level', vocab: 'Wortschatz · Vocabulary' },
+    tr: { decks: ['tr/vocabulary/decks/tr-core.tsv'], prefix: 'tr-voc-', word: /[A-Za-zÇçĞğİıÖöŞşÜüÂâÎîÛû’'-]/, has: /[A-Za-zÇçĞğİıÖöŞşÜüÂâÎîÛû]/, level: 'tr-level', vocab: 'Kelimeler · Vocabulary' }
   };
   const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const bare = s => String(s || '').normalize('NFD').replace(/́/g, '').normalize('NFC');
-  const key = s => bare(s).toLowerCase().replace(/ё/g, 'е');
+  const TRK = window.GR_LANG === 'tr';
+  const key = s => (TRK ? bare(s).replace(/İ/g, 'i').replace(/I/g, 'ı') : bare(s)).toLowerCase().replace(/ё/g, 'е').replace(/[’']/g, "'");
   const base = s => key(s).replace(/^(der|die|das|sich) /, '');
   const cache = {}, loading = {};
 
@@ -35,10 +37,36 @@
     });
     return loading[lang];
   }
+  // Turkish: peel endings off the end, a few layers deep, and undo consonant softening and vowel loss, to guess the dictionary form.
+  const TRSUF = ('lerinden larından lerinde larında lerine larına lerini larını leriyle larıyla imizden ımızdan umuzdan ümüzden imizde ımızda umuzda ümüzde iniz ınız unuz ünüz imiz ımız umuz ümüz ' +
+    'leri ları ler lar nden ndan nde nda den dan ten tan de da te ta nin nın nun nün in ın un ün yle yla le la ne na ye ya e a ni nı nu nü yi yı yu yü i ı u ü si sı su sü im ım um üm m n ' +
+    'iyorum ıyorum uyorum üyorum iyor ıyor uyor üyor yor sunuz sünüz siniz sınız sun sün sin sın uz üz iz ız lardı lerdi dı di du dü tı ti tu tü mış miş muş müş ' +
+    'yacak yecek acak ecek yacağ yeceğ acağ eceğ abil ebil yabil yebil ama eme yama yeme maz mez ar er ır ir ur ür r ma me malı meli sa se ınca ince unca ünce ken ıp ip up üp yıp yip ' +
+    'an en yan yen dık dik duk dük tık tik tuk tük dığ diğ duğ düğ tığ tiğ tuğ tüğ mak mek ması mesi mayı meyi maya meye ki dır dir dur dür tır tir tur tür ' +
+    'lı li lu lü sız siz suz süz lık lik luk lük cı ci cu cü çı çi çu çü k').split(' ').sort((a, b) => b.length - a.length);
+  function trStems(w) {
+    const out = new Set([w]); let layer = [w];
+    for (let d = 0; d < 4; d++) {
+      const next = [];
+      layer.forEach(x => TRSUF.forEach(sf => { if (x.length - sf.length >= 2 && x.endsWith(sf)) { const r = x.slice(0, -sf.length); if (!out.has(r)) { out.add(r); next.push(r); } } }));
+      layer = next;
+    }
+    [...out].forEach(x => {
+      const soft = { b: 'p', c: 'ç', ğ: 'k', d: 't', g: 'k' }[x.slice(-1)]; if (soft) out.add(x.slice(0, -1) + soft);
+      if (/[aeıioöuü]$/.test(x) === false && x.length >= 3) { const m = x.match(/^(.*[^aeıioöuü])([^aeıioöuü])$/); if (m) ['ı', 'i', 'u', 'ü'].forEach(v => out.add(m[1] + v + m[2])); }
+      ['a', 'e'].forEach(v => out.add(x + v));
+    });
+    return out;
+  }
   function find(cards, w, lang) {
     const k = key(w);
     const exact = cards.filter(c => c.k === k || c.b === k || c.k.split(/[ ,]+/).includes(k) || key(c.forms || '').split(/[ ,.;]+/).includes(k));
     if (exact.length) return { exact: true, list: exact.slice(0, 4) };
+    if (lang === 'tr') {
+      const C = trStems(k.split("'")[0]), vstem = b => b.replace(/m[ae]k$/, '');
+      const hits = cards.filter(c => !c.b.includes(' ') && (C.has(c.b) || (/m[ae]k$/.test(c.b) && C.has(vstem(c.b)))) || (c.b.includes(' ') && /m[ae]k$/.test(c.b) && C.has(vstem(c.b).split(' ').pop()) && k.startsWith(vstem(c.b).split(' ').pop().slice(0, 2))));
+      return { exact: false, list: hits.sort((a, b) => (a.b.includes(' ') - b.b.includes(' ')) || b.b.length - a.b.length).slice(0, 3) };
+    }
     const min = lang === 'de' ? Math.max(4, Math.ceil(k.length * 0.6)) : Math.max(3, k.length - 4);
     for (let n = k.length - 1; n >= min; n--) {
       const stem = k.slice(0, n);
@@ -57,7 +85,7 @@
     document.dispatchEvent(new CustomEvent('gr-word-added', { detail: { lang, id } }));
   }
   function addCustom(lang, word, meaning, sentence, extra) {
-    const C = CFG[lang], custom = LS.get(C.prefix + 'custom', []), id = (lang === 'de' ? 'de-my-' : 'my-') + key(word).replace(/\s+/g, '-');
+    const C = CFG[lang], custom = LS.get(C.prefix + 'custom', []), id = (lang === 'ru' ? 'my-' : lang + '-my-') + key(word).replace(/\s+/g, '-');
     const x = extra || {}, phrase = /\s/.test(word.replace(/^(der|die|das) /, ''));
     if (!custom.some(c => c.id === id)) custom.push({ id, term: word, kind: phrase ? 'phrase' : 'word', cat: phrase ? 'phrase' : (x.cat || ''), gender: x.gender || '', forms: x.forms || '', grammar: x.grammar || '', meaning, ex: sentence || '', exEn: x.exEn || '', mistake: '', notes: x.notes || 'Added while reading or practising', ipa: '', level: (String(LS.get(C.level, 'B1')) || 'B1').replace('all', 'B1'), theme: 'imported', src: 'import' });
     LS.set(C.prefix + 'custom', custom); pin(lang, id);
@@ -70,7 +98,7 @@
   const clean = h => String(h || '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
   const FORM = /\b(inflection|plural|singular|genitive|dative|accusative|instrumental|prepositional|locative|nominative|participle|past|present|imperative|feminine|masculine|neuter|comparative|superlative|first-person|second-person|third-person|form|short)\b.*\bof\s+([\p{L}́-]+(?:\s[\p{L}́-]+)?)/iu;
   async function wiktionary(lang, text) {
-    const t = bare(text), tries = [...new Set([t, t.toLowerCase(), t[0].toUpperCase() + t.slice(1)])];
+    const t = bare(text).replace(/’/g, "'").split("'")[0], tries = [...new Set([t, key(t), t[0].toUpperCase() + t.slice(1)])];
     for (const w of tries) {
       try {
         const r = await withTimeout(`https://en.wiktionary.org/api/rest_v1/page/definition/${encodeURIComponent(w.replace(/ /g, '_'))}?redirect=true`);
@@ -124,7 +152,7 @@
       res.list.map(x => `<button type="button" class="lk-chip" data-m="${esc(x.m)}">${esc(x.m)}<small>${x.src}</small></button>`).join('');
     el.onclick = e => { const b = e.target.closest('button'); if (!b) return; e.preventDefault(); e.stopPropagation(); if (b.dataset.m) onPick(b.dataset.m, b); else if (b.dataset.lemma && onLemma) onLemma(b.dataset.lemma); };
   }
-  window.GRLookup = { addCustom, load, key, pin, suggest, chips };
+  window.GRLookup = { addCustom, load, key, pin, suggest, chips, find };
   window.GRMeanings = { suggest, chips };
 
   // ---------- popover: one word, or several words as a phrase ----------
@@ -202,7 +230,7 @@
 <div id="lkdeck"></div>
 <form><label class="note" style="margin:0">Meaning</label><div class="row2">${artSel}<input id="lkm" placeholder="Meaning in English" aria-label="Meaning in English" autocomplete="off"></div>
 <div class="lk-sugs" id="lksug"><span class="lk-wait">Finding meanings…</span></div><button class="go">Add ${multi ? 'phrase' : 'word'} to my flashcards</button></form>
-<p class="note">The sentence becomes the card’s example. Look it up: <a href="https://en.wiktionary.org/wiki/${encodeURIComponent(bare(lang === 'de' && /^[A-ZÄÖÜ]/.test(text) && ctx.i > 0 ? text : text.toLowerCase()).replace(/ /g, '_'))}#${lang === 'de' ? 'German' : 'Russian'}" target="_blank" rel="noopener">Wiktionary</a></p>`;
+<p class="note">The sentence becomes the card’s example. Look it up: <a href="https://en.wiktionary.org/wiki/${encodeURIComponent(bare(lang === 'de' && /^[A-ZÄÖÜ]/.test(text) && ctx.i > 0 ? text : key(text)).replace(/ /g, '_'))}#${({ de: 'German', tr: 'Turkish', ru: 'Russian' })[lang]}" target="_blank" rel="noopener">Wiktionary</a></p>`;
     load(lang).then(cards => {
       if (!ctx || seq !== ctx.seq) return;
       const r = find(cards, text, lang);
@@ -230,7 +258,7 @@
   function offsetIn(el, node, off) { const r = document.createRange(); r.setStart(el, 0); r.setEnd(node, off); return r.toString().length; }
   document.addEventListener('click', e => {
     if (!e.target.isConnected || (box && box.contains(e.target))) return;   // clicks inside the popover (even on a button it just replaced)
-    const host = e.target.closest('[lang="ru"],[lang="de"]');
+    const near = e.target.closest('[lang]'), host = near && ['ru', 'de', 'tr'].includes(near.getAttribute('lang')) ? near : null;   // English notes inside a Turkish text don't count
     if (!host || e.target.closest('button, a, input, textarea, select, label, .tile, .wtok, .gap, .art, .hid') || !host.closest('#card, .misses, .reader, .pb')) { close(); return; }
     if (String(window.getSelection && window.getSelection()).trim().includes(' ')) return;   // a selection is handled below
     const lang = host.getAttribute('lang'), C = CFG[lang]; if (!C) return;
@@ -254,7 +282,7 @@
     const sel = window.getSelection && window.getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount) return;
     const txt = String(sel).trim(); if (!txt.includes(' ') || txt.split(/\s+/).length > 10) return;
     const r = sel.getRangeAt(0), anc = r.commonAncestorContainer.nodeType === 3 ? r.commonAncestorContainer.parentNode : r.commonAncestorContainer;
-    const host = anc.closest && anc.closest('[lang="ru"],[lang="de"]'); if (!host || !host.closest('#card, .misses, .reader, .pb')) return;
+    const near = anc.closest && anc.closest('[lang]'), host = near && ['ru', 'de', 'tr'].includes(near.getAttribute('lang')) ? near : null; if (!host || !host.closest('#card, .misses, .reader, .pb')) return;
     const el = anc.closest('.sent') || host, lang = host.getAttribute('lang'); if (!CFG[lang]) return;
     unmark();
     const a = offsetIn(el, r.startContainer, r.startOffset), b = offsetIn(el, r.endContainer, r.endOffset);

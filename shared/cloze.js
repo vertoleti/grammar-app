@@ -2,9 +2,9 @@
    Sentences come from the flashcard examples and the reading texts (tools/build_cloze.py).
    Words you are learning in the flashcards come first, then words at your level. */
 (function () {
-  const LG = window.GR_L || { code: 'ru', root: '../' }, L = LG.code, DE = L === 'de';
-  const ROOT = LG.root || '../', VP = DE ? 'de-voc-' : 'voc-', P = DE ? 'de-' : 'gr-', ID = DE ? 'de-cloze' : 'cloze';
-  const FILES = DE ? { c: 'de/vocabulary/decks/de-cloze.json', d: ['de/vocabulary/decks/de-core.tsv'] } : { c: 'vocabulary/decks/ru-cloze.json', d: ['vocabulary/decks/ru-core.tsv', 'vocabulary/decks/ru-levels.tsv'] };
+  const LG = window.GR_L || { code: 'ru', root: '../' }, L = LG.code, DE = L === 'de', LOW = LG.low || (s => s.toLowerCase());
+  const ROOT = LG.root || '../', VP = LG.vp, P = LG.P, ID = LG.id('cloze');
+  const FILES = { c: LG.cloze, d: LG.decks };
   const C = window.GRCoach, S = window.GRSpeech;
   const $ = id => document.getElementById(id);
   const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
@@ -21,15 +21,15 @@
   }
   function newRound() {
     const srs = LS.get(VP + 'srs', {}), stats = C ? C.stats(ID) : {};
-    const lvPref = LS.get(DE ? 'de-level' : 'gr-level', 'all'), li = lvPref === 'all' ? 5 : ORDER.indexOf(lvPref);
+    const lvPref = LS.get(LG.levelKey, 'all'), li = lvPref === 'all' ? 5 : ORDER.indexOf(lvPref);
     const learning = new Set(Object.keys(srs).map(k => k.split('|')[0]));
     const seenRecently = new Set(LS.get(P + 'cloze-seen', []));
     const score = x => (learning.has(x.id) ? 0 : 2) + (ORDER.indexOf(x.lv) <= li ? 0 : 3) + (seenRecently.has(x.id + x.s) ? 4 : 0) + Math.random() * 1.5;
     const picked = [], ids = new Set();
     items.slice().sort((a, b) => score(a) - score(b)).forEach(x => { if (picked.length < st.size && !ids.has(x.id)) { ids.add(x.id); picked.push(x); } });
     st.round = shuf(picked).map(x => {
-      const pool = items.filter(y => y.cat === x.cat && y.id !== x.id && y.a.toLowerCase() !== x.a.toLowerCase() && Math.abs(ORDER.indexOf(y.lv) - ORDER.indexOf(x.lv)) <= 1);
-      const opts = [x.a]; shuf(pool).forEach(y => { if (opts.length < 4 && !opts.some(o => o.toLowerCase() === y.a.toLowerCase())) opts.push(x.s.startsWith('___') ? y.a[0].toUpperCase() + y.a.slice(1) : (!DE ? y.a.toLowerCase() : y.a)); });
+      const pool = items.filter(y => y.cat === x.cat && y.id !== x.id && LOW(y.a) !== LOW(x.a) && Math.abs(ORDER.indexOf(y.lv) - ORDER.indexOf(x.lv)) <= 1);
+      const opts = [x.a]; shuf(pool).forEach(y => { if (opts.length < 4 && !opts.some(o => LOW(o) === LOW(y.a))) opts.push(x.s.startsWith('___') ? (y.a[0] === 'i' && L === 'tr' ? 'İ' : y.a[0].toUpperCase()) + y.a.slice(1) : (!DE ? LOW(y.a) : y.a)); });
       return Object.assign({ o: shuf(opts) }, x);
     });
     st.i = 0; st.right = 0; st.ans = null; render();

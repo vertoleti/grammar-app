@@ -1,0 +1,179 @@
+# Nouns and cases {#nouns}
+
+## No articles, no gender {#no-gender}
+
+Turkish has no words for “the” and no grammatical gender. _Bir_ (one) works as “a”: _bir kitap_ (a book). Whether a noun is “the” or “a” shows in other ways, mainly through the accusative ending.
+
+The plural is _-lar / -ler_: _evler, kitaplar_. After a number or words like _çok, birkaç, her_ the noun stays singular: _iki kitap_ (two books), _çok insan_ (a lot of people).
+
+## The six cases {#cases}
+
+@for tr-cases, tr-tables:case
+
+| Case | Ending | Question | Use | ev | okul | araba |
+| Yalın | – | kim? ne? | subject; general object | ev | okul | araba |
+| Belirtme | -(y)ı | kimi? neyi? | specific object | evi | okulu | arabayı |
+| Yönelme | -(y)a | kime? nereye? | to, towards | eve | okula | arabaya |
+| Bulunma | -da | kimde? nerede? | in, at, on | evde | okulda | arabada |
+| Ayrılma | -dan | kimden? nereden? | from, out of | evden | okuldan | arabadan |
+| Tamlayan | -(n)ın | kimin? neyin? | whose, of | evin | okulun | arabanın |
+
+## In, to, from {#loc-dat-abl}
+
+@for tr-cases:loc
+
+Where something is, where it goes and where it comes from are three endings:
+
+> Annem hastanede çalışıyor. — My mum works at the hospital. (-da: where)
+> Yarın İstanbul’a gidiyoruz. — We’re going to Istanbul tomorrow. (-a: where to)
+> Okuldan geliyorum. — I’m coming from school. (-dan: where from)
+> Film saat sekizde başlıyor. — The film starts at eight. (-da: at a time)
+
+!! Sitting down, putting and going are movements, so they take the dative: _sandalyeye oturmak_ (to sit down on the chair), _masaya koymak_ (to put on the table). Being somewhere takes the locative: _sandalyede oturuyor_ (she is sitting on the chair).
+
+## The definite object: -(y)ı {#accusative}
+
+@for tr-cases:acc
+
+The accusative marks a **specific** direct object: one both speakers know, one with _bu, şu, o_, a name, a pronoun, or a noun with a possessive. A general object, or one with _bir_, has no ending.
+
+> Çay içiyorum. — I’m drinking tea. (tea in general)
+> Çayı içtin mi? — Did you drink the tea? (the tea I made)
+> Bir kitap okuyorum. — I’m reading a book.
+> Bu kitabı okudun mu? — Have you read this book?
+> Ali’yi tanıyor musun? — Do you know Ali?
+
+## Verbs that need a particular case {#verb-case}
+
+@for tr-cases:verb, tr-cases:mix
+
+Many verbs take a case where English uses a direct object or a different preposition. Learn the verb with its case.
+
+| Case | Verbs |
+| Dative -(y)a | binmek (get on), başlamak (start), bakmak (look at), benzemek (look like), inanmak (believe), yardım etmek (help), telefon etmek (phone), katılmak (agree with, join), alışmak (get used to), uğramak (drop in), sormak (ask someone), kızmak (be angry with), sevinmek (be glad about) |
+| Ablative -dan | korkmak (be afraid of), hoşlanmak (like), nefret etmek (hate), sıkılmak (be bored of), bahsetmek (talk about), şikâyet etmek (complain about), vazgeçmek (give up), inmek (get off) |
+| Accusative -(y)ı | sevmek, beklemek, özlemek, tanımak, istemek, bilmek (with a specific object) |
+
+> Her sabah otobüse biniyorum. — I take the bus every morning.
+> Köpeklerden korkuyorum. — I’m afraid of dogs.
+> Bu fikre katılıyorum. — I agree with this idea.
+
+## Personal pronouns {#pronouns}
+
+@for tr-tables:pron
+
+| | ben | sen | o | biz | siz | onlar |
+| Yalın | ben | sen | o | biz | siz | onlar |
+| Belirtme | beni | seni | onu | bizi | sizi | onları |
+| Yönelme | bana | sana | ona | bize | size | onlara |
+| Bulunma | bende | sende | onda | bizde | sizde | onlarda |
+| Ayrılma | benden | senden | ondan | bizden | sizden | onlardan |
+| Tamlayan | benim | senin | onun | bizim | sizin | onların |
+
+Note _bana, sana_ (not _bene_), and the n in _onu, ona, onda_. _O_ means he, she and it, and also “that”. _Siz_ is both plural “you” and the polite form for one person.
+
+Pronoun subjects are usually left out, because the verb ending shows the person: _Geliyorum_ (I’m coming). Use them for emphasis or contrast: _Ben geliyorum, sen kal_.
+
+# Possession {#possession}
+
+## Possessive endings {#possessive}
+
+@for tr-poss:poss, tr-tables:poss
+
+“My, your, his” are endings on the thing owned. The pronoun in the genitive (_benim, senin_ …) is optional.
+
+| | after a consonant | after a vowel | ev | araba | okul | göz |
+| benim (my) | -ım | -m | evim | arabam | okulum | gözüm |
+| senin (your) | -ın | -n | evin | araban | okulun | gözün |
+| onun (his, her, its) | -ı | -sı | evi | arabası | okulu | gözü |
+| bizim (our) | -ımız | -mız | evimiz | arabamız | okulumuz | gözümüz |
+| sizin (your) | -ınız | -nız | eviniz | arabanız | okulunuz | gözünüz |
+| onların (their) | -ları | -ları | evleri | arabaları | okulları | gözleri |
+
+- The vowel follows harmony (ı, i, u, ü), and p, ç, k soften: _kitabım, ağacı, köpeğimiz_.
+- Plural + possessive: _ev-ler-im_ (my houses), _kitap-lar-ımız_ (our books).
+
+“Having” is said with a possessive and _var / yok_:
+
+> Bir kedim var. — I have a cat. (literally: my cat exists)
+> Vaktim yok. — I don’t have time.
+> Kalemin var mı? — Have you got a pen?
+
+## Noun compounds: Ali’nin arabası, Türk kahvesi {#compounds}
+
+@for tr-poss:tam
+
+Two nouns are joined in two ways:
+
+| Type | Form | Example | Meaning |
+| Specific owner (belirtili) | owner -(n)ın + thing -(s)ı | Ali’nin arabası | Ali’s car |
+| | | evin kapısı | the door of the house |
+| Kind of thing (belirtisiz) | first noun bare + thing -(s)ı | Türk kahvesi | Turkish coffee |
+| | | otobüs durağı | bus stop |
+| | | tarih kitabı | history book |
+
+Ask: does the first noun name a particular owner (Ali, this street, my friend), or only say what kind? Particular: both endings. Kind: only the second word.
+
+## Possessive + case: evimde, evine {#poss-case}
+
+@for tr-poss:pcase
+
+The order is always noun + possessive + case. After the third-person ending (_-ı, -sı, -ları_), a case ending starts with **n**:
+
+| | Loc | Dat | Abl | Acc |
+| evim (my house) | evimde | evime | evimden | evimi |
+| evin (your house) | evinde | evine | evinden | evini |
+| evi (his house) | evi**n**de | evi**n**e | evi**n**den | evi**n**i |
+| evimiz | evimizde | evimize | evimizden | evimizi |
+| evleri (their house) | evleri**n**de | evleri**n**e | evleri**n**den | evleri**n**i |
+
+> Anahtarlar çantanda. — The keys are in your bag.
+> Ali ofisinden geliyor. — Ali is coming from his office.
+> Pardon, adını unuttum. — Sorry, I forgot your name.
+
+# Postpositions {#postpositions}
+
+## ile, için, gibi, göre {#ile-icin}
+
+@for tr-post:which
+
+Turkish puts these words **after** the noun.
+
+| Word | Meaning | With a noun | With a pronoun |
+| ile (-la, -le) | with, by | arkadaşımla, otobüsle | benimle, seninle, onunla, onlarla |
+| için | for | annem için | benim için, senin için, onlar için |
+| gibi | like | kuş gibi | senin gibi, onun gibi, onlar gibi |
+| göre | according to | babama göre | bana göre, sana göre |
+
+_İle_ is usually joined to the word as _-la / -le_, with _y_ after a vowel: _Ayşe’yle, arabayla_.
+
+## Which case before a postposition {#pp-case}
+
+@for tr-post:case, tr-post:adv
+
+| Case before it | Postpositions | Examples |
+| bare (nouns) / genitive (pronouns except onlar) | için, gibi, kadar (as … as), ile, hakkında | annem için, senin gibi, onun kadar |
+| dative -(y)a | göre, kadar (until, as far as), doğru (towards), karşı (against, towards), rağmen (despite), ait (belonging to) | akşama kadar, denize doğru, yağmura rağmen |
+| ablative -dan | sonra (after), önce (before), beri (since), itibaren (from … on), dolayı (because of), başka (apart from) | dersten sonra, sabahtan beri, senden başka |
+
+> Akşama kadar çalıştım. — I worked until the evening.
+> İki yıldan beri Türkçe öğreniyorum. — I’ve been learning Turkish for two years.
+> Kötü havadan dolayı uçak gecikti. — The plane was delayed because of the bad weather.
+
+## Location: masanın altında {#location}
+
+@for tr-post:place
+
+Positions are nouns of place with a possessive and a case: the thing takes the genitive, the place noun takes -(s)ı plus the locative (where), dative (to where) or ablative (from where).
+
+| Place noun | Meaning | Where | To where | From where |
+| alt | under | masanın altında | masanın altına | masanın altından |
+| üst | on, above | masanın üstünde | üstüne | üstünden |
+| iç | inside | kutunun içinde | içine | içinden |
+| yan | next to | bankanın yanında | yanına | yanından |
+| ön | in front of | evin önünde | önüne | önünden |
+| arka | behind | evin arkasında | arkasına | arkasından |
+| ara | between | iki evin arasında | arasına | arasından |
+| karşı | opposite | hastanenin karşısında | karşısına | karşısından |
+
+With pronouns the possessive changes: _benim yanımda_ (next to me), _senin önünde_, _bizim arkamızda_.

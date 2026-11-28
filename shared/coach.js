@@ -149,7 +149,7 @@
   }
   // Keeps one snapshot of every practised topic's score per week (the latest of that week), for the weekly review.
   function snapshot(lines) {
-    const key = (window.GR_L && window.GR_L.code === 'de') ? 'de-weekly' : 'gr-weekly', all = get(key, {}), wk = weekKey(), cur = {};
+    const key = ((window.GR_L && window.GR_L.P) || 'gr-') + 'weekly', all = get(key, {}), wk = weekKey(), cur = {};
     (lines || []).forEach(L => { const s = stats(L.id); (L.topics || L.modes || []).forEach(t => { const m = state(L.id, t.k, s); if (m.n) cur[L.id + ':' + t.k] = { p: m.pct, st: m.st }; }); });
     all[wk] = cur; const ks = Object.keys(all).sort(); while (ks.length > 12) delete all[ks.shift()];
     set(key, all); return all;

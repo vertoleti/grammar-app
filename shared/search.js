@@ -1,12 +1,12 @@
 /* Search everything for one language from the home page: grammar rules, words, texts, exercises,
    phrasebook situations and writing tasks. Opens as a full-screen panel; data loads on first use. */
 (function () {
-  const H = window.HUB, L = H.code, R = H.code === 'de' ? '../' : '';
+  const H = window.HUB, L = H.code, R = H.code !== 'ru' ? '../' : '';
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const fold = s => String(s || '').replace(/<[^>]+>/g, '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ё/g, 'е').replace(/ß/g, 'ss');
+  const fold = s => String(s || '').replace(/<[^>]+>/g, '').replace(/İ/g, 'i').toLowerCase().replace(/ı/g, 'i').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ё/g, 'е').replace(/ß/g, 'ss');
   const loadJS = src => new Promise(res => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = res; document.head.appendChild(s); });
-  const DECKS = L === 'de' ? ['vocabulary/decks/de-core.tsv'] : ['vocabulary/decks/ru-core.tsv', 'vocabulary/decks/ru-levels.tsv'];
+  const DECKS = L === 'ru' ? ['vocabulary/decks/ru-core.tsv', 'vocabulary/decks/ru-levels.tsv'] : [`vocabulary/decks/${L}-core.tsv`];
   let data = null, loading = null;
 
   function load() {
@@ -39,7 +39,7 @@
   const GROUPS = [['words', 'Words'], ['rules', 'Grammar rules'], ['lines', 'Exercises'], ['texts', 'Texts'], ['phrases', 'Phrases'], ['writing', 'Writing tasks']];
   function run(q) {
     const terms = fold(q).split(/\s+/).filter(Boolean);
-    if (!terms.length) { $('sres').innerHTML = `<p class="note">Search words, grammar rules, texts, phrases and exercises.<br>Try: <button class="slink" data-q="${L === 'de' ? 'Dativ' : 'genitive'}">${L === 'de' ? 'Dativ' : 'genitive'}</button> <button class="slink" data-q="${L === 'de' ? 'Bahnhof' : 'вокзал'}">${L === 'de' ? 'Bahnhof' : 'вокзал'}</button> <button class="slink" data-q="${L === 'de' ? 'weil' : 'aspect'}">${L === 'de' ? 'weil' : 'aspect'}</button></p>`; return; }
+    if (!terms.length) { $('sres').innerHTML = `<p class="note">Search words, grammar rules, texts, phrases and exercises.<br>Try: ${(({ de: ['Dativ', 'Bahnhof', 'weil'], tr: ['harmony', 'istasyon', 'gibi'] })[L] || ['genitive', 'вокзал', 'aspect']).map(x => `<button class="slink" data-q="${x}">${x}</button>`).join(' ')}</p>`; return; }
     if (!data) { $('sres').innerHTML = '<p class="note">Loading…</p>'; load().then(() => run($('sq').value)); return; }
     const score = x => { if (!terms.every(t => x.k.includes(t))) return -1; const kt = x.kt || fold(x.t); return 1 + (kt.startsWith(terms[0]) ? 3 : 0) + (terms.every(t => kt.includes(t)) ? 2 : 0) - Math.min(0.9, kt.length / 200); };
     let any = false;

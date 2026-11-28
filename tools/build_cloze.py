@@ -1,6 +1,6 @@
 """Builds gap sentences ("words in context") for each language from the deck examples and the reading texts.
 A word is found in a sentence through its full list of forms (tools/build_forms.py), so inflected forms count.
-Writes vocabulary/decks/ru-cloze.json and de/vocabulary/decks/de-cloze.json:
+Writes vocabulary/decks/ru-cloze.json, de/vocabulary/decks/de-cloze.json and tr/vocabulary/decks/tr-cloze.json:
   [ { "id": card id, "s": sentence with ___, "a": the missing form, "en": translation or "", "src": "deck"|"text", "cat": category, "lv": level } ]
 Run after build_forms.py: python3 tools/build_cloze.py"""
 import json, re, subprocess
@@ -21,11 +21,11 @@ def texts(path):
 
 
 def split_sents(p):
-    return [s for s in re.split(r'(?<=[.!?…»“])\s+(?=[«„"–—A-ZÄÖÜА-ЯЁ])', p) if s]
+    return [s for s in re.split(r'(?<=[.!?…»“”])\s+(?=[«„"“–—A-ZÄÖÜÇĞİŞА-ЯЁ])', p) if s]
 
 
 def build(lang, decks, forms_path, text_paths, out_path):
-    K = (lambda w: w.replace(STRESS, '')) if lang == 'de' else norm   # German: case matters (Abend vs abends)
+    K = (lambda w: w.replace(STRESS, '')) if lang == 'de' else (lambda w: w.replace('İ', 'i').replace('I', 'ı').lower().replace('’', "'")) if lang == 'tr' else norm   # German: case matters (Abend vs abends)
     cards = [c for d in decks for c in rows(d) if c.get('id')]
     forms = json.load(open(forms_path, encoding='utf-8'))
     index = {}   # form -> card ids
@@ -79,3 +79,4 @@ def build(lang, decks, forms_path, text_paths, out_path):
 if __name__ == '__main__':
     build('ru', ['vocabulary/decks/ru-core.tsv', 'vocabulary/decks/ru-levels.tsv'], 'vocabulary/decks/ru-forms.json', ['reading/texts.js', 'reading/series.js'], 'vocabulary/decks/ru-cloze.json')
     build('de', ['de/vocabulary/decks/de-core.tsv'], 'de/vocabulary/decks/de-forms.json', ['de/reading/texts.js', 'de/reading/series.js'], 'de/vocabulary/decks/de-cloze.json')
+    build('tr', ['tr/vocabulary/decks/tr-core.tsv'], 'tr/vocabulary/decks/tr-forms.json', ['tr/reading/texts.js', 'tr/reading/series.js'], 'tr/vocabulary/decks/tr-cloze.json')

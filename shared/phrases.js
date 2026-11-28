@@ -1,22 +1,22 @@
 /* Situation phrasebook: key phrases (listen, say, save as flashcard), a dialogue (listen or role-play),
    and a short drill (meaning → phrase, listening → meaning). Data: window.PHRASES. */
 (function () {
-  const LG = window.GR_L || { code: 'ru' }, L = LG.code, DE = L === 'de', P = DE ? 'de-' : 'gr-', ID = DE ? 'de-phrases' : 'phrases';
+  const LG = window.GR_L || { code: 'ru' }, L = LG.code, DE = L === 'de', P = LG.P, ID = LG.id('phrases');
   const D = window.PHRASES || [], C = window.GRCoach, S = window.GRSpeech;
   const $ = id => document.getElementById(id);
   const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const ME = DE ? 'Sie' : 'Вы';
+  const ME = LG.t.me;
   const TABS = [['p', 'Phrases'], ['d', 'Dialogue'], ['x', 'Drill']];
   let st = { tab: 'p', en: LS.get(P + 'pb-en', true), role: false, playing: false, drill: null };
   const done = () => LS.get(P + 'pb-done', {});
-  const saved = () => new Set((LS.get((DE ? 'de-voc-' : 'voc-') + 'custom', [])).map(c => c.term));
+  const saved = () => new Set((LS.get(LG.vp + 'custom', [])).map(c => c.term));
 
   // ---------- list ----------
   function list() {
     const d = done();
-    $('main').innerHTML = `<section class="xcard"><h2>${DE ? 'Situationen · Situations' : 'Ситуации · Situations'} <small>phrases, a dialogue and a drill each</small></h2>
+    $('main').innerHTML = `<section class="xcard"><h2>${LG.t.situations} <small>phrases, a dialogue and a drill each</small></h2>
 <ul class="tl">${D.map(s => `<li><a href="#s=${s.id}"><b lang="${L}">${esc(s.title)}</b><span>${s.lv} · ${esc(s.en)} · ${s.phrases.length} phrases</span></a>${d[s.id] !== undefined ? `<span class="up">✓ ${d[s.id]}%</span>` : ''}</li>`).join('')}</ul></section>`;
   }
 
@@ -25,7 +25,7 @@
   const micBtn = (t, i) => `<button class="mic" data-act="mic" data-i="${i}" data-t="${esc(t)}" aria-label="Say it">🎤</button>`;
   function situation(s) {
     S.stop(); st.playing = false; document.body.dataset.where = s.title;
-    const head = `<p class="back"><a href="#">← ${DE ? 'Alle Situationen · All situations' : 'Все ситуации · All situations'}</a></p>
+    const head = `<p class="back"><a href="#">← ${LG.t.allSit}</a></p>
 <section class="xcard pb" lang="${L}"><p class="meta"><span>${s.lv}</span><span lang="en">${esc(s.en)}</span></p><h2 class="rtitle">${esc(s.title)}</h2>
 <div class="seg segctl" id="tabs" role="group" aria-label="Section" lang="en">${TABS.map(([k, n]) => `<button data-tab="${k}" aria-pressed="${st.tab === k}">${n}</button>`).join('')}</div>`;
     let body = '';

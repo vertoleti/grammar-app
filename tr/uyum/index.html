@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ek uyumu</title>
+<meta name="description" content="Vowel harmony drill">
+<meta name="theme-color" content="#f6f6f4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Грамматика">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script src="../../shared/progress.js"></script>
+<script>window.GR_LANG='tr'</script>
+<script src="../../shared/lang.js"></script>
+<script src="../../shared/config.js"></script>
+<script src="../../shared/account.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/engine.css">
+<link rel="stylesheet" href="../../shared/ui.css">
+<style>:root{--red:#1f8a3b}</style>
+<link rel="stylesheet" href="../../shared/theme.css">
+<link rel="stylesheet" href="../../shared/extra.css">
+</head>
+<body>
+<header class="top band">
+  <div class="wrap">
+    <div class="head">
+      <div class="brand"><a class="m" href="../" aria-label="All exercises">ü</a><div><p class="home"><a href="../">← Tüm alıştırmalar · All exercises</a> · <a href="../grammar/">Dilbilgisi · Guide</a></p><h1>Ek uyumu</h1><p class="sub">Vowel harmony drill · pick the right ending</p></div></div>
+      <div class="score" id="score"></div>
+    </div>
+    <div class="track" id="track" aria-hidden="true"></div>
+  </div>
+</header>
+<main class="band">
+  <div class="wrap">
+<div class="seg segctl" id="lvls" role="group" aria-label="Level" style="margin-bottom:10px"></div>
+<div class="seg segctl kinds" id="kinds" role="group" aria-label="Ending" style="margin-bottom:14px"></div>
+<section class="card" id="card" aria-live="polite"></section>
+<p class="note" style="margin-top:12px">Keyboard: <kbd>1</kbd>–<kbd>4</kbd> to choose, <kbd>Enter</kbd> next. Tap the answer again to go on. Wrong ones come back sooner; one counts as known after three right answers in a row.</p>
+<details class="refbox" style="margin-top:16px"><summary>Vowel harmony in one table <a href="../grammar/#harmony">Grammar guide →</a></summary><div class="refin">
+<div class="tw"><table><thead><tr><th>Last vowel</th><th>a-type (-lar, -da, -dan, -a)</th><th>i-type (-ı, -ın, -ım, mı)</th></tr></thead><tbody>
+<tr><td>a, ı</td><td>a</td><td>ı</td></tr><tr><td>o, u</td><td>a</td><td>u</td></tr><tr><td>e, i</td><td>e</td><td>i</td></tr><tr><td>ö, ü</td><td>e</td><td>ü</td></tr>
+</tbody></table></div><p class="note">-da, -dan become -ta, -tan after f, s, t, k, ç, ş, h, p. After a vowel: y before -a and -ı (arabaya, arabayı), n before -ın (arabanın).</p></div></details>
+  </div>
+</main>
+<script src="../../shared/levels.js"></script>
+<script src="../../shared/coach.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>try{if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('../../sw.js',{scope:'../../'}).catch(()=>{}))}catch(e){}</script>
+</body>
+</html>
