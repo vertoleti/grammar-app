@@ -42,7 +42,9 @@
   }
 
   // ---------- "continue" and suggestions ----------
-  const EXTRA = { mix: { ru: 'Daily mix', en: 'Grammar from every line', c: '#1b1b1f', n: '★' }, dictionary: { ru: 'Dictionary', en: 'Every word in the app', c: '#7b5ea7', n: 'Aa' } };
+  // colours by exercise type, as in the catalog (tests: mixed practice; words: vocabulary)
+  const TYPEC = {}; CAT.forEach(x => { if (x.type) TYPEC[x.type] = x.c; });
+  const EXTRA = { mix: { ru: 'Daily mix', en: 'Grammar from every line', c: TYPEC.tests || '#37474f', n: '★' }, dictionary: { ru: 'Dictionary', en: 'Every word in the app', c: TYPEC.words || '#8a6d00', n: 'Aa' } };
   function lastPlace() {
     const l = LS.get(H.last, null); if (!l || Date.now() - l.at > 60 * 86400000) return null;
     const e = CAT.find(x => x.href === l.p + '/'), x = e || EXTRA[l.p]; if (!x) return null;
@@ -88,11 +90,15 @@
   const sugItem = x => `<li><a class="nx" href="${x.href}" style="--c:${x.c}" ${x.level ? `data-level="${x.level}"` : ''} ${x.setLevel ? `data-set="${x.setLevel}"` : ''}><span class="nd">${esc(x.n)}</span><span class="nt"><b ${x.lang ? `lang="${x.lang}"` : ''}>${esc(x.title)}</b><small>${esc(x.why)}</small></span><span class="chev" aria-hidden="true"></span></a></li>`;
 
   // ---------- cards ----------
+  const OPEN = new Set(LS.get('hub-open-lines', []));
   function lineCard(L) {
-    const s = lineState(L), lvs = ORDER.filter(c => L.topics.some(t => t.lv === c));
-    return `<a class="lc" href="${L.href}" style="--c:${L.c}"><span class="lch"><span class="nd">${L.n}</span><span class="lt"><b>${esc(L.ru)}</b><small>${lvs[0]}${lvs.length > 1 ? '–' + lvs[lvs.length - 1] : ''}${L.d ? ' · ' + esc(L.d) : ''}</small></span><span class="chev" aria-hidden="true"></span></span>
-<span class="bar" aria-hidden="true">${s.st.map(x => `<i class="${x.st === 'new' ? '' : x.st}"></i>`).join('')}</span><span class="lf">${s.started ? `${s.mastered} of ${L.topics.length} topics mastered` : `${L.topics.length} topics`}</span></a>`;
+    const s = lineState(L), lvs = ORDER.filter(c => L.topics.some(t => t.lv === c)), n = L.topics.length;
+    const rows = L.topics.map((t, i) => { const x = s.st[i] || {};
+      return `<li><a class="tp" href="${L.href}#${t.k}"><i class="${x.st || ''}" aria-hidden="true"></i><span>${esc(t.name)}</span><small>${t.lv}${x.pct != null && x.n ? ' · ' + x.pct + '%' : ''}</small></a>${(t.subs || []).length ? `<span class="sbs">${t.subs.map(u => `<a href="${L.href}#${t.k}/${u.k}">${esc(u.name)}<small>${u.count}</small></a>`).join('')}</span>` : ''}</li>`; }).join('');
+    return `<div class="lc gl" style="--c:${L.c}"><a class="lch" href="${L.href}"><span class="nd">${L.n}</span><span class="lt"><b>${esc(L.ru)}</b><small>${lvs[0]}${lvs.length > 1 ? '–' + lvs[lvs.length - 1] : ''}${L.d ? ' · ' + esc(L.d) : ''}</small></span><span class="chev" aria-hidden="true"></span></a>
+<details class="tps" data-line="${L.id}"${OPEN.has(L.id) ? ' open' : ''}><summary><span class="bar" aria-hidden="true">${s.st.map(x => `<i class="${x.st === 'new' ? '' : x.st}"></i>`).join('')}</span><span class="lf">${s.started ? `${s.mastered}/${n} mastered` : `${n} topics`}</span></summary><ul class="tpl">${rows}</ul></details></div>`;
   }
+  document.addEventListener('toggle', e => { const d = e.target; if (!d.matches || !d.matches('details.tps')) return; d.open ? OPEN.add(d.dataset.line) : OPEN.delete(d.dataset.line); LS.set('hub-open-lines', [...OPEN]); }, true);
   function pracCard(L, sub) {
     const s = C.stats(L.id), ms = (L.modes || []).map(m => C.state(L.id, m.k, s)), n = ms.reduce((a, x) => a + x.n, 0);
     return `<a class="lc" href="${L.href}" style="--c:${L.c}"><span class="lch"><span class="nd">${L.n}</span><span class="lt"><b>${esc(L.ru)}</b><small>${L.total ? `${L.total} ${L.unit}` : esc(L.d || '')}</small></span><span class="chev" aria-hidden="true"></span></span><span class="lf">${sub || (n ? `${n} answers so far` : esc(L.d || ''))}</span></a>`;
@@ -122,7 +128,7 @@
     // Today
     const last = lastPlace(), sg = suggestions(est);
     let hero;
-    if (last) hero = `<a class="hero" href="${last.href}" style="--c:${last.c}"><span class="eyebrow">Continue where you left off · ${ago(last.at)}</span><span class="hrow"><span class="nd big">${esc(last.n)}</span><span class="ht"><b lang="${H.code}">${esc(last.title)}</b><small>${esc(last.en)}${last.detail ? ` · <span lang="${H.code}">${esc(last.detail)}</span>` : ''}</small></span></span>${last.note ? `<span class="hnote">${esc(last.note)}</span>` : ''}<span class="hbtn">Continue</span></a>`;
+    if (last) hero = `<a class="hero" href="${last.href}" style="--c:${last.c}"><span class="nd">${esc(last.n)}</span><span class="ht"><span class="eyebrow">Continue · ${ago(last.at)}</span><b lang="${H.code}">${esc(last.title)}</b><small>${last.detail ? `<span lang="${H.code}">${esc(last.detail)}</span>` : esc(last.note || last.en)}</small></span><span class="hbtn" aria-hidden="true"><span>Continue</span></span></a>`;
     else hero = '';   // nothing to continue yet: today's session comes first
     $('hero').innerHTML = hero; $('hero').hidden = !hero;
     const lastHref = last && last.href.split('#')[0];
@@ -191,7 +197,7 @@ ${nxt ? `<a class="hbtn" href="${withS(nxt.href)}">${nDone ? 'Next step' : 'Star
 
     // Reading
     const nt = nextText(), d = readDone(), my = LS.get(H.read + 'texts', []).length;
-    $('rnext').innerHTML = nt ? `<a class="hero slim" href="${READ.href}#t=${nt.id}" style="--c:${READ.c}"><span class="eyebrow">Next text for you · ${nt.lv}</span><span class="ht"><b lang="${H.code}">${esc(nt.title)}</b><small>${esc(nt.en)} · questions, audio, tap words to save them</small></span><span class="hbtn">Read</span></a>` : '';
+    $('rnext').innerHTML = nt ? `<a class="hero slim" href="${READ.href}#t=${nt.id}" style="--c:${READ.c}"><span class="ht"><span class="eyebrow">Next text for you · ${nt.lv}</span><b lang="${H.code}">${esc(nt.title)}</b><small>${esc(nt.en)}</small></span><span class="hbtn" aria-hidden="true"><span>Read</span></span></a>` : '';
     $('reading').innerHTML = pracCard(READ, `${Object.keys(d).filter(k => TEXTS.some(t => t.id === k)).length} of ${TEXTS.length} texts done${my ? ` · ${my} of your own` : ''} · import your own`) + (WRITE ? pracCard(WRITE, `${Object.values(LS.get(H.read + 'writing', {})).filter(x => x.done).length} of ${WRITE.total} tasks done · model answers`) : '') + (PB ? pracCard(PB, `${PB.total} situations · phrases, dialogues, speaking`) : '');
 
     // Progress

@@ -59,7 +59,7 @@ def shell(path, lang, title, en, num, color, body, scripts, sub='', score=True):
 </html>
 '''
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    open(path, 'w').write(topnav(page))
+    open(path, 'w').write(topnav(page, path))
     return path
 
 built = []

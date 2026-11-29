@@ -10,6 +10,13 @@ buildLine({
     praet: 'Präteritum · Simple past'
   },
   levels: { praes: 'A1', modal: 'A2', perf: 'A2', part: 'A2', praet: 'B1' },
+  // Subtopics: [key, name, rule keys]. Open one with #topic/key.
+  subs: {
+    praes: [['reg', 'Regular verbs', 'praes_reg'], ['stem', 'Vowel change: du fährst, er liest', 'praes_stem'], ['irr', 'sein, haben, werden, wissen', 'praes_irr']],
+    modal: [['which', 'Which modal verb', 'modal'], ['neg', 'nicht müssen and möchten', 'modal_neg modal_polite']],
+    part: [['wsm', 'Weak, strong or mixed', 'part_weak part_strong part_mixed'], ['noge', 'No ge-: studiert, verstanden', 'part_noge'], ['sep', 'Separable verbs: eingekauft', 'part_sep']],
+    praet: [['weak', 'Weak verbs: machte', 'praet_weak'], ['strong', 'Strong verbs: kam, ging', 'praet_strong'], ['mixed', 'Mixed verbs: brachte, dachte', 'praet_mixed'], ['aux', 'sein, haben, werden and modals', 'praet_aux']]
+  },
   opts: {
     reg: { name: 'Regelmäßig · Regular', use: 'stem + -e, -st, -t, -en, -t, -en; stems in -t or -d add -e- (du arbeitest)' },
     stem: { name: 'Vokalwechsel · Vowel change', use: 'strong verbs change the vowel in the du- and er-forms only: a → ä (fahren, fährst), e → i (sprechen, spricht), e → ie (lesen, liest)' },

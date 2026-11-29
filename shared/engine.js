@@ -29,6 +29,10 @@ const NAMES = Object.assign({}, EX.topics);
 const miss = new Set(LS.get(EX.id + '-miss', []));
 const seen = new Set(LS.get(EX.id + '-seen', []));
 let st, lastScore = [];
+// Subtopics (EX.subs = { topic: [[key, name, 'rule rule'], …] }): '#praes/stem' drills only those rules.
+const SUBS = EX.subs || {};
+const subOf = (t, k) => (SUBS[t] || []).find(x => x[0] === k) || null;
+const subRules = () => { const x = st && st.sub ? subOf(st.topic, st.sub) : null; return x ? new Set(x[2].split(/\s+/)) : null; };
 
 $('count').textContent = Q.length;
 
@@ -58,7 +62,8 @@ function reveal(el) {
 }
 function poolFor(t, lv) {
   lv = lv || st.level;
-  return Q.map((q, k) => k).filter(k => (lv === 'all' || Q[k].lv === lv) && (t === 'all' || t === 'smart' || (t === 'miss' ? miss.has(Q[k].ru) : Q[k].t === t)));
+  const R = t === st.topic ? subRules() : null;
+  return Q.map((q, k) => k).filter(k => (lv === 'all' || Q[k].lv === lv) && (t === 'all' || t === 'smart' || (t === 'miss' ? miss.has(Q[k].ru) : Q[k].t === t && (!R || R.has(Q[k].rule)))));
 }
 function enterQ() {
   st.showEn = false; st.open = false;
@@ -109,7 +114,9 @@ function renderControls() {
   $('topics').innerHTML = Object.entries(TOP).map(([k, v]) => {
     const real = EX.topics[k], m = real && COACH && !EX.multi ? COACH.state(EX.id, k, cs) : null;
     const extra = m && m.pct !== null ? ` · ${m.pct}%` : '';
-    return `<button id="t-${k}" data-t="${k}" aria-pressed="${k === st.topic}"${m ? ` data-st="${m.st}" title="${COACH.LABEL[m.st]}"` : ''}>${v}<small>${poolFor(k).length}${extra}</small></button>`;
+    const subs = (SUBS[k] || []).map(([sk, sn, sr]) => { const rs = sr.split(/\s+/), n = Q.filter(q => q.t === k && rs.includes(q.rule) && (st.level === 'all' || q.lv === st.level)).length;
+      return `<button class="subt" id="t-${k}-${sk}" data-t="${k}/${sk}" aria-pressed="${k === st.topic && st.sub === sk}">${esc(sn)}<small>${n}</small></button>`; }).join('');
+    return `<button id="t-${k}" data-t="${k}" aria-pressed="${k === st.topic && !st.sub}"${m ? ` data-st="${m.st}" title="${COACH.LABEL[m.st]}"` : ''}>${v}<small>${topicCount(k)}${extra}</small></button>` + subs;
   }).join('');
   document.querySelectorAll('#modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === st.mode));
   const stp = $('steps');
@@ -117,8 +124,19 @@ function renderControls() {
   document.querySelectorAll('#ens button').forEach(b => b.setAttribute('aria-pressed', b.dataset.e === st.en));
   $('sizes').innerHTML = SIZES.map(n => `<button id="n-${n || 'all'}" data-n="${n}" aria-pressed="${n === st.size}">${n || 'All'}</button>`).join('');
 }
+const topicCount = k => { const sv = st.sub; st.sub = null; const n = poolFor(k).length; st.sub = sv; return n; };
+function subBar() {
+  let b = $('subbar'); const x = st.sub ? subOf(st.topic, st.sub) : null;
+  if (!x) { if (b) b.hidden = true; return; }
+  if (!b) { b = document.createElement('div'); b.id = 'subbar'; b.className = 'subbar'; $('card').before(b);
+    b.addEventListener('click', e => { if (e.target.closest('button')) setTopic(st.topic); }); }
+  b.hidden = false;
+  const tn = esc(String(NAMES[st.topic]).split(' · ')[0]);
+  b.innerHTML = `<span>Only</span><b>${esc(x[1])}</b><button type="button" aria-label="Back to all of ${tn}" title="All of ${tn}">✕</button>`;
+}
 function render() {
-  try { document.body.dataset.where = NAMES[st.topic] ? String(NAMES[st.topic]).split(" · ")[0] : ""; } catch (e) {}
+  try { const x = st.sub ? subOf(st.topic, st.sub) : null; document.body.dataset.where = x ? x[1] : NAMES[st.topic] ? String(NAMES[st.topic]).split(" · ")[0] : ""; } catch (e) {}
+  subBar();
   renderControls();
   const n = st.round.length, done = st.res.filter(Boolean);
   const okA = done.filter(r => r.a).length, fd = done.filter(r => r.f !== undefined), okF = fd.filter(r => r.f).length;
@@ -329,7 +347,11 @@ function toggleMore() {
 }
 const savePrefs = () => LS.set(EX.id + '-prefs', { topic: st.topic, mode: st.mode });
 function setLevel(l) { st.level = l; LS.set(LG.levelKey, l); newRound(); }
-function setTopic(t) { st.topic = t; savePrefs(); newRound(); const b = $('t-' + t); if (b) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+function setTopic(t) {
+  const [tk, sk] = String(t).split('/');
+  st.topic = tk; st.sub = sk && subOf(tk, sk) ? sk : null; savePrefs(); newRound();
+  const b = $('t-' + (st.sub ? tk + '-' + st.sub : tk)); if (b) b.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+}
 
 $('card').addEventListener('click', e => {
   const b = e.target.closest('button[data-act]'); if (!b || b.disabled) return;
@@ -366,8 +388,11 @@ $('sizes').addEventListener('click', e => { const b = e.target.closest('button')
 const prefs = LS.get(EX.id + '-prefs', {});
 const size = LS.get('gr-size', 10);
 const lvPref = LS.get(LG.levelKey, 'all');
-const hashT = decodeURIComponent((location.hash || '').slice(1));
+const hashFull = decodeURIComponent((location.hash || '').slice(1)), hashT = hashFull.split('/')[0], hashSub = hashFull.split('/')[1] || '';
 st = { level: lvPref === 'all' || LEVELS.some(l => l.code === lvPref) ? lvPref : 'all', topic: EX.lockTopic ? 'smart' : TOP[hashT] ? hashT : TOP[prefs.topic] ? prefs.topic : 'smart', mode: ['type', 'listen'].includes(prefs.mode) ? prefs.mode : 'pick', size: SIZES.includes(size) ? size : 10, round: [], i: 0, res: [], step: 1, o1: [], fo: [], p1: null, pickF: null, open: false, en: LS.get('gr-en2', 'always') === 'after' ? 'after' : 'always', showEn: false, steps: LS.get('gr-steps', 'one') === 'two' ? 'two' : 'one' };
+st.sub = !EX.lockTopic && st.topic === hashT && subOf(hashT, hashSub) ? hashSub : null;
+// a topic opened from a link: if your level filter leaves nothing in it, show every level
+if (TOP[hashT] && EX.topics[hashT] && !poolFor(st.topic).length) st.level = 'all';
 newRound();
 try { if ('serviceWorker' in navigator && window.top === window && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register(LG.root + 'sw.js', { scope: LG.root }).catch(() => {})); } catch (e) {}
 window.__gr = { answer: () => full(cur()) };   // used by the automated tests

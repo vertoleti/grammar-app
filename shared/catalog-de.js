@@ -4,7 +4,7 @@ window.CATALOG = [
   "id": "de-verbs",
   "href": "verbs/",
   "n": 1,
-  "c": "#0a68b0",
+  "c": "#2f5fc4",
   "ru": "Verben & Zeiten",
   "en": "Verbs and tenses",
   "d": "Present, modals, Perfekt, participles, Präteritum",
@@ -14,13 +14,42 @@ window.CATALOG = [
     "k": "praes",
     "name": "Present tense",
     "lv": "A1",
-    "count": 25
+    "count": 25,
+    "subs": [
+     {
+      "k": "reg",
+      "name": "Regular verbs",
+      "count": 6
+     },
+     {
+      "k": "stem",
+      "name": "Vowel change: du fährst, er liest",
+      "count": 12
+     },
+     {
+      "k": "irr",
+      "name": "sein, haben, werden, wissen",
+      "count": 7
+     }
+    ]
    },
    {
     "k": "modal",
     "name": "Modal verbs",
     "lv": "A2",
-    "count": 20
+    "count": 20,
+    "subs": [
+     {
+      "k": "which",
+      "name": "Which modal verb",
+      "count": 14
+     },
+     {
+      "k": "neg",
+      "name": "nicht müssen and möchten",
+      "count": 6
+     }
+    ]
    },
    {
     "k": "perf",
@@ -32,16 +61,56 @@ window.CATALOG = [
     "k": "part",
     "name": "Past participle",
     "lv": "A2",
-    "count": 25
+    "count": 25,
+    "subs": [
+     {
+      "k": "wsm",
+      "name": "Weak, strong or mixed",
+      "count": 12
+     },
+     {
+      "k": "noge",
+      "name": "No ge-: studiert, verstanden",
+      "count": 7
+     },
+     {
+      "k": "sep",
+      "name": "Separable verbs: eingekauft",
+      "count": 6
+     }
+    ]
    },
    {
     "k": "praet",
     "name": "Simple past",
     "lv": "B1",
-    "count": 36
+    "count": 36,
+    "subs": [
+     {
+      "k": "weak",
+      "name": "Weak verbs: machte",
+      "count": 11
+     },
+     {
+      "k": "strong",
+      "name": "Strong verbs: kam, ging",
+      "count": 9
+     },
+     {
+      "k": "mixed",
+      "name": "Mixed verbs: brachte, dachte",
+      "count": 7
+     },
+     {
+      "k": "aux",
+      "name": "sein, haben, werden and modals",
+      "count": 9
+     }
+    ]
    }
   ],
-  "total": 130
+  "total": 130,
+  "type": "verbs"
  },
  {
   "id": "de-cases",
@@ -57,13 +126,37 @@ window.CATALOG = [
     "k": "akk",
     "name": "Subject or object",
     "lv": "A1",
-    "count": 22
+    "count": 22,
+    "subs": [
+     {
+      "k": "so",
+      "name": "Subject or object",
+      "count": 16
+     },
+     {
+      "k": "special",
+      "name": "After sein, werden and es gibt",
+      "count": 6
+     }
+    ]
    },
    {
     "k": "dat",
     "name": "Dative",
     "lv": "A2",
-    "count": 22
+    "count": 22,
+    "subs": [
+     {
+      "k": "verbs",
+      "name": "Verbs with the dative: helfen, gefallen",
+      "count": 14
+     },
+     {
+      "k": "io",
+      "name": "The receiver: indirect object",
+      "count": 8
+     }
+    ]
    },
    {
     "k": "pron",
@@ -75,16 +168,29 @@ window.CATALOG = [
     "k": "gen",
     "name": "Genitive",
     "lv": "B1",
-    "count": 28
+    "count": 28,
+    "subs": [
+     {
+      "k": "poss",
+      "name": "Whose: das Auto meines Vaters",
+      "count": 19
+     },
+     {
+      "k": "prep",
+      "name": "Prepositions with the genitive",
+      "count": 9
+     }
+    ]
    }
   ],
-  "total": 92
+  "total": 92,
+  "type": "nouns"
  },
  {
   "id": "de-prep",
   "href": "prep/",
   "n": 3,
-  "c": "#8d5b2d",
+  "c": "#1f8a3b",
   "ru": "Präpositionen",
   "en": "Prepositions",
   "d": "Which case after which preposition",
@@ -115,7 +221,8 @@ window.CATALOG = [
     "count": 31
    }
   ],
-  "total": 99
+  "total": 99,
+  "type": "nouns"
  },
  {
   "id": "de-adj",
@@ -149,10 +256,23 @@ window.CATALOG = [
     "k": "quant",
     "name": "After quantifiers",
     "lv": "B2",
-    "count": 29
+    "count": 29,
+    "subs": [
+     {
+      "k": "quant",
+      "name": "After viele, einige, alle",
+      "count": 21
+     },
+     {
+      "k": "nom",
+      "name": "After etwas, nichts, alles: etwas Neues",
+      "count": 8
+     }
+    ]
    }
   ],
-  "total": 103
+  "total": 103,
+  "type": "adj"
  },
  {
   "id": "de-conn",
@@ -174,22 +294,64 @@ window.CATALOG = [
     "k": "contrast",
     "name": "Contrast",
     "lv": "B1",
-    "count": 28
+    "count": 28,
+    "subs": [
+     {
+      "k": "main",
+      "name": "obwohl, aber, trotzdem",
+      "count": 21
+     },
+     {
+      "k": "sondern",
+      "name": "sondern after a negation",
+      "count": 7
+     }
+    ]
    },
    {
     "k": "time",
     "name": "Time",
     "lv": "B1",
-    "count": 26
+    "count": 26,
+    "subs": [
+     {
+      "k": "als",
+      "name": "als, wenn or wann",
+      "count": 15
+     },
+     {
+      "k": "other",
+      "name": "nachdem, bevor, während",
+      "count": 11
+     }
+    ]
    },
    {
     "k": "purpose",
     "name": "Purpose and reported questions",
     "lv": "B1",
-    "count": 29
+    "count": 29,
+    "subs": [
+     {
+      "k": "damit",
+      "name": "damit or um … zu",
+      "count": 11
+     },
+     {
+      "k": "dassob",
+      "name": "dass or ob",
+      "count": 8
+     },
+     {
+      "k": "inf",
+      "name": "ohne … zu, statt … zu, two-part",
+      "count": 10
+     }
+    ]
    }
   ],
-  "total": 109
+  "total": 109,
+  "type": "syntax"
  },
  {
   "id": "de-konj",
@@ -205,28 +367,85 @@ window.CATALOG = [
     "k": "k2",
     "name": "Would, could, if",
     "lv": "B1",
-    "count": 36
+    "count": 36,
+    "subs": [
+     {
+      "k": "cond",
+      "name": "Unreal or real conditions",
+      "count": 20
+     },
+     {
+      "k": "polite",
+      "name": "Polite requests and advice",
+      "count": 11
+     },
+     {
+      "k": "wish",
+      "name": "Wishes and als ob",
+      "count": 5
+     }
+    ]
    },
    {
     "k": "pas",
     "name": "Passive",
     "lv": "B1",
-    "count": 35
+    "count": 35,
+    "subs": [
+     {
+      "k": "werden",
+      "name": "Passive with werden: wird gebaut",
+      "count": 14
+     },
+     {
+      "k": "perf",
+      "name": "Passive perfect: ist gebaut worden",
+      "count": 6
+     },
+     {
+      "k": "state",
+      "name": "Zustandspassiv: ist geöffnet",
+      "count": 7
+     },
+     {
+      "k": "modal",
+      "name": "With a modal: muss gemacht werden",
+      "count": 8
+     }
+    ]
    },
    {
     "k": "k2p",
     "name": "Would have",
     "lv": "B2",
-    "count": 33
+    "count": 33,
+    "subs": [
+     {
+      "k": "past",
+      "name": "hätte / wäre + participle",
+      "count": 21
+     },
+     {
+      "k": "fast",
+      "name": "fast, beinahe",
+      "count": 5
+     },
+     {
+      "k": "modal",
+      "name": "Modal verbs: hätte kommen sollen",
+      "count": 7
+     }
+    ]
    }
   ],
-  "total": 104
+  "total": 104,
+  "type": "adv"
  },
  {
   "id": "de-adv",
   "href": "adv/",
   "n": 7,
-  "c": "#9a7b00",
+  "c": "#7a2a8c",
   "ru": "Fortgeschritten",
   "en": "Advanced grammar",
   "d": "Konjunktiv I, verbs with prepositions, participles (B2–C2)",
@@ -254,22 +473,47 @@ window.CATALOG = [
     "k": "k1",
     "name": "Reported speech",
     "lv": "C1",
-    "count": 34
+    "count": 34,
+    "subs": [
+     {
+      "k": "k1",
+      "name": "Konjunktiv I: er sei, er habe",
+      "count": 26
+     },
+     {
+      "k": "ersatz",
+      "name": "Replacement: Konjunktiv II",
+      "count": 8
+     }
+    ]
    },
    {
     "k": "pa",
     "name": "Participles as adjectives",
     "lv": "C1",
-    "count": 31
+    "count": 31,
+    "subs": [
+     {
+      "k": "attr",
+      "name": "Participles as adjectives",
+      "count": 23
+     },
+     {
+      "k": "zu",
+      "name": "zu + Partizip I: die zu lösende Aufgabe",
+      "count": 8
+     }
+    ]
    }
   ],
-  "total": 163
+  "total": 163,
+  "type": "adv"
  },
  {
   "id": "de-rel",
   "href": "rel/",
   "n": 17,
-  "c": "#00838f",
+  "c": "#c25e00",
   "ru": "Relativsätze & Pronomen",
   "en": "Clauses and pronouns",
   "d": "der/dem/dessen, mich or mir, darauf, zu + infinitive, ob",
@@ -279,7 +523,19 @@ window.CATALOG = [
     "k": "rel",
     "name": "Relative pronouns",
     "lv": "B1",
-    "count": 16
+    "count": 16,
+    "subs": [
+     {
+      "k": "case",
+      "name": "der, den, dem: the case",
+      "count": 9
+     },
+     {
+      "k": "prep",
+      "name": "mit dem, dessen, deren",
+      "count": 7
+     }
+    ]
    },
    {
     "k": "refl",
@@ -291,28 +547,65 @@ window.CATALOG = [
     "k": "dawo",
     "name": "da- und wo-Wörter · darauf, worauf, auf ihn",
     "lv": "B1",
-    "count": 16
+    "count": 16,
+    "subs": [
+     {
+      "k": "da",
+      "name": "darauf or auf ihn",
+      "count": 9
+     },
+     {
+      "k": "wo",
+      "name": "Questions: worauf or auf wen",
+      "count": 7
+     }
+    ]
    },
    {
     "k": "zu",
     "name": "Infinitiv mit zu · zu or no zu",
     "lv": "B1",
-    "count": 16
+    "count": 16,
+    "subs": [
+     {
+      "k": "zu",
+      "name": "zu + infinitive: anzurufen",
+      "count": 11
+     },
+     {
+      "k": "bare",
+      "name": "No zu: modals, lassen, sehen",
+      "count": 5
+     }
+    ]
    },
    {
     "k": "indq",
     "name": "Indirekte Fragen · ob, wann, dass",
     "lv": "B1",
-    "count": 15
+    "count": 15,
+    "subs": [
+     {
+      "k": "ob",
+      "name": "ob: yes/no questions",
+      "count": 6
+     },
+     {
+      "k": "w",
+      "name": "Question words: wann, wo, warum",
+      "count": 6
+     }
+    ]
    }
   ],
-  "total": 79
+  "total": 79,
+  "type": "syntax"
  },
  {
   "id": "de-time",
   "href": "time/",
   "n": 19,
-  "c": "#3f6fb5",
+  "c": "#1f8a3b",
   "ru": "Zeitangaben",
   "en": "Time expressions",
   "d": "am Montag, letzte Woche, eines Tages, seit, vor, während: which case",
@@ -322,19 +615,55 @@ window.CATALOG = [
     "k": "wann",
     "name": "When: am, im, letzte Woche, eines Tages",
     "lv": "A2",
-    "count": 14
+    "count": 14,
+    "subs": [
+     {
+      "k": "noprep",
+      "name": "No preposition: letzte Woche, eines Tages",
+      "count": 6
+     },
+     {
+      "k": "amim",
+      "name": "am, im, Anfang des Monats",
+      "count": 8
+     }
+    ]
    },
    {
     "k": "dauer",
     "name": "How long: seit, vor, in, für, den ganzen Tag",
     "lv": "A2",
-    "count": 12
+    "count": 12,
+    "subs": [
+     {
+      "k": "seit",
+      "name": "seit, vor, in, ab",
+      "count": 5
+     },
+     {
+      "k": "long",
+      "name": "How long: den ganzen Tag, für, bis",
+      "count": 7
+     }
+    ]
    },
    {
     "k": "vornach",
     "name": "Before, after, during",
     "lv": "B1",
-    "count": 12
+    "count": 12,
+    "subs": [
+     {
+      "k": "nach",
+      "name": "nach, vor, bei, seit, gegen",
+      "count": 8
+     },
+     {
+      "k": "gen",
+      "name": "während, innerhalb, außerhalb",
+      "count": 4
+     }
+    ]
    },
    {
     "k": "datum",
@@ -343,13 +672,14 @@ window.CATALOG = [
     "count": 9
    }
   ],
-  "total": 47
+  "total": 47,
+  "type": "nouns"
  },
  {
   "id": "de-chal",
   "href": "challenge/",
   "n": 18,
-  "c": "#b23a48",
+  "c": "#37474f",
   "ru": "Schwierigere Aufgaben",
   "en": "Harder tasks",
   "d": "Several rules in one sentence, rewriting, finding the mistake",
@@ -387,13 +717,14 @@ window.CATALOG = [
    }
   ],
   "total": 41,
-  "unit": "tasks"
+  "unit": "tasks",
+  "type": "tests"
  },
  {
   "id": "de-sent",
   "href": "saetze/",
   "n": 8,
-  "c": "#3949ab",
+  "c": "#37474f",
   "ru": "Sätze",
   "en": "Sentences",
   "d": "Translate, word order, dictation, find the mistake",
@@ -425,13 +756,14 @@ window.CATALOG = [
    "B1": 25,
    "B2": 19,
    "C1": 12
-  }
+  },
+  "type": "tests"
  },
  {
   "id": "de-tables",
   "href": "tabellen/",
   "n": 9,
-  "c": "#5d7a00",
+  "c": "#37474f",
   "ru": "Tabellen",
   "en": "Tables",
   "d": "Fill in conjugation and declension tables",
@@ -462,13 +794,14 @@ window.CATALOG = [
    "A2": 21,
    "B1": 16,
    "B2": 3
-  }
+  },
+  "type": "tests"
  },
  {
   "id": "de-read",
   "href": "reading/",
   "n": 12,
-  "c": "#00796b",
+  "c": "#8d5b2d",
   "ru": "Lesen",
   "en": "Reading",
   "d": "Graded texts with questions, your own texts, speaking",
@@ -492,13 +825,14 @@ window.CATALOG = [
    "B1": 4,
    "B2": 4,
    "C1": 2
-  }
+  },
+  "type": "skills"
  },
  {
   "id": "de-phrases",
   "href": "phrases/",
   "n": 13,
-  "c": "#5c6bc0",
+  "c": "#8d5b2d",
   "ru": "Redemittel",
   "en": "Phrasebook",
   "d": "Everyday situations: key phrases, a dialogue to role-play, a drill",
@@ -520,7 +854,8 @@ window.CATALOG = [
    "A2": 3,
    "B1": 3,
    "A1": 2
-  }
+  },
+  "type": "skills"
  },
  {
   "id": "de-exam",
@@ -546,13 +881,14 @@ window.CATALOG = [
    "C1": 1
   },
   "total": 5,
-  "unit": "levels"
+  "unit": "levels",
+  "type": "tests"
  },
  {
   "id": "de-cloze",
   "href": "cloze/",
   "n": 15,
-  "c": "#b04a8a",
+  "c": "#8a6d00",
   "ru": "Wörter im Kontext",
   "en": "Words in context",
   "d": "Choose the word that fits the sentence",
@@ -573,13 +909,14 @@ window.CATALOG = [
    "B2": 77,
    "C1": 46,
    "C2": 20
-  }
+  },
+  "type": "words"
  },
  {
   "id": "de-writing",
   "href": "writing/",
   "n": 16,
-  "c": "#8d6e63",
+  "c": "#8d5b2d",
   "ru": "Schreiben",
   "en": "Writing",
   "d": "Messages, emails and essays with a model answer",
@@ -598,7 +935,8 @@ window.CATALOG = [
    "B1": 2,
    "B2": 1,
    "C1": 1
-  }
+  },
+  "type": "skills"
  },
  {
   "id": "de-genus",
@@ -623,13 +961,14 @@ window.CATALOG = [
    "B2": 93
   },
   "total": 575,
-  "unit": "nouns"
+  "unit": "nouns",
+  "type": "nouns"
  },
  {
   "id": "de-voc",
   "href": "vocabulary/",
   "n": 10,
-  "c": "#00897b",
+  "c": "#8a6d00",
   "ru": "Karteikarten",
   "en": "Flashcards",
   "d": "Anki-style flashcards with spaced repetition",
@@ -643,6 +982,7 @@ window.CATALOG = [
    "C1": 51,
    "C2": 27
   },
-  "total": 424
+  "total": 424,
+  "type": "words"
  }
 ];

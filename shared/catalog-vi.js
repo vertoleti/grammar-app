@@ -4,7 +4,7 @@ window.CATALOG = [
   "id": "vi-chal",
   "href": "challenge/",
   "n": 18,
-  "c": "#b23a48",
+  "c": "#37474f",
   "ru": "Bài khó hơn",
   "en": "Harder tasks",
   "d": "Several rules in one sentence, rewriting, finding the mistake",
@@ -36,13 +36,14 @@ window.CATALOG = [
    }
   ],
   "total": 26,
-  "unit": "tasks"
+  "unit": "tasks",
+  "type": "tests"
  },
  {
   "id": "vi-thanh",
   "href": "thanhdieu/",
   "n": 1,
-  "c": "#6a1b9a",
+  "c": "#00838f",
   "ru": "Thanh điệu",
   "en": "Tones",
   "d": "Pick the spelling with the right tone, in a real sentence",
@@ -85,13 +86,14 @@ window.CATALOG = [
     "count": 25
    }
   ],
-  "total": 210
+  "total": 210,
+  "type": "basics"
  },
  {
   "id": "vi-hoi",
   "href": "cauhoi/",
   "n": 2,
-  "c": "#00897b",
+  "c": "#00838f",
   "ru": "Câu hỏi & phủ định",
   "en": "Questions and negation",
   "d": "có … không, chưa, không phải, gì, ai, đâu, mấy",
@@ -116,7 +118,8 @@ window.CATALOG = [
     "count": 15
    }
   ],
-  "total": 41
+  "total": 41,
+  "type": "basics"
  },
  {
   "id": "vi-loai",
@@ -147,13 +150,14 @@ window.CATALOG = [
     "count": 13
    }
   ],
-  "total": 39
+  "total": 39,
+  "type": "nouns"
  },
  {
   "id": "vi-xung",
   "href": "xungho/",
   "n": 4,
-  "c": "#c2185b",
+  "c": "#1f8a3b",
   "ru": "Xưng hô",
   "en": "Pronouns and address",
   "d": "anh, chị, em, cô, chú, bác, ông, bà, chúng tôi or chúng ta",
@@ -184,13 +188,14 @@ window.CATALOG = [
     "count": 8
    }
   ],
-  "total": 40
+  "total": 40,
+  "type": "nouns"
  },
  {
   "id": "vi-luong",
   "href": "soluong/",
   "n": 5,
-  "c": "#8d5b2d",
+  "c": "#1f8a3b",
   "ru": "Số lượng & chỉ định",
   "en": "Plural, quantity, this and that",
   "d": "những, các, mỗi, mọi, này, kia, đó, mấy, bao nhiêu",
@@ -221,13 +226,14 @@ window.CATALOG = [
     "count": 8
    }
   ],
-  "total": 35
+  "total": 35,
+  "type": "nouns"
  },
  {
   "id": "vi-thoi",
   "href": "thoigian/",
   "n": 6,
-  "c": "#0a68b0",
+  "c": "#2f5fc4",
   "ru": "Thời & thể",
   "en": "Time markers",
   "d": "đã, đang, sẽ, vừa, sắp, rồi, chưa, từng",
@@ -252,13 +258,14 @@ window.CATALOG = [
     "count": 11
    }
   ],
-  "total": 35
+  "total": 35,
+  "type": "verbs"
  },
  {
   "id": "vi-dong",
   "href": "dongtu/",
   "n": 7,
-  "c": "#c25e00",
+  "c": "#2f5fc4",
   "ru": "Động từ",
   "en": "Can, must, direction, result",
   "d": "phải, nên, có thể, được; ra, vào, lên, về; xong, thấy, hết",
@@ -283,13 +290,14 @@ window.CATALOG = [
     "count": 12
    }
   ],
-  "total": 36
+  "total": 36,
+  "type": "verbs"
  },
  {
   "id": "vi-sosanh",
   "href": "sosanh/",
   "n": 8,
-  "c": "#5d7a00",
+  "c": "#00838f",
   "ru": "So sánh & mức độ",
   "en": "Comparison and degree",
   "d": "hơn, bằng, nhất, như; rất, lắm, quá, hơi, khá",
@@ -308,13 +316,14 @@ window.CATALOG = [
     "count": 11
    }
   ],
-  "total": 23
+  "total": 23,
+  "type": "basics"
  },
  {
   "id": "vi-noi",
   "href": "noicau/",
   "n": 9,
-  "c": "#7a2a8c",
+  "c": "#c25e00",
   "ru": "Nối câu",
   "en": "Connectors, bị or được, particles",
   "d": "vì … nên, nếu … thì, tuy … nhưng, để; bị / được; nhé, nhỉ, ạ",
@@ -339,13 +348,14 @@ window.CATALOG = [
     "count": 12
    }
   ],
-  "total": 38
+  "total": 38,
+  "type": "syntax"
  },
  {
   "id": "vi-sent",
   "href": "cau/",
   "n": 10,
-  "c": "#3949ab",
+  "c": "#37474f",
   "ru": "Câu",
   "en": "Sentences",
   "d": "Translate, word order, dictation, find the mistake",
@@ -376,13 +386,14 @@ window.CATALOG = [
    "A2": 22,
    "B1": 21,
    "B2": 5
-  }
+  },
+  "type": "tests"
  },
  {
   "id": "vi-read",
   "href": "reading/",
   "n": 12,
-  "c": "#00796b",
+  "c": "#8d5b2d",
   "ru": "Đọc",
   "en": "Reading",
   "d": "Graded texts with questions, your own texts, speaking",
@@ -404,13 +415,14 @@ window.CATALOG = [
    "A1": 3,
    "A2": 3,
    "B1": 2
-  }
+  },
+  "type": "skills"
  },
  {
   "id": "vi-phrases",
   "href": "phrases/",
   "n": 13,
-  "c": "#5c6bc0",
+  "c": "#8d5b2d",
   "ru": "Mẫu câu giao tiếp",
   "en": "Phrasebook",
   "d": "Everyday situations: key phrases, a dialogue to role-play, a drill",
@@ -431,7 +443,8 @@ window.CATALOG = [
   "levels": {
    "A1": 3,
    "A2": 3
-  }
+  },
+  "type": "skills"
  },
  {
   "id": "vi-exam",
@@ -457,13 +470,14 @@ window.CATALOG = [
    "C1": 1
   },
   "total": 5,
-  "unit": "levels"
+  "unit": "levels",
+  "type": "tests"
  },
  {
   "id": "vi-cloze",
   "href": "cloze/",
   "n": 15,
-  "c": "#b04a8a",
+  "c": "#8a6d00",
   "ru": "Từ trong ngữ cảnh",
   "en": "Words in context",
   "d": "Choose the word that fits the sentence",
@@ -482,13 +496,14 @@ window.CATALOG = [
    "A2": 114,
    "B1": 64,
    "B2": 27
-  }
+  },
+  "type": "words"
  },
  {
   "id": "vi-writing",
   "href": "writing/",
   "n": 16,
-  "c": "#8d6e63",
+  "c": "#8d5b2d",
   "ru": "Viết",
   "en": "Writing",
   "d": "Messages, emails and short essays with a model answer",
@@ -507,13 +522,14 @@ window.CATALOG = [
    "A1": 1,
    "B1": 1,
    "B2": 1
-  }
+  },
+  "type": "skills"
  },
  {
   "id": "vi-voc",
   "href": "vocabulary/",
   "n": 11,
-  "c": "#00897b",
+  "c": "#8a6d00",
   "ru": "Thẻ từ vựng",
   "en": "Flashcards",
   "d": "Anki-style flashcards with spaced repetition",
@@ -525,6 +541,7 @@ window.CATALOG = [
    "B1": 59,
    "B2": 25
   },
-  "total": 355
+  "total": 355,
+  "type": "words"
  }
 ];

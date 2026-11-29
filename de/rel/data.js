@@ -11,6 +11,13 @@ buildLine({
     indq: 'Indirekte Fragen · ob, wann, dass'
   },
   levels: { rel: 'B1', refl: 'A2', dawo: 'B1', zu: 'B1', indq: 'B1' },
+  // Subtopics: [key, name, rule keys]. Open one with #topic/key.
+  subs: {
+    rel: [['case', 'der, den, dem: the case', 'rel_case'], ['prep', 'mit dem, dessen, deren', 'rel_prep rel_gen']],
+    dawo: [['da', 'darauf or auf ihn', 'dawo_da dawo_pp dawo_dass'], ['wo', 'Questions: worauf or auf wen', 'dawo_wo dawo_pq']],
+    zu: [['zu', 'zu + infinitive: anzurufen', 'zu_inf zu_sep zu_umzu zu_brauchen'], ['bare', 'No zu: modals, lassen, sehen', 'zu_modal zu_bare']],
+    indq: [['ob', 'ob: yes/no questions', 'indq_ob indq_ob_sep'], ['w', 'Question words: wann, wo, warum', 'indq_w']]
+  },
   opts: {
     nom: { name: 'Nominativ · Nominative', use: 'the relative pronoun is the subject of its own clause: der, die, das, die' },
     akk: { name: 'Akkusativ · Accusative', use: 'the direct object of its own clause, or after für, durch, ohne, gegen, um, über (topic): den, die, das, die. As a reflexive: mich, dich' },

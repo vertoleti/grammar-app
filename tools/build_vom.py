@@ -19,7 +19,7 @@ for must in ['../shared/account.js','../shared/coach.js',"register('../sw.js'",'
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from topnav import apply as topnav
-s = topnav(s)
+s = topnav(s, 'verbs-of-motion/index.html')
 assert 'class="topnav"' in s
 open('verbs-of-motion/index.html','w').write(s)
 print('built vom')

@@ -9,6 +9,12 @@ buildLine({
     gen: 'Genitiv · Genitive'
   },
   levels: { akk: 'A1', dat: 'A2', pron: 'A2', gen: 'B1' },
+  // Subtopics: [key, name, rule keys]. Open one with #topic/key.
+  subs: {
+    akk: [['so', 'Subject or object', 'nom_subj akk_obj'], ['special', 'After sein, werden and es gibt', 'nom_pred akk_es_gibt']],
+    dat: [['verbs', 'Verbs with the dative: helfen, gefallen', 'dat_verb dat_es'], ['io', 'The receiver: indirect object', 'dat_io']],
+    gen: [['poss', 'Whose: das Auto meines Vaters', 'gen_poss'], ['prep', 'Prepositions with the genitive', 'gen_prep']]
+  },
   opts: {
     nom: { name: 'Nominativ · Nominative', use: 'the subject (who does it), and after sein, werden, heißen: der, ein, mein' },
     akk: { name: 'Akkusativ · Accusative', use: 'the direct object (who or what is affected), after es gibt and haben, and after durch, für, gegen, ohne, um. Only the masculine changes: den, einen, meinen' },

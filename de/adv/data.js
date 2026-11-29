@@ -10,6 +10,11 @@ buildLine({
     pa: 'Partizipialattribute · Participles as adjectives'
   },
   levels: { vp: 'B2', nd: 'B2', gf: 'C1', k1: 'C1', pa: 'C1' },
+  // Subtopics: [key, name, rule keys]. Open one with #topic/key.
+  subs: {
+    k1: [['k1', 'Konjunktiv I: er sei, er habe', 'konj1 konj1_ind'], ['ersatz', 'Replacement: Konjunktiv II', 'konj1_ersatz']],
+    pa: [['attr', 'Participles as adjectives', 'part_attr'], ['zu', 'zu + Partizip I: die zu lösende Aufgabe', 'part_gerundiv']]
+  },
   opts: {
     akk: { name: 'Akkusativ · Accusative', use: 'warten auf, denken an, sich interessieren für, sich freuen auf/über, sich gewöhnen an, sprechen über, sich beschweren über, es geht um' },
     dat: { name: 'Dativ · Dative', use: 'teilnehmen an, abhängen von, Angst haben vor, bestehen aus, sich fürchten vor, träumen von; gemäß, entsprechend, zufolge' },

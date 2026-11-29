@@ -9,6 +9,12 @@ buildLine({
     purpose: 'Zweck, dass, ob · Purpose and reported questions'
   },
   levels: { cause: 'A2', contrast: 'B1', time: 'B1', purpose: 'B1' },
+  // Subtopics: [key, name, rule keys]. Open one with #topic/key.
+  subs: {
+    contrast: [['main', 'obwohl, aber, trotzdem', 'conn_sub conn_adv conn_coord'], ['sondern', 'sondern after a negation', 'conn_sondern']],
+    time: [['als', 'als, wenn or wann', 'conn_als conn_wenn conn_wann'], ['other', 'nachdem, bevor, während', 'conn_nachdem conn_sub conn_adv']],
+    purpose: [['damit', 'damit or um … zu', 'conn_damit conn_um'], ['dassob', 'dass or ob', 'conn_dass conn_ob'], ['inf', 'ohne … zu, statt … zu, two-part', 'conn_inf conn_two conn_sub']]
+  },
   opts: {
     coord: { name: 'Konjunktion · Joins two main clauses', use: 'und, aber, oder, denn, sondern: they stand in position 0 and the word order after them is normal (subject, verb)' },
     sub: { name: 'Subjunktion · Verb to the end', use: 'weil, dass, ob, obwohl, wenn, als, wann, damit, während, bevor, nachdem, da, falls: they start a subordinate clause and send the conjugated verb to the end' },

@@ -4,7 +4,7 @@ window.CATALOG = [
   "id": "vom",
   "href": "verbs-of-motion/",
   "n": 1,
-  "c": "#d4202c",
+  "c": "#2f5fc4",
   "ru": "Глаголы движения",
   "en": "Verbs of motion",
   "d": "Pick the verb, then the form",
@@ -47,13 +47,14 @@ window.CATALOG = [
     "count": 29
    }
   ],
-  "total": 194
+  "total": 194,
+  "type": "verbs"
  },
  {
   "id": "aspect",
   "href": "aspect/",
   "n": 3,
-  "c": "#0a68b0",
+  "c": "#2f5fc4",
   "ru": "Вид глагола",
   "en": "Verb aspect",
   "d": "Imperfective or perfective, then the form",
@@ -84,7 +85,8 @@ window.CATALOG = [
     "count": 24
    }
   ],
-  "total": 97
+  "total": 97,
+  "type": "verbs"
  },
  {
   "id": "cases",
@@ -145,13 +147,14 @@ window.CATALOG = [
     "count": 28
    }
   ],
-  "total": 184
+  "total": 184,
+  "type": "nouns"
  },
  {
   "id": "prep",
   "href": "prep/",
   "n": 7,
-  "c": "#8d5b2d",
+  "c": "#1f8a3b",
   "ru": "Предлоги",
   "en": "Prepositions",
   "d": "Pick the preposition, then the case form",
@@ -194,13 +197,14 @@ window.CATALOG = [
     "count": 25
    }
   ],
-  "total": 131
+  "total": 131,
+  "type": "nouns"
  },
  {
   "id": "numbers",
   "href": "numbers/",
   "n": 4,
-  "c": "#c25e00",
+  "c": "#1f8a3b",
   "ru": "Числа",
   "en": "Numbers",
   "d": "1, 2–4, 5+: age, time, money, quantity",
@@ -237,7 +241,8 @@ window.CATALOG = [
     "count": 22
    }
   ],
-  "total": 95
+  "total": 95,
+  "type": "nouns"
  },
  {
   "id": "compare",
@@ -274,7 +279,8 @@ window.CATALOG = [
     "count": 24
    }
   ],
-  "total": 93
+  "total": 93,
+  "type": "adj"
  },
  {
   "id": "advanced",
@@ -311,13 +317,14 @@ window.CATALOG = [
     "count": 30
    }
   ],
-  "total": 119
+  "total": 119,
+  "type": "adv"
  },
  {
   "id": "read",
   "href": "reading/",
   "n": 12,
-  "c": "#00796b",
+  "c": "#8d5b2d",
   "ru": "Чтение",
   "en": "Reading",
   "d": "Graded texts with questions, your own texts, speaking",
@@ -342,13 +349,14 @@ window.CATALOG = [
    "B1": 4,
    "B2": 4,
    "C1": 2
-  }
+  },
+  "type": "skills"
  },
  {
   "id": "phrases",
   "href": "phrases/",
   "n": 13,
-  "c": "#5c6bc0",
+  "c": "#8d5b2d",
   "ru": "Разговорник",
   "en": "Phrasebook",
   "d": "Everyday situations: key phrases, a dialogue to role-play, a drill",
@@ -371,7 +379,8 @@ window.CATALOG = [
    "A2": 3,
    "B1": 3,
    "A1": 2
-  }
+  },
+  "type": "skills"
  },
  {
   "id": "exam",
@@ -398,13 +407,14 @@ window.CATALOG = [
    "C1": 1
   },
   "total": 5,
-  "unit": "levels"
+  "unit": "levels",
+  "type": "tests"
  },
  {
   "id": "cloze",
   "href": "cloze/",
   "n": 15,
-  "c": "#b04a8a",
+  "c": "#8a6d00",
   "ru": "Слова в контексте",
   "en": "Words in context",
   "d": "Choose the word that fits the sentence",
@@ -426,13 +436,14 @@ window.CATALOG = [
    "B2": 56,
    "C1": 38,
    "C2": 23
-  }
+  },
+  "type": "words"
  },
  {
   "id": "writing",
   "href": "writing/",
   "n": 16,
-  "c": "#8d6e63",
+  "c": "#8d5b2d",
   "ru": "Письмо",
   "en": "Writing",
   "d": "Messages, emails and essays with a model answer",
@@ -452,13 +463,14 @@ window.CATALOG = [
    "B1": 2,
    "B2": 1,
    "C1": 1
-  }
+  },
+  "type": "skills"
  },
  {
   "id": "pron",
   "href": "pron/",
   "n": 17,
-  "c": "#00838f",
+  "c": "#c25e00",
   "ru": "Местоимения и связки",
   "en": "Pronouns and clauses",
   "d": "свой or его, себя, который, -то / -нибудь, ни- / не-, ли / чтобы",
@@ -501,13 +513,14 @@ window.CATALOG = [
     "count": 16
    }
   ],
-  "total": 98
+  "total": 98,
+  "type": "syntax"
  },
  {
   "id": "time",
   "href": "time/",
   "n": 19,
-  "c": "#3f6fb5",
+  "c": "#1f8a3b",
   "ru": "Время",
   "en": "Time expressions",
   "d": "в понедельник, в мае, на неделе, утром, пятого мая, через, за, на: which case",
@@ -544,13 +557,14 @@ window.CATALOG = [
     "count": 12
    }
   ],
-  "total": 64
+  "total": 64,
+  "type": "nouns"
  },
  {
   "id": "chal",
   "href": "challenge/",
   "n": 18,
-  "c": "#b23a48",
+  "c": "#37474f",
   "ru": "Сложные задания",
   "en": "Harder tasks",
   "d": "Several rules in one sentence, rewriting, finding the mistake",
@@ -588,13 +602,14 @@ window.CATALOG = [
    }
   ],
   "total": 43,
-  "unit": "tasks"
+  "unit": "tasks",
+  "type": "tests"
  },
  {
   "id": "gov",
   "href": "gov/",
   "n": 11,
-  "c": "#9a7b00",
+  "c": "#7a2a8c",
   "ru": "Управление",
   "en": "Government",
   "d": "Cases after verbs and formal prepositions (B2–C2)",
@@ -637,13 +652,14 @@ window.CATALOG = [
     "count": 21
    }
   ],
-  "total": 130
+  "total": 130,
+  "type": "adv"
  },
  {
   "id": "sent",
   "href": "sentences/",
   "n": 9,
-  "c": "#3949ab",
+  "c": "#37474f",
   "ru": "Предложения",
   "en": "Sentences",
   "d": "Translate, word order, dictation, find the mistake",
@@ -675,13 +691,14 @@ window.CATALOG = [
    "B1": 28,
    "B2": 22,
    "C1": 14
-  }
+  },
+  "type": "tests"
  },
  {
   "id": "tables",
   "href": "tables/",
   "n": 10,
-  "c": "#5d7a00",
+  "c": "#37474f",
   "ru": "Таблицы",
   "en": "Tables",
   "d": "Fill in conjugation and declension tables",
@@ -712,13 +729,14 @@ window.CATALOG = [
    "A2": 21,
    "B1": 26,
    "B2": 13
-  }
+  },
+  "type": "tests"
  },
  {
   "id": "voc",
   "href": "vocabulary/",
   "n": 6,
-  "c": "#00897b",
+  "c": "#8a6d00",
   "ru": "Карточки",
   "en": "Flashcards",
   "d": "Anki-style flashcards with spaced repetition",
@@ -732,6 +750,7 @@ window.CATALOG = [
    "C1": 48,
    "C2": 28
   },
-  "total": 486
+  "total": 486,
+  "type": "words"
  }
 ];

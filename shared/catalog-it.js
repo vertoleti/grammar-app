@@ -4,7 +4,7 @@ window.CATALOG = [
   "id": "it-chal",
   "href": "challenge/",
   "n": 18,
-  "c": "#b23a48",
+  "c": "#37474f",
   "ru": "Esercizi più difficili",
   "en": "Harder tasks",
   "d": "Several rules in one sentence, rewriting, finding the mistake",
@@ -30,7 +30,8 @@ window.CATALOG = [
    }
   ],
   "total": 26,
-  "unit": "tasks"
+  "unit": "tasks",
+  "type": "tests"
  },
  {
   "id": "it-art",
@@ -67,13 +68,14 @@ window.CATALOG = [
     "count": 12
    }
   ],
-  "total": 50
+  "total": 50,
+  "type": "nouns"
  },
  {
   "id": "it-prep",
   "href": "preposizioni/",
   "n": 2,
-  "c": "#8d5b2d",
+  "c": "#1f8a3b",
   "ru": "Preposizioni",
   "en": "Prepositions",
   "d": "a, in, da, di, su; del, al, nel, sul, dal",
@@ -104,13 +106,14 @@ window.CATALOG = [
     "count": 14
    }
   ],
-  "total": 53
+  "total": 53,
+  "type": "nouns"
  },
  {
   "id": "it-agg",
   "href": "aggettivi/",
   "n": 3,
-  "c": "#c2185b",
+  "c": "#1f8a3b",
   "ru": "Aggettivi e possessivi",
   "en": "Adjectives and possessives",
   "d": "Agreement, bello and buono, mio padre or il mio libro, più … di / che",
@@ -141,13 +144,14 @@ window.CATALOG = [
     "count": 12
    }
   ],
-  "total": 51
+  "total": 51,
+  "type": "nouns"
  },
  {
   "id": "it-pres",
   "href": "presente/",
   "n": 4,
-  "c": "#0a68b0",
+  "c": "#2f5fc4",
   "ru": "Presente",
   "en": "Present tense",
   "d": "-are, -ere, -ire, -isc-, irregular and reflexive verbs",
@@ -178,13 +182,14 @@ window.CATALOG = [
     "count": 11
    }
   ],
-  "total": 54
+  "total": 54,
+  "type": "verbs"
  },
  {
   "id": "it-pass",
   "href": "passato/",
   "n": 5,
-  "c": "#c25e00",
+  "c": "#2f5fc4",
   "ru": "Passato prossimo",
   "en": "Perfect tense",
   "d": "avere or essere, irregular participles, agreement",
@@ -215,13 +220,14 @@ window.CATALOG = [
     "count": 11
    }
   ],
-  "total": 51
+  "total": 51,
+  "type": "verbs"
  },
  {
   "id": "it-imp",
   "href": "imperfetto/",
   "n": 6,
-  "c": "#5d7a00",
+  "c": "#2f5fc4",
   "ru": "Imperfetto o passato prossimo",
   "en": "Imperfect or perfect",
   "d": "Habits and backgrounds or single events; trapassato",
@@ -246,13 +252,14 @@ window.CATALOG = [
     "count": 9
    }
   ],
-  "total": 35
+  "total": 35,
+  "type": "verbs"
  },
  {
   "id": "it-fut",
   "href": "futuro/",
   "n": 7,
-  "c": "#00838f",
+  "c": "#2f5fc4",
   "ru": "Futuro e condizionale",
   "en": "Future and conditional",
   "d": "andrò, sarò; vorrei, dovresti; avrei voluto",
@@ -277,13 +284,14 @@ window.CATALOG = [
     "count": 10
    }
   ],
-  "total": 34
+  "total": 34,
+  "type": "verbs"
  },
  {
   "id": "it-pron",
   "href": "pronomi/",
   "n": 8,
-  "c": "#7a2a8c",
+  "c": "#c25e00",
   "ru": "Pronomi",
   "en": "Pronouns",
   "d": "lo or gli, ci and ne, glielo, dimmelo",
@@ -314,13 +322,14 @@ window.CATALOG = [
     "count": 11
    }
   ],
-  "total": 48
+  "total": 48,
+  "type": "syntax"
  },
  {
   "id": "it-cong",
   "href": "congiuntivo/",
   "n": 9,
-  "c": "#9a7b00",
+  "c": "#7a2a8c",
   "ru": "Congiuntivo",
   "en": "Subjunctive",
   "d": "penso che sia, benché, se avessi, pensavo che fosse",
@@ -351,13 +360,14 @@ window.CATALOG = [
     "count": 10
    }
   ],
-  "total": 46
+  "total": 46,
+  "type": "adv"
  },
  {
   "id": "it-sent",
   "href": "frasi/",
   "n": 10,
-  "c": "#3949ab",
+  "c": "#37474f",
   "ru": "Frasi",
   "en": "Sentences",
   "d": "Translate, word order, dictation, find the mistake",
@@ -388,13 +398,14 @@ window.CATALOG = [
    "A2": 22,
    "B1": 20,
    "B2": 11
-  }
+  },
+  "type": "tests"
  },
  {
   "id": "it-read",
   "href": "reading/",
   "n": 12,
-  "c": "#00796b",
+  "c": "#8d5b2d",
   "ru": "Lettura",
   "en": "Reading",
   "d": "Graded texts with questions, your own texts, speaking",
@@ -417,13 +428,14 @@ window.CATALOG = [
    "A2": 2,
    "B1": 2,
    "B2": 2
-  }
+  },
+  "type": "skills"
  },
  {
   "id": "it-phrases",
   "href": "phrases/",
   "n": 13,
-  "c": "#5c6bc0",
+  "c": "#8d5b2d",
   "ru": "Frasario",
   "en": "Phrasebook",
   "d": "Everyday situations: key phrases, a dialogue to role-play, a drill",
@@ -445,7 +457,8 @@ window.CATALOG = [
    "A1": 3,
    "A2": 2,
    "B1": 1
-  }
+  },
+  "type": "skills"
  },
  {
   "id": "it-exam",
@@ -471,13 +484,14 @@ window.CATALOG = [
    "C1": 1
   },
   "total": 5,
-  "unit": "levels"
+  "unit": "levels",
+  "type": "tests"
  },
  {
   "id": "it-cloze",
   "href": "cloze/",
   "n": 15,
-  "c": "#b04a8a",
+  "c": "#8a6d00",
   "ru": "Parole nel contesto",
   "en": "Words in context",
   "d": "Choose the word that fits the sentence",
@@ -495,13 +509,14 @@ window.CATALOG = [
    "A1": 394,
    "A2": 94,
    "B1": 21
-  }
+  },
+  "type": "words"
  },
  {
   "id": "it-writing",
   "href": "writing/",
   "n": 16,
-  "c": "#8d6e63",
+  "c": "#8d5b2d",
   "ru": "Scrittura",
   "en": "Writing",
   "d": "Messages, emails and short essays with a model answer",
@@ -520,13 +535,14 @@ window.CATALOG = [
    "A2": 1,
    "B1": 2,
    "B2": 1
-  }
+  },
+  "type": "skills"
  },
  {
   "id": "it-voc",
   "href": "vocabulary/",
   "n": 11,
-  "c": "#00897b",
+  "c": "#8a6d00",
   "ru": "Schede",
   "en": "Flashcards",
   "d": "Anki-style flashcards with spaced repetition",
@@ -537,6 +553,7 @@ window.CATALOG = [
    "A2": 81,
    "B1": 19
   },
-  "total": 353
+  "total": 353,
+  "type": "words"
  }
 ];

@@ -40,6 +40,12 @@ By default every question is answered in one step: you pick or type the finished
 
 `shared/catalog.js` lists every line and topic for the home page. It is generated: run `node tools/build_catalog.js` after changing any `data.js`.
 
+### Page headers, colours and subtopics
+
+- Every exercise page has a compact header band in the colour of its exercise type (verbs, nouns, adjectives, syntax, advanced, basics, tests, skills, words). The colours are set in `tools/build_catalog.js` (`TYPE_C`) and written into each catalog entry as `c`.
+- After running any `tools/build_*.py` or `node tools/build_catalog.js`, run `python3 tools/topnav.py`: it adds the back button and guide button to the header and sets each page's colour from the catalogs.
+- German grammar drills define subtopics in their `data.js` (`subs: { topic: [[key, name, 'rule keys']] }`). Open one with `#topic/key`, e.g. `de/verbs/#praes/stem`. The Grammar tab lists every topic and subtopic under each card.
+
 ### Vocabulary (Словарь)
 
 The flashcards read Anki text files directly, in the same 25-column `Vocab` format as the anki-decks repo:

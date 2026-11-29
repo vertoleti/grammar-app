@@ -9,6 +9,10 @@ buildLine({
     quant: 'Nach viele, alle, etwas · After quantifiers'
   },
   levels: { weak: 'A2', mixed: 'B1', strong: 'B1', quant: 'B2' },
+  // Subtopics: [key, name, rule keys]. Open one with #topic/key.
+  subs: {
+    quant: [['quant', 'After viele, einige, alle', 'adj_quant'], ['nom', 'After etwas, nichts, alles: etwas Neues', 'adj_nom']]
+  },
   opts: {
     weak: { name: 'Schwach · Weak', use: 'after der, die, das, dieser, jeder, welcher, alle, beide: the article already shows the case, so the adjective only takes -e (nominative singular, and accusative feminine and neuter) or -en (everything else)' },
     mixed: { name: 'Gemischt · Mixed', use: 'after ein, kein and the possessives (mein, dein, unser …): where ein has no ending (masculine nominative, neuter nominative and accusative), the adjective shows the gender: -er, -es; elsewhere like weak' },

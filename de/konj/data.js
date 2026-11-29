@@ -8,6 +8,12 @@ buildLine({
     k2p: 'Konjunktiv II der Vergangenheit · Would have'
   },
   levels: { k2: 'B1', pas: 'B1', k2p: 'B2' },
+  // Subtopics: [key, name, rule keys]. Open one with #topic/key.
+  subs: {
+    k2: [['cond', 'Unreal or real conditions', 'k2_unreal k2_real'], ['polite', 'Polite requests and advice', 'k2_polite k2_advice'], ['wish', 'Wishes and als ob', 'k2_wish k2_als_ob']],
+    pas: [['werden', 'Passive with werden: wird gebaut', 'pass'], ['perf', 'Passive perfect: ist gebaut worden', 'pass_perf'], ['state', 'Zustandspassiv: ist geöffnet', 'pass_state'], ['modal', 'With a modal: muss gemacht werden', 'pass_modal']],
+    k2p: [['past', 'hätte / wäre + participle', 'k2_past k2_real k2_als_ob'], ['fast', 'fast, beinahe', 'k2_fast'], ['modal', 'Modal verbs: hätte kommen sollen', 'k2_modal_past']]
+  },
   opts: {
     k2hs: { name: 'hätte / wäre · Konjunktiv II of haben, sein', use: 'the special forms hätte and wäre: unreal conditions, wishes and polite requests (ich hätte gern); with a participle they form the past: hätte gemacht, wäre gekommen' },
     k2w: { name: 'würde + Infinitiv · would + infinitive', use: 'würde + infinitive at the end: the usual Konjunktiv II for almost all other verbs (ich würde fahren, ich würde helfen)' },

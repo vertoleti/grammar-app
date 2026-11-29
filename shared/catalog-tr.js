@@ -4,7 +4,7 @@ window.CATALOG = [
   "id": "tr-verbs",
   "href": "verbs/",
   "n": 1,
-  "c": "#0a68b0",
+  "c": "#2f5fc4",
   "ru": "Fiiller & Zamanlar",
   "en": "Verbs and tenses",
   "d": "Present -iyor, past -di, future -ecek, aorist, -miş",
@@ -47,7 +47,8 @@ window.CATALOG = [
     "count": 18
    }
   ],
-  "total": 115
+  "total": 115,
+  "type": "verbs"
  },
  {
   "id": "tr-cases",
@@ -84,13 +85,14 @@ window.CATALOG = [
     "count": 22
    }
   ],
-  "total": 85
+  "total": 85,
+  "type": "nouns"
  },
  {
   "id": "tr-poss",
   "href": "poss/",
   "n": 3,
-  "c": "#c2185b",
+  "c": "#1f8a3b",
   "ru": "İyelik",
   "en": "Possession",
   "d": "My, your, his; Ali’nin arabası, Türk kahvesi",
@@ -115,13 +117,14 @@ window.CATALOG = [
     "count": 21
    }
   ],
-  "total": 64
+  "total": 64,
+  "type": "nouns"
  },
  {
   "id": "tr-be",
   "href": "be/",
   "n": 4,
-  "c": "#00897b",
+  "c": "#00838f",
   "ru": "Ek-fiil",
   "en": "To be, questions and not",
   "d": "öğretmenim, hasta mısın?, değil, yok",
@@ -152,13 +155,14 @@ window.CATALOG = [
     "count": 17
    }
   ],
-  "total": 74
+  "total": 74,
+  "type": "basics"
  },
  {
   "id": "tr-post",
   "href": "post/",
   "n": 5,
-  "c": "#8d5b2d",
+  "c": "#1f8a3b",
   "ru": "Edatlar",
   "en": "Postpositions",
   "d": "ile, için, gibi, sonra, altında, yanında",
@@ -189,13 +193,14 @@ window.CATALOG = [
     "count": 14
    }
   ],
-  "total": 74
+  "total": 74,
+  "type": "nouns"
  },
  {
   "id": "tr-modal",
   "href": "modal/",
   "n": 6,
-  "c": "#c25e00",
+  "c": "#2f5fc4",
   "ru": "Kipler",
   "en": "Can, must, let’s, if only",
   "d": "-abil, -ama, -malı, -alım, -sa",
@@ -220,7 +225,8 @@ window.CATALOG = [
     "count": 18
    }
   ],
-  "total": 55
+  "total": 55,
+  "type": "verbs"
  },
  {
   "id": "tr-clause",
@@ -257,13 +263,14 @@ window.CATALOG = [
     "count": 16
    }
   ],
-  "total": 76
+  "total": 76,
+  "type": "adv"
  },
  {
   "id": "tr-sent",
   "href": "cumleler/",
   "n": 8,
-  "c": "#3949ab",
+  "c": "#37474f",
   "ru": "Cümleler",
   "en": "Sentences",
   "d": "Translate, word order, dictation, find the mistake",
@@ -294,13 +301,14 @@ window.CATALOG = [
    "A2": 32,
    "B1": 32,
    "B2": 10
-  }
+  },
+  "type": "tests"
  },
  {
   "id": "tr-tables",
   "href": "tablolar/",
   "n": 9,
-  "c": "#5d7a00",
+  "c": "#37474f",
   "ru": "Tablolar",
   "en": "Tables",
   "d": "Fill in verb tenses, case endings and possessives",
@@ -333,13 +341,14 @@ window.CATALOG = [
   "levels": {
    "A1": 18,
    "A2": 38
-  }
+  },
+  "type": "tests"
  },
  {
   "id": "tr-read",
   "href": "reading/",
   "n": 12,
-  "c": "#00796b",
+  "c": "#8d5b2d",
   "ru": "Okuma",
   "en": "Reading",
   "d": "Graded texts with questions, your own texts, speaking",
@@ -362,13 +371,14 @@ window.CATALOG = [
    "A2": 5,
    "B1": 4,
    "B2": 4
-  }
+  },
+  "type": "skills"
  },
  {
   "id": "tr-phrases",
   "href": "phrases/",
   "n": 13,
-  "c": "#5c6bc0",
+  "c": "#8d5b2d",
   "ru": "Konuşma kalıpları",
   "en": "Phrasebook",
   "d": "Everyday situations: key phrases, a dialogue to role-play, a drill",
@@ -390,7 +400,8 @@ window.CATALOG = [
    "A1": 2,
    "A2": 3,
    "B1": 3
-  }
+  },
+  "type": "skills"
  },
  {
   "id": "tr-exam",
@@ -416,13 +427,14 @@ window.CATALOG = [
    "C1": 1
   },
   "total": 5,
-  "unit": "levels"
+  "unit": "levels",
+  "type": "tests"
  },
  {
   "id": "tr-cloze",
   "href": "cloze/",
   "n": 15,
-  "c": "#b04a8a",
+  "c": "#8a6d00",
   "ru": "Bağlamda kelimeler",
   "en": "Words in context",
   "d": "Choose the word that fits the sentence",
@@ -440,13 +452,14 @@ window.CATALOG = [
    "A1": 436,
    "A2": 187,
    "B1": 68
-  }
+  },
+  "type": "words"
  },
  {
   "id": "tr-writing",
   "href": "writing/",
   "n": 16,
-  "c": "#8d6e63",
+  "c": "#8d5b2d",
   "ru": "Yazma",
   "en": "Writing",
   "d": "Messages, emails and essays with a model answer",
@@ -464,13 +477,14 @@ window.CATALOG = [
    "A2": 2,
    "B1": 2,
    "B2": 2
-  }
+  },
+  "type": "skills"
  },
  {
   "id": "tr-uyum",
   "href": "uyum/",
   "n": 11,
-  "c": "#1f8a3b",
+  "c": "#00838f",
   "ru": "Ek uyumu",
   "en": "Vowel harmony",
   "d": "A fast drill: pick the ending that fits the word",
@@ -515,13 +529,14 @@ window.CATALOG = [
    "A2": 526
   },
   "total": 1307,
-  "unit": "drills"
+  "unit": "drills",
+  "type": "basics"
  },
  {
   "id": "tr-voc",
   "href": "vocabulary/",
   "n": 10,
-  "c": "#00897b",
+  "c": "#8a6d00",
   "ru": "Kelime kartları",
   "en": "Flashcards",
   "d": "Anki-style flashcards with spaced repetition",
@@ -532,6 +547,7 @@ window.CATALOG = [
    "A2": 142,
    "B1": 58
   },
-  "total": 418
+  "total": 418,
+  "type": "words"
  }
 ];

@@ -244,30 +244,53 @@ html::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .gtag.rep{background:var(--badbg);color:var(--bad)}
 .gtag.ok{background:var(--okbg);color:var(--ok)}
 
-/* ---------- exercise page header: flat band in the page's accent colour ---------- */
-.top.tint{--tint:var(--red);background:var(--tint);color:#fff;border-bottom:0}
+/* ---------- exercise page header: one compact flat band in the colour of the exercise type ---------- */
+.top.tint{--tint:var(--red);background:var(--tint);color:#fff;border-bottom:0;padding-top:max(10px,calc(env(safe-area-inset-top) + 6px));padding-bottom:12px}
+@media(max-width:600px){.top.tint{padding-top:max(10px,calc(env(safe-area-inset-top,0px) + 6px))!important;padding-bottom:12px!important}}
 @media(prefers-color-scheme:dark){.top.tint{--tint:color-mix(in srgb,var(--red) 80%,#000)}}
 :root[data-theme=dark] .top.tint{--tint:color-mix(in srgb,var(--red) 80%,#000)}
 :root[data-theme=light] .top.tint{--tint:var(--red)}
-.topnav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
-.topnav a{display:inline-flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;background:rgba(255,255,255,.16);border-radius:999px;-webkit-tap-highlight-color:transparent;transition:background .15s}
+/* row 1: back · title · guide; row 2: score; row 3: progress line */
+.top.tint .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"back brand guide" "score score score" "track track track";column-gap:12px;align-items:center}
+.top.tint .topnav,.top.tint .head{display:contents}
+.top.tint .brand{grid-area:brand;gap:10px;align-items:center}
+.topnav a{display:inline-flex;align-items:center;justify-content:center;gap:6px;color:#fff;text-decoration:none;background:rgba(255,255,255,.16);border-radius:999px;-webkit-tap-highlight-color:transparent;transition:background .15s}
 .topnav a:active{background:rgba(255,255,255,.3)}
 @media(hover:hover){.topnav a:hover{background:rgba(255,255,255,.26)}}
-.topnav .back{flex:none;width:40px;height:40px}
-.topnav .back svg{width:22px;height:22px;margin-left:-2px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.topnav .guide{min-height:34px;padding:0 14px;font-size:14px;font-weight:500;white-space:nowrap}
-.top.tint .m{background:rgba(255,255,255,.18);color:#fff}
-.top.tint h1{color:#fff}
-.top.tint .sub{color:rgba(255,255,255,.84)}
-.top.tint .score b{color:#fff}
-.top.tint .score span{color:rgba(255,255,255,.78)}
-.top.tint .rail{background:rgba(255,255,255,.28)}
+.topnav svg{flex:none;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.topnav .back{grid-area:back;width:36px;height:36px}
+.topnav .back svg{width:20px;height:20px;margin-left:-2px;stroke-width:2.4}
+.topnav .guide{grid-area:guide;height:36px;padding:0 12px 0 10px;font-size:14px;font-weight:500;white-space:nowrap}
+.topnav .guide svg{width:18px;height:18px;stroke-width:1.8}
+@media(max-width:479px){.topnav .guide{width:36px;padding:0}.topnav .guide span{display:none}}
+.top.tint .m{width:30px;height:30px;border-radius:9px;font-size:13px;background:rgba(255,255,255,.18);color:#fff}
+@media(max-width:600px){.top.tint .m{display:none}}
+.top.tint h1{color:#fff;font-size:clamp(17px,4.6vw,21px);font-weight:650;line-height:1.2}
+.top.tint .sub{color:rgba(255,255,255,.84);font-size:13px;line-height:1.3;margin-top:1px}
+.top.tint .score{grid-area:score;gap:16px;margin-top:8px}
+.top.tint .score div{flex-direction:row;align-items:baseline;gap:5px}
+.top.tint .score b{color:#fff;font:600 15px/1.2 Inter,sans-serif}
+.top.tint .score span{color:rgba(255,255,255,.78);font-size:11px}
+.top.tint .track{grid-area:track;margin-top:10px;height:3px}
+.top.tint .rail{height:3px;background:rgba(255,255,255,.28)}
 .top.tint .rail i{background:#fff}
 .top.tint .track .cnt{color:#fff}
 .top.tint a:focus-visible{outline-color:#fff}
+
+/* subtopic: a slim line above the card, and indented entries in the topic list */
+.subbar{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:14px;min-width:0}
+.subbar[hidden]{display:none}
+.subbar span{flex:none;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.subbar b{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.subbar button{flex:none;width:32px;height:32px;display:grid;place-items:center;font:500 14px Inter,sans-serif;color:var(--mute);background:var(--sunk);border:0;border-radius:50%;cursor:pointer}
+:is(.list,#topics) button.subt{padding-left:30px;font-size:14px;min-height:40px;color:var(--mute)}
+:is(.list,#topics) button.subt[aria-pressed=true]{color:var(--ink)}
 
 /* level buttons above a card (not in the settings sheet): always one row, any phone width */
 .wrap>#lvls.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;container-type:inline-size}
 .wrap>#lvls.seg button{min-width:0;min-height:44px;padding:4px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;align-content:center;gap:0 4px;font-size:15px;line-height:1.2;white-space:nowrap}
 .wrap>#lvls.seg button small{margin:0;font-size:12px}
 @container (max-width:400px){.wrap>#lvls.seg button{flex-direction:column;align-items:center;gap:0;font-size:14px}.wrap>#lvls.seg button small{font-size:11px}}
+.top.tint .track.long{height:auto;display:flex;align-items:center;gap:10px}
+.top.tint .track.long .rail{position:relative;flex:1;left:auto;right:auto;top:auto}
+.top.tint .track.long .cnt{position:static;font-size:12px;opacity:.85;white-space:nowrap}
