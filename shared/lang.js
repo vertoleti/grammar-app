@@ -1,4 +1,4 @@
-/* Which language a page practises. German, Turkish, Vietnamese, Italian and French pages set window.GR_LANG = 'de', 'tr', 'vi', 'it' or 'fr' before loading this file.
+/* Which language a page practises. German, Turkish, Vietnamese, Italian, French and Ukrainian pages set window.GR_LANG = 'de', 'tr', 'vi', 'it', 'fr' or 'uk' before loading this file.
    Everything language-specific in the shared engine reads from window.GR_L. */
 window.GR_L = (function () {
   const code = window.GR_LANG || 'ru';
@@ -59,6 +59,16 @@ window.GR_L = (function () {
       typeHint: 'Type the answer', typeNote: 'Accents count: é, è, à, ç, ê, ô. Hold the letter on a phone keyboard. An apostrophe can be typed as \' or ’.',
       // NFC, so accents typed as separate marks still match; any apostrophe counts; œ can be typed as oe
       norm: s => String(s).normalize('NFC').toLowerCase().replace(/[’‘`´]/g, "'").replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/\s+/g, ' ').trim()
+    },
+    uk: {
+      name: 'Українська', en: 'Ukrainian', tts: 'uk-UA', root: '../../',
+      levelKey: 'uk-level', levelsKey: 'uk-levels', placedKey: 'uk-placed', vocPrefix: 'uk-voc-',
+      smart: 'Recommended', all: 'All topics', miss: 'My mistakes',
+      how: 'How you’re doing', listen: 'Listen', settings: 'Settings',
+      mix: 'Daily mix', place: 'Placement test',
+      typeHint: 'Type the answer', typeNote: 'Use the Ukrainian keyboard: і, ї, є, ґ have their own keys. The apostrophe (м’ясо, п’ять) can be typed as \' or ’.',
+      // stress marks are dropped; every apostrophe counts as one
+      norm: s => String(s).normalize('NFD').replace(/\u0301/g, '').normalize('NFC').toLowerCase().replace(/[’‘`´ʼ]/g, "'").replace(/\s+/g, ' ').trim()
     }
   };
   // Shared per-language facts: storage prefixes, folders, deck files and the few interface words in the target language.
@@ -74,7 +84,9 @@ window.GR_L = (function () {
     it: { P: 'it-', vp: 'it-voc-', dir: 'it/', decks: ['it/vocabulary/decks/it-core.tsv'], forms: 'it/vocabulary/decks/it-forms.json', cloze: 'it/vocabulary/decks/it-cloze.json',
       t: { mine: 'My texts', lib: 'Texts', allTexts: 'All texts', questions: 'Questions', paste: 'Paste an Italian text…', hear: 'Write what you hear…', write: 'Write what you hear…', writeLong: 'Write here…', writing: 'Writing', allTasks: 'All tasks', me: 'Tu', situations: 'Situations', allSit: 'All situations', translateTo: 'Write it in Italian…', word: 'Word, e.g. il ponte', word2: 'Word, e.g. la biblioteca', ex: 'casa&#9;house', examTitle: 'Mock exam', passed: 'Passed', failed: 'Not passed yet' } },
     fr: { P: 'fr-', vp: 'fr-voc-', dir: 'fr/', decks: ['fr/vocabulary/decks/fr-core.tsv'], forms: 'fr/vocabulary/decks/fr-forms.json', cloze: 'fr/vocabulary/decks/fr-cloze.json',
-      t: { mine: 'My texts', lib: 'Texts', allTexts: 'All texts', questions: 'Questions', paste: 'Paste a French text…', hear: 'Write what you hear…', write: 'Write what you hear…', writeLong: 'Write here…', writing: 'Writing', allTasks: 'All tasks', me: 'Vous', situations: 'Situations', allSit: 'All situations', translateTo: 'Write it in French…', word: 'Word, e.g. le pont', word2: 'Word, e.g. la bibliothèque', ex: 'maison&#9;house', examTitle: 'Mock exam', passed: 'Passed', failed: 'Not passed yet' } }
+      t: { mine: 'My texts', lib: 'Texts', allTexts: 'All texts', questions: 'Questions', paste: 'Paste a French text…', hear: 'Write what you hear…', write: 'Write what you hear…', writeLong: 'Write here…', writing: 'Writing', allTasks: 'All tasks', me: 'Vous', situations: 'Situations', allSit: 'All situations', translateTo: 'Write it in French…', word: 'Word, e.g. le pont', word2: 'Word, e.g. la bibliothèque', ex: 'maison&#9;house', examTitle: 'Mock exam', passed: 'Passed', failed: 'Not passed yet' } },
+    uk: { P: 'uk-', vp: 'uk-voc-', dir: 'uk/', decks: ['uk/vocabulary/decks/uk-core.tsv'], forms: 'uk/vocabulary/decks/uk-forms.json', cloze: 'uk/vocabulary/decks/uk-cloze.json',
+      t: { mine: 'My texts', lib: 'Texts', allTexts: 'All texts', questions: 'Questions', paste: 'Paste a Ukrainian text…', hear: 'Write what you hear…', write: 'Write what you hear…', writeLong: 'Write here…', writing: 'Writing', allTasks: 'All tasks', me: 'Ви', situations: 'Situations', allSit: 'All situations', translateTo: 'Write it in Ukrainian…', word: 'Word, e.g. міст', word2: 'Word, e.g. бібліотека', ex: 'дім&#9;house', examTitle: 'Mock exam', passed: 'Passed', failed: 'Not passed yet' } }
   };
   Object.keys(C).forEach(k => Object.assign(C[k], X[k], { code: k, id: x => k === 'ru' ? x : k + '-' + x, low: k === 'tr' ? (s => String(s).replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase()) : (s => String(s).toLowerCase()) }));
   window.GR_LANGS = C;

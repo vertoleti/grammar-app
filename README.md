@@ -75,6 +75,16 @@ Both lines record progress per exercise type with the coach, and wrong answers c
 
 `mix/` is one short daily session across every grammar line: mistakes that are due again come first, then one recommended question per line, lines with the most left to learn first. `placement/` asks four questions at each level from A1 to B2; passing a level takes 3 of 4. Accepting the result sets your level one above the highest level passed and marks the topics up to it as known. Both are built from all the lines' `data.js` files by `shared/multi.js`, and `tools/build_pages.py` generates their pages.
 
+## Ukrainian (v57)
+
+Modelled on the Russian lines and the French practice pages, in `uk/`.
+
+- **Grammar lines** (hand-written `uk/<line>/data.js`, pages by `tools/build_uk.py`): Дієслова, Вид дієслова, Дієслова руху, Відмінки (all seven, with the vocative), Прийменники (with в / у and з / із / зі), Числівники, Вирази часу, Прикметники, Займенники, Складніша граматика: 689 sentences in 48 topics and 85 subtopics (`#topic/sub`), A1 to B2. Hints show the base form, never the rule.
+- **Practice**: harder tasks (`uk/challenge/data.js`, 28), sentences (`uk/sentences`, free word order like Russian), tables (`uk/tables`: conjugation, nouns, adjectives, pronouns), daily mix, placement test, mock exam by CEFR level, mistakes page, weekly review.
+- **Words**: 368-word deck from `tools/uk_deck.txt`; `tools/build_uk_deck.py` builds the deck and the word tables (nouns: nominative and genitive, singular and plural; adjective forms; verbs: present or perfective future, past, future, from the я- and ти-forms in the source). Flashcards, dictionary, words in context, 12 graded texts, 8 phrasebook situations, 6 writing tasks.
+- **Guide**: `guide/uk/*.txt`; every grammar topic links to its section. Answers accept ' or ’ for the apostrophe and ignore stress marks.
+- Build order: `build_uk_deck.py`, `build_cloze.py`, `build_guide.py`, `build_challenge.py`, `build_flash.py`, `node build_catalog.js`, `build_uk.py`, `build_extra.py`, `node build_catalog.js`, `build_search.py`, `build_hub.py`, then `topnav.py`. Test: `python3 tools/test_uk.py`.
+
 ## French (v56)
 
 Modelled on the German section: the same lines, practice pages and home page, in `fr/`.

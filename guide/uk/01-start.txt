@@ -1,0 +1,58 @@
+# How to use this guide {#start}
+
+## Reading the guide {#reading}
+
+Each section gives the idea first, then a table, then examples. Ukrainian is in the tables and example lines; English follows a dash. After a wrong answer in an exercise, **Rule** opens the section that explains it. Use the search box to find any word.
+
+| Term | Meaning |
+| case (відмінок) | the form a noun, adjective or pronoun takes for its job in the sentence; Ukrainian has seven |
+| aspect (вид) | imperfective (a process, a habit) or perfective (one finished result): _читати / прочитати_ |
+| conjugation (дієвідміна) | the two sets of present-tense endings: I (_читаєш_) and II (_говориш_) |
+| verbs of motion | pairs like _іти / ходити_: one trip in one direction, or habits and round trips |
+| дієприслівник | a verb form like _читаючи, прочитавши_ (while reading, having read) |
+
+# Letters and sounds {#sounds}
+
+## The alphabet {#alphabet}
+
+Ukrainian uses the Cyrillic alphabet with 33 letters. Most are pronounced as they are written, so reading aloud is easy once you know the letters.
+
+| Letter | Sound | Example |
+| а, о, у, е | a, o, oo, e (always clear, never reduced) | _мама, молоко, рука, день_ |
+| и | a short i, between “sit” and “set” | _син, риба_ |
+| і | ee | _ліс, піти_ |
+| ї | yee | _їжа, Київ_ |
+| є | ye | _є, моє_ |
+| я, ю | ya, yu | _я, люблю_ |
+| г | a soft h | _гора, голова_ |
+| ґ | a hard g | _ґанок, ґудзик_ |
+| х | kh, as in Scottish “loch” | _хліб_ |
+| ж, ш, ч, щ | zh, sh, ch, shch | _жінка, школа, час, щастя_ |
+| ц | ts | _центр_ |
+| й | y as in “boy” | _мій, йти_ |
+| ь | softens the consonant before it | _день, сіль_ |
+
+!! Unlike Russian, Ukrainian has no ы, э or ё, and its и and і are different letters: _син_ (son) has и, _сік_ (juice) has і.
+
+## Stress and the apostrophe {#stress}
+
+Stress is free and can fall on any syllable; learn it with each word. Unstressed о stays o: _молоко_ is mo-lo-KO, not ma-la-KO.
+
+The apostrophe (’) separates a hard consonant from я, ю, є, ї, so they keep their y sound: _м’ясо_ (myaso), _п’ять_, _сім’я_, _пам’ятати_, _об’їхати_. It is part of the spelling; in the exercises you can type it as ' or ’.
+
+> п’ять — five
+> м’ясо — meat
+> під’їзд — entrance (of a block of flats)
+
+## Euphony: в or у, з, із or зі {#euphony}
+
+Ukrainian avoids awkward clusters of consonants or vowels, so some short words change shape (милозвучність).
+
+| Word | Use | Example |
+| в | after a vowel and before a vowel or most consonants | _вона в Одесі, мама працює в банку_ |
+| у | between consonants, at the start before a consonant, and always before в, ф, льв, св, тв, хв | _брат у школі, у вівторок, у Львові_ |
+| з | the usual form | _з Одеси, З Києва …_ |
+| із | between two consonants | _приїхав із села_ |
+| зі | before з, с, ш, щ + consonant | _зі школи, зі мною_ |
+
+@for uk-prep:vu

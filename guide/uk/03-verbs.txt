@@ -1,0 +1,190 @@
+# Verbs {#verbs}
+
+## The present tense {#present}
+
+@for uk-verbs:pres
+
+Ukrainian verbs follow two patterns (дієвідміни). The ти-form tells you which one.
+
+| | I: читати | I: писати | II: говорити | II: любити |
+| я | читаю | пишу | говорю | люблю |
+| ти | читаєш | пишеш | говориш | любиш |
+| він, вона | читає | пише | говорить | любить |
+| ми | читаємо | пишемо | говоримо | любимо |
+| ви | читаєте | пишете | говорите | любите |
+| вони | читають | пишуть | говорять | люблять |
+
+- Verbs in -увати / -ювати swap it for -у- / -ю-: _працювати → працюю, малювати → малюю_.
+- In the II conjugation the я-form changes the consonant: б, п, в, м, ф add л (_люблю, сплю_); д → дж, т → ч, с → ш, з → ж (_ходжу, плачу, прошу, вожу_). The other forms keep the stem: _ходиш, ходять_.
+- хотіти and могти are first conjugation: _хочу, хочеш; можу, можеш_.
+
+### дати, їсти, -вісти
+
+| | дати | їсти | відповісти |
+| я | дам | їм | відповім |
+| ти | даси | їси | відповіси |
+| він, вона | дасть | їсть | відповість |
+| ми | дамо | їмо | відповімо |
+| ви | дасте | їсте | відповісте |
+| вони | дадуть | їдять | відповідять |
+
+## The past tense {#past}
+
+@for uk-verbs:past
+
+The past tense shows gender and number, not person: drop -ти and add -в, -ла, -ло, -ли. я and ти take the gender of the person.
+
+| він | вона | воно | вони, ми, ви |
+| читав | читала | читало | читали |
+| ніс | несла | несло | несли |
+| міг | могла | могло | могли |
+| ішов / йшов | ішла / йшла | ішло / йшло | ішли / йшли |
+
+> Олено, ти вже обідала? — Olena, have you had lunch?
+> Він не міг прийти. — He couldn’t come.
+
+## The future {#future}
+
+@for uk-verbs:fut
+
+Imperfective verbs have two equal future forms; perfective verbs use their present-tense forms with a future meaning.
+
+| Imperfective | | Perfective |
+| буду читати | читатиму | прочитаю |
+| будеш читати | читатимеш | прочитаєш |
+| буде читати | читатиме | прочитає |
+| будемо читати | читатимемо | прочитаємо |
+| будете читати | читатимете | прочитаєте |
+| будуть читати | читатимуть | прочитають |
+
+!! Never буду + a perfective verb: _я зроблю_, not *буду зробити.
+
+## Verbs with -ся {#reflexive}
+
+@for uk-verbs:refl
+
+-ся is added after the ending (often -сь after a vowel in speech): _вчуся, вчишся, вчиться, вчимося, вчитеся, вчаться_. A verb with -ся has no direct object: _я вчуся_, but _я вчу слова_; _магазин відкривається_, but _я відкриваю магазин_.
+
+## The imperative {#imperative}
+
+@for uk-verbs:imp
+
+The imperative is built from the вони-form of the present.
+
+| вони | ти | ми (let’s) | ви |
+| читають | читай | читаймо | читайте |
+| пишуть | пиши | пишімо | пишіть |
+| сідають | сідай | сідаймо | сідайте |
+| сядуть | сядь | сядьмо | сядьте |
+| дадуть | дай | даймо | дайте |
+
+# Aspect {#aspect}
+
+## Imperfective or perfective? {#aspect-basics}
+
+@for uk-aspect:past, uk-aspect:fut
+
+Most verbs come in pairs: an imperfective verb for the action itself and a perfective one for its completed result. Perfectives are often made with a prefix (_писати → написати_) or a different suffix (_купувати → купити_).
+
+| Imperfective | Perfective |
+| a process, its length: _читав цілий вечір_ | one result: _прочитав книжку_ |
+| a habit, repetition: _щоранку варив каву_ | a chain of events: _прийшов, роздягнувся і сів_ |
+| two actions at once: _поки ми вечеряли …_ | |
+| did it ever happen?: _Ти колись читав «Кобзар»?_ | |
+| future: _буду читати_ | future: _прочитаю_ |
+
+> Учора Марія читала цілий вечір. — Yesterday Mariia was reading all evening.
+> Андрій нарешті прочитав книжку. — Andrii finally finished the book.
+
+## Aspect after other verbs {#aspect-infinitive}
+
+@for uk-aspect:inf
+
+| Verb | Aspect | Example |
+| почати, закінчити, перестати, продовжувати | imperfective | _почали співати_ |
+| любити, вміти, вчитися | imperfective | _люблю читати_ |
+| треба, можна, хочу (one action) | perfective | _треба купити квитки_ |
+| не треба, не варто, не можна (not allowed) | imperfective | _не треба відчиняти вікно_ |
+| встигнути, забути, вдатися | perfective | _не встиг сісти на поїзд_ |
+
+## Aspect in the imperative {#aspect-imperative}
+
+@for uk-aspect:imp
+
+| Use | Aspect | Example |
+| invitation | imperfective | _Заходьте! Сідайте! Пригощайтеся!_ |
+| one concrete request | perfective | _Зачиніть вікно._ |
+| don’t do it | не + imperfective | _Не відчиняй вікно!_ |
+| watch out | не + perfective | _Не впади! Не забудь ключі!_ |
+
+# Verbs of motion {#motion}
+
+## іти or ходити, їхати or їздити {#motion-pairs}
+
+@for uk-motion:walk, uk-motion:ride, uk-motion:other, uk-motion:carry
+
+Each verb of motion has two imperfective forms: one for a single trip in one direction (односпрямований), one for everything else (різноспрямований).
+
+| One way, now | Habits, round trips, ability | Meaning |
+| іти (іду) | ходити (ходжу) | go on foot |
+| їхати (їду) | їздити (їжджу) | go by transport |
+| летіти (лечу) | літати (літаю) | fly |
+| бігти (біжу) | бігати (бігаю) | run |
+| пливти (пливу) | плавати (плаваю) | swim, sail |
+| нести (несу) | носити (ношу) | carry |
+| вести (веду) | водити (воджу) | lead, take |
+| везти (везу) | возити (вожу) | transport |
+
+> Зараз я йду на роботу. — I’m walking to work right now.
+> Щодня я ходжу на роботу пішки. — Every day I walk to work.
+> Учора ми ходили в театр. — Yesterday we went to the theatre (and came back).
+
+## Prefixes {#motion-prefixes}
+
+@for uk-motion:pref
+
+A prefix gives the direction and makes a perfective / imperfective pair: _прийти / приходити, приїхати / приїжджати_. After a prefix іти becomes -йти (_прийти, вийти, зайти, увійти_), but _піти_.
+
+| Prefix | Meaning | Example |
+| при- | arrive | _прийти, приїхати, принести_ |
+| ви- | out | _вийти з кімнати, винести сміття_ |
+| у- / в- | in | _увійти в кімнату_ |
+| за- | drop in | _зайти в аптеку_ |
+| пере- | across, move | _перейти вулицю, переїхати_ |
+| про- | past, through | _пройти повз музей, проїхати зупинку_ |
+| об- | around | _обійти озеро_ |
+| до- | as far as | _дійти до вокзалу_ |
+| під- | up to | _підійти до вчителя_ |
+| від- | away from | _відійти від дверей_ |
+| по- | set off | _піти додому, поїхати в Київ_ |
+
+# Conditional, participles and the passive {#advanced-verbs}
+
+## The conditional {#conditional}
+
+@for uk-adv:cond
+
+The conditional is the past tense + б (after a vowel) or би (after a consonant). Use it for wishes, polite requests, and unreal conditions with якби. For real conditions use якщо + the future.
+
+> Якби я мав час, я б тобі допоміг. — If I had time, I’d help you.
+> Я б хотів чаю. — I’d like some tea.
+> Якщо ти прийдеш, ми повечеряємо разом. — If you come, we’ll have dinner together.
+
+## Дієприслівники {#participles}
+
+@for uk-adv:part
+
+| Form | Made from | Meaning | Example |
+| -учи, -ючи, -ачи, -ячи | вони-form (imperfective) | while doing | _ідучи, готуючи, сидячи_ |
+| -вши, -ши | past tense (perfective) | having done | _прочитавши, склавши, повернувшись_ |
+
+The дієприслівник must have the same subject as the main verb: _Прочитавши книжку, я заснув_, not *Прочитавши книжку, мені захотілося спати.
+
+## -но, -то and the passive {#passive}
+
+@for uk-adv:pass
+
+| Form | Use | Example |
+| -но, -то + accusative | it has been done (no agent) | _Роботу зроблено. Цю церкву збудовано._ |
+| participle -ний, -тий | it is done, agreeing with the subject | _Робота зроблена. Ця церква збудована._ |
+| -ся | it is being done (a process) | _У місті будується нова лінія метро._ |

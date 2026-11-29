@@ -1,0 +1,375 @@
+# Ukrainian core deck. term|category|meaning|example|example in English|level|theme|extra
+# extra (separated by ;):
+#   nouns:      g=m/f/n/pl; f=genitive singular,nominative plural,genitive plural (— when there is none)
+#   verbs:      pres=я-form,ти-form (the rest follows from the conjugation); pres6=all six when irregular;
+#               past=він-form,вона-form when not regular; asp=pf for perfective verbs (default imperfective); pair=the other aspect
+#   adjectives: nothing for -ий / -ій
+#   tools/build_uk_deck.py turns this into the deck and the forms table.
+людина|noun|person|Він дуже добра людина.|He’s a very kind person.|A1|people|g=f; f=людини,люди,людей
+чоловік|noun|man; husband|Цей чоловік — мій сусід.|That man is my neighbour.|A1|people|g=m; f=чоловіка,чоловіки,чоловіків
+жінка|noun|woman; wife|Жінка в червоному пальті — моя вчителька.|The woman in the red coat is my teacher.|A1|people|g=f; f=жінки,жінки,жінок
+хлопець|noun|boy; boyfriend|Хлопець грає у футбол.|The boy is playing football.|A1|people|g=m; f=хлопця,хлопці,хлопців
+дівчина|noun|girl; girlfriend|Ця дівчина говорить трьома мовами.|This girl speaks three languages.|A1|people|g=f; f=дівчини,дівчата,дівчат
+дитина|noun|child|Дитина вже спить.|The child is already asleep.|A1|people|g=f; f=дитини,діти,дітей
+друг|noun|friend (male)|Мій друг живе в Одесі.|My friend lives in Odesa.|A1|people|g=m; f=друга,друзі,друзів
+подруга|noun|friend (female)|Я йду в кіно з подругою.|I’m going to the cinema with a friend.|A1|people|g=f; f=подруги,подруги,подруг
+сусід|noun|neighbour|Наші сусіди дуже привітні.|Our neighbours are very friendly.|A2|people|g=m; f=сусіда,сусіди,сусідів
+пан|noun|Mr; sir|Пане Петре, ви вільні?|Mr Petro, are you free?|A1|people|g=m; f=пана,пани,панів
+пані|noun|Mrs, Ms; madam|Добрий день, пані Олено!|Good afternoon, Mrs Olena!|A1|people|g=f; f=пані,пані,пань
+родина|noun|family|У мене велика родина.|I have a big family.|A1|family|g=f; f=родини,родини,родин
+сім’я|noun|family|Наша сім’я живе в Полтаві.|Our family lives in Poltava.|A1|family|g=f; f=сім’ї,сім’ї,сімей
+мама|noun|mum|Моя мама — лікарка.|My mum is a doctor.|A1|family|g=f; f=мами,мами,мам
+тато|noun|dad|Тато працює в банку.|Dad works in a bank.|A1|family|g=m; f=тата,тати,татів
+батько|noun|father|Його батько — інженер.|His father is an engineer.|A1|family|g=m; f=батька,батьки,батьків
+брат|noun|brother|У мене два брати.|I have two brothers.|A1|family|g=m; f=брата,брати,братів
+сестра|noun|sister|Моя сестра навчається у Львові.|My sister studies in Lviv.|A1|family|g=f; f=сестри,сестри,сестер
+син|noun|son|Їхній син ходить до школи.|Their son goes to school.|A1|family|g=m; f=сина,сини,синів
+донька|noun|daughter|Нашій доньці шість років.|Our daughter is six.|A1|family|g=f; f=доньки,доньки,доньок
+бабуся|noun|grandmother, granny|Бабуся пече смачні пиріжки.|Granny bakes tasty pies.|A1|family|g=f; f=бабусі,бабусі,бабусь
+дідусь|noun|grandfather, grandad|Дідусеві вісімдесят років.|Grandad is eighty.|A1|family|g=m; f=дідуся,дідусі,дідусів
+батьки|noun|parents|Мої батьки зараз у відпустці.|My parents are on holiday now.|A1|family|g=pl; f=—,батьки,батьків
+дружина|noun|wife|Його дружина з Харкова.|His wife is from Kharkiv.|A1|family|g=f; f=дружини,дружини,дружин
+дядько|noun|uncle|Мій дядько живе в Канаді.|My uncle lives in Canada.|A2|family|g=m; f=дядька,дядьки,дядьків
+тітка|noun|aunt|Тітка завжди привозить подарунки.|My aunt always brings presents.|A2|family|g=f; f=тітки,тітки,тіток
+онук|noun|grandson|У бабусі п’ятеро онуків.|Granny has five grandchildren.|B1|family|g=m; f=онука,онуки,онуків
+голова|noun|head|У мене болить голова.|I have a headache.|A1|body|g=f; f=голови,голови,голів
+рука|noun|hand; arm|Помий руки перед обідом.|Wash your hands before lunch.|A1|body|g=f; f=руки,руки,рук
+нога|noun|leg; foot|Я зламав ногу на лижах.|I broke my leg skiing.|A1|body|g=f; f=ноги,ноги,ніг
+око|noun|eye|У неї гарні зелені очі.|She has beautiful green eyes.|A1|body|g=n; f=ока,очі,очей
+горло|noun|throat|У мене болить горло.|I have a sore throat.|A2|body|g=n; f=горла,горла,горл
+зуб|noun|tooth|Мені треба до стоматолога, болить зуб.|I need the dentist, my tooth hurts.|A2|body|g=m; f=зуба,зуби,зубів
+серце|noun|heart|У нього добре серце.|He has a kind heart.|A2|body|g=n; f=серця,серця,сердець
+здоров’я|noun|health|Бережіть своє здоров’я!|Look after your health!|A2|body|g=n; f=здоров’я,—,—
+лікар|noun|doctor|Лікар приймає з дев’ятої.|The doctor sees patients from nine.|A1|body|g=m; f=лікаря,лікарі,лікарів
+лікарня|noun|hospital|Бабуся зараз у лікарні.|Granny is in hospital now.|A2|body|g=f; f=лікарні,лікарні,лікарень
+аптека|noun|chemist’s, pharmacy|Аптека за рогом.|The chemist’s is round the corner.|A1|body|g=f; f=аптеки,аптеки,аптек
+ліки|noun|medicine|Не забудь випити ліки.|Don’t forget to take your medicine.|A2|body|g=pl; f=—,ліки,ліків
+температура|noun|temperature|У дитини висока температура.|The child has a high temperature.|A2|body|g=f; f=температури,температури,температур
+застуда|noun|cold (illness)|Це просто застуда, нічого страшного.|It’s just a cold, nothing serious.|A2|body|g=f; f=застуди,застуди,застуд
+дім|noun|house; home|Наш дім стоїть біля річки.|Our house stands by the river.|A1|home|g=m; f=дому,доми,домів
+будинок|noun|building, house|Ми живемо в новому будинку.|We live in a new building.|A1|home|g=m; f=будинку,будинки,будинків
+квартира|noun|flat|Квартира має три кімнати.|The flat has three rooms.|A1|home|g=f; f=квартири,квартири,квартир
+кімната|noun|room|Моя кімната невелика, але світла.|My room is small but bright.|A1|home|g=f; f=кімнати,кімнати,кімнат
+кухня|noun|kitchen|Ми снідаємо на кухні.|We have breakfast in the kitchen.|A1|home|g=f; f=кухні,кухні,кухонь
+вікно|noun|window|Відчини, будь ласка, вікно.|Please open the window.|A1|home|g=n; f=вікна,вікна,вікон
+двері|noun|door|Зачини двері, будь ласка.|Close the door, please.|A1|home|g=pl; f=—,двері,дверей
+стіл|noun|table|Книжка лежить на столі.|The book is on the table.|A1|home|g=m; f=стола,столи,столів
+стілець|noun|chair|Сідай на цей стілець.|Sit on this chair.|A1|home|g=m; f=стільця,стільці,стільців
+ліжко|noun|bed|Діти вже в ліжку.|The children are already in bed.|A1|home|g=n; f=ліжка,ліжка,ліжок
+ключ|noun|key|Я не можу знайти ключі.|I can’t find my keys.|A1|home|g=m; f=ключа,ключі,ключів
+поверх|noun|floor, storey|Ми живемо на п’ятому поверсі.|We live on the fifth floor.|A2|home|g=m; f=поверху,поверхи,поверхів
+балкон|noun|balcony|Улітку ми снідаємо на балконі.|In summer we have breakfast on the balcony.|A2|home|g=m; f=балкона,балкони,балконів
+холодильник|noun|fridge|Молоко в холодильнику.|The milk is in the fridge.|A2|home|g=m; f=холодильника,холодильники,холодильників
+телефон|noun|phone|Мій телефон розрядився.|My phone’s battery is dead.|A1|home|g=m; f=телефону,телефони,телефонів
+їжа|noun|food|Українська їжа дуже смачна.|Ukrainian food is very tasty.|A1|food|g=f; f=їжі,—,—
+хліб|noun|bread|Купи, будь ласка, хліба.|Buy some bread, please.|A1|food|g=m; f=хліба,хліби,хлібів
+вода|noun|water|Дайте, будь ласка, пляшку води.|A bottle of water, please.|A1|food|g=f; f=води,води,вод
+кава|noun|coffee|Я п’ю каву без цукру.|I drink coffee without sugar.|A1|food|g=f; f=кави,—,—
+чай|noun|tea|Хочеш чаю?|Would you like some tea?|A1|food|g=m; f=чаю,чаї,чаїв
+молоко|noun|milk|Діти п’ють молоко.|The children are drinking milk.|A1|food|g=n; f=молока,—,—
+м’ясо|noun|meat|Я не їм м’яса.|I don’t eat meat.|A1|food|g=n; f=м’яса,—,—
+риба|noun|fish|На вечерю в нас риба.|We’re having fish for dinner.|A1|food|g=f; f=риби,риби,риб
+яблуко|noun|apple|Я купила кілограм яблук.|I bought a kilo of apples.|A1|food|g=n; f=яблука,яблука,яблук
+яйце|noun|egg|На сніданок я з’їв два яйця.|I ate two eggs for breakfast.|A1|food|g=n; f=яйця,яйця,яєць
+сир|noun|cheese; cottage cheese|Вареники із сиром — моя улюблена страва.|Varenyky with cottage cheese are my favourite dish.|A1|food|g=m; f=сиру,сири,сирів
+цукор|noun|sugar|Скільки цукру ти кладеш у чай?|How much sugar do you put in your tea?|A1|food|g=m; f=цукру,—,—
+сіль|noun|salt|Передай, будь ласка, сіль.|Pass the salt, please.|A2|food|g=f; f=солі,—,—
+борщ|noun|borshch|Бабуся варить найсмачніший борщ.|Granny makes the tastiest borshch.|A1|food|g=m; f=борщу,борщі,борщів
+вареники|noun|varenyky (dumplings)|Ми ліпимо вареники з картоплею.|We’re making varenyky with potato.|A1|food|g=pl; f=—,вареники,вареників
+картопля|noun|potatoes|Картопля вже зварилася.|The potatoes are done.|A1|food|g=f; f=картоплі,—,—
+овочі|noun|vegetables|На ринку свіжі овочі.|There are fresh vegetables at the market.|A2|food|g=pl; f=—,овочі,овочів
+фрукти|noun|fruit|Я їм багато фруктів.|I eat a lot of fruit.|A2|food|g=pl; f=—,фрукти,фруктів
+сніданок|noun|breakfast|Сніданок о восьмій.|Breakfast is at eight.|A1|food|g=m; f=сніданку,сніданки,сніданків
+обід|noun|lunch|Після обіду ми підемо гуляти.|After lunch we’ll go for a walk.|A1|food|g=m; f=обіду,обіди,обідів
+вечеря|noun|dinner, supper|Вечеря на столі!|Dinner is on the table!|A1|food|g=f; f=вечері,вечері,вечер
+ресторан|noun|restaurant|Цей ресторан дуже популярний.|This restaurant is very popular.|A1|food|g=m; f=ресторану,ресторани,ресторанів
+кав’ярня|noun|café|Зустрінемося в кав’ярні на розі.|Let’s meet at the café on the corner.|A1|food|g=f; f=кав’ярні,кав’ярні,кав’ярень
+меню|noun|menu|Можна меню, будь ласка?|Could I have the menu, please?|A1|food|g=n; f=меню,меню,меню
+вино|noun|wine|Келих червоного вина, будь ласка.|A glass of red wine, please.|A2|food|g=n; f=вина,вина,вин
+пиво|noun|beer|Два пива, будь ласка.|Two beers, please.|A2|food|g=n; f=пива,—,—
+місто|noun|city, town|Київ — велике місто.|Kyiv is a big city.|A1|town|g=n; f=міста,міста,міст
+село|noun|village|Бабуся живе в селі.|Granny lives in a village.|A1|town|g=n; f=села,села,сіл
+вулиця|noun|street|Я живу на вулиці Шевченка.|I live on Shevchenko Street.|A1|town|g=f; f=вулиці,вулиці,вулиць
+площа|noun|square|На площі стоїть пам’ятник.|There’s a monument in the square.|A2|town|g=f; f=площі,площі,площ
+магазин|noun|shop|Магазин відчиняється о дев’ятій.|The shop opens at nine.|A1|town|g=m; f=магазину,магазини,магазинів
+ринок|noun|market|У суботу ми ходимо на ринок.|On Saturdays we go to the market.|A2|town|g=m; f=ринку,ринки,ринків
+банк|noun|bank|Банк зачинений у неділю.|The bank is closed on Sundays.|A1|town|g=m; f=банку,банки,банків
+пошта|noun|post office|Мені треба на пошту.|I need to go to the post office.|A1|town|g=f; f=пошти,пошти,пошт
+парк|noun|park|Діти граються в парку.|The children are playing in the park.|A1|town|g=m; f=парку,парки,парків
+церква|noun|church|Ця церква дуже стара.|This church is very old.|A2|town|g=f; f=церкви,церкви,церков
+музей|noun|museum|У неділю ми ходили в музей.|On Sunday we went to a museum.|A1|town|g=m; f=музею,музеї,музеїв
+театр|noun|theatre|Увечері ми йдемо в театр.|This evening we’re going to the theatre.|A1|town|g=m; f=театру,театри,театрів
+кіно|noun|cinema; film|Ходімо в кіно!|Let’s go to the cinema!|A1|culture|g=n; f=кіно,—,—
+міст|noun|bridge|Ми перейшли міст пішки.|We crossed the bridge on foot.|A2|town|g=m; f=мосту,мости,мостів
+центр|noun|centre|Готель у самому центрі міста.|The hotel is right in the city centre.|A1|town|g=m; f=центру,центри,центрів
+готель|noun|hotel|Ми зупинилися в невеликому готелі.|We stayed in a small hotel.|A1|travel|g=m; f=готелю,готелі,готелів
+школа|noun|school|Діти йдуть до школи.|The children are going to school.|A1|school|g=f; f=школи,школи,шкіл
+університет|noun|university|Він навчається в університеті.|He studies at university.|A1|school|g=m; f=університету,університети,університетів
+бібліотека|noun|library|Я працюю в бібліотеці.|I work in a library.|A1|school|g=f; f=бібліотеки,бібліотеки,бібліотек
+автобус|noun|bus|Автобус приїхав вчасно.|The bus arrived on time.|A1|travel|g=m; f=автобуса,автобуси,автобусів
+поїзд|noun|train|Поїзд до Львова відходить о дев’ятій.|The train to Lviv leaves at nine.|A1|travel|g=m; f=поїзда,поїзди,поїздів
+метро|noun|metro, underground|Я їжджу на роботу метро.|I take the metro to work.|A1|travel|g=n; f=метро,—,—
+машина|noun|car|У нас нова машина.|We have a new car.|A1|travel|g=f; f=машини,машини,машин
+таксі|noun|taxi|Викличте, будь ласка, таксі.|Please call a taxi.|A1|travel|g=n; f=таксі,таксі,таксі
+літак|noun|plane|Літак прилетів із запізненням.|The plane landed late.|A1|travel|g=m; f=літака,літаки,літаків
+велосипед|noun|bicycle|Я їжджу на роботу велосипедом.|I cycle to work.|A2|travel|g=m; f=велосипеда,велосипеди,велосипедів
+вокзал|noun|railway station|Зустрінемося на вокзалі.|Let’s meet at the station.|A1|travel|g=m; f=вокзалу,вокзали,вокзалів
+зупинка|noun|stop|Наша зупинка наступна.|Ours is the next stop.|A1|travel|g=f; f=зупинки,зупинки,зупинок
+квиток|noun|ticket|Я купив два квитки на концерт.|I bought two tickets for the concert.|A1|travel|g=m; f=квитка,квитки,квитків
+аеропорт|noun|airport|Як доїхати до аеропорту?|How do I get to the airport?|A2|travel|g=m; f=аеропорту,аеропорти,аеропортів
+дорога|noun|road; way|Дорога до моря займає дві години.|The drive to the sea takes two hours.|A2|travel|g=f; f=дороги,дороги,доріг
+країна|noun|country|Україна — велика країна.|Ukraine is a big country.|A1|travel|g=f; f=країни,країни,країн
+подорож|noun|journey, trip|Розкажи про свою подорож.|Tell me about your trip.|A2|travel|g=f; f=подорожі,подорожі,подорожей
+валіза|noun|suitcase|Моя валіза дуже важка.|My suitcase is very heavy.|A2|travel|g=f; f=валізи,валізи,валіз
+паспорт|noun|passport|Покажіть, будь ласка, паспорт.|Please show your passport.|A2|travel|g=m; f=паспорта,паспорти,паспортів
+день|noun|day|Гарного дня!|Have a nice day!|A1|time|g=m; f=дня,дні,днів
+тиждень|noun|week|Я буду там тиждень.|I’ll be there for a week.|A1|time|g=m; f=тижня,тижні,тижнів
+місяць|noun|month; moon|Через місяць у нас відпустка.|We’re off on holiday in a month.|A1|time|g=m; f=місяця,місяці,місяців
+рік|noun|year|Мені двадцять один рік.|I’m twenty-one.|A1|time|g=m; f=року,роки,років
+година|noun|hour; o’clock|Котра година?|What time is it?|A1|time|g=f; f=години,години,годин
+хвилина|noun|minute|Зачекай хвилинку!|Wait a minute!|A1|time|g=f; f=хвилини,хвилини,хвилин
+ранок|noun|morning|Доброго ранку!|Good morning!|A1|time|g=m; f=ранку,ранки,ранків
+вечір|noun|evening|Добрий вечір!|Good evening!|A1|time|g=m; f=вечора,вечори,вечорів
+ніч|noun|night|На добраніч!|Good night!|A1|time|g=f; f=ночі,ночі,ночей
+час|noun|time|У мене немає часу.|I don’t have time.|A1|time|g=m; f=часу,часи,часів
+понеділок|noun|Monday|У понеділок у мене англійська.|I have English on Monday.|A1|time|g=m; f=понеділка,понеділки,понеділків
+субота|noun|Saturday|У суботу ми їдемо на дачу.|On Saturday we’re going to the dacha.|A1|time|g=f; f=суботи,суботи,субот
+неділя|noun|Sunday|У неділю магазини працюють до восьмої.|On Sundays the shops are open until eight.|A1|time|g=f; f=неділі,неділі,неділь
+зима|noun|winter|Цієї зими було багато снігу.|There was a lot of snow this winter.|A1|time|g=f; f=зими,зими,зим
+літо|noun|summer|Літо — моя улюблена пора року.|Summer is my favourite season.|A1|time|g=n; f=літа,літа,літ
+весна|noun|spring|Навесні все цвіте.|In spring everything is in bloom.|A1|time|g=f; f=весни,весни,весен
+осінь|noun|autumn|Восени в Карпатах дуже гарно.|The Carpathians are very beautiful in autumn.|A1|time|g=f; f=осені,осені,осеней
+свято|noun|holiday, celebration|Різдво — моє улюблене свято.|Christmas is my favourite holiday.|A2|time|g=n; f=свята,свята,свят
+погода|noun|weather|Яка сьогодні погода?|What’s the weather like today?|A1|nature|g=f; f=погоди,—,—
+сонце|noun|sun|Сьогодні світить сонце.|The sun is shining today.|A1|nature|g=n; f=сонця,—,—
+дощ|noun|rain|Візьми парасольку, йде дощ.|Take an umbrella, it’s raining.|A1|nature|g=m; f=дощу,дощі,дощів
+сніг|noun|snow|Діти граються в снігу.|The children are playing in the snow.|A1|nature|g=m; f=снігу,сніги,снігів
+вітер|noun|wind|Сьогодні сильний вітер.|There’s a strong wind today.|A2|nature|g=m; f=вітру,вітри,вітрів
+море|noun|sea|Улітку ми їдемо на море.|In summer we go to the seaside.|A1|nature|g=n; f=моря,моря,морів
+річка|noun|river|Дніпро — найдовша річка в Україні.|The Dnipro is the longest river in Ukraine.|A1|nature|g=f; f=річки,річки,річок
+гора|noun|mountain|Ми піднялися на гору.|We climbed the mountain.|A1|nature|g=f; f=гори,гори,гір
+ліс|noun|forest|Ми гуляли в лісі.|We walked in the forest.|A1|nature|g=m; f=лісу,ліси,лісів
+дерево|noun|tree|Біля будинку росте старе дерево.|An old tree grows by the house.|A1|nature|g=n; f=дерева,дерева,дерев
+квітка|noun|flower|Я подарувала мамі квіти.|I gave Mum some flowers.|A1|nature|g=f; f=квітки,квіти,квітів
+собака|noun|dog|Наш собака дуже розумний.|Our dog is very clever.|A1|nature|g=m; f=собаки,собаки,собак
+кіт|noun|cat|Кіт спить на дивані.|The cat is sleeping on the sofa.|A1|nature|g=m; f=кота,коти,котів
+птах|noun|bird|Восени птахи летять на південь.|In autumn birds fly south.|A2|nature|g=m; f=птаха,птахи,птахів
+робота|noun|work, job|Я шукаю нову роботу.|I’m looking for a new job.|A1|work|g=f; f=роботи,роботи,робіт
+офіс|noun|office|Офіс на третьому поверсі.|The office is on the third floor.|A1|work|g=m; f=офісу,офіси,офісів
+відпустка|noun|holiday (from work)|Коли в тебе відпустка?|When is your holiday?|A2|work|g=f; f=відпустки,відпустки,відпусток
+лист|noun|letter|Я отримав листа від бабусі.|I got a letter from Granny.|A2|work|g=m; f=листа,листи,листів
+досвід|noun|experience|У нього великий досвід роботи.|He has a lot of work experience.|B1|work|g=m; f=досвіду,—,—
+можливість|noun|opportunity|Це чудова можливість!|It’s a great opportunity!|B1|work|g=f; f=можливості,можливості,можливостей
+рішення|noun|decision; solution|Це було важке рішення.|It was a difficult decision.|B1|work|g=n; f=рішення,рішення,рішень
+вчитель|noun|teacher (male)|Наш учитель дуже терплячий.|Our teacher is very patient.|A1|school|g=m; f=вчителя,вчителі,вчителів
+студент|noun|student (male)|Він студент другого курсу.|He’s a second-year student.|A1|school|g=m; f=студента,студенти,студентів
+урок|noun|lesson|Урок починається о восьмій.|The lesson starts at eight.|A1|school|g=m; f=уроку,уроки,уроків
+мова|noun|language|Українська мова дуже мелодійна.|Ukrainian is a very melodious language.|A1|school|g=f; f=мови,мови,мов
+слово|noun|word|Я вивчаю нові слова щодня.|I learn new words every day.|A1|school|g=n; f=слова,слова,слів
+книжка|noun|book|Ця книжка дуже цікава.|This book is very interesting.|A1|school|g=f; f=книжки,книжки,книжок
+питання|noun|question|У мене є питання.|I have a question.|A1|school|g=n; f=питання,питання,питань
+відповідь|noun|answer|Я не знаю відповіді.|I don’t know the answer.|A1|school|g=f; f=відповіді,відповіді,відповідей
+іспит|noun|exam|Завтра в мене іспит.|I have an exam tomorrow.|A2|school|g=m; f=іспиту,іспити,іспитів
+гроші|noun|money|У мене немає грошей.|I have no money.|A1|money|g=pl; f=—,гроші,грошей
+гривня|noun|hryvnia|Кава коштує п’ятдесят гривень.|Coffee costs fifty hryvnias.|A1|money|g=f; f=гривні,гривні,гривень
+ціна|noun|price|Ціни в цьому магазині високі.|Prices in this shop are high.|A2|money|g=f; f=ціни,ціни,цін
+подарунок|noun|present, gift|Це подарунок для тебе.|This is a present for you.|A1|money|g=m; f=подарунка,подарунки,подарунків
+пісня|noun|song|Мені подобається ця пісня.|I like this song.|A1|culture|g=f; f=пісні,пісні,пісень
+фільм|noun|film|Учора ми дивилися новий фільм.|Yesterday we watched a new film.|A1|culture|g=m; f=фільму,фільми,фільмів
+музика|noun|music|Я цікавлюся музикою.|I’m interested in music.|A1|culture|g=f; f=музики,—,—
+спорт|noun|sport|Мій брат займається спортом.|My brother does sport.|A1|culture|g=m; f=спорту,—,—
+новина|noun|piece of news|У мене гарна новина!|I have some good news!|A2|culture|g=f; f=новини,новини,новин
+життя|noun|life|Таке життя!|That’s life!|A2|feelings|g=n; f=життя,—,—
+любов|noun|love|Любов не можна купити.|Love can’t be bought.|A2|feelings|g=f; f=любові,—,—
+думка|noun|thought; opinion|На мою думку, це хороша ідея.|In my opinion, it’s a good idea.|B1|ideas|g=f; f=думки,думки,думок
+допомога|noun|help|Дякую за допомогу!|Thanks for your help!|A2|basic|g=f; f=допомоги,—,—
+війна|noun|war|Війна змінила життя мільйонів людей.|The war changed the lives of millions of people.|B1|society|g=f; f=війни,війни,воєн
+мир|noun|peace|Усі мріють про мир.|Everyone dreams of peace.|B1|society|g=m; f=миру,—,—
+свобода|noun|freedom|Свобода — найвища цінність.|Freedom is the highest value.|B1|society|g=f; f=свободи,—,—
+влада|noun|authorities; power|Міська влада обіцяє збудувати новий міст.|The city authorities promise to build a new bridge.|B2|society|g=f; f=влади,—,—
+громада|noun|community|Наша громада допомагає переселенцям.|Our community helps displaced people.|B2|society|g=f; f=громади,громади,громад
+довіра|noun|trust|Довіру легко втратити.|Trust is easy to lose.|B2|society|g=f; f=довіри,—,—
+спадщина|noun|heritage|Борщ — частина нашої культурної спадщини.|Borshch is part of our cultural heritage.|C1|society|g=f; f=спадщини,—,—
+бути|verb|to be|Я буду вдома о шостій.|I’ll be at home at six.|A1|basic|pres6=є,є,є,є,є,є
+мати|verb|to have|Я маю два квитки.|I have two tickets.|A1|basic|
+читати|verb|to read|Я читаю цікаву книжку.|I’m reading an interesting book.|A1|basic|pair=прочитати
+писати|verb|to write|Він пише листа мамі.|He’s writing a letter to his mum.|A1|basic|pres=пишу,пишеш; pair=написати
+говорити|verb|to speak, talk|Ви говорите українською?|Do you speak Ukrainian?|A1|basic|pres=говорю,говориш; pair=сказати
+розмовляти|verb|to talk, converse|Ми довго розмовляли.|We talked for a long time.|A1|basic|
+знати|verb|to know|Я не знаю, де він.|I don’t know where he is.|A1|basic|
+розуміти|verb|to understand|Я не розумію.|I don’t understand.|A1|basic|pres=розумію,розумієш; pair=зрозуміти
+жити|verb|to live|Ми живемо в Києві.|We live in Kyiv.|A1|basic|pres=живу,живеш
+працювати|verb|to work|Мама працює в лікарні.|Mum works at a hospital.|A1|work|
+робити|verb|to do, make|Що ти робиш?|What are you doing?|A1|basic|pres=роблю,робиш; pair=зробити
+хотіти|verb|to want|Я хочу пити.|I’m thirsty.|A1|basic|pres=хочу,хочеш
+могти|verb|can, be able to|Я не можу прийти.|I can’t come.|A1|basic|pres=можу,можеш; past=міг,могла
+любити|verb|to love, like|Я люблю каву.|I love coffee.|A1|feelings|pres=люблю,любиш
+іти|verb|to go (on foot, one way)|Куди ти йдеш?|Where are you going?|A1|travel|pres=іду,ідеш; past=ішов,ішла; pair=піти
+ходити|verb|to go, walk (regularly)|Я щодня ходжу на роботу пішки.|I walk to work every day.|A1|travel|pres=ходжу,ходиш
+їхати|verb|to go (by transport, one way)|Ми їдемо до Львова.|We’re going to Lviv.|A1|travel|pres=їду,їдеш; pair=поїхати
+їздити|verb|to travel (regularly)|Я часто їжджу у відрядження.|I often go on business trips.|A2|travel|pres=їжджу,їздиш
+летіти|verb|to fly (one way)|Я лечу до Варшави.|I’m flying to Warsaw.|A2|travel|pres=лечу,летиш
+бігти|verb|to run (one way)|Я біжу на автобус!|I’m running for the bus!|A2|basic|pres=біжу,біжиш; past=біг,бігла
+нести|verb|to carry (one way)|Що ти несеш?|What are you carrying?|A2|basic|pres=несу,несеш; past=ніс,несла
+прийти|verb|to come, arrive (on foot)|Коли ти прийдеш?|When will you come?|A1|travel|pres=прийду,прийдеш; past=прийшов,прийшла; asp=pf; pair=приходити
+приїхати|verb|to arrive (by transport)|Гості приїхали вчора.|The guests arrived yesterday.|A1|travel|pres=приїду,приїдеш; asp=pf; pair=приїжджати
+піти|verb|to go, leave|Мені вже час піти.|It’s time for me to go.|A1|travel|pres=піду,підеш; past=пішов,пішла; asp=pf
+повертатися|verb|to come back, return|Я повертаюся додому о шостій.|I get home at six.|A2|travel|pair=повернутися
+бачити|verb|to see|Ти бачиш он той будинок?|Can you see that building over there?|A1|basic|pres=бачу,бачиш; pair=побачити
+дивитися|verb|to watch, look|Ми дивимося фільм.|We’re watching a film.|A1|culture|pres=дивлю,дивиш; pair=подивитися
+слухати|verb|to listen|Я слухаю музику.|I’m listening to music.|A1|culture|pair=послухати
+їсти|verb|to eat|Що ти їси?|What are you eating?|A1|food|pres6=їм,їси,їсть,їмо,їсте,їдять; past=їв,їла; pair=з’їсти
+пити|verb|to drink|Я п’ю чай.|I’m drinking tea.|A1|food|pres=п’ю,п’єш; pair=випити
+готувати|verb|to cook, prepare|Мама готує вечерю.|Mum is cooking dinner.|A1|food|pair=приготувати
+купувати|verb|to buy|Де ти купуєш овочі?|Where do you buy vegetables?|A1|money|pair=купити
+купити|verb|to buy (perfective)|Я куплю хліба.|I’ll buy some bread.|A1|money|pres=куплю,купиш; asp=pf; pair=купувати
+платити|verb|to pay|Я плачу карткою.|I pay by card.|A2|money|pres=плачу,платиш; pair=заплатити
+коштувати|verb|to cost|Скільки коштує квиток?|How much is the ticket?|A1|money|
+давати|verb|to give|Він завжди дає хороші поради.|He always gives good advice.|A2|basic|pres=даю,даєш; pair=дати
+дати|verb|to give (perfective)|Дай мені ручку, будь ласка.|Give me a pen, please.|A1|basic|pres6=дам,даси,дасть,дамо,дасте,дадуть; asp=pf; pair=давати
+брати|verb|to take|Я завжди беру з собою парасольку.|I always take an umbrella with me.|A2|basic|pres=беру,береш; pair=взяти
+взяти|verb|to take (perfective)|Візьми ключі!|Take the keys!|A1|basic|pres=візьму,візьмеш; asp=pf; pair=брати
+чекати|verb|to wait|Я чекаю на тебе.|I’m waiting for you.|A1|basic|pair=почекати
+шукати|verb|to look for|Я шукаю ключі.|I’m looking for my keys.|A1|basic|pair=знайти
+знайти|verb|to find (perfective)|Я знайшов твій телефон!|I’ve found your phone!|A2|basic|pres=знайду,знайдеш; past=знайшов,знайшла; asp=pf; pair=знаходити
+думати|verb|to think|Я думаю, що ти маєш рацію.|I think you’re right.|A1|ideas|pair=подумати
+вчити|verb|to learn; to teach|Я вчу нові слова.|I’m learning new words.|A1|school|pres=вчу,вчиш; pair=вивчити
+вчитися|verb|to study, learn|Я вчуся в університеті.|I study at university.|A1|school|pres=вчу,вчиш
+вивчати|verb|to study (a subject)|Я вивчаю українську мову.|I’m studying Ukrainian.|A1|school|pair=вивчити
+відповідати|verb|to answer|Він не відповідає на дзвінки.|He isn’t answering his calls.|A2|school|pair=відповісти
+питати|verb|to ask (a question)|Чому ти питаєш?|Why are you asking?|A1|basic|pair=запитати
+просити|verb|to ask for, request|Я прошу вас прийти раніше.|I’m asking you to come earlier.|A2|basic|pres=прошу,просиш; pair=попросити
+допомагати|verb|to help|Я допомагаю мамі на кухні.|I help Mum in the kitchen.|A1|basic|pair=допомогти
+допомогти|verb|to help (perfective)|Допоможи мені, будь ласка!|Help me, please!|A2|basic|pres=допоможу,допоможеш; past=допоміг,допомогла; asp=pf; pair=допомагати
+дзвонити|verb|to call, ring|Я дзвоню мамі щодня.|I call my mum every day.|A1|basic|pres=дзвоню,дзвониш; pair=подзвонити
+зустрічатися|verb|to meet (each other)|Ми зустрічаємося біля театру.|We meet by the theatre.|A2|people|pair=зустрітися
+подобатися|verb|to appeal to (мені подобається = I like)|Мені подобається ця пісня.|I like this song.|A1|feelings|
+сміятися|verb|to laugh|Чому ти смієшся?|Why are you laughing?|A2|feelings|pres=смію,смієш
+спати|verb|to sleep|Діти вже сплять.|The children are already asleep.|A1|basic|pres=сплю,спиш
+вставати|verb|to get up|Я встаю о сьомій.|I get up at seven.|A1|basic|pres=встаю,встаєш; pair=встати
+починати|verb|to begin, start|Ми починаємо о дев’ятій.|We start at nine.|A2|basic|pair=почати
+закінчувати|verb|to finish|Коли ти закінчуєш роботу?|When do you finish work?|A2|basic|pair=закінчити
+відкривати|verb|to open|Він відкриває вікно.|He opens the window.|A2|basic|pair=відкрити
+зачиняти|verb|to close, shut|Зачиняй двері!|Shut the door!|A2|home|pair=зачинити
+грати|verb|to play|Діти грають у футбол.|The children are playing football.|A1|culture|pres=граю,граєш
+гуляти|verb|to walk, stroll|Ми гуляємо в парку.|We’re walking in the park.|A1|culture|
+співати|verb|to sing|Вона гарно співає.|She sings beautifully.|A1|culture|pair=заспівати
+танцювати|verb|to dance|Ти вмієш танцювати?|Can you dance?|A2|culture|
+плавати|verb|to swim|Я плаваю в басейні.|I swim in the pool.|A2|culture|
+відпочивати|verb|to rest, be on holiday|Улітку ми відпочиваємо на морі.|In summer we holiday at the seaside.|A2|travel|pair=відпочити
+подорожувати|verb|to travel|Я люблю подорожувати.|I love travelling.|A2|travel|
+сидіти|verb|to sit|Він сидить біля вікна.|He’s sitting by the window.|A2|basic|pres=сиджу,сидиш
+стояти|verb|to stand|Машина стоїть перед будинком.|The car is parked in front of the house.|A2|basic|pres=стою,стоїш
+лежати|verb|to lie|Книжка лежить на столі.|The book is lying on the table.|A2|basic|pres=лежу,лежиш
+сідати|verb|to sit down|Сідайте, будь ласка.|Please sit down.|A2|basic|pair=сісти
+пам’ятати|verb|to remember|Я добре пам’ятаю той день.|I remember that day well.|A2|ideas|
+забувати|verb|to forget|Я завжди забуваю ключі.|I always forget my keys.|A2|basic|pair=забути
+забути|verb|to forget (perfective)|Не забудь паспорт!|Don’t forget your passport!|A2|basic|pres=забуду,забудеш; asp=pf; pair=забувати
+вміти|verb|to know how to, can|Я вмію плавати.|I can swim.|A2|basic|pres=вмію,вмієш
+мусити|verb|must, have to|Я мушу йти.|I have to go.|B1|basic|pres=мушу,мусиш
+кохати|verb|to love (romantically)|Я тебе кохаю.|I love you.|A2|feelings|
+хвилюватися|verb|to worry|Не хвилюйся, усе буде добре.|Don’t worry, everything will be fine.|B1|feelings|
+вирішувати|verb|to decide; to solve|Хто це вирішує?|Who decides that?|B1|work|pair=вирішити
+обговорювати|verb|to discuss|Ми обговорюємо план.|We’re discussing the plan.|B1|work|pair=обговорити
+пояснювати|verb|to explain|Учитель пояснює правило.|The teacher explains the rule.|B1|school|pair=пояснити
+пишатися|verb|to be proud of|Ми пишаємося нашим сином.|We’re proud of our son.|B2|feelings|
+сумувати|verb|to miss; to be sad|Я сумую за домом.|I miss home.|B1|feelings|
+дякувати|verb|to thank|Дякую вам за допомогу.|Thank you for your help.|A1|basic|
+вибачатися|verb|to apologise|Він довго вибачався перед нею.|He apologised to her for a long time.|B1|people|pair=вибачитися
+одружуватися|verb|to get married|Вони одружуються в червні.|They’re getting married in June.|B1|family|pair=одружитися
+опановувати|verb|to master|Він швидко опановує нові навички.|He quickly masters new skills.|C1|work|pair=опанувати
+впоратися|verb|to cope, manage (perfective)|Ми впоралися з цим завданням.|We managed this task.|B2|basic|pres=впораю,впораєш; asp=pf
+новий|adjective|new|У мене новий телефон.|I have a new phone.|A1|describe|
+старий|adjective|old|Це дуже старе місто.|This is a very old town.|A1|describe|
+великий|adjective|big|Київ — велике місто.|Kyiv is a big city.|A1|describe|
+маленький|adjective|small, little|У нас маленька квартира.|We have a small flat.|A1|describe|
+гарний|adjective|beautiful; good|Сьогодні гарна погода.|The weather is lovely today.|A1|describe|
+добрий|adjective|kind; good|Він дуже добра людина.|He’s a very kind person.|A1|describe|
+поганий|adjective|bad|У мене поганий настрій.|I’m in a bad mood.|A1|describe|
+цікавий|adjective|interesting|Це дуже цікава книжка.|This is a very interesting book.|A1|describe|
+смачний|adjective|tasty, delicious|Борщ дуже смачний.|The borshch is very tasty.|A1|food|
+дорогий|adjective|expensive; dear|Цей ресторан дуже дорогий.|This restaurant is very expensive.|A1|money|
+дешевий|adjective|cheap|Тут дешева кава.|The coffee is cheap here.|A1|money|
+теплий|adjective|warm|Сьогодні теплий день.|It’s a warm day today.|A1|nature|
+холодний|adjective|cold|Вода в морі ще холодна.|The sea is still cold.|A1|nature|
+гарячий|adjective|hot (to the touch)|Обережно, чай гарячий!|Careful, the tea is hot!|A1|food|
+молодий|adjective|young|Наш лікар дуже молодий.|Our doctor is very young.|A1|people|
+високий|adjective|tall, high|Мій брат дуже високий.|My brother is very tall.|A1|describe|
+низький|adjective|low; short|Тут низька стеля.|The ceiling is low here.|A2|describe|
+довгий|adjective|long|Це був довгий день.|It was a long day.|A1|describe|
+короткий|adjective|short|Напиши короткий лист.|Write a short letter.|A2|describe|
+легкий|adjective|easy; light|Це легке питання.|It’s an easy question.|A2|describe|
+важкий|adjective|heavy; difficult|Моя валіза дуже важка.|My suitcase is very heavy.|A2|describe|
+швидкий|adjective|fast|Це найшвидший поїзд.|This is the fastest train.|A2|describe|
+повільний|adjective|slow|Інтернет сьогодні дуже повільний.|The internet is very slow today.|A2|describe|
+щасливий|adjective|happy|Я дуже щаслива.|I’m very happy.|A2|feelings|
+сумний|adjective|sad|Чому ти такий сумний?|Why are you so sad?|A2|feelings|
+втомлений|adjective|tired|Я сьогодні дуже втомлений.|I’m very tired today.|A2|feelings|
+вільний|adjective|free|Цей столик вільний?|Is this table free?|A1|basic|
+зайнятий|adjective|busy|Вибач, я зараз зайнята.|Sorry, I’m busy right now.|A2|basic|
+близький|adjective|near; close|Він мій близький друг.|He’s a close friend of mine.|A2|people|
+далекий|adjective|far, distant|Це далека дорога.|It’s a long way.|A2|travel|
+синій|adjective|blue|Яке синє небо!|What a blue sky!|A1|colour|
+червоний|adjective|red|Я купила червону сукню.|I bought a red dress.|A1|colour|
+зелений|adjective|green|У неї зелені очі.|She has green eyes.|A1|colour|
+білий|adjective|white|Взимку все біле.|In winter everything is white.|A1|colour|
+чорний|adjective|black|Я п’ю чорну каву.|I drink black coffee.|A1|colour|
+жовтий|adjective|yellow|Прапор України синьо-жовтий.|The flag of Ukraine is blue and yellow.|A1|colour|
+український|adjective|Ukrainian|Я вивчаю українську мову.|I’m learning Ukrainian.|A1|culture|
+улюблений|adjective|favourite|Це моя улюблена пісня.|This is my favourite song.|A1|feelings|
+останній|adjective|last|Це останній автобус.|This is the last bus.|A2|time|
+справжній|adjective|real, genuine|Він справжній друг.|He’s a real friend.|B1|describe|
+важливий|adjective|important|Це дуже важливе питання.|This is a very important question.|A2|ideas|
+складний|adjective|difficult, complicated|Українська граматика не така вже й складна.|Ukrainian grammar isn’t all that difficult.|A2|ideas|
+простий|adjective|simple|Відповідь дуже проста.|The answer is very simple.|A2|ideas|
+сучасний|adjective|modern|Це сучасне місто.|It’s a modern city.|B1|describe|
+відомий|adjective|famous, well known|Це відомий письменник.|He’s a famous writer.|B1|culture|
+чистий|adjective|clean|У кімнаті чисто й тихо.|The room is clean and quiet.|A2|home|
+тихий|adjective|quiet|Ми живемо на тихій вулиці.|We live on a quiet street.|A2|town|
+дуже|adverb|very|Дуже дякую!|Thank you very much!|A1|basic|
+тут|adverb|here|Я живу тут.|I live here.|A1|basic|
+там|adverb|there|Що там?|What’s there?|A1|basic|
+зараз|adverb|now, right now|Я зараз зайнятий.|I’m busy right now.|A1|time|
+тепер|adverb|now (these days)|Тепер я живу в Києві.|Now I live in Kyiv.|A2|time|
+сьогодні|adverb|today|Сьогодні неділя.|Today is Sunday.|A1|time|
+завтра|adverb|tomorrow|До завтра!|See you tomorrow!|A1|time|
+вчора|adverb|yesterday|Учора йшов дощ.|It rained yesterday.|A1|time|
+завжди|adverb|always|Він завжди запізнюється.|He’s always late.|A1|time|
+ніколи|adverb|never|Я ніколи не був у Франції.|I’ve never been to France.|A1|time|
+часто|adverb|often|Ми часто ходимо в кіно.|We often go to the cinema.|A1|time|
+іноді|adverb|sometimes|Іноді я працюю вдома.|Sometimes I work from home.|A1|time|
+вже|adverb|already|Я вже поїв.|I’ve already eaten.|A1|time|
+ще|adverb|still; more|Він ще спить.|He’s still asleep.|A1|time|
+разом|adverb|together|Ходімо разом!|Let’s go together!|A1|basic|
+швидко|adverb|quickly|Іди швидше!|Walk faster!|A1|describe|
+повільно|adverb|slowly|Говоріть, будь ласка, повільно.|Please speak slowly.|A1|describe|
+добре|adverb|well; OK|Добре, домовилися.|OK, it’s a deal.|A1|basic|
+погано|adverb|badly|Мені погано.|I don’t feel well.|A1|basic|
+багато|adverb|a lot, many|У мене багато роботи.|I have a lot of work.|A1|basic|
+мало|adverb|little, few|У нас мало часу.|We have little time.|A1|basic|
+трохи|adverb|a little|Я трохи говорю українською.|I speak a little Ukrainian.|A1|basic|
+вдома|adverb|at home|Мама вдома?|Is Mum at home?|A1|home|
+додому|adverb|home (where to)|Я йду додому.|I’m going home.|A1|home|
+пішки|adverb|on foot|Я ходжу на роботу пішки.|I walk to work.|A1|travel|
+тому|adverb|so, that’s why; ago|Пішов дощ, тому ми залишилися вдома.|It started raining, so we stayed at home.|A2|ideas|
+бо|adverb|because|Я не прийду, бо захворів.|I won’t come because I’m ill.|A2|ideas|
+але|adverb|but|Я хочу, але не можу.|I want to, but I can’t.|A1|ideas|
+якщо|adverb|if|Якщо буде дощ, ми залишимося вдома.|If it rains, we’ll stay at home.|A2|ideas|
+мабуть|adverb|probably|Мабуть, він уже вдома.|He’s probably at home already.|B1|ideas|
+звичайно|adverb|of course|Звичайно, я допоможу!|Of course I’ll help!|A1|basic|
+на жаль|adverb|unfortunately|На жаль, я не можу прийти.|Unfortunately, I can’t come.|A2|basic|
+дякую|phrase|thank you|Дякую за допомогу!|Thanks for the help!|A1|basic|
+будь ласка|phrase|please; you’re welcome|Каву, будь ласка.|A coffee, please.|A1|basic|
+вибачте|phrase|excuse me; sorry|Вибачте, де тут вокзал?|Excuse me, where is the station?|A1|basic|
+привіт|phrase|hi|Привіт! Як справи?|Hi! How are you?|A1|basic|
+добрий день|phrase|good afternoon, hello|Добрий день! Чим можу допомогти?|Hello! How can I help?|A1|basic|
+до побачення|phrase|goodbye|До побачення, до завтра!|Goodbye, see you tomorrow!|A1|basic|
+як справи?|phrase|how are you?|Привіт, Олено! Як справи?|Hi Olena! How are you?|A1|basic|
+дуже приємно|phrase|nice to meet you|Мене звати Андрій. — Дуже приємно!|My name is Andrii. — Nice to meet you!|A1|basic|
+смачного|phrase|enjoy your meal|Смачного!|Enjoy your meal!|A1|food|
+на здоров’я|phrase|bless you; you’re welcome; cheers|Дякую за обід! — На здоров’я!|Thanks for lunch! — You’re welcome!|A2|food|
+будьмо|phrase|cheers (a toast)|Ну, будьмо!|Well, cheers!|A2|food|
+нічого страшного|phrase|never mind, no problem|Вибачте за запізнення. — Нічого страшного.|Sorry I’m late. — No problem.|A2|basic|
+усе гаразд|phrase|everything’s fine|Не хвилюйся, усе гаразд.|Don’t worry, everything’s fine.|A2|basic|
+з днем народження|phrase|happy birthday|З днем народження, мамо!|Happy birthday, Mum!|A1|culture|
+на все добре|phrase|all the best (goodbye)|Дякую, на все добре!|Thank you, all the best!|A2|basic|

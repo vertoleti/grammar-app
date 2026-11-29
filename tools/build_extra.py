@@ -77,7 +77,7 @@ ANALYSIS = '''<section class="mstrip" id="mstat"></section>
 <details class="xcard xfold"><summary><h2>Over time</h2></summary><div id="trend"></div></details>
 <details class="xcard xfold"><summary><h2>Words</h2></summary><div id="words"></div></details>
 <section class="xcard"><h2>Plan for this week</h2><div id="plan"></div><p class="abtns"><button class="btn" id="copy" type="button">Copy as text</button></p><p class="note">The text version lists your weak topics, mix-ups and examples. Paste it into a message to a teacher, or to Claude for a deeper look.</p><textarea id="copytext" hidden readonly rows="8" style="width:100%"></textarea></section>'''
-for lang, cat in (('ru', 'catalog'), ('de', 'catalog-de'), ('tr', 'catalog-tr'), ('vi', 'catalog-vi'), ('it', 'catalog-it'), ('fr', 'catalog-fr')):
+for lang, cat in (('ru', 'catalog'), ('de', 'catalog-de'), ('tr', 'catalog-tr'), ('vi', 'catalog-vi'), ('it', 'catalog-it'), ('fr', 'catalog-fr'), ('uk', 'catalog-uk')):
     path = ('' if lang == 'ru' else lang + '/') + 'analysis/index.html'
     built.append(shell(path, lang, 'Анализ', 'Mistakes', '!', '#b23a48', ANALYSIS,
       '<script src="{R}shared/levels.js"></script>\n<script src="{R}shared/%s.js"></script>\n<script src="{R}shared/guide-map.js"></script>\n<script src="{R}shared/errors.js"></script>\n<script src="{R}shared/coach.js"></script>\n<script src="{R}shared/analysis.js"></script>' % cat,
@@ -224,3 +224,15 @@ built.append(shell('fr/cloze/index.html', 'fr', 'Mots en contexte', 'Words in co
 built.append(shell('fr/writing/index.html', 'fr', 'Écriture', 'Writing', '✎', '#8d6e63', '<div id="main"></div>', WR_JS, sub='messages, emails and essays, A1 to C1', score=False))
 if __name__ == '__main__':
     for p in built[-8:]: print('built', p)
+
+# ---------- Ukrainian ----------
+built.append(shell('uk/review/index.html', 'uk', 'Тиждень', 'Weekly review', '↻', '#141414', REVIEW,
+  '<script src="{R}shared/levels.js"></script>\n<script src="{R}shared/catalog-uk.js"></script>\n<script src="{R}shared/coach.js"></script>\n<script src="{R}shared/review.js"></script>', score=False))
+built.append(shell('uk/reading/index.html', 'uk', 'Читання', 'Reading', '¶', '#00796b', '<div id="main"></div>', READ_JS, sub='graded texts and your own', score=False))
+built.append(shell('uk/phrases/index.html', 'uk', 'Розмовник', 'Phrasebook', '“', '#5c6bc0', '<div id="main"></div>', PB_JS, sub='situations: phrases, dialogues, drills', score=False))
+built.append(shell('uk/exam/index.html', 'uk', 'Іспит', 'Mock exam', '✓', '#37474f', '<div id="main"></div>', exam_js('uk'), sub='timed, by CEFR level', score=False))
+built.append(shell('uk/dictionary/index.html', 'uk', 'Словник', 'Dictionary', 'Aa', '#7b5ea7', '<div id="main"></div>', DICT_JS, sub='every word in the app, with your progress', score=False))
+built.append(shell('uk/cloze/index.html', 'uk', 'Слова в контексті', 'Words in context', '_', '#b04a8a', '<div id="main"></div>', CZ_JS, sub='choose the word that fits the sentence', score=False))
+built.append(shell('uk/writing/index.html', 'uk', 'Письмо', 'Writing', '✎', '#8d6e63', '<div id="main"></div>', WR_JS, sub='messages, emails and essays, A1 to C1', score=False))
+if __name__ == '__main__':
+    for p in built[-7:]: print('built', p)

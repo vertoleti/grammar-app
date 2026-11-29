@@ -1,0 +1,243 @@
+# Nouns and cases {#nouns}
+
+## Gender {#gender}
+
+Every noun is masculine, feminine or neuter, and you can usually tell from the ending.
+
+| Gender | Ending | Example |
+| masculine | a consonant, -й, -ь, some in -о | _стіл, музей, день, батько_ |
+| feminine | -а, -я, some in -ь | _книга, земля, осінь, ніч_ |
+| neuter | -о, -е, -я (often -ння, -ття) | _місто, море, питання, життя_ |
+
+!! Watch out: _собака_ (dog) is masculine (_мій собака_), _ніч, осінь, сіль, любов, подорож_ are feminine, and borrowed words like _кафе, метро, таксі, меню_ are neuter and never change.
+
+## The seven cases {#cases}
+
+Ukrainian has seven cases. The ending tells you what job the word does in the sentence.
+
+| Case | Question | Main uses |
+| Називний (nominative) | хто? що? | the subject: _Мама вдома._ |
+| Родовий (genitive) | кого? чого? | of, possession; after немає; after з, до, від, без, для, біля, після |
+| Давальний (dative) | кому? чому? | to whom; _мені подобається, треба, холодно_ |
+| Знахідний (accusative) | кого? що? | the direct object; в / на + where to |
+| Орудний (instrumental) | ким? чим? | with what, by what; з = with; працювати ким |
+| Місцевий (locative) | на кому? на чому? | only after у / в, на, при: where |
+| Кличний (vocative) | — | addressing someone: _Олено! Андрію!_ |
+
+### Singular endings
+
+| Case | m (стіл, брат) | f in -а (книга) | f in -я (земля) | n (місто, море) |
+| N | стіл, брат | книга | земля | місто, море |
+| G | стола, брата | книги | землі | міста, моря |
+| D | столу, братові | книзі | землі | місту, морю |
+| A | стіл, брата | книгу | землю | місто, море |
+| I | столом, братом | книгою | землею | містом, морем |
+| L | (на) столі, братові | (у) книзі | (на) землі | (у) місті, морі |
+| V | столе, брате | книго | земле | місто, море |
+
+!! Before -і, г, к, х change to з, ц, с: _книга → у книзі, рука → у руці, муха → на мусі._
+
+## The accusative {#accusative}
+
+@for uk-cases:acc
+
+The direct object. Feminine -а → -у, -я → -ю. Masculine and neuter things look like the nominative; masculine people and animals look like the genitive.
+
+> Я читаю книгу. — I’m reading a book.
+> Ти бачиш автобус? — Can you see the bus?
+> Ми запросили друга. — We invited a friend.
+> Покладіть книжку на стіл. — Put the book on the table.
+
+## The genitive {#genitive}
+
+@for uk-cases:gen
+
+“Of” and possession, absence (немає, не було), quantities, and after most short prepositions: з, до, від, без, для, біля, після, у (у мене).
+
+Masculine nouns take -а / -я for people and most concrete objects (_брата, стола, ножа_), but -у / -ю for most abstract things, substances, places and institutions (_часу, цукру, снігу, парку, магазину, університету_). This has to be learned word by word; dictionaries give it.
+
+> У мене немає часу. — I don’t have time.
+> Це машина мого брата. — It’s my brother’s car.
+> Я йду до лікаря. — I’m going to the doctor’s.
+> пляшка води — a bottle of water
+
+## The dative {#dative}
+
+@for uk-cases:dat
+
+To whom something is given, said or done; and the person in sentences with no subject: _мені подобається, татові треба, дитині холодно_. Masculine nouns have two endings, both correct: _братові = брату, другові = другу_.
+
+| Verbs with the dative | Example |
+| давати, дарувати | _подарувати мамі квіти_ |
+| казати, писати, дзвонити | _сказати Тарасові, зателефонувати лікареві_ |
+| допомагати, заважати, дякувати | _допомагати братові, дякую вам_ |
+
+> Мені подобається ця пісня. — I like this song.
+> Скільки років твоїй сестрі? — How old is your sister?
+
+## The instrumental {#instrumental}
+
+@for uk-cases:ins
+
+With what or by what (_ручкою, поїздом_); together with (з); what someone works as or becomes (_працює лікарем, стати вчителькою_); after цікавитися, займатися; position with над, під, перед, за, між.
+
+> Ми їдемо до Львова поїздом. — We’re going to Lviv by train.
+> Я п’ю чай з медом. — I drink tea with honey.
+> Він працює лікарем. — He works as a doctor.
+> Машина стоїть перед будинком. — The car is in front of the building.
+
+## The locative {#locative}
+
+@for uk-cases:loc
+
+The locative is used only after prepositions, mostly у / в and на for where something is. Most nouns end in -і; some masculine nouns take -у / -ю (_у парку, у саду, у лісі or у лісу_).
+
+> Я живу в Києві. — I live in Kyiv.
+> Книжка лежить на столі. — The book is on the table.
+> Вона зараз на роботі. — She’s at work now.
+
+## The vocative {#vocative}
+
+@for uk-cases:voc
+
+When you address someone, use the vocative. It is used all the time in everyday speech, also with пане and пані.
+
+| Nominative | Vocative | Rule |
+| Олена, мама | Олено, мамо | -а → -о |
+| Наталія, Марія | Наталіє, Маріє | -ія → -іє |
+| Оля, Галя | Олю, Галю | -я → -ю |
+| Петро, Іван, друг | Петре, Іване, друже | hard stem → -е (г → ж: друже) |
+| Андрій, Сашко, син, тато | Андрію, Сашку, сину, тату | soft stems, -ко, and some others → -ю / -у |
+
+> Доброго ранку, пані Олено! — Good morning, Mrs Olena!
+> Андрію, іди сюди! — Andrii, come here!
+
+## The plural {#plural}
+
+@for uk-cases:pl
+
+The nominative plural ends in -и / -і / -ї (_столи, книги, музеї_), or -а / -я for neuters (_вікна, моря_). The other plural endings are the same for every gender, except the genitive.
+
+| Case | Ending | Example |
+| N | -и, -і, -а | _книги, брати, міста_ |
+| G | -ів, -ей, or no ending | _братів, людей, книг, міст_ |
+| D | -ам, -ям | _книгам, братам_ |
+| A | = N (things), = G (people) | _бачу книги, бачу братів_ |
+| I | -ами, -ями | _книгами, братами (but дітьми, людьми)_ |
+| L | -ах, -ях | _у книгах, у містах_ |
+
+Irregular plurals: _людина → люди, дитина → діти, друг → друзі, око → очі, рік → років (genitive)._
+
+# Prepositions {#prepositions}
+
+## Where and where to: в / на {#where}
+
+@for uk-prep:where
+
+в / у and на take the locative for where (де?) and the accusative for where to (куди?). на goes with surfaces, events and some places.
+
+| Where (locative) | Where to (accusative) |
+| у театрі, в університеті | у театр, в університет |
+| на роботі, на пошті, на вокзалі | на роботу, на пошту, на вокзал |
+| на концерті, на морі | на концерт, на море |
+| в Україні | в Україну |
+
+!! Ukraine takes в: _в Україні, в Україну_.
+
+## From and to: з, від, до {#from-to}
+
+@for uk-prep:dir
+
+| Preposition | Meaning | Example |
+| з (із, зі) + G | out of, back from a place | _з роботи, з Харкова, зі школи_ |
+| від + G | from a person; away from | _лист від мами, відійди від вікна_ |
+| до + G | to a person; up to; until | _до лікаря, до дошки, до вечора, до Києва_ |
+
+## Other prepositions {#other-prepositions}
+
+@for uk-prep:other
+
+| Case | Prepositions |
+| genitive | для (for), без (without), біля (near), після (after), під час (during), з, від, до, у (у мене) |
+| accusative | про (about), через (through, because of, in), за (for, in return), в / на (where to) |
+| instrumental | з (with), над (above), під (under), перед (in front of, before), за (behind), між (between) |
+| locative | у / в, на (where), при (in the presence of) |
+
+!! про takes the accusative: _про тебе, про подорож_ (not *о тобі).
+
+# Numbers {#numbers}
+
+## Numbers and nouns {#numbers-nouns}
+
+@for uk-numbers:count, uk-numbers:age, uk-numbers:money
+
+The noun after a number depends on the last word of the number.
+
+| Number | Noun | Example |
+| 1, 21, 31 … | singular, and один agrees | _один брат, одна книга, одне вікно, двадцять один рік_ |
+| 2, 3, 4, 22 … | nominative plural | _два брати, три книги, двадцять два роки_ |
+| 5–20, 25 …, 100 | genitive plural | _п’ять братів, одинадцять років, сто гривень_ |
+
+!! Russian speakers beware: Ukrainian says _два брати, три роки_, not *два брата, *три року.
+
+> Мені двадцять один рік. — I’m twenty-one.
+> Хліб коштує двадцять дві гривні. — Bread costs twenty-two hryvnias.
+> Кава коштує п’ятдесят гривень. — Coffee costs fifty hryvnias.
+
+## два, дві, двоє {#two}
+
+@for uk-numbers:two
+
+| Form | Use | Example |
+| два | masculine and neuter | _два квитки, два вікна_ |
+| дві | feminine | _дві сестри, дві кави_ |
+| двоє, троє, четверо | people in groups, children, “… of us” | _двоє дітей, троє друзів, нас було четверо_ |
+
+## Telling the time {#clock}
+
+@for uk-numbers:time
+
+Ukrainian uses ordinal numbers for the hour (година is feminine and often left out), and counts the minutes towards the coming hour.
+
+| Question | Answer |
+| Котра година? | Третя (година). — It’s three. |
+| О котрій? | О п’ятій. — At five. |
+| 2:30 | пів на третю |
+| 2:10 | десять хвилин на третю |
+| 4:45 | за чверть п’ята |
+
+## Dates {#dates}
+
+@for uk-numbers:date
+
+| Use | Form | Example |
+| the date | neuter ordinal + month (genitive) | _Сьогодні п’яте травня._ |
+| on a date | ordinal in the genitive | _Я народився дванадцятого березня._ |
+| in a year | у + ordinal in the locative + році | _у тисяча дев’ятсот дев’яносто першому році_ |
+
+# Time expressions {#time-expressions}
+
+## When? {#when}
+
+@for uk-time:when
+
+| What | Form | Example |
+| days | у + accusative | _у понеділок, у п’ятницю_ |
+| every week | по + locative plural | _по вівторках, по неділях_ |
+| months | у + locative | _у січні, у серпні_ |
+| seasons, parts of the day | adverbs | _взимку, навесні, влітку, восени; вранці, вдень, ввечері, вночі_ |
+| this, last, next … | genitive, no preposition | _цього тижня, минулого року, наступного місяця_ |
+
+## How long? Since when? {#how-long}
+
+@for uk-time:long, uk-time:from
+
+| Meaning | Form | Example |
+| ago | … тому | _два роки тому_ |
+| in (from now) | через + accusative | _через годину_ |
+| time taken | за + accusative | _прочитав за два дні_ |
+| planned length | на + accusative | _на тиждень_ |
+| for (how long it lasted) | accusative, no preposition | _чекав годину, жив три роки_ |
+| since, from | з + genitive | _з 2019 року, з дитинства_ |
+| until | до + genitive; поки не + verb | _до вечора; поки я не повернуся_ |
+| since (clause) | відколи + verb | _Відколи він переїхав, …_ |

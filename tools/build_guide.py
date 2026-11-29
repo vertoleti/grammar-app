@@ -25,6 +25,8 @@ LANGS = {
              back='← All exercises', search='Search the guide', toc='Contents'),
   'fr': dict(src='guide/fr', out='fr/grammar/index.html', root='../../', home='../', lang='fr', title='French grammar', en='French grammar reference',
              back='← All exercises', search='Search the guide', toc='Contents'),
+  'uk': dict(src='guide/uk', out='uk/grammar/index.html', root='../../', home='../', lang='uk', title='Ukrainian grammar', en='Ukrainian grammar reference',
+             back='← All exercises', search='Search the guide', toc='Contents'),
   'vi': dict(src='guide/vi', out='vi/grammar/index.html', root='../../', home='../', lang='vi', title='Vietnamese grammar', en='Vietnamese grammar reference',
              back='← All exercises', search='Search the guide', toc='Contents'),
 }

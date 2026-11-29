@@ -1,0 +1,127 @@
+# Adjectives {#adjectives}
+
+## Agreement {#agreement}
+
+@for uk-adj:agree
+
+Adjectives agree with their noun in gender, number and case. Most are hard (-ий); a small group is soft (-ій).
+
+| | m | f | n | pl |
+| hard | новий | нова | нове | нові |
+| soft | синій | синя | синє | сині |
+
+!! Agreement follows the real gender of the noun: _великий собака, золота осінь, нове кафе._
+
+## Adjectives in the cases {#adjective-cases}
+
+@for uk-adj:cases
+
+| Case | m, n | f | pl |
+| N | новий, нове | нова | нові |
+| G | нового | нової | нових |
+| D | новому | новій | новим |
+| A | новий / нового, нове | нову | нові / нових |
+| I | новим | новою | новими |
+| L | (у) новому | (у) новій | (у) нових |
+
+## Comparing {#comparison}
+
+@for uk-adj:comp
+
+| Form | How | Example |
+| comparative | -іший or -ший | _цікавіший, дешевший, старший_ |
+| irregular | | _кращий, гірший, більший, менший, вищий, дорожчий, важчий, легший_ |
+| analytic | більш / менш + adjective | _більш складний_ |
+| superlative | най- + comparative | _найкращий, найдовший_ |
+| than | за + accusative, or ніж + the same case | _старша за мене = старша, ніж я_ |
+
+!! Not *чим: _вищий за брата_, _вищий, ніж брат_.
+
+## Possessives and свій {#possessives}
+
+@for uk-adj:poss
+
+| | m | f | n | pl |
+| my | мій | моя | моє | мої |
+| your (ти) | твій | твоя | твоє | твої |
+| our | наш | наша | наше | наші |
+| their | їхній | їхня | їхнє | їхні |
+| one’s own | свій | своя | своє | свої |
+
+його (his) and її (her) never change. When the owner is the subject of the clause, use свій: _Він любить свою роботу_ (his own); _Він любить його роботу_ means someone else’s.
+
+Adjectives from people: _мама → мамин, мамина; батько → батьків, батькова; Олена → Оленин; Андрій → Андріїв._
+
+# Pronouns {#pronouns}
+
+## Personal pronouns {#personal}
+
+@for uk-pron:pers
+
+| N | я | ти | він | вона | ми | ви | вони |
+| G, A | мене | тебе | його | її | нас | вас | їх |
+| D | мені | тобі | йому | їй | нам | вам | їм |
+| I | мною | тобою | ним | нею | нами | вами | ними |
+| L | мені | тобі | ньому | ній | нас | вас | них |
+
+After a preposition він, вона, вони add н-: _у нього, до неї, з ним, про неї, у них._
+
+## який {#relative}
+
+@for uk-pron:rel
+
+який takes its gender and number from the noun, and its case from its job in its own clause.
+
+> Дівчина, яку ти бачив, — моя сестра. — The girl you saw is my sister.
+> Місто, у якому я народився, дуже маленьке. — The town I was born in is very small.
+> Люди, яким ми допомогли, дуже вдячні. — The people we helped are very grateful.
+
+## Negative words {#negation}
+
+@for uk-pron:neg
+
+ні- words always come with не: _Ніхто не прийшов. Я нічого не бачив. Я ніколи не був у Франції._ They decline (_нікого, нікому, нічим_) and split around a preposition: _ні з ким, ні про що._
+
+## хтось or будь-хто {#indefinite}
+
+@for uk-pron:indef
+
+| Form | Meaning | Example |
+| -сь | some (a particular one, unknown or unnamed) | _хтось, щось, десь, колись_ |
+| будь- | any at all | _будь-хто, будь-що, будь-коли, будь-який_ |
+| -небудь | any (mostly in questions and requests) | _хто-небудь, що-небудь_ |
+
+## що, щоб, чи, якщо, якби {#conjunctions}
+
+@for uk-pron:conj
+
+| Word | Meaning | Example |
+| що | that | _Я знаю, що він прийде._ |
+| щоб | so that; want someone to (+ past) | _Я хочу, щоб ти прийшов._ |
+| чи | whether | _Я не знаю, чи він прийде._ |
+| якщо | if (real) | _Якщо буде дощ, ми залишимося вдома._ |
+| якби | if (unreal), + past and б | _Якби я мав час, я б допоміг._ |
+
+# Using words well {#usage}
+
+## Verbs and their cases {#government}
+
+@for uk-adv:gov
+
+| Case | Verbs |
+| dative | дякувати, допомагати, заважати, телефонувати кому; вдячний кому |
+| genitive | сміятися з кого; навчати кого чого |
+| accusative | хворіти на що; опанувати що; вийти заміж за кого; голосувати за |
+| instrumental | вибачатися перед ким; сумувати за ким; пишатися ким; оволодіти чим; одружитися з ким; згідно з чим |
+
+!! Common calques to avoid: _брати участь_ (not приймати участь), _дякую вам_ (not дякую вас), _згідно з розкладом_ (not згідно розкладу).
+
+## Reported speech {#reported}
+
+@for uk-adv:speech
+
+Ukrainian keeps the tense of the original words; only the person changes. Questions take чи; requests take щоб + past.
+
+> «Я працюю в банку.» → Він сказав, що працює в банку. — He said he worked at a bank.
+> «Ти будеш удома?» → Він спитав, чи я буду вдома. — He asked if I would be at home.
+> «Купи хліба!» → Мама сказала, щоб я купив хліба. — Mum told me to buy bread.

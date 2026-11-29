@@ -101,5 +101,19 @@ window.GR_ERRORS = {
     order: { name: 'Word order', tip: 'Object pronouns go before the verb (je le vois, je l’ai vu); most adjectives go after the noun, short common ones (beau, petit, grand, bon) before.' },
     form: { name: 'Wrong form', tip: 'The rule was right, but the form wasn’t. Look at the full table after a mistake.' },
     spot: { name: 'Didn’t spot the mistake', tip: 'Check the article and the preposition first, then avoir or être and the agreement, then the mood after que.' }
+  },
+  uk: {
+    case: { name: 'Case', tip: 'Ask what the verb or preposition needs: бачу (acc.) книгу, немає (gen.) часу, допомагаю (dat.) мамі, пишу (instr.) ручкою, живу в (loc.) Києві.' },
+    ending: { name: 'Ending', tip: 'The case was right, the ending wasn’t: check the gender and whether the stem is hard or soft (книга → книгу, земля → землю).' },
+    voc: { name: 'Vocative', tip: 'Address people in the vocative: Олено!, Андрію!, пане Петре!, друже!' },
+    prep: { name: 'Preposition', tip: 'в / на + locative for where, + accusative for where to; з + genitive for from; до + genitive for to a person or a place.' },
+    aspect: { name: 'Aspect', tip: 'Imperfective for processes, habits and repetition (читав щодня); perfective for one completed result (прочитав книгу).' },
+    motion: { name: 'Verb of motion', tip: 'йти / їхати: one trip in one direction now; ходити / їздити: there and back, habits, ability.' },
+    tense: { name: 'Tense', tip: 'Future: буду робити or робитиму (imperfective), зроблю (perfective). Past: -в / -ла / -ло / -ли by gender and number.' },
+    num: { name: 'Number and noun', tip: '1: nominative singular (один стіл); 2–4: nominative plural (два столи); 5 and up: genitive plural (п’ять столів).' },
+    agree: { name: 'Agreement', tip: 'Adjectives and past-tense verbs agree with the noun: нова книга, новий стіл, нове місто; вона прийшла.' },
+    pronoun: { name: 'Pronoun', tip: 'свій for the subject’s own thing (Він любить свою роботу); після прийменника н-: до нього, з нею.' },
+    form: { name: 'Wrong form', tip: 'The rule was right, but the form wasn’t. Look at the full table after a mistake.' },
+    spot: { name: 'Didn’t spot the mistake', tip: 'Check the case after the verb or preposition first, then the aspect and the ending.' }
   }
 };

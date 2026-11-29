@@ -11,7 +11,7 @@ WORD = re.compile(r"[\ẃ’'-]+", re.U)
 
 
 def norm(w):
-    return w.replace(STRESS, '').lower().replace('ё', 'е')
+    return w.replace(STRESS, '').lower().replace('ё', 'е').replace('’', "'").replace('ʼ', "'")
 
 
 def texts(path):
@@ -21,7 +21,7 @@ def texts(path):
 
 
 def split_sents(p):
-    return [s for s in re.split(r'(?<=[.!?…»“”])\s+(?=[«„"“–—A-ZÄÖÜÇĞİŞÈÀА-ЯЁ])', p) if s]
+    return [s for s in re.split(r'(?<=[.!?…»“”])\s+(?=[«„"“–—A-ZÄÖÜÇĞİŞÈÀА-ЯЁІЇЄҐ])', p) if s]
 
 
 def build(lang, decks, forms_path, text_paths, out_path):
@@ -118,3 +118,4 @@ if __name__ == '__main__':
     build_vi(['vi/vocabulary/decks/vi-core.tsv'], ['vi/reading/texts.js'], 'vi/vocabulary/decks/vi-cloze.json')
     build('it', ['it/vocabulary/decks/it-core.tsv'], 'it/vocabulary/decks/it-forms.json', ['it/reading/texts.js'], 'it/vocabulary/decks/it-cloze.json')
     build('fr', ['fr/vocabulary/decks/fr-core.tsv'], 'fr/vocabulary/decks/fr-forms.json', ['fr/reading/texts.js'], 'fr/vocabulary/decks/fr-cloze.json')
+    build('uk', ['uk/vocabulary/decks/uk-core.tsv'], 'uk/vocabulary/decks/uk-forms.json', ['uk/reading/texts.js'], 'uk/vocabulary/decks/uk-cloze.json')

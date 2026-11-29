@@ -20,3 +20,6 @@ if (window.GR_LANG === 'it') window.CEFR.forEach(l => { l.ru = l.it; l.test = l.
 // French: the DELF (A1–B2) and DALF (C1–C2) diplomas of France Éducation international line up with the CEFR levels.
 window.CEFR.forEach((l, i) => { l.fr = ['Découverte', 'Survie', 'Seuil', 'Avancé', 'Autonome', 'Maîtrise'][i]; l.testFr = ['DELF A1', 'DELF A2', 'DELF B1', 'DELF B2', 'DALF C1', 'DALF C2'][i]; });
 if (window.GR_LANG === 'fr') window.CEFR.forEach(l => { l.ru = l.fr; l.test = l.testFr; });
+// Ukrainian: the CEFR level names in Ukrainian.
+window.CEFR.forEach((l, i) => { l.uk = ['Початковий', 'Елементарний', 'Середній', 'Вищий середній', 'Просунутий', 'Вільний'][i]; l.testUk = 'Рівень ' + l.code; });
+if (window.GR_LANG === 'uk') window.CEFR.forEach(l => { l.ru = l.uk; l.test = l.testUk; });

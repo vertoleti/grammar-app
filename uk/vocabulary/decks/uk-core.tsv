@@ -1,0 +1,375 @@
+#separator:tab
+#html:true
+#notetype:Vocab
+#deck:Languages::Ukrainian
+#guid column:24
+#tags column:25
+#columns:term	language	kind	category	article	gender	forms	grammar	meaning_en	example_target	example_en	common_mistake	register	cefr	frequency	notes	ipa	image	audio	audio_sentence	voice	headword	partner_word	id	tags
+людина	uk	word	noun		f	людини; люди		person	Він дуже добра людина.	He’s a very kind person.			A1							uk_UA			uk-wrd-0001	uk word people a1
+чоловік	uk	word	noun		m	чоловіка; чоловіки		man; husband	Цей чоловік — мій сусід.	That man is my neighbour.			A1							uk_UA			uk-wrd-0002	uk word people a1
+жінка	uk	word	noun		f	жінки; жінки		woman; wife	Жінка в червоному пальті — моя вчителька.	The woman in the red coat is my teacher.			A1							uk_UA			uk-wrd-0003	uk word people a1
+хлопець	uk	word	noun		m	хлопця; хлопці		boy; boyfriend	Хлопець грає у футбол.	The boy is playing football.			A1							uk_UA			uk-wrd-0004	uk word people a1
+дівчина	uk	word	noun		f	дівчини; дівчата		girl; girlfriend	Ця дівчина говорить трьома мовами.	This girl speaks three languages.			A1							uk_UA			uk-wrd-0005	uk word people a1
+дитина	uk	word	noun		f	дитини; діти		child	Дитина вже спить.	The child is already asleep.			A1							uk_UA			uk-wrd-0006	uk word people a1
+друг	uk	word	noun		m	друга; друзі		friend (male)	Мій друг живе в Одесі.	My friend lives in Odesa.			A1							uk_UA			uk-wrd-0007	uk word people a1
+подруга	uk	word	noun		f	подруги; подруги		friend (female)	Я йду в кіно з подругою.	I’m going to the cinema with a friend.			A1							uk_UA			uk-wrd-0008	uk word people a1
+сусід	uk	word	noun		m	сусіда; сусіди		neighbour	Наші сусіди дуже привітні.	Our neighbours are very friendly.			A2							uk_UA			uk-wrd-0009	uk word people a2
+пан	uk	word	noun		m	пана; пани		Mr; sir	Пане Петре, ви вільні?	Mr Petro, are you free?			A1							uk_UA			uk-wrd-0010	uk word people a1
+пані	uk	word	noun		f	пані; пані		Mrs, Ms; madam	Добрий день, пані Олено!	Good afternoon, Mrs Olena!			A1							uk_UA			uk-wrd-0011	uk word people a1
+родина	uk	word	noun		f	родини; родини		family	У мене велика родина.	I have a big family.			A1							uk_UA			uk-wrd-0012	uk word family a1
+сім’я	uk	word	noun		f	сім’ї; сім’ї		family	Наша сім’я живе в Полтаві.	Our family lives in Poltava.			A1							uk_UA			uk-wrd-0013	uk word family a1
+мама	uk	word	noun		f	мами; мами		mum	Моя мама — лікарка.	My mum is a doctor.			A1							uk_UA			uk-wrd-0014	uk word family a1
+тато	uk	word	noun		m	тата; тати		dad	Тато працює в банку.	Dad works in a bank.			A1							uk_UA			uk-wrd-0015	uk word family a1
+батько	uk	word	noun		m	батька; батьки		father	Його батько — інженер.	His father is an engineer.			A1							uk_UA			uk-wrd-0016	uk word family a1
+брат	uk	word	noun		m	брата; брати		brother	У мене два брати.	I have two brothers.			A1							uk_UA			uk-wrd-0017	uk word family a1
+сестра	uk	word	noun		f	сестри; сестри		sister	Моя сестра навчається у Львові.	My sister studies in Lviv.			A1							uk_UA			uk-wrd-0018	uk word family a1
+син	uk	word	noun		m	сина; сини		son	Їхній син ходить до школи.	Their son goes to school.			A1							uk_UA			uk-wrd-0019	uk word family a1
+донька	uk	word	noun		f	доньки; доньки		daughter	Нашій доньці шість років.	Our daughter is six.			A1							uk_UA			uk-wrd-0020	uk word family a1
+бабуся	uk	word	noun		f	бабусі; бабусі		grandmother, granny	Бабуся пече смачні пиріжки.	Granny bakes tasty pies.			A1							uk_UA			uk-wrd-0021	uk word family a1
+дідусь	uk	word	noun		m	дідуся; дідусі		grandfather, grandad	Дідусеві вісімдесят років.	Grandad is eighty.			A1							uk_UA			uk-wrd-0022	uk word family a1
+батьки	uk	word	noun		pl	батьки		parents	Мої батьки зараз у відпустці.	My parents are on holiday now.			A1							uk_UA			uk-wrd-0023	uk word family a1
+дружина	uk	word	noun		f	дружини; дружини		wife	Його дружина з Харкова.	His wife is from Kharkiv.			A1							uk_UA			uk-wrd-0024	uk word family a1
+дядько	uk	word	noun		m	дядька; дядьки		uncle	Мій дядько живе в Канаді.	My uncle lives in Canada.			A2							uk_UA			uk-wrd-0025	uk word family a2
+тітка	uk	word	noun		f	тітки; тітки		aunt	Тітка завжди привозить подарунки.	My aunt always brings presents.			A2							uk_UA			uk-wrd-0026	uk word family a2
+онук	uk	word	noun		m	онука; онуки		grandson	У бабусі п’ятеро онуків.	Granny has five grandchildren.			B1							uk_UA			uk-wrd-0027	uk word family b1
+голова	uk	word	noun		f	голови; голови		head	У мене болить голова.	I have a headache.			A1							uk_UA			uk-wrd-0028	uk word body a1
+рука	uk	word	noun		f	руки; руки		hand; arm	Помий руки перед обідом.	Wash your hands before lunch.			A1							uk_UA			uk-wrd-0029	uk word body a1
+нога	uk	word	noun		f	ноги; ноги		leg; foot	Я зламав ногу на лижах.	I broke my leg skiing.			A1							uk_UA			uk-wrd-0030	uk word body a1
+око	uk	word	noun		n	ока; очі		eye	У неї гарні зелені очі.	She has beautiful green eyes.			A1							uk_UA			uk-wrd-0031	uk word body a1
+горло	uk	word	noun		n	горла; горла		throat	У мене болить горло.	I have a sore throat.			A2							uk_UA			uk-wrd-0032	uk word body a2
+зуб	uk	word	noun		m	зуба; зуби		tooth	Мені треба до стоматолога, болить зуб.	I need the dentist, my tooth hurts.			A2							uk_UA			uk-wrd-0033	uk word body a2
+серце	uk	word	noun		n	серця; серця		heart	У нього добре серце.	He has a kind heart.			A2							uk_UA			uk-wrd-0034	uk word body a2
+здоров’я	uk	word	noun		n	здоров’я		health	Бережіть своє здоров’я!	Look after your health!			A2							uk_UA			uk-wrd-0035	uk word body a2
+лікар	uk	word	noun		m	лікаря; лікарі		doctor	Лікар приймає з дев’ятої.	The doctor sees patients from nine.			A1							uk_UA			uk-wrd-0036	uk word body a1
+лікарня	uk	word	noun		f	лікарні; лікарні		hospital	Бабуся зараз у лікарні.	Granny is in hospital now.			A2							uk_UA			uk-wrd-0037	uk word body a2
+аптека	uk	word	noun		f	аптеки; аптеки		chemist’s, pharmacy	Аптека за рогом.	The chemist’s is round the corner.			A1							uk_UA			uk-wrd-0038	uk word body a1
+ліки	uk	word	noun		pl	ліки		medicine	Не забудь випити ліки.	Don’t forget to take your medicine.			A2							uk_UA			uk-wrd-0039	uk word body a2
+температура	uk	word	noun		f	температури; температури		temperature	У дитини висока температура.	The child has a high temperature.			A2							uk_UA			uk-wrd-0040	uk word body a2
+застуда	uk	word	noun		f	застуди; застуди		cold (illness)	Це просто застуда, нічого страшного.	It’s just a cold, nothing serious.			A2							uk_UA			uk-wrd-0041	uk word body a2
+дім	uk	word	noun		m	дому; доми		house; home	Наш дім стоїть біля річки.	Our house stands by the river.			A1							uk_UA			uk-wrd-0042	uk word home a1
+будинок	uk	word	noun		m	будинку; будинки		building, house	Ми живемо в новому будинку.	We live in a new building.			A1							uk_UA			uk-wrd-0043	uk word home a1
+квартира	uk	word	noun		f	квартири; квартири		flat	Квартира має три кімнати.	The flat has three rooms.			A1							uk_UA			uk-wrd-0044	uk word home a1
+кімната	uk	word	noun		f	кімнати; кімнати		room	Моя кімната невелика, але світла.	My room is small but bright.			A1							uk_UA			uk-wrd-0045	uk word home a1
+кухня	uk	word	noun		f	кухні; кухні		kitchen	Ми снідаємо на кухні.	We have breakfast in the kitchen.			A1							uk_UA			uk-wrd-0046	uk word home a1
+вікно	uk	word	noun		n	вікна; вікна		window	Відчини, будь ласка, вікно.	Please open the window.			A1							uk_UA			uk-wrd-0047	uk word home a1
+двері	uk	word	noun		pl	двері		door	Зачини двері, будь ласка.	Close the door, please.			A1							uk_UA			uk-wrd-0048	uk word home a1
+стіл	uk	word	noun		m	стола; столи		table	Книжка лежить на столі.	The book is on the table.			A1							uk_UA			uk-wrd-0049	uk word home a1
+стілець	uk	word	noun		m	стільця; стільці		chair	Сідай на цей стілець.	Sit on this chair.			A1							uk_UA			uk-wrd-0050	uk word home a1
+ліжко	uk	word	noun		n	ліжка; ліжка		bed	Діти вже в ліжку.	The children are already in bed.			A1							uk_UA			uk-wrd-0051	uk word home a1
+ключ	uk	word	noun		m	ключа; ключі		key	Я не можу знайти ключі.	I can’t find my keys.			A1							uk_UA			uk-wrd-0052	uk word home a1
+поверх	uk	word	noun		m	поверху; поверхи		floor, storey	Ми живемо на п’ятому поверсі.	We live on the fifth floor.			A2							uk_UA			uk-wrd-0053	uk word home a2
+балкон	uk	word	noun		m	балкона; балкони		balcony	Улітку ми снідаємо на балконі.	In summer we have breakfast on the balcony.			A2							uk_UA			uk-wrd-0054	uk word home a2
+холодильник	uk	word	noun		m	холодильника; холодильники		fridge	Молоко в холодильнику.	The milk is in the fridge.			A2							uk_UA			uk-wrd-0055	uk word home a2
+телефон	uk	word	noun		m	телефону; телефони		phone	Мій телефон розрядився.	My phone’s battery is dead.			A1							uk_UA			uk-wrd-0056	uk word home a1
+їжа	uk	word	noun		f	їжі		food	Українська їжа дуже смачна.	Ukrainian food is very tasty.			A1							uk_UA			uk-wrd-0057	uk word food a1
+хліб	uk	word	noun		m	хліба; хліби		bread	Купи, будь ласка, хліба.	Buy some bread, please.			A1							uk_UA			uk-wrd-0058	uk word food a1
+вода	uk	word	noun		f	води; води		water	Дайте, будь ласка, пляшку води.	A bottle of water, please.			A1							uk_UA			uk-wrd-0059	uk word food a1
+кава	uk	word	noun		f	кави		coffee	Я п’ю каву без цукру.	I drink coffee without sugar.			A1							uk_UA			uk-wrd-0060	uk word food a1
+чай	uk	word	noun		m	чаю; чаї		tea	Хочеш чаю?	Would you like some tea?			A1							uk_UA			uk-wrd-0061	uk word food a1
+молоко	uk	word	noun		n	молока		milk	Діти п’ють молоко.	The children are drinking milk.			A1							uk_UA			uk-wrd-0062	uk word food a1
+м’ясо	uk	word	noun		n	м’яса		meat	Я не їм м’яса.	I don’t eat meat.			A1							uk_UA			uk-wrd-0063	uk word food a1
+риба	uk	word	noun		f	риби; риби		fish	На вечерю в нас риба.	We’re having fish for dinner.			A1							uk_UA			uk-wrd-0064	uk word food a1
+яблуко	uk	word	noun		n	яблука; яблука		apple	Я купила кілограм яблук.	I bought a kilo of apples.			A1							uk_UA			uk-wrd-0065	uk word food a1
+яйце	uk	word	noun		n	яйця; яйця		egg	На сніданок я з’їв два яйця.	I ate two eggs for breakfast.			A1							uk_UA			uk-wrd-0066	uk word food a1
+сир	uk	word	noun		m	сиру; сири		cheese; cottage cheese	Вареники із сиром — моя улюблена страва.	Varenyky with cottage cheese are my favourite dish.			A1							uk_UA			uk-wrd-0067	uk word food a1
+цукор	uk	word	noun		m	цукру		sugar	Скільки цукру ти кладеш у чай?	How much sugar do you put in your tea?			A1							uk_UA			uk-wrd-0068	uk word food a1
+сіль	uk	word	noun		f	солі		salt	Передай, будь ласка, сіль.	Pass the salt, please.			A2							uk_UA			uk-wrd-0069	uk word food a2
+борщ	uk	word	noun		m	борщу; борщі		borshch	Бабуся варить найсмачніший борщ.	Granny makes the tastiest borshch.			A1							uk_UA			uk-wrd-0070	uk word food a1
+вареники	uk	word	noun		pl	вареники		varenyky (dumplings)	Ми ліпимо вареники з картоплею.	We’re making varenyky with potato.			A1							uk_UA			uk-wrd-0071	uk word food a1
+картопля	uk	word	noun		f	картоплі		potatoes	Картопля вже зварилася.	The potatoes are done.			A1							uk_UA			uk-wrd-0072	uk word food a1
+овочі	uk	word	noun		pl	овочі		vegetables	На ринку свіжі овочі.	There are fresh vegetables at the market.			A2							uk_UA			uk-wrd-0073	uk word food a2
+фрукти	uk	word	noun		pl	фрукти		fruit	Я їм багато фруктів.	I eat a lot of fruit.			A2							uk_UA			uk-wrd-0074	uk word food a2
+сніданок	uk	word	noun		m	сніданку; сніданки		breakfast	Сніданок о восьмій.	Breakfast is at eight.			A1							uk_UA			uk-wrd-0075	uk word food a1
+обід	uk	word	noun		m	обіду; обіди		lunch	Після обіду ми підемо гуляти.	After lunch we’ll go for a walk.			A1							uk_UA			uk-wrd-0076	uk word food a1
+вечеря	uk	word	noun		f	вечері; вечері		dinner, supper	Вечеря на столі!	Dinner is on the table!			A1							uk_UA			uk-wrd-0077	uk word food a1
+ресторан	uk	word	noun		m	ресторану; ресторани		restaurant	Цей ресторан дуже популярний.	This restaurant is very popular.			A1							uk_UA			uk-wrd-0078	uk word food a1
+кав’ярня	uk	word	noun		f	кав’ярні; кав’ярні		café	Зустрінемося в кав’ярні на розі.	Let’s meet at the café on the corner.			A1							uk_UA			uk-wrd-0079	uk word food a1
+меню	uk	word	noun		n	меню; меню		menu	Можна меню, будь ласка?	Could I have the menu, please?			A1							uk_UA			uk-wrd-0080	uk word food a1
+вино	uk	word	noun		n	вина; вина		wine	Келих червоного вина, будь ласка.	A glass of red wine, please.			A2							uk_UA			uk-wrd-0081	uk word food a2
+пиво	uk	word	noun		n	пива		beer	Два пива, будь ласка.	Two beers, please.			A2							uk_UA			uk-wrd-0082	uk word food a2
+місто	uk	word	noun		n	міста; міста		city, town	Київ — велике місто.	Kyiv is a big city.			A1							uk_UA			uk-wrd-0083	uk word town a1
+село	uk	word	noun		n	села; села		village	Бабуся живе в селі.	Granny lives in a village.			A1							uk_UA			uk-wrd-0084	uk word town a1
+вулиця	uk	word	noun		f	вулиці; вулиці		street	Я живу на вулиці Шевченка.	I live on Shevchenko Street.			A1							uk_UA			uk-wrd-0085	uk word town a1
+площа	uk	word	noun		f	площі; площі		square	На площі стоїть пам’ятник.	There’s a monument in the square.			A2							uk_UA			uk-wrd-0086	uk word town a2
+магазин	uk	word	noun		m	магазину; магазини		shop	Магазин відчиняється о дев’ятій.	The shop opens at nine.			A1							uk_UA			uk-wrd-0087	uk word town a1
+ринок	uk	word	noun		m	ринку; ринки		market	У суботу ми ходимо на ринок.	On Saturdays we go to the market.			A2							uk_UA			uk-wrd-0088	uk word town a2
+банк	uk	word	noun		m	банку; банки		bank	Банк зачинений у неділю.	The bank is closed on Sundays.			A1							uk_UA			uk-wrd-0089	uk word town a1
+пошта	uk	word	noun		f	пошти; пошти		post office	Мені треба на пошту.	I need to go to the post office.			A1							uk_UA			uk-wrd-0090	uk word town a1
+парк	uk	word	noun		m	парку; парки		park	Діти граються в парку.	The children are playing in the park.			A1							uk_UA			uk-wrd-0091	uk word town a1
+церква	uk	word	noun		f	церкви; церкви		church	Ця церква дуже стара.	This church is very old.			A2							uk_UA			uk-wrd-0092	uk word town a2
+музей	uk	word	noun		m	музею; музеї		museum	У неділю ми ходили в музей.	On Sunday we went to a museum.			A1							uk_UA			uk-wrd-0093	uk word town a1
+театр	uk	word	noun		m	театру; театри		theatre	Увечері ми йдемо в театр.	This evening we’re going to the theatre.			A1							uk_UA			uk-wrd-0094	uk word town a1
+кіно	uk	word	noun		n	кіно		cinema; film	Ходімо в кіно!	Let’s go to the cinema!			A1							uk_UA			uk-wrd-0095	uk word culture a1
+міст	uk	word	noun		m	мосту; мости		bridge	Ми перейшли міст пішки.	We crossed the bridge on foot.			A2							uk_UA			uk-wrd-0096	uk word town a2
+центр	uk	word	noun		m	центру; центри		centre	Готель у самому центрі міста.	The hotel is right in the city centre.			A1							uk_UA			uk-wrd-0097	uk word town a1
+готель	uk	word	noun		m	готелю; готелі		hotel	Ми зупинилися в невеликому готелі.	We stayed in a small hotel.			A1							uk_UA			uk-wrd-0098	uk word travel a1
+школа	uk	word	noun		f	школи; школи		school	Діти йдуть до школи.	The children are going to school.			A1							uk_UA			uk-wrd-0099	uk word school a1
+університет	uk	word	noun		m	університету; університети		university	Він навчається в університеті.	He studies at university.			A1							uk_UA			uk-wrd-0100	uk word school a1
+бібліотека	uk	word	noun		f	бібліотеки; бібліотеки		library	Я працюю в бібліотеці.	I work in a library.			A1							uk_UA			uk-wrd-0101	uk word school a1
+автобус	uk	word	noun		m	автобуса; автобуси		bus	Автобус приїхав вчасно.	The bus arrived on time.			A1							uk_UA			uk-wrd-0102	uk word travel a1
+поїзд	uk	word	noun		m	поїзда; поїзди		train	Поїзд до Львова відходить о дев’ятій.	The train to Lviv leaves at nine.			A1							uk_UA			uk-wrd-0103	uk word travel a1
+метро	uk	word	noun		n	метро		metro, underground	Я їжджу на роботу метро.	I take the metro to work.			A1							uk_UA			uk-wrd-0104	uk word travel a1
+машина	uk	word	noun		f	машини; машини		car	У нас нова машина.	We have a new car.			A1							uk_UA			uk-wrd-0105	uk word travel a1
+таксі	uk	word	noun		n	таксі; таксі		taxi	Викличте, будь ласка, таксі.	Please call a taxi.			A1							uk_UA			uk-wrd-0106	uk word travel a1
+літак	uk	word	noun		m	літака; літаки		plane	Літак прилетів із запізненням.	The plane landed late.			A1							uk_UA			uk-wrd-0107	uk word travel a1
+велосипед	uk	word	noun		m	велосипеда; велосипеди		bicycle	Я їжджу на роботу велосипедом.	I cycle to work.			A2							uk_UA			uk-wrd-0108	uk word travel a2
+вокзал	uk	word	noun		m	вокзалу; вокзали		railway station	Зустрінемося на вокзалі.	Let’s meet at the station.			A1							uk_UA			uk-wrd-0109	uk word travel a1
+зупинка	uk	word	noun		f	зупинки; зупинки		stop	Наша зупинка наступна.	Ours is the next stop.			A1							uk_UA			uk-wrd-0110	uk word travel a1
+квиток	uk	word	noun		m	квитка; квитки		ticket	Я купив два квитки на концерт.	I bought two tickets for the concert.			A1							uk_UA			uk-wrd-0111	uk word travel a1
+аеропорт	uk	word	noun		m	аеропорту; аеропорти		airport	Як доїхати до аеропорту?	How do I get to the airport?			A2							uk_UA			uk-wrd-0112	uk word travel a2
+дорога	uk	word	noun		f	дороги; дороги		road; way	Дорога до моря займає дві години.	The drive to the sea takes two hours.			A2							uk_UA			uk-wrd-0113	uk word travel a2
+країна	uk	word	noun		f	країни; країни		country	Україна — велика країна.	Ukraine is a big country.			A1							uk_UA			uk-wrd-0114	uk word travel a1
+подорож	uk	word	noun		f	подорожі; подорожі		journey, trip	Розкажи про свою подорож.	Tell me about your trip.			A2							uk_UA			uk-wrd-0115	uk word travel a2
+валіза	uk	word	noun		f	валізи; валізи		suitcase	Моя валіза дуже важка.	My suitcase is very heavy.			A2							uk_UA			uk-wrd-0116	uk word travel a2
+паспорт	uk	word	noun		m	паспорта; паспорти		passport	Покажіть, будь ласка, паспорт.	Please show your passport.			A2							uk_UA			uk-wrd-0117	uk word travel a2
+день	uk	word	noun		m	дня; дні		day	Гарного дня!	Have a nice day!			A1							uk_UA			uk-wrd-0118	uk word time a1
+тиждень	uk	word	noun		m	тижня; тижні		week	Я буду там тиждень.	I’ll be there for a week.			A1							uk_UA			uk-wrd-0119	uk word time a1
+місяць	uk	word	noun		m	місяця; місяці		month; moon	Через місяць у нас відпустка.	We’re off on holiday in a month.			A1							uk_UA			uk-wrd-0120	uk word time a1
+рік	uk	word	noun		m	року; роки		year	Мені двадцять один рік.	I’m twenty-one.			A1							uk_UA			uk-wrd-0121	uk word time a1
+година	uk	word	noun		f	години; години		hour; o’clock	Котра година?	What time is it?			A1							uk_UA			uk-wrd-0122	uk word time a1
+хвилина	uk	word	noun		f	хвилини; хвилини		minute	Зачекай хвилинку!	Wait a minute!			A1							uk_UA			uk-wrd-0123	uk word time a1
+ранок	uk	word	noun		m	ранку; ранки		morning	Доброго ранку!	Good morning!			A1							uk_UA			uk-wrd-0124	uk word time a1
+вечір	uk	word	noun		m	вечора; вечори		evening	Добрий вечір!	Good evening!			A1							uk_UA			uk-wrd-0125	uk word time a1
+ніч	uk	word	noun		f	ночі; ночі		night	На добраніч!	Good night!			A1							uk_UA			uk-wrd-0126	uk word time a1
+час	uk	word	noun		m	часу; часи		time	У мене немає часу.	I don’t have time.			A1							uk_UA			uk-wrd-0127	uk word time a1
+понеділок	uk	word	noun		m	понеділка; понеділки		Monday	У понеділок у мене англійська.	I have English on Monday.			A1							uk_UA			uk-wrd-0128	uk word time a1
+субота	uk	word	noun		f	суботи; суботи		Saturday	У суботу ми їдемо на дачу.	On Saturday we’re going to the dacha.			A1							uk_UA			uk-wrd-0129	uk word time a1
+неділя	uk	word	noun		f	неділі; неділі		Sunday	У неділю магазини працюють до восьмої.	On Sundays the shops are open until eight.			A1							uk_UA			uk-wrd-0130	uk word time a1
+зима	uk	word	noun		f	зими; зими		winter	Цієї зими було багато снігу.	There was a lot of snow this winter.			A1							uk_UA			uk-wrd-0131	uk word time a1
+літо	uk	word	noun		n	літа; літа		summer	Літо — моя улюблена пора року.	Summer is my favourite season.			A1							uk_UA			uk-wrd-0132	uk word time a1
+весна	uk	word	noun		f	весни; весни		spring	Навесні все цвіте.	In spring everything is in bloom.			A1							uk_UA			uk-wrd-0133	uk word time a1
+осінь	uk	word	noun		f	осені; осені		autumn	Восени в Карпатах дуже гарно.	The Carpathians are very beautiful in autumn.			A1							uk_UA			uk-wrd-0134	uk word time a1
+свято	uk	word	noun		n	свята; свята		holiday, celebration	Різдво — моє улюблене свято.	Christmas is my favourite holiday.			A2							uk_UA			uk-wrd-0135	uk word time a2
+погода	uk	word	noun		f	погоди		weather	Яка сьогодні погода?	What’s the weather like today?			A1							uk_UA			uk-wrd-0136	uk word nature a1
+сонце	uk	word	noun		n	сонця		sun	Сьогодні світить сонце.	The sun is shining today.			A1							uk_UA			uk-wrd-0137	uk word nature a1
+дощ	uk	word	noun		m	дощу; дощі		rain	Візьми парасольку, йде дощ.	Take an umbrella, it’s raining.			A1							uk_UA			uk-wrd-0138	uk word nature a1
+сніг	uk	word	noun		m	снігу; сніги		snow	Діти граються в снігу.	The children are playing in the snow.			A1							uk_UA			uk-wrd-0139	uk word nature a1
+вітер	uk	word	noun		m	вітру; вітри		wind	Сьогодні сильний вітер.	There’s a strong wind today.			A2							uk_UA			uk-wrd-0140	uk word nature a2
+море	uk	word	noun		n	моря; моря		sea	Улітку ми їдемо на море.	In summer we go to the seaside.			A1							uk_UA			uk-wrd-0141	uk word nature a1
+річка	uk	word	noun		f	річки; річки		river	Дніпро — найдовша річка в Україні.	The Dnipro is the longest river in Ukraine.			A1							uk_UA			uk-wrd-0142	uk word nature a1
+гора	uk	word	noun		f	гори; гори		mountain	Ми піднялися на гору.	We climbed the mountain.			A1							uk_UA			uk-wrd-0143	uk word nature a1
+ліс	uk	word	noun		m	лісу; ліси		forest	Ми гуляли в лісі.	We walked in the forest.			A1							uk_UA			uk-wrd-0144	uk word nature a1
+дерево	uk	word	noun		n	дерева; дерева		tree	Біля будинку росте старе дерево.	An old tree grows by the house.			A1							uk_UA			uk-wrd-0145	uk word nature a1
+квітка	uk	word	noun		f	квітки; квіти		flower	Я подарувала мамі квіти.	I gave Mum some flowers.			A1							uk_UA			uk-wrd-0146	uk word nature a1
+собака	uk	word	noun		m	собаки; собаки		dog	Наш собака дуже розумний.	Our dog is very clever.			A1							uk_UA			uk-wrd-0147	uk word nature a1
+кіт	uk	word	noun		m	кота; коти		cat	Кіт спить на дивані.	The cat is sleeping on the sofa.			A1							uk_UA			uk-wrd-0148	uk word nature a1
+птах	uk	word	noun		m	птаха; птахи		bird	Восени птахи летять на південь.	In autumn birds fly south.			A2							uk_UA			uk-wrd-0149	uk word nature a2
+робота	uk	word	noun		f	роботи; роботи		work, job	Я шукаю нову роботу.	I’m looking for a new job.			A1							uk_UA			uk-wrd-0150	uk word work a1
+офіс	uk	word	noun		m	офісу; офіси		office	Офіс на третьому поверсі.	The office is on the third floor.			A1							uk_UA			uk-wrd-0151	uk word work a1
+відпустка	uk	word	noun		f	відпустки; відпустки		holiday (from work)	Коли в тебе відпустка?	When is your holiday?			A2							uk_UA			uk-wrd-0152	uk word work a2
+лист	uk	word	noun		m	листа; листи		letter	Я отримав листа від бабусі.	I got a letter from Granny.			A2							uk_UA			uk-wrd-0153	uk word work a2
+досвід	uk	word	noun		m	досвіду		experience	У нього великий досвід роботи.	He has a lot of work experience.			B1							uk_UA			uk-wrd-0154	uk word work b1
+можливість	uk	word	noun		f	можливості; можливості		opportunity	Це чудова можливість!	It’s a great opportunity!			B1							uk_UA			uk-wrd-0155	uk word work b1
+рішення	uk	word	noun		n	рішення; рішення		decision; solution	Це було важке рішення.	It was a difficult decision.			B1							uk_UA			uk-wrd-0156	uk word work b1
+вчитель	uk	word	noun		m	вчителя; вчителі		teacher (male)	Наш учитель дуже терплячий.	Our teacher is very patient.			A1							uk_UA			uk-wrd-0157	uk word school a1
+студент	uk	word	noun		m	студента; студенти		student (male)	Він студент другого курсу.	He’s a second-year student.			A1							uk_UA			uk-wrd-0158	uk word school a1
+урок	uk	word	noun		m	уроку; уроки		lesson	Урок починається о восьмій.	The lesson starts at eight.			A1							uk_UA			uk-wrd-0159	uk word school a1
+мова	uk	word	noun		f	мови; мови		language	Українська мова дуже мелодійна.	Ukrainian is a very melodious language.			A1							uk_UA			uk-wrd-0160	uk word school a1
+слово	uk	word	noun		n	слова; слова		word	Я вивчаю нові слова щодня.	I learn new words every day.			A1							uk_UA			uk-wrd-0161	uk word school a1
+книжка	uk	word	noun		f	книжки; книжки		book	Ця книжка дуже цікава.	This book is very interesting.			A1							uk_UA			uk-wrd-0162	uk word school a1
+питання	uk	word	noun		n	питання; питання		question	У мене є питання.	I have a question.			A1							uk_UA			uk-wrd-0163	uk word school a1
+відповідь	uk	word	noun		f	відповіді; відповіді		answer	Я не знаю відповіді.	I don’t know the answer.			A1							uk_UA			uk-wrd-0164	uk word school a1
+іспит	uk	word	noun		m	іспиту; іспити		exam	Завтра в мене іспит.	I have an exam tomorrow.			A2							uk_UA			uk-wrd-0165	uk word school a2
+гроші	uk	word	noun		pl	гроші		money	У мене немає грошей.	I have no money.			A1							uk_UA			uk-wrd-0166	uk word money a1
+гривня	uk	word	noun		f	гривні; гривні		hryvnia	Кава коштує п’ятдесят гривень.	Coffee costs fifty hryvnias.			A1							uk_UA			uk-wrd-0167	uk word money a1
+ціна	uk	word	noun		f	ціни; ціни		price	Ціни в цьому магазині високі.	Prices in this shop are high.			A2							uk_UA			uk-wrd-0168	uk word money a2
+подарунок	uk	word	noun		m	подарунка; подарунки		present, gift	Це подарунок для тебе.	This is a present for you.			A1							uk_UA			uk-wrd-0169	uk word money a1
+пісня	uk	word	noun		f	пісні; пісні		song	Мені подобається ця пісня.	I like this song.			A1							uk_UA			uk-wrd-0170	uk word culture a1
+фільм	uk	word	noun		m	фільму; фільми		film	Учора ми дивилися новий фільм.	Yesterday we watched a new film.			A1							uk_UA			uk-wrd-0171	uk word culture a1
+музика	uk	word	noun		f	музики		music	Я цікавлюся музикою.	I’m interested in music.			A1							uk_UA			uk-wrd-0172	uk word culture a1
+спорт	uk	word	noun		m	спорту		sport	Мій брат займається спортом.	My brother does sport.			A1							uk_UA			uk-wrd-0173	uk word culture a1
+новина	uk	word	noun		f	новини; новини		piece of news	У мене гарна новина!	I have some good news!			A2							uk_UA			uk-wrd-0174	uk word culture a2
+життя	uk	word	noun		n	життя		life	Таке життя!	That’s life!			A2							uk_UA			uk-wrd-0175	uk word feelings a2
+любов	uk	word	noun		f	любові		love	Любов не можна купити.	Love can’t be bought.			A2							uk_UA			uk-wrd-0176	uk word feelings a2
+думка	uk	word	noun		f	думки; думки		thought; opinion	На мою думку, це хороша ідея.	In my opinion, it’s a good idea.			B1							uk_UA			uk-wrd-0177	uk word ideas b1
+допомога	uk	word	noun		f	допомоги		help	Дякую за допомогу!	Thanks for your help!			A2							uk_UA			uk-wrd-0178	uk word basic a2
+війна	uk	word	noun		f	війни; війни		war	Війна змінила життя мільйонів людей.	The war changed the lives of millions of people.			B1							uk_UA			uk-wrd-0179	uk word society b1
+мир	uk	word	noun		m	миру		peace	Усі мріють про мир.	Everyone dreams of peace.			B1							uk_UA			uk-wrd-0180	uk word society b1
+свобода	uk	word	noun		f	свободи		freedom	Свобода — найвища цінність.	Freedom is the highest value.			B1							uk_UA			uk-wrd-0181	uk word society b1
+влада	uk	word	noun		f	влади		authorities; power	Міська влада обіцяє збудувати новий міст.	The city authorities promise to build a new bridge.			B2							uk_UA			uk-wrd-0182	uk word society b2
+громада	uk	word	noun		f	громади; громади		community	Наша громада допомагає переселенцям.	Our community helps displaced people.			B2							uk_UA			uk-wrd-0183	uk word society b2
+довіра	uk	word	noun		f	довіри		trust	Довіру легко втратити.	Trust is easy to lose.			B2							uk_UA			uk-wrd-0184	uk word society b2
+спадщина	uk	word	noun		f	спадщини		heritage	Борщ — частина нашої культурної спадщини.	Borshch is part of our cultural heritage.			C1							uk_UA			uk-wrd-0185	uk word society c1
+бути	uk	word	verb			є …; був		to be	Я буду вдома о шостій.	I’ll be at home at six.			A1							uk_UA			uk-wrd-0186	uk word basic a1
+мати	uk	word	verb			маю, маєш …; мав		to have	Я маю два квитки.	I have two tickets.			A1							uk_UA			uk-wrd-0187	uk word basic a1
+читати	uk	word	verb			читаю, читаєш …; читав		to read	Я читаю цікаву книжку.	I’m reading an interesting book.			A1							uk_UA		прочитати	uk-wrd-0188	uk word basic a1
+писати	uk	word	verb			пишу, пишеш …; писав		to write	Він пише листа мамі.	He’s writing a letter to his mum.			A1							uk_UA		написати	uk-wrd-0189	uk word basic a1
+говорити	uk	word	verb			говорю, говориш …; говорив		to speak, talk	Ви говорите українською?	Do you speak Ukrainian?			A1							uk_UA		сказати	uk-wrd-0190	uk word basic a1
+розмовляти	uk	word	verb			розмовляю, розмовляєш …; розмовляв		to talk, converse	Ми довго розмовляли.	We talked for a long time.			A1							uk_UA			uk-wrd-0191	uk word basic a1
+знати	uk	word	verb			знаю, знаєш …; знав		to know	Я не знаю, де він.	I don’t know where he is.			A1							uk_UA			uk-wrd-0192	uk word basic a1
+розуміти	uk	word	verb			розумію, розумієш …; розумів		to understand	Я не розумію.	I don’t understand.			A1							uk_UA		зрозуміти	uk-wrd-0193	uk word basic a1
+жити	uk	word	verb			живу, живеш …; жив		to live	Ми живемо в Києві.	We live in Kyiv.			A1							uk_UA			uk-wrd-0194	uk word basic a1
+працювати	uk	word	verb			працюю, працюєш …; працював		to work	Мама працює в лікарні.	Mum works at a hospital.			A1							uk_UA			uk-wrd-0195	uk word work a1
+робити	uk	word	verb			роблю, робиш …; робив		to do, make	Що ти робиш?	What are you doing?			A1							uk_UA		зробити	uk-wrd-0196	uk word basic a1
+хотіти	uk	word	verb			хочу, хочеш …; хотів		to want	Я хочу пити.	I’m thirsty.			A1							uk_UA			uk-wrd-0197	uk word basic a1
+могти	uk	word	verb			можу, можеш …; міг		can, be able to	Я не можу прийти.	I can’t come.			A1							uk_UA			uk-wrd-0198	uk word basic a1
+любити	uk	word	verb			люблю, любиш …; любив		to love, like	Я люблю каву.	I love coffee.			A1							uk_UA			uk-wrd-0199	uk word feelings a1
+іти	uk	word	verb			іду, ідеш …; ішов		to go (on foot, one way)	Куди ти йдеш?	Where are you going?			A1							uk_UA		піти	uk-wrd-0200	uk word travel a1
+ходити	uk	word	verb			ходжу, ходиш …; ходив		to go, walk (regularly)	Я щодня ходжу на роботу пішки.	I walk to work every day.			A1							uk_UA			uk-wrd-0201	uk word travel a1
+їхати	uk	word	verb			їду, їдеш …; їхав		to go (by transport, one way)	Ми їдемо до Львова.	We’re going to Lviv.			A1							uk_UA		поїхати	uk-wrd-0202	uk word travel a1
+їздити	uk	word	verb			їжджу, їздиш …; їздив		to travel (regularly)	Я часто їжджу у відрядження.	I often go on business trips.			A2							uk_UA			uk-wrd-0203	uk word travel a2
+летіти	uk	word	verb			лечу, летиш …; летів		to fly (one way)	Я лечу до Варшави.	I’m flying to Warsaw.			A2							uk_UA			uk-wrd-0204	uk word travel a2
+бігти	uk	word	verb			біжу, біжиш …; біг		to run (one way)	Я біжу на автобус!	I’m running for the bus!			A2							uk_UA			uk-wrd-0205	uk word basic a2
+нести	uk	word	verb			несу, несеш …; ніс		to carry (one way)	Що ти несеш?	What are you carrying?			A2							uk_UA			uk-wrd-0206	uk word basic a2
+прийти	uk	word	verb			прийду, прийдеш …; прийшов	pf	to come, arrive (on foot)	Коли ти прийдеш?	When will you come?			A1							uk_UA		приходити	uk-wrd-0207	uk word travel a1
+приїхати	uk	word	verb			приїду, приїдеш …; приїхав	pf	to arrive (by transport)	Гості приїхали вчора.	The guests arrived yesterday.			A1							uk_UA		приїжджати	uk-wrd-0208	uk word travel a1
+піти	uk	word	verb			піду, підеш …; пішов	pf	to go, leave	Мені вже час піти.	It’s time for me to go.			A1							uk_UA			uk-wrd-0209	uk word travel a1
+повертатися	uk	word	verb			повертаюся, повертаєшся …; повертався		to come back, return	Я повертаюся додому о шостій.	I get home at six.			A2							uk_UA		повернутися	uk-wrd-0210	uk word travel a2
+бачити	uk	word	verb			бачу, бачиш …; бачив		to see	Ти бачиш он той будинок?	Can you see that building over there?			A1							uk_UA		побачити	uk-wrd-0211	uk word basic a1
+дивитися	uk	word	verb			дивлюся, дивишся …; дивився		to watch, look	Ми дивимося фільм.	We’re watching a film.			A1							uk_UA		подивитися	uk-wrd-0212	uk word culture a1
+слухати	uk	word	verb			слухаю, слухаєш …; слухав		to listen	Я слухаю музику.	I’m listening to music.			A1							uk_UA		послухати	uk-wrd-0213	uk word culture a1
+їсти	uk	word	verb			їм, їси …; їв		to eat	Що ти їси?	What are you eating?			A1							uk_UA		з’їсти	uk-wrd-0214	uk word food a1
+пити	uk	word	verb			п’ю, п’єш …; пив		to drink	Я п’ю чай.	I’m drinking tea.			A1							uk_UA		випити	uk-wrd-0215	uk word food a1
+готувати	uk	word	verb			готую, готуєш …; готував		to cook, prepare	Мама готує вечерю.	Mum is cooking dinner.			A1							uk_UA		приготувати	uk-wrd-0216	uk word food a1
+купувати	uk	word	verb			купую, купуєш …; купував		to buy	Де ти купуєш овочі?	Where do you buy vegetables?			A1							uk_UA		купити	uk-wrd-0217	uk word money a1
+купити	uk	word	verb			куплю, купиш …; купив	pf	to buy (perfective)	Я куплю хліба.	I’ll buy some bread.			A1							uk_UA		купувати	uk-wrd-0218	uk word money a1
+платити	uk	word	verb			плачу, платиш …; платив		to pay	Я плачу карткою.	I pay by card.			A2							uk_UA		заплатити	uk-wrd-0219	uk word money a2
+коштувати	uk	word	verb			коштую, коштуєш …; коштував		to cost	Скільки коштує квиток?	How much is the ticket?			A1							uk_UA			uk-wrd-0220	uk word money a1
+давати	uk	word	verb			даю, даєш …; давав		to give	Він завжди дає хороші поради.	He always gives good advice.			A2							uk_UA		дати	uk-wrd-0221	uk word basic a2
+дати	uk	word	verb			дам, даси …; дав	pf	to give (perfective)	Дай мені ручку, будь ласка.	Give me a pen, please.			A1							uk_UA		давати	uk-wrd-0222	uk word basic a1
+брати	uk	word	verb			беру, береш …; брав		to take	Я завжди беру з собою парасольку.	I always take an umbrella with me.			A2							uk_UA		взяти	uk-wrd-0223	uk word basic a2
+взяти	uk	word	verb			візьму, візьмеш …; взяв	pf	to take (perfective)	Візьми ключі!	Take the keys!			A1							uk_UA		брати	uk-wrd-0224	uk word basic a1
+чекати	uk	word	verb			чекаю, чекаєш …; чекав		to wait	Я чекаю на тебе.	I’m waiting for you.			A1							uk_UA		почекати	uk-wrd-0225	uk word basic a1
+шукати	uk	word	verb			шукаю, шукаєш …; шукав		to look for	Я шукаю ключі.	I’m looking for my keys.			A1							uk_UA		знайти	uk-wrd-0226	uk word basic a1
+знайти	uk	word	verb			знайду, знайдеш …; знайшов	pf	to find (perfective)	Я знайшов твій телефон!	I’ve found your phone!			A2							uk_UA		знаходити	uk-wrd-0227	uk word basic a2
+думати	uk	word	verb			думаю, думаєш …; думав		to think	Я думаю, що ти маєш рацію.	I think you’re right.			A1							uk_UA		подумати	uk-wrd-0228	uk word ideas a1
+вчити	uk	word	verb			вчу, вчиш …; вчив		to learn; to teach	Я вчу нові слова.	I’m learning new words.			A1							uk_UA		вивчити	uk-wrd-0229	uk word school a1
+вчитися	uk	word	verb			вчуся, вчишся …; вчився		to study, learn	Я вчуся в університеті.	I study at university.			A1							uk_UA			uk-wrd-0230	uk word school a1
+вивчати	uk	word	verb			вивчаю, вивчаєш …; вивчав		to study (a subject)	Я вивчаю українську мову.	I’m studying Ukrainian.			A1							uk_UA		вивчити	uk-wrd-0231	uk word school a1
+відповідати	uk	word	verb			відповідаю, відповідаєш …; відповідав		to answer	Він не відповідає на дзвінки.	He isn’t answering his calls.			A2							uk_UA		відповісти	uk-wrd-0232	uk word school a2
+питати	uk	word	verb			питаю, питаєш …; питав		to ask (a question)	Чому ти питаєш?	Why are you asking?			A1							uk_UA		запитати	uk-wrd-0233	uk word basic a1
+просити	uk	word	verb			прошу, просиш …; просив		to ask for, request	Я прошу вас прийти раніше.	I’m asking you to come earlier.			A2							uk_UA		попросити	uk-wrd-0234	uk word basic a2
+допомагати	uk	word	verb			допомагаю, допомагаєш …; допомагав		to help	Я допомагаю мамі на кухні.	I help Mum in the kitchen.			A1							uk_UA		допомогти	uk-wrd-0235	uk word basic a1
+допомогти	uk	word	verb			допоможу, допоможеш …; допоміг	pf	to help (perfective)	Допоможи мені, будь ласка!	Help me, please!			A2							uk_UA		допомагати	uk-wrd-0236	uk word basic a2
+дзвонити	uk	word	verb			дзвоню, дзвониш …; дзвонив		to call, ring	Я дзвоню мамі щодня.	I call my mum every day.			A1							uk_UA		подзвонити	uk-wrd-0237	uk word basic a1
+зустрічатися	uk	word	verb			зустрічаюся, зустрічаєшся …; зустрічався		to meet (each other)	Ми зустрічаємося біля театру.	We meet by the theatre.			A2							uk_UA		зустрітися	uk-wrd-0238	uk word people a2
+подобатися	uk	word	verb			подобаюся, подобаєшся …; подобався		to appeal to (мені подобається = I like)	Мені подобається ця пісня.	I like this song.			A1							uk_UA			uk-wrd-0239	uk word feelings a1
+сміятися	uk	word	verb			сміюся, смієшся …; сміявся		to laugh	Чому ти смієшся?	Why are you laughing?			A2							uk_UA			uk-wrd-0240	uk word feelings a2
+спати	uk	word	verb			сплю, спиш …; спав		to sleep	Діти вже сплять.	The children are already asleep.			A1							uk_UA			uk-wrd-0241	uk word basic a1
+вставати	uk	word	verb			встаю, встаєш …; вставав		to get up	Я встаю о сьомій.	I get up at seven.			A1							uk_UA		встати	uk-wrd-0242	uk word basic a1
+починати	uk	word	verb			починаю, починаєш …; починав		to begin, start	Ми починаємо о дев’ятій.	We start at nine.			A2							uk_UA		почати	uk-wrd-0243	uk word basic a2
+закінчувати	uk	word	verb			закінчую, закінчуєш …; закінчував		to finish	Коли ти закінчуєш роботу?	When do you finish work?			A2							uk_UA		закінчити	uk-wrd-0244	uk word basic a2
+відкривати	uk	word	verb			відкриваю, відкриваєш …; відкривав		to open	Він відкриває вікно.	He opens the window.			A2							uk_UA		відкрити	uk-wrd-0245	uk word basic a2
+зачиняти	uk	word	verb			зачиняю, зачиняєш …; зачиняв		to close, shut	Зачиняй двері!	Shut the door!			A2							uk_UA		зачинити	uk-wrd-0246	uk word home a2
+грати	uk	word	verb			граю, граєш …; грав		to play	Діти грають у футбол.	The children are playing football.			A1							uk_UA			uk-wrd-0247	uk word culture a1
+гуляти	uk	word	verb			гуляю, гуляєш …; гуляв		to walk, stroll	Ми гуляємо в парку.	We’re walking in the park.			A1							uk_UA			uk-wrd-0248	uk word culture a1
+співати	uk	word	verb			співаю, співаєш …; співав		to sing	Вона гарно співає.	She sings beautifully.			A1							uk_UA		заспівати	uk-wrd-0249	uk word culture a1
+танцювати	uk	word	verb			танцюю, танцюєш …; танцював		to dance	Ти вмієш танцювати?	Can you dance?			A2							uk_UA			uk-wrd-0250	uk word culture a2
+плавати	uk	word	verb			плаваю, плаваєш …; плавав		to swim	Я плаваю в басейні.	I swim in the pool.			A2							uk_UA			uk-wrd-0251	uk word culture a2
+відпочивати	uk	word	verb			відпочиваю, відпочиваєш …; відпочивав		to rest, be on holiday	Улітку ми відпочиваємо на морі.	In summer we holiday at the seaside.			A2							uk_UA		відпочити	uk-wrd-0252	uk word travel a2
+подорожувати	uk	word	verb			подорожую, подорожуєш …; подорожував		to travel	Я люблю подорожувати.	I love travelling.			A2							uk_UA			uk-wrd-0253	uk word travel a2
+сидіти	uk	word	verb			сиджу, сидиш …; сидів		to sit	Він сидить біля вікна.	He’s sitting by the window.			A2							uk_UA			uk-wrd-0254	uk word basic a2
+стояти	uk	word	verb			стою, стоїш …; стояв		to stand	Машина стоїть перед будинком.	The car is parked in front of the house.			A2							uk_UA			uk-wrd-0255	uk word basic a2
+лежати	uk	word	verb			лежу, лежиш …; лежав		to lie	Книжка лежить на столі.	The book is lying on the table.			A2							uk_UA			uk-wrd-0256	uk word basic a2
+сідати	uk	word	verb			сідаю, сідаєш …; сідав		to sit down	Сідайте, будь ласка.	Please sit down.			A2							uk_UA		сісти	uk-wrd-0257	uk word basic a2
+пам’ятати	uk	word	verb			пам’ятаю, пам’ятаєш …; пам’ятав		to remember	Я добре пам’ятаю той день.	I remember that day well.			A2							uk_UA			uk-wrd-0258	uk word ideas a2
+забувати	uk	word	verb			забую, забуєш …; забував		to forget	Я завжди забуваю ключі.	I always forget my keys.			A2							uk_UA		забути	uk-wrd-0259	uk word basic a2
+забути	uk	word	verb			забуду, забудеш …; забув	pf	to forget (perfective)	Не забудь паспорт!	Don’t forget your passport!			A2							uk_UA		забувати	uk-wrd-0260	uk word basic a2
+вміти	uk	word	verb			вмію, вмієш …; вмів		to know how to, can	Я вмію плавати.	I can swim.			A2							uk_UA			uk-wrd-0261	uk word basic a2
+мусити	uk	word	verb			мушу, мусиш …; мусив		must, have to	Я мушу йти.	I have to go.			B1							uk_UA			uk-wrd-0262	uk word basic b1
+кохати	uk	word	verb			кохаю, кохаєш …; кохав		to love (romantically)	Я тебе кохаю.	I love you.			A2							uk_UA			uk-wrd-0263	uk word feelings a2
+хвилюватися	uk	word	verb			хвилююся, хвилюєшся …; хвилювався		to worry	Не хвилюйся, усе буде добре.	Don’t worry, everything will be fine.			B1							uk_UA			uk-wrd-0264	uk word feelings b1
+вирішувати	uk	word	verb			вирішую, вирішуєш …; вирішував		to decide; to solve	Хто це вирішує?	Who decides that?			B1							uk_UA		вирішити	uk-wrd-0265	uk word work b1
+обговорювати	uk	word	verb			обговорюю, обговорюєш …; обговорював		to discuss	Ми обговорюємо план.	We’re discussing the plan.			B1							uk_UA		обговорити	uk-wrd-0266	uk word work b1
+пояснювати	uk	word	verb			пояснюю, пояснюєш …; пояснював		to explain	Учитель пояснює правило.	The teacher explains the rule.			B1							uk_UA		пояснити	uk-wrd-0267	uk word school b1
+пишатися	uk	word	verb			пишаюся, пишаєшся …; пишався		to be proud of	Ми пишаємося нашим сином.	We’re proud of our son.			B2							uk_UA			uk-wrd-0268	uk word feelings b2
+сумувати	uk	word	verb			сумую, сумуєш …; сумував		to miss; to be sad	Я сумую за домом.	I miss home.			B1							uk_UA			uk-wrd-0269	uk word feelings b1
+дякувати	uk	word	verb			дякую, дякуєш …; дякував		to thank	Дякую вам за допомогу.	Thank you for your help.			A1							uk_UA			uk-wrd-0270	uk word basic a1
+вибачатися	uk	word	verb			вибачаюся, вибачаєшся …; вибачався		to apologise	Він довго вибачався перед нею.	He apologised to her for a long time.			B1							uk_UA		вибачитися	uk-wrd-0271	uk word people b1
+одружуватися	uk	word	verb			одружуюся, одружуєшся …; одружувався		to get married	Вони одружуються в червні.	They’re getting married in June.			B1							uk_UA		одружитися	uk-wrd-0272	uk word family b1
+опановувати	uk	word	verb			опановую, опановуєш …; опановував		to master	Він швидко опановує нові навички.	He quickly masters new skills.			C1							uk_UA		опанувати	uk-wrd-0273	uk word work c1
+впоратися	uk	word	verb			впораюся, впораєшся …; впорався	pf	to cope, manage (perfective)	Ми впоралися з цим завданням.	We managed this task.			B2							uk_UA			uk-wrd-0274	uk word basic b2
+новий	uk	word	adjective			новий, нова, нове, нові		new	У мене новий телефон.	I have a new phone.			A1							uk_UA			uk-wrd-0275	uk word describe a1
+старий	uk	word	adjective			старий, стара, старе, старі		old	Це дуже старе місто.	This is a very old town.			A1							uk_UA			uk-wrd-0276	uk word describe a1
+великий	uk	word	adjective			великий, велика, велике, великі		big	Київ — велике місто.	Kyiv is a big city.			A1							uk_UA			uk-wrd-0277	uk word describe a1
+маленький	uk	word	adjective			маленький, маленька, маленьке, маленькі		small, little	У нас маленька квартира.	We have a small flat.			A1							uk_UA			uk-wrd-0278	uk word describe a1
+гарний	uk	word	adjective			гарний, гарна, гарне, гарні		beautiful; good	Сьогодні гарна погода.	The weather is lovely today.			A1							uk_UA			uk-wrd-0279	uk word describe a1
+добрий	uk	word	adjective			добрий, добра, добре, добрі		kind; good	Він дуже добра людина.	He’s a very kind person.			A1							uk_UA			uk-wrd-0280	uk word describe a1
+поганий	uk	word	adjective			поганий, погана, погане, погані		bad	У мене поганий настрій.	I’m in a bad mood.			A1							uk_UA			uk-wrd-0281	uk word describe a1
+цікавий	uk	word	adjective			цікавий, цікава, цікаве, цікаві		interesting	Це дуже цікава книжка.	This is a very interesting book.			A1							uk_UA			uk-wrd-0282	uk word describe a1
+смачний	uk	word	adjective			смачний, смачна, смачне, смачні		tasty, delicious	Борщ дуже смачний.	The borshch is very tasty.			A1							uk_UA			uk-wrd-0283	uk word food a1
+дорогий	uk	word	adjective			дорогий, дорога, дороге, дорогі		expensive; dear	Цей ресторан дуже дорогий.	This restaurant is very expensive.			A1							uk_UA			uk-wrd-0284	uk word money a1
+дешевий	uk	word	adjective			дешевий, дешева, дешеве, дешеві		cheap	Тут дешева кава.	The coffee is cheap here.			A1							uk_UA			uk-wrd-0285	uk word money a1
+теплий	uk	word	adjective			теплий, тепла, тепле, теплі		warm	Сьогодні теплий день.	It’s a warm day today.			A1							uk_UA			uk-wrd-0286	uk word nature a1
+холодний	uk	word	adjective			холодний, холодна, холодне, холодні		cold	Вода в морі ще холодна.	The sea is still cold.			A1							uk_UA			uk-wrd-0287	uk word nature a1
+гарячий	uk	word	adjective			гарячий, гаряча, гаряче, гарячі		hot (to the touch)	Обережно, чай гарячий!	Careful, the tea is hot!			A1							uk_UA			uk-wrd-0288	uk word food a1
+молодий	uk	word	adjective			молодий, молода, молоде, молоді		young	Наш лікар дуже молодий.	Our doctor is very young.			A1							uk_UA			uk-wrd-0289	uk word people a1
+високий	uk	word	adjective			високий, висока, високе, високі		tall, high	Мій брат дуже високий.	My brother is very tall.			A1							uk_UA			uk-wrd-0290	uk word describe a1
+низький	uk	word	adjective			низький, низька, низьке, низькі		low; short	Тут низька стеля.	The ceiling is low here.			A2							uk_UA			uk-wrd-0291	uk word describe a2
+довгий	uk	word	adjective			довгий, довга, довге, довгі		long	Це був довгий день.	It was a long day.			A1							uk_UA			uk-wrd-0292	uk word describe a1
+короткий	uk	word	adjective			короткий, коротка, коротке, короткі		short	Напиши короткий лист.	Write a short letter.			A2							uk_UA			uk-wrd-0293	uk word describe a2
+легкий	uk	word	adjective			легкий, легка, легке, легкі		easy; light	Це легке питання.	It’s an easy question.			A2							uk_UA			uk-wrd-0294	uk word describe a2
+важкий	uk	word	adjective			важкий, важка, важке, важкі		heavy; difficult	Моя валіза дуже важка.	My suitcase is very heavy.			A2							uk_UA			uk-wrd-0295	uk word describe a2
+швидкий	uk	word	adjective			швидкий, швидка, швидке, швидкі		fast	Це найшвидший поїзд.	This is the fastest train.			A2							uk_UA			uk-wrd-0296	uk word describe a2
+повільний	uk	word	adjective			повільний, повільна, повільне, повільні		slow	Інтернет сьогодні дуже повільний.	The internet is very slow today.			A2							uk_UA			uk-wrd-0297	uk word describe a2
+щасливий	uk	word	adjective			щасливий, щаслива, щасливе, щасливі		happy	Я дуже щаслива.	I’m very happy.			A2							uk_UA			uk-wrd-0298	uk word feelings a2
+сумний	uk	word	adjective			сумний, сумна, сумне, сумні		sad	Чому ти такий сумний?	Why are you so sad?			A2							uk_UA			uk-wrd-0299	uk word feelings a2
+втомлений	uk	word	adjective			втомлений, втомлена, втомлене, втомлені		tired	Я сьогодні дуже втомлений.	I’m very tired today.			A2							uk_UA			uk-wrd-0300	uk word feelings a2
+вільний	uk	word	adjective			вільний, вільна, вільне, вільні		free	Цей столик вільний?	Is this table free?			A1							uk_UA			uk-wrd-0301	uk word basic a1
+зайнятий	uk	word	adjective			зайнятий, зайнята, зайняте, зайняті		busy	Вибач, я зараз зайнята.	Sorry, I’m busy right now.			A2							uk_UA			uk-wrd-0302	uk word basic a2
+близький	uk	word	adjective			близький, близька, близьке, близькі		near; close	Він мій близький друг.	He’s a close friend of mine.			A2							uk_UA			uk-wrd-0303	uk word people a2
+далекий	uk	word	adjective			далекий, далека, далеке, далекі		far, distant	Це далека дорога.	It’s a long way.			A2							uk_UA			uk-wrd-0304	uk word travel a2
+синій	uk	word	adjective			синій, синя, синє, сині		blue	Яке синє небо!	What a blue sky!			A1							uk_UA			uk-wrd-0305	uk word colour a1
+червоний	uk	word	adjective			червоний, червона, червоне, червоні		red	Я купила червону сукню.	I bought a red dress.			A1							uk_UA			uk-wrd-0306	uk word colour a1
+зелений	uk	word	adjective			зелений, зелена, зелене, зелені		green	У неї зелені очі.	She has green eyes.			A1							uk_UA			uk-wrd-0307	uk word colour a1
+білий	uk	word	adjective			білий, біла, біле, білі		white	Взимку все біле.	In winter everything is white.			A1							uk_UA			uk-wrd-0308	uk word colour a1
+чорний	uk	word	adjective			чорний, чорна, чорне, чорні		black	Я п’ю чорну каву.	I drink black coffee.			A1							uk_UA			uk-wrd-0309	uk word colour a1
+жовтий	uk	word	adjective			жовтий, жовта, жовте, жовті		yellow	Прапор України синьо-жовтий.	The flag of Ukraine is blue and yellow.			A1							uk_UA			uk-wrd-0310	uk word colour a1
+український	uk	word	adjective			український, українська, українське, українські		Ukrainian	Я вивчаю українську мову.	I’m learning Ukrainian.			A1							uk_UA			uk-wrd-0311	uk word culture a1
+улюблений	uk	word	adjective			улюблений, улюблена, улюблене, улюблені		favourite	Це моя улюблена пісня.	This is my favourite song.			A1							uk_UA			uk-wrd-0312	uk word feelings a1
+останній	uk	word	adjective			останній, остання, останнє, останні		last	Це останній автобус.	This is the last bus.			A2							uk_UA			uk-wrd-0313	uk word time a2
+справжній	uk	word	adjective			справжній, справжня, справжнє, справжні		real, genuine	Він справжній друг.	He’s a real friend.			B1							uk_UA			uk-wrd-0314	uk word describe b1
+важливий	uk	word	adjective			важливий, важлива, важливе, важливі		important	Це дуже важливе питання.	This is a very important question.			A2							uk_UA			uk-wrd-0315	uk word ideas a2
+складний	uk	word	adjective			складний, складна, складне, складні		difficult, complicated	Українська граматика не така вже й складна.	Ukrainian grammar isn’t all that difficult.			A2							uk_UA			uk-wrd-0316	uk word ideas a2
+простий	uk	word	adjective			простий, проста, просте, прості		simple	Відповідь дуже проста.	The answer is very simple.			A2							uk_UA			uk-wrd-0317	uk word ideas a2
+сучасний	uk	word	adjective			сучасний, сучасна, сучасне, сучасні		modern	Це сучасне місто.	It’s a modern city.			B1							uk_UA			uk-wrd-0318	uk word describe b1
+відомий	uk	word	adjective			відомий, відома, відоме, відомі		famous, well known	Це відомий письменник.	He’s a famous writer.			B1							uk_UA			uk-wrd-0319	uk word culture b1
+чистий	uk	word	adjective			чистий, чиста, чисте, чисті		clean	У кімнаті чисто й тихо.	The room is clean and quiet.			A2							uk_UA			uk-wrd-0320	uk word home a2
+тихий	uk	word	adjective			тихий, тиха, тихе, тихі		quiet	Ми живемо на тихій вулиці.	We live on a quiet street.			A2							uk_UA			uk-wrd-0321	uk word town a2
+дуже	uk	word	adverb					very	Дуже дякую!	Thank you very much!			A1							uk_UA			uk-wrd-0322	uk word basic a1
+тут	uk	word	adverb					here	Я живу тут.	I live here.			A1							uk_UA			uk-wrd-0323	uk word basic a1
+там	uk	word	adverb					there	Що там?	What’s there?			A1							uk_UA			uk-wrd-0324	uk word basic a1
+зараз	uk	word	adverb					now, right now	Я зараз зайнятий.	I’m busy right now.			A1							uk_UA			uk-wrd-0325	uk word time a1
+тепер	uk	word	adverb					now (these days)	Тепер я живу в Києві.	Now I live in Kyiv.			A2							uk_UA			uk-wrd-0326	uk word time a2
+сьогодні	uk	word	adverb					today	Сьогодні неділя.	Today is Sunday.			A1							uk_UA			uk-wrd-0327	uk word time a1
+завтра	uk	word	adverb					tomorrow	До завтра!	See you tomorrow!			A1							uk_UA			uk-wrd-0328	uk word time a1
+вчора	uk	word	adverb					yesterday	Учора йшов дощ.	It rained yesterday.			A1							uk_UA			uk-wrd-0329	uk word time a1
+завжди	uk	word	adverb					always	Він завжди запізнюється.	He’s always late.			A1							uk_UA			uk-wrd-0330	uk word time a1
+ніколи	uk	word	adverb					never	Я ніколи не був у Франції.	I’ve never been to France.			A1							uk_UA			uk-wrd-0331	uk word time a1
+часто	uk	word	adverb					often	Ми часто ходимо в кіно.	We often go to the cinema.			A1							uk_UA			uk-wrd-0332	uk word time a1
+іноді	uk	word	adverb					sometimes	Іноді я працюю вдома.	Sometimes I work from home.			A1							uk_UA			uk-wrd-0333	uk word time a1
+вже	uk	word	adverb					already	Я вже поїв.	I’ve already eaten.			A1							uk_UA			uk-wrd-0334	uk word time a1
+ще	uk	word	adverb					still; more	Він ще спить.	He’s still asleep.			A1							uk_UA			uk-wrd-0335	uk word time a1
+разом	uk	word	adverb					together	Ходімо разом!	Let’s go together!			A1							uk_UA			uk-wrd-0336	uk word basic a1
+швидко	uk	word	adverb					quickly	Іди швидше!	Walk faster!			A1							uk_UA			uk-wrd-0337	uk word describe a1
+повільно	uk	word	adverb					slowly	Говоріть, будь ласка, повільно.	Please speak slowly.			A1							uk_UA			uk-wrd-0338	uk word describe a1
+добре	uk	word	adverb					well; OK	Добре, домовилися.	OK, it’s a deal.			A1							uk_UA			uk-wrd-0339	uk word basic a1
+погано	uk	word	adverb					badly	Мені погано.	I don’t feel well.			A1							uk_UA			uk-wrd-0340	uk word basic a1
+багато	uk	word	adverb					a lot, many	У мене багато роботи.	I have a lot of work.			A1							uk_UA			uk-wrd-0341	uk word basic a1
+мало	uk	word	adverb					little, few	У нас мало часу.	We have little time.			A1							uk_UA			uk-wrd-0342	uk word basic a1
+трохи	uk	word	adverb					a little	Я трохи говорю українською.	I speak a little Ukrainian.			A1							uk_UA			uk-wrd-0343	uk word basic a1
+вдома	uk	word	adverb					at home	Мама вдома?	Is Mum at home?			A1							uk_UA			uk-wrd-0344	uk word home a1
+додому	uk	word	adverb					home (where to)	Я йду додому.	I’m going home.			A1							uk_UA			uk-wrd-0345	uk word home a1
+пішки	uk	word	adverb					on foot	Я ходжу на роботу пішки.	I walk to work.			A1							uk_UA			uk-wrd-0346	uk word travel a1
+тому	uk	word	adverb					so, that’s why; ago	Пішов дощ, тому ми залишилися вдома.	It started raining, so we stayed at home.			A2							uk_UA			uk-wrd-0347	uk word ideas a2
+бо	uk	word	adverb					because	Я не прийду, бо захворів.	I won’t come because I’m ill.			A2							uk_UA			uk-wrd-0348	uk word ideas a2
+але	uk	word	adverb					but	Я хочу, але не можу.	I want to, but I can’t.			A1							uk_UA			uk-wrd-0349	uk word ideas a1
+якщо	uk	word	adverb					if	Якщо буде дощ, ми залишимося вдома.	If it rains, we’ll stay at home.			A2							uk_UA			uk-wrd-0350	uk word ideas a2
+мабуть	uk	word	adverb					probably	Мабуть, він уже вдома.	He’s probably at home already.			B1							uk_UA			uk-wrd-0351	uk word ideas b1
+звичайно	uk	word	adverb					of course	Звичайно, я допоможу!	Of course I’ll help!			A1							uk_UA			uk-wrd-0352	uk word basic a1
+на жаль	uk	word	adverb					unfortunately	На жаль, я не можу прийти.	Unfortunately, I can’t come.			A2							uk_UA			uk-wrd-0353	uk word basic a2
+дякую	uk	phrase	phrase					thank you	Дякую за допомогу!	Thanks for the help!			A1							uk_UA			uk-wrd-0354	uk word basic a1
+будь ласка	uk	phrase	phrase					please; you’re welcome	Каву, будь ласка.	A coffee, please.			A1							uk_UA			uk-wrd-0355	uk word basic a1
+вибачте	uk	phrase	phrase					excuse me; sorry	Вибачте, де тут вокзал?	Excuse me, where is the station?			A1							uk_UA			uk-wrd-0356	uk word basic a1
+привіт	uk	phrase	phrase					hi	Привіт! Як справи?	Hi! How are you?			A1							uk_UA			uk-wrd-0357	uk word basic a1
+добрий день	uk	phrase	phrase					good afternoon, hello	Добрий день! Чим можу допомогти?	Hello! How can I help?			A1							uk_UA			uk-wrd-0358	uk word basic a1
+до побачення	uk	phrase	phrase					goodbye	До побачення, до завтра!	Goodbye, see you tomorrow!			A1							uk_UA			uk-wrd-0359	uk word basic a1
+як справи?	uk	phrase	phrase					how are you?	Привіт, Олено! Як справи?	Hi Olena! How are you?			A1							uk_UA			uk-wrd-0360	uk word basic a1
+дуже приємно	uk	phrase	phrase					nice to meet you	Мене звати Андрій. — Дуже приємно!	My name is Andrii. — Nice to meet you!			A1							uk_UA			uk-wrd-0361	uk word basic a1
+смачного	uk	phrase	phrase					enjoy your meal	Смачного!	Enjoy your meal!			A1							uk_UA			uk-wrd-0362	uk word food a1
+на здоров’я	uk	phrase	phrase					bless you; you’re welcome; cheers	Дякую за обід! — На здоров’я!	Thanks for lunch! — You’re welcome!			A2							uk_UA			uk-wrd-0363	uk word food a2
+будьмо	uk	phrase	phrase					cheers (a toast)	Ну, будьмо!	Well, cheers!			A2							uk_UA			uk-wrd-0364	uk word food a2
+нічого страшного	uk	phrase	phrase					never mind, no problem	Вибачте за запізнення. — Нічого страшного.	Sorry I’m late. — No problem.			A2							uk_UA			uk-wrd-0365	uk word basic a2
+усе гаразд	uk	phrase	phrase					everything’s fine	Не хвилюйся, усе гаразд.	Don’t worry, everything’s fine.			A2							uk_UA			uk-wrd-0366	uk word basic a2
+з днем народження	uk	phrase	phrase					happy birthday	З днем народження, мамо!	Happy birthday, Mum!			A1							uk_UA			uk-wrd-0367	uk word culture a1
+на все добре	uk	phrase	phrase					all the best (goodbye)	Дякую, на все добре!	Thank you, all the best!			A2							uk_UA			uk-wrd-0368	uk word basic a2
