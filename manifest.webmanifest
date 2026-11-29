@@ -1,7 +1,7 @@
 {
-  "name": "Kasus: Russian, German, Turkish and Vietnamese",
-  "short_name": "Kasus",
-  "description": "Kasus: grammar drills, harder mixed tasks, a diagnosis of where you need help, and Anki-style flashcards for Russian, German, Turkish and Vietnamese, sorted by CEFR level.",
+  "name": "Glossa: Russian, German, Turkish and Vietnamese",
+  "short_name": "Glossa",
+  "description": "Glossa: grammar drills, harder mixed tasks, a diagnosis of where you need help, and Anki-style flashcards for Russian, German, Turkish and Vietnamese, sorted by CEFR level.",
   "lang": "ru",
   "start_url": "./",
   "scope": "./",

@@ -1,4 +1,4 @@
-/* Progress storage for Kasus.
+/* Progress storage for Glossa.
    Everything the app remembers lives in localStorage under these prefixes. This file:
    - stamps every write with a time, so two copies can be merged (newest wins);
    - asks the browser to keep the data (persistent storage);
@@ -45,7 +45,7 @@ window.GRSetTheme = function (t) { try { if (t === 'light' || t === 'dark') { lo
   }
   // Merge one snapshot into this device. Returns true if anything changed here.
   function merge(snap) {
-    if (!snap || snap.app !== 'grammar-app' || !snap.data) throw new Error('This is not a Kasus progress file.');
+    if (!snap || snap.app !== 'grammar-app' || !snap.data) throw new Error('This is not a Glossa progress file.');
     let changed = false;
     Object.entries(snap.data).forEach(([k, rec]) => {
       if (!tracked(k) || !rec) return;
@@ -137,7 +137,7 @@ window.GRSetTheme = function (t) { try { if (t === 'light' || t === 'dark') { lo
       const changedHere = remote ? merge(remote) : false;
       const body = JSON.stringify({ files: { [FILE]: { content: JSON.stringify(snapshot()) } } });
       if (id) await gh('/gists/' + id, { method: 'PATCH', body });
-      else { const g = await gh('/gists', { method: 'POST', body: JSON.stringify({ description: 'Kasus: grammar app progress', public: false, files: { [FILE]: { content: JSON.stringify(snapshot()) } } }) }); id = g.id; }
+      else { const g = await gh('/gists', { method: 'POST', body: JSON.stringify({ description: 'Glossa: grammar app progress', public: false, files: { [FILE]: { content: JSON.stringify(snapshot()) } } }) }); id = g.id; }
       syncCfg.gist = id; syncCfg.last = Date.now();
       rawSet.call(ls, SYNC, JSON.stringify(syncCfg));
       if (changedHere) { window.dispatchEvent(new CustomEvent('gr-progress-merged')); toast(); }

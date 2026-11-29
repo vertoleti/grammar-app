@@ -139,7 +139,7 @@ def build(code, cfg):
 <meta name="theme-color" content="#f6f6f4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Kasus">
+<meta name="apple-mobile-web-app-title" content="Glossa">
 <link rel="manifest" href="{R}manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="{R}icons/favicon-32.png">
 <link rel="apple-touch-icon" href="{R}icons/apple-touch-icon.png">
