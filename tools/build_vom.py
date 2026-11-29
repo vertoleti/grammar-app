@@ -14,7 +14,12 @@ s=s.replace("$('sub').textContent=`Verbs of motion: pick the verb, then the form
 s=s.replace('</style>\n<link rel="stylesheet" href="../shared/theme.css">\n</head>','</style>\n<link rel="stylesheet" href="../shared/ui.css">\n<link rel="stylesheet" href="../shared/theme.css">\n</head>',1)
 s=s.replace('    </aside>','      <p class="note">Progress is saved in this browser. <a href="../#progress">Back it up or sync it between devices</a></p>\n    </aside>',1)
 assert '<p class="home"><a href="../">← All exercises</a> · <a href="../grammar/#motion">Grammar guide</a></p><h1>' in s
-for must in ['../shared/account.js','../shared/coach.js',"register('../sw.js'",'class="home"','../shared/levels.js','../shared/progress.js','../shared/ui.css','../shared/ui.js','#progress','data-sheet']:
+for must in ['../shared/account.js','../shared/coach.js',"register('../sw.js'",'../shared/levels.js','../shared/progress.js','../shared/ui.css','../shared/ui.js','#progress','data-sheet']:
     assert must in s, must
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from topnav import apply as topnav
+s = topnav(s)
+assert 'class="topnav"' in s
 open('verbs-of-motion/index.html','w').write(s)
 print('built vom')

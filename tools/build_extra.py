@@ -1,6 +1,8 @@
 # Builds the pages that don't use the grammar engine: weekly review, der/die/das, reading, phrasebook, exam.
 # Run from the repo root:  python3 tools/build_extra.py
-import os
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from topnav import apply as topnav
 
 def shell(path, lang, title, en, num, color, body, scripts, sub='', score=True):
     depth = path.count('/')           # 'review/index.html' -> 1, 'de/review/index.html' -> 2
@@ -57,7 +59,7 @@ def shell(path, lang, title, en, num, color, body, scripts, sub='', score=True):
 </html>
 '''
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    open(path, 'w').write(page)
+    open(path, 'w').write(topnav(page))
     return path
 
 built = []

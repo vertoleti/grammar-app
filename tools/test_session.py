@@ -21,7 +21,7 @@ async def main():
             else:
                 await pg.click("#next"); await pg.wait_for_timeout(450)
         print("mix finished:", await pg.locator("#again").count()>0, "| done key:", await pg.evaluate("localStorage.getItem('de-done-de-mix')"))
-        await pg.click(".home a"); await pg.wait_for_timeout(800)
+        await pg.click(".topnav .back"); await pg.wait_for_timeout(800)
         print("back at:", pg.url.replace(B,'/'), "| session:", await pg.locator("#sess .shead span").inner_text(), "| tab today visible:", await pg.locator("#t-today").is_visible())
         print("errors",e); await b.close()
 asyncio.run(main())

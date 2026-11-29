@@ -1,4 +1,6 @@
-import os
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from topnav import apply as topnav
 T='''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -152,7 +154,7 @@ pages['time']=dict(num='19',color='#3f6fb5',title='Время',en='Time expressi
 T=T.replace('<script src="data.js"></script>','<script src="../shared/lines.js"></script>\n<script src="data.js"></script>')
 for k,v in pages.items():
     os.makedirs(k,exist_ok=True)
-    open(f'{k}/index.html','w').write(T.format(**v))
+    open(f'{k}/index.html','w').write(topnav(T.format(**v)))
 print('ok')
 
 # ---------- combined pages: Daily mix and placement test ----------
@@ -165,7 +167,7 @@ def multi(slug,builder,color,title,en,sub,desc,about,hide):
       '<script src="../shared/catalog.js"></script>\n<script src="../shared/coach.js"></script>\n<script src="../shared/lines.js"></script>\n<script>window.ALL=[]</script>\n'+data+
       f'<script src="../shared/multi.js"></script>\n<script>{builder}()</script>')
     if hide: h=h.replace('</style>','#lvls,#topics,#sizes{display:none}.grp:has(#lvls),.grp:has(#topics),.grp:has(#sizes){display:none}</style>')
-    os.makedirs(slug,exist_ok=True); open(f'{slug}/index.html','w').write(h)
+    os.makedirs(slug,exist_ok=True); open(f'{slug}/index.html','w').write(topnav(h))
 multi('mix','buildMix','#141414','Ежедневная смесь','Daily mix','about 10 minutes of everything',
  'One short daily session: grammar mistakes that are due, then the topics you most need, across every line.',
  '<h2>How the daily mix works</h2><div class="cols"><div><p>Each round starts with grammar mistakes that are due again (they come back after 1, 3, 7 and 21 days). The rest is one recommended question from each line in turn, starting with the lines that have the most topics left to learn.</p></div><div><p>Your level filter applies here too. Answers count toward each line’s progress, your daily goal and your streak, exactly as if you had practised on that line’s page.</p></div></div>',False)
@@ -181,7 +183,7 @@ def practice(slug,v,aside,keys):
     h=re.sub(r'<aside class="ctrls" data-sheet>.*?</aside>','<aside class="ctrls" data-sheet>'+aside+'</aside>',h,flags=re.S)
     h=h.replace('<script src="../shared/engine.js"></script>','<script src="app.js"></script>')
     h=re.sub(r'<p class="keys">.*?</p>','<p class="keys">'+keys+'</p>',h)
-    os.makedirs(slug,exist_ok=True); open(f'{slug}/index.html','w').write(h)
+    os.makedirs(slug,exist_ok=True); open(f'{slug}/index.html','w').write(topnav(h))
 LV='<section class="grp" data-all="All levels" data-fmt="Level {v}"><h3>Level</h3><div class="seg segctl" id="lvls" role="group" aria-label="Level"></div></section>'
 NOTE='<p class="note">Progress is saved in this browser. <a href="../profile/">Sign in to keep it on every device</a></p>'
 practice('sentences',dict(num='9',color='#3949ab',title='Предложения',en='Sentences',sub='translate, order, dictation, mistakes',desc='Whole-sentence Russian practice: translate, put words in order, write what you hear, find the mistake.',

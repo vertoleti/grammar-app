@@ -243,3 +243,31 @@ html::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .gtag.new{background:var(--sunk);color:var(--ink)}
 .gtag.rep{background:var(--badbg);color:var(--bad)}
 .gtag.ok{background:var(--okbg);color:var(--ok)}
+
+/* ---------- exercise page header: flat band in the page's accent colour ---------- */
+.top.tint{--tint:var(--red);background:var(--tint);color:#fff;border-bottom:0}
+@media(prefers-color-scheme:dark){.top.tint{--tint:color-mix(in srgb,var(--red) 80%,#000)}}
+:root[data-theme=dark] .top.tint{--tint:color-mix(in srgb,var(--red) 80%,#000)}
+:root[data-theme=light] .top.tint{--tint:var(--red)}
+.topnav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+.topnav a{display:inline-flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;background:rgba(255,255,255,.16);border-radius:999px;-webkit-tap-highlight-color:transparent;transition:background .15s}
+.topnav a:active{background:rgba(255,255,255,.3)}
+@media(hover:hover){.topnav a:hover{background:rgba(255,255,255,.26)}}
+.topnav .back{flex:none;width:40px;height:40px}
+.topnav .back svg{width:22px;height:22px;margin-left:-2px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.topnav .guide{min-height:34px;padding:0 14px;font-size:14px;font-weight:500;white-space:nowrap}
+.top.tint .m{background:rgba(255,255,255,.18);color:#fff}
+.top.tint h1{color:#fff}
+.top.tint .sub{color:rgba(255,255,255,.84)}
+.top.tint .score b{color:#fff}
+.top.tint .score span{color:rgba(255,255,255,.78)}
+.top.tint .rail{background:rgba(255,255,255,.28)}
+.top.tint .rail i{background:#fff}
+.top.tint .track .cnt{color:#fff}
+.top.tint a:focus-visible{outline-color:#fff}
+
+/* level buttons above a card (not in the settings sheet): always one row, any phone width */
+.wrap>#lvls.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;container-type:inline-size}
+.wrap>#lvls.seg button{min-width:0;min-height:44px;padding:4px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;align-content:center;gap:0 4px;font-size:15px;line-height:1.2;white-space:nowrap}
+.wrap>#lvls.seg button small{margin:0;font-size:12px}
+@container (max-width:400px){.wrap>#lvls.seg button{flex-direction:column;align-items:center;gap:0;font-size:14px}.wrap>#lvls.seg button small{font-size:11px}}
