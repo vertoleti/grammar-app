@@ -1,0 +1,430 @@
+#separator:tab
+#html:true
+#notetype:Vocab
+#deck:Languages::French
+#guid column:24
+#tags column:25
+#columns:term	language	kind	category	article	gender	forms	grammar	meaning_en	example_target	example_en	common_mistake	register	cefr	frequency	notes	ipa	image	audio	audio_sentence	voice	headword	partner_word	id	tags
+la personne	fr	word	noun	la	f	les personnes		person	C’est une personne très gentille.	She’s a very kind person.			A1							fr_FR			fr-wrd-0001	fr word people a1
+l’homme	fr	word	noun	l’	m	les hommes		man	Cet homme est mon oncle.	That man is my uncle.			A1							fr_FR			fr-wrd-0002	fr word people a1
+la femme	fr	word	noun	la	f	les femmes		woman; wife	La femme au chapeau est mon professeur.	The woman in the hat is my teacher.			A1							fr_FR			fr-wrd-0003	fr word people a1
+le garçon	fr	word	noun	le	m	les garçons		boy	Le garçon joue dans le jardin.	The boy is playing in the garden.			A1							fr_FR			fr-wrd-0004	fr word people a1
+la fille	fr	word	noun	la	f	les filles		girl; daughter	Leur fille a six ans.	Their daughter is six.			A1							fr_FR			fr-wrd-0005	fr word people a1
+l’enfant	fr	word	noun	l’	m	les enfants		child	Les enfants dorment.	The children are asleep.			A1							fr_FR			fr-wrd-0006	fr word people a1
+l’ami	fr	word	noun	l’	m	les amis		friend (male)	Je sors avec un ami.	I’m going out with a friend.			A1							fr_FR			fr-wrd-0007	fr word people a1
+l’amie	fr	word	noun	l’	f	les amies		friend (female)	Mon amie habite à Toulouse.	My friend lives in Toulouse.			A1							fr_FR			fr-wrd-0008	fr word people a1
+le voisin	fr	word	noun	le	m	les voisins		neighbour (male)	Nos voisins sont très sympathiques.	Our neighbours are very nice.			A2							fr_FR			fr-wrd-0009	fr word people a2
+les gens	fr	word	noun	les	m	les gens		people	Il y a beaucoup de gens sur la place.	There are a lot of people in the square.			A2							fr_FR			fr-wrd-0010	fr word people a2
+le monsieur	fr	word	noun	le	m	les messieurs		gentleman, man	Ce monsieur attend depuis une heure.	This gentleman has been waiting for an hour.			A1							fr_FR			fr-wrd-0011	fr word people a1
+la dame	fr	word	noun	la	f	les dames		lady	La dame à la caisse est très aimable.	The lady at the till is very friendly.			A1							fr_FR			fr-wrd-0012	fr word people a1
+la famille	fr	word	noun	la	f	les familles		family	Ma famille est assez grande.	My family is quite big.			A1							fr_FR			fr-wrd-0013	fr word family a1
+la mère	fr	word	noun	la	f	les mères		mother	Ma mère est médecin.	My mother is a doctor.			A1							fr_FR			fr-wrd-0014	fr word family a1
+le père	fr	word	noun	le	m	les pères		father	Son père travaille dans une banque.	His father works in a bank.			A1							fr_FR			fr-wrd-0015	fr word family a1
+le frère	fr	word	noun	le	m	les frères		brother	J’ai deux frères.	I have two brothers.			A1							fr_FR			fr-wrd-0016	fr word family a1
+la sœur	fr	word	noun	la	f	les sœurs		sister	Ma sœur fait ses études à Lille.	My sister studies in Lille.			A1							fr_FR			fr-wrd-0017	fr word family a1
+le fils	fr	word	noun	le	m	les fils		son	Leur fils s’appelle Hugo.	Their son is called Hugo.			A1							fr_FR			fr-wrd-0018	fr word family a1
+le mari	fr	word	noun	le	m	les maris		husband	Son mari est de Marseille.	Her husband is from Marseille.			A1							fr_FR			fr-wrd-0019	fr word family a1
+le grand-père	fr	word	noun	le	m	les grands-pères		grandfather	Mon grand-père a quatre-vingt-dix ans.	My grandfather is ninety.			A1							fr_FR			fr-wrd-0020	fr word family a1
+la grand-mère	fr	word	noun	la	f	les grands-mères		grandmother	Ma grand-mère fait de très bons gâteaux.	My grandmother makes very good cakes.			A1							fr_FR			fr-wrd-0021	fr word family a1
+les parents	fr	word	noun	les	m	les parents		parents	Mes parents sont en vacances.	My parents are on holiday.			A1							fr_FR			fr-wrd-0022	fr word family a1
+l’oncle	fr	word	noun	l’	m	les oncles		uncle	Mon oncle vit au Canada.	My uncle lives in Canada.			A2							fr_FR			fr-wrd-0023	fr word family a2
+la tante	fr	word	noun	la	f	les tantes		aunt	Ma tante est très drôle.	My aunt is very funny.			A2							fr_FR			fr-wrd-0024	fr word family a2
+le cousin	fr	word	noun	le	m	les cousins		cousin (male)	Mon cousin vient ce week-end.	My cousin is coming this weekend.			A2							fr_FR			fr-wrd-0025	fr word family a2
+le bébé	fr	word	noun	le	m	les bébés		baby	Le bébé dort enfin.	The baby is finally asleep.			A2							fr_FR			fr-wrd-0026	fr word family a2
+la maison	fr	word	noun	la	f	les maisons		house; home	Je rentre à la maison à six heures.	I get home at six.			A1							fr_FR			fr-wrd-0027	fr word home a1
+l’appartement	fr	word	noun	l’	m	les appartements		flat, apartment	Je cherche un appartement au centre.	I’m looking for a flat in the centre.			A1							fr_FR			fr-wrd-0028	fr word home a1
+la chambre	fr	word	noun	la	f	les chambres		bedroom	Ma chambre est petite mais calme.	My bedroom is small but quiet.			A1							fr_FR			fr-wrd-0029	fr word home a1
+la cuisine	fr	word	noun	la	f	les cuisines		kitchen; cooking	Nous mangeons dans la cuisine.	We eat in the kitchen.			A1							fr_FR			fr-wrd-0030	fr word home a1
+la salle de bains	fr	word	noun	la	f	les salles de bains		bathroom	La salle de bains est au premier étage.	The bathroom is on the first floor.			A1							fr_FR			fr-wrd-0031	fr word home a1
+le salon	fr	word	noun	le	m	les salons		living room	On regarde la télé dans le salon.	We watch TV in the living room.			A1							fr_FR			fr-wrd-0032	fr word home a1
+le jardin	fr	word	noun	le	m	les jardins		garden	Il y a un grand jardin derrière la maison.	There’s a big garden behind the house.			A1							fr_FR			fr-wrd-0033	fr word home a1
+la porte	fr	word	noun	la	f	les portes		door	Ferme la porte, s’il te plaît.	Close the door, please.			A1							fr_FR			fr-wrd-0034	fr word home a1
+la fenêtre	fr	word	noun	la	f	les fenêtres		window	Ouvre la fenêtre, il fait chaud.	Open the window, it’s hot.			A1							fr_FR			fr-wrd-0035	fr word home a1
+la table	fr	word	noun	la	f	les tables		table	Le dîner est sur la table.	Dinner is on the table.			A1							fr_FR			fr-wrd-0036	fr word home a1
+la chaise	fr	word	noun	la	f	les chaises		chair	Prends une chaise.	Take a chair.			A1							fr_FR			fr-wrd-0037	fr word home a1
+le lit	fr	word	noun	le	m	les lits		bed	Je vais au lit à onze heures.	I go to bed at eleven.			A1							fr_FR			fr-wrd-0038	fr word home a1
+la clé	fr	word	noun	la	f	les clés		key	J’ai perdu mes clés.	I’ve lost my keys.			A1							fr_FR			fr-wrd-0039	fr word home a1
+l’étage	fr	word	noun	l’	m	les étages		floor, storey	J’habite au troisième étage.	I live on the third floor.			A2							fr_FR			fr-wrd-0040	fr word home a2
+l’escalier	fr	word	noun	l’	m	les escaliers		stairs	Prenez l’escalier à droite.	Take the stairs on the right.			A2							fr_FR			fr-wrd-0041	fr word home a2
+le loyer	fr	word	noun	le	m	les loyers		rent	Le loyer est de huit cents euros.	The rent is eight hundred euros.			B1							fr_FR			fr-wrd-0042	fr word home b1
+le voisinage	fr	word	noun	le	m	les voisinages		neighbourhood, vicinity	Il y a un parc dans le voisinage.	There’s a park in the vicinity.			B2							fr_FR			fr-wrd-0043	fr word home b2
+le pain	fr	word	noun	le	m	les pains		bread	Tu peux acheter du pain ?	Can you buy some bread?			A1							fr_FR			fr-wrd-0044	fr word food a1
+le fromage	fr	word	noun	le	m	les fromages		cheese	La France produit des centaines de fromages.	France produces hundreds of cheeses.			A1							fr_FR			fr-wrd-0045	fr word food a1
+la viande	fr	word	noun	la	f	les viandes		meat	Je ne mange pas de viande.	I don’t eat meat.			A1							fr_FR			fr-wrd-0046	fr word food a1
+le poisson	fr	word	noun	le	m	les poissons		fish	Le vendredi, on mange du poisson.	On Fridays we eat fish.			A1							fr_FR			fr-wrd-0047	fr word food a1
+le poulet	fr	word	noun	le	m	les poulets		chicken	Un poulet rôti, s’il vous plaît.	A roast chicken, please.			A1							fr_FR			fr-wrd-0048	fr word food a1
+l’œuf	fr	word	noun	l’	m	les œufs		egg	Je voudrais deux œufs.	I’d like two eggs.			A1							fr_FR			fr-wrd-0049	fr word food a1
+le légume	fr	word	noun	le	m	les légumes		vegetable	Mange tes légumes !	Eat your vegetables!			A1							fr_FR			fr-wrd-0050	fr word food a1
+le fruit	fr	word	noun	le	m	les fruits		fruit	J’achète des fruits au marché.	I buy fruit at the market.			A1							fr_FR			fr-wrd-0051	fr word food a1
+la pomme	fr	word	noun	la	f	les pommes		apple	Une tarte aux pommes, quel bonheur !	An apple tart, what joy!			A1							fr_FR			fr-wrd-0052	fr word food a1
+la pomme de terre	fr	word	noun	la	f	les pommes de terre		potato	Il faut éplucher les pommes de terre.	The potatoes need peeling.			A1							fr_FR			fr-wrd-0053	fr word food a1
+la tomate	fr	word	noun	la	f	les tomates		tomato	Un kilo de tomates, s’il vous plaît.	A kilo of tomatoes, please.			A1							fr_FR			fr-wrd-0054	fr word food a1
+la salade	fr	word	noun	la	f	les salades		salad; lettuce	Je prends une salade verte.	I’ll have a green salad.			A1							fr_FR			fr-wrd-0055	fr word food a1
+la soupe	fr	word	noun	la	f	les soupes		soup	La soupe est trop chaude.	The soup is too hot.			A1							fr_FR			fr-wrd-0056	fr word food a1
+le riz	fr	word	noun	le	m			rice	On mange du riz avec le poisson.	We’re having rice with the fish.			A1							fr_FR			fr-wrd-0057	fr word food a1
+les pâtes	fr	word	noun	les	f	les pâtes		pasta	Les enfants adorent les pâtes.	Children love pasta.			A1							fr_FR			fr-wrd-0058	fr word food a1
+le sucre	fr	word	noun	le	m	les sucres		sugar	Tu prends du sucre ?	Do you take sugar?			A1							fr_FR			fr-wrd-0059	fr word food a1
+le sel	fr	word	noun	le	m	les sels		salt	Il manque un peu de sel.	It needs a little salt.			A1							fr_FR			fr-wrd-0060	fr word food a1
+le beurre	fr	word	noun	le	m	les beurres		butter	Du pain et du beurre, c’est parfait.	Bread and butter, that’s perfect.			A1							fr_FR			fr-wrd-0061	fr word food a1
+le gâteau	fr	word	noun	le	m	les gâteaux		cake	C’est un gâteau au chocolat.	It’s a chocolate cake.			A1							fr_FR			fr-wrd-0062	fr word food a1
+le petit-déjeuner	fr	word	noun	le	m	les petits-déjeuners		breakfast	Le petit-déjeuner est à huit heures.	Breakfast is at eight.			A1							fr_FR			fr-wrd-0063	fr word food a1
+le déjeuner	fr	word	noun	le	m	les déjeuners		lunch	On se voit au déjeuner ?	Shall we meet at lunch?			A1							fr_FR			fr-wrd-0064	fr word food a1
+le dîner	fr	word	noun	le	m	les dîners		dinner	Le dîner est prêt !	Dinner is ready!			A1							fr_FR			fr-wrd-0065	fr word food a1
+le repas	fr	word	noun	le	m	les repas		meal	C’était un excellent repas.	It was an excellent meal.			A2							fr_FR			fr-wrd-0066	fr word food a2
+l’eau	fr	word	noun	l’	f	les eaux		water	Une bouteille d’eau, s’il vous plaît.	A bottle of water, please.			A1							fr_FR			fr-wrd-0067	fr word food a1
+le café	fr	word	noun	le	m	les cafés		coffee; café	On prend un café ?	Shall we have a coffee?			A1							fr_FR			fr-wrd-0068	fr word food a1
+le thé	fr	word	noun	le	m	les thés		tea	Je bois du thé le matin.	I drink tea in the morning.			A1							fr_FR			fr-wrd-0069	fr word food a1
+le lait	fr	word	noun	le	m	les laits		milk	Il n’y a plus de lait.	There’s no more milk.			A1							fr_FR			fr-wrd-0070	fr word food a1
+le vin	fr	word	noun	le	m	les vins		wine	Un verre de vin rouge ?	A glass of red wine?			A1							fr_FR			fr-wrd-0071	fr word food a1
+la bière	fr	word	noun	la	f	les bières		beer	Deux bières, s’il vous plaît.	Two beers, please.			A1							fr_FR			fr-wrd-0072	fr word food a1
+le jus	fr	word	noun	le	m	les jus		juice	Un jus d’orange pressé.	A freshly squeezed orange juice.			A1							fr_FR			fr-wrd-0073	fr word food a1
+la boulangerie	fr	word	noun	la	f	les boulangeries		bakery	La boulangerie ouvre à sept heures.	The bakery opens at seven.			A1							fr_FR			fr-wrd-0074	fr word food a1
+l’addition	fr	word	noun	l’	f	les additions		bill	L’addition, s’il vous plaît.	The bill, please.			A1							fr_FR			fr-wrd-0075	fr word food a1
+la recette	fr	word	noun	la	f	les recettes		recipe	C’est la recette de ma grand-mère.	It’s my grandmother’s recipe.			A2							fr_FR			fr-wrd-0076	fr word food a2
+le plat	fr	word	noun	le	m	les plats		dish	Le plat du jour est un bœuf bourguignon.	The dish of the day is beef bourguignon.			A2							fr_FR			fr-wrd-0077	fr word food a2
+l’assiette	fr	word	noun	l’	f	les assiettes		plate	Les assiettes sont dans le placard.	The plates are in the cupboard.			A2							fr_FR			fr-wrd-0078	fr word food a2
+le verre	fr	word	noun	le	m	les verres		glass	Je bois un verre d’eau.	I drink a glass of water.			A1							fr_FR			fr-wrd-0079	fr word food a1
+la ville	fr	word	noun	la	f	les villes		town, city	Lyon est une grande ville.	Lyon is a big city.			A1							fr_FR			fr-wrd-0080	fr word town a1
+la rue	fr	word	noun	la	f	les rues		street	J’habite dans une rue calme.	I live in a quiet street.			A1							fr_FR			fr-wrd-0081	fr word town a1
+la place	fr	word	noun	la	f	les places		square; seat; space	Il n’y a plus de place.	There’s no room left.			A1							fr_FR			fr-wrd-0082	fr word town a1
+le quartier	fr	word	noun	le	m	les quartiers		neighbourhood, district	C’est un quartier très animé.	It’s a very lively neighbourhood.			A2							fr_FR			fr-wrd-0083	fr word town a2
+la gare	fr	word	noun	la	f	les gares		station	Le train part de la gare de Lyon.	The train leaves from the Gare de Lyon.			A1							fr_FR			fr-wrd-0084	fr word town a1
+l’école	fr	word	noun	l’	f	les écoles		school	Les enfants sont à l’école.	The children are at school.			A1							fr_FR			fr-wrd-0085	fr word town a1
+l’université	fr	word	noun	l’	f	les universités		university	Elle étudie à l’université de Bordeaux.	She studies at the University of Bordeaux.			A1							fr_FR			fr-wrd-0086	fr word town a1
+la banque	fr	word	noun	la	f	les banques		bank	La banque ferme à cinq heures.	The bank closes at five.			A1							fr_FR			fr-wrd-0087	fr word town a1
+la pharmacie	fr	word	noun	la	f	les pharmacies		pharmacy	La pharmacie est en face de la poste.	The pharmacy is opposite the post office.			A1							fr_FR			fr-wrd-0088	fr word town a1
+l’hôpital	fr	word	noun	l’	m	les hôpitaux		hospital	Il est encore à l’hôpital.	He’s still in hospital.			A1							fr_FR			fr-wrd-0089	fr word town a1
+le magasin	fr	word	noun	le	m	les magasins		shop	Le magasin est fermé le dimanche.	The shop is closed on Sundays.			A1							fr_FR			fr-wrd-0090	fr word town a1
+le marché	fr	word	noun	le	m	les marchés		market	Je vais au marché le samedi.	I go to the market on Saturdays.			A1							fr_FR			fr-wrd-0091	fr word town a1
+le musée	fr	word	noun	le	m	les musées		museum	Le musée est gratuit le dimanche.	The museum is free on Sundays.			A1							fr_FR			fr-wrd-0092	fr word town a1
+l’église	fr	word	noun	l’	f	les églises		church	L’église date du XIIe siècle.	The church dates from the 12th century.			A2							fr_FR			fr-wrd-0093	fr word town a2
+le pont	fr	word	noun	le	m	les ponts		bridge	Il y a beaucoup de ponts à Paris.	There are many bridges in Paris.			A2							fr_FR			fr-wrd-0094	fr word town a2
+le centre-ville	fr	word	noun	le	m	les centres-villes		town centre	On se retrouve au centre-ville ?	Shall we meet in the town centre?			A2							fr_FR			fr-wrd-0095	fr word town a2
+la mairie	fr	word	noun	la	f	les mairies		town hall	Ils se sont mariés à la mairie.	They got married at the town hall.			B1							fr_FR			fr-wrd-0096	fr word town b1
+le trottoir	fr	word	noun	le	m	les trottoirs		pavement	Les vélos ne roulent pas sur le trottoir.	Bikes don’t ride on the pavement.			B1							fr_FR			fr-wrd-0097	fr word town b1
+le train	fr	word	noun	le	m	les trains		train	Je prends le train de huit heures.	I take the eight o’clock train.			A1							fr_FR			fr-wrd-0098	fr word travel a1
+le bus	fr	word	noun	le	m	les bus		bus	Le bus est en retard.	The bus is late.			A1							fr_FR			fr-wrd-0099	fr word travel a1
+le métro	fr	word	noun	le	m	les métros		underground, metro	Je vais au travail en métro.	I go to work by metro.			A1							fr_FR			fr-wrd-0100	fr word travel a1
+la voiture	fr	word	noun	la	f	les voitures		car	Nous partons en voiture.	We’re going by car.			A1							fr_FR			fr-wrd-0101	fr word travel a1
+le vélo	fr	word	noun	le	m	les vélos		bike	Je vais à l’école à vélo.	I go to school by bike.			A1							fr_FR			fr-wrd-0102	fr word travel a1
+l’avion	fr	word	noun	l’	m	les avions		plane	L’avion décolle à midi.	The plane takes off at noon.			A1							fr_FR			fr-wrd-0103	fr word travel a1
+le billet	fr	word	noun	le	m	les billets		ticket; banknote	J’ai acheté les billets en ligne.	I bought the tickets online.			A1							fr_FR			fr-wrd-0104	fr word travel a1
+le voyage	fr	word	noun	le	m	les voyages		journey, trip	Bon voyage !	Have a good trip!			A1							fr_FR			fr-wrd-0105	fr word travel a1
+les vacances	fr	word	noun	les	f	les vacances		holidays	Où partez-vous en vacances ?	Where are you going on holiday?			A1							fr_FR			fr-wrd-0106	fr word travel a1
+la valise	fr	word	noun	la	f	les valises		suitcase	Ma valise est trop lourde.	My suitcase is too heavy.			A2							fr_FR			fr-wrd-0107	fr word travel a2
+le passeport	fr	word	noun	le	m	les passeports		passport	N’oublie pas ton passeport !	Don’t forget your passport!			A2							fr_FR			fr-wrd-0108	fr word travel a2
+le quai	fr	word	noun	le	m	les quais		platform	Le train part du quai numéro trois.	The train leaves from platform three.			A2							fr_FR			fr-wrd-0109	fr word travel a2
+le retard	fr	word	noun	le	m	les retards		delay	Le vol a deux heures de retard.	The flight is two hours late.			A2							fr_FR			fr-wrd-0110	fr word travel a2
+l’aéroport	fr	word	noun	l’	m	les aéroports		airport	Il faut être à l’aéroport deux heures avant.	You need to be at the airport two hours before.			A2							fr_FR			fr-wrd-0111	fr word travel a2
+le pays	fr	word	noun	le	m	les pays		country	Quel pays voudrais-tu visiter ?	Which country would you like to visit?			A1							fr_FR			fr-wrd-0112	fr word travel a1
+la mer	fr	word	noun	la	f	les mers		sea	Nous passons l’été au bord de la mer.	We spend the summer by the sea.			A1							fr_FR			fr-wrd-0113	fr word nature a1
+la plage	fr	word	noun	la	f	les plages		beach	On va à la plage ?	Shall we go to the beach?			A1							fr_FR			fr-wrd-0114	fr word nature a1
+la montagne	fr	word	noun	la	f	les montagnes		mountain	Ils font du ski à la montagne.	They go skiing in the mountains.			A1							fr_FR			fr-wrd-0115	fr word nature a1
+la campagne	fr	word	noun	la	f	les campagnes		countryside	Mes grands-parents vivent à la campagne.	My grandparents live in the countryside.			A2							fr_FR			fr-wrd-0116	fr word nature a2
+la forêt	fr	word	noun	la	f	les forêts		forest	Nous nous promenons dans la forêt.	We go walking in the forest.			A2							fr_FR			fr-wrd-0117	fr word nature a2
+l’arbre	fr	word	noun	l’	m	les arbres		tree	Il y a un vieil arbre dans le jardin.	There’s an old tree in the garden.			A2							fr_FR			fr-wrd-0118	fr word nature a2
+la fleur	fr	word	noun	la	f	les fleurs		flower	Elle m’a offert des fleurs.	She gave me flowers.			A1							fr_FR			fr-wrd-0119	fr word nature a1
+le soleil	fr	word	noun	le	m	les soleils		sun	Le soleil se couche tard en été.	The sun sets late in summer.			A1							fr_FR			fr-wrd-0120	fr word nature a1
+la pluie	fr	word	noun	la	f	les pluies		rain	On ne sort pas sous la pluie.	We don’t go out in the rain.			A1							fr_FR			fr-wrd-0121	fr word nature a1
+la neige	fr	word	noun	la	f	les neiges		snow	Il y a beaucoup de neige cet hiver.	There’s a lot of snow this winter.			A1							fr_FR			fr-wrd-0122	fr word nature a1
+le vent	fr	word	noun	le	m	les vents		wind	Il y a du vent aujourd’hui.	It’s windy today.			A2							fr_FR			fr-wrd-0123	fr word nature a2
+le temps	fr	word	noun	le	m	les temps		weather; time	Quel temps fait-il ?	What’s the weather like?			A1							fr_FR			fr-wrd-0124	fr word nature a1
+le ciel	fr	word	noun	le	m	les cieux		sky	Le ciel est tout bleu.	The sky is completely blue.			A2							fr_FR			fr-wrd-0125	fr word nature a2
+le chat	fr	word	noun	le	m	les chats		cat	Notre chat dort toute la journée.	Our cat sleeps all day.			A1							fr_FR			fr-wrd-0126	fr word nature a1
+le chien	fr	word	noun	le	m	les chiens		dog	Je promène le chien le soir.	I walk the dog in the evening.			A1							fr_FR			fr-wrd-0127	fr word nature a1
+l’oiseau	fr	word	noun	l’	m	les oiseaux		bird	Les oiseaux chantent le matin.	The birds sing in the morning.			A2							fr_FR			fr-wrd-0128	fr word nature a2
+le cheval	fr	word	noun	le	m	les chevaux		horse	Elle fait du cheval le samedi.	She goes horse riding on Saturdays.			A2							fr_FR			fr-wrd-0129	fr word nature a2
+l’environnement	fr	word	noun	l’	m	les environnements		environment	Il faut protéger l’environnement.	We must protect the environment.			B1							fr_FR			fr-wrd-0130	fr word nature b1
+le climat	fr	word	noun	le	m	les climats		climate	Le climat change rapidement.	The climate is changing fast.			B1							fr_FR			fr-wrd-0131	fr word nature b1
+la pollution	fr	word	noun	la	f			pollution	La pollution est un vrai problème en ville.	Pollution is a real problem in cities.			B1							fr_FR			fr-wrd-0132	fr word nature b1
+le jour	fr	word	noun	le	m	les jours		day	Il pleut depuis trois jours.	It’s been raining for three days.			A1							fr_FR			fr-wrd-0133	fr word time a1
+la semaine	fr	word	noun	la	f	les semaines		week	À la semaine prochaine !	See you next week!			A1							fr_FR			fr-wrd-0134	fr word time a1
+le mois	fr	word	noun	le	m	les mois		month	Je pars dans un mois.	I’m leaving in a month.			A1							fr_FR			fr-wrd-0135	fr word time a1
+l’an	fr	word	noun	l’	m	les ans		year	Il a vingt ans.	He’s twenty.			A1							fr_FR			fr-wrd-0136	fr word time a1
+l’année	fr	word	noun	l’	f	les années		year (length)	Bonne année !	Happy New Year!			A1							fr_FR			fr-wrd-0137	fr word time a1
+l’heure	fr	word	noun	l’	f	les heures		hour; time	Quelle heure est-il ?	What time is it?			A1							fr_FR			fr-wrd-0138	fr word time a1
+la minute	fr	word	noun	la	f	les minutes		minute	J’arrive dans cinq minutes.	I’ll be there in five minutes.			A1							fr_FR			fr-wrd-0139	fr word time a1
+le matin	fr	word	noun	le	m	les matins		morning	Je travaille le matin.	I work in the mornings.			A1							fr_FR			fr-wrd-0140	fr word time a1
+le soir	fr	word	noun	le	m	les soirs		evening	On se voit ce soir ?	Shall we meet this evening?			A1							fr_FR			fr-wrd-0141	fr word time a1
+la nuit	fr	word	noun	la	f	les nuits		night	Bonne nuit !	Good night!			A1							fr_FR			fr-wrd-0142	fr word time a1
+le week-end	fr	word	noun	le	m	les week-ends		weekend	Qu’est-ce que tu fais ce week-end ?	What are you doing this weekend?			A1							fr_FR			fr-wrd-0143	fr word time a1
+la fois	fr	word	noun	la	f	les fois		time (occasion)	C’est la première fois que je viens ici.	It’s the first time I’ve come here.			A2							fr_FR			fr-wrd-0144	fr word time a2
+le siècle	fr	word	noun	le	m	les siècles		century	Ce château date du XVIe siècle.	This castle dates from the 16th century.			B1							fr_FR			fr-wrd-0145	fr word time b1
+l’avenir	fr	word	noun	l’	m			future	Personne ne connaît l’avenir.	Nobody knows the future.			B1							fr_FR			fr-wrd-0146	fr word time b1
+le travail	fr	word	noun	le	m	les travaux		work, job	Je cherche du travail.	I’m looking for work.			A1							fr_FR			fr-wrd-0147	fr word work a1
+le bureau	fr	word	noun	le	m	les bureaux		office; desk	Il est encore au bureau.	He’s still at the office.			A1							fr_FR			fr-wrd-0148	fr word work a1
+l’entreprise	fr	word	noun	l’	f	les entreprises		company, business	Elle travaille dans une grande entreprise.	She works for a big company.			A2							fr_FR			fr-wrd-0149	fr word work a2
+le collègue	fr	word	noun	le	m	les collègues		colleague	Mes collègues sont très sympas.	My colleagues are very nice.			A2							fr_FR			fr-wrd-0150	fr word work a2
+le patron	fr	word	noun	le	m	les patrons		boss	Le patron est en réunion.	The boss is in a meeting.			A2							fr_FR			fr-wrd-0151	fr word work a2
+la réunion	fr	word	noun	la	f	les réunions		meeting	La réunion commence à dix heures.	The meeting starts at ten.			A2							fr_FR			fr-wrd-0152	fr word work a2
+le salaire	fr	word	noun	le	m	les salaires		salary	Il a demandé une augmentation de salaire.	He asked for a pay rise.			B1							fr_FR			fr-wrd-0153	fr word work b1
+l’emploi	fr	word	noun	l’	m	les emplois		job, employment	Elle a trouvé un emploi à Lyon.	She found a job in Lyon.			B1							fr_FR			fr-wrd-0154	fr word work b1
+le chômage	fr	word	noun	le	m			unemployment	Le chômage a baissé cette année.	Unemployment fell this year.			B1							fr_FR			fr-wrd-0155	fr word work b1
+l’entretien	fr	word	noun	l’	m	les entretiens		interview	J’ai un entretien d’embauche demain.	I have a job interview tomorrow.			B1							fr_FR			fr-wrd-0156	fr word work b1
+le métier	fr	word	noun	le	m	les métiers		trade, profession	Quel métier veux-tu faire ?	What job do you want to do?			A2							fr_FR			fr-wrd-0157	fr word work a2
+le médecin	fr	word	noun	le	m	les médecins		doctor	Il faut aller chez le médecin.	You need to go to the doctor’s.			A1							fr_FR			fr-wrd-0158	fr word work a1
+le professeur	fr	word	noun	le	m	les professeurs		teacher	Mon professeur de français est canadien.	My French teacher is Canadian.			A1							fr_FR			fr-wrd-0159	fr word work a1
+l’étudiant	fr	word	noun	l’	m	les étudiants		student (male)	Les étudiants passent leurs examens en juin.	Students sit their exams in June.			A1							fr_FR			fr-wrd-0160	fr word work a1
+le diplôme	fr	word	noun	le	m	les diplômes		degree, diploma	Elle a obtenu son diplôme l’an dernier.	She got her degree last year.			B1							fr_FR			fr-wrd-0161	fr word work b1
+le projet	fr	word	noun	le	m	les projets		project, plan	Quels sont tes projets pour l’été ?	What are your plans for the summer?			A2							fr_FR			fr-wrd-0162	fr word work a2
+l’argent	fr	word	noun	l’	m			money	Je n’ai pas assez d’argent.	I don’t have enough money.			A1							fr_FR			fr-wrd-0163	fr word money a1
+le prix	fr	word	noun	le	m	les prix		price; prize	Le prix a augmenté.	The price has gone up.			A2							fr_FR			fr-wrd-0164	fr word money a2
+la carte	fr	word	noun	la	f	les cartes		card; map; menu	Je peux payer par carte ?	Can I pay by card?			A1							fr_FR			fr-wrd-0165	fr word money a1
+l’impôt	fr	word	noun	l’	m	les impôts		tax	Les impôts ont encore augmenté.	Taxes have gone up again.			B1							fr_FR			fr-wrd-0166	fr word money b1
+la dépense	fr	word	noun	la	f	les dépenses		expense	Il faut réduire nos dépenses.	We need to cut our spending.			B2							fr_FR			fr-wrd-0167	fr word money b2
+la tête	fr	word	noun	la	f	les têtes		head	J’ai mal à la tête.	I have a headache.			A1							fr_FR			fr-wrd-0168	fr word body a1
+le bras	fr	word	noun	le	m	les bras		arm	Il s’est cassé le bras.	He broke his arm.			A2							fr_FR			fr-wrd-0169	fr word body a2
+la main	fr	word	noun	la	f	les mains		hand	Lave-toi les mains.	Wash your hands.			A1							fr_FR			fr-wrd-0170	fr word body a1
+la jambe	fr	word	noun	la	f	les jambes		leg	J’ai mal aux jambes après la course.	My legs hurt after the run.			A2							fr_FR			fr-wrd-0171	fr word body a2
+le pied	fr	word	noun	le	m	les pieds		foot	Je vais au travail à pied.	I walk to work.			A1							fr_FR			fr-wrd-0172	fr word body a1
+l’œil	fr	word	noun	l’	m	les yeux		eye	Elle a les yeux bleus.	She has blue eyes.			A1							fr_FR			fr-wrd-0173	fr word body a1
+le dos	fr	word	noun	le	m	les dos		back	J’ai mal au dos.	My back hurts.			A2							fr_FR			fr-wrd-0174	fr word body a2
+le ventre	fr	word	noun	le	m	les ventres		stomach, belly	J’ai mal au ventre.	I have a stomach ache.			A2							fr_FR			fr-wrd-0175	fr word body a2
+la santé	fr	word	noun	la	f			health	Le sport est bon pour la santé.	Sport is good for your health.			A2							fr_FR			fr-wrd-0176	fr word body a2
+la maladie	fr	word	noun	la	f	les maladies		illness	C’est une maladie grave.	It’s a serious illness.			B1							fr_FR			fr-wrd-0177	fr word body b1
+le médicament	fr	word	noun	le	m	les médicaments		medicine	Prenez ce médicament deux fois par jour.	Take this medicine twice a day.			A2							fr_FR			fr-wrd-0178	fr word body a2
+la fièvre	fr	word	noun	la	f	les fièvres		fever	Il a de la fièvre.	He has a temperature.			A2							fr_FR			fr-wrd-0179	fr word body a2
+le vêtement	fr	word	noun	le	m	les vêtements		piece of clothing	J’ai acheté de nouveaux vêtements.	I bought new clothes.			A1							fr_FR			fr-wrd-0180	fr word clothes a1
+la chemise	fr	word	noun	la	f	les chemises		shirt	Il porte une chemise blanche.	He’s wearing a white shirt.			A1							fr_FR			fr-wrd-0181	fr word clothes a1
+le pantalon	fr	word	noun	le	m	les pantalons		trousers	Ce pantalon est trop long.	These trousers are too long.			A1							fr_FR			fr-wrd-0182	fr word clothes a1
+la robe	fr	word	noun	la	f	les robes		dress	Quelle jolie robe !	What a pretty dress!			A1							fr_FR			fr-wrd-0183	fr word clothes a1
+la chaussure	fr	word	noun	la	f	les chaussures		shoe	J’ai besoin de nouvelles chaussures.	I need new shoes.			A1							fr_FR			fr-wrd-0184	fr word clothes a1
+le manteau	fr	word	noun	le	m	les manteaux		coat	Prends ton manteau, il fait froid.	Take your coat, it’s cold.			A1							fr_FR			fr-wrd-0185	fr word clothes a1
+la taille	fr	word	noun	la	f	les tailles		size; height	Vous faites quelle taille ?	What size are you?			A2							fr_FR			fr-wrd-0186	fr word clothes a2
+le livre	fr	word	noun	le	m	les livres		book	Je lis un livre passionnant.	I’m reading a fascinating book.			A1							fr_FR			fr-wrd-0187	fr word culture a1
+le film	fr	word	noun	le	m	les films		film	On regarde un film ce soir ?	Shall we watch a film tonight?			A1							fr_FR			fr-wrd-0188	fr word culture a1
+la musique	fr	word	noun	la	f	les musiques		music	J’écoute de la musique en travaillant.	I listen to music while working.			A1							fr_FR			fr-wrd-0189	fr word culture a1
+la chanson	fr	word	noun	la	f	les chansons		song	C’est ma chanson préférée.	It’s my favourite song.			A1							fr_FR			fr-wrd-0190	fr word culture a1
+le journal	fr	word	noun	le	m	les journaux		newspaper	Mon père lit le journal tous les matins.	My father reads the paper every morning.			A2							fr_FR			fr-wrd-0191	fr word culture a2
+le roman	fr	word	noun	le	m	les romans		novel	Ce roman a gagné le prix Goncourt.	This novel won the Prix Goncourt.			B1							fr_FR			fr-wrd-0192	fr word culture b1
+le spectacle	fr	word	noun	le	m	les spectacles		show	Le spectacle commence à vingt heures.	The show starts at eight pm.			A2							fr_FR			fr-wrd-0193	fr word culture a2
+l’exposition	fr	word	noun	l’	f	les expositions		exhibition	L’exposition est ouverte jusqu’en mars.	The exhibition is open until March.			B1							fr_FR			fr-wrd-0194	fr word culture b1
+le sport	fr	word	noun	le	m	les sports		sport	Tu fais du sport ?	Do you do any sport?			A1							fr_FR			fr-wrd-0195	fr word culture a1
+le jeu	fr	word	noun	le	m	les jeux		game	C’est un jeu pour toute la famille.	It’s a game for the whole family.			A2							fr_FR			fr-wrd-0196	fr word culture a2
+la langue	fr	word	noun	la	f	les langues		language; tongue	Elle parle quatre langues.	She speaks four languages.			A1							fr_FR			fr-wrd-0197	fr word school a1
+le mot	fr	word	noun	le	m	les mots		word	Je ne connais pas ce mot.	I don’t know this word.			A1							fr_FR			fr-wrd-0198	fr word school a1
+la phrase	fr	word	noun	la	f	les phrases		sentence	Répétez la phrase, s’il vous plaît.	Repeat the sentence, please.			A1							fr_FR			fr-wrd-0199	fr word school a1
+la question	fr	word	noun	la	f	les questions		question	J’ai une question.	I have a question.			A1							fr_FR			fr-wrd-0200	fr word school a1
+la réponse	fr	word	noun	la	f	les réponses		answer	C’est la bonne réponse.	That’s the right answer.			A1							fr_FR			fr-wrd-0201	fr word school a1
+l’erreur	fr	word	noun	l’	f	les erreurs		mistake	Tout le monde fait des erreurs.	Everyone makes mistakes.			A2							fr_FR			fr-wrd-0202	fr word school a2
+l’examen	fr	word	noun	l’	m	les examens		exam	J’ai réussi mon examen !	I passed my exam!			A2							fr_FR			fr-wrd-0203	fr word school a2
+le cours	fr	word	noun	le	m	les cours		lesson, class	Le cours de français commence à neuf heures.	The French class starts at nine.			A1							fr_FR			fr-wrd-0204	fr word school a1
+le devoir	fr	word	noun	le	m	les devoirs		homework; duty	Tu as fini tes devoirs ?	Have you finished your homework?			A2							fr_FR			fr-wrd-0205	fr word school a2
+l’idée	fr	word	noun	l’	f	les idées		idea	C’est une bonne idée !	That’s a good idea!			A1							fr_FR			fr-wrd-0206	fr word ideas a1
+la chose	fr	word	noun	la	f	les choses		thing	J’ai beaucoup de choses à faire.	I have lots of things to do.			A1							fr_FR			fr-wrd-0207	fr word ideas a1
+le problème	fr	word	noun	le	m	les problèmes		problem	Ce n’est pas un problème.	It’s not a problem.			A1							fr_FR			fr-wrd-0208	fr word ideas a1
+la vie	fr	word	noun	la	f	les vies		life	C’est la vie !	That’s life!			A1							fr_FR			fr-wrd-0209	fr word ideas a1
+le monde	fr	word	noun	le	m	les mondes		world; people	Il y a du monde ce soir !	There are a lot of people tonight!			A1							fr_FR			fr-wrd-0210	fr word ideas a1
+l’histoire	fr	word	noun	l’	f	les histoires		story; history	Raconte-moi une histoire.	Tell me a story.			A1							fr_FR			fr-wrd-0211	fr word ideas a1
+le souvenir	fr	word	noun	le	m	les souvenirs		memory; souvenir	J’ai de bons souvenirs de cet été.	I have good memories of that summer.			B1							fr_FR			fr-wrd-0212	fr word ideas b1
+le rêve	fr	word	noun	le	m	les rêves		dream	Mon rêve, c’est de vivre à la mer.	My dream is to live by the sea.			A2							fr_FR			fr-wrd-0213	fr word ideas a2
+la raison	fr	word	noun	la	f	les raisons		reason	Tu as raison.	You’re right.			A2							fr_FR			fr-wrd-0214	fr word ideas a2
+le choix	fr	word	noun	le	m	les choix		choice	Tu as le choix.	You have the choice.			B1							fr_FR			fr-wrd-0215	fr word ideas b1
+l’avis	fr	word	noun	l’	m	les avis		opinion	À mon avis, c’est trop cher.	In my opinion, it’s too expensive.			B1							fr_FR			fr-wrd-0216	fr word ideas b1
+le conseil	fr	word	noun	le	m	les conseils		piece of advice	Je peux te donner un conseil ?	Can I give you some advice?			B1							fr_FR			fr-wrd-0217	fr word ideas b1
+le changement	fr	word	noun	le	m	les changements		change	C’est un grand changement pour nous.	It’s a big change for us.			B1							fr_FR			fr-wrd-0218	fr word ideas b1
+la peur	fr	word	noun	la	f	les peurs		fear	Il a peur du noir.	He’s afraid of the dark.			A2							fr_FR			fr-wrd-0219	fr word feelings a2
+la joie	fr	word	noun	la	f	les joies		joy	Quelle joie de vous revoir !	What a joy to see you again!			B1							fr_FR			fr-wrd-0220	fr word feelings b1
+le bonheur	fr	word	noun	le	m			happiness	L’argent ne fait pas le bonheur.	Money doesn’t buy happiness.			B1							fr_FR			fr-wrd-0221	fr word feelings b1
+la colère	fr	word	noun	la	f	les colères		anger	Il est en colère.	He’s angry.			B1							fr_FR			fr-wrd-0222	fr word feelings b1
+la confiance	fr	word	noun	la	f			trust, confidence	J’ai confiance en toi.	I trust you.			B1							fr_FR			fr-wrd-0223	fr word feelings b1
+la société	fr	word	noun	la	f	les sociétés		society; company	La société change vite.	Society is changing fast.			B1							fr_FR			fr-wrd-0224	fr word society b1
+la loi	fr	word	noun	la	f	les lois		law	C’est interdit par la loi.	It’s forbidden by law.			B1							fr_FR			fr-wrd-0225	fr word society b1
+le gouvernement	fr	word	noun	le	m	les gouvernements		government	Le gouvernement a présenté une réforme.	The government presented a reform.			B1							fr_FR			fr-wrd-0226	fr word society b1
+l’élection	fr	word	noun	l’	f	les élections		election	Les élections ont lieu en juin.	The elections are in June.			B2							fr_FR			fr-wrd-0227	fr word society b2
+la grève	fr	word	noun	la	f	les grèves		strike	Les transports sont en grève.	Transport workers are on strike.			B2							fr_FR			fr-wrd-0228	fr word society b2
+le débat	fr	word	noun	le	m	les débats		debate	Le débat a duré trois heures.	The debate lasted three hours.			B2							fr_FR			fr-wrd-0229	fr word society b2
+l’enjeu	fr	word	noun	l’	m	les enjeux		stake, issue	C’est un enjeu majeur pour l’avenir.	It’s a major issue for the future.			C1							fr_FR			fr-wrd-0230	fr word society c1
+le défi	fr	word	noun	le	m	les défis		challenge	Le changement climatique est un défi immense.	Climate change is an immense challenge.			B2							fr_FR			fr-wrd-0231	fr word society b2
+la croissance	fr	word	noun	la	f			growth	La croissance économique ralentit.	Economic growth is slowing.			B2							fr_FR			fr-wrd-0232	fr word society b2
+la recherche	fr	word	noun	la	f	les recherches		research; search	Elle travaille dans la recherche médicale.	She works in medical research.			B2							fr_FR			fr-wrd-0233	fr word society b2
+le comportement	fr	word	noun	le	m	les comportements		behaviour	Son comportement est inacceptable.	His behaviour is unacceptable.			B2							fr_FR			fr-wrd-0234	fr word society b2
+le rôle	fr	word	noun	le	m	les rôles		role	Les parents jouent un rôle essentiel.	Parents play an essential role.			B2							fr_FR			fr-wrd-0235	fr word society b2
+être	fr	word	verb			suis, es, est …; ai été		to be	Je suis fatigué.	I’m tired.			A1							fr_FR			fr-wrd-0236	fr word basic a1
+avoir	fr	word	verb			ai, as, a …; ai eu		to have	J’ai deux enfants.	I have two children.			A1							fr_FR			fr-wrd-0237	fr word basic a1
+aller	fr	word	verb			vais, vas, va …; suis allé	être	to go	Je vais au marché.	I’m going to the market.			A1							fr_FR			fr-wrd-0238	fr word basic a1
+faire	fr	word	verb			fais, fais, fait …; ai fait		to do, make	Qu’est-ce que tu fais ?	What are you doing?			A1							fr_FR			fr-wrd-0239	fr word basic a1
+venir	fr	word	verb			viens, viens, vient …; suis venu	être	to come	Tu viens avec nous ?	Are you coming with us?			A1							fr_FR			fr-wrd-0240	fr word basic a1
+prendre	fr	word	verb			prends, prends, prend …; ai pris		to take	Je prends le bus.	I take the bus.			A1							fr_FR			fr-wrd-0241	fr word basic a1
+dire	fr	word	verb			dis, dis, dit …; ai dit		to say, tell	Qu’est-ce qu’il dit ?	What is he saying?			A1							fr_FR			fr-wrd-0242	fr word basic a1
+pouvoir	fr	word	verb			peux, peux, peut …; ai pu		can, be able to	Je peux t’aider ?	Can I help you?			A1							fr_FR			fr-wrd-0243	fr word basic a1
+vouloir	fr	word	verb			veux, veux, veut …; ai voulu		to want	Tu veux un café ?	Do you want a coffee?			A1							fr_FR			fr-wrd-0244	fr word basic a1
+devoir	fr	word	verb			dois, dois, doit …; ai dû		must, have to; to owe	Je dois partir.	I have to go.			A1							fr_FR			fr-wrd-0245	fr word basic a1
+savoir	fr	word	verb			sais, sais, sait …; ai su		to know (a fact, how to)	Tu sais nager ?	Can you swim?			A1							fr_FR			fr-wrd-0246	fr word basic a1
+connaître	fr	word	verb			connais, connais, connaît …; ai connu		to know (a person, a place)	Tu connais Marie ?	Do you know Marie?			A2							fr_FR			fr-wrd-0247	fr word basic a2
+voir	fr	word	verb			vois, vois, voit …; ai vu		to see	Je vois la mer de ma fenêtre.	I can see the sea from my window.			A1							fr_FR			fr-wrd-0248	fr word basic a1
+mettre	fr	word	verb			mets, mets, met …; ai mis		to put; put on	Mets ton manteau.	Put your coat on.			A2							fr_FR			fr-wrd-0249	fr word basic a2
+donner	fr	word	verb			donne, donnes, donne …; ai donné		to give	Je te donne mon numéro.	I’ll give you my number.			A1							fr_FR			fr-wrd-0250	fr word basic a1
+parler	fr	word	verb			parle, parles, parle …; ai parlé		to speak, talk	Vous parlez anglais ?	Do you speak English?			A1							fr_FR			fr-wrd-0251	fr word basic a1
+aimer	fr	word	verb			aime, aimes, aime …; ai aimé		to like, love	J’aime beaucoup ce quartier.	I really like this neighbourhood.			A1							fr_FR			fr-wrd-0252	fr word basic a1
+habiter	fr	word	verb			habite, habites, habite …; ai habité		to live (somewhere)	J’habite à Bordeaux.	I live in Bordeaux.			A1							fr_FR			fr-wrd-0253	fr word basic a1
+travailler	fr	word	verb			travaille, travailles, travaille …; ai travaillé		to work	Je travaille dans un hôpital.	I work in a hospital.			A1							fr_FR			fr-wrd-0254	fr word basic a1
+manger	fr	word	verb			mange, manges, mange …; ai mangé		to eat	On mange à midi.	We eat at noon.			A1							fr_FR			fr-wrd-0255	fr word food a1
+boire	fr	word	verb			bois, bois, boit …; ai bu		to drink	Je bois du thé.	I drink tea.			A1							fr_FR			fr-wrd-0256	fr word food a1
+acheter	fr	word	verb			achète, achètes, achète …; ai acheté		to buy	J’achète du pain tous les matins.	I buy bread every morning.			A1							fr_FR			fr-wrd-0257	fr word money a1
+payer	fr	word	verb			paie, paies, paie …; ai payé		to pay	Je peux payer par carte ?	Can I pay by card?			A1							fr_FR			fr-wrd-0258	fr word money a1
+coûter	fr	word	verb			coûte, coûtes, coûte …; ai coûté		to cost	Combien ça coûte ?	How much does it cost?			A1							fr_FR			fr-wrd-0259	fr word money a1
+regarder	fr	word	verb			regarde, regardes, regarde …; ai regardé		to watch, look at	Je regarde la télé.	I’m watching TV.			A1							fr_FR			fr-wrd-0260	fr word basic a1
+écouter	fr	word	verb			écoute, écoutes, écoute …; ai écouté		to listen to	J’écoute la radio.	I’m listening to the radio.			A1							fr_FR			fr-wrd-0261	fr word basic a1
+lire	fr	word	verb			lis, lis, lit …; ai lu		to read	Je lis le journal.	I’m reading the paper.			A1							fr_FR			fr-wrd-0262	fr word culture a1
+écrire	fr	word	verb			écris, écris, écrit …; ai écrit		to write	J’écris une lettre.	I’m writing a letter.			A1							fr_FR			fr-wrd-0263	fr word school a1
+apprendre	fr	word	verb			apprends, apprends, apprend …; ai appris		to learn	J’apprends le français.	I’m learning French.			A1							fr_FR			fr-wrd-0264	fr word school a1
+comprendre	fr	word	verb			comprends, comprends, comprend …; ai compris		to understand	Je ne comprends pas.	I don’t understand.			A1							fr_FR			fr-wrd-0265	fr word school a1
+étudier	fr	word	verb			étudie, étudies, étudie …; ai étudié		to study	Elle étudie la médecine.	She’s studying medicine.			A1							fr_FR			fr-wrd-0266	fr word school a1
+finir	fr	word	verb			finis, finis, finit …; ai fini		to finish	Je finis à six heures.	I finish at six.			A1							fr_FR			fr-wrd-0267	fr word basic a1
+choisir	fr	word	verb			choisis, choisis, choisit …; ai choisi		to choose	Tu as choisi ?	Have you chosen?			A2							fr_FR			fr-wrd-0268	fr word basic a2
+réussir	fr	word	verb			réussis, réussis, réussit …; ai réussi		to succeed; pass (an exam)	Elle a réussi son examen.	She passed her exam.			A2							fr_FR			fr-wrd-0269	fr word school a2
+attendre	fr	word	verb			attends, attends, attend …; ai attendu		to wait (for)	J’attends le bus.	I’m waiting for the bus.			A1							fr_FR			fr-wrd-0270	fr word basic a1
+répondre	fr	word	verb			réponds, réponds, répond …; ai répondu		to answer	Il ne répond pas au téléphone.	He isn’t answering the phone.			A1							fr_FR			fr-wrd-0271	fr word basic a1
+vendre	fr	word	verb			vends, vends, vend …; ai vendu		to sell	Ils vendent leur maison.	They’re selling their house.			A2							fr_FR			fr-wrd-0272	fr word money a2
+entendre	fr	word	verb			entends, entends, entend …; ai entendu		to hear	Tu entends ce bruit ?	Can you hear that noise?			A2							fr_FR			fr-wrd-0273	fr word basic a2
+perdre	fr	word	verb			perds, perds, perd …; ai perdu		to lose	J’ai perdu mes clés.	I’ve lost my keys.			A2							fr_FR			fr-wrd-0274	fr word basic a2
+partir	fr	word	verb			pars, pars, part …; suis parti	être	to leave	Le train part à midi.	The train leaves at noon.			A1							fr_FR			fr-wrd-0275	fr word travel a1
+sortir	fr	word	verb			sors, sors, sort …; suis sorti	être	to go out	On sort ce soir ?	Shall we go out tonight?			A1							fr_FR			fr-wrd-0276	fr word basic a1
+dormir	fr	word	verb			dors, dors, dort …; ai dormi		to sleep	J’ai bien dormi.	I slept well.			A1							fr_FR			fr-wrd-0277	fr word basic a1
+arriver	fr	word	verb			arrive, arrives, arrive …; suis arrivé	être	to arrive; happen	Le train arrive à huit heures.	The train arrives at eight.			A1							fr_FR			fr-wrd-0278	fr word travel a1
+entrer	fr	word	verb			entre, entres, entre …; suis entré	être	to enter, go in	Entrez, je vous en prie.	Come in, please.			A1							fr_FR			fr-wrd-0279	fr word basic a1
+rester	fr	word	verb			reste, restes, reste …; suis resté	être	to stay	Je reste à la maison ce soir.	I’m staying at home tonight.			A1							fr_FR			fr-wrd-0280	fr word basic a1
+tomber	fr	word	verb			tombe, tombes, tombe …; suis tombé	être	to fall	Attention, tu vas tomber !	Careful, you’re going to fall!			A2							fr_FR			fr-wrd-0281	fr word basic a2
+monter	fr	word	verb			monte, montes, monte …; suis monté	être	to go up; get on	Montez dans le bus.	Get on the bus.			A2							fr_FR			fr-wrd-0282	fr word travel a2
+descendre	fr	word	verb			descends, descends, descend …; suis descendu	être	to go down; get off	Je descends à la prochaine station.	I get off at the next stop.			A2							fr_FR			fr-wrd-0283	fr word travel a2
+rentrer	fr	word	verb			rentre, rentres, rentre …; suis rentré	être	to go home, come back	Je rentre tard ce soir.	I’ll be home late tonight.			A1							fr_FR			fr-wrd-0284	fr word basic a1
+naître	fr	word	verb			nais, nais, naît …; suis né	être	to be born	Je suis né à Lille.	I was born in Lille.			A2							fr_FR			fr-wrd-0285	fr word people a2
+mourir	fr	word	verb			meurs, meurs, meurt …; suis mort	être	to die	Il est mort en 1990.	He died in 1990.			A2							fr_FR			fr-wrd-0286	fr word people a2
+devenir	fr	word	verb			deviens, deviens, devient …; suis devenu	être	to become	Elle est devenue médecin.	She became a doctor.			A2							fr_FR			fr-wrd-0287	fr word work a2
+se lever	fr	word	verb			lève, lèves, lève …; suis levé	être	to get up	Je me lève à sept heures.	I get up at seven.			A1							fr_FR			fr-wrd-0288	fr word basic a1
+se coucher	fr	word	verb			couche, couches, couche …; suis couché	être	to go to bed	Je me couche tard.	I go to bed late.			A1							fr_FR			fr-wrd-0289	fr word basic a1
+s’appeler	fr	word	verb			appelle, appelles, appelle …; suis appelé	être	to be called	Comment tu t’appelles ?	What’s your name?			A1							fr_FR			fr-wrd-0290	fr word people a1
+s’habiller	fr	word	verb			habille, habilles, habille …; suis habillé	être	to get dressed	Je m’habille vite.	I get dressed quickly.			A2							fr_FR			fr-wrd-0291	fr word clothes a2
+se reposer	fr	word	verb			repose, reposes, repose …; suis reposé	être	to rest	Tu devrais te reposer.	You should rest.			A2							fr_FR			fr-wrd-0292	fr word body a2
+se promener	fr	word	verb			promène, promènes, promène …; suis promené	être	to go for a walk	Nous nous promenons au bord du lac.	We go for a walk by the lake.			A2							fr_FR			fr-wrd-0293	fr word nature a2
+s’amuser	fr	word	verb			amuse, amuses, amuse …; suis amusé	être	to have fun	Les enfants s’amusent dans le jardin.	The children are having fun in the garden.			A2							fr_FR			fr-wrd-0294	fr word basic a2
+se souvenir	fr	word	verb			souviens, souviens, souvient …; suis souvenu	être	to remember	Je me souviens de ce jour.	I remember that day.			B1							fr_FR			fr-wrd-0295	fr word ideas b1
+s’occuper	fr	word	verb			occupe, occupes, occupe …; suis occupé	être	to look after, deal with	Je m’occupe des enfants.	I look after the children.			B1							fr_FR			fr-wrd-0296	fr word family b1
+penser	fr	word	verb			pense, penses, pense …; ai pensé		to think	Je pense à toi.	I’m thinking of you.			A1							fr_FR			fr-wrd-0297	fr word ideas a1
+croire	fr	word	verb			crois, crois, croit …; ai cru		to believe, think	Je crois qu’il a raison.	I think he’s right.			A2							fr_FR			fr-wrd-0298	fr word ideas a2
+trouver	fr	word	verb			trouve, trouves, trouve …; ai trouvé		to find; think	Je trouve ce film génial.	I think this film is great.			A1							fr_FR			fr-wrd-0299	fr word basic a1
+chercher	fr	word	verb			cherche, cherches, cherche …; ai cherché		to look for	Je cherche mes lunettes.	I’m looking for my glasses.			A1							fr_FR			fr-wrd-0300	fr word basic a1
+demander	fr	word	verb			demande, demandes, demande …; ai demandé		to ask	Je vais demander le chemin.	I’ll ask the way.			A1							fr_FR			fr-wrd-0301	fr word basic a1
+aider	fr	word	verb			aide, aides, aide …; ai aidé		to help	Tu peux m’aider ?	Can you help me?			A1							fr_FR			fr-wrd-0302	fr word basic a1
+commencer	fr	word	verb			commence, commences, commence …; ai commencé		to begin	Le cours commence à neuf heures.	The lesson begins at nine.			A1							fr_FR			fr-wrd-0303	fr word basic a1
+jouer	fr	word	verb			joue, joues, joue …; ai joué		to play	Les enfants jouent au foot.	The children are playing football.			A1							fr_FR			fr-wrd-0304	fr word culture a1
+ouvrir	fr	word	verb			ouvre, ouvres, ouvre …; ai ouvert		to open	Ouvre la fenêtre.	Open the window.			A1							fr_FR			fr-wrd-0305	fr word home a1
+fermer	fr	word	verb			ferme, fermes, ferme …; ai fermé		to close	N’oublie pas de fermer la porte.	Don’t forget to close the door.			A1							fr_FR			fr-wrd-0306	fr word home a1
+oublier	fr	word	verb			oublie, oublies, oublie …; ai oublié		to forget	J’ai oublié mon parapluie.	I forgot my umbrella.			A2							fr_FR			fr-wrd-0307	fr word basic a2
+préférer	fr	word	verb			préfère, préfères, préfère …; ai préféré		to prefer	Je préfère le thé.	I prefer tea.			A1							fr_FR			fr-wrd-0308	fr word basic a1
+espérer	fr	word	verb			espère, espères, espère …; ai espéré		to hope	J’espère que tu vas bien.	I hope you’re well.			A2							fr_FR			fr-wrd-0309	fr word feelings a2
+envoyer	fr	word	verb			envoie, envoies, envoie …; ai envoyé		to send	Je t’envoie un message.	I’ll send you a message.			A2							fr_FR			fr-wrd-0310	fr word basic a2
+recevoir	fr	word	verb			reçois, reçois, reçoit …; ai reçu		to receive	J’ai reçu ta lettre.	I received your letter.			B1							fr_FR			fr-wrd-0311	fr word basic b1
+vivre	fr	word	verb			vis, vis, vit …; ai vécu		to live	Ils vivent à la campagne.	They live in the countryside.			A2							fr_FR			fr-wrd-0312	fr word people a2
+courir	fr	word	verb			cours, cours, court …; ai couru		to run	Je cours tous les matins.	I run every morning.			A2							fr_FR			fr-wrd-0313	fr word culture a2
+conduire	fr	word	verb			conduis, conduis, conduit …; ai conduit		to drive	Tu sais conduire ?	Can you drive?			A2							fr_FR			fr-wrd-0314	fr word travel a2
+suivre	fr	word	verb			suis, suis, suit …; ai suivi		to follow	Suivez-moi, s’il vous plaît.	Follow me, please.			B1							fr_FR			fr-wrd-0315	fr word basic b1
+tenir	fr	word	verb			tiens, tiens, tient …; ai tenu		to hold	Tiens-moi la main.	Hold my hand.			B1							fr_FR			fr-wrd-0316	fr word basic b1
+falloir	fr	word	verb			faut …; ai fallu		to be necessary (il faut)	Il faut partir maintenant.	We have to leave now.			A2							fr_FR			fr-wrd-0317	fr word basic a2
+plaire	fr	word	verb			plais, plais, plaît …; ai plu		to please (ça me plaît)	Ce film m’a beaucoup plu.	I really liked this film.			B1							fr_FR			fr-wrd-0318	fr word feelings b1
+réfléchir	fr	word	verb			réfléchis, réfléchis, réfléchit …; ai réfléchi		to think, reflect	Je vais réfléchir.	I’ll think about it.			B1							fr_FR			fr-wrd-0319	fr word ideas b1
+décider	fr	word	verb			décide, décides, décide …; ai décidé		to decide	Nous avons décidé de partir.	We decided to leave.			B1							fr_FR			fr-wrd-0320	fr word ideas b1
+essayer	fr	word	verb			essaye, essayes, essaye …; ai essayé		to try	Essaie encore !	Try again!			A2							fr_FR			fr-wrd-0321	fr word basic a2
+expliquer	fr	word	verb			explique, expliques, explique …; ai expliqué		to explain	Tu peux m’expliquer ?	Can you explain to me?			A2							fr_FR			fr-wrd-0322	fr word school a2
+utiliser	fr	word	verb			utilise, utilises, utilise …; ai utilisé		to use	Tu utilises souvent ton vélo ?	Do you often use your bike?			B1							fr_FR			fr-wrd-0323	fr word basic b1
+proposer	fr	word	verb			propose, proposes, propose …; ai proposé		to suggest, offer	Je te propose d’aller au cinéma.	I suggest we go to the cinema.			B1							fr_FR			fr-wrd-0324	fr word ideas b1
+améliorer	fr	word	verb			améliore, améliores, améliore …; ai amélioré		to improve	Je veux améliorer mon français.	I want to improve my French.			B1							fr_FR			fr-wrd-0325	fr word school b1
+développer	fr	word	verb			développe, développes, développe …; ai développé		to develop	L’entreprise développe de nouveaux produits.	The company is developing new products.			B2							fr_FR			fr-wrd-0326	fr word work b2
+permettre	fr	word	verb			permets, permets, permet …; ai permis		to allow	Ce billet permet d’entrer gratuitement.	This ticket allows free entry.			B2							fr_FR			fr-wrd-0327	fr word basic b2
+craindre	fr	word	verb			crains, crains, craint …; ai craint		to fear	Je crains qu’il soit trop tard.	I fear it’s too late.			C1							fr_FR			fr-wrd-0328	fr word feelings c1
+grand	fr	word	adjective			grand, grande, grands, grandes		big, tall	C’est une grande ville.	It’s a big city.			A1							fr_FR			fr-wrd-0329	fr word describe a1
+petit	fr	word	adjective			petit, petite, petits, petites		small, little	Nous avons un petit jardin.	We have a small garden.			A1							fr_FR			fr-wrd-0330	fr word describe a1
+bon	fr	word	adjective			bon, bonne, bons, bonnes		good	C’est un très bon restaurant.	It’s a very good restaurant.			A1							fr_FR			fr-wrd-0331	fr word describe a1
+mauvais	fr	word	adjective			mauvais, mauvaise, mauvaises		bad	Il fait mauvais aujourd’hui.	The weather is bad today.			A1							fr_FR			fr-wrd-0332	fr word describe a1
+beau	fr	word	adjective			beau, belle, beaux, belles		beautiful	Quelle belle journée !	What a beautiful day!			A1							fr_FR			fr-wrd-0333	fr word describe a1
+joli	fr	word	adjective			joli, jolie, jolis, jolies		pretty	Elle a une jolie voix.	She has a pretty voice.			A1							fr_FR			fr-wrd-0334	fr word describe a1
+nouveau	fr	word	adjective			nouveau, nouvelle, nouveaux, nouvelles		new	J’ai un nouveau téléphone.	I have a new phone.			A1							fr_FR			fr-wrd-0335	fr word describe a1
+vieux	fr	word	adjective			vieux, vieille, vieilles		old	C’est une vieille maison.	It’s an old house.			A1							fr_FR			fr-wrd-0336	fr word describe a1
+jeune	fr	word	adjective			jeune, jeunes		young	Il est très jeune.	He’s very young.			A1							fr_FR			fr-wrd-0337	fr word describe a1
+long	fr	word	adjective			long, longue, longs, longues		long	C’est une longue histoire.	It’s a long story.			A1							fr_FR			fr-wrd-0338	fr word describe a1
+court	fr	word	adjective			court, courte, courts, courtes		short	Les jours sont courts en hiver.	The days are short in winter.			A2							fr_FR			fr-wrd-0339	fr word describe a2
+chaud	fr	word	adjective			chaud, chaude, chauds, chaudes		hot, warm	Attention, c’est chaud !	Careful, it’s hot!			A1							fr_FR			fr-wrd-0340	fr word describe a1
+froid	fr	word	adjective			froid, froide, froids, froides		cold	L’eau est froide.	The water is cold.			A1							fr_FR			fr-wrd-0341	fr word describe a1
+cher	fr	word	adjective			cher, chère, chers, chères		expensive; dear	La vie est chère à Paris.	Life is expensive in Paris.			A1							fr_FR			fr-wrd-0342	fr word money a1
+facile	fr	word	adjective			facile, faciles		easy	Ce n’est pas facile.	It’s not easy.			A1							fr_FR			fr-wrd-0343	fr word describe a1
+difficile	fr	word	adjective			difficile, difficiles		difficult	L’examen était difficile.	The exam was difficult.			A1							fr_FR			fr-wrd-0344	fr word describe a1
+content	fr	word	adjective			content, contente, contents, contentes		happy, pleased	Je suis content de te voir.	I’m happy to see you.			A1							fr_FR			fr-wrd-0345	fr word feelings a1
+heureux	fr	word	adjective			heureux, heureuse, heureuses		happy	Ils ont l’air heureux.	They look happy.			A2							fr_FR			fr-wrd-0346	fr word feelings a2
+triste	fr	word	adjective			triste, tristes		sad	Pourquoi es-tu triste ?	Why are you sad?			A1							fr_FR			fr-wrd-0347	fr word feelings a1
+fatigué	fr	word	adjective			fatigué, fatiguée, fatigués, fatiguées		tired	Je suis très fatigué ce soir.	I’m very tired tonight.			A1							fr_FR			fr-wrd-0348	fr word feelings a1
+gentil	fr	word	adjective			gentil, gentille, gentils, gentilles		kind, nice	Merci, c’est très gentil.	Thank you, that’s very kind.			A1							fr_FR			fr-wrd-0349	fr word people a1
+sympathique	fr	word	adjective			sympathique, sympathiques		nice, friendly	Tes amis sont très sympathiques.	Your friends are very nice.			A1							fr_FR			fr-wrd-0350	fr word people a1
+intéressant	fr	word	adjective			intéressant, intéressante, intéressants, intéressantes		interesting	C’est un livre très intéressant.	It’s a very interesting book.			A1							fr_FR			fr-wrd-0351	fr word describe a1
+important	fr	word	adjective			important, importante, importants, importantes		important	C’est très important pour moi.	It’s very important to me.			A2							fr_FR			fr-wrd-0352	fr word describe a2
+blanc	fr	word	adjective			blanc, blanche, blancs, blanches		white	Il porte une chemise blanche.	He’s wearing a white shirt.			A1							fr_FR			fr-wrd-0353	fr word colour a1
+noir	fr	word	adjective			noir, noire, noirs, noires		black	Un café noir, s’il vous plaît.	A black coffee, please.			A1							fr_FR			fr-wrd-0354	fr word colour a1
+rouge	fr	word	adjective			rouge, rouges		red	Elle a une voiture rouge.	She has a red car.			A1							fr_FR			fr-wrd-0355	fr word colour a1
+bleu	fr	word	adjective			bleu, bleue, bleus, bleues		blue	Le ciel est bleu.	The sky is blue.			A1							fr_FR			fr-wrd-0356	fr word colour a1
+vert	fr	word	adjective			vert, verte, verts, vertes		green	Elle a les yeux verts.	She has green eyes.			A1							fr_FR			fr-wrd-0357	fr word colour a1
+jaune	fr	word	adjective			jaune, jaunes		yellow	J’adore les fleurs jaunes.	I love yellow flowers.			A1							fr_FR			fr-wrd-0358	fr word colour a1
+gris	fr	word	adjective			gris, grise, grises		grey	Le ciel est gris aujourd’hui.	The sky is grey today.			A2							fr_FR			fr-wrd-0359	fr word colour a2
+français	fr	word	adjective			français, française, françaises		French	J’adore la cuisine française.	I love French food.			A1							fr_FR			fr-wrd-0360	fr word people a1
+anglais	fr	word	adjective			anglais, anglaise, anglaises		English	Il est anglais.	He’s English.			A1							fr_FR			fr-wrd-0361	fr word people a1
+sportif	fr	word	adjective			sportif, sportive, sportifs, sportives		sporty	Ma sœur est très sportive.	My sister is very sporty.			A2							fr_FR			fr-wrd-0362	fr word people a2
+sérieux	fr	word	adjective			sérieux, sérieuse, sérieuses		serious	C’est un problème sérieux.	It’s a serious problem.			B1							fr_FR			fr-wrd-0363	fr word describe b1
+ancien	fr	word	adjective			ancien, ancienne, anciens, anciennes		old; former	C’est un ancien collègue.	He’s a former colleague.			B1							fr_FR			fr-wrd-0364	fr word describe b1
+prêt	fr	word	adjective			prêt, prête, prêts, prêtes		ready	Tu es prêt ?	Are you ready?			A1							fr_FR			fr-wrd-0365	fr word basic a1
+libre	fr	word	adjective			libre, libres		free	Cette place est libre ?	Is this seat free?			A1							fr_FR			fr-wrd-0366	fr word basic a1
+plein	fr	word	adjective			plein, pleine, pleins, pleines		full	Le train est plein.	The train is full.			A2							fr_FR			fr-wrd-0367	fr word describe a2
+vide	fr	word	adjective			vide, vides		empty	La bouteille est vide.	The bottle is empty.			A2							fr_FR			fr-wrd-0368	fr word describe a2
+propre	fr	word	adjective			propre, propres		clean; own	Ma chambre est propre.	My room is clean.			A2							fr_FR			fr-wrd-0369	fr word home a2
+sale	fr	word	adjective			sale, sales		dirty	Tes chaussures sont sales.	Your shoes are dirty.			A2							fr_FR			fr-wrd-0370	fr word home a2
+calme	fr	word	adjective			calme, calmes		quiet, calm	C’est un quartier calme.	It’s a quiet neighbourhood.			A2							fr_FR			fr-wrd-0371	fr word town a2
+dangereux	fr	word	adjective			dangereux, dangereuse, dangereuses		dangerous	C’est une route dangereuse.	It’s a dangerous road.			B1							fr_FR			fr-wrd-0372	fr word describe b1
+fier	fr	word	adjective			fier, fière, fiers, fières		proud	Je suis fière de toi.	I’m proud of you.			B1							fr_FR			fr-wrd-0373	fr word feelings b1
+inquiet	fr	word	adjective			inquiet, inquiète, inquiets, inquiètes		worried	Elle est inquiète pour son fils.	She’s worried about her son.			B1							fr_FR			fr-wrd-0374	fr word feelings b1
+public	fr	word	adjective			public, publique, publics, publiques		public	C’est un jardin public.	It’s a public garden.			B1							fr_FR			fr-wrd-0375	fr word society b1
+nécessaire	fr	word	adjective			nécessaire, nécessaires		necessary	Ce n’est pas nécessaire.	It’s not necessary.			B1							fr_FR			fr-wrd-0376	fr word ideas b1
+actuel	fr	word	adjective			actuel, actuelle, actuels, actuelles		current, present	La situation actuelle est difficile.	The current situation is difficult.			B2							fr_FR			fr-wrd-0377	fr word society b2
+efficace	fr	word	adjective			efficace, efficaces		effective, efficient	C’est une méthode efficace.	It’s an effective method.			B2							fr_FR			fr-wrd-0378	fr word ideas b2
+durable	fr	word	adjective			durable, durables		sustainable, lasting	Il faut un développement durable.	We need sustainable development.			B2							fr_FR			fr-wrd-0379	fr word nature b2
+toujours	fr	word	adverb					always; still	Il est toujours en retard.	He’s always late.			A1							fr_FR			fr-wrd-0380	fr word time a1
+souvent	fr	word	adverb					often	Je vais souvent au cinéma.	I often go to the cinema.			A1							fr_FR			fr-wrd-0381	fr word time a1
+parfois	fr	word	adverb					sometimes	Parfois, je travaille le samedi.	Sometimes I work on Saturdays.			A2							fr_FR			fr-wrd-0382	fr word time a2
+jamais	fr	word	adverb					never	Je ne bois jamais de café.	I never drink coffee.			A1							fr_FR			fr-wrd-0383	fr word time a1
+déjà	fr	word	adverb					already; ever	Tu as déjà fini ?	Have you finished already?			A1							fr_FR			fr-wrd-0384	fr word time a1
+encore	fr	word	adverb					still; again	Il dort encore.	He’s still asleep.			A1							fr_FR			fr-wrd-0385	fr word time a1
+bientôt	fr	word	adverb					soon	À bientôt !	See you soon!			A1							fr_FR			fr-wrd-0386	fr word time a1
+maintenant	fr	word	adverb					now	Je dois partir maintenant.	I have to leave now.			A1							fr_FR			fr-wrd-0387	fr word time a1
+hier	fr	word	adverb					yesterday	Hier, il a plu.	Yesterday it rained.			A1							fr_FR			fr-wrd-0388	fr word time a1
+demain	fr	word	adverb					tomorrow	À demain !	See you tomorrow!			A1							fr_FR			fr-wrd-0389	fr word time a1
+aujourd’hui	fr	word	adverb					today	Aujourd’hui, il fait beau.	Today the weather is nice.			A1							fr_FR			fr-wrd-0390	fr word time a1
+tard	fr	word	adverb					late	Il est tard.	It’s late.			A1							fr_FR			fr-wrd-0391	fr word time a1
+tôt	fr	word	adverb					early	Je me lève tôt.	I get up early.			A1							fr_FR			fr-wrd-0392	fr word time a1
+ici	fr	word	adverb					here	J’habite ici depuis deux ans.	I’ve lived here for two years.			A1							fr_FR			fr-wrd-0393	fr word basic a1
+là-bas	fr	word	adverb					over there	Le musée est là-bas.	The museum is over there.			A1							fr_FR			fr-wrd-0394	fr word basic a1
+beaucoup	fr	word	adverb					a lot, much	Merci beaucoup !	Thank you very much!			A1							fr_FR			fr-wrd-0395	fr word basic a1
+peu	fr	word	adverb					little, not much	Il mange peu.	He eats little.			A2							fr_FR			fr-wrd-0396	fr word basic a2
+trop	fr	word	adverb					too, too much	C’est trop cher.	It’s too expensive.			A1							fr_FR			fr-wrd-0397	fr word basic a1
+assez	fr	word	adverb					enough; quite	Tu as assez mangé ?	Have you eaten enough?			A2							fr_FR			fr-wrd-0398	fr word basic a2
+très	fr	word	adverb					very	C’est très bon.	It’s very good.			A1							fr_FR			fr-wrd-0399	fr word basic a1
+bien	fr	word	adverb					well	Tu parles bien français.	You speak French well.			A1							fr_FR			fr-wrd-0400	fr word basic a1
+mal	fr	word	adverb					badly	J’ai mal dormi.	I slept badly.			A1							fr_FR			fr-wrd-0401	fr word basic a1
+vite	fr	word	adverb					quickly	Viens vite !	Come quickly!			A1							fr_FR			fr-wrd-0402	fr word basic a1
+ensemble	fr	word	adverb					together	On dîne ensemble ce soir ?	Shall we have dinner together tonight?			A2							fr_FR			fr-wrd-0403	fr word basic a2
+peut-être	fr	word	adverb					maybe	Peut-être demain.	Maybe tomorrow.			A2							fr_FR			fr-wrd-0404	fr word basic a2
+vraiment	fr	word	adverb					really	C’est vraiment génial.	It’s really great.			A2							fr_FR			fr-wrd-0405	fr word basic a2
+d’ailleurs	fr	word	adverb					besides, moreover	D’ailleurs, je n’ai pas le temps.	Besides, I don’t have time.			B2							fr_FR			fr-wrd-0406	fr word ideas b2
+pourtant	fr	word	adverb					yet, even so	Il est riche, pourtant il n’est pas heureux.	He’s rich, yet he isn’t happy.			B1							fr_FR			fr-wrd-0407	fr word ideas b1
+cependant	fr	word	adverb					however	Cependant, il reste un problème.	However, one problem remains.			B2							fr_FR			fr-wrd-0408	fr word ideas b2
+désormais	fr	word	adverb					from now on	Désormais, le magasin ferme à 19 heures.	From now on the shop closes at 7 pm.			C1							fr_FR			fr-wrd-0409	fr word time c1
+parce que	fr	phrase	phrase					because	Je reste ici parce que je suis malade.	I’m staying here because I’m ill.			A1							fr_FR			fr-wrd-0410	fr word ideas a1
+bien que	fr	phrase	phrase					although (+ subjunctive)	Bien qu’il pleuve, nous sortons.	Although it’s raining, we’re going out.			B2							fr_FR			fr-wrd-0411	fr word ideas b2
+à cause de	fr	phrase	phrase					because of	Le match est annulé à cause de la pluie.	The match is cancelled because of the rain.			B1							fr_FR			fr-wrd-0412	fr word ideas b1
+grâce à	fr	phrase	phrase					thanks to	J’ai réussi grâce à toi.	I succeeded thanks to you.			B1							fr_FR			fr-wrd-0413	fr word ideas b1
+il y a	fr	phrase	phrase					there is, there are; ago	Il y a un problème.	There’s a problem.			A1							fr_FR			fr-wrd-0414	fr word basic a1
+s’il vous plaît	fr	phrase	phrase					please (formal)	Un café, s’il vous plaît.	A coffee, please.			A1							fr_FR			fr-wrd-0415	fr word basic a1
+d’accord	fr	phrase	phrase					OK, agreed	D’accord, à demain !	OK, see you tomorrow!			A1							fr_FR			fr-wrd-0416	fr word basic a1
+avoir besoin de	fr	phrase	phrase					to need	J’ai besoin de vacances.	I need a holiday.			A2							fr_FR			fr-wrd-0417	fr word basic a2
+avoir envie de	fr	phrase	phrase					to feel like	J’ai envie d’une glace.	I feel like an ice cream.			A2							fr_FR			fr-wrd-0418	fr word feelings a2
+avoir l’air	fr	phrase	phrase					to look, seem	Tu as l’air fatigué.	You look tired.			B1							fr_FR			fr-wrd-0419	fr word feelings b1
+se rendre compte	fr	phrase	phrase					to realise	Je me suis rendu compte de mon erreur.	I realised my mistake.			B2							fr_FR			fr-wrd-0420	fr word ideas b2
+en revanche	fr	phrase	phrase					on the other hand	Le loyer est cher ; en revanche, l’appartement est grand.	The rent is high; on the other hand, the flat is big.			B2							fr_FR			fr-wrd-0421	fr word ideas b2
+il s’agit de	fr	phrase	phrase					it’s about, it’s a matter of	Il s’agit d’un problème sérieux.	It’s a serious problem.			C1							fr_FR			fr-wrd-0422	fr word ideas c1
+mettre en œuvre	fr	phrase	phrase					to implement	Le gouvernement doit mettre en œuvre la réforme.	The government must implement the reform.			C1							fr_FR			fr-wrd-0423	fr word society c1

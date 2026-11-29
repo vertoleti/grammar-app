@@ -17,3 +17,6 @@ if (window.GR_LANG === 'vi') window.CEFR.forEach(l => { l.ru = l.vi; l.test = l.
 // Italian: the CELI exams of the Università per Stranieri di Perugia (CELI Impatto, 1–5) line up with A1–C2.
 window.CEFR.forEach((l, i) => { l.it = ['Contatto', 'Sopravvivenza', 'Soglia', 'Progresso', 'Efficacia', 'Padronanza'][i]; l.testIt = ['CELI Impatto', 'CELI 1', 'CELI 2', 'CELI 3', 'CELI 4', 'CELI 5'][i]; });
 if (window.GR_LANG === 'it') window.CEFR.forEach(l => { l.ru = l.it; l.test = l.testIt; });
+// French: the DELF (A1–B2) and DALF (C1–C2) diplomas of France Éducation international line up with the CEFR levels.
+window.CEFR.forEach((l, i) => { l.fr = ['Découverte', 'Survie', 'Seuil', 'Avancé', 'Autonome', 'Maîtrise'][i]; l.testFr = ['DELF A1', 'DELF A2', 'DELF B1', 'DELF B2', 'DALF C1', 'DALF C2'][i]; });
+if (window.GR_LANG === 'fr') window.CEFR.forEach(l => { l.ru = l.fr; l.test = l.testFr; });

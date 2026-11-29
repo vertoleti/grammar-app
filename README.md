@@ -75,6 +75,16 @@ Both lines record progress per exercise type with the coach, and wrong answers c
 
 `mix/` is one short daily session across every grammar line: mistakes that are due again come first, then one recommended question per line, lines with the most left to learn first. `placement/` asks four questions at each level from A1 to B2; passing a level takes 3 of 4. Accepting the result sets your level one above the highest level passed and marks the topics up to it as known. Both are built from all the lines' `data.js` files by `shared/multi.js`, and `tools/build_pages.py` generates their pages.
 
+## French (v56)
+
+Modelled on the German section: the same lines, practice pages and home page, in `fr/`.
+
+- **Grammar lines** (hand-written `fr/<line>/data.js`, pages by `tools/build_fr.py`): Verbes et temps, Articles et déterminants, Prépositions, Expressions de temps, Adjectifs, Négation / questions / connecteurs, Pronoms et relatives, Subjonctif / conditionnel / passif, Avancé (B2–C1): 674 sentences in 45 topics and 98 subtopics (`#topic/sub`), A1 to C1. Hints show the base form (infinitive, noun with gender), never the rule.
+- **Practice**: harder tasks (`fr/challenge/data.js`, `build_challenge.py`), sentences (`fr/sentences`), conjugation tables (`fr/tableaux`), le / la noun drill (`fr/genre`, 461 nouns), daily mix, placement test, mock exam in the style of the DELF and DALF, mistakes page, weekly review.
+- **Words**: 423-word deck from `tools/fr_deck.txt`; `tools/build_fr_deck.py` builds the deck and the word tables (noun plurals, adjective forms, verbs in the présent, passé composé, imparfait and futur; irregular forms come from the source). Flashcards, dictionary, words in context (`build_cloze.py`), 12 graded texts, 10 phrasebook situations, 7 writing tasks.
+- **Guide**: `guide/fr/*.txt`, built by `build_guide.py`; every grammar topic links to its section.
+- Build order: `build_fr_deck.py`, `build_cloze.py`, `build_guide.py`, `build_challenge.py`, `build_flash.py`, `build_fr.py`, `build_extra.py`, `node build_catalog.js`, `build_search.py`, `build_hub.py`, then `topnav.py`. Test: `python3 tools/test_fr.py`.
+
 ## Italian (v50)
 
 `it/` mirrors the Vietnamese side.

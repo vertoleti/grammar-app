@@ -33,21 +33,21 @@ def build(lang, decks, forms_path, text_paths, out_path):
         if c['kind'] != 'word': continue
         fs = set(forms.get(c['id'], {}).get('all', []))
         head = c['term'].replace(STRESS, '')
-        if c['category'] == 'noun' and lang in ('de', 'it'): head = re.sub(r"^l[’']", '', head.split(' ', 1)[-1])
+        if c['category'] == 'noun' and lang in ('de', 'it', 'fr'): head = re.sub(r"^l[’']", '', head.split(' ', 1)[-1])
         fs.add(head)
         for f in fs:
             if ' ' in f: continue
             index.setdefault(K(f), set()).add(c['id'])
     byid = {c['id']: c for c in cards}
     items, seen = [], set()
-    W = re.compile(r'\w+', re.U) if lang == 'it' else WORD   # Italian: l’amico is two words
+    W = re.compile(r'\w+', re.U) if lang in ('it', 'fr') else WORD   # Italian and French: l’amico, l’ami are two words
 
     def add(cid, sent, tok, en, src):
         key = (cid, sent)
         if key in seen: return
         seen.add(key)
         c = byid[cid]
-        s = re.sub(r'(?<!\w)' + re.escape(tok) + r'(?!\w)', '___', sent, count=1) if lang == 'it' else sent.replace(tok, '___', 1)
+        s = re.sub(r'(?<!\w)' + re.escape(tok) + r'(?!\w)', '___', sent, count=1) if lang in ('it', 'fr') else sent.replace(tok, '___', 1)
         if '___' not in s: return
         items.append({'id': cid, 's': s, 'a': tok, 'en': en, 'src': src, 'cat': c['category'], 'lv': c['cefr'].upper()})
 
@@ -117,3 +117,4 @@ if __name__ == '__main__':
     build('tr', ['tr/vocabulary/decks/tr-core.tsv'], 'tr/vocabulary/decks/tr-forms.json', ['tr/reading/texts.js', 'tr/reading/series.js'], 'tr/vocabulary/decks/tr-cloze.json')
     build_vi(['vi/vocabulary/decks/vi-core.tsv'], ['vi/reading/texts.js'], 'vi/vocabulary/decks/vi-cloze.json')
     build('it', ['it/vocabulary/decks/it-core.tsv'], 'it/vocabulary/decks/it-forms.json', ['it/reading/texts.js'], 'it/vocabulary/decks/it-cloze.json')
+    build('fr', ['fr/vocabulary/decks/fr-core.tsv'], 'fr/vocabulary/decks/fr-forms.json', ['fr/reading/texts.js'], 'fr/vocabulary/decks/fr-cloze.json')

@@ -1,0 +1,204 @@
+# Verbs and tenses {#verbs}
+
+## The present tense {#present}
+
+@for fr-verbs:pres
+
+| | parler (-er) | finir (-ir) | attendre (-re) |
+| je | parle | finis | attends |
+| tu | parles | finis | attends |
+| il, elle, on | parle | finit | attend |
+| nous | parlons | finissons | attendons |
+| vous | parlez | finissez | attendez |
+| ils, elles | parlent | finissent | attendent |
+
+The -e, -es, -e and -ent endings of -er verbs all sound the same. **Stem changes** happen where the ending is silent: _acheter → j’achète, appeler → j’appelle, jeter → je jette, préférer → je préfère_; but _nous achetons, vous préférez_. Verbs in -ger and -cer keep the soft sound: _nous mangeons, nous commençons_.
+
+## Irregular verbs {#irregular}
+
+| | être | avoir | aller | faire | venir | prendre |
+| je | suis | ai | vais | fais | viens | prends |
+| tu | es | as | vas | fais | viens | prends |
+| il | est | a | va | fait | vient | prend |
+| nous | sommes | avons | allons | faisons | venons | prenons |
+| vous | êtes | avez | allez | faites | venez | prenez |
+| ils | sont | ont | vont | font | viennent | prennent |
+
+Also learn _dire (dis, dit, disons, dites, disent), boire (bois, buvons, boivent), mettre (mets, mettons), voir (vois, voyons, voient), partir (pars, part, partons)_.
+
+## Reflexive verbs {#reflexive}
+
+The pronoun matches the subject: _je me lève, tu te lèves, il se lève, nous nous levons, vous vous levez, ils se lèvent_. Before a vowel: _m’, t’, s’_ (_je m’appelle_). In the passé composé every reflexive verb takes être: _je me suis levé(e)_.
+
+## Modal verbs {#modals}
+
+@for fr-verbs:modal
+
+| | pouvoir | vouloir | devoir | savoir |
+| je | peux | veux | dois | sais |
+| il | peut | veut | doit | sait |
+| nous | pouvons | voulons | devons | savons |
+| ils | peuvent | veulent | doivent | savent |
+
+_pouvoir_ = can, may (possible, allowed); _vouloir_ = want (polite: _je voudrais_); _devoir_ = must, have to, and also a likely guess (_il doit être malade_); _savoir_ = know how to, a skill you learned (_je sais nager_), or know a fact. The infinitive follows: _je peux venir_.
+
+## Passé composé: avoir or être {#passe-compose}
+
+@for fr-verbs:pc
+
+avoir or être in the present + the past participle. Most verbs take **avoir**. **être** goes with verbs of moving or changing place or state, and with all reflexive verbs.
+
+| être verbs (and their compounds) |
+| aller, venir, arriver, partir, entrer, sortir, monter, descendre |
+| tomber, rester, retourner, rentrer, revenir, devenir, naître, mourir |
+
+> Hier, j’ai travaillé. — Yesterday I worked.
+> Nous sommes allés au cinéma. — We went to the cinema.
+> Elle s’est levée tôt. — She got up early.
+
+!! With a direct object, _sortir, monter, descendre, passer, rentrer, retourner_ take avoir: _j’ai sorti le chien, elle a monté les valises_. Without one, être: _je suis sorti_.
+
+## Past participles and agreement {#participles}
+
+@for fr-verbs:part
+
+Regular: _-er → -é (parlé), -ir → -i (fini), -re → -u (attendu)_.
+
+| Irregular participles |
+| faire → fait, dire → dit, écrire → écrit, prendre → pris, mettre → mis |
+| voir → vu, avoir → eu, être → été, boire → bu, lire → lu, croire → cru |
+| pouvoir → pu, vouloir → voulu, devoir → dû, savoir → su, recevoir → reçu |
+| venir → venu, ouvrir → ouvert, naître → né, mourir → mort, vivre → vécu |
+
+**Agreement:** with être the participle agrees with the subject (_elle est partie, ils sont venus, elles sont arrivées_). With avoir it does not agree with the subject (_elle a mangé_), but it agrees with a direct object that comes before it (_la lettre, je l’ai écrite_).
+
+## Imparfait or passé composé {#imparfait}
+
+@for fr-verbs:imp
+
+**Forms:** take the nous form of the present, drop -ons, add _-ais, -ais, -ait, -ions, -iez, -aient_: _nous parlons → je parlais_. Only être is irregular: _j’étais_.
+
+| imparfait | passé composé |
+| habits: tous les jours, d’habitude, le dimanche | one finished event: hier, un jour, en 2015 |
+| descriptions, age, weather, feelings | a series of events: il est entré, il s’est assis |
+| background, an action in progress | the event that interrupts it |
+
+> Je dormais quand le téléphone a sonné. — I was sleeping when the phone rang.
+> Quand j’étais petit, je jouais au foot tous les mercredis. — When I was little I played football every Wednesday.
+
+## Plus-que-parfait {#plus-que-parfait}
+
+For what had already happened before another past event: imparfait of avoir or être + participle.
+
+> Quand je suis arrivé, le film avait déjà commencé. — When I arrived, the film had already started.
+
+## The future {#future}
+
+@for fr-verbs:fut
+
+**Futur proche:** aller + infinitive, the usual future in speech: _je vais partir_. **Futur simple:** infinitive + _-ai, -as, -a, -ons, -ez, -ont_; -re verbs drop the e (_prendre → je prendrai_).
+
+| Irregular stems |
+| être → ser-, avoir → aur-, aller → ir-, faire → fer- |
+| venir → viendr-, pouvoir → pourr-, vouloir → voudr-, devoir → devr- |
+| savoir → saur-, voir → verr-, envoyer → enverr-, falloir → il faudra |
+
+!! After _quand, lorsque, dès que_ French uses the future for a future action: _Quand tu arriveras, appelle-moi._ After _si_ (if), never: _Si tu viens, …_
+
+# Moods and voice {#moods}
+
+## The subjunctive: when {#subjunctive}
+
+@for fr-subj:subj
+
+The subjunctive follows _que_ after expressions of necessity, will, feeling, doubt and possibility, and after some conjunctions, when the subject changes. With the same subject, use an infinitive: _je veux partir_.
+
+| Subjunctive | Indicative |
+| il faut que, il est nécessaire que | je pense que, je crois que, je trouve que |
+| vouloir que, souhaiter que, aimer que | je suis sûr que, il est évident que |
+| être content / triste que, avoir peur que, regretter que | j’espère que |
+| douter que, il est possible que, ne pas penser que | parce que, pendant que, après que |
+| bien que, pour que, avant que, à condition que, sans que | |
+
+> Il faut que tu fasses tes devoirs. — You have to do your homework.
+> Je pense qu’il viendra. — I think he’ll come.
+
+## The subjunctive: forms {#subjunctive-forms}
+
+@for fr-subj:sforms
+
+Take the ils form of the present, drop -ent, add _-e, -es, -e, -ions, -iez, -ent_: _ils partent → que je parte_. nous and vous look like the imparfait.
+
+| | être | avoir | aller | faire | pouvoir | savoir |
+| que je | sois | aie | aille | fasse | puisse | sache |
+| qu’il | soit | ait | aille | fasse | puisse | sache |
+| que nous | soyons | ayons | allions | fassions | puissions | sachions |
+| qu’ils | soient | aient | aillent | fassent | puissent | sachent |
+
+## The conditional and si-clauses {#conditional}
+
+@for fr-subj:cond
+
+The conditional uses the future stem with the imparfait endings: _je voudrais, tu pourrais, il serait_. It expresses politeness (_je voudrais, pourriez-vous_), advice (_tu devrais_) and the result of an unreal condition.
+
+| si + … | then … | Example |
+| présent | futur, présent, imperative | Si tu viens, on ira au cinéma. |
+| imparfait | conditionnel | Si j’avais le temps, je voyagerais. |
+| plus-que-parfait | conditionnel passé | Si j’avais su, je serais venu. |
+
+!! Never a conditional or a future right after _si_ (if).
+
+## The passive {#passive}
+
+@for fr-subj:pass
+
+être in any tense + participle, which agrees with the subject: _la maison est vendue, le pont a été construit en 1900, les résultats seront publiés lundi_. The agent takes _par_ (_écrit par Camus_), but _de_ after verbs of feeling and description (_aimé de tous, couvert de neige_). Spoken French often prefers _on_: _on a construit le pont en 1900_.
+
+## Gérondif and present participle {#gerondif}
+
+@for fr-adv:ger
+
+The present participle: nous form minus -ons + _-ant_ (_parlons → parlant_; irregular _étant, ayant, sachant_). **en + -ant** (gérondif) links two actions of the same subject: at the same time, the means, or a condition. Alone, the -ant form replaces _qui + verb_ or gives a cause, mostly in writing. _ayant / étant + participle_ for an earlier action.
+
+> Il écoute de la musique en travaillant. — He listens to music while working.
+> Ne sachant pas quoi dire, il s’est tu. — Not knowing what to say, he fell silent.
+> Ayant fini ses devoirs, il est sorti. — Having finished his homework, he went out.
+
+## Reported speech {#reported}
+
+@for fr-adv:indir
+
+After a reporting verb in the present (_il dit que_), nothing changes. After one in the past (_il a dit que_), the tenses shift back.
+
+| Direct speech | Reported in the past |
+| présent: « Je suis malade. » | imparfait: elle a dit qu’elle était malade |
+| futur: « Je viendrai. » | conditionnel: il a dit qu’il viendrait |
+| passé composé: « J’ai fini. » | plus-que-parfait: il a dit qu’il avait fini |
+| demain, hier, aujourd’hui | le lendemain, la veille, ce jour-là |
+
+## Futur antérieur {#futur-anterieur}
+
+@for fr-adv:fa
+
+aurai / serai + participle: the earlier of two future actions, especially after _quand, dès que, une fois que_; and a guess about the past.
+
+> Je t’appellerai quand je serai arrivé. — I’ll call you when I’ve arrived.
+> Il est en retard ; il aura raté son train. — He’s late; he must have missed his train.
+
+## Past subjunctive {#subjunctive-past}
+
+@for fr-adv:subjp
+
+aie / sois + participle, for an action earlier than the main verb: _Je suis content que tu sois venu. Bien qu’il ait beaucoup travaillé, il a échoué._ Also usual after a superlative: _le meilleur film que j’aie jamais vu_.
+
+## Passé simple {#passe-simple}
+
+@for fr-adv:ps
+
+The literary past of novels, history books and newspapers: you need to recognise it more than use it.
+
+| Type | il | ils |
+| -er verbs (and aller) | parla, alla | parlèrent |
+| -i | finit, prit, fit, dit, vit, mit | finirent, prirent |
+| -u | fut, eut, put, voulut, sut, dut, lut, vécut | furent, eurent |
+| venir, tenir | vint, tint | vinrent |

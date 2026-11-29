@@ -9,7 +9,7 @@
 try { const t = JSON.parse(localStorage.getItem('gr-theme') || 'null'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
 window.GRSetTheme = function (t) { try { if (t === 'light' || t === 'dark') { localStorage.setItem('gr-theme', JSON.stringify(t)); document.documentElement.dataset.theme = t; } else { localStorage.removeItem('gr-theme'); delete document.documentElement.dataset.theme; } } catch (e) {} };
 (function () {
-  const PREFIXES = ['vom-', 'cases-', 'aspect-', 'numbers-', 'advanced-', 'prep-', 'compare-', 'voc-', 'gr-', 'mix-', 'placement-', 'sent-', 'tables-', 'gov-', 'pron-', 'chal-', 'de-', 'tr-', 'vi-', 'it-'];
+  const PREFIXES = ['vom-', 'cases-', 'aspect-', 'numbers-', 'advanced-', 'prep-', 'compare-', 'voc-', 'gr-', 'mix-', 'placement-', 'sent-', 'tables-', 'gov-', 'pron-', 'chal-', 'de-', 'tr-', 'vi-', 'it-', 'fr-'];
   const META = 'gr-meta', SYNC = 'gr-sync', FILE = 'grammar-app-progress.json';
   const SKIP = new Set([META, SYNC, 'gr-auth']);
   const tracked = k => typeof k === 'string' && !SKIP.has(k) && PREFIXES.some(p => k.startsWith(p));
@@ -195,7 +195,7 @@ window.GRSetTheme = function (t) { try { if (t === 'light' || t === 'dark') { lo
 (function () {
   try {
     const m = location.pathname.match(/\/((?:de|tr|vi|it)\/)?([a-z-]+)\/(?:index\.html)?$/);
-    if (!m || ['de', 'tr', 'vi', 'it', 'grammar-app', 'profile', 'grammar', 'review', 'exam', 'placement'].includes(m[2])) return;
+    if (!m || ['de', 'tr', 'vi', 'it', 'fr', 'grammar-app', 'profile', 'grammar', 'review', 'exam', 'placement'].includes(m[2])) return;
     const key = m[1] ? m[1].slice(0, 2) + '-last' : 'gr-last';
     const save = () => { try { localStorage.setItem(key, JSON.stringify({ p: m[2], h: location.hash.replace(/^#/, ''), d: (document.body && document.body.dataset.where) || '', at: Date.now() })); } catch (e) {} };
     addEventListener('DOMContentLoaded', () => setTimeout(save, 300));

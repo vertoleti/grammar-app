@@ -1,0 +1,50 @@
+# How to use this guide {#start}
+
+## Reading the guide {#reading}
+
+Each section gives the idea first, then a table, then examples. French is in the tables and example lines; English follows a dash. After a wrong answer in an exercise, **Rule** opens the section that explains it. Use the search box to find any word; you can search without accents (_eleve_ finds _élève_).
+
+| Term | Meaning |
+| article | le, la, un, du … : the small word before a noun that shows its gender and number |
+| auxiliary | avoir or être, used with a participle to make the passé composé |
+| participle | the -é, -i, -u form: _parlé, fini, attendu_ |
+| subjunctive | the mood used after il faut que, vouloir que, bien que |
+| COD, COI | direct object (no preposition) and indirect object (à + person) |
+
+# Sounds and spelling {#sounds}
+
+## Pronunciation {#pronunciation}
+
+French spelling is regular once you know the rules, but many final letters are silent: _petit, grand, ils parlent, beaucoup_. A final consonant is usually silent except c, r, f, l (think of the English word **careful**): _sac, finir, neuf, sel_; but -er at the end of a verb is pronounced é: _parler_.
+
+| Spelling | Sound | Example |
+| ou | oo | _vous, rouge_ |
+| u | lips rounded as for oo, tongue as for ee | _tu, rue_ |
+| oi | wa | _moi, trois_ |
+| au, eau | o | _jaune, beau_ |
+| ai, è, ê | e as in “bed” | _mais, mère, fête_ |
+| é, -er, -ez | ay (short) | _été, parler, chez_ |
+| an, en / on / in, ain | nasal vowels | _enfant / bon / vin, pain_ |
+| gn | ny | _montagne_ |
+| ch | sh | _chat_ |
+| ç | s | _ça, français_ |
+| h | always silent | _homme, hôtel_ |
+
+## Liaison and elision {#liaison}
+
+**Elision:** before a vowel or a silent h, short words lose their vowel and take an apostrophe: _le ami → l’ami, je aime → j’aime, ne est → n’est, que il → qu’il, si il → s’il_ (but _si elle_).
+
+**Liaison:** a silent final consonant is pronounced when the next word starts with a vowel, in close pairs: _les‿amis, vous‿avez, un petit‿enfant, c’est‿important_. s and x sound like z: _deux‿heures_.
+
+!! A few words starting with h block both: _le héros, la honte, les haricots_ (no l’, no liaison). Dictionaries mark them with *.
+
+## Accents {#accents}
+
+| Accent | Where | Example |
+| é (aigu) | only on e: the closed é sound | _été, café_ |
+| è (grave) | open e; on a, u it tells words apart | _mère; à (to) / a (has); où (where) / ou (or)_ |
+| ê, â, î, ô, û (circonflexe) | often an old s | _forêt (forest), hôpital (hospital), château_ |
+| ë, ï (tréma) | say the vowel separately | _Noël, naïf_ |
+| ç (cédille) | c sounds like s before a, o, u | _ça, garçon, reçu_ |
+
+Accents are part of the spelling: _a / à, ou / où, du / dû, sur / sûr_ are different words.

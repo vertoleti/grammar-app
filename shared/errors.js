@@ -84,5 +84,22 @@ window.GR_ERRORS = {
     order: { name: 'Word order', tip: 'Pronouns go before a conjugated verb and are attached to infinitives, gerunds and the tu imperative.' },
     form: { name: 'Wrong form', tip: 'The rule was right, but the form wasn’t. Look at the full table after a mistake.' },
     spot: { name: 'Didn’t spot the mistake', tip: 'Check the article, the auxiliary and the agreement first, then the mood after che.' }
+  },
+  fr: {
+    article: { name: 'Article', tip: 'le, la, les for things in general and things you know (j’aime le café); un, une, des for one of many; du, de la for an amount (je bois du café).' },
+    partitive: { name: 'de after a negation or a quantity', tip: 'pas de, plus de, jamais de, beaucoup de, un peu de: no article (je n’ai pas de voiture). But ce n’est pas un …' },
+    gender: { name: 'Gender of the noun', tip: 'Learn each noun with its article: le problème, la plage, le musée, la mer. Most nouns in -tion, -té, -ure are feminine; in -ment, -age, -eau masculine.' },
+    prep: { name: 'Preposition', tip: 'à + city, en + feminine country, au + masculine country; chez + person; en train, à vélo; penser à, parler de.' },
+    agree: { name: 'Agreement', tip: 'Adjectives agree with the noun; with être the participle agrees with the subject (elle est partie); with avoir only with a direct object before the verb (je l’ai vue).' },
+    aux: { name: 'avoir or être', tip: 'être for verbs of moving or changing (aller, venir, arriver, partir, rester, naître, mourir) and all reflexive verbs; avoir for everything else.' },
+    participle: { name: 'Participle', tip: 'Irregular participles: fait, dit, écrit, pris, mis, vu, eu, été, bu, lu, pu, voulu, dû, su, venu, ouvert, né, mort, reçu.' },
+    tense: { name: 'Tense', tip: 'imparfait for habits, descriptions and background; passé composé for single events; plus-que-parfait for what had already happened; future after quand.' },
+    mood: { name: 'Mood (subjunctive or not)', tip: 'subjunctive after il faut que, vouloir que, content que, bien que, pour que, avant que; indicative after je pense que, je suis sûr que, parce que.' },
+    cond: { name: 'Conditional or future', tip: 'si + présent → futur; si + imparfait → conditionnel; si + plus-que-parfait → conditionnel passé. Never a conditional after si.' },
+    pronoun: { name: 'Pronoun', tip: 'le, la, les for a direct object; lui, leur for à + person; y for places and à + thing; en for de + thing and quantities; qui subject, que object, dont = de.' },
+    neg: { name: 'Negation', tip: 'ne + verb + pas / jamais / rien / plus; in the passé composé ne … pas goes around the auxiliary (je n’ai pas vu), but personne after the participle.' },
+    order: { name: 'Word order', tip: 'Object pronouns go before the verb (je le vois, je l’ai vu); most adjectives go after the noun, short common ones (beau, petit, grand, bon) before.' },
+    form: { name: 'Wrong form', tip: 'The rule was right, but the form wasn’t. Look at the full table after a mistake.' },
+    spot: { name: 'Didn’t spot the mistake', tip: 'Check the article and the preposition first, then avoir or être and the agreement, then the mood after que.' }
   }
 };

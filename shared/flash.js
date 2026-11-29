@@ -9,7 +9,7 @@
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const strip = s => String(s || '').replace(/<[^>]+>/g, '');
-  const bare = s => L === 'vi' || L === 'it' ? String(s || '').normalize('NFC') : String(s || '').normalize('NFD').replace(/́/g, '').normalize('NFC');   // in Vietnamese the acute is a tone, not a stress mark
+  const bare = s => L === 'vi' || L === 'it' || L === 'fr' ? String(s || '').normalize('NFC') : String(s || '').normalize('NFD').replace(/́/g, '').normalize('NFC');   // in Vietnamese the acute is a tone, not a stress mark
   const fold = s => bare(strip(s)).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ё/g, 'е').replace(/ß/g, 'ss');
   const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   const MIN = 60000, DAY = 86400000;
@@ -210,7 +210,7 @@
   const homeHref = () => VC.home + (inSession() ? '#today' : '#words');
   // the app's own tab bar, with Words current: the flashcards are the Words part of the app
   const APP = [['today', 'Today', '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>'], ['grammar', 'Grammar', '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7h6M9 10.5h4"/>'], ['words', 'Words', '<rect x="7" y="3" width="13" height="15" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/><path d="M11 12.5l2.2-6 2.3 6M11.8 10.7h2.9"/>'], ['reading', 'Reading', '<path d="M2.5 5.5C6 4.5 9 5 12 7c3-2 6-2.5 9.5-1.5v13c-3.5-1-6.5-.5-9.5 1.5-3-2-6-2.5-9.5-1.5z"/><path d="M12 7v13"/>'], ['progress', 'Progress', '<path d="M5 20v-6M12 20V9M19 20V4"/>']];
-  try { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = getComputedStyle(document.documentElement).getPropertyValue('--wc').trim() || '#8a6d00'; } catch (e) {}
+  
   function frame(view, title, body, opts = {}) {
     document.body.dataset.view = view;
     $('app').innerHTML = `${opts.bare ? '' : `<header class="fc-head"><div class="fc-w fc-hrow"><a class="fc-back" href="${homeHref()}" aria-label="${inSession() ? 'Back to today’s session' : 'Back to Words'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>${VC.name}</h1>${opts.right || ''}</div>

@@ -77,7 +77,7 @@ ANALYSIS = '''<section class="mstrip" id="mstat"></section>
 <details class="xcard xfold"><summary><h2>Over time</h2></summary><div id="trend"></div></details>
 <details class="xcard xfold"><summary><h2>Words</h2></summary><div id="words"></div></details>
 <section class="xcard"><h2>Plan for this week</h2><div id="plan"></div><p class="abtns"><button class="btn" id="copy" type="button">Copy as text</button></p><p class="note">The text version lists your weak topics, mix-ups and examples. Paste it into a message to a teacher, or to Claude for a deeper look.</p><textarea id="copytext" hidden readonly rows="8" style="width:100%"></textarea></section>'''
-for lang, cat in (('ru', 'catalog'), ('de', 'catalog-de'), ('tr', 'catalog-tr'), ('vi', 'catalog-vi'), ('it', 'catalog-it')):
+for lang, cat in (('ru', 'catalog'), ('de', 'catalog-de'), ('tr', 'catalog-tr'), ('vi', 'catalog-vi'), ('it', 'catalog-it'), ('fr', 'catalog-fr')):
     path = ('' if lang == 'ru' else lang + '/') + 'analysis/index.html'
     built.append(shell(path, lang, 'Анализ', 'Mistakes', '!', '#b23a48', ANALYSIS,
       '<script src="{R}shared/levels.js"></script>\n<script src="{R}shared/%s.js"></script>\n<script src="{R}shared/guide-map.js"></script>\n<script src="{R}shared/errors.js"></script>\n<script src="{R}shared/coach.js"></script>\n<script src="{R}shared/analysis.js"></script>' % cat,
@@ -202,3 +202,25 @@ built.append(shell('it/cloze/index.html', 'it', 'Parole nel contesto', 'Words in
 built.append(shell('it/writing/index.html', 'it', 'Scrittura', 'Writing', '✎', '#8d6e63', '<div id="main"></div>', WR_JS, sub='messages, emails and short essays, A1 to B2', score=False))
 if __name__ == '__main__':
     for p in built[-7:]: print('built', p)
+
+# ---------- French ----------
+GENRE = '''<div class="seg segctl" id="lvls" role="group" aria-label="Level" style="margin-bottom:14px"></div>
+<section class="card" id="card" aria-live="polite"></section>
+<p class="note" style="margin-top:12px">Keyboard: <kbd>1</kbd> le, <kbd>2</kbd> la, <kbd>Enter</kbd> next. Nouns starting with a vowel show un or une, because l’ hides the gender. Wrong nouns come back sooner; a noun counts as known after three right answers in a row.</p>
+<details class="refbox" style="margin-top:16px"><summary>Endings that tell you the gender <a href="../grammar/#gender">Grammar guide →</a></summary><div class="refin">
+<div class="tw"><table><thead><tr><th>Gender</th><th>Endings and groups</th></tr></thead><tbody>
+<tr><td>le</td><td>-age (but la plage, la page, l’image), -ment, -eau (but l’eau, la peau), -isme, -et, -ier, -oir; days, months, seasons, languages, trees, metals</td></tr>
+<tr><td>la</td><td>-tion, -sion, -té (but l’été, le côté), -ure, -ance, -ence (but le silence), -ette, -elle, -esse, -ière, -euse, -ie (but le génie)</td></tr>
+</tbody></table></div></div></details>'''
+built.append(shell('fr/review/index.html', 'fr', 'Bilan de la semaine', 'Weekly review', '↻', '#141414', REVIEW,
+  '<script src="{R}shared/levels.js"></script>\n<script src="{R}shared/catalog-fr.js"></script>\n<script src="{R}shared/coach.js"></script>\n<script src="{R}shared/review.js"></script>', score=False))
+built.append(shell('fr/genre/index.html', 'fr', 'le · la', 'Noun genders', 'Ⓐ', '#1f8a3b', GENRE,
+  '<script src="{R}shared/levels.js"></script>\n<script src="{R}shared/coach.js"></script>\n<script src="data.js"></script>\n<script src="app.js"></script>', sub='common nouns, le or la'))
+built.append(shell('fr/reading/index.html', 'fr', 'Lecture', 'Reading', '¶', '#00796b', '<div id="main"></div>', READ_JS, sub='graded texts and your own', score=False))
+built.append(shell('fr/phrases/index.html', 'fr', 'Situations', 'Phrasebook', '“', '#5c6bc0', '<div id="main"></div>', PB_JS, sub='situations: phrases, dialogues, drills', score=False))
+built.append(shell('fr/exam/index.html', 'fr', 'Examen', 'Mock exam', '✓', '#37474f', '<div id="main"></div>', exam_js('fr'), sub='timed, in the style of the DELF and DALF', score=False))
+built.append(shell('fr/dictionary/index.html', 'fr', 'Dictionnaire', 'Dictionary', 'Aa', '#7b5ea7', '<div id="main"></div>', DICT_JS, sub='every word in the app, with your progress', score=False))
+built.append(shell('fr/cloze/index.html', 'fr', 'Mots en contexte', 'Words in context', '_', '#b04a8a', '<div id="main"></div>', CZ_JS, sub='choose the word that fits the sentence', score=False))
+built.append(shell('fr/writing/index.html', 'fr', 'Écriture', 'Writing', '✎', '#8d6e63', '<div id="main"></div>', WR_JS, sub='messages, emails and essays, A1 to C1', score=False))
+if __name__ == '__main__':
+    for p in built[-8:]: print('built', p)

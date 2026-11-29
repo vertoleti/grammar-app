@@ -1,0 +1,108 @@
+# Sentences {#sentences}
+
+## Negation {#negation}
+
+@for fr-conn:neg
+
+The negation has two parts around the conjugated verb. In speech _ne_ is often dropped, but write it.
+
+| | Example |
+| ne … pas | Je ne sais pas. — I don’t know. |
+| ne … jamais | Il ne fume jamais. — He never smokes. |
+| ne … rien | Je ne vois rien. — I can’t see anything. |
+| ne … personne | Je ne connais personne. — I don’t know anybody. |
+| ne … plus | Il n’habite plus ici. — He doesn’t live here any more. |
+| ne … que (only) | Je n’ai que dix euros. — I only have ten euros. |
+
+In the passé composé, _pas, jamais, rien, plus_ go before the participle (_je n’ai rien vu_); _personne_ and _que_ after it (_je n’ai vu personne_). As subjects: _Personne n’est venu. Rien n’est simple._
+
+## Questions {#questions}
+
+@for fr-conn:quest
+
+| Style | Example |
+| intonation (speech) | Tu viens ? |
+| est-ce que | Est-ce que tu viens ? |
+| inversion (formal) | Viens-tu ? Parle-t-il ? A-t-elle fini ? |
+| what | Qu’est-ce que tu fais ? Que fais-tu ? |
+| which + noun | Quel jour ? Quelle heure ? Quels films ? Quelles villes ? |
+| which one | Lequel ? Laquelle ? Lesquels ? Lesquelles ? |
+
+Question words: _qui_ (who), _où_ (where), _quand_ (when), _comment_ (how), _pourquoi_ (why), _combien_ (how much, how many).
+
+## Linking ideas {#connectors}
+
+@for fr-conn:cause, fr-conn:oppo, fr-conn:temps
+
+| Meaning | Words |
+| because | _parce que_ (answers pourquoi), _car_ (formal, after a comma), _puisque_ (a known reason) |
+| because of, thanks to + noun | _à cause de, grâce à_ |
+| so | _donc, alors, c’est pourquoi_ |
+| but, yet | _mais, pourtant, cependant_ |
+| although, despite | _bien que_ + subjunctive, _malgré_ + noun |
+| whereas, even if | _alors que, même si_ + indicative |
+| when, while, during | _quand, pendant que_ + clause, _pendant_ + noun |
+| before | _avant de_ + infinitive (same subject), _avant que_ + subjunctive |
+| after | _après_ + _avoir / être_ + participle: _après avoir mangé_ |
+
+# Pronouns {#pronouns}
+
+## Object pronouns {#object-pronouns}
+
+@for fr-pron:cod
+
+| | direct (COD) | indirect (COI: à + person) | stressed |
+| me | me | me | moi |
+| you | te | te | toi |
+| him, it | le | lui | lui |
+| her, it | la | lui | elle |
+| us | nous | nous | nous |
+| you all | vous | vous | vous |
+| them | les | leur | eux, elles |
+
+Object pronouns go before the conjugated verb (_je le vois, je lui parle_), before the auxiliary in the passé composé (_je l’ai vu_), and before an infinitive (_je vais le faire_). In the affirmative imperative they follow with a hyphen: _Regarde-le ! Donne-moi ça !_
+
+## y and en {#y-en}
+
+@for fr-pron:yen
+
+**y** replaces a place (_à Paris, chez moi, dans la boîte_) or _à + thing_: _Tu penses à ton examen ? Oui, j’y pense._ **en** replaces _de + thing_, the partitive and quantities: _Tu veux du café ? Oui, j’en veux. J’en ai deux._
+
+!! A definite thing (_le, la, mon, ce + noun_) takes _le, la, les_; an indefinite amount (_du, des, un, a number_) takes _en_.
+
+## Two pronouns together {#pronoun-order}
+
+@for fr-pron:ordre
+
+| 1 | 2 | 3 | 4 | 5 |
+| me, te, se, nous, vous | le, la, les | lui, leur | y | en |
+
+> Il me le donne. — He gives it to me.
+> Je le lui ai donné. — I gave it to him.
+> Il y en a. — There is some.
+
+In the affirmative imperative: _Donne-le-moi !_
+
+## Relative pronouns {#relatives}
+
+@for fr-pron:rel
+
+| | Use | Example |
+| qui | subject | la femme qui parle |
+| que (qu’) | object | le livre que je lis |
+| dont | replaces de + noun; whose | le film dont je parle; l’ami dont le frère est acteur |
+| où | place and time | la ville où j’habite; le jour où il est né |
+
+## lequel, ce qui, ce que {#lequel}
+
+@for fr-pron:lequel
+
+After a preposition, for things: _avec lequel, pour laquelle, sans lesquels_. With à and de: _auquel, auxquels, auxquelles; duquel_ (after _près de, à côté de, au milieu de_). For people, _preposition + qui_ is common: _l’ami avec qui je travaille_.
+
+When there is no noun before: _ce qui_ (subject), _ce que_ (object), _ce dont_ (with de): _Dis-moi ce que tu veux. Ce qui compte, c’est la santé. Voilà ce dont j’ai besoin._
+
+## Stressed pronouns {#stressed}
+
+@for fr-pron:ton
+
+_moi, toi, lui, elle, nous, vous, eux, elles_: after prepositions (_avec moi, chez eux_), after _c’est_ (_c’est lui_), alone (_Moi aussi ! Et toi ?_), for emphasis (_Moi, je préfère le thé_) and after _que_ in comparisons (_plus grand que toi_).

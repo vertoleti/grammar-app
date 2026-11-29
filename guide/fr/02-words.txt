@@ -1,0 +1,233 @@
+# Nouns, articles and prepositions {#nouns}
+
+## Gender {#gender}
+
+Every French noun is masculine or feminine. Learn each noun with its article: _le livre, la table_. With l’ the gender is hidden, so learn _un arbre, une idée_. Endings give a strong hint.
+
+| Usually masculine | Usually feminine |
+| -age: _le fromage, le voyage_ (but _la plage, la page, l’image_) | -tion, -sion: _la nation, la télévision_ |
+| -ment: _le moment, le gouvernement_ | -té: _la ville, la santé, la liberté_ (but _l’été, le côté_) |
+| -eau: _le bureau, le château_ (but _l’eau, la peau_) | -ure: _la voiture, la culture_ |
+| -isme: _le tourisme_ | -ence, -ance: _la France, la chance_ (but _le silence_) |
+| -et, -ier, -oir: _le jouet, le cahier, le soir_ | -ette, -elle, -esse: _la bicyclette, la vaisselle, la jeunesse_ |
+| days, months, seasons, languages, trees, metals | -ie: _la vie, la boulangerie_ (but _le génie, l’incendie_) |
+
+!! Some nouns change meaning with gender: _le livre_ (book) / _la livre_ (pound), _le tour_ (trip, turn) / _la tour_ (tower), _le poste_ (job) / _la poste_ (post office).
+
+## Plural of nouns {#plural}
+
+Add -s (silent): _le livre → les livres_. Nouns in -s, -x, -z don’t change: _le prix → les prix_. -eau, -eu, -au add -x: _le bateau → les bateaux, le jeu → les jeux_. -al becomes -aux: _le journal → les journaux_ (but _les festivals_). Irregular: _l’œil → les yeux, le ciel → les cieux, monsieur → messieurs_.
+
+## Definite and indefinite articles {#articles}
+
+@for fr-art:def
+
+| | Masculine | Feminine | Before a vowel | Plural |
+| definite (the) | le | la | l’ | les |
+| indefinite (a, some) | un | une | un, une | des |
+
+**le, la, les**: a thing both speakers know, a unique thing, and things in general, also after _aimer, adorer, préférer, détester_. **un, une, des**: one of many, mentioned for the first time. English often has no article (I like cats, I have friends); French always has one.
+
+> J’adore le chocolat. — I love chocolate.
+> Les chats sont indépendants. — Cats are independent.
+> Il y a une pharmacie près d’ici ? — Is there a pharmacy near here?
+> Nous avons des amis à Montréal. — We have friends in Montreal.
+
+## The partitive: du, de la, de l’ {#partitive}
+
+@for fr-art:part
+
+For an amount you don’t count (some bread, some water) use _du, de la, de l’_, and _des_ in the plural. Also for activities with _faire_ and for qualities.
+
+| | Example |
+| du (m) | _du pain, du fromage, faire du vélo_ |
+| de la (f) | _de la soupe, de la patience, faire de la musique_ |
+| de l’ (vowel) | _de l’eau, de l’argent_ |
+| des (pl) | _des pâtes, des céréales_ |
+
+> J’aime le café, alors je bois du café tous les matins. — I like coffee, so I drink coffee every morning.
+
+## de after a negation and quantities {#de-neg}
+
+@for fr-art:neg
+
+After _ne … pas, plus, jamais_, the articles _un, une, du, de la, des_ become _de_ (d’ before a vowel). Quantity words also take de alone: _beaucoup de, un peu de, assez de, trop de, un kilo de, une bouteille de_.
+
+> Je n’ai pas de voiture. — I don’t have a car.
+> Il y a beaucoup de monde. — There are a lot of people.
+
+!! Two exceptions: after _être_ the article stays (_ce n’est pas un problème_), and _le, la, les_ never change (_je n’aime pas le poisson_).
+
+## à and de + article {#contractions}
+
+@for fr-art:contr
+
+| | le | la | l’ | les |
+| à | **au** | à la | à l’ | **aux** |
+| de | **du** | de la | de l’ | **des** |
+
+> Je vais au cinéma. — I’m going to the cinema.
+> C’est la voiture du voisin. — It’s the neighbour’s car.
+> Il joue au tennis / du piano. — He plays tennis / the piano.
+
+## Demonstratives {#demonstratives}
+
+@for fr-art:dem
+
+_ce_ before a masculine noun, _cet_ before a masculine noun starting with a vowel or silent h, _cette_ before any feminine noun, _ces_ in the plural. Add _-ci_ or _-là_ to point: _ce livre-ci, cette maison-là_.
+
+> Cet hôtel est complet. — This hotel is full.
+
+## Cities and countries {#countries}
+
+@for fr-prep:lieu, fr-prep:orig
+
+| Place | in, to | from |
+| city | à Paris | de Paris |
+| feminine country (most end in -e), continent | en France, en Asie | de France, d’Asie |
+| masculine country | au Japon, au Canada | du Japon, du Canada |
+| masculine country starting with a vowel | en Iran | d’Iran |
+| plural country | aux États-Unis | des États-Unis |
+
+!! Masculine countries in -e: _le Mexique, le Cambodge, le Mozambique_ → _au Mexique_.
+
+## chez, à, dans and transport {#places}
+
+@for fr-prep:place
+
+| Use | Example |
+| chez + a person (home or shop) | _chez moi, chez le médecin, chez le boulanger_ |
+| à + a place | _à la pharmacie, au supermarché, à l’école_ |
+| dans: inside | _dans mon sac, dans le train_ |
+| en: transport you get into | _en train, en voiture, en avion, en bus_ |
+| à: transport you sit on, walking | _à vélo, à moto, à cheval, à pied_ |
+
+## Verbs with à or de {#verb-prep}
+
+@for fr-prep:verbs
+
+| à | de |
+| penser à, répondre à, téléphoner à | parler de, avoir besoin de, avoir envie de |
+| s’intéresser à, participer à, s’habituer à | avoir peur de, se souvenir de, s’occuper de |
+| jouer à (a sport, a game) | jouer de (an instrument) |
+| commencer à, réussir à, arriver à + infinitive | décider de, essayer de, arrêter de, oublier de + infinitive |
+
+## Position words {#position}
+
+@for fr-prep:pos
+
+_sur_ (on), _sous_ (under), _devant_ (in front of), _derrière_ (behind), _entre_ (between), _à côté de_ (next to), _en face de_ (opposite), _près de_ (near), _loin de_ (far from). With de + le: _à côté du lit_.
+
+# Adjectives {#adjectives}
+
+## Agreement {#agreement}
+
+@for fr-adj:accord
+
+Adjectives agree with the noun in gender and number: + e for feminine, + s for plural. Adjectives ending in -e don’t change for the feminine (_jeune, rouge_). Those ending in -s or -x don’t change in the masculine plural (_gris, heureux_). A mixed group takes the masculine.
+
+| m | f | m pl | f pl |
+| petit | petite | petits | petites |
+| jeune | jeune | jeunes | jeunes |
+| national | nationale | nationaux | nationales |
+
+## Irregular adjectives {#adj-irregular}
+
+@for fr-adj:irr
+
+| Ending | m | f |
+| -eux | heureux | heureuse |
+| -if | sportif | sportive |
+| -er | cher | chère |
+| -en, -on, -el | ancien, bon, naturel | ancienne, bonne, naturelle |
+| others | blanc, long, gentil, frais, faux | blanche, longue, gentille, fraîche, fausse |
+
+| m | m + vowel | f | m pl | f pl |
+| beau | bel | belle | beaux | belles |
+| nouveau | nouvel | nouvelle | nouveaux | nouvelles |
+| vieux | vieil | vieille | vieux | vieilles |
+
+> un bel hôtel, un nouvel appartement, un vieil ami
+
+## Where the adjective goes {#adj-position}
+
+@for fr-adj:place
+
+Most adjectives go **after** the noun: colours, nationalities, shapes, long adjectives, participles (_une voiture rouge, un film français_). Short common adjectives of beauty, age, goodness and size go **before**: _beau, joli, jeune, vieux, nouveau, bon, mauvais, grand, petit, gros_.
+
+| Before (figurative) | After (literal) |
+| un ancien collègue — a former colleague | une maison ancienne — an old house |
+| un grand homme — a great man | un homme grand — a tall man |
+| ma propre chambre — my own room | une chemise propre — a clean shirt |
+| un pauvre homme — an unfortunate man | un homme pauvre — a poor man |
+
+## Comparing {#comparison}
+
+@for fr-adj:comp
+
+| | Example |
+| plus … que | Paris est plus grand que Lyon. |
+| moins … que | Le train est moins cher que l’avion. |
+| aussi … que | Il est aussi grand que son père. |
+| plus de / moins de / autant de + noun | Il a plus d’amis que moi. |
+| bon → meilleur (adjective) | Ce gâteau est meilleur. |
+| bien → mieux (adverb) | Elle chante mieux que moi. |
+| superlative: le / la / les plus … de | la ville la plus chère de France |
+
+!! Never _plus bon_ or _plus bien_: _meilleur_ goes with a noun, _mieux_ with a verb.
+
+## Possessives {#possessives}
+
+@for fr-adj:poss
+
+| | m | f | pl |
+| my | mon | ma | mes |
+| your (tu) | ton | ta | tes |
+| his, her, its | son | sa | ses |
+| our | notre | notre | nos |
+| your (vous) | votre | votre | vos |
+| their | leur | leur | leurs |
+
+The possessive agrees with the thing owned, not the owner: _son vélo_ is his or her bike. Before a feminine noun starting with a vowel, use _mon, ton, son_: _mon amie, son école_.
+
+# Time expressions {#time}
+
+## depuis, il y a, pendant, en, dans {#duration}
+
+@for fr-time:duree
+
+| Meaning | Word | Example |
+| since, for (still true) | depuis + present | J’habite ici depuis trois ans. — I’ve lived here for three years. |
+| ago | il y a + past | Je suis arrivé il y a trois ans. — I arrived three years ago. |
+| for (finished) | pendant | J’ai dormi pendant dix heures. — I slept for ten hours. |
+| time taken | en | J’ai lu le livre en deux jours. — I read the book in two days. |
+| in (from now) | dans | Je pars dans deux jours. — I’m leaving in two days. |
+| planned length | pour | Je pars pour une semaine. — I’m going away for a week. |
+
+## Days, dates, times {#when}
+
+@for fr-time:quand
+
+| | Example |
+| every Monday | _le lundi_ |
+| this (next or last) Monday | _lundi_ |
+| months, years | _en mai, en 2020, au mois de mai_ |
+| seasons | _en été, en automne, en hiver_; but _au printemps_ |
+| dates | _le 14 juillet_ |
+| clock time | _à 8 heures, à midi, vers minuit, de 9 h à 17 h_ |
+
+## an or année, jour or journée {#an-annee}
+
+@for fr-time:an
+
+_an, jour, matin, soir_ count or name a point: _deux ans, trois jours, ce soir, tous les matins_. _année, journée, matinée, soirée_ stress the whole length, and usually come with an adjective or a determiner: _toute la journée, bonne année, une belle soirée, l’année dernière_.
+
+## hier or la veille {#veille}
+
+@for fr-time:rel
+
+| From today | From another moment (story, reported speech) |
+| hier | la veille |
+| demain | le lendemain |
+| aujourd’hui | ce jour-là |
+| la semaine dernière / prochaine | la semaine précédente / suivante |

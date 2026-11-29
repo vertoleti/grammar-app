@@ -1,0 +1,427 @@
+# French core deck. term|category|meaning|example|example in English|level|theme|extra
+# extra: g=m/f (needed for l’ nouns), pl=plural when not regular, f=feminine of an adjective, pl=m pl, f pl of an adjective,
+#        pres=six present forms, pp=participle, aux=être, fut=future stem, nous=nous form when it changes the stem (imparfait).
+#        tools/build_fr_deck.py turns this into the deck and the forms table.
+la personne|noun|person|C’est une personne très gentille.|She’s a very kind person.|A1|people|
+l’homme|noun|man|Cet homme est mon oncle.|That man is my uncle.|A1|people|g=m
+la femme|noun|woman; wife|La femme au chapeau est mon professeur.|The woman in the hat is my teacher.|A1|people|
+le garçon|noun|boy|Le garçon joue dans le jardin.|The boy is playing in the garden.|A1|people|
+la fille|noun|girl; daughter|Leur fille a six ans.|Their daughter is six.|A1|people|
+l’enfant|noun|child|Les enfants dorment.|The children are asleep.|A1|people|g=m
+l’ami|noun|friend (male)|Je sors avec un ami.|I’m going out with a friend.|A1|people|g=m
+l’amie|noun|friend (female)|Mon amie habite à Toulouse.|My friend lives in Toulouse.|A1|people|g=f
+le voisin|noun|neighbour (male)|Nos voisins sont très sympathiques.|Our neighbours are very nice.|A2|people|
+les gens|noun|people|Il y a beaucoup de gens sur la place.|There are a lot of people in the square.|A2|people|pl=les gens; g=m
+le monsieur|noun|gentleman, man|Ce monsieur attend depuis une heure.|This gentleman has been waiting for an hour.|A1|people|pl=les messieurs
+la dame|noun|lady|La dame à la caisse est très aimable.|The lady at the till is very friendly.|A1|people|
+la famille|noun|family|Ma famille est assez grande.|My family is quite big.|A1|family|
+la mère|noun|mother|Ma mère est médecin.|My mother is a doctor.|A1|family|
+le père|noun|father|Son père travaille dans une banque.|His father works in a bank.|A1|family|
+le frère|noun|brother|J’ai deux frères.|I have two brothers.|A1|family|
+la sœur|noun|sister|Ma sœur fait ses études à Lille.|My sister studies in Lille.|A1|family|
+le fils|noun|son|Leur fils s’appelle Hugo.|Their son is called Hugo.|A1|family|pl=les fils
+le mari|noun|husband|Son mari est de Marseille.|Her husband is from Marseille.|A1|family|
+le grand-père|noun|grandfather|Mon grand-père a quatre-vingt-dix ans.|My grandfather is ninety.|A1|family|pl=les grands-pères
+la grand-mère|noun|grandmother|Ma grand-mère fait de très bons gâteaux.|My grandmother makes very good cakes.|A1|family|pl=les grands-mères
+les parents|noun|parents|Mes parents sont en vacances.|My parents are on holiday.|A1|family|pl=les parents; g=m
+l’oncle|noun|uncle|Mon oncle vit au Canada.|My uncle lives in Canada.|A2|family|g=m
+la tante|noun|aunt|Ma tante est très drôle.|My aunt is very funny.|A2|family|
+le cousin|noun|cousin (male)|Mon cousin vient ce week-end.|My cousin is coming this weekend.|A2|family|
+le bébé|noun|baby|Le bébé dort enfin.|The baby is finally asleep.|A2|family|
+la maison|noun|house; home|Je rentre à la maison à six heures.|I get home at six.|A1|home|
+l’appartement|noun|flat, apartment|Je cherche un appartement au centre.|I’m looking for a flat in the centre.|A1|home|g=m
+la chambre|noun|bedroom|Ma chambre est petite mais calme.|My bedroom is small but quiet.|A1|home|
+la cuisine|noun|kitchen; cooking|Nous mangeons dans la cuisine.|We eat in the kitchen.|A1|home|
+la salle de bains|noun|bathroom|La salle de bains est au premier étage.|The bathroom is on the first floor.|A1|home|pl=les salles de bains
+le salon|noun|living room|On regarde la télé dans le salon.|We watch TV in the living room.|A1|home|
+le jardin|noun|garden|Il y a un grand jardin derrière la maison.|There’s a big garden behind the house.|A1|home|
+la porte|noun|door|Ferme la porte, s’il te plaît.|Close the door, please.|A1|home|
+la fenêtre|noun|window|Ouvre la fenêtre, il fait chaud.|Open the window, it’s hot.|A1|home|
+la table|noun|table|Le dîner est sur la table.|Dinner is on the table.|A1|home|
+la chaise|noun|chair|Prends une chaise.|Take a chair.|A1|home|
+le lit|noun|bed|Je vais au lit à onze heures.|I go to bed at eleven.|A1|home|
+la clé|noun|key|J’ai perdu mes clés.|I’ve lost my keys.|A1|home|
+l’étage|noun|floor, storey|J’habite au troisième étage.|I live on the third floor.|A2|home|g=m
+l’escalier|noun|stairs|Prenez l’escalier à droite.|Take the stairs on the right.|A2|home|g=m
+le loyer|noun|rent|Le loyer est de huit cents euros.|The rent is eight hundred euros.|B1|home|
+le voisinage|noun|neighbourhood, vicinity|Il y a un parc dans le voisinage.|There’s a park in the vicinity.|B2|home|
+le pain|noun|bread|Tu peux acheter du pain ?|Can you buy some bread?|A1|food|
+le fromage|noun|cheese|La France produit des centaines de fromages.|France produces hundreds of cheeses.|A1|food|
+la viande|noun|meat|Je ne mange pas de viande.|I don’t eat meat.|A1|food|
+le poisson|noun|fish|Le vendredi, on mange du poisson.|On Fridays we eat fish.|A1|food|
+le poulet|noun|chicken|Un poulet rôti, s’il vous plaît.|A roast chicken, please.|A1|food|
+l’œuf|noun|egg|Je voudrais deux œufs.|I’d like two eggs.|A1|food|g=m
+le légume|noun|vegetable|Mange tes légumes !|Eat your vegetables!|A1|food|
+le fruit|noun|fruit|J’achète des fruits au marché.|I buy fruit at the market.|A1|food|
+la pomme|noun|apple|Une tarte aux pommes, quel bonheur !|An apple tart, what joy!|A1|food|
+la pomme de terre|noun|potato|Il faut éplucher les pommes de terre.|The potatoes need peeling.|A1|food|pl=les pommes de terre
+la tomate|noun|tomato|Un kilo de tomates, s’il vous plaît.|A kilo of tomatoes, please.|A1|food|
+la salade|noun|salad; lettuce|Je prends une salade verte.|I’ll have a green salad.|A1|food|
+la soupe|noun|soup|La soupe est trop chaude.|The soup is too hot.|A1|food|
+le riz|noun|rice|On mange du riz avec le poisson.|We’re having rice with the fish.|A1|food|pl=—
+les pâtes|noun|pasta|Les enfants adorent les pâtes.|Children love pasta.|A1|food|pl=les pâtes; g=f
+le sucre|noun|sugar|Tu prends du sucre ?|Do you take sugar?|A1|food|
+le sel|noun|salt|Il manque un peu de sel.|It needs a little salt.|A1|food|
+le beurre|noun|butter|Du pain et du beurre, c’est parfait.|Bread and butter, that’s perfect.|A1|food|
+le gâteau|noun|cake|C’est un gâteau au chocolat.|It’s a chocolate cake.|A1|food|
+le petit-déjeuner|noun|breakfast|Le petit-déjeuner est à huit heures.|Breakfast is at eight.|A1|food|pl=les petits-déjeuners
+le déjeuner|noun|lunch|On se voit au déjeuner ?|Shall we meet at lunch?|A1|food|
+le dîner|noun|dinner|Le dîner est prêt !|Dinner is ready!|A1|food|
+le repas|noun|meal|C’était un excellent repas.|It was an excellent meal.|A2|food|pl=les repas
+l’eau|noun|water|Une bouteille d’eau, s’il vous plaît.|A bottle of water, please.|A1|food|g=f; pl=les eaux
+le café|noun|coffee; café|On prend un café ?|Shall we have a coffee?|A1|food|
+le thé|noun|tea|Je bois du thé le matin.|I drink tea in the morning.|A1|food|
+le lait|noun|milk|Il n’y a plus de lait.|There’s no more milk.|A1|food|
+le vin|noun|wine|Un verre de vin rouge ?|A glass of red wine?|A1|food|
+la bière|noun|beer|Deux bières, s’il vous plaît.|Two beers, please.|A1|food|
+le jus|noun|juice|Un jus d’orange pressé.|A freshly squeezed orange juice.|A1|food|pl=les jus
+la boulangerie|noun|bakery|La boulangerie ouvre à sept heures.|The bakery opens at seven.|A1|food|
+l’addition|noun|bill|L’addition, s’il vous plaît.|The bill, please.|A1|food|g=f
+la recette|noun|recipe|C’est la recette de ma grand-mère.|It’s my grandmother’s recipe.|A2|food|
+le plat|noun|dish|Le plat du jour est un bœuf bourguignon.|The dish of the day is beef bourguignon.|A2|food|
+l’assiette|noun|plate|Les assiettes sont dans le placard.|The plates are in the cupboard.|A2|food|g=f
+le verre|noun|glass|Je bois un verre d’eau.|I drink a glass of water.|A1|food|
+la ville|noun|town, city|Lyon est une grande ville.|Lyon is a big city.|A1|town|
+la rue|noun|street|J’habite dans une rue calme.|I live in a quiet street.|A1|town|
+la place|noun|square; seat; space|Il n’y a plus de place.|There’s no room left.|A1|town|
+le quartier|noun|neighbourhood, district|C’est un quartier très animé.|It’s a very lively neighbourhood.|A2|town|
+la gare|noun|station|Le train part de la gare de Lyon.|The train leaves from the Gare de Lyon.|A1|town|
+l’école|noun|school|Les enfants sont à l’école.|The children are at school.|A1|town|g=f
+l’université|noun|university|Elle étudie à l’université de Bordeaux.|She studies at the University of Bordeaux.|A1|town|g=f
+la banque|noun|bank|La banque ferme à cinq heures.|The bank closes at five.|A1|town|
+la pharmacie|noun|pharmacy|La pharmacie est en face de la poste.|The pharmacy is opposite the post office.|A1|town|
+l’hôpital|noun|hospital|Il est encore à l’hôpital.|He’s still in hospital.|A1|town|g=m; pl=les hôpitaux
+le magasin|noun|shop|Le magasin est fermé le dimanche.|The shop is closed on Sundays.|A1|town|
+le marché|noun|market|Je vais au marché le samedi.|I go to the market on Saturdays.|A1|town|
+le musée|noun|museum|Le musée est gratuit le dimanche.|The museum is free on Sundays.|A1|town|
+l’église|noun|church|L’église date du XIIe siècle.|The church dates from the 12th century.|A2|town|g=f
+le pont|noun|bridge|Il y a beaucoup de ponts à Paris.|There are many bridges in Paris.|A2|town|
+le centre-ville|noun|town centre|On se retrouve au centre-ville ?|Shall we meet in the town centre?|A2|town|pl=les centres-villes
+la mairie|noun|town hall|Ils se sont mariés à la mairie.|They got married at the town hall.|B1|town|
+le trottoir|noun|pavement|Les vélos ne roulent pas sur le trottoir.|Bikes don’t ride on the pavement.|B1|town|
+le train|noun|train|Je prends le train de huit heures.|I take the eight o’clock train.|A1|travel|
+le bus|noun|bus|Le bus est en retard.|The bus is late.|A1|travel|pl=les bus
+le métro|noun|underground, metro|Je vais au travail en métro.|I go to work by metro.|A1|travel|
+la voiture|noun|car|Nous partons en voiture.|We’re going by car.|A1|travel|
+le vélo|noun|bike|Je vais à l’école à vélo.|I go to school by bike.|A1|travel|
+l’avion|noun|plane|L’avion décolle à midi.|The plane takes off at noon.|A1|travel|g=m
+le billet|noun|ticket; banknote|J’ai acheté les billets en ligne.|I bought the tickets online.|A1|travel|
+le voyage|noun|journey, trip|Bon voyage !|Have a good trip!|A1|travel|
+les vacances|noun|holidays|Où partez-vous en vacances ?|Where are you going on holiday?|A1|travel|pl=les vacances; g=f
+la valise|noun|suitcase|Ma valise est trop lourde.|My suitcase is too heavy.|A2|travel|
+le passeport|noun|passport|N’oublie pas ton passeport !|Don’t forget your passport!|A2|travel|
+le quai|noun|platform|Le train part du quai numéro trois.|The train leaves from platform three.|A2|travel|
+le retard|noun|delay|Le vol a deux heures de retard.|The flight is two hours late.|A2|travel|
+l’aéroport|noun|airport|Il faut être à l’aéroport deux heures avant.|You need to be at the airport two hours before.|A2|travel|g=m
+le pays|noun|country|Quel pays voudrais-tu visiter ?|Which country would you like to visit?|A1|travel|pl=les pays
+la mer|noun|sea|Nous passons l’été au bord de la mer.|We spend the summer by the sea.|A1|nature|
+la plage|noun|beach|On va à la plage ?|Shall we go to the beach?|A1|nature|
+la montagne|noun|mountain|Ils font du ski à la montagne.|They go skiing in the mountains.|A1|nature|
+la campagne|noun|countryside|Mes grands-parents vivent à la campagne.|My grandparents live in the countryside.|A2|nature|
+la forêt|noun|forest|Nous nous promenons dans la forêt.|We go walking in the forest.|A2|nature|
+l’arbre|noun|tree|Il y a un vieil arbre dans le jardin.|There’s an old tree in the garden.|A2|nature|g=m
+la fleur|noun|flower|Elle m’a offert des fleurs.|She gave me flowers.|A1|nature|
+le soleil|noun|sun|Le soleil se couche tard en été.|The sun sets late in summer.|A1|nature|
+la pluie|noun|rain|On ne sort pas sous la pluie.|We don’t go out in the rain.|A1|nature|
+la neige|noun|snow|Il y a beaucoup de neige cet hiver.|There’s a lot of snow this winter.|A1|nature|
+le vent|noun|wind|Il y a du vent aujourd’hui.|It’s windy today.|A2|nature|
+le temps|noun|weather; time|Quel temps fait-il ?|What’s the weather like?|A1|nature|pl=les temps
+le ciel|noun|sky|Le ciel est tout bleu.|The sky is completely blue.|A2|nature|pl=les cieux
+le chat|noun|cat|Notre chat dort toute la journée.|Our cat sleeps all day.|A1|nature|
+le chien|noun|dog|Je promène le chien le soir.|I walk the dog in the evening.|A1|nature|
+l’oiseau|noun|bird|Les oiseaux chantent le matin.|The birds sing in the morning.|A2|nature|g=m; pl=les oiseaux
+le cheval|noun|horse|Elle fait du cheval le samedi.|She goes horse riding on Saturdays.|A2|nature|pl=les chevaux
+l’environnement|noun|environment|Il faut protéger l’environnement.|We must protect the environment.|B1|nature|g=m
+le climat|noun|climate|Le climat change rapidement.|The climate is changing fast.|B1|nature|
+la pollution|noun|pollution|La pollution est un vrai problème en ville.|Pollution is a real problem in cities.|B1|nature|pl=—
+le jour|noun|day|Il pleut depuis trois jours.|It’s been raining for three days.|A1|time|
+la semaine|noun|week|À la semaine prochaine !|See you next week!|A1|time|
+le mois|noun|month|Je pars dans un mois.|I’m leaving in a month.|A1|time|pl=les mois
+l’an|noun|year|Il a vingt ans.|He’s twenty.|A1|time|g=m
+l’année|noun|year (length)|Bonne année !|Happy New Year!|A1|time|g=f
+l’heure|noun|hour; time|Quelle heure est-il ?|What time is it?|A1|time|g=f
+la minute|noun|minute|J’arrive dans cinq minutes.|I’ll be there in five minutes.|A1|time|
+le matin|noun|morning|Je travaille le matin.|I work in the mornings.|A1|time|
+le soir|noun|evening|On se voit ce soir ?|Shall we meet this evening?|A1|time|
+la nuit|noun|night|Bonne nuit !|Good night!|A1|time|
+le week-end|noun|weekend|Qu’est-ce que tu fais ce week-end ?|What are you doing this weekend?|A1|time|
+la fois|noun|time (occasion)|C’est la première fois que je viens ici.|It’s the first time I’ve come here.|A2|time|pl=les fois
+le siècle|noun|century|Ce château date du XVIe siècle.|This castle dates from the 16th century.|B1|time|
+l’avenir|noun|future|Personne ne connaît l’avenir.|Nobody knows the future.|B1|time|g=m; pl=—
+le travail|noun|work, job|Je cherche du travail.|I’m looking for work.|A1|work|pl=les travaux
+le bureau|noun|office; desk|Il est encore au bureau.|He’s still at the office.|A1|work|
+l’entreprise|noun|company, business|Elle travaille dans une grande entreprise.|She works for a big company.|A2|work|g=f
+le collègue|noun|colleague|Mes collègues sont très sympas.|My colleagues are very nice.|A2|work|
+le patron|noun|boss|Le patron est en réunion.|The boss is in a meeting.|A2|work|
+la réunion|noun|meeting|La réunion commence à dix heures.|The meeting starts at ten.|A2|work|
+le salaire|noun|salary|Il a demandé une augmentation de salaire.|He asked for a pay rise.|B1|work|
+l’emploi|noun|job, employment|Elle a trouvé un emploi à Lyon.|She found a job in Lyon.|B1|work|g=m
+le chômage|noun|unemployment|Le chômage a baissé cette année.|Unemployment fell this year.|B1|work|pl=—
+l’entretien|noun|interview|J’ai un entretien d’embauche demain.|I have a job interview tomorrow.|B1|work|g=m
+le métier|noun|trade, profession|Quel métier veux-tu faire ?|What job do you want to do?|A2|work|
+le médecin|noun|doctor|Il faut aller chez le médecin.|You need to go to the doctor’s.|A1|work|
+le professeur|noun|teacher|Mon professeur de français est canadien.|My French teacher is Canadian.|A1|work|
+l’étudiant|noun|student (male)|Les étudiants passent leurs examens en juin.|Students sit their exams in June.|A1|work|g=m
+le diplôme|noun|degree, diploma|Elle a obtenu son diplôme l’an dernier.|She got her degree last year.|B1|work|
+le projet|noun|project, plan|Quels sont tes projets pour l’été ?|What are your plans for the summer?|A2|work|
+l’argent|noun|money|Je n’ai pas assez d’argent.|I don’t have enough money.|A1|money|g=m; pl=—
+le prix|noun|price; prize|Le prix a augmenté.|The price has gone up.|A2|money|pl=les prix
+la carte|noun|card; map; menu|Je peux payer par carte ?|Can I pay by card?|A1|money|
+l’impôt|noun|tax|Les impôts ont encore augmenté.|Taxes have gone up again.|B1|money|g=m
+la dépense|noun|expense|Il faut réduire nos dépenses.|We need to cut our spending.|B2|money|
+la tête|noun|head|J’ai mal à la tête.|I have a headache.|A1|body|
+le bras|noun|arm|Il s’est cassé le bras.|He broke his arm.|A2|body|pl=les bras
+la main|noun|hand|Lave-toi les mains.|Wash your hands.|A1|body|
+la jambe|noun|leg|J’ai mal aux jambes après la course.|My legs hurt after the run.|A2|body|
+le pied|noun|foot|Je vais au travail à pied.|I walk to work.|A1|body|
+l’œil|noun|eye|Elle a les yeux bleus.|She has blue eyes.|A1|body|g=m; pl=les yeux
+le dos|noun|back|J’ai mal au dos.|My back hurts.|A2|body|pl=les dos
+le ventre|noun|stomach, belly|J’ai mal au ventre.|I have a stomach ache.|A2|body|
+la santé|noun|health|Le sport est bon pour la santé.|Sport is good for your health.|A2|body|pl=—
+la maladie|noun|illness|C’est une maladie grave.|It’s a serious illness.|B1|body|
+le médicament|noun|medicine|Prenez ce médicament deux fois par jour.|Take this medicine twice a day.|A2|body|
+la fièvre|noun|fever|Il a de la fièvre.|He has a temperature.|A2|body|
+le vêtement|noun|piece of clothing|J’ai acheté de nouveaux vêtements.|I bought new clothes.|A1|clothes|
+la chemise|noun|shirt|Il porte une chemise blanche.|He’s wearing a white shirt.|A1|clothes|
+le pantalon|noun|trousers|Ce pantalon est trop long.|These trousers are too long.|A1|clothes|
+la robe|noun|dress|Quelle jolie robe !|What a pretty dress!|A1|clothes|
+la chaussure|noun|shoe|J’ai besoin de nouvelles chaussures.|I need new shoes.|A1|clothes|
+le manteau|noun|coat|Prends ton manteau, il fait froid.|Take your coat, it’s cold.|A1|clothes|
+la taille|noun|size; height|Vous faites quelle taille ?|What size are you?|A2|clothes|
+le livre|noun|book|Je lis un livre passionnant.|I’m reading a fascinating book.|A1|culture|
+le film|noun|film|On regarde un film ce soir ?|Shall we watch a film tonight?|A1|culture|
+la musique|noun|music|J’écoute de la musique en travaillant.|I listen to music while working.|A1|culture|
+la chanson|noun|song|C’est ma chanson préférée.|It’s my favourite song.|A1|culture|
+le journal|noun|newspaper|Mon père lit le journal tous les matins.|My father reads the paper every morning.|A2|culture|pl=les journaux
+le roman|noun|novel|Ce roman a gagné le prix Goncourt.|This novel won the Prix Goncourt.|B1|culture|
+le spectacle|noun|show|Le spectacle commence à vingt heures.|The show starts at eight pm.|A2|culture|
+l’exposition|noun|exhibition|L’exposition est ouverte jusqu’en mars.|The exhibition is open until March.|B1|culture|g=f
+le sport|noun|sport|Tu fais du sport ?|Do you do any sport?|A1|culture|
+le jeu|noun|game|C’est un jeu pour toute la famille.|It’s a game for the whole family.|A2|culture|pl=les jeux
+la langue|noun|language; tongue|Elle parle quatre langues.|She speaks four languages.|A1|school|
+le mot|noun|word|Je ne connais pas ce mot.|I don’t know this word.|A1|school|
+la phrase|noun|sentence|Répétez la phrase, s’il vous plaît.|Repeat the sentence, please.|A1|school|
+la question|noun|question|J’ai une question.|I have a question.|A1|school|
+la réponse|noun|answer|C’est la bonne réponse.|That’s the right answer.|A1|school|
+l’erreur|noun|mistake|Tout le monde fait des erreurs.|Everyone makes mistakes.|A2|school|g=f
+l’examen|noun|exam|J’ai réussi mon examen !|I passed my exam!|A2|school|g=m
+le cours|noun|lesson, class|Le cours de français commence à neuf heures.|The French class starts at nine.|A1|school|pl=les cours
+le devoir|noun|homework; duty|Tu as fini tes devoirs ?|Have you finished your homework?|A2|school|
+l’idée|noun|idea|C’est une bonne idée !|That’s a good idea!|A1|ideas|g=f
+la chose|noun|thing|J’ai beaucoup de choses à faire.|I have lots of things to do.|A1|ideas|
+le problème|noun|problem|Ce n’est pas un problème.|It’s not a problem.|A1|ideas|
+la vie|noun|life|C’est la vie !|That’s life!|A1|ideas|
+le monde|noun|world; people|Il y a du monde ce soir !|There are a lot of people tonight!|A1|ideas|
+l’histoire|noun|story; history|Raconte-moi une histoire.|Tell me a story.|A1|ideas|g=f
+le souvenir|noun|memory; souvenir|J’ai de bons souvenirs de cet été.|I have good memories of that summer.|B1|ideas|
+le rêve|noun|dream|Mon rêve, c’est de vivre à la mer.|My dream is to live by the sea.|A2|ideas|
+la raison|noun|reason|Tu as raison.|You’re right.|A2|ideas|
+le choix|noun|choice|Tu as le choix.|You have the choice.|B1|ideas|pl=les choix
+l’avis|noun|opinion|À mon avis, c’est trop cher.|In my opinion, it’s too expensive.|B1|ideas|g=m; pl=les avis
+le conseil|noun|piece of advice|Je peux te donner un conseil ?|Can I give you some advice?|B1|ideas|
+le changement|noun|change|C’est un grand changement pour nous.|It’s a big change for us.|B1|ideas|
+la peur|noun|fear|Il a peur du noir.|He’s afraid of the dark.|A2|feelings|
+la joie|noun|joy|Quelle joie de vous revoir !|What a joy to see you again!|B1|feelings|
+le bonheur|noun|happiness|L’argent ne fait pas le bonheur.|Money doesn’t buy happiness.|B1|feelings|pl=—
+la colère|noun|anger|Il est en colère.|He’s angry.|B1|feelings|
+la confiance|noun|trust, confidence|J’ai confiance en toi.|I trust you.|B1|feelings|pl=—
+la société|noun|society; company|La société change vite.|Society is changing fast.|B1|society|
+la loi|noun|law|C’est interdit par la loi.|It’s forbidden by law.|B1|society|
+le gouvernement|noun|government|Le gouvernement a présenté une réforme.|The government presented a reform.|B1|society|
+l’élection|noun|election|Les élections ont lieu en juin.|The elections are in June.|B2|society|g=f
+la grève|noun|strike|Les transports sont en grève.|Transport workers are on strike.|B2|society|
+le débat|noun|debate|Le débat a duré trois heures.|The debate lasted three hours.|B2|society|
+l’enjeu|noun|stake, issue|C’est un enjeu majeur pour l’avenir.|It’s a major issue for the future.|C1|society|g=m; pl=les enjeux
+le défi|noun|challenge|Le changement climatique est un défi immense.|Climate change is an immense challenge.|B2|society|
+la croissance|noun|growth|La croissance économique ralentit.|Economic growth is slowing.|B2|society|pl=—
+la recherche|noun|research; search|Elle travaille dans la recherche médicale.|She works in medical research.|B2|society|
+le comportement|noun|behaviour|Son comportement est inacceptable.|His behaviour is unacceptable.|B2|society|
+le rôle|noun|role|Les parents jouent un rôle essentiel.|Parents play an essential role.|B2|society|
+être|verb|to be|Je suis fatigué.|I’m tired.|A1|basic|pres=suis, es, est, sommes, êtes, sont; pp=été; fut=ser; nous=étions
+avoir|verb|to have|J’ai deux enfants.|I have two children.|A1|basic|pres=ai, as, a, avons, avez, ont; pp=eu; fut=aur
+aller|verb|to go|Je vais au marché.|I’m going to the market.|A1|basic|pres=vais, vas, va, allons, allez, vont; aux=être; fut=ir
+faire|verb|to do, make|Qu’est-ce que tu fais ?|What are you doing?|A1|basic|pres=fais, fais, fait, faisons, faites, font; pp=fait; fut=fer
+venir|verb|to come|Tu viens avec nous ?|Are you coming with us?|A1|basic|pres=viens, viens, vient, venons, venez, viennent; pp=venu; aux=être; fut=viendr
+prendre|verb|to take|Je prends le bus.|I take the bus.|A1|basic|pres=prends, prends, prend, prenons, prenez, prennent; pp=pris
+dire|verb|to say, tell|Qu’est-ce qu’il dit ?|What is he saying?|A1|basic|pres=dis, dis, dit, disons, dites, disent; pp=dit
+pouvoir|verb|can, be able to|Je peux t’aider ?|Can I help you?|A1|basic|pres=peux, peux, peut, pouvons, pouvez, peuvent; pp=pu; fut=pourr
+vouloir|verb|to want|Tu veux un café ?|Do you want a coffee?|A1|basic|pres=veux, veux, veut, voulons, voulez, veulent; pp=voulu; fut=voudr
+devoir|verb|must, have to; to owe|Je dois partir.|I have to go.|A1|basic|pres=dois, dois, doit, devons, devez, doivent; pp=dû; fut=devr
+savoir|verb|to know (a fact, how to)|Tu sais nager ?|Can you swim?|A1|basic|pres=sais, sais, sait, savons, savez, savent; pp=su; fut=saur
+connaître|verb|to know (a person, a place)|Tu connais Marie ?|Do you know Marie?|A2|basic|pres=connais, connais, connaît, connaissons, connaissez, connaissent; pp=connu
+voir|verb|to see|Je vois la mer de ma fenêtre.|I can see the sea from my window.|A1|basic|pres=vois, vois, voit, voyons, voyez, voient; pp=vu; fut=verr
+mettre|verb|to put; put on|Mets ton manteau.|Put your coat on.|A2|basic|pres=mets, mets, met, mettons, mettez, mettent; pp=mis
+donner|verb|to give|Je te donne mon numéro.|I’ll give you my number.|A1|basic|
+parler|verb|to speak, talk|Vous parlez anglais ?|Do you speak English?|A1|basic|
+aimer|verb|to like, love|J’aime beaucoup ce quartier.|I really like this neighbourhood.|A1|basic|
+habiter|verb|to live (somewhere)|J’habite à Bordeaux.|I live in Bordeaux.|A1|basic|
+travailler|verb|to work|Je travaille dans un hôpital.|I work in a hospital.|A1|basic|
+manger|verb|to eat|On mange à midi.|We eat at noon.|A1|food|pres=mange, manges, mange, mangeons, mangez, mangent
+boire|verb|to drink|Je bois du thé.|I drink tea.|A1|food|pres=bois, bois, boit, buvons, buvez, boivent; pp=bu
+acheter|verb|to buy|J’achète du pain tous les matins.|I buy bread every morning.|A1|money|pres=achète, achètes, achète, achetons, achetez, achètent; fut=achèter
+payer|verb|to pay|Je peux payer par carte ?|Can I pay by card?|A1|money|pres=paie, paies, paie, payons, payez, paient; fut=paier
+coûter|verb|to cost|Combien ça coûte ?|How much does it cost?|A1|money|
+regarder|verb|to watch, look at|Je regarde la télé.|I’m watching TV.|A1|basic|
+écouter|verb|to listen to|J’écoute la radio.|I’m listening to the radio.|A1|basic|
+lire|verb|to read|Je lis le journal.|I’m reading the paper.|A1|culture|pres=lis, lis, lit, lisons, lisez, lisent; pp=lu
+écrire|verb|to write|J’écris une lettre.|I’m writing a letter.|A1|school|pres=écris, écris, écrit, écrivons, écrivez, écrivent; pp=écrit
+apprendre|verb|to learn|J’apprends le français.|I’m learning French.|A1|school|pres=apprends, apprends, apprend, apprenons, apprenez, apprennent; pp=appris
+comprendre|verb|to understand|Je ne comprends pas.|I don’t understand.|A1|school|pres=comprends, comprends, comprend, comprenons, comprenez, comprennent; pp=compris
+étudier|verb|to study|Elle étudie la médecine.|She’s studying medicine.|A1|school|
+finir|verb|to finish|Je finis à six heures.|I finish at six.|A1|basic|
+choisir|verb|to choose|Tu as choisi ?|Have you chosen?|A2|basic|
+réussir|verb|to succeed; pass (an exam)|Elle a réussi son examen.|She passed her exam.|A2|school|
+attendre|verb|to wait (for)|J’attends le bus.|I’m waiting for the bus.|A1|basic|
+répondre|verb|to answer|Il ne répond pas au téléphone.|He isn’t answering the phone.|A1|basic|
+vendre|verb|to sell|Ils vendent leur maison.|They’re selling their house.|A2|money|
+entendre|verb|to hear|Tu entends ce bruit ?|Can you hear that noise?|A2|basic|
+perdre|verb|to lose|J’ai perdu mes clés.|I’ve lost my keys.|A2|basic|
+partir|verb|to leave|Le train part à midi.|The train leaves at noon.|A1|travel|pres=pars, pars, part, partons, partez, partent; aux=être
+sortir|verb|to go out|On sort ce soir ?|Shall we go out tonight?|A1|basic|pres=sors, sors, sort, sortons, sortez, sortent; aux=être
+dormir|verb|to sleep|J’ai bien dormi.|I slept well.|A1|basic|pres=dors, dors, dort, dormons, dormez, dorment
+arriver|verb|to arrive; happen|Le train arrive à huit heures.|The train arrives at eight.|A1|travel|aux=être
+entrer|verb|to enter, go in|Entrez, je vous en prie.|Come in, please.|A1|basic|aux=être
+rester|verb|to stay|Je reste à la maison ce soir.|I’m staying at home tonight.|A1|basic|aux=être
+tomber|verb|to fall|Attention, tu vas tomber !|Careful, you’re going to fall!|A2|basic|aux=être
+monter|verb|to go up; get on|Montez dans le bus.|Get on the bus.|A2|travel|aux=être
+descendre|verb|to go down; get off|Je descends à la prochaine station.|I get off at the next stop.|A2|travel|aux=être
+rentrer|verb|to go home, come back|Je rentre tard ce soir.|I’ll be home late tonight.|A1|basic|aux=être
+naître|verb|to be born|Je suis né à Lille.|I was born in Lille.|A2|people|pres=nais, nais, naît, naissons, naissez, naissent; pp=né; aux=être
+mourir|verb|to die|Il est mort en 1990.|He died in 1990.|A2|people|pres=meurs, meurs, meurt, mourons, mourez, meurent; pp=mort; aux=être; fut=mourr
+devenir|verb|to become|Elle est devenue médecin.|She became a doctor.|A2|work|pres=deviens, deviens, devient, devenons, devenez, deviennent; pp=devenu; aux=être; fut=deviendr
+se lever|verb|to get up|Je me lève à sept heures.|I get up at seven.|A1|basic|pres=lève, lèves, lève, levons, levez, lèvent; fut=lèver
+se coucher|verb|to go to bed|Je me couche tard.|I go to bed late.|A1|basic|
+s’appeler|verb|to be called|Comment tu t’appelles ?|What’s your name?|A1|people|pres=appelle, appelles, appelle, appelons, appelez, appellent; fut=appeller
+s’habiller|verb|to get dressed|Je m’habille vite.|I get dressed quickly.|A2|clothes|
+se reposer|verb|to rest|Tu devrais te reposer.|You should rest.|A2|body|
+se promener|verb|to go for a walk|Nous nous promenons au bord du lac.|We go for a walk by the lake.|A2|nature|pres=promène, promènes, promène, promenons, promenez, promènent; fut=promèner
+s’amuser|verb|to have fun|Les enfants s’amusent dans le jardin.|The children are having fun in the garden.|A2|basic|
+se souvenir|verb|to remember|Je me souviens de ce jour.|I remember that day.|B1|ideas|pres=souviens, souviens, souvient, souvenons, souvenez, souviennent; pp=souvenu; fut=souviendr
+s’occuper|verb|to look after, deal with|Je m’occupe des enfants.|I look after the children.|B1|family|
+penser|verb|to think|Je pense à toi.|I’m thinking of you.|A1|ideas|
+croire|verb|to believe, think|Je crois qu’il a raison.|I think he’s right.|A2|ideas|pres=crois, crois, croit, croyons, croyez, croient; pp=cru
+trouver|verb|to find; think|Je trouve ce film génial.|I think this film is great.|A1|basic|
+chercher|verb|to look for|Je cherche mes lunettes.|I’m looking for my glasses.|A1|basic|
+demander|verb|to ask|Je vais demander le chemin.|I’ll ask the way.|A1|basic|
+aider|verb|to help|Tu peux m’aider ?|Can you help me?|A1|basic|
+commencer|verb|to begin|Le cours commence à neuf heures.|The lesson begins at nine.|A1|basic|pres=commence, commences, commence, commençons, commencez, commencent
+jouer|verb|to play|Les enfants jouent au foot.|The children are playing football.|A1|culture|
+ouvrir|verb|to open|Ouvre la fenêtre.|Open the window.|A1|home|pres=ouvre, ouvres, ouvre, ouvrons, ouvrez, ouvrent; pp=ouvert
+fermer|verb|to close|N’oublie pas de fermer la porte.|Don’t forget to close the door.|A1|home|
+oublier|verb|to forget|J’ai oublié mon parapluie.|I forgot my umbrella.|A2|basic|
+préférer|verb|to prefer|Je préfère le thé.|I prefer tea.|A1|basic|pres=préfère, préfères, préfère, préférons, préférez, préfèrent
+espérer|verb|to hope|J’espère que tu vas bien.|I hope you’re well.|A2|feelings|pres=espère, espères, espère, espérons, espérez, espèrent
+envoyer|verb|to send|Je t’envoie un message.|I’ll send you a message.|A2|basic|pres=envoie, envoies, envoie, envoyons, envoyez, envoient; fut=enverr
+recevoir|verb|to receive|J’ai reçu ta lettre.|I received your letter.|B1|basic|pres=reçois, reçois, reçoit, recevons, recevez, reçoivent; pp=reçu; fut=recevr
+vivre|verb|to live|Ils vivent à la campagne.|They live in the countryside.|A2|people|pres=vis, vis, vit, vivons, vivez, vivent; pp=vécu
+courir|verb|to run|Je cours tous les matins.|I run every morning.|A2|culture|pres=cours, cours, court, courons, courez, courent; pp=couru; fut=courr
+conduire|verb|to drive|Tu sais conduire ?|Can you drive?|A2|travel|pres=conduis, conduis, conduit, conduisons, conduisez, conduisent; pp=conduit
+suivre|verb|to follow|Suivez-moi, s’il vous plaît.|Follow me, please.|B1|basic|pres=suis, suis, suit, suivons, suivez, suivent; pp=suivi
+tenir|verb|to hold|Tiens-moi la main.|Hold my hand.|B1|basic|pres=tiens, tiens, tient, tenons, tenez, tiennent; pp=tenu; fut=tiendr
+falloir|verb|to be necessary (il faut)|Il faut partir maintenant.|We have to leave now.|A2|basic|pres=—, —, faut, —, —, —; pp=fallu; fut=faudr
+plaire|verb|to please (ça me plaît)|Ce film m’a beaucoup plu.|I really liked this film.|B1|feelings|pres=plais, plais, plaît, plaisons, plaisez, plaisent; pp=plu
+réfléchir|verb|to think, reflect|Je vais réfléchir.|I’ll think about it.|B1|ideas|
+décider|verb|to decide|Nous avons décidé de partir.|We decided to leave.|B1|ideas|
+essayer|verb|to try|Essaie encore !|Try again!|A2|basic|
+expliquer|verb|to explain|Tu peux m’expliquer ?|Can you explain to me?|A2|school|
+utiliser|verb|to use|Tu utilises souvent ton vélo ?|Do you often use your bike?|B1|basic|
+proposer|verb|to suggest, offer|Je te propose d’aller au cinéma.|I suggest we go to the cinema.|B1|ideas|
+améliorer|verb|to improve|Je veux améliorer mon français.|I want to improve my French.|B1|school|
+développer|verb|to develop|L’entreprise développe de nouveaux produits.|The company is developing new products.|B2|work|
+permettre|verb|to allow|Ce billet permet d’entrer gratuitement.|This ticket allows free entry.|B2|basic|pres=permets, permets, permet, permettons, permettez, permettent; pp=permis
+craindre|verb|to fear|Je crains qu’il soit trop tard.|I fear it’s too late.|C1|feelings|pres=crains, crains, craint, craignons, craignez, craignent; pp=craint
+grand|adjective|big, tall|C’est une grande ville.|It’s a big city.|A1|describe|
+petit|adjective|small, little|Nous avons un petit jardin.|We have a small garden.|A1|describe|
+bon|adjective|good|C’est un très bon restaurant.|It’s a very good restaurant.|A1|describe|f=bonne
+mauvais|adjective|bad|Il fait mauvais aujourd’hui.|The weather is bad today.|A1|describe|
+beau|adjective|beautiful|Quelle belle journée !|What a beautiful day!|A1|describe|f=belle; pl=beaux, belles
+joli|adjective|pretty|Elle a une jolie voix.|She has a pretty voice.|A1|describe|
+nouveau|adjective|new|J’ai un nouveau téléphone.|I have a new phone.|A1|describe|f=nouvelle; pl=nouveaux, nouvelles
+vieux|adjective|old|C’est une vieille maison.|It’s an old house.|A1|describe|f=vieille; pl=vieux, vieilles
+jeune|adjective|young|Il est très jeune.|He’s very young.|A1|describe|
+long|adjective|long|C’est une longue histoire.|It’s a long story.|A1|describe|f=longue
+court|adjective|short|Les jours sont courts en hiver.|The days are short in winter.|A2|describe|
+chaud|adjective|hot, warm|Attention, c’est chaud !|Careful, it’s hot!|A1|describe|
+froid|adjective|cold|L’eau est froide.|The water is cold.|A1|describe|
+cher|adjective|expensive; dear|La vie est chère à Paris.|Life is expensive in Paris.|A1|money|f=chère
+facile|adjective|easy|Ce n’est pas facile.|It’s not easy.|A1|describe|
+difficile|adjective|difficult|L’examen était difficile.|The exam was difficult.|A1|describe|
+content|adjective|happy, pleased|Je suis content de te voir.|I’m happy to see you.|A1|feelings|
+heureux|adjective|happy|Ils ont l’air heureux.|They look happy.|A2|feelings|f=heureuse; pl=heureux, heureuses
+triste|adjective|sad|Pourquoi es-tu triste ?|Why are you sad?|A1|feelings|
+fatigué|adjective|tired|Je suis très fatigué ce soir.|I’m very tired tonight.|A1|feelings|
+gentil|adjective|kind, nice|Merci, c’est très gentil.|Thank you, that’s very kind.|A1|people|f=gentille
+sympathique|adjective|nice, friendly|Tes amis sont très sympathiques.|Your friends are very nice.|A1|people|
+intéressant|adjective|interesting|C’est un livre très intéressant.|It’s a very interesting book.|A1|describe|
+important|adjective|important|C’est très important pour moi.|It’s very important to me.|A2|describe|
+blanc|adjective|white|Il porte une chemise blanche.|He’s wearing a white shirt.|A1|colour|f=blanche
+noir|adjective|black|Un café noir, s’il vous plaît.|A black coffee, please.|A1|colour|
+rouge|adjective|red|Elle a une voiture rouge.|She has a red car.|A1|colour|
+bleu|adjective|blue|Le ciel est bleu.|The sky is blue.|A1|colour|
+vert|adjective|green|Elle a les yeux verts.|She has green eyes.|A1|colour|
+jaune|adjective|yellow|J’adore les fleurs jaunes.|I love yellow flowers.|A1|colour|
+gris|adjective|grey|Le ciel est gris aujourd’hui.|The sky is grey today.|A2|colour|
+français|adjective|French|J’adore la cuisine française.|I love French food.|A1|people|
+anglais|adjective|English|Il est anglais.|He’s English.|A1|people|
+sportif|adjective|sporty|Ma sœur est très sportive.|My sister is very sporty.|A2|people|f=sportive
+sérieux|adjective|serious|C’est un problème sérieux.|It’s a serious problem.|B1|describe|f=sérieuse; pl=sérieux, sérieuses
+ancien|adjective|old; former|C’est un ancien collègue.|He’s a former colleague.|B1|describe|f=ancienne
+prêt|adjective|ready|Tu es prêt ?|Are you ready?|A1|basic|
+libre|adjective|free|Cette place est libre ?|Is this seat free?|A1|basic|
+plein|adjective|full|Le train est plein.|The train is full.|A2|describe|
+vide|adjective|empty|La bouteille est vide.|The bottle is empty.|A2|describe|
+propre|adjective|clean; own|Ma chambre est propre.|My room is clean.|A2|home|
+sale|adjective|dirty|Tes chaussures sont sales.|Your shoes are dirty.|A2|home|
+calme|adjective|quiet, calm|C’est un quartier calme.|It’s a quiet neighbourhood.|A2|town|
+dangereux|adjective|dangerous|C’est une route dangereuse.|It’s a dangerous road.|B1|describe|f=dangereuse; pl=dangereux, dangereuses
+fier|adjective|proud|Je suis fière de toi.|I’m proud of you.|B1|feelings|f=fière
+inquiet|adjective|worried|Elle est inquiète pour son fils.|She’s worried about her son.|B1|feelings|f=inquiète
+public|adjective|public|C’est un jardin public.|It’s a public garden.|B1|society|f=publique
+nécessaire|adjective|necessary|Ce n’est pas nécessaire.|It’s not necessary.|B1|ideas|
+actuel|adjective|current, present|La situation actuelle est difficile.|The current situation is difficult.|B2|society|f=actuelle
+efficace|adjective|effective, efficient|C’est une méthode efficace.|It’s an effective method.|B2|ideas|
+durable|adjective|sustainable, lasting|Il faut un développement durable.|We need sustainable development.|B2|nature|
+toujours|adverb|always; still|Il est toujours en retard.|He’s always late.|A1|time|
+souvent|adverb|often|Je vais souvent au cinéma.|I often go to the cinema.|A1|time|
+parfois|adverb|sometimes|Parfois, je travaille le samedi.|Sometimes I work on Saturdays.|A2|time|
+jamais|adverb|never|Je ne bois jamais de café.|I never drink coffee.|A1|time|
+déjà|adverb|already; ever|Tu as déjà fini ?|Have you finished already?|A1|time|
+encore|adverb|still; again|Il dort encore.|He’s still asleep.|A1|time|
+bientôt|adverb|soon|À bientôt !|See you soon!|A1|time|
+maintenant|adverb|now|Je dois partir maintenant.|I have to leave now.|A1|time|
+hier|adverb|yesterday|Hier, il a plu.|Yesterday it rained.|A1|time|
+demain|adverb|tomorrow|À demain !|See you tomorrow!|A1|time|
+aujourd’hui|adverb|today|Aujourd’hui, il fait beau.|Today the weather is nice.|A1|time|
+tard|adverb|late|Il est tard.|It’s late.|A1|time|
+tôt|adverb|early|Je me lève tôt.|I get up early.|A1|time|
+ici|adverb|here|J’habite ici depuis deux ans.|I’ve lived here for two years.|A1|basic|
+là-bas|adverb|over there|Le musée est là-bas.|The museum is over there.|A1|basic|
+beaucoup|adverb|a lot, much|Merci beaucoup !|Thank you very much!|A1|basic|
+peu|adverb|little, not much|Il mange peu.|He eats little.|A2|basic|
+trop|adverb|too, too much|C’est trop cher.|It’s too expensive.|A1|basic|
+assez|adverb|enough; quite|Tu as assez mangé ?|Have you eaten enough?|A2|basic|
+très|adverb|very|C’est très bon.|It’s very good.|A1|basic|
+bien|adverb|well|Tu parles bien français.|You speak French well.|A1|basic|
+mal|adverb|badly|J’ai mal dormi.|I slept badly.|A1|basic|
+vite|adverb|quickly|Viens vite !|Come quickly!|A1|basic|
+ensemble|adverb|together|On dîne ensemble ce soir ?|Shall we have dinner together tonight?|A2|basic|
+peut-être|adverb|maybe|Peut-être demain.|Maybe tomorrow.|A2|basic|
+vraiment|adverb|really|C’est vraiment génial.|It’s really great.|A2|basic|
+d’ailleurs|adverb|besides, moreover|D’ailleurs, je n’ai pas le temps.|Besides, I don’t have time.|B2|ideas|
+pourtant|adverb|yet, even so|Il est riche, pourtant il n’est pas heureux.|He’s rich, yet he isn’t happy.|B1|ideas|
+cependant|adverb|however|Cependant, il reste un problème.|However, one problem remains.|B2|ideas|
+désormais|adverb|from now on|Désormais, le magasin ferme à 19 heures.|From now on the shop closes at 7 pm.|C1|time|
+parce que|phrase|because|Je reste ici parce que je suis malade.|I’m staying here because I’m ill.|A1|ideas|
+bien que|phrase|although (+ subjunctive)|Bien qu’il pleuve, nous sortons.|Although it’s raining, we’re going out.|B2|ideas|
+à cause de|phrase|because of|Le match est annulé à cause de la pluie.|The match is cancelled because of the rain.|B1|ideas|
+grâce à|phrase|thanks to|J’ai réussi grâce à toi.|I succeeded thanks to you.|B1|ideas|
+il y a|phrase|there is, there are; ago|Il y a un problème.|There’s a problem.|A1|basic|
+s’il vous plaît|phrase|please (formal)|Un café, s’il vous plaît.|A coffee, please.|A1|basic|
+d’accord|phrase|OK, agreed|D’accord, à demain !|OK, see you tomorrow!|A1|basic|
+avoir besoin de|phrase|to need|J’ai besoin de vacances.|I need a holiday.|A2|basic|
+avoir envie de|phrase|to feel like|J’ai envie d’une glace.|I feel like an ice cream.|A2|feelings|
+avoir l’air|phrase|to look, seem|Tu as l’air fatigué.|You look tired.|B1|feelings|
+se rendre compte|phrase|to realise|Je me suis rendu compte de mon erreur.|I realised my mistake.|B2|ideas|
+en revanche|phrase|on the other hand|Le loyer est cher ; en revanche, l’appartement est grand.|The rent is high; on the other hand, the flat is big.|B2|ideas|
+il s’agit de|phrase|it’s about, it’s a matter of|Il s’agit d’un problème sérieux.|It’s a serious problem.|C1|ideas|
+mettre en œuvre|phrase|to implement|Le gouvernement doit mettre en œuvre la réforme.|The government must implement the reform.|C1|society|
