@@ -570,7 +570,7 @@ window.CATALOG = [
   "c": "#1f8a3b",
   "ru": "der · die · das",
   "en": "Noun genders",
-  "d": "A fast drill for the article of 275 common nouns",
+  "d": "A fast drill for the article of 575 common nouns",
   "group": "practice",
   "practice": "genus",
   "modes": [
@@ -580,11 +580,12 @@ window.CATALOG = [
    }
   ],
   "levels": {
-   "A1": 90,
-   "A2": 105,
-   "B1": 80
+   "A1": 124,
+   "A2": 194,
+   "B1": 164,
+   "B2": 93
   },
-  "total": 275,
+  "total": 575,
   "unit": "nouns"
  },
  {

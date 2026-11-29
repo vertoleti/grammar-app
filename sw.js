@@ -1,5 +1,5 @@
 // Offline support for Kasus. Bump VERSION whenever files change.
-const VERSION = 'grammar-v43';
+const VERSION = 'grammar-v44';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'verbs-of-motion/', 'verbs-of-motion/index.html',

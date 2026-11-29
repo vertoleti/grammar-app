@@ -99,7 +99,7 @@ GENUS = '''<div class="seg segctl" id="lvls" role="group" aria-label="Level" sty
 <tr><td>das</td><td>-chen, -lein (always), -ment, -um, -ma; infinitives used as nouns (das Essen); many nouns with Ge-</td></tr>
 </tbody></table></div></div></details>'''
 built.append(shell('de/genus/index.html', 'de', 'der · die · das', 'Noun genders', 'Ⓐ', '#1f8a3b', GENUS,
-  '<script src="{R}shared/levels.js"></script>\n<script src="{R}shared/coach.js"></script>\n<script src="data.js"></script>\n<script src="app.js"></script>', sub='275 common nouns'))
+  '<script src="{R}shared/levels.js"></script>\n<script src="{R}shared/coach.js"></script>\n<script src="data.js"></script>\n<script src="app.js"></script>', sub='575 common nouns'))
 
 if __name__ == '__main__':
     for p in built: print('built', p)

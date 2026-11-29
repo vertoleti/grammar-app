@@ -19,7 +19,7 @@
     [/^(Ge)/, 'n', 'Many nouns starting with Ge- are neuter.']
   ];
   const ruleFor = x => { for (const [re, g, t] of RULES) if (re.test(x.w)) return { g, t: typeof t === 'function' ? t(x.w) : t, hit: g === x.g }; return null; };
-  const ORDER = ['A1', 'A2', 'B1'];
+  const ORDER = ['A1', 'A2', 'B1', 'B2'];
 
   const box = LS.get('de-genus-box', {});
   let st = { level: LS.get('de-genus-level', 'all'), set: [], i: 0, res: [], picked: null };
