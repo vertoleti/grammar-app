@@ -1,0 +1,357 @@
+# Vietnamese core deck. term|category|meaning|example|example in English|level|theme|note (classifier for nouns, or a usage note)
+# tools/build_vi_deck.py turns this into vi/vocabulary/decks/vi-core.tsv. Northern (Hà Nội) standard; southern words in the note.
+người|noun|person, people|Có ba người đang chờ.|Three people are waiting.|A1|people|counted directly: ba người
+bạn|noun|friend; you (to a friend)|Bạn tôi sống ở Đà Nẵng.|My friend lives in Da Nang.|A1|people|classifier người
+gia đình|noun|family|Gia đình tôi có bốn người.|There are four people in my family.|A1|family|
+bố|noun|father, Dad|Bố tôi là kỹ sư.|My father is an engineer.|A1|family|ba in the south
+mẹ|noun|mother, Mum|Mẹ tôi nấu ăn rất ngon.|My mother is a very good cook.|A1|family|má in the south
+anh trai|noun|older brother|Anh trai tôi làm ở ngân hàng.|My older brother works at a bank.|A1|family|
+chị gái|noun|older sister|Chị gái tôi đã lấy chồng.|My older sister is married.|A1|family|
+em trai|noun|younger brother|Em trai tôi mười hai tuổi.|My younger brother is twelve.|A1|family|
+em gái|noun|younger sister|Em gái tôi học lớp năm.|My younger sister is in year five.|A1|family|
+con|noun|child (son or daughter)|Họ có hai con.|They have two children.|A1|family|also the classifier for animals
+vợ|noun|wife|Vợ anh ấy là giáo viên.|His wife is a teacher.|A1|family|
+chồng|noun|husband|Chồng chị ấy rất hiền.|Her husband is very kind.|A1|family|
+ông|noun|grandfather; Mr, sir|Ông tôi năm nay tám mươi tuổi.|My grandfather is eighty this year.|A1|family|ông nội (father’s side), ông ngoại (mother’s side)
+bà|noun|grandmother; Mrs, madam|Bà tôi sống ở quê.|My grandmother lives in the countryside.|A1|family|bà nội, bà ngoại
+tên|noun|name|Bạn tên là gì?|What’s your name?|A1|people|
+tuổi|noun|age, years old|Năm nay em bao nhiêu tuổi?|How old are you this year?|A1|people|
+nhà|noun|house, home|Nhà tôi ở gần chợ.|My house is near the market.|A1|home|classifier ngôi or căn
+phòng|noun|room|Phòng này rất sáng.|This room is very bright.|A1|home|classifier căn
+cửa|noun|door|Đóng cửa giúp tôi.|Close the door for me, please.|A1|home|classifier cái
+bàn|noun|table|Sách ở trên bàn.|The book is on the table.|A1|home|classifier cái
+ghế|noun|chair|Mời bác ngồi ghế này.|Please sit in this chair.|A1|home|classifier cái
+giường|noun|bed|Cái giường này rất êm.|This bed is very comfortable.|A1|home|classifier cái
+bếp|noun|kitchen; stove|Mẹ đang ở trong bếp.|Mum is in the kitchen.|A1|home|
+nhà vệ sinh|noun|toilet|Nhà vệ sinh ở đâu ạ?|Where is the toilet, please?|A1|home|
+cơm|noun|cooked rice; a meal|Chúng ta ăn cơm thôi!|Let’s eat!|A1|food|ăn cơm: to have a meal
+phở|noun|phở (noodle soup)|Sáng nào tôi cũng ăn phở.|I have phở every morning.|A1|food|classifier bát (north), tô (south)
+bánh mì|noun|bread; baguette sandwich|Cho tôi một cái bánh mì.|A bánh mì for me, please.|A1|food|classifier cái, ổ (south)
+nước|noun|water; country|Cho tôi một chai nước.|A bottle of water for me, please.|A1|food|also “country”: nước Việt Nam
+cà phê|noun|coffee|Tôi uống cà phê sữa đá.|I drink iced coffee with milk.|A1|food|
+trà|noun|tea|Mời anh uống trà.|Please have some tea.|A1|food|chè in the north too
+sữa|noun|milk|Con uống sữa đi.|Drink your milk.|A1|food|
+thịt|noun|meat|Tôi không ăn thịt.|I don’t eat meat.|A1|food|thịt bò (beef), thịt lợn / heo (pork), thịt gà (chicken)
+cá|noun|fish|Hôm nay chợ có cá tươi.|There’s fresh fish at the market today.|A1|food|classifier con
+rau|noun|vegetables, greens|Bạn nên ăn nhiều rau.|You should eat lots of vegetables.|A1|food|
+trứng|noun|egg|Tôi ăn hai quả trứng.|I ate two eggs.|A1|food|classifier quả
+hoa quả|noun|fruit|Chợ này có nhiều hoa quả.|This market has lots of fruit.|A1|food|trái cây in the south
+bát|noun|bowl|Cho tôi thêm một bát nữa.|One more bowl, please.|A1|food|chén in the south
+đũa|noun|chopsticks|Bạn dùng đũa được không?|Can you use chopsticks?|A1|food|classifier đôi
+ngon|adjective|tasty, delicious|Món này ngon quá!|This dish is so tasty!|A1|food|
+ăn|verb|to eat|Bạn ăn sáng chưa?|Have you had breakfast?|A1|food|
+uống|verb|to drink|Anh uống gì?|What will you drink?|A1|food|
+nấu|verb|to cook|Tối nay tôi nấu phở.|Tonight I’m cooking phở.|A1|food|
+đói|adjective|hungry|Tôi đói quá!|I’m so hungry!|A1|food|
+khát|adjective|thirsty|Em có khát không?|Are you thirsty?|A1|food|
+đi|verb|to go|Chúng ta đi đâu?|Where are we going?|A1|movement|
+đến|verb|to come, arrive|Anh ấy đến lúc tám giờ.|He arrived at eight.|A1|movement|
+về|verb|to go back, return home|Mấy giờ em về?|What time are you coming home?|A1|movement|
+làm|verb|to do, to make, to work|Bạn làm nghề gì?|What do you do for a living?|A1|work|
+học|verb|to study, learn|Tôi đang học tiếng Việt.|I’m learning Vietnamese.|A1|school|
+nói|verb|to speak, say|Anh nói chậm một chút được không?|Could you speak a little more slowly?|A1|basic|
+nghe|verb|to listen, hear|Tôi thích nghe nhạc.|I like listening to music.|A1|basic|
+nhìn|verb|to look|Nhìn kìa, đẹp quá!|Look, how beautiful!|A1|basic|
+xem|verb|to watch, look at|Tối qua tôi xem phim.|Last night I watched a film.|A1|basic|
+đọc|verb|to read|Tôi đọc báo mỗi sáng.|I read the paper every morning.|A1|basic|
+viết|verb|to write|Viết tên của bạn ở đây.|Write your name here.|A1|basic|
+biết|verb|to know|Tôi không biết.|I don’t know.|A1|basic|
+hiểu|verb|to understand|Bạn có hiểu không?|Do you understand?|A1|basic|
+thích|verb|to like|Tôi thích mùa thu Hà Nội.|I love autumn in Hanoi.|A1|feelings|
+yêu|verb|to love|Anh yêu em.|I love you.|A1|feelings|
+muốn|verb|to want|Tôi muốn mua cái này.|I want to buy this.|A1|basic|
+có|verb|to have; there is|Tôi có một con mèo.|I have a cat.|A1|basic|
+là|verb|to be (+ noun)|Tôi là sinh viên.|I am a student.|A1|basic|only before a noun; adjectives need no verb
+ở|verb|to be at, live; at|Tôi ở Hà Nội.|I live in Hanoi.|A1|basic|
+mua|verb|to buy|Chị mua gì?|What would you like to buy?|A1|shopping|
+bán|verb|to sell|Cửa hàng này bán gì?|What does this shop sell?|A1|shopping|
+ngủ|verb|to sleep|Tối qua tôi ngủ sớm.|I went to sleep early last night.|A1|daily|
+dậy|verb|to get up|Tôi dậy lúc sáu giờ.|I get up at six.|A1|daily|
+tắm|verb|to have a shower, bath|Con đi tắm đi!|Go and have a bath!|A1|daily|
+chờ|verb|to wait|Chờ tôi một chút.|Wait for me a moment.|A1|basic|đợi is the same
+gọi|verb|to call|Tối nay tôi gọi cho bạn.|I’ll call you tonight.|A1|basic|
+mở|verb|to open; turn on|Mở cửa sổ ra đi.|Open the window.|A1|home|
+đóng|verb|to close|Đóng cửa lại giúp tôi.|Please close the door.|A1|home|
+cho|verb|to give; for; let|Cho tôi một ly cà phê.|A coffee for me, please.|A1|basic|
+lấy|verb|to take, get|Anh lấy cái này nhé.|Take this one.|A1|basic|
+ngồi|verb|to sit|Mời anh ngồi.|Please sit down.|A1|basic|
+đứng|verb|to stand|Đừng đứng ở đây.|Don’t stand here.|A1|basic|
+chơi|verb|to play|Các em đang chơi bóng.|The kids are playing football.|A1|daily|
+giúp|verb|to help|Anh giúp tôi được không?|Can you help me?|A1|basic|
+hỏi|verb|to ask|Cho tôi hỏi một chút.|May I ask something?|A1|basic|
+trả lời|verb|to answer|Hãy trả lời câu hỏi này.|Please answer this question.|A1|school|
+lớn|adjective|big; grown up|Hà Nội là một thành phố lớn.|Hanoi is a big city.|A1|adjectives|to in the north for “big” too
+nhỏ|adjective|small|Phòng tôi hơi nhỏ.|My room is a bit small.|A1|adjectives|bé in the north too
+đẹp|adjective|beautiful|Hôm nay trời đẹp quá.|The weather is lovely today.|A1|adjectives|
+tốt|adjective|good|Anh ấy là người tốt.|He is a good person.|A1|adjectives|
+xấu|adjective|bad; ugly|Thời tiết xấu quá.|The weather is awful.|A1|adjectives|
+mới|adjective|new|Tôi mua một chiếc xe mới.|I bought a new motorbike.|A1|adjectives|also “just” before a verb
+cũ|adjective|old (things)|Cái áo này cũ rồi.|This shirt is old now.|A1|adjectives|for people: già
+già|adjective|old (people)|Ông ấy già rồi nhưng vẫn khỏe.|He is old but still healthy.|A1|adjectives|
+trẻ|adjective|young|Cô ấy trông rất trẻ.|She looks very young.|A1|adjectives|
+nóng|adjective|hot|Mùa hè ở đây rất nóng.|Summer here is very hot.|A1|weather|
+lạnh|adjective|cold|Hôm nay lạnh quá!|It’s so cold today!|A1|weather|
+đắt|adjective|expensive|Cái này đắt quá!|This is too expensive!|A1|shopping|mắc in the south
+rẻ|adjective|cheap|Ở chợ rẻ hơn.|It’s cheaper at the market.|A1|shopping|
+nhiều|adjective|many, much, a lot|Ở đây có nhiều xe máy.|There are lots of motorbikes here.|A1|basic|
+ít|adjective|few, little|Hôm nay ít khách.|Few customers today.|A1|basic|
+nhanh|adjective|fast|Anh ấy nói nhanh quá.|He speaks too fast.|A1|adjectives|
+chậm|adjective|slow|Xe buýt chạy chậm lắm.|The bus is very slow.|A1|adjectives|
+xa|adjective|far|Nhà bạn có xa không?|Is your house far?|A1|city|
+gần|adjective|near|Khách sạn ở gần biển.|The hotel is near the sea.|A1|city|
+vui|adjective|happy, fun|Rất vui được gặp bạn.|Nice to meet you.|A1|feelings|
+buồn|adjective|sad|Sao em buồn thế?|Why are you so sad?|A1|feelings|
+mệt|adjective|tired|Hôm nay tôi hơi mệt.|I’m a bit tired today.|A1|health|
+khỏe|adjective|well, healthy, strong|Dạo này bạn có khỏe không?|How have you been lately?|A1|health|
+một|number|one|Cho tôi một vé.|One ticket, please.|A1|numbers|mốt after twenty: hai mươi mốt
+hai|number|two|Tôi có hai em gái.|I have two younger sisters.|A1|numbers|
+ba|number|three|Ba người bạn của tôi.|Three of my friends.|A1|numbers|
+bốn|number|four|Bốn giờ chiều.|Four in the afternoon.|A1|numbers|tư in some combinations: hai mươi tư
+năm|number|five; year|Năm nay tôi hai mươi lăm tuổi.|I’m twenty-five this year.|A1|numbers|lăm after ten: mười lăm
+mười|number|ten|Mười nghìn đồng.|Ten thousand dong.|A1|numbers|mươi in twenty, thirty: hai mươi
+trăm|number|hundred|Một trăm nghìn đồng.|A hundred thousand dong.|A1|numbers|
+nghìn|number|thousand|Hai nghìn năm.|Two thousand years.|A1|numbers|ngàn in the south
+tiền|noun|money|Cái này bao nhiêu tiền?|How much is this?|A1|shopping|
+chợ|noun|market|Mẹ đi chợ rồi.|Mum has gone to the market.|A1|shopping|
+cửa hàng|noun|shop|Cửa hàng mở cửa lúc tám giờ.|The shop opens at eight.|A1|shopping|
+áo|noun|shirt, top, jacket|Cái áo này đẹp quá.|This shirt is really nice.|A1|shopping|classifier cái, chiếc
+quần|noun|trousers|Tôi cần mua một cái quần.|I need to buy a pair of trousers.|A1|shopping|classifier cái, chiếc
+giày|noun|shoes|Đôi giày này bao nhiêu?|How much are these shoes?|A1|shopping|classifier đôi, chiếc
+ngày|noun|day|Một ngày có hai mươi bốn giờ.|A day has twenty-four hours.|A1|time|
+hôm nay|noun|today|Hôm nay là thứ mấy?|What day is it today?|A1|time|
+ngày mai|noun|tomorrow|Ngày mai tôi đi Huế.|Tomorrow I’m going to Huế.|A1|time|
+hôm qua|noun|yesterday|Hôm qua trời mưa.|It rained yesterday.|A1|time|
+bây giờ|noun|now|Bây giờ là mấy giờ?|What time is it now?|A1|time|
+giờ|noun|hour; o’clock|Bây giờ là ba giờ.|It’s three o’clock.|A1|time|
+phút|noun|minute|Chờ năm phút nữa.|Wait five more minutes.|A1|time|
+tuần|noun|week|Tuần sau tôi bận.|I’m busy next week.|A1|time|
+tháng|noun|month|Tháng này tôi đi Sài Gòn.|This month I’m going to Saigon.|A1|time|
+sáng|noun|morning|Sáng nay tôi dậy muộn.|I got up late this morning.|A1|time|
+tối|noun|evening|Tối nay bạn làm gì?|What are you doing tonight?|A1|time|
+trường|noun|school|Trường tôi ở gần nhà.|My school is near my home.|A1|school|classifier ngôi
+lớp|noun|class; year at school|Lớp tôi có hai mươi người.|My class has twenty people.|A1|school|
+sách|noun|book|Tôi thích đọc sách.|I like reading books.|A1|school|classifier quyển, cuốn
+sinh viên|noun|(university) student|Em là sinh viên năm hai.|I’m a second-year student.|A1|school|học sinh: school pupil
+giáo viên|noun|teacher|Mẹ tôi là giáo viên.|My mother is a teacher.|A1|school|address: thầy (m), cô (f)
+bác sĩ|noun|doctor|Bạn nên đi gặp bác sĩ.|You should see a doctor.|A1|health|
+xe máy|noun|motorbike, scooter|Tôi đi làm bằng xe máy.|I go to work by motorbike.|A1|travel|classifier chiếc
+xe buýt|noun|bus|Xe buýt số mười đi đâu?|Where does the number ten bus go?|A1|travel|classifier chiếc
+đường|noun|road, street; sugar|Đường này đi đâu?|Where does this road go?|A1|city|classifier con (road)
+thành phố|noun|city|Đà Nẵng là thành phố đẹp.|Da Nang is a beautiful city.|A1|city|
+khách sạn|noun|hotel|Khách sạn này có bể bơi.|This hotel has a swimming pool.|A1|travel|
+biển|noun|sea, beach|Chúng tôi đi biển vào mùa hè.|We go to the beach in summer.|A1|nature|
+trời|noun|sky; weather|Trời hôm nay đẹp.|The weather is nice today.|A1|weather|
+mưa|noun|rain; to rain|Trời đang mưa.|It’s raining.|A1|weather|
+mèo|noun|cat|Con mèo đang ngủ.|The cat is sleeping.|A1|nature|classifier con
+chó|noun|dog|Nhà tôi có hai con chó.|We have two dogs.|A1|nature|classifier con
+điện thoại|noun|telephone|Số điện thoại của bạn là gì?|What’s your phone number?|A1|daily|classifier cái, chiếc
+cảm ơn|phrase|thank you|Cảm ơn bạn nhiều.|Thank you very much.|A1|phrases|cám ơn is the same
+xin lỗi|phrase|sorry; excuse me|Xin lỗi, tôi đến muộn.|Sorry I’m late.|A1|phrases|
+xin chào|phrase|hello|Xin chào, tôi là Mai.|Hello, I’m Mai.|A1|phrases|in speech: Chào + family word (Chào anh)
+tạm biệt|phrase|goodbye|Tạm biệt, hẹn gặp lại!|Goodbye, see you again!|A1|phrases|
+vâng|phrase|yes (polite)|Vâng, tôi hiểu rồi.|Yes, I understand.|A1|phrases|dạ is softer; ừ is casual
+không|adverb|no, not|Tôi không biết.|I don’t know.|A1|basic|
+rất|adverb|very|Phở rất ngon.|Phở is very tasty.|A1|basic|
+cũng|adverb|also, too|Tôi cũng thích.|I like it too.|A1|basic|
+đây|pronoun|here, this|Đây là nhà tôi.|This is my house.|A1|basic|
+đâu|pronoun|where|Bạn ở đâu?|Where do you live?|A1|basic|
+gì|pronoun|what|Đây là cái gì?|What is this?|A1|basic|
+ai|pronoun|who|Ai đấy?|Who is it?|A1|basic|
+tôi|pronoun|I, me|Tôi là người Anh.|I’m English.|A1|people|neutral and polite
+chúng tôi|pronoun|we (not you)|Chúng tôi đến từ Úc.|We come from Australia.|A1|people|chúng ta: we, including you
+họ|pronoun|they|Họ là bạn tôi.|They are my friends.|A1|people|
+tiếng|noun|language; sound|Bạn nói tiếng Việt giỏi quá!|Your Vietnamese is very good!|A1|school|tiếng Anh, tiếng Việt
+công việc|noun|work, job|Công việc của bạn thế nào?|How is your work?|A2|work|
+công ty|noun|company|Anh ấy làm ở một công ty lớn.|He works at a big company.|A2|work|
+văn phòng|noun|office|Văn phòng ở tầng ba.|The office is on the third floor.|A2|work|
+đồng nghiệp|noun|colleague|Đồng nghiệp của tôi rất vui tính.|My colleagues are very good fun.|A2|work|
+nghỉ|verb|to rest, take time off|Hôm nay tôi được nghỉ.|I have the day off today.|A2|work|
+bắt đầu|verb|to start|Phim bắt đầu lúc bảy giờ.|The film starts at seven.|A2|basic|
+kết thúc|verb|to end|Buổi họp kết thúc muộn.|The meeting ended late.|A2|work|
+gặp|verb|to meet|Rất vui được gặp anh.|Pleased to meet you.|A2|people|
+quên|verb|to forget|Tôi quên mang ô.|I forgot to bring an umbrella.|A2|basic|
+nhớ|verb|to remember; to miss|Tôi nhớ nhà quá.|I miss home so much.|A2|feelings|
+tìm|verb|to look for|Tôi đang tìm chìa khóa.|I’m looking for my keys.|A2|basic|
+thấy|verb|to see, feel, find|Tôi thấy hơi mệt.|I feel a bit tired.|A2|basic|
+mang|verb|to carry, bring|Nhớ mang áo mưa nhé.|Remember to bring a raincoat.|A2|travel|
+gửi|verb|to send|Tôi sẽ gửi email cho anh.|I’ll send you an email.|A2|work|
+trả|verb|to pay; give back|Để tôi trả tiền.|Let me pay.|A2|shopping|
+đổi|verb|to change, exchange|Tôi muốn đổi tiền.|I want to change some money.|A2|shopping|
+thử|verb|to try|Tôi mặc thử được không?|Can I try it on?|A2|shopping|
+mặc|verb|to wear (clothes)|Hôm nay em mặc áo dài.|Today I’m wearing an áo dài.|A2|shopping|
+đặt|verb|to book; to put|Tôi muốn đặt bàn cho bốn người.|I’d like to book a table for four.|A2|travel|
+thuê|verb|to rent, hire|Chúng tôi thuê xe máy ở Hội An.|We rented a motorbike in Hội An.|A2|travel|
+lái|verb|to drive|Bạn biết lái xe máy không?|Can you ride a motorbike?|A2|travel|
+rẽ|verb|to turn|Đến ngã tư thì rẽ trái.|Turn left at the crossroads.|A2|city|quẹo in the south
+dừng|verb|to stop|Dừng ở đây nhé, anh.|Stop here, please.|A2|travel|
+chụp ảnh|verb|to take a photo|Chụp ảnh giúp tôi được không?|Could you take a photo of me?|A2|travel|chụp hình in the south
+du lịch|verb|to travel (as a tourist)|Tôi thích đi du lịch.|I love travelling.|A2|travel|
+vé|noun|ticket|Tôi muốn mua hai vé đi Huế.|I’d like two tickets to Huế.|A2|travel|classifier tấm, chiếc
+ga|noun|railway station|Ga Hà Nội ở đâu?|Where is Hanoi station?|A2|travel|
+sân bay|noun|airport|Taxi ra sân bay mất bao lâu?|How long does a taxi to the airport take?|A2|travel|
+tàu|noun|train; ship|Tàu đi Sài Gòn mất ba mươi tiếng.|The train to Saigon takes thirty hours.|A2|travel|
+máy bay|noun|plane|Máy bay cất cánh lúc mười giờ.|The plane takes off at ten.|A2|travel|classifier chiếc
+hộ chiếu|noun|passport|Cho tôi xem hộ chiếu của anh.|Could I see your passport?|A2|travel|
+bản đồ|noun|map|Anh có bản đồ không?|Do you have a map?|A2|travel|classifier tấm
+ngã tư|noun|crossroads|Đi thẳng đến ngã tư.|Go straight on to the crossroads.|A2|city|
+bệnh viện|noun|hospital|Bệnh viện gần nhất ở đâu?|Where is the nearest hospital?|A2|health|
+hiệu thuốc|noun|chemist’s, pharmacy|Có hiệu thuốc nào gần đây không?|Is there a pharmacy near here?|A2|health|nhà thuốc in the south
+thuốc|noun|medicine|Uống thuốc này sau bữa ăn.|Take this medicine after meals.|A2|health|
+ốm|adjective|ill, sick|Hôm qua tôi bị ốm.|I was ill yesterday.|A2|health|bệnh in the south
+đau|adjective|painful, to hurt|Tôi bị đau đầu.|I have a headache.|A2|health|
+đầu|noun|head|Đầu tôi đau quá.|My head really hurts.|A2|body|
+bụng|noun|stomach, belly|Em bị đau bụng.|I have a stomach ache.|A2|body|
+tay|noun|hand, arm|Rửa tay trước khi ăn.|Wash your hands before eating.|A2|body|
+chân|noun|foot, leg|Chân tôi mỏi quá.|My legs are so tired.|A2|body|
+mắt|noun|eye|Cô ấy có đôi mắt đẹp.|She has beautiful eyes.|A2|body|classifier đôi for a pair
+thời tiết|noun|weather|Thời tiết hôm nay thế nào?|What’s the weather like today?|A2|weather|
+nắng|noun|sunshine; sunny|Trời nắng quá, đội mũ đi.|It’s very sunny; wear a hat.|A2|weather|
+gió|noun|wind|Hôm nay gió to.|It’s windy today.|A2|weather|
+mùa|noun|season|Hà Nội có bốn mùa.|Hanoi has four seasons.|A2|weather|mùa xuân, hạ, thu, đông
+núi|noun|mountain|Chúng tôi leo núi ở Sa Pa.|We went climbing in the mountains in Sa Pa.|A2|nature|classifier ngọn
+sông|noun|river|Sông Hồng chảy qua Hà Nội.|The Red River flows through Hanoi.|A2|nature|classifier con
+cây|noun|tree, plant|Trước nhà có một cây to.|There is a big tree in front of the house.|A2|nature|
+hoa|noun|flower|Tết người ta mua hoa đào.|At Tết people buy peach blossom.|A2|nature|classifier bông, cành
+chim|noun|bird|Có nhiều chim trên cây.|There are lots of birds in the tree.|A2|nature|classifier con
+món|noun|dish (of food)|Món này tên là gì?|What’s this dish called?|A2|food|
+bữa|noun|meal|Bữa tối sẵn sàng rồi.|Dinner is ready.|A2|food|bữa sáng, bữa trưa, bữa tối
+cay|adjective|spicy, hot|Món này có cay không?|Is this dish spicy?|A2|food|
+mặn|adjective|salty|Canh hơi mặn.|The soup is a bit salty.|A2|food|
+ngọt|adjective|sweet|Cà phê này ngọt quá.|This coffee is too sweet.|A2|food|
+chua|adjective|sour|Quả xoài này còn chua.|This mango is still sour.|A2|food|
+tươi|adjective|fresh|Rau ở chợ rất tươi.|The vegetables at the market are very fresh.|A2|food|
+hóa đơn|noun|bill, receipt|Cho tôi xin hóa đơn.|The bill, please.|A2|shopping|
+giá|noun|price|Giá bao nhiêu?|What’s the price?|A2|shopping|
+mặc cả|verb|to bargain|Ở chợ bạn nên mặc cả.|You should bargain at the market.|A2|shopping|trả giá is the same
+màu|noun|colour|Bạn thích màu gì?|What colour do you like?|A2|shopping|
+đỏ|adjective|red|Ngày Tết người ta mặc áo đỏ.|At Tết people wear red.|A2|shopping|
+xanh|adjective|blue; green|Trời xanh quá.|The sky is so blue.|A2|shopping|xanh dương (blue), xanh lá cây (green)
+trắng|adjective|white|Cô ấy mặc áo dài trắng.|She is wearing a white áo dài.|A2|shopping|
+đen|adjective|black|Cho tôi một ly cà phê đen.|A black coffee for me, please.|A2|shopping|
+vàng|adjective|yellow; gold|Lá vàng rơi vào mùa thu.|Yellow leaves fall in autumn.|A2|shopping|
+to|adjective|big, loud|Nói to lên một chút.|Speak up a little.|A2|adjectives|
+cao|adjective|tall, high|Anh trai tôi rất cao.|My brother is very tall.|A2|adjectives|
+thấp|adjective|short, low|Cái bàn này hơi thấp.|This table is a bit low.|A2|adjectives|
+dài|adjective|long|Tóc cô ấy dài.|Her hair is long.|A2|adjectives|
+ngắn|adjective|short (length)|Mùa đông ngày ngắn hơn.|The days are shorter in winter.|A2|adjectives|
+dễ|adjective|easy|Bài này dễ lắm.|This exercise is very easy.|A2|adjectives|
+khó|adjective|difficult|Tiếng Việt có khó không?|Is Vietnamese difficult?|A2|adjectives|
+đông|adjective|crowded|Chợ đông người quá.|The market is so crowded.|A2|city|also “winter”: mùa đông
+yên tĩnh|adjective|quiet, peaceful|Làng này rất yên tĩnh.|This village is very peaceful.|A2|city|
+sạch|adjective|clean|Phòng khách sạn rất sạch.|The hotel room is very clean.|A2|home|
+bẩn|adjective|dirty|Áo của con bẩn rồi.|Your shirt is dirty.|A2|home|dơ in the south
+bận|adjective|busy|Tuần này tôi bận lắm.|I’m very busy this week.|A2|work|
+rảnh|adjective|free (not busy)|Tối nay bạn có rảnh không?|Are you free tonight?|A2|work|
+quan trọng|adjective|important|Đây là cuộc họp quan trọng.|This is an important meeting.|A2|work|
+thú vị|adjective|interesting|Cuốn sách này rất thú vị.|This book is very interesting.|A2|feelings|
+hay|adjective|good, interesting (films, books)|Phim này hay lắm.|This film is really good.|A2|feelings|also “often” before a verb; “or” in statements
+sợ|verb|to be afraid|Em sợ chó.|I’m afraid of dogs.|A2|feelings|
+lo|verb|to worry|Đừng lo, mọi việc sẽ ổn.|Don’t worry, everything will be fine.|A2|feelings|
+hy vọng|verb|to hope|Tôi hy vọng gặp lại bạn.|I hope to see you again.|A2|feelings|
+tin|verb|to believe|Tôi không tin.|I don’t believe it.|A2|feelings|
+nghĩ|verb|to think|Bạn nghĩ sao?|What do you think?|A2|basic|
+cảm thấy|verb|to feel|Hôm nay bạn cảm thấy thế nào?|How do you feel today?|A2|feelings|
+quen|verb|to know (someone); be used to|Tôi quen anh ấy lâu rồi.|I’ve known him a long time.|A2|people|
+cưới|verb|to marry|Họ sẽ cưới vào tháng mười.|They are getting married in October.|A2|people|đám cưới: wedding
+sinh nhật|noun|birthday|Chúc mừng sinh nhật!|Happy birthday!|A2|people|
+Tết|noun|Tết, Lunar New Year|Tết này bạn về quê không?|Are you going home for Tết?|A2|culture|
+quê|noun|home town, countryside|Quê tôi ở Nghệ An.|My home town is in Nghệ An.|A2|people|
+hàng xóm|noun|neighbour|Hàng xóm của tôi rất tốt.|My neighbours are very kind.|A2|people|
+khách|noun|guest, customer|Hôm nay nhà có khách.|We have guests today.|A2|people|
+thường|adverb|usually|Tôi thường dậy sớm.|I usually get up early.|A2|time|
+luôn|adverb|always|Anh ấy luôn đến đúng giờ.|He’s always on time.|A2|time|
+đôi khi|adverb|sometimes|Đôi khi tôi đi bộ đi làm.|Sometimes I walk to work.|A2|time|
+sớm|adjective|early|Mai tôi phải dậy sớm.|I have to get up early tomorrow.|A2|time|
+muộn|adjective|late|Xin lỗi, tôi đến muộn.|Sorry I’m late.|A2|time|trễ in the south
+năm ngoái|noun|last year|Năm ngoái tôi đi Nhật.|Last year I went to Japan.|A2|time|
+năm sau|noun|next year|Năm sau tôi tốt nghiệp.|I graduate next year.|A2|time|
+cuối tuần|noun|weekend|Cuối tuần này bạn làm gì?|What are you doing this weekend?|A2|time|
+vì|conjunction|because|Tôi ở nhà vì trời mưa.|I stayed at home because it rained.|A2|basic|often with nên: vì … nên
+nhưng|conjunction|but|Đắt nhưng ngon.|Expensive but tasty.|A2|basic|
+nếu|conjunction|if|Nếu rảnh thì gọi tôi.|If you’re free, call me.|A2|basic|often with thì: nếu … thì
+hoặc|conjunction|or (in statements)|Tôi đi tàu hoặc máy bay.|I’ll go by train or plane.|A2|basic|in questions: hay
+khi|conjunction|when|Khi tôi còn nhỏ, tôi sống ở Huế.|When I was little, I lived in Huế.|A2|basic|
+kinh tế|noun|economy|Kinh tế Việt Nam phát triển nhanh.|Vietnam’s economy is growing fast.|B1|society|
+xã hội|noun|society|Đây là một vấn đề xã hội.|This is a social problem.|B1|society|
+môi trường|noun|environment|Chúng ta phải bảo vệ môi trường.|We must protect the environment.|B1|society|
+ô nhiễm|noun|pollution|Ô nhiễm không khí ở thành phố rất nặng.|Air pollution in the city is very bad.|B1|society|
+giao thông|noun|traffic, transport|Giao thông ở Hà Nội rất đông.|Traffic in Hanoi is very heavy.|B1|city|
+kẹt xe|noun|traffic jam|Giờ cao điểm hay bị kẹt xe.|There are often traffic jams at rush hour.|B1|city|tắc đường in the north
+văn hóa|noun|culture|Tôi muốn tìm hiểu văn hóa Việt Nam.|I want to learn about Vietnamese culture.|B1|culture|
+lịch sử|noun|history|Huế là thành phố có nhiều lịch sử.|Huế is a city with a lot of history.|B1|culture|
+truyền thống|noun|tradition|Áo dài là trang phục truyền thống.|The áo dài is traditional dress.|B1|culture|
+phong tục|noun|custom|Mỗi vùng có phong tục riêng.|Each region has its own customs.|B1|culture|
+kinh nghiệm|noun|experience|Anh ấy có nhiều kinh nghiệm.|He has a lot of experience.|B1|work|
+lương|noun|salary|Lương tháng này đã lên rồi.|This month’s salary has gone up.|B1|work|
+phỏng vấn|verb|to interview|Mai tôi đi phỏng vấn xin việc.|Tomorrow I have a job interview.|B1|work|
+cuộc họp|noun|meeting|Cuộc họp bắt đầu lúc chín giờ.|The meeting starts at nine.|B1|work|
+kế hoạch|noun|plan|Bạn có kế hoạch gì cho mùa hè?|What are your plans for the summer?|B1|work|
+vấn đề|noun|problem, issue|Không có vấn đề gì.|No problem at all.|B1|basic|
+ý kiến|noun|opinion|Ý kiến của bạn thế nào?|What’s your opinion?|B1|basic|
+lý do|noun|reason|Lý do là gì?|What’s the reason?|B1|basic|
+kết quả|noun|result|Kết quả thi thế nào?|How were the exam results?|B1|school|
+kỳ thi|noun|exam|Kỳ thi bắt đầu tuần sau.|The exams start next week.|B1|school|
+trường đại học|noun|university|Em học ở trường đại học nào?|Which university do you study at?|B1|school|
+tốt nghiệp|verb|to graduate|Tôi tốt nghiệp năm 2020.|I graduated in 2020.|B1|school|
+chuẩn bị|verb|to prepare|Tôi đang chuẩn bị cho chuyến đi.|I’m getting ready for the trip.|B1|basic|
+quyết định|verb|to decide; decision|Tôi quyết định ở lại.|I decided to stay.|B1|basic|
+giải thích|verb|to explain|Anh có thể giải thích lại không?|Could you explain again?|B1|school|
+thay đổi|verb|to change|Thành phố thay đổi nhiều quá.|The city has changed a lot.|B1|basic|
+phát triển|verb|to develop, grow|Du lịch đang phát triển mạnh.|Tourism is growing fast.|B1|society|
+bảo vệ|verb|to protect|Bảo vệ rừng là việc quan trọng.|Protecting forests is important.|B1|society|
+tham gia|verb|to take part|Tôi muốn tham gia câu lạc bộ.|I want to join the club.|B1|basic|
+tổ chức|verb|to organise|Trường tổ chức một buổi hòa nhạc.|The school is organising a concert.|B1|basic|
+so sánh|verb|to compare|Đừng so sánh mình với người khác.|Don’t compare yourself with others.|B1|basic|
+đồng ý|verb|to agree|Tôi đồng ý với bạn.|I agree with you.|B1|basic|
+phản đối|verb|to object, oppose|Nhiều người phản đối kế hoạch này.|Many people oppose this plan.|B1|society|
+cố gắng|verb|to try hard|Tôi sẽ cố gắng hết sức.|I’ll do my best.|B1|basic|
+thành công|noun|success; to succeed|Chúc bạn thành công!|Good luck! (I wish you success)|B1|work|
+khó khăn|noun|difficulty; difficult|Lúc đầu có nhiều khó khăn.|There were many difficulties at first.|B1|basic|
+cơ hội|noun|opportunity|Đây là một cơ hội tốt.|This is a good opportunity.|B1|work|
+sức khỏe|noun|health|Sức khỏe là quan trọng nhất.|Health matters most.|B1|health|
+tập thể dục|verb|to exercise|Mỗi sáng ông tôi tập thể dục.|My grandfather exercises every morning.|B1|health|
+thói quen|noun|habit|Đọc sách là một thói quen tốt.|Reading is a good habit.|B1|daily|
+nông thôn|noun|countryside|Cuộc sống ở nông thôn yên bình.|Life in the countryside is peaceful.|B1|society|
+cuộc sống|noun|life|Cuộc sống ở đây thế nào?|What’s life like here?|B1|society|
+dân số|noun|population|Dân số Việt Nam khoảng một trăm triệu.|Vietnam’s population is about a hundred million.|B1|society|
+tiện lợi|adjective|convenient|Đi xe máy rất tiện lợi.|Getting around by motorbike is very convenient.|B1|city|
+nguy hiểm|adjective|dangerous|Qua đường ở đây hơi nguy hiểm.|Crossing the road here is a bit dangerous.|B1|city|
+an toàn|adjective|safe|Khu này rất an toàn.|This area is very safe.|B1|city|
+hiện đại|adjective|modern|Sài Gòn là thành phố hiện đại.|Saigon is a modern city.|B1|city|
+nổi tiếng|adjective|famous|Phở là món nổi tiếng nhất.|Phở is the most famous dish.|B1|culture|
+cần thiết|adjective|necessary|Điều này không cần thiết.|This isn’t necessary.|B1|basic|
+chăm chỉ|adjective|hard-working|Cô ấy học rất chăm chỉ.|She studies very hard.|B1|work|
+lười|adjective|lazy|Hôm nay tôi lười quá.|I’m so lazy today.|B1|feelings|
+thân thiện|adjective|friendly|Người dân ở đây rất thân thiện.|The people here are very friendly.|B1|people|
+hài lòng|adjective|satisfied|Khách hàng rất hài lòng.|The customers are very satisfied.|B1|work|
+lo lắng|adjective|worried|Đừng lo lắng quá.|Don’t worry too much.|B1|feelings|
+ngạc nhiên|adjective|surprised|Tôi rất ngạc nhiên.|I was very surprised.|B1|feelings|
+tuy nhiên|conjunction|however|Tuy nhiên, vẫn còn nhiều vấn đề.|However, there are still many problems.|B1|basic|
+vì vậy|conjunction|therefore, so|Trời mưa, vì vậy chúng tôi ở nhà.|It rained, so we stayed at home.|B1|basic|
+mặc dù|conjunction|although|Mặc dù mệt, cô ấy vẫn đi làm.|Although she was tired, she still went to work.|B1|basic|
+để|conjunction|in order to|Tôi đến đây để học tiếng Việt.|I came here to learn Vietnamese.|B1|basic|
+chính phủ|noun|government|Chính phủ vừa ra luật mới.|The government has just passed a new law.|B2|society|
+chính sách|noun|policy|Chính sách mới có hiệu lực từ tháng sau.|The new policy takes effect next month.|B2|society|
+doanh nghiệp|noun|business, enterprise|Doanh nghiệp nhỏ gặp nhiều khó khăn.|Small businesses face many difficulties.|B2|work|
+đầu tư|verb|to invest|Nhiều công ty nước ngoài đầu tư vào Việt Nam.|Many foreign companies invest in Vietnam.|B2|society|
+xuất khẩu|verb|to export|Việt Nam xuất khẩu nhiều cà phê.|Vietnam exports a lot of coffee.|B2|society|
+biến đổi khí hậu|noun|climate change|Biến đổi khí hậu ảnh hưởng đến đồng bằng sông Cửu Long.|Climate change affects the Mekong Delta.|B2|society|
+ảnh hưởng|verb|to affect; influence|Thời tiết ảnh hưởng đến mùa màng.|The weather affects the harvest.|B2|society|
+nghiên cứu|verb|to research; research|Cô ấy nghiên cứu lịch sử Việt Nam.|She researches Vietnamese history.|B2|school|
+giáo dục|noun|education|Giáo dục rất được coi trọng ở Việt Nam.|Education is highly valued in Vietnam.|B2|society|
+trách nhiệm|noun|responsibility|Đó là trách nhiệm của tôi.|That’s my responsibility.|B2|work|
+quyền|noun|right (legal)|Mọi người đều có quyền học tập.|Everyone has the right to education.|B2|society|
+sự kiện|noun|event|Đây là sự kiện lớn nhất trong năm.|This is the biggest event of the year.|B2|culture|
+truyền thông|noun|the media|Truyền thông đưa tin rất nhanh.|The media report things very quickly.|B2|society|
+công nghệ|noun|technology|Công nghệ thay đổi cuộc sống chúng ta.|Technology changes our lives.|B2|society|
+tiết kiệm|verb|to save (money, energy)|Chúng ta nên tiết kiệm điện.|We should save electricity.|B2|daily|
+giảm|verb|to reduce, fall|Giá xăng giảm rồi.|Petrol prices have fallen.|B2|society|
+tăng|verb|to increase, rise|Giá nhà tăng nhanh.|House prices are rising fast.|B2|society|
+đánh giá|verb|to assess, rate|Khách đánh giá khách sạn rất cao.|Guests rate the hotel very highly.|B2|work|
+thảo luận|verb|to discuss|Chúng ta sẽ thảo luận vấn đề này sau.|We’ll discuss this later.|B2|work|
+khuyến khích|verb|to encourage|Bố mẹ khuyến khích tôi học ngoại ngữ.|My parents encourage me to learn languages.|B2|basic|
+bền vững|adjective|sustainable|Du lịch bền vững là xu hướng mới.|Sustainable tourism is a new trend.|B2|society|
+hiệu quả|adjective|effective, efficient|Cách học này rất hiệu quả.|This way of studying is very effective.|B2|school|
+phức tạp|adjective|complicated|Vấn đề này khá phức tạp.|This issue is quite complicated.|B2|basic|
+đa dạng|adjective|diverse|Ẩm thực Việt Nam rất đa dạng.|Vietnamese cuisine is very diverse.|B2|culture|
+nghiêm trọng|adjective|serious, grave|Tình hình khá nghiêm trọng.|The situation is fairly serious.|B2|society|

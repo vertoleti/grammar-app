@@ -1,0 +1,362 @@
+#separator:tab
+#html:true
+#notetype:Vocab
+#deck:Languages::Vietnamese
+#guid column:24
+#tags column:25
+#columns:term	language	kind	category	article	gender	forms	grammar	meaning_en	example_target	example_en	common_mistake	register	cefr	frequency	notes	ipa	image	audio	audio_sentence	voice	headword	partner_word	id	tags
+người	vi	word	noun				counted directly: ba người	person, people	Có ba người đang chờ.	Three people are waiting.			A1							vi_VN			vi-wrd-0001	vi word people a1
+bạn	vi	word	noun				classifier người	friend; you (to a friend)	Bạn tôi sống ở Đà Nẵng.	My friend lives in Da Nang.			A1							vi_VN			vi-wrd-0002	vi word people a1
+gia đình	vi	word	noun					family	Gia đình tôi có bốn người.	There are four people in my family.			A1							vi_VN			vi-wrd-0003	vi word family a1
+bố	vi	word	noun					father, Dad	Bố tôi là kỹ sư.	My father is an engineer.			A1		ba in the south					vi_VN			vi-wrd-0004	vi word family a1
+mẹ	vi	word	noun					mother, Mum	Mẹ tôi nấu ăn rất ngon.	My mother is a very good cook.			A1		má in the south					vi_VN			vi-wrd-0005	vi word family a1
+anh trai	vi	word	noun					older brother	Anh trai tôi làm ở ngân hàng.	My older brother works at a bank.			A1							vi_VN			vi-wrd-0006	vi word family a1
+chị gái	vi	word	noun					older sister	Chị gái tôi đã lấy chồng.	My older sister is married.			A1							vi_VN			vi-wrd-0007	vi word family a1
+em trai	vi	word	noun					younger brother	Em trai tôi mười hai tuổi.	My younger brother is twelve.			A1							vi_VN			vi-wrd-0008	vi word family a1
+em gái	vi	word	noun					younger sister	Em gái tôi học lớp năm.	My younger sister is in year five.			A1							vi_VN			vi-wrd-0009	vi word family a1
+con	vi	word	noun					child (son or daughter)	Họ có hai con.	They have two children.			A1		also the classifier for animals					vi_VN			vi-wrd-0010	vi word family a1
+vợ	vi	word	noun					wife	Vợ anh ấy là giáo viên.	His wife is a teacher.			A1							vi_VN			vi-wrd-0011	vi word family a1
+chồng	vi	word	noun					husband	Chồng chị ấy rất hiền.	Her husband is very kind.			A1							vi_VN			vi-wrd-0012	vi word family a1
+ông	vi	word	noun					grandfather; Mr, sir	Ông tôi năm nay tám mươi tuổi.	My grandfather is eighty this year.			A1		ông nội (father’s side), ông ngoại (mother’s side)					vi_VN			vi-wrd-0013	vi word family a1
+bà	vi	word	noun					grandmother; Mrs, madam	Bà tôi sống ở quê.	My grandmother lives in the countryside.			A1		bà nội, bà ngoại					vi_VN			vi-wrd-0014	vi word family a1
+tên	vi	word	noun					name	Bạn tên là gì?	What’s your name?			A1							vi_VN			vi-wrd-0015	vi word people a1
+tuổi	vi	word	noun					age, years old	Năm nay em bao nhiêu tuổi?	How old are you this year?			A1							vi_VN			vi-wrd-0016	vi word people a1
+nhà	vi	word	noun				classifier ngôi or căn	house, home	Nhà tôi ở gần chợ.	My house is near the market.			A1							vi_VN			vi-wrd-0017	vi word home a1
+phòng	vi	word	noun				classifier căn	room	Phòng này rất sáng.	This room is very bright.			A1							vi_VN			vi-wrd-0018	vi word home a1
+cửa	vi	word	noun				classifier cái	door	Đóng cửa giúp tôi.	Close the door for me, please.			A1							vi_VN			vi-wrd-0019	vi word home a1
+bàn	vi	word	noun				classifier cái	table	Sách ở trên bàn.	The book is on the table.			A1							vi_VN			vi-wrd-0020	vi word home a1
+ghế	vi	word	noun				classifier cái	chair	Mời bác ngồi ghế này.	Please sit in this chair.			A1							vi_VN			vi-wrd-0021	vi word home a1
+giường	vi	word	noun				classifier cái	bed	Cái giường này rất êm.	This bed is very comfortable.			A1							vi_VN			vi-wrd-0022	vi word home a1
+bếp	vi	word	noun					kitchen; stove	Mẹ đang ở trong bếp.	Mum is in the kitchen.			A1							vi_VN			vi-wrd-0023	vi word home a1
+nhà vệ sinh	vi	word	noun					toilet	Nhà vệ sinh ở đâu ạ?	Where is the toilet, please?			A1							vi_VN			vi-wrd-0024	vi word home a1
+cơm	vi	word	noun					cooked rice; a meal	Chúng ta ăn cơm thôi!	Let’s eat!			A1		ăn cơm: to have a meal					vi_VN			vi-wrd-0025	vi word food a1
+phở	vi	word	noun				classifier bát (north), tô (south)	phở (noodle soup)	Sáng nào tôi cũng ăn phở.	I have phở every morning.			A1							vi_VN			vi-wrd-0026	vi word food a1
+bánh mì	vi	word	noun				classifier cái, ổ (south)	bread; baguette sandwich	Cho tôi một cái bánh mì.	A bánh mì for me, please.			A1							vi_VN			vi-wrd-0027	vi word food a1
+nước	vi	word	noun					water; country	Cho tôi một chai nước.	A bottle of water for me, please.			A1		also “country”: nước Việt Nam					vi_VN			vi-wrd-0028	vi word food a1
+cà phê	vi	word	noun					coffee	Tôi uống cà phê sữa đá.	I drink iced coffee with milk.			A1							vi_VN			vi-wrd-0029	vi word food a1
+trà	vi	word	noun					tea	Mời anh uống trà.	Please have some tea.			A1		chè in the north too					vi_VN			vi-wrd-0030	vi word food a1
+sữa	vi	word	noun					milk	Con uống sữa đi.	Drink your milk.			A1							vi_VN			vi-wrd-0031	vi word food a1
+thịt	vi	word	noun					meat	Tôi không ăn thịt.	I don’t eat meat.			A1		thịt bò (beef), thịt lợn / heo (pork), thịt gà (chicken)					vi_VN			vi-wrd-0032	vi word food a1
+cá	vi	word	noun				classifier con	fish	Hôm nay chợ có cá tươi.	There’s fresh fish at the market today.			A1							vi_VN			vi-wrd-0033	vi word food a1
+rau	vi	word	noun					vegetables, greens	Bạn nên ăn nhiều rau.	You should eat lots of vegetables.			A1							vi_VN			vi-wrd-0034	vi word food a1
+trứng	vi	word	noun				classifier quả	egg	Tôi ăn hai quả trứng.	I ate two eggs.			A1							vi_VN			vi-wrd-0035	vi word food a1
+hoa quả	vi	word	noun					fruit	Chợ này có nhiều hoa quả.	This market has lots of fruit.			A1		trái cây in the south					vi_VN			vi-wrd-0036	vi word food a1
+bát	vi	word	noun					bowl	Cho tôi thêm một bát nữa.	One more bowl, please.			A1		chén in the south					vi_VN			vi-wrd-0037	vi word food a1
+đũa	vi	word	noun				classifier đôi	chopsticks	Bạn dùng đũa được không?	Can you use chopsticks?			A1							vi_VN			vi-wrd-0038	vi word food a1
+ngon	vi	word	adjective					tasty, delicious	Món này ngon quá!	This dish is so tasty!			A1							vi_VN			vi-wrd-0039	vi word food a1
+ăn	vi	word	verb					to eat	Bạn ăn sáng chưa?	Have you had breakfast?			A1							vi_VN			vi-wrd-0040	vi word food a1
+uống	vi	word	verb					to drink	Anh uống gì?	What will you drink?			A1							vi_VN			vi-wrd-0041	vi word food a1
+nấu	vi	word	verb					to cook	Tối nay tôi nấu phở.	Tonight I’m cooking phở.			A1							vi_VN			vi-wrd-0042	vi word food a1
+đói	vi	word	adjective					hungry	Tôi đói quá!	I’m so hungry!			A1							vi_VN			vi-wrd-0043	vi word food a1
+khát	vi	word	adjective					thirsty	Em có khát không?	Are you thirsty?			A1							vi_VN			vi-wrd-0044	vi word food a1
+đi	vi	word	verb					to go	Chúng ta đi đâu?	Where are we going?			A1							vi_VN			vi-wrd-0045	vi word movement a1
+đến	vi	word	verb					to come, arrive	Anh ấy đến lúc tám giờ.	He arrived at eight.			A1							vi_VN			vi-wrd-0046	vi word movement a1
+về	vi	word	verb					to go back, return home	Mấy giờ em về?	What time are you coming home?			A1							vi_VN			vi-wrd-0047	vi word movement a1
+làm	vi	word	verb					to do, to make, to work	Bạn làm nghề gì?	What do you do for a living?			A1							vi_VN			vi-wrd-0048	vi word work a1
+học	vi	word	verb					to study, learn	Tôi đang học tiếng Việt.	I’m learning Vietnamese.			A1							vi_VN			vi-wrd-0049	vi word school a1
+nói	vi	word	verb					to speak, say	Anh nói chậm một chút được không?	Could you speak a little more slowly?			A1							vi_VN			vi-wrd-0050	vi word basic a1
+nghe	vi	word	verb					to listen, hear	Tôi thích nghe nhạc.	I like listening to music.			A1							vi_VN			vi-wrd-0051	vi word basic a1
+nhìn	vi	word	verb					to look	Nhìn kìa, đẹp quá!	Look, how beautiful!			A1							vi_VN			vi-wrd-0052	vi word basic a1
+xem	vi	word	verb					to watch, look at	Tối qua tôi xem phim.	Last night I watched a film.			A1							vi_VN			vi-wrd-0053	vi word basic a1
+đọc	vi	word	verb					to read	Tôi đọc báo mỗi sáng.	I read the paper every morning.			A1							vi_VN			vi-wrd-0054	vi word basic a1
+viết	vi	word	verb					to write	Viết tên của bạn ở đây.	Write your name here.			A1							vi_VN			vi-wrd-0055	vi word basic a1
+biết	vi	word	verb					to know	Tôi không biết.	I don’t know.			A1							vi_VN			vi-wrd-0056	vi word basic a1
+hiểu	vi	word	verb					to understand	Bạn có hiểu không?	Do you understand?			A1							vi_VN			vi-wrd-0057	vi word basic a1
+thích	vi	word	verb					to like	Tôi thích mùa thu Hà Nội.	I love autumn in Hanoi.			A1							vi_VN			vi-wrd-0058	vi word feelings a1
+yêu	vi	word	verb					to love	Anh yêu em.	I love you.			A1							vi_VN			vi-wrd-0059	vi word feelings a1
+muốn	vi	word	verb					to want	Tôi muốn mua cái này.	I want to buy this.			A1							vi_VN			vi-wrd-0060	vi word basic a1
+có	vi	word	verb					to have; there is	Tôi có một con mèo.	I have a cat.			A1							vi_VN			vi-wrd-0061	vi word basic a1
+là	vi	word	verb					to be (+ noun)	Tôi là sinh viên.	I am a student.			A1		only before a noun; adjectives need no verb					vi_VN			vi-wrd-0062	vi word basic a1
+ở	vi	word	verb					to be at, live; at	Tôi ở Hà Nội.	I live in Hanoi.			A1							vi_VN			vi-wrd-0063	vi word basic a1
+mua	vi	word	verb					to buy	Chị mua gì?	What would you like to buy?			A1							vi_VN			vi-wrd-0064	vi word shopping a1
+bán	vi	word	verb					to sell	Cửa hàng này bán gì?	What does this shop sell?			A1							vi_VN			vi-wrd-0065	vi word shopping a1
+ngủ	vi	word	verb					to sleep	Tối qua tôi ngủ sớm.	I went to sleep early last night.			A1							vi_VN			vi-wrd-0066	vi word daily a1
+dậy	vi	word	verb					to get up	Tôi dậy lúc sáu giờ.	I get up at six.			A1							vi_VN			vi-wrd-0067	vi word daily a1
+tắm	vi	word	verb					to have a shower, bath	Con đi tắm đi!	Go and have a bath!			A1							vi_VN			vi-wrd-0068	vi word daily a1
+chờ	vi	word	verb					to wait	Chờ tôi một chút.	Wait for me a moment.			A1		đợi is the same					vi_VN			vi-wrd-0069	vi word basic a1
+gọi	vi	word	verb					to call	Tối nay tôi gọi cho bạn.	I’ll call you tonight.			A1							vi_VN			vi-wrd-0070	vi word basic a1
+mở	vi	word	verb					to open; turn on	Mở cửa sổ ra đi.	Open the window.			A1							vi_VN			vi-wrd-0071	vi word home a1
+đóng	vi	word	verb					to close	Đóng cửa lại giúp tôi.	Please close the door.			A1							vi_VN			vi-wrd-0072	vi word home a1
+cho	vi	word	verb					to give; for; let	Cho tôi một ly cà phê.	A coffee for me, please.			A1							vi_VN			vi-wrd-0073	vi word basic a1
+lấy	vi	word	verb					to take, get	Anh lấy cái này nhé.	Take this one.			A1							vi_VN			vi-wrd-0074	vi word basic a1
+ngồi	vi	word	verb					to sit	Mời anh ngồi.	Please sit down.			A1							vi_VN			vi-wrd-0075	vi word basic a1
+đứng	vi	word	verb					to stand	Đừng đứng ở đây.	Don’t stand here.			A1							vi_VN			vi-wrd-0076	vi word basic a1
+chơi	vi	word	verb					to play	Các em đang chơi bóng.	The kids are playing football.			A1							vi_VN			vi-wrd-0077	vi word daily a1
+giúp	vi	word	verb					to help	Anh giúp tôi được không?	Can you help me?			A1							vi_VN			vi-wrd-0078	vi word basic a1
+hỏi	vi	word	verb					to ask	Cho tôi hỏi một chút.	May I ask something?			A1							vi_VN			vi-wrd-0079	vi word basic a1
+trả lời	vi	word	verb					to answer	Hãy trả lời câu hỏi này.	Please answer this question.			A1							vi_VN			vi-wrd-0080	vi word school a1
+lớn	vi	word	adjective					big; grown up	Hà Nội là một thành phố lớn.	Hanoi is a big city.			A1		to in the north for “big” too					vi_VN			vi-wrd-0081	vi word adjectives a1
+nhỏ	vi	word	adjective					small	Phòng tôi hơi nhỏ.	My room is a bit small.			A1		bé in the north too					vi_VN			vi-wrd-0082	vi word adjectives a1
+đẹp	vi	word	adjective					beautiful	Hôm nay trời đẹp quá.	The weather is lovely today.			A1							vi_VN			vi-wrd-0083	vi word adjectives a1
+tốt	vi	word	adjective					good	Anh ấy là người tốt.	He is a good person.			A1							vi_VN			vi-wrd-0084	vi word adjectives a1
+xấu	vi	word	adjective					bad; ugly	Thời tiết xấu quá.	The weather is awful.			A1							vi_VN			vi-wrd-0085	vi word adjectives a1
+mới	vi	word	adjective					new	Tôi mua một chiếc xe mới.	I bought a new motorbike.			A1		also “just” before a verb					vi_VN			vi-wrd-0086	vi word adjectives a1
+cũ	vi	word	adjective					old (things)	Cái áo này cũ rồi.	This shirt is old now.			A1		for people: già					vi_VN			vi-wrd-0087	vi word adjectives a1
+già	vi	word	adjective					old (people)	Ông ấy già rồi nhưng vẫn khỏe.	He is old but still healthy.			A1							vi_VN			vi-wrd-0088	vi word adjectives a1
+trẻ	vi	word	adjective					young	Cô ấy trông rất trẻ.	She looks very young.			A1							vi_VN			vi-wrd-0089	vi word adjectives a1
+nóng	vi	word	adjective					hot	Mùa hè ở đây rất nóng.	Summer here is very hot.			A1							vi_VN			vi-wrd-0090	vi word weather a1
+lạnh	vi	word	adjective					cold	Hôm nay lạnh quá!	It’s so cold today!			A1							vi_VN			vi-wrd-0091	vi word weather a1
+đắt	vi	word	adjective					expensive	Cái này đắt quá!	This is too expensive!			A1		mắc in the south					vi_VN			vi-wrd-0092	vi word shopping a1
+rẻ	vi	word	adjective					cheap	Ở chợ rẻ hơn.	It’s cheaper at the market.			A1							vi_VN			vi-wrd-0093	vi word shopping a1
+nhiều	vi	word	adjective					many, much, a lot	Ở đây có nhiều xe máy.	There are lots of motorbikes here.			A1							vi_VN			vi-wrd-0094	vi word basic a1
+ít	vi	word	adjective					few, little	Hôm nay ít khách.	Few customers today.			A1							vi_VN			vi-wrd-0095	vi word basic a1
+nhanh	vi	word	adjective					fast	Anh ấy nói nhanh quá.	He speaks too fast.			A1							vi_VN			vi-wrd-0096	vi word adjectives a1
+chậm	vi	word	adjective					slow	Xe buýt chạy chậm lắm.	The bus is very slow.			A1							vi_VN			vi-wrd-0097	vi word adjectives a1
+xa	vi	word	adjective					far	Nhà bạn có xa không?	Is your house far?			A1							vi_VN			vi-wrd-0098	vi word city a1
+gần	vi	word	adjective					near	Khách sạn ở gần biển.	The hotel is near the sea.			A1							vi_VN			vi-wrd-0099	vi word city a1
+vui	vi	word	adjective					happy, fun	Rất vui được gặp bạn.	Nice to meet you.			A1							vi_VN			vi-wrd-0100	vi word feelings a1
+buồn	vi	word	adjective					sad	Sao em buồn thế?	Why are you so sad?			A1							vi_VN			vi-wrd-0101	vi word feelings a1
+mệt	vi	word	adjective					tired	Hôm nay tôi hơi mệt.	I’m a bit tired today.			A1							vi_VN			vi-wrd-0102	vi word health a1
+khỏe	vi	word	adjective					well, healthy, strong	Dạo này bạn có khỏe không?	How have you been lately?			A1							vi_VN			vi-wrd-0103	vi word health a1
+một	vi	word	number					one	Cho tôi một vé.	One ticket, please.			A1		mốt after twenty: hai mươi mốt					vi_VN			vi-wrd-0104	vi word numbers a1
+hai	vi	word	number					two	Tôi có hai em gái.	I have two younger sisters.			A1							vi_VN			vi-wrd-0105	vi word numbers a1
+ba	vi	word	number					three	Ba người bạn của tôi.	Three of my friends.			A1							vi_VN			vi-wrd-0106	vi word numbers a1
+bốn	vi	word	number					four	Bốn giờ chiều.	Four in the afternoon.			A1		tư in some combinations: hai mươi tư					vi_VN			vi-wrd-0107	vi word numbers a1
+năm	vi	word	number					five; year	Năm nay tôi hai mươi lăm tuổi.	I’m twenty-five this year.			A1		lăm after ten: mười lăm					vi_VN			vi-wrd-0108	vi word numbers a1
+mười	vi	word	number					ten	Mười nghìn đồng.	Ten thousand dong.			A1		mươi in twenty, thirty: hai mươi					vi_VN			vi-wrd-0109	vi word numbers a1
+trăm	vi	word	number					hundred	Một trăm nghìn đồng.	A hundred thousand dong.			A1							vi_VN			vi-wrd-0110	vi word numbers a1
+nghìn	vi	word	number					thousand	Hai nghìn năm.	Two thousand years.			A1		ngàn in the south					vi_VN			vi-wrd-0111	vi word numbers a1
+tiền	vi	word	noun					money	Cái này bao nhiêu tiền?	How much is this?			A1							vi_VN			vi-wrd-0112	vi word shopping a1
+chợ	vi	word	noun					market	Mẹ đi chợ rồi.	Mum has gone to the market.			A1							vi_VN			vi-wrd-0113	vi word shopping a1
+cửa hàng	vi	word	noun					shop	Cửa hàng mở cửa lúc tám giờ.	The shop opens at eight.			A1							vi_VN			vi-wrd-0114	vi word shopping a1
+áo	vi	word	noun				classifier cái, chiếc	shirt, top, jacket	Cái áo này đẹp quá.	This shirt is really nice.			A1							vi_VN			vi-wrd-0115	vi word shopping a1
+quần	vi	word	noun				classifier cái, chiếc	trousers	Tôi cần mua một cái quần.	I need to buy a pair of trousers.			A1							vi_VN			vi-wrd-0116	vi word shopping a1
+giày	vi	word	noun				classifier đôi, chiếc	shoes	Đôi giày này bao nhiêu?	How much are these shoes?			A1							vi_VN			vi-wrd-0117	vi word shopping a1
+ngày	vi	word	noun					day	Một ngày có hai mươi bốn giờ.	A day has twenty-four hours.			A1							vi_VN			vi-wrd-0118	vi word time a1
+hôm nay	vi	word	noun					today	Hôm nay là thứ mấy?	What day is it today?			A1							vi_VN			vi-wrd-0119	vi word time a1
+ngày mai	vi	word	noun					tomorrow	Ngày mai tôi đi Huế.	Tomorrow I’m going to Huế.			A1							vi_VN			vi-wrd-0120	vi word time a1
+hôm qua	vi	word	noun					yesterday	Hôm qua trời mưa.	It rained yesterday.			A1							vi_VN			vi-wrd-0121	vi word time a1
+bây giờ	vi	word	noun					now	Bây giờ là mấy giờ?	What time is it now?			A1							vi_VN			vi-wrd-0122	vi word time a1
+giờ	vi	word	noun					hour; o’clock	Bây giờ là ba giờ.	It’s three o’clock.			A1							vi_VN			vi-wrd-0123	vi word time a1
+phút	vi	word	noun					minute	Chờ năm phút nữa.	Wait five more minutes.			A1							vi_VN			vi-wrd-0124	vi word time a1
+tuần	vi	word	noun					week	Tuần sau tôi bận.	I’m busy next week.			A1							vi_VN			vi-wrd-0125	vi word time a1
+tháng	vi	word	noun					month	Tháng này tôi đi Sài Gòn.	This month I’m going to Saigon.			A1							vi_VN			vi-wrd-0126	vi word time a1
+sáng	vi	word	noun					morning	Sáng nay tôi dậy muộn.	I got up late this morning.			A1							vi_VN			vi-wrd-0127	vi word time a1
+tối	vi	word	noun					evening	Tối nay bạn làm gì?	What are you doing tonight?			A1							vi_VN			vi-wrd-0128	vi word time a1
+trường	vi	word	noun				classifier ngôi	school	Trường tôi ở gần nhà.	My school is near my home.			A1							vi_VN			vi-wrd-0129	vi word school a1
+lớp	vi	word	noun					class; year at school	Lớp tôi có hai mươi người.	My class has twenty people.			A1							vi_VN			vi-wrd-0130	vi word school a1
+sách	vi	word	noun				classifier quyển, cuốn	book	Tôi thích đọc sách.	I like reading books.			A1							vi_VN			vi-wrd-0131	vi word school a1
+sinh viên	vi	word	noun					(university) student	Em là sinh viên năm hai.	I’m a second-year student.			A1		học sinh: school pupil					vi_VN			vi-wrd-0132	vi word school a1
+giáo viên	vi	word	noun					teacher	Mẹ tôi là giáo viên.	My mother is a teacher.			A1		address: thầy (m), cô (f)					vi_VN			vi-wrd-0133	vi word school a1
+bác sĩ	vi	word	noun					doctor	Bạn nên đi gặp bác sĩ.	You should see a doctor.			A1							vi_VN			vi-wrd-0134	vi word health a1
+xe máy	vi	word	noun				classifier chiếc	motorbike, scooter	Tôi đi làm bằng xe máy.	I go to work by motorbike.			A1							vi_VN			vi-wrd-0135	vi word travel a1
+xe buýt	vi	word	noun				classifier chiếc	bus	Xe buýt số mười đi đâu?	Where does the number ten bus go?			A1							vi_VN			vi-wrd-0136	vi word travel a1
+đường	vi	word	noun				classifier con (road)	road, street; sugar	Đường này đi đâu?	Where does this road go?			A1							vi_VN			vi-wrd-0137	vi word city a1
+thành phố	vi	word	noun					city	Đà Nẵng là thành phố đẹp.	Da Nang is a beautiful city.			A1							vi_VN			vi-wrd-0138	vi word city a1
+khách sạn	vi	word	noun					hotel	Khách sạn này có bể bơi.	This hotel has a swimming pool.			A1							vi_VN			vi-wrd-0139	vi word travel a1
+biển	vi	word	noun					sea, beach	Chúng tôi đi biển vào mùa hè.	We go to the beach in summer.			A1							vi_VN			vi-wrd-0140	vi word nature a1
+trời	vi	word	noun					sky; weather	Trời hôm nay đẹp.	The weather is nice today.			A1							vi_VN			vi-wrd-0141	vi word weather a1
+mưa	vi	word	noun					rain; to rain	Trời đang mưa.	It’s raining.			A1							vi_VN			vi-wrd-0142	vi word weather a1
+mèo	vi	word	noun				classifier con	cat	Con mèo đang ngủ.	The cat is sleeping.			A1							vi_VN			vi-wrd-0143	vi word nature a1
+chó	vi	word	noun				classifier con	dog	Nhà tôi có hai con chó.	We have two dogs.			A1							vi_VN			vi-wrd-0144	vi word nature a1
+điện thoại	vi	word	noun				classifier cái, chiếc	telephone	Số điện thoại của bạn là gì?	What’s your phone number?			A1							vi_VN			vi-wrd-0145	vi word daily a1
+cảm ơn	vi	phrase	phrase					thank you	Cảm ơn bạn nhiều.	Thank you very much.			A1		cám ơn is the same					vi_VN			vi-wrd-0146	vi word phrases a1
+xin lỗi	vi	phrase	phrase					sorry; excuse me	Xin lỗi, tôi đến muộn.	Sorry I’m late.			A1							vi_VN			vi-wrd-0147	vi word phrases a1
+xin chào	vi	phrase	phrase					hello	Xin chào, tôi là Mai.	Hello, I’m Mai.			A1		in speech: Chào + family word (Chào anh)					vi_VN			vi-wrd-0148	vi word phrases a1
+tạm biệt	vi	phrase	phrase					goodbye	Tạm biệt, hẹn gặp lại!	Goodbye, see you again!			A1							vi_VN			vi-wrd-0149	vi word phrases a1
+vâng	vi	word	phrase					yes (polite)	Vâng, tôi hiểu rồi.	Yes, I understand.			A1		dạ is softer; ừ is casual					vi_VN			vi-wrd-0150	vi word phrases a1
+không	vi	word	adverb					no, not	Tôi không biết.	I don’t know.			A1							vi_VN			vi-wrd-0151	vi word basic a1
+rất	vi	word	adverb					very	Phở rất ngon.	Phở is very tasty.			A1							vi_VN			vi-wrd-0152	vi word basic a1
+cũng	vi	word	adverb					also, too	Tôi cũng thích.	I like it too.			A1							vi_VN			vi-wrd-0153	vi word basic a1
+đây	vi	word	pronoun					here, this	Đây là nhà tôi.	This is my house.			A1							vi_VN			vi-wrd-0154	vi word basic a1
+đâu	vi	word	pronoun					where	Bạn ở đâu?	Where do you live?			A1							vi_VN			vi-wrd-0155	vi word basic a1
+gì	vi	word	pronoun					what	Đây là cái gì?	What is this?			A1							vi_VN			vi-wrd-0156	vi word basic a1
+ai	vi	word	pronoun					who	Ai đấy?	Who is it?			A1							vi_VN			vi-wrd-0157	vi word basic a1
+tôi	vi	word	pronoun					I, me	Tôi là người Anh.	I’m English.			A1		neutral and polite					vi_VN			vi-wrd-0158	vi word people a1
+chúng tôi	vi	word	pronoun					we (not you)	Chúng tôi đến từ Úc.	We come from Australia.			A1		chúng ta: we, including you					vi_VN			vi-wrd-0159	vi word people a1
+họ	vi	word	pronoun					they	Họ là bạn tôi.	They are my friends.			A1							vi_VN			vi-wrd-0160	vi word people a1
+tiếng	vi	word	noun					language; sound	Bạn nói tiếng Việt giỏi quá!	Your Vietnamese is very good!			A1		tiếng Anh, tiếng Việt					vi_VN			vi-wrd-0161	vi word school a1
+công việc	vi	word	noun					work, job	Công việc của bạn thế nào?	How is your work?			A2							vi_VN			vi-wrd-0162	vi word work a2
+công ty	vi	word	noun					company	Anh ấy làm ở một công ty lớn.	He works at a big company.			A2							vi_VN			vi-wrd-0163	vi word work a2
+văn phòng	vi	word	noun					office	Văn phòng ở tầng ba.	The office is on the third floor.			A2							vi_VN			vi-wrd-0164	vi word work a2
+đồng nghiệp	vi	word	noun					colleague	Đồng nghiệp của tôi rất vui tính.	My colleagues are very good fun.			A2							vi_VN			vi-wrd-0165	vi word work a2
+nghỉ	vi	word	verb					to rest, take time off	Hôm nay tôi được nghỉ.	I have the day off today.			A2							vi_VN			vi-wrd-0166	vi word work a2
+bắt đầu	vi	word	verb					to start	Phim bắt đầu lúc bảy giờ.	The film starts at seven.			A2							vi_VN			vi-wrd-0167	vi word basic a2
+kết thúc	vi	word	verb					to end	Buổi họp kết thúc muộn.	The meeting ended late.			A2							vi_VN			vi-wrd-0168	vi word work a2
+gặp	vi	word	verb					to meet	Rất vui được gặp anh.	Pleased to meet you.			A2							vi_VN			vi-wrd-0169	vi word people a2
+quên	vi	word	verb					to forget	Tôi quên mang ô.	I forgot to bring an umbrella.			A2							vi_VN			vi-wrd-0170	vi word basic a2
+nhớ	vi	word	verb					to remember; to miss	Tôi nhớ nhà quá.	I miss home so much.			A2							vi_VN			vi-wrd-0171	vi word feelings a2
+tìm	vi	word	verb					to look for	Tôi đang tìm chìa khóa.	I’m looking for my keys.			A2							vi_VN			vi-wrd-0172	vi word basic a2
+thấy	vi	word	verb					to see, feel, find	Tôi thấy hơi mệt.	I feel a bit tired.			A2							vi_VN			vi-wrd-0173	vi word basic a2
+mang	vi	word	verb					to carry, bring	Nhớ mang áo mưa nhé.	Remember to bring a raincoat.			A2							vi_VN			vi-wrd-0174	vi word travel a2
+gửi	vi	word	verb					to send	Tôi sẽ gửi email cho anh.	I’ll send you an email.			A2							vi_VN			vi-wrd-0175	vi word work a2
+trả	vi	word	verb					to pay; give back	Để tôi trả tiền.	Let me pay.			A2							vi_VN			vi-wrd-0176	vi word shopping a2
+đổi	vi	word	verb					to change, exchange	Tôi muốn đổi tiền.	I want to change some money.			A2							vi_VN			vi-wrd-0177	vi word shopping a2
+thử	vi	word	verb					to try	Tôi mặc thử được không?	Can I try it on?			A2							vi_VN			vi-wrd-0178	vi word shopping a2
+mặc	vi	word	verb					to wear (clothes)	Hôm nay em mặc áo dài.	Today I’m wearing an áo dài.			A2							vi_VN			vi-wrd-0179	vi word shopping a2
+đặt	vi	word	verb					to book; to put	Tôi muốn đặt bàn cho bốn người.	I’d like to book a table for four.			A2							vi_VN			vi-wrd-0180	vi word travel a2
+thuê	vi	word	verb					to rent, hire	Chúng tôi thuê xe máy ở Hội An.	We rented a motorbike in Hội An.			A2							vi_VN			vi-wrd-0181	vi word travel a2
+lái	vi	word	verb					to drive	Bạn biết lái xe máy không?	Can you ride a motorbike?			A2							vi_VN			vi-wrd-0182	vi word travel a2
+rẽ	vi	word	verb					to turn	Đến ngã tư thì rẽ trái.	Turn left at the crossroads.			A2		quẹo in the south					vi_VN			vi-wrd-0183	vi word city a2
+dừng	vi	word	verb					to stop	Dừng ở đây nhé, anh.	Stop here, please.			A2							vi_VN			vi-wrd-0184	vi word travel a2
+chụp ảnh	vi	word	verb					to take a photo	Chụp ảnh giúp tôi được không?	Could you take a photo of me?			A2		chụp hình in the south					vi_VN			vi-wrd-0185	vi word travel a2
+du lịch	vi	word	verb					to travel (as a tourist)	Tôi thích đi du lịch.	I love travelling.			A2							vi_VN			vi-wrd-0186	vi word travel a2
+vé	vi	word	noun				classifier tấm, chiếc	ticket	Tôi muốn mua hai vé đi Huế.	I’d like two tickets to Huế.			A2							vi_VN			vi-wrd-0187	vi word travel a2
+ga	vi	word	noun					railway station	Ga Hà Nội ở đâu?	Where is Hanoi station?			A2							vi_VN			vi-wrd-0188	vi word travel a2
+sân bay	vi	word	noun					airport	Taxi ra sân bay mất bao lâu?	How long does a taxi to the airport take?			A2							vi_VN			vi-wrd-0189	vi word travel a2
+tàu	vi	word	noun					train; ship	Tàu đi Sài Gòn mất ba mươi tiếng.	The train to Saigon takes thirty hours.			A2							vi_VN			vi-wrd-0190	vi word travel a2
+máy bay	vi	word	noun				classifier chiếc	plane	Máy bay cất cánh lúc mười giờ.	The plane takes off at ten.			A2							vi_VN			vi-wrd-0191	vi word travel a2
+hộ chiếu	vi	word	noun					passport	Cho tôi xem hộ chiếu của anh.	Could I see your passport?			A2							vi_VN			vi-wrd-0192	vi word travel a2
+bản đồ	vi	word	noun				classifier tấm	map	Anh có bản đồ không?	Do you have a map?			A2							vi_VN			vi-wrd-0193	vi word travel a2
+ngã tư	vi	word	noun					crossroads	Đi thẳng đến ngã tư.	Go straight on to the crossroads.			A2							vi_VN			vi-wrd-0194	vi word city a2
+bệnh viện	vi	word	noun					hospital	Bệnh viện gần nhất ở đâu?	Where is the nearest hospital?			A2							vi_VN			vi-wrd-0195	vi word health a2
+hiệu thuốc	vi	word	noun					chemist’s, pharmacy	Có hiệu thuốc nào gần đây không?	Is there a pharmacy near here?			A2		nhà thuốc in the south					vi_VN			vi-wrd-0196	vi word health a2
+thuốc	vi	word	noun					medicine	Uống thuốc này sau bữa ăn.	Take this medicine after meals.			A2							vi_VN			vi-wrd-0197	vi word health a2
+ốm	vi	word	adjective					ill, sick	Hôm qua tôi bị ốm.	I was ill yesterday.			A2		bệnh in the south					vi_VN			vi-wrd-0198	vi word health a2
+đau	vi	word	adjective					painful, to hurt	Tôi bị đau đầu.	I have a headache.			A2							vi_VN			vi-wrd-0199	vi word health a2
+đầu	vi	word	noun					head	Đầu tôi đau quá.	My head really hurts.			A2							vi_VN			vi-wrd-0200	vi word body a2
+bụng	vi	word	noun					stomach, belly	Em bị đau bụng.	I have a stomach ache.			A2							vi_VN			vi-wrd-0201	vi word body a2
+tay	vi	word	noun					hand, arm	Rửa tay trước khi ăn.	Wash your hands before eating.			A2							vi_VN			vi-wrd-0202	vi word body a2
+chân	vi	word	noun					foot, leg	Chân tôi mỏi quá.	My legs are so tired.			A2							vi_VN			vi-wrd-0203	vi word body a2
+mắt	vi	word	noun				classifier đôi for a pair	eye	Cô ấy có đôi mắt đẹp.	She has beautiful eyes.			A2							vi_VN			vi-wrd-0204	vi word body a2
+thời tiết	vi	word	noun					weather	Thời tiết hôm nay thế nào?	What’s the weather like today?			A2							vi_VN			vi-wrd-0205	vi word weather a2
+nắng	vi	word	noun					sunshine; sunny	Trời nắng quá, đội mũ đi.	It’s very sunny; wear a hat.			A2							vi_VN			vi-wrd-0206	vi word weather a2
+gió	vi	word	noun					wind	Hôm nay gió to.	It’s windy today.			A2							vi_VN			vi-wrd-0207	vi word weather a2
+mùa	vi	word	noun					season	Hà Nội có bốn mùa.	Hanoi has four seasons.			A2		mùa xuân, hạ, thu, đông					vi_VN			vi-wrd-0208	vi word weather a2
+núi	vi	word	noun				classifier ngọn	mountain	Chúng tôi leo núi ở Sa Pa.	We went climbing in the mountains in Sa Pa.			A2							vi_VN			vi-wrd-0209	vi word nature a2
+sông	vi	word	noun				classifier con	river	Sông Hồng chảy qua Hà Nội.	The Red River flows through Hanoi.			A2							vi_VN			vi-wrd-0210	vi word nature a2
+cây	vi	word	noun					tree, plant	Trước nhà có một cây to.	There is a big tree in front of the house.			A2							vi_VN			vi-wrd-0211	vi word nature a2
+hoa	vi	word	noun				classifier bông, cành	flower	Tết người ta mua hoa đào.	At Tết people buy peach blossom.			A2							vi_VN			vi-wrd-0212	vi word nature a2
+chim	vi	word	noun				classifier con	bird	Có nhiều chim trên cây.	There are lots of birds in the tree.			A2							vi_VN			vi-wrd-0213	vi word nature a2
+món	vi	word	noun					dish (of food)	Món này tên là gì?	What’s this dish called?			A2							vi_VN			vi-wrd-0214	vi word food a2
+bữa	vi	word	noun					meal	Bữa tối sẵn sàng rồi.	Dinner is ready.			A2		bữa sáng, bữa trưa, bữa tối					vi_VN			vi-wrd-0215	vi word food a2
+cay	vi	word	adjective					spicy, hot	Món này có cay không?	Is this dish spicy?			A2							vi_VN			vi-wrd-0216	vi word food a2
+mặn	vi	word	adjective					salty	Canh hơi mặn.	The soup is a bit salty.			A2							vi_VN			vi-wrd-0217	vi word food a2
+ngọt	vi	word	adjective					sweet	Cà phê này ngọt quá.	This coffee is too sweet.			A2							vi_VN			vi-wrd-0218	vi word food a2
+chua	vi	word	adjective					sour	Quả xoài này còn chua.	This mango is still sour.			A2							vi_VN			vi-wrd-0219	vi word food a2
+tươi	vi	word	adjective					fresh	Rau ở chợ rất tươi.	The vegetables at the market are very fresh.			A2							vi_VN			vi-wrd-0220	vi word food a2
+hóa đơn	vi	word	noun					bill, receipt	Cho tôi xin hóa đơn.	The bill, please.			A2							vi_VN			vi-wrd-0221	vi word shopping a2
+giá	vi	word	noun					price	Giá bao nhiêu?	What’s the price?			A2							vi_VN			vi-wrd-0222	vi word shopping a2
+mặc cả	vi	word	verb					to bargain	Ở chợ bạn nên mặc cả.	You should bargain at the market.			A2		trả giá is the same					vi_VN			vi-wrd-0223	vi word shopping a2
+màu	vi	word	noun					colour	Bạn thích màu gì?	What colour do you like?			A2							vi_VN			vi-wrd-0224	vi word shopping a2
+đỏ	vi	word	adjective					red	Ngày Tết người ta mặc áo đỏ.	At Tết people wear red.			A2							vi_VN			vi-wrd-0225	vi word shopping a2
+xanh	vi	word	adjective					blue; green	Trời xanh quá.	The sky is so blue.			A2		xanh dương (blue), xanh lá cây (green)					vi_VN			vi-wrd-0226	vi word shopping a2
+trắng	vi	word	adjective					white	Cô ấy mặc áo dài trắng.	She is wearing a white áo dài.			A2							vi_VN			vi-wrd-0227	vi word shopping a2
+đen	vi	word	adjective					black	Cho tôi một ly cà phê đen.	A black coffee for me, please.			A2							vi_VN			vi-wrd-0228	vi word shopping a2
+vàng	vi	word	adjective					yellow; gold	Lá vàng rơi vào mùa thu.	Yellow leaves fall in autumn.			A2							vi_VN			vi-wrd-0229	vi word shopping a2
+to	vi	word	adjective					big, loud	Nói to lên một chút.	Speak up a little.			A2							vi_VN			vi-wrd-0230	vi word adjectives a2
+cao	vi	word	adjective					tall, high	Anh trai tôi rất cao.	My brother is very tall.			A2							vi_VN			vi-wrd-0231	vi word adjectives a2
+thấp	vi	word	adjective					short, low	Cái bàn này hơi thấp.	This table is a bit low.			A2							vi_VN			vi-wrd-0232	vi word adjectives a2
+dài	vi	word	adjective					long	Tóc cô ấy dài.	Her hair is long.			A2							vi_VN			vi-wrd-0233	vi word adjectives a2
+ngắn	vi	word	adjective					short (length)	Mùa đông ngày ngắn hơn.	The days are shorter in winter.			A2							vi_VN			vi-wrd-0234	vi word adjectives a2
+dễ	vi	word	adjective					easy	Bài này dễ lắm.	This exercise is very easy.			A2							vi_VN			vi-wrd-0235	vi word adjectives a2
+khó	vi	word	adjective					difficult	Tiếng Việt có khó không?	Is Vietnamese difficult?			A2							vi_VN			vi-wrd-0236	vi word adjectives a2
+đông	vi	word	adjective					crowded	Chợ đông người quá.	The market is so crowded.			A2		also “winter”: mùa đông					vi_VN			vi-wrd-0237	vi word city a2
+yên tĩnh	vi	word	adjective					quiet, peaceful	Làng này rất yên tĩnh.	This village is very peaceful.			A2							vi_VN			vi-wrd-0238	vi word city a2
+sạch	vi	word	adjective					clean	Phòng khách sạn rất sạch.	The hotel room is very clean.			A2							vi_VN			vi-wrd-0239	vi word home a2
+bẩn	vi	word	adjective					dirty	Áo của con bẩn rồi.	Your shirt is dirty.			A2		dơ in the south					vi_VN			vi-wrd-0240	vi word home a2
+bận	vi	word	adjective					busy	Tuần này tôi bận lắm.	I’m very busy this week.			A2							vi_VN			vi-wrd-0241	vi word work a2
+rảnh	vi	word	adjective					free (not busy)	Tối nay bạn có rảnh không?	Are you free tonight?			A2							vi_VN			vi-wrd-0242	vi word work a2
+quan trọng	vi	word	adjective					important	Đây là cuộc họp quan trọng.	This is an important meeting.			A2							vi_VN			vi-wrd-0243	vi word work a2
+thú vị	vi	word	adjective					interesting	Cuốn sách này rất thú vị.	This book is very interesting.			A2							vi_VN			vi-wrd-0244	vi word feelings a2
+hay	vi	word	adjective					good, interesting (films, books)	Phim này hay lắm.	This film is really good.			A2		also “often” before a verb; “or” in statements					vi_VN			vi-wrd-0245	vi word feelings a2
+sợ	vi	word	verb					to be afraid	Em sợ chó.	I’m afraid of dogs.			A2							vi_VN			vi-wrd-0246	vi word feelings a2
+lo	vi	word	verb					to worry	Đừng lo, mọi việc sẽ ổn.	Don’t worry, everything will be fine.			A2							vi_VN			vi-wrd-0247	vi word feelings a2
+hy vọng	vi	word	verb					to hope	Tôi hy vọng gặp lại bạn.	I hope to see you again.			A2							vi_VN			vi-wrd-0248	vi word feelings a2
+tin	vi	word	verb					to believe	Tôi không tin.	I don’t believe it.			A2							vi_VN			vi-wrd-0249	vi word feelings a2
+nghĩ	vi	word	verb					to think	Bạn nghĩ sao?	What do you think?			A2							vi_VN			vi-wrd-0250	vi word basic a2
+cảm thấy	vi	word	verb					to feel	Hôm nay bạn cảm thấy thế nào?	How do you feel today?			A2							vi_VN			vi-wrd-0251	vi word feelings a2
+quen	vi	word	verb					to know (someone); be used to	Tôi quen anh ấy lâu rồi.	I’ve known him a long time.			A2							vi_VN			vi-wrd-0252	vi word people a2
+cưới	vi	word	verb					to marry	Họ sẽ cưới vào tháng mười.	They are getting married in October.			A2		đám cưới: wedding					vi_VN			vi-wrd-0253	vi word people a2
+sinh nhật	vi	word	noun					birthday	Chúc mừng sinh nhật!	Happy birthday!			A2							vi_VN			vi-wrd-0254	vi word people a2
+Tết	vi	word	noun					Tết, Lunar New Year	Tết này bạn về quê không?	Are you going home for Tết?			A2							vi_VN			vi-wrd-0255	vi word culture a2
+quê	vi	word	noun					home town, countryside	Quê tôi ở Nghệ An.	My home town is in Nghệ An.			A2							vi_VN			vi-wrd-0256	vi word people a2
+hàng xóm	vi	word	noun					neighbour	Hàng xóm của tôi rất tốt.	My neighbours are very kind.			A2							vi_VN			vi-wrd-0257	vi word people a2
+khách	vi	word	noun					guest, customer	Hôm nay nhà có khách.	We have guests today.			A2							vi_VN			vi-wrd-0258	vi word people a2
+thường	vi	word	adverb					usually	Tôi thường dậy sớm.	I usually get up early.			A2							vi_VN			vi-wrd-0259	vi word time a2
+luôn	vi	word	adverb					always	Anh ấy luôn đến đúng giờ.	He’s always on time.			A2							vi_VN			vi-wrd-0260	vi word time a2
+đôi khi	vi	word	adverb					sometimes	Đôi khi tôi đi bộ đi làm.	Sometimes I walk to work.			A2							vi_VN			vi-wrd-0261	vi word time a2
+sớm	vi	word	adjective					early	Mai tôi phải dậy sớm.	I have to get up early tomorrow.			A2							vi_VN			vi-wrd-0262	vi word time a2
+muộn	vi	word	adjective					late	Xin lỗi, tôi đến muộn.	Sorry I’m late.			A2		trễ in the south					vi_VN			vi-wrd-0263	vi word time a2
+năm ngoái	vi	word	noun					last year	Năm ngoái tôi đi Nhật.	Last year I went to Japan.			A2							vi_VN			vi-wrd-0264	vi word time a2
+năm sau	vi	word	noun					next year	Năm sau tôi tốt nghiệp.	I graduate next year.			A2							vi_VN			vi-wrd-0265	vi word time a2
+cuối tuần	vi	word	noun					weekend	Cuối tuần này bạn làm gì?	What are you doing this weekend?			A2							vi_VN			vi-wrd-0266	vi word time a2
+vì	vi	word	conjunction					because	Tôi ở nhà vì trời mưa.	I stayed at home because it rained.			A2		often with nên: vì … nên					vi_VN			vi-wrd-0267	vi word basic a2
+nhưng	vi	word	conjunction					but	Đắt nhưng ngon.	Expensive but tasty.			A2							vi_VN			vi-wrd-0268	vi word basic a2
+nếu	vi	word	conjunction					if	Nếu rảnh thì gọi tôi.	If you’re free, call me.			A2		often with thì: nếu … thì					vi_VN			vi-wrd-0269	vi word basic a2
+hoặc	vi	word	conjunction					or (in statements)	Tôi đi tàu hoặc máy bay.	I’ll go by train or plane.			A2		in questions: hay					vi_VN			vi-wrd-0270	vi word basic a2
+khi	vi	word	conjunction					when	Khi tôi còn nhỏ, tôi sống ở Huế.	When I was little, I lived in Huế.			A2							vi_VN			vi-wrd-0271	vi word basic a2
+kinh tế	vi	word	noun					economy	Kinh tế Việt Nam phát triển nhanh.	Vietnam’s economy is growing fast.			B1							vi_VN			vi-wrd-0272	vi word society b1
+xã hội	vi	word	noun					society	Đây là một vấn đề xã hội.	This is a social problem.			B1							vi_VN			vi-wrd-0273	vi word society b1
+môi trường	vi	word	noun					environment	Chúng ta phải bảo vệ môi trường.	We must protect the environment.			B1							vi_VN			vi-wrd-0274	vi word society b1
+ô nhiễm	vi	word	noun					pollution	Ô nhiễm không khí ở thành phố rất nặng.	Air pollution in the city is very bad.			B1							vi_VN			vi-wrd-0275	vi word society b1
+giao thông	vi	word	noun					traffic, transport	Giao thông ở Hà Nội rất đông.	Traffic in Hanoi is very heavy.			B1							vi_VN			vi-wrd-0276	vi word city b1
+kẹt xe	vi	word	noun					traffic jam	Giờ cao điểm hay bị kẹt xe.	There are often traffic jams at rush hour.			B1		tắc đường in the north					vi_VN			vi-wrd-0277	vi word city b1
+văn hóa	vi	word	noun					culture	Tôi muốn tìm hiểu văn hóa Việt Nam.	I want to learn about Vietnamese culture.			B1							vi_VN			vi-wrd-0278	vi word culture b1
+lịch sử	vi	word	noun					history	Huế là thành phố có nhiều lịch sử.	Huế is a city with a lot of history.			B1							vi_VN			vi-wrd-0279	vi word culture b1
+truyền thống	vi	word	noun					tradition	Áo dài là trang phục truyền thống.	The áo dài is traditional dress.			B1							vi_VN			vi-wrd-0280	vi word culture b1
+phong tục	vi	word	noun					custom	Mỗi vùng có phong tục riêng.	Each region has its own customs.			B1							vi_VN			vi-wrd-0281	vi word culture b1
+kinh nghiệm	vi	word	noun					experience	Anh ấy có nhiều kinh nghiệm.	He has a lot of experience.			B1							vi_VN			vi-wrd-0282	vi word work b1
+lương	vi	word	noun					salary	Lương tháng này đã lên rồi.	This month’s salary has gone up.			B1							vi_VN			vi-wrd-0283	vi word work b1
+phỏng vấn	vi	word	verb					to interview	Mai tôi đi phỏng vấn xin việc.	Tomorrow I have a job interview.			B1							vi_VN			vi-wrd-0284	vi word work b1
+cuộc họp	vi	word	noun					meeting	Cuộc họp bắt đầu lúc chín giờ.	The meeting starts at nine.			B1							vi_VN			vi-wrd-0285	vi word work b1
+kế hoạch	vi	word	noun					plan	Bạn có kế hoạch gì cho mùa hè?	What are your plans for the summer?			B1							vi_VN			vi-wrd-0286	vi word work b1
+vấn đề	vi	word	noun					problem, issue	Không có vấn đề gì.	No problem at all.			B1							vi_VN			vi-wrd-0287	vi word basic b1
+ý kiến	vi	word	noun					opinion	Ý kiến của bạn thế nào?	What’s your opinion?			B1							vi_VN			vi-wrd-0288	vi word basic b1
+lý do	vi	word	noun					reason	Lý do là gì?	What’s the reason?			B1							vi_VN			vi-wrd-0289	vi word basic b1
+kết quả	vi	word	noun					result	Kết quả thi thế nào?	How were the exam results?			B1							vi_VN			vi-wrd-0290	vi word school b1
+kỳ thi	vi	word	noun					exam	Kỳ thi bắt đầu tuần sau.	The exams start next week.			B1							vi_VN			vi-wrd-0291	vi word school b1
+trường đại học	vi	word	noun					university	Em học ở trường đại học nào?	Which university do you study at?			B1							vi_VN			vi-wrd-0292	vi word school b1
+tốt nghiệp	vi	word	verb					to graduate	Tôi tốt nghiệp năm 2020.	I graduated in 2020.			B1							vi_VN			vi-wrd-0293	vi word school b1
+chuẩn bị	vi	word	verb					to prepare	Tôi đang chuẩn bị cho chuyến đi.	I’m getting ready for the trip.			B1							vi_VN			vi-wrd-0294	vi word basic b1
+quyết định	vi	word	verb					to decide; decision	Tôi quyết định ở lại.	I decided to stay.			B1							vi_VN			vi-wrd-0295	vi word basic b1
+giải thích	vi	word	verb					to explain	Anh có thể giải thích lại không?	Could you explain again?			B1							vi_VN			vi-wrd-0296	vi word school b1
+thay đổi	vi	word	verb					to change	Thành phố thay đổi nhiều quá.	The city has changed a lot.			B1							vi_VN			vi-wrd-0297	vi word basic b1
+phát triển	vi	word	verb					to develop, grow	Du lịch đang phát triển mạnh.	Tourism is growing fast.			B1							vi_VN			vi-wrd-0298	vi word society b1
+bảo vệ	vi	word	verb					to protect	Bảo vệ rừng là việc quan trọng.	Protecting forests is important.			B1							vi_VN			vi-wrd-0299	vi word society b1
+tham gia	vi	word	verb					to take part	Tôi muốn tham gia câu lạc bộ.	I want to join the club.			B1							vi_VN			vi-wrd-0300	vi word basic b1
+tổ chức	vi	word	verb					to organise	Trường tổ chức một buổi hòa nhạc.	The school is organising a concert.			B1							vi_VN			vi-wrd-0301	vi word basic b1
+so sánh	vi	word	verb					to compare	Đừng so sánh mình với người khác.	Don’t compare yourself with others.			B1							vi_VN			vi-wrd-0302	vi word basic b1
+đồng ý	vi	word	verb					to agree	Tôi đồng ý với bạn.	I agree with you.			B1							vi_VN			vi-wrd-0303	vi word basic b1
+phản đối	vi	word	verb					to object, oppose	Nhiều người phản đối kế hoạch này.	Many people oppose this plan.			B1							vi_VN			vi-wrd-0304	vi word society b1
+cố gắng	vi	word	verb					to try hard	Tôi sẽ cố gắng hết sức.	I’ll do my best.			B1							vi_VN			vi-wrd-0305	vi word basic b1
+thành công	vi	word	noun					success; to succeed	Chúc bạn thành công!	Good luck! (I wish you success)			B1							vi_VN			vi-wrd-0306	vi word work b1
+khó khăn	vi	word	noun					difficulty; difficult	Lúc đầu có nhiều khó khăn.	There were many difficulties at first.			B1							vi_VN			vi-wrd-0307	vi word basic b1
+cơ hội	vi	word	noun					opportunity	Đây là một cơ hội tốt.	This is a good opportunity.			B1							vi_VN			vi-wrd-0308	vi word work b1
+sức khỏe	vi	word	noun					health	Sức khỏe là quan trọng nhất.	Health matters most.			B1							vi_VN			vi-wrd-0309	vi word health b1
+tập thể dục	vi	word	verb					to exercise	Mỗi sáng ông tôi tập thể dục.	My grandfather exercises every morning.			B1							vi_VN			vi-wrd-0310	vi word health b1
+thói quen	vi	word	noun					habit	Đọc sách là một thói quen tốt.	Reading is a good habit.			B1							vi_VN			vi-wrd-0311	vi word daily b1
+nông thôn	vi	word	noun					countryside	Cuộc sống ở nông thôn yên bình.	Life in the countryside is peaceful.			B1							vi_VN			vi-wrd-0312	vi word society b1
+cuộc sống	vi	word	noun					life	Cuộc sống ở đây thế nào?	What’s life like here?			B1							vi_VN			vi-wrd-0313	vi word society b1
+dân số	vi	word	noun					population	Dân số Việt Nam khoảng một trăm triệu.	Vietnam’s population is about a hundred million.			B1							vi_VN			vi-wrd-0314	vi word society b1
+tiện lợi	vi	word	adjective					convenient	Đi xe máy rất tiện lợi.	Getting around by motorbike is very convenient.			B1							vi_VN			vi-wrd-0315	vi word city b1
+nguy hiểm	vi	word	adjective					dangerous	Qua đường ở đây hơi nguy hiểm.	Crossing the road here is a bit dangerous.			B1							vi_VN			vi-wrd-0316	vi word city b1
+an toàn	vi	word	adjective					safe	Khu này rất an toàn.	This area is very safe.			B1							vi_VN			vi-wrd-0317	vi word city b1
+hiện đại	vi	word	adjective					modern	Sài Gòn là thành phố hiện đại.	Saigon is a modern city.			B1							vi_VN			vi-wrd-0318	vi word city b1
+nổi tiếng	vi	word	adjective					famous	Phở là món nổi tiếng nhất.	Phở is the most famous dish.			B1							vi_VN			vi-wrd-0319	vi word culture b1
+cần thiết	vi	word	adjective					necessary	Điều này không cần thiết.	This isn’t necessary.			B1							vi_VN			vi-wrd-0320	vi word basic b1
+chăm chỉ	vi	word	adjective					hard-working	Cô ấy học rất chăm chỉ.	She studies very hard.			B1							vi_VN			vi-wrd-0321	vi word work b1
+lười	vi	word	adjective					lazy	Hôm nay tôi lười quá.	I’m so lazy today.			B1							vi_VN			vi-wrd-0322	vi word feelings b1
+thân thiện	vi	word	adjective					friendly	Người dân ở đây rất thân thiện.	The people here are very friendly.			B1							vi_VN			vi-wrd-0323	vi word people b1
+hài lòng	vi	word	adjective					satisfied	Khách hàng rất hài lòng.	The customers are very satisfied.			B1							vi_VN			vi-wrd-0324	vi word work b1
+lo lắng	vi	word	adjective					worried	Đừng lo lắng quá.	Don’t worry too much.			B1							vi_VN			vi-wrd-0325	vi word feelings b1
+ngạc nhiên	vi	word	adjective					surprised	Tôi rất ngạc nhiên.	I was very surprised.			B1							vi_VN			vi-wrd-0326	vi word feelings b1
+tuy nhiên	vi	word	conjunction					however	Tuy nhiên, vẫn còn nhiều vấn đề.	However, there are still many problems.			B1							vi_VN			vi-wrd-0327	vi word basic b1
+vì vậy	vi	word	conjunction					therefore, so	Trời mưa, vì vậy chúng tôi ở nhà.	It rained, so we stayed at home.			B1							vi_VN			vi-wrd-0328	vi word basic b1
+mặc dù	vi	word	conjunction					although	Mặc dù mệt, cô ấy vẫn đi làm.	Although she was tired, she still went to work.			B1							vi_VN			vi-wrd-0329	vi word basic b1
+để	vi	word	conjunction					in order to	Tôi đến đây để học tiếng Việt.	I came here to learn Vietnamese.			B1							vi_VN			vi-wrd-0330	vi word basic b1
+chính phủ	vi	word	noun					government	Chính phủ vừa ra luật mới.	The government has just passed a new law.			B2							vi_VN			vi-wrd-0331	vi word society b2
+chính sách	vi	word	noun					policy	Chính sách mới có hiệu lực từ tháng sau.	The new policy takes effect next month.			B2							vi_VN			vi-wrd-0332	vi word society b2
+doanh nghiệp	vi	word	noun					business, enterprise	Doanh nghiệp nhỏ gặp nhiều khó khăn.	Small businesses face many difficulties.			B2							vi_VN			vi-wrd-0333	vi word work b2
+đầu tư	vi	word	verb					to invest	Nhiều công ty nước ngoài đầu tư vào Việt Nam.	Many foreign companies invest in Vietnam.			B2							vi_VN			vi-wrd-0334	vi word society b2
+xuất khẩu	vi	word	verb					to export	Việt Nam xuất khẩu nhiều cà phê.	Vietnam exports a lot of coffee.			B2							vi_VN			vi-wrd-0335	vi word society b2
+biến đổi khí hậu	vi	word	noun					climate change	Biến đổi khí hậu ảnh hưởng đến đồng bằng sông Cửu Long.	Climate change affects the Mekong Delta.			B2							vi_VN			vi-wrd-0336	vi word society b2
+ảnh hưởng	vi	word	verb					to affect; influence	Thời tiết ảnh hưởng đến mùa màng.	The weather affects the harvest.			B2							vi_VN			vi-wrd-0337	vi word society b2
+nghiên cứu	vi	word	verb					to research; research	Cô ấy nghiên cứu lịch sử Việt Nam.	She researches Vietnamese history.			B2							vi_VN			vi-wrd-0338	vi word school b2
+giáo dục	vi	word	noun					education	Giáo dục rất được coi trọng ở Việt Nam.	Education is highly valued in Vietnam.			B2							vi_VN			vi-wrd-0339	vi word society b2
+trách nhiệm	vi	word	noun					responsibility	Đó là trách nhiệm của tôi.	That’s my responsibility.			B2							vi_VN			vi-wrd-0340	vi word work b2
+quyền	vi	word	noun					right (legal)	Mọi người đều có quyền học tập.	Everyone has the right to education.			B2							vi_VN			vi-wrd-0341	vi word society b2
+sự kiện	vi	word	noun					event	Đây là sự kiện lớn nhất trong năm.	This is the biggest event of the year.			B2							vi_VN			vi-wrd-0342	vi word culture b2
+truyền thông	vi	word	noun					the media	Truyền thông đưa tin rất nhanh.	The media report things very quickly.			B2							vi_VN			vi-wrd-0343	vi word society b2
+công nghệ	vi	word	noun					technology	Công nghệ thay đổi cuộc sống chúng ta.	Technology changes our lives.			B2							vi_VN			vi-wrd-0344	vi word society b2
+tiết kiệm	vi	word	verb					to save (money, energy)	Chúng ta nên tiết kiệm điện.	We should save electricity.			B2							vi_VN			vi-wrd-0345	vi word daily b2
+giảm	vi	word	verb					to reduce, fall	Giá xăng giảm rồi.	Petrol prices have fallen.			B2							vi_VN			vi-wrd-0346	vi word society b2
+tăng	vi	word	verb					to increase, rise	Giá nhà tăng nhanh.	House prices are rising fast.			B2							vi_VN			vi-wrd-0347	vi word society b2
+đánh giá	vi	word	verb					to assess, rate	Khách đánh giá khách sạn rất cao.	Guests rate the hotel very highly.			B2							vi_VN			vi-wrd-0348	vi word work b2
+thảo luận	vi	word	verb					to discuss	Chúng ta sẽ thảo luận vấn đề này sau.	We’ll discuss this later.			B2							vi_VN			vi-wrd-0349	vi word work b2
+khuyến khích	vi	word	verb					to encourage	Bố mẹ khuyến khích tôi học ngoại ngữ.	My parents encourage me to learn languages.			B2							vi_VN			vi-wrd-0350	vi word basic b2
+bền vững	vi	word	adjective					sustainable	Du lịch bền vững là xu hướng mới.	Sustainable tourism is a new trend.			B2							vi_VN			vi-wrd-0351	vi word society b2
+hiệu quả	vi	word	adjective					effective, efficient	Cách học này rất hiệu quả.	This way of studying is very effective.			B2							vi_VN			vi-wrd-0352	vi word school b2
+phức tạp	vi	word	adjective					complicated	Vấn đề này khá phức tạp.	This issue is quite complicated.			B2							vi_VN			vi-wrd-0353	vi word basic b2
+đa dạng	vi	word	adjective					diverse	Ẩm thực Việt Nam rất đa dạng.	Vietnamese cuisine is very diverse.			B2							vi_VN			vi-wrd-0354	vi word culture b2
+nghiêm trọng	vi	word	adjective					serious, grave	Tình hình khá nghiêm trọng.	The situation is fairly serious.			B2							vi_VN			vi-wrd-0355	vi word society b2

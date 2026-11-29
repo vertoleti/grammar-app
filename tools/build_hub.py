@@ -1,4 +1,4 @@
-"""Builds the home pages, index.html (Russian), de/index.html (German) and tr/index.html (Turkish), from one template.
+"""Builds the home pages, index.html (Russian), de/index.html (German), tr/index.html (Turkish) and vi/index.html (Vietnamese), from one template.
 Behaviour lives in shared/hub.js, styles in shared/hub.css. Run: python3 tools/build_hub.py"""
 import json
 
@@ -15,7 +15,7 @@ LANGS = {
   'ru': dict(path='index.html', R='', title='Russian', mark='Р', sub='Grammar, words, reading', color='#c8102e',
              catalog='catalog.js', texts='reading/texts.js',
              cur=('./?ru', 'ru'), other=('de/', 'de'),
-             head='', redirect='<script>try{var gl=JSON.parse(localStorage.getItem(\'gr-lang\')||\'"ru"\');if((gl===\'de\'||gl===\'tr\')&&!/[?&]ru\\b/.test(location.search))location.replace(gl+\'/\'+location.hash)}catch(e){}</script>\n',
+             head='', redirect='<script>try{var gl=JSON.parse(localStorage.getItem(\'gr-lang\')||\'"ru"\');if((gl===\'de\'||gl===\'tr\'||gl===\'vi\')&&!/[?&]ru\\b/.test(location.search))location.replace(gl+\'/\'+location.hash)}catch(e){}</script>\n',
              h=dict(today='Сегодня', grammar='Грамматика', words='Слова', reading='Чтение', progress='Прогресс'),
              cfg=dict(code='ru', levelKey='gr-level', placedKey='gr-placed', vp='voc-', read='gr-', last='gr-last', exams='gr-exams', me='I',
                       mix='Ежедневно', dict='Словарь', profile='profile/', sw='sw.js', examName='ТРКИ',
@@ -36,6 +36,14 @@ LANGS = {
              cfg=dict(code='tr', levelKey='tr-level', placedKey='tr-placed', vp='tr-voc-', read='tr-', last='tr-last', exams='tr-exams', me='I',
                       mix='Günlük', dict='Sözlük', profile='../profile/', sw='../sw.js', examName='TYS',
                       groups=[['basics', 'The basics'], ['nouns', 'Cases, possession, postpositions'], ['verbs', 'Verbs and tenses'], ['adv', 'Linking clauses']])),
+  'vi': dict(path='vi/index.html', R='../', title='Vietnamese', mark='V', sub='Grammar, words, reading', color='#c8102e',
+             catalog='catalog-vi.js', texts='reading/texts.js',
+             cur=('./', 'vi'), other=('../?ru', 'ru'),
+             head="<script>window.GR_LANG='vi'</script>\n", redirect='',
+             h=dict(today='Hôm nay', grammar='Ngữ pháp', words='Từ vựng', reading='Đọc', progress='Tiến bộ'),
+             cfg=dict(code='vi', levelKey='vi-level', placedKey='vi-placed', vp='vi-voc-', read='vi-', last='vi-last', exams='vi-exams', me='I',
+                      mix='Hằng ngày', dict='Từ điển', profile='../profile/', sw='../sw.js', examName='Bậc',
+                      groups=[['mixed', 'Harder: mixed tasks'], ['basics', 'The basics'], ['nouns', 'Nouns, classifiers and people'], ['verbs', 'Verbs and time'], ['syntax', 'Sentences and connectors']])),
 }
 
 
@@ -45,6 +53,7 @@ FLAGS = {
   'de': '<svg viewBox="0 0 30 20"><rect width="30" height="6.67" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#dd0000"/><rect y="13.33" width="30" height="6.67" fill="#ffce00"/></svg>',
   'tr': '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#e30a17"/><circle cx="11.25" cy="10" r="5" fill="#fff"/><circle cx="12.5" cy="10" r="4" fill="#e30a17"/>'
         '<polygon fill="#fff" points="15.10,10.00 16.79,9.41 16.83,7.62 17.91,9.05 19.62,8.53 18.60,10.00 19.62,11.47 17.91,10.95 16.83,12.38 16.79,10.59"/></svg>',
+  'vi': '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#da251d"/><polygon fill="#ff0" points="15,4 16.41,8.06 20.71,8.15 17.28,10.74 18.53,14.85 15,12.4 11.47,14.85 12.72,10.74 9.29,8.15 13.59,8.06"/></svg>',
 }
 
 def page(L):
@@ -53,8 +62,8 @@ def page(L):
     ru_first = code == 'ru'
     to = lambda t: ('./?ru' if t == 'ru' else t + '/') if ru_first else ('../?ru' if t == 'ru' else ('./' if t == code else '../' + t + '/'))
     sw = (f'<label class="langsel"><span class="flag" aria-hidden="true">{FLAGS[code]}</span>'
-          f'<select id="langsel" aria-label="Language" data-ru="{to("ru")}" data-de="{to("de")}" data-tr="{to("tr")}">'
-          + ''.join(f'<option value="{k}"{" selected" if k == code else ""}>{n}</option>' for k, n in (('ru', 'Russian'), ('de', 'German'), ('tr', 'Turkish'))) + '</select></label>')
+          f'<select id="langsel" aria-label="Language" data-ru="{to("ru")}" data-de="{to("de")}" data-tr="{to("tr")}" data-vi="{to("vi")}">'
+          + ''.join(f'<option value="{k}"{" selected" if k == code else ""}>{n}</option>' for k, n in (('ru', 'Russian'), ('de', 'German'), ('tr', 'Turkish'), ('vi', 'Vietnamese'))) + '</select></label>')
     tabs = ''.join(f'<a href="#{k}" data-tab="{k}"><svg viewBox="0 0 24 24" aria-hidden="true">{ICON[k]}</svg>{n}</a>' for k, n in TABS)
     h = L['h']
     return f'''<!DOCTYPE html>

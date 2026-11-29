@@ -1,0 +1,99 @@
+# How to use this guide {#start}
+
+## Reading the guide {#reading}
+
+Each section gives the idea first, then a table, then examples. Vietnamese is in the tables and example lines; English follows a dash. After a wrong answer in an exercise, **Rule** opens the section that explains it. Use the search box to find any word; you can search without tone marks (_banh_ finds _bánh_).
+
+The guide follows northern (Hà Nội) Vietnamese, the standard of most textbooks. Where the south (Sài Gòn) uses a different word, it is given in brackets: _bố (ba)_, _bát (chén)_.
+
+| Term | Meaning |
+| classifier | a word between a number and a noun: _hai **con** mèo_ |
+| marker | a small word before or after a verb that shows time: _đã, đang, sẽ_ |
+| family word | the word for a relative used as “you” or “I”: _anh, chị, em, cô, chú_ |
+
+# Sounds, tones and spelling {#sounds}
+
+## The alphabet {#alphabet}
+
+Vietnamese is written in Latin letters with extra marks. Words are made of syllables written separately: _Việt Nam_, _bệnh viện_ (hospital). Most letters are close to English; these are the ones to learn.
+
+| Letter | Sound (northern) | Example |
+| đ | d as in English “day” | _đi_ (go), _đẹp_ |
+| d, gi, r | z (in the south: y) | _da_ (skin), _gì_ (what), _ra_ (out) |
+| x | s | _xe_ (vehicle) |
+| s | s (sh in the south) | _sách_ (book) |
+| ch, tr | ch (tr is retroflex in the south) | _chợ_ (market), _trà_ (tea) |
+| nh | ny, as in Spanish ñ | _nhà_ (house) |
+| ng, ngh | ng as in “sing”, also at the start | _ngủ_ (sleep), _nghe_ |
+| kh | like German ch in “Bach” | _không_ (no) |
+| ph | f | _phở_ |
+| th | t with a puff of air | _thích_ (like) |
+| t | unaspirated t, like in “stop” | _tôi_ (I) |
+
+## Vowels {#vowels}
+
+Marks on vowels change the vowel itself; they are not tones.
+
+| Letter | Sound | Example |
+| a | long a, as in “father” | _ba_ (three) |
+| ă | short a | _ăn_ (eat) |
+| â | short, like the u in “but” | _ấm_ (warm) |
+| e | open e, as in “bed” | _em_ |
+| ê | closed e, as in “they” without the y | _tên_ (name) |
+| o | open o, as in “law” | _to_ (big) |
+| ô | closed o, as in “go” without the w | _tôi_ |
+| ơ | like the u in “fur” | _cơm_ (rice) |
+| u | oo | _bún_ |
+| ư | like u with spread lips, no rounding | _người_ (person) |
+| i, y | ee | _đi_, _mỹ_ |
+
+## The six tones {#tones}
+
+@for vi-thanh
+
+Every syllable has a tone, and the tone changes the meaning completely. The tone mark sits above or below the main vowel.
+
+| Tone | Mark | How it sounds | Example |
+| ngang | none | level, in the middle of your voice | _ma_ (ghost) |
+| huyền | à | low, falling gently | _mà_ (but) |
+| sắc | á | high, rising | _má_ (mother, cheek) |
+| hỏi | ả | dips, then rises | _mả_ (grave) |
+| ngã | ã | rises, with a break or creak in the middle | _mã_ (horse, code) |
+| nặng | ạ | low, short, cut off | _mạ_ (rice seedling) |
+
+> Tôi muốn mua bánh mì. — I want to buy a bánh mì.
+> Bà bán bánh. — The old lady sells cakes.
+
+In the south, hỏi and ngã sound the same, and nặng is less abrupt; the spelling keeps all six. Learn every word with its tone from the start: _bàn_ (table), _bán_ (sell) and _bạn_ (friend) are three different words.
+
+## Where the tone mark goes {#tone-marks}
+
+@for vi-thanh
+
+The mark goes on the main vowel of the syllable.
+
+| Rule | Examples |
+| a vowel with a hat or horn (â, ê, ô, ơ, ư, ă) takes it | _tiếng, người, nước, buồn_ |
+| otherwise, with a final consonant: the last vowel | _toán, hoàng, tuyết_ |
+| otherwise, an open syllable with two vowels: the first | _mùa, hòa, túi, mái_ |
+| three vowels without a final consonant: the middle one | _khuỷu, ngoài_ |
+
+The newer school spelling puts the mark on the second vowel in _oa, oe, uy_ (_hoà, thuý_). Both are correct; this app uses the older style, which is still the most common.
+
+# Saying hello {#greetings}
+
+## Greetings and politeness {#hello}
+
+Vietnamese has no single “hello”: you say chào with the family word for the person (see [Saying “you”](#address)). Young people greeting older people add ạ at the end and often start with a word for themselves.
+
+| Situation | Greeting |
+| a man your age or a bit older | _Chào anh!_ |
+| an older woman | _Chào chị!_ / _Em chào chị ạ!_ |
+| an elderly man | _Cháu chào ông ạ!_ |
+| a teacher | _Em chào cô / thầy ạ!_ |
+| a group | _Chào các bạn!_ |
+| formal, in writing | _Xin chào_ |
+
+> Dạ, vâng ạ. — Yes (very polite).
+> Cảm ơn anh. — Thank you. (to a man a bit older)
+> Không có gì. — You’re welcome.

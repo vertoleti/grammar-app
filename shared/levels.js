@@ -11,3 +11,6 @@ window.CEFR = [
 window.CEFR.forEach((l, i) => { l.tr = ['Başlangıç', 'Temel', 'Orta', 'Orta üstü', 'İleri', 'Üst düzey'][i]; l.testTr = 'TYS ' + l.code; });
 if (window.GR_LANG === 'de') window.CEFR.forEach(l => { l.ru = l.de; l.test = l.testDe; });
 if (window.GR_LANG === 'tr') window.CEFR.forEach(l => { l.ru = l.tr; l.test = l.testTr; });
+// Vietnamese: the six levels of the Vietnamese proficiency framework for foreigners (Bậc 1–6) line up with A1–C2.
+window.CEFR.forEach((l, i) => { l.vi = ['Sơ cấp', 'Sơ cấp', 'Trung cấp', 'Trung cấp', 'Cao cấp', 'Cao cấp'][i]; l.testVi = 'Bậc ' + (i + 1); });
+if (window.GR_LANG === 'vi') window.CEFR.forEach(l => { l.ru = l.vi; l.test = l.testVi; });

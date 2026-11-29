@@ -1,0 +1,67 @@
+# Sentences {#sentences}
+
+## Word order {#word-order}
+
+@for vi-sent
+
+Vietnamese word order is subject – verb – object, like English, and it is fixed: words don’t change, so their place carries the meaning.
+
+| Rule | Example |
+| time words usually come first | _Hôm qua tôi đi chợ._ |
+| describing words come after the noun | _nhà mới, áo đỏ, cà phê đen_ |
+| the owner comes after the thing | _nhà (của) tôi, bạn của chị Lan_ |
+| this / that come last in the noun group | _quyển sách mới này_ |
+| question words stay in place | _Bạn đi đâu?_ (Tôi đi chợ.) |
+| markers go straight before the verb | _Tôi sẽ không đi._ |
+
+## Connectors {#connectors}
+
+@for vi-noi:conn
+
+Vietnamese often marks both halves of a sentence, where English marks only one.
+
+| First half | Second half | Meaning | Example |
+| vì, bởi vì, tại vì | nên, cho nên | because … so | _Vì trời mưa nên chúng tôi ở nhà._ |
+| nếu | thì | if … (then) | _Nếu có thời gian thì tôi sẽ đến._ |
+| tuy, mặc dù | nhưng (… vẫn) | although | _Tuy mệt nhưng anh ấy vẫn làm việc._ |
+| khi, lúc | (thì) | when | _Khi tôi đến, anh ấy đã đi rồi._ |
+| càng … | càng … | the more … the more | _Càng học càng thích._ |
+| | để + verb | in order to | _Tôi học để đi làm ở Việt Nam._ |
+| | mà | but, yet (surprising) | _Giàu mà không hạnh phúc._ |
+
+## bị and được {#passive}
+
+@for vi-noi:bi
+
+Vietnamese has no passive verb form. Instead, bị or được goes before the verb (and the doer can come in between).
+
+| Word | Feeling | Examples |
+| bị | something bad happens to the subject | _bị ốm, bị mất ví, bị phạt, bị mẹ mắng_ |
+| được | something good or neutral | _được thưởng, được mời, được nghỉ, được cô giáo khen_ |
+
+> Ngôi nhà này được xây năm 1920. — This house was built in 1920. (neutral: được)
+
+## Sentence-end particles {#particles}
+
+@for vi-noi:part
+
+Short words at the end of a sentence add feeling. They make speech sound natural and polite.
+
+| Particle | Feeling | Example |
+| nhé | friendly; a suggestion or reminder | _Mai gặp lại nhé!_ |
+| nhỉ | inviting agreement | _Hôm nay trời đẹp nhỉ?_ |
+| ạ | respect, to someone older | _Cháu cảm ơn bà ạ._ |
+| đi | urging: go on! | _Ăn đi!_ |
+| à | surprise, checking | _Anh là người Úc à?_ |
+| chứ | surely; of course | _Bạn sẽ đến chứ?_ |
+| thôi | just; let’s (finishing) | _Đi thôi! Một chút thôi._ |
+| đấy, đâu | emphasis: there!, not at all | _Đẹp đấy! Không có đâu._ |
+
+## Politeness {#politeness}
+
+Polite Vietnamese comes from three things together: the right family word, dạ or vâng for “yes”, and ạ at the end.
+
+| Plain | Polite |
+| Ừ, cảm ơn. | Dạ, cháu cảm ơn bác ạ. |
+| Cho tôi cái này. | Chị cho em cái này ạ. |
+| Anh tên gì? | Anh tên là gì ạ? |

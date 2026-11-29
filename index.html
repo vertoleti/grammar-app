@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>try{var gl=JSON.parse(localStorage.getItem('gr-lang')||'"ru"');if((gl==='de'||gl==='tr')&&!/[?&]ru\b/.test(location.search))location.replace(gl+'/'+location.hash)}catch(e){}</script>
+<script>try{var gl=JSON.parse(localStorage.getItem('gr-lang')||'"ru"');if((gl==='de'||gl==='tr'||gl==='vi')&&!/[?&]ru\b/.test(location.search))location.replace(gl+'/'+location.hash)}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kasus · Russian</title>
 <meta name="description" content="Russian grammar, vocabulary and reading practice with a coach that tracks your level.">
@@ -28,7 +28,7 @@
 <body>
 <header class="hh"><div class="hw">
   <h1 class="vh">Russian practice</h1>
-  <label class="langsel"><span class="flag" aria-hidden="true"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect y="6.67" width="30" height="6.67" fill="#0039a6"/><rect y="13.33" width="30" height="6.67" fill="#d52b1e"/></svg></span><select id="langsel" aria-label="Language" data-ru="./?ru" data-de="de/" data-tr="tr/"><option value="ru" selected>Russian</option><option value="de">German</option><option value="tr">Turkish</option></select></label>
+  <label class="langsel"><span class="flag" aria-hidden="true"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect y="6.67" width="30" height="6.67" fill="#0039a6"/><rect y="13.33" width="30" height="6.67" fill="#d52b1e"/></svg></span><select id="langsel" aria-label="Language" data-ru="./?ru" data-de="de/" data-tr="tr/" data-vi="vi/"><option value="ru" selected>Russian</option><option value="de">German</option><option value="tr">Turkish</option><option value="vi">Vietnamese</option></select></label>
   <button id="sbtn" class="iconbtn" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
   <a id="me" href="profile/" aria-label="Profile and daily goal"></a>
 </div></header>

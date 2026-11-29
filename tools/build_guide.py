@@ -21,6 +21,8 @@ LANGS = {
              back='← All exercises', search='Search the guide', toc='Contents'),
   'tr': dict(src='guide/tr', out='tr/grammar/index.html', root='../../', home='../', lang='tr', title='Turkish grammar', en='Turkish grammar reference',
              back='← All exercises', search='Search the guide', toc='Contents'),
+  'vi': dict(src='guide/vi', out='vi/grammar/index.html', root='../../', home='../', lang='vi', title='Vietnamese grammar', en='Vietnamese grammar reference',
+             back='← All exercises', search='Search the guide', toc='Contents'),
 }
 
 # Rule-level links: after a wrong answer, “Grammar guide” opens the section for that exact rule (line#rule).

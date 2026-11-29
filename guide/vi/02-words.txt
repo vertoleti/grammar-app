@@ -1,0 +1,122 @@
+# Nouns, classifiers and people {#nouns}
+
+## Nouns don’t change {#no-endings}
+
+@for vi-luong:pl
+
+Vietnamese words never change their form. There are no plural endings, no cases, no gender and no articles. _Sách_ is “book”, “books”, “the book” and “a book”; the context tells you which.
+
+> Tôi có sách. — I have books / a book.
+> Sách ở trên bàn. — The book is on the table.
+
+Word order does the work instead: the thing comes first, then what describes it.
+
+| Order | Example | Meaning |
+| noun + adjective | _nhà mới_ | a new house |
+| noun + owner | _nhà (của) tôi_ | my house |
+| noun + adjective + này | _nhà mới này_ | this new house |
+| number + classifier + noun | _hai cái nhà_ | two houses |
+
+## Classifiers {#classifiers}
+
+@for vi-loai
+
+To count a noun or point to one particular thing, put a classifier between the number and the noun. The classifier shows what kind of thing it is.
+
+> Tôi có hai con mèo. — I have two cats.
+> Cho tôi một quyển sách. — Give me a book.
+
+| Classifier | For | Examples |
+| cái | most objects | _cái bàn, cái cốc, cái ô_ |
+| con | animals; also rivers, roads, knives | _con mèo, con chó, con sông, con đường_ |
+| chiếc | vehicles; one of a pair | _chiếc xe máy, chiếc ô tô, chiếc giày_ |
+| quyển (cuốn) | books | _quyển sách, quyển vở_ |
+| tờ | sheets of paper | _tờ báo, tờ giấy_ |
+| người | people | _ba người khách_ |
+| quả (trái) | fruit, round things | _quả cam, quả bóng_ |
+| cây | long thin things | _cây bút, cây nến_ |
+| bức | pictures, letters, walls | _bức tranh, bức thư_ |
+| căn, ngôi | houses; temples, stars | _căn hộ, ngôi nhà, ngôi chùa_ |
+| đôi | pairs | _đôi giày, đôi đũa_ |
+| bài | songs, lessons, texts | _bài hát, bài học_ |
+| bộ | sets, films, outfits | _bộ phim, bộ quần áo_ |
+| tấm | flat pieces | _tấm ảnh, tấm vé_ |
+
+For many objects both cái and chiếc are fine. Without a number, the classifier often drops: _Tôi thích mèo_ (I like cats).
+
+## Saying “you” and “I” {#address}
+
+@for vi-xung, vi-xung:you, vi-xung:self
+
+Vietnamese has no neutral word for “you”. You choose a family word that fits the other person’s age and sex compared with yours, and you call yourself by the matching word. This is the single most important habit to learn.
+
+| The other person is … | You say “you” | You say “I” |
+| a man a bit older, or your age | anh | em (or tôi) |
+| a woman a bit older, or your age | chị | em (or tôi) |
+| younger than you | em | anh / chị |
+| your parents’ age, younger than them | cô (f), chú (m) | cháu |
+| older than your parents | bác | cháu |
+| your grandparents’ age | ông, bà | cháu |
+| your parents | bố (ba), mẹ (má) | con |
+| your teacher | thầy (m), cô (f) | em |
+| a friend your age | bạn (cậu) | mình (tớ) |
+| a stranger, formally, at work | anh, chị, ông, bà | tôi |
+
+> Em ơi, cho anh cốc nước. — Excuse me (to a younger waiter), a glass of water for me.
+> Cháu chào bà ạ! Bà có khỏe không ạ? — Hello, Grandma! Are you well?
+
+Keep the same pair through the conversation. If you don’t know someone’s age, anh or chị (and tôi for yourself) is safe.
+
+## We, they, he and she {#pronouns}
+
+@for vi-xung:we, vi-xung:he
+
+| Word | Meaning |
+| chúng ta | we, including you |
+| chúng tôi | we, not including you |
+| chúng em | we (to someone older, a teacher) |
+| các bạn, các em, các anh chị | you all |
+| họ | they |
+| anh ấy, chị ấy, cô ấy, ông ấy … | he, she: the family word + ấy |
+| nó | it; a small child (rude for an adult) |
+
+> Chúng ta đi thôi! — Let’s go (you and me).
+> Chúng tôi là sinh viên. — We are students (not you).
+
+## Plural and quantity words {#plural}
+
+@for vi-luong:pl, vi-luong:each, vi-luong:qty
+
+| Word | Meaning | Example |
+| các | all of a known group | _các bạn, các nước Đông Nam Á_ |
+| những | some, a number of | _những người bạn, những món tôi thích_ |
+| mỗi | each | _mỗi người, mỗi sáng_ |
+| mọi | every, all | _mọi người, mọi thứ_ |
+| cả | the whole | _cả ngày, cả gia đình_ |
+| tất cả | all | _tất cả các sinh viên_ |
+| vài, mấy | a few | _vài ngày_ |
+| nhiều / ít | many / few | _nhiều xe máy, ít tiền_ |
+| một chút | a little, a moment | _chờ một chút_ |
+
+## This and that {#demonstratives}
+
+@for vi-luong:dem
+
+Demonstratives come after the noun (and after any adjective).
+
+| Word | Meaning | Example |
+| này | this | _quyển sách này, năm nay_ |
+| kia | that, over there | _ngôi nhà kia_ |
+| đó, ấy | that (known, not here); then | _cái quán đó, lúc đó_ |
+| đây / đấy | this, here / that, there (on their own) | _Đây là bạn tôi. Ở đây._ |
+
+## Numbers {#numbers}
+
+| | | | |
+| 1 một | 2 hai | 3 ba | 4 bốn |
+| 5 năm | 6 sáu | 7 bảy | 8 tám |
+| 9 chín | 10 mười | 11 mười một | 15 mười lăm |
+| 20 hai mươi | 21 hai mươi mốt | 24 hai mươi tư | 25 hai mươi lăm |
+| 100 một trăm | 1,000 một nghìn (ngàn) | 1,000,000 một triệu | 105 một trăm linh (lẻ) năm |
+
+After ten, năm (five) becomes _lăm_; after twenty, một becomes _mốt_ and bốn often _tư_. Prices are said in thousands: _năm mươi nghìn_ (50,000 dong). Ordinals use thứ: _thứ hai_ (second; also Monday).

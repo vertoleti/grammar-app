@@ -1,0 +1,137 @@
+# Verbs and time {#verbs}
+
+## Verbs never change {#no-conjugation}
+
+@for vi-thoi
+
+A Vietnamese verb has one form for every person and every time: _ăn_ is eat, eats, ate, eating. Time is shown by time words (_hôm qua, bây giờ, ngày mai_) or by small markers before the verb. When a time word makes it clear, the marker is often left out.
+
+> Hôm qua tôi ăn phở. — Yesterday I ate phở.
+> Ngày mai tôi sẽ ăn phở. — Tomorrow I’ll eat phở.
+
+There is no “to be” before adjectives: _Tôi mệt_ (I am tired), _Phòng này đẹp_ (This room is beautiful). Before a noun, use là: _Tôi là sinh viên_.
+
+## Time markers {#markers}
+
+@for vi-thoi:basic, vi-thoi:near, vi-thoi:still
+
+| Marker | Position | Meaning | Example |
+| đã | before | past, done | _Tôi đã ăn._ |
+| đang | before | in progress | _Tôi đang ăn._ |
+| sẽ | before | future | _Tôi sẽ ăn._ |
+| vừa, mới | before | just | _Tôi vừa ăn xong._ |
+| sắp | before | about to | _Phim sắp bắt đầu rồi._ |
+| chưa | before | not yet | _Tôi chưa ăn._ |
+| từng | before | ever, once | _Tôi đã từng đến Huế._ |
+| vẫn, còn | before | still | _Trời vẫn mưa._ |
+| rồi | after | already | _Tôi ăn rồi._ |
+| nữa | after | more; any more | _ăn thêm nữa; không ăn nữa_ |
+
+> Lúc anh gọi, tôi đang tắm. — When you called, I was having a shower. (đang also works in the past)
+
+# Questions and “not” {#questions}
+
+## Yes/no questions {#yes-no}
+
+@for vi-hoi:yn
+
+| Pattern | Use | Answer |
+| (có) + verb / adjective + không? | now, in general | có / không, or repeat the verb |
+| (đã) + verb + chưa? | has it happened yet? | rồi (yes) / chưa (not yet) |
+| statement + phải không? | checking a guess | phải, vâng / không phải |
+| statement + à? | surprise: oh, really? | |
+
+> Anh có khỏe không? — Khỏe, cảm ơn. — Are you well? — Yes, thanks.
+> Em ăn cơm chưa? — Rồi. — Have you eaten yet? — Yes.
+
+“Yes” in polite speech is _vâng_ (north) or _dạ_; _ừ_ is casual.
+
+## Three kinds of “not” {#negation}
+
+@for vi-hoi:neg
+
+| Word | Use | Example |
+| không | before a verb or adjective | _Tôi không biết. Không lạnh._ |
+| chưa | not yet | _Tôi chưa ăn._ |
+| không phải | before là or a noun | _Đây không phải là trà._ |
+| đừng | don’t! (commands) | _Đừng lo!_ |
+
+_Chưa … bao giờ_ means “never (so far)”: _Tôi chưa đến Huế bao giờ._ _Không … nữa_ means “not any more”.
+
+## Question words {#question-words}
+
+@for vi-hoi:qw
+
+Question words stay where the answer would go; the word order doesn’t change.
+
+| Word | Meaning | Example |
+| gì | what | _Bạn tên là gì?_ |
+| ai | who | _Ai gọi điện? Anh ấy là ai?_ |
+| đâu | where | _Bạn ở đâu? Đi đâu?_ |
+| nào | which | _Bạn thích màu nào?_ |
+| mấy | how many (small number) | _Mấy giờ? Con mấy tuổi?_ |
+| bao nhiêu | how many, how much | _Bao nhiêu tiền?_ |
+| bao giờ, khi nào | when | _Bao giờ anh đi?_ (future) / _Anh đến bao giờ?_ (past) |
+| sao, tại sao | why | _Sao em buồn?_ |
+| thế nào, như thế nào | how | _Phim thế nào?_ |
+
+# Must, can, direction, result {#modals}
+
+## Must, should, can {#modal-verbs}
+
+@for vi-dong:modal
+
+| Word | Meaning | Example |
+| phải | must, have to | _Tôi phải đi làm._ |
+| không phải | don’t have to | _Bạn không phải trả tiền._ |
+| nên / không nên | should / shouldn’t | _Bạn nên nghỉ ngơi._ |
+| cần | need | _Tôi cần thêm thời gian._ |
+| muốn | want | _Tôi muốn đi Sa Pa._ |
+| có thể | can, may, possibly | _Anh có thể giúp tôi không? Chiều nay có thể mưa._ |
+| được + verb | be allowed | _Ở đây không được hút thuốc._ |
+| verb + được | be able to | _Tôi nói được tiếng Việt._ |
+
+## Direction words {#direction}
+
+@for vi-dong:dir
+
+After a verb of movement, a direction word says where: _đi vào_ (go in), _chạy ra_ (run out), _đứng lên_ (stand up), _ngồi xuống_ (sit down), _đi về_ (go home), _quay lại_ (come back), _sang_ (across, abroad).
+
+Travelling inside Vietnam: north (towards Hà Nội) is **ra**, south (towards Sài Gòn) is **vào**: _ra Hà Nội, vào Sài Gòn_. Going home or back to your home town is **về**.
+
+## Result words {#result}
+
+@for vi-dong:res
+
+| Word | Meaning | Example |
+| xong | finished | _Tôi làm xong rồi._ |
+| thấy | saw, heard, found | _nhìn thấy, nghe thấy, tìm thấy_ |
+| hết | all gone | _ăn hết, tiêu hết tiền_ |
+| được | managed (không … được: couldn’t) | _Tôi không ngủ được._ |
+| mất | lost, gone | _đánh mất, quên mất_ |
+| ra | figured out | _hiểu ra, nhận ra_ |
+
+# Describing and comparing {#adjectives}
+
+## Comparison {#comparison}
+
+@for vi-sosanh:comp
+
+| Word | Meaning | Example |
+| hơn | more … than | _Hà Nội lạnh hơn Sài Gòn._ |
+| bằng | as … as | _Anh ấy cao bằng tôi._ |
+| như | like, as … as | _đẹp như tranh_ |
+| nhất | the most | _món ngon nhất, cao nhất lớp_ |
+| kém | less, worse than | _Tôi nấu ăn kém mẹ._ |
+
+## Very, too, a bit {#degree}
+
+@for vi-sosanh:deg
+
+| Word | Position | Meaning |
+| rất | before the adjective | very: _rất ngon_ |
+| lắm | after | very (spoken); with không: not very |
+| quá | after: an exclamation; before: too | _ngon quá!_ / _quá đắt_ |
+| hơi | before | a bit: _hơi mệt_ |
+| khá | before | quite: _khá hay_ |
+| cực kỳ | before | extremely |

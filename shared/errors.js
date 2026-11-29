@@ -48,5 +48,24 @@ window.GR_ERRORS = {
     agree: { name: 'Subject and verb', tip: 'The verb agrees with the subject, which is not always first: find the nominative.' },
     form: { name: 'Wrong form', tip: 'The rule was right, but the form wasn’t. Look at the full table after a mistake.' },
     spot: { name: 'Didn’t spot the mistake', tip: 'Read the sentence part by part: verb position, case after each preposition, adjective endings.' }
+  },
+  vi: {
+    classifier: { name: 'Classifier', tip: 'Learn each noun with its classifier: con (animals), cái (things), chiếc (vehicles), quyển (books), tờ (sheets), quả (fruit), người (people).' },
+    time: { name: 'Time marker', tip: 'đã (past), đang (now), sẽ (future), vừa (just), sắp (about to), rồi (already), chưa (not yet). Look for the time word in the sentence.' },
+    neg: { name: '“Not”', tip: 'không before a verb or adjective, chưa for “not yet”, không phải before là or a noun.' },
+    question: { name: 'Question word', tip: 'gì (what), ai (who), đâu (where), nào (which), mấy (how many, small), bao nhiêu (how many, much), bao giờ (when).' },
+    address: { name: 'Address (anh, em, cô …)', tip: 'Pick the family word by age and sex compared with you, and keep the pair: anh–em, cô–cháu, ông–cháu, bố–con.' },
+    compare: { name: 'Comparison', tip: 'hơn (more … than), bằng / như (as … as), nhất (the most), kém (less than). They go after the adjective.' },
+    degree: { name: 'Very, too, a bit', tip: 'rất before the adjective, lắm after; quá after is an exclamation; hơi is “a bit”.' },
+    passive: { name: 'bị or được', tip: 'bị for something bad that happens to you, được for something good or neutral.' },
+    conn: { name: 'Connector pair', tip: 'vì … nên, nếu … thì, tuy / mặc dù … nhưng: the second half has its own word.' },
+    dir: { name: 'Direction word', tip: 'ra (out, north), vào (in, south), lên (up), xuống (down), về (back home), sang (across, abroad), lại (back).' },
+    result: { name: 'Result word', tip: 'xong (finished), thấy (saw, found), hết (all gone), được (managed), mất (lost).' },
+    modal: { name: 'Must, should, can', tip: 'phải (must), nên (should), có thể (can, may), được (allowed / able), cần (need), muốn (want).' },
+    plural: { name: 'Plural or quantity word', tip: 'các (all of a group), những (some), mỗi (each), mọi (every), cả (the whole), vài (a few).' },
+    order: { name: 'Word order', tip: 'Adjectives and owners come after the noun (nhà mới của tôi); time words often go first; question words stay where the answer goes.' },
+    particle: { name: 'Sentence-end particle', tip: 'nhé (friendly), nhỉ (isn’t it?), ạ (polite), đi (go on), à (surprise), chứ (surely).' },
+    form: { name: 'Wrong word', tip: 'The rule was right, but the word wasn’t.' },
+    spot: { name: 'Didn’t spot the mistake', tip: 'Check the classifier, the time marker and the “not” word first.' }
   }
 };

@@ -1,6 +1,6 @@
 # Kasus
 
-Grammar and vocabulary practice for Russian, German and Turkish in the browser (all three are languages with cases, hence the name). Russian grammar and vocabulary practice in the browser, sorted by CEFR level (A1–C2). Each grammar question has two steps: pick the rule (which verb, which case, which form type), then the right form. Every answer gets a short verdict and a box with the full explanation: the rule, the signal words in the sentence, why the other options don't fit, and the full table of forms.
+Grammar and vocabulary practice for Russian, German, Turkish and Vietnamese in the browser (named after the grammatical case, which three of the four have). Russian grammar and vocabulary practice in the browser, sorted by CEFR level (A1–C2). Each grammar question has two steps: pick the rule (which verb, which case, which form type), then the right form. Every answer gets a short verdict and a box with the full explanation: the rule, the signal words in the sentence, why the other options don't fit, and the full table of forms.
 
 Live site: https://vertoleti.github.io/grammar-app/
 
@@ -68,6 +68,15 @@ Both lines record progress per exercise type with the coach, and wrong answers c
 ### Daily mix and placement test
 
 `mix/` is one short daily session across every grammar line: mistakes that are due again come first, then one recommended question per line, lines with the most left to learn first. `placement/` asks four questions at each level from A1 to B2; passing a level takes 3 of 4. Accepting the result sets your level one above the highest level passed and marks the topics up to it as known. Both are built from all the lines' `data.js` files by `shared/multi.js`, and `tools/build_pages.py` generates their pages.
+
+## Vietnamese (v43)
+
+`vi/` mirrors the Turkish side. Northern (Hà Nội) standard, with southern words noted.
+
+- **Grammar lines** (hand-written `vi/<line>/data.js`, pages by `tools/build_vi.py`): Thanh điệu (tones: pick the spelling with the right tone mark, 210 sentences generated from the deck examples by `tools/build_vi_deck.py`), Câu hỏi & phủ định, Loại từ (classifiers), Xưng hô (anh / chị / em …), Số lượng & chỉ định, Thời & thể (đã, đang, sẽ …), Động từ (modals, direction, result), So sánh & mức độ, Nối câu (connectors, bị / được, particles).
+- **Harder tasks** (`vi/challenge/`), sentences (`vi/cau/`: translate, word order, dictation, find the mistake), daily mix, placement test, mock exam, analysis, weekly review.
+- **Words**: 355-word deck from `tools/vi_deck.txt` (with classifiers), flashcards, dictionary, words in context (`build_cloze.py`), 8 graded texts, 6 phrasebook situations, 5 writing tasks, and a 4-chapter grammar guide in `guide/vi/` (sounds and tones, nouns and address, verbs and time, sentences).
+- Vietnamese keeps its tone marks everywhere: the shared lookup, flashcards and search no longer strip the combining acute for this language (for Russian it is a stress mark, for Vietnamese the sắc tone). Tapping one syllable of a word like _bệnh viện_ finds the whole word.
 
 ## Harder tasks, analysis and level-following flashcards (v42)
 

@@ -40,11 +40,11 @@ window.GRASR = (function () {
 })();
 
 window.GRSpeech = (function () {
-  const LANG = { ru: 'ru-RU', de: 'de-DE', tr: 'tr-TR' };
+  const LANG = { ru: 'ru-RU', de: 'de-DE', tr: 'tr-TR', vi: 'vi-VN' };
   const TTS = 'speechSynthesis' in window;
   const REC = window.SpeechRecognition || window.webkitSpeechRecognition || null;
   let voices = {};
-  const pick = () => { if (!TTS) return; const all = speechSynthesis.getVoices(); ['ru', 'de', 'tr'].forEach(l => { const v = all.filter(x => x.lang && x.lang.toLowerCase().startsWith(l)); voices[l] = v.find(x => /google|milena|yuri|katya|anna|helena|markus|petra/i.test(x.name)) || v[0] || null; }); };
+  const pick = () => { if (!TTS) return; const all = speechSynthesis.getVoices(); ['ru', 'de', 'tr', 'vi'].forEach(l => { const v = all.filter(x => x.lang && x.lang.toLowerCase().startsWith(l)); voices[l] = v.find(x => /google|milena|yuri|katya|anna|helena|markus|petra/i.test(x.name)) || v[0] || null; }); };
   if (TTS) { pick(); speechSynthesis.onvoiceschanged = pick; }
   function say(text, lang, slow, onend) {
     if (!TTS) return false;

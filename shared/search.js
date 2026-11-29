@@ -4,7 +4,7 @@
   const H = window.HUB, L = H.code, R = H.code !== 'ru' ? '../' : '';
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const fold = s => String(s || '').replace(/<[^>]+>/g, '').replace(/İ/g, 'i').toLowerCase().replace(/ı/g, 'i').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ё/g, 'е').replace(/ß/g, 'ss');
+  const fold = s => String(s || '').replace(/<[^>]+>/g, '').replace(/İ/g, 'i').toLowerCase().replace(/ı/g, 'i').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ё/g, 'е').replace(/ß/g, 'ss').replace(/đ/g, 'd');
   const loadJS = src => new Promise(res => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = res; document.head.appendChild(s); });
   const DECKS = L === 'ru' ? ['vocabulary/decks/ru-core.tsv', 'vocabulary/decks/ru-levels.tsv'] : [`vocabulary/decks/${L}-core.tsv`];
   let data = null, loading = null;
@@ -27,7 +27,7 @@
       });
       data = {
         rules: (window.SEARCH_GUIDE || []).map(g => ({ t: g.t, s: g.c ? `${g.c} · ${g.s}` : g.s, h: `grammar/#${g.id}`, k: fold(`${g.t} ${g.t} ${g.c} ${g.x}`), kt: fold(g.t) })),
-        words: words.map(w => ({ t: w.t, s: `${w.m}${w.lv ? ' · ' + w.lv : ''}`, h: `dictionary/#${encodeURIComponent(w.t.replace(/́/g, ''))}`, k: fold(`${w.t} ${w.m}`), kt: fold(w.t), lang: L })),
+        words: words.map(w => ({ t: w.t, s: `${w.m}${w.lv ? ' · ' + w.lv : ''}`, h: `dictionary/#${encodeURIComponent(w.t.normalize('NFC'))}`, k: fold(`${w.t} ${w.m}`), kt: fold(w.t), lang: L })),
         texts: (window.TEXTS || []).map(t => ({ t: t.title, s: `${t.series ? t.series + ' · ' : ''}${t.lv} · ${t.en}`, h: `reading/#t=${t.id}`, k: fold(`${t.title} ${t.en} ${(t.p || []).map(p => Array.isArray(p) ? p.join(' ') : p).join(' ')}`), kt: fold(t.title + ' ' + t.en), lang: L })),
         phrases: (window.PHRASES || []).flatMap(s => [{ t: s.title, s: `${s.lv} · ${s.en}`, h: `phrases/#s=${s.id}`, k: fold(`${s.title} ${s.en}`), kt: fold(s.title + ' ' + s.en), lang: L }].concat(s.phrases.map(p => ({ t: p[0], s: `${p[1]} · ${s.en}`, h: `phrases/#s=${s.id}`, k: fold(p.join(' ')), lang: L })))),
         writing: (window.WRITING || []).map(w => ({ t: w.title, s: `${w.lv} · ${w.en}`, h: `writing/#w=${w.id}`, k: fold(`${w.title} ${w.en} ${w.task}`), kt: fold(w.title + ' ' + w.en), lang: L })),

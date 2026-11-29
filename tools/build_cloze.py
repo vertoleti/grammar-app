@@ -76,7 +76,42 @@ def build(lang, decks, forms_path, text_paths, out_path):
     print(lang, 'gap sentences:', len(items), '| from texts:', sum(1 for x in items if x['src'] == 'text'), '| words covered:', len({x['id'] for x in items}))
 
 
+def build_vi(decks, text_paths, out_path):
+    """Vietnamese: words are one or more syllables written apart, and never inflect, so a word is found as a run of whole syllables."""
+    import unicodedata
+    N = lambda x: unicodedata.normalize('NFC', x)
+    cards = [c for d in decks for c in rows(d) if c.get('id')]
+    pat = {c['id']: re.compile(r'(?<![\w])(' + re.escape(N(c['term'])) + r')(?![\w])', re.I) for c in cards}
+    items, seen, per = [], set(), {}
+
+    def add(c, sent, m, en, src):
+        key = (c['id'], sent)
+        if key in seen or per.get(c['id'], 0) >= 4: return
+        seen.add(key); per[c['id']] = per.get(c['id'], 0) + 1
+        items.append({'id': c['id'], 's': sent[:m.start(1)] + '___' + sent[m.end(1):], 'a': m.group(1), 'en': en, 'src': src, 'cat': c['category'], 'lv': c['cefr'].upper()})
+
+    for c in cards:
+        ex = N(re.sub(r'<[^>]+>', '', c['example_target'] or '').strip())
+        m = pat[c['id']].search(ex)
+        if m: add(c, ex, m, re.sub(r'<[^>]+>', '', c['example_en'] or '').strip(), 'deck')
+    # longer words first, so bệnh viện wins over viện
+    # from the texts only words of two or more syllables: a single syllable may be part of a word the deck doesn’t have (lạnh in tủ lạnh)
+    order = sorted([c for c in cards if c['category'] in ('noun', 'verb', 'adjective') and ' ' in c['term']], key=lambda c: -len(c['term']))
+    for tp in text_paths:
+        for t in texts(tp):
+            for para in t['p']:
+                for sent in split_sents(N(para[0] if isinstance(para, list) else para)):
+                    if len(sent) > 160: continue
+                    for c in order:
+                        m = pat[c['id']].search(sent)
+                        if m:
+                            add(c, sent, m, '', 'text')
+    json.dump(items, open(out_path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print('vi gap sentences:', len(items), '| from texts:', sum(1 for x in items if x['src'] == 'text'), '| words covered:', len({x['id'] for x in items}))
+
+
 if __name__ == '__main__':
     build('ru', ['vocabulary/decks/ru-core.tsv', 'vocabulary/decks/ru-levels.tsv'], 'vocabulary/decks/ru-forms.json', ['reading/texts.js', 'reading/series.js'], 'vocabulary/decks/ru-cloze.json')
     build('de', ['de/vocabulary/decks/de-core.tsv'], 'de/vocabulary/decks/de-forms.json', ['de/reading/texts.js', 'de/reading/series.js'], 'de/vocabulary/decks/de-cloze.json')
     build('tr', ['tr/vocabulary/decks/tr-core.tsv'], 'tr/vocabulary/decks/tr-forms.json', ['tr/reading/texts.js', 'tr/reading/series.js'], 'tr/vocabulary/decks/tr-cloze.json')
+    build_vi(['vi/vocabulary/decks/vi-core.tsv'], ['vi/reading/texts.js'], 'vi/vocabulary/decks/vi-cloze.json')

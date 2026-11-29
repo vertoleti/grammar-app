@@ -19,10 +19,15 @@ TR_THEMES = {'home': 'Home', 'family': 'Family', 'people': 'People', 'food': 'Fo
   'adjectives': 'Adjectives', 'feelings': 'Feelings', 'colours': 'Colours', 'numbers': 'Numbers', 'questions': 'Questions',
   'pronouns': 'Pronouns', 'place': 'Place', 'basics': 'Basics', 'imported': 'Mine'}
 
+VI_THEMES = {'people': 'People', 'family': 'Family', 'home': 'Home', 'food': 'Food and drink', 'movement': 'Coming and going', 'work': 'Work', 'school': 'Studying', 'basic': 'Everyday words',
+  'feelings': 'Feelings', 'shopping': 'Shopping', 'daily': 'Daily life', 'adjectives': 'Describing', 'weather': 'Weather', 'health': 'Health', 'numbers': 'Numbers', 'time': 'Time', 'travel': 'Travel',
+  'city': 'In town', 'nature': 'Nature', 'phrases': 'Phrases', 'body': 'Body', 'culture': 'Culture', 'society': 'Society', 'imported': 'Mine'}
+
 PAGES = [
   dict(path='vocabulary/index.html', R='../', head='', title='Flashcards', cfg=dict(decks=['decks/ru-core.tsv', 'decks/ru-levels.tsv'], forms='decks/ru-forms.json', prefix='voc-', lang='ru', tts='ru-RU', name='Flashcards', home='../', themes=RU_THEMES)),
   dict(path='de/vocabulary/index.html', R='../../', head="<script>window.GR_LANG='de'</script>\n", title='Flashcards', cfg=dict(decks=['decks/de-core.tsv'], forms='decks/de-forms.json', prefix='de-voc-', lang='de', tts='de-DE', name='Flashcards', home='../', themes=DE_THEMES)),
   dict(path='tr/vocabulary/index.html', R='../../', head="<script>window.GR_LANG='tr'</script>\n", title='Flashcards', cfg=dict(decks=['decks/tr-core.tsv'], forms='decks/tr-forms.json', prefix='tr-voc-', lang='tr', tts='tr-TR', name='Flashcards', home='../', themes=TR_THEMES)),
+  dict(path='vi/vocabulary/index.html', R='../../', head="<script>window.GR_LANG='vi'</script>\n", title='Flashcards', cfg=dict(decks=['decks/vi-core.tsv'], forms='decks/vi-forms.json', prefix='vi-voc-', lang='vi', tts='vi-VN', name='Flashcards', home='../', themes=VI_THEMES)),
 ]
 
 for P in PAGES:
