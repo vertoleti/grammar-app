@@ -1,5 +1,5 @@
 // Offline support for Glossa. Bump VERSION whenever files change.
-const VERSION = 'grammar-v47';
+const VERSION = 'grammar-v48';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'verbs-of-motion/', 'verbs-of-motion/index.html',
