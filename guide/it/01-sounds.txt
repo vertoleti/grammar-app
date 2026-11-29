@@ -1,0 +1,44 @@
+# How to use this guide {#start}
+
+## Reading the guide {#reading}
+
+Each section gives the idea first, then a table, then examples. Italian is in the tables and example lines; English follows a dash. After a wrong answer in an exercise, **Rule** opens the section that explains it. Use the search box to find any word; you can search without accents (_perche_ finds _perché_).
+
+| Term | Meaning |
+| article | il, lo, la, un … : the small word before a noun that shows its gender and number |
+| auxiliary | avere or essere, used with a participle to make the passato prossimo |
+| participle | the -ato, -uto, -ito form: _parlato, venduto, dormito_ |
+| congiuntivo | the subjunctive mood, used after verbs of opinion, will and feeling |
+
+# Sounds and spelling {#sounds}
+
+## Pronunciation {#pronunciation}
+
+Italian is written almost as it is pronounced. Every vowel is pronounced, also at the end of a word, and double consonants are held longer: _pala_ (shovel) and _palla_ (ball) are different words.
+
+| Spelling | Sound | Example |
+| c, g before e, i | ch, j | _cena_, _gelato_, _ciao_, _giorno_ |
+| c, g before a, o, u | k, hard g | _casa_, _gatto_, _cuore_ |
+| ch, gh | k, hard g before e, i | _che_, _chiave_, _spaghetti_ |
+| gn | ny, as in Spanish ñ | _bagno_, _gnocchi_ |
+| gli | like lli in “million” | _figlio_, _famiglia_ |
+| sc before e, i | sh | _pesce_, _scienza_ |
+| h | always silent | _ho_, _hanno_ |
+| z | ts or dz | _pizza_, _zero_ |
+
+## Stress and accents {#stress}
+
+Most words are stressed on the second-to-last syllable: _ca**sa**_, _ita**lia**no_. When the last vowel is stressed, it is written with an accent: _città, perché, caffè, così, più_. A few short words are told apart only by the accent.
+
+| Without accent | With accent |
+| _e_ (and) | _è_ (is) |
+| _da_ (from) | _dà_ (gives) |
+| _la_ (the) | _là_ (there) |
+| _si_ (oneself) | _sì_ (yes) |
+| _se_ (if) | _sé_ (oneself) |
+
+!! Verbs in the loro form are stressed further back: _**par**lano, **abi**tano, **te**lefonano_.
+
+## Apostrophes {#apostrophe}
+
+Before a vowel, many short words drop their vowel and take an apostrophe: _lo amico → l’amico_, _una idea → un’idea_, _di Italia → d’Italia_, _quello uomo → quell’uomo_. A masculine indefinite article never takes one: _un amico_.

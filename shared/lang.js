@@ -1,4 +1,4 @@
-/* Which language a page practises. German, Turkish and Vietnamese pages set window.GR_LANG = 'de', 'tr' or 'vi' before loading this file.
+/* Which language a page practises. German, Turkish, Vietnamese and Italian pages set window.GR_LANG = 'de', 'tr', 'vi' or 'it' before loading this file.
    Everything language-specific in the shared engine reads from window.GR_L. */
 window.GR_L = (function () {
   const code = window.GR_LANG || 'ru';
@@ -40,6 +40,15 @@ window.GR_L = (function () {
       typeHint: 'Type the answer', typeNote: 'Use the Vietnamese keyboard (Telex): aa → â, dd → đ, ow → ơ, and s, f, r, x, j after a vowel for the tones.',
       // NFC, so accents typed as separate marks still match; tones and đ are kept because they are the word
       norm: s => String(s).normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim()
+    },
+    it: {
+      name: 'Italiano', en: 'Italian', tts: 'it-IT', root: '../../',
+      levelKey: 'it-level', levelsKey: 'it-levels', placedKey: 'it-placed', vocPrefix: 'it-voc-',
+      smart: 'Recommended', all: 'All topics', miss: 'My mistakes',
+      how: 'How you’re doing', listen: 'Listen', settings: 'Settings',
+      mix: 'Daily mix', place: 'Placement test',
+      typeHint: 'Type the answer', typeNote: 'Accents count: è, à, ù, ò, ì. Hold the vowel on a phone keyboard. An apostrophe can be typed as \' or ’.',
+      norm: s => String(s).normalize('NFC').toLowerCase().replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ').trim()
     }
   };
   // Shared per-language facts: storage prefixes, folders, deck files and the few interface words in the target language.
@@ -51,7 +60,9 @@ window.GR_L = (function () {
     tr: { P: 'tr-', vp: 'tr-voc-', dir: 'tr/', decks: ['tr/vocabulary/decks/tr-core.tsv'], forms: 'tr/vocabulary/decks/tr-forms.json', cloze: 'tr/vocabulary/decks/tr-cloze.json',
       t: { mine: 'My texts', lib: 'Texts', allTexts: 'All texts', questions: 'Questions', paste: 'Paste a Turkish text…', hear: 'Write what you hear…', write: 'Write what you hear…', writeLong: 'Write here…', writing: 'Writing', allTasks: 'All tasks', me: 'Siz', situations: 'Situations', allSit: 'All situations', translateTo: 'Write it in Turkish…', word: 'Word, e.g. köprü', word2: 'Word, e.g. kütüphane', ex: 'ev&#9;house', examTitle: 'Mock exam', passed: 'Passed', failed: 'Not passed yet' } },
     vi: { P: 'vi-', vp: 'vi-voc-', dir: 'vi/', decks: ['vi/vocabulary/decks/vi-core.tsv'], forms: 'vi/vocabulary/decks/vi-forms.json', cloze: 'vi/vocabulary/decks/vi-cloze.json',
-      t: { mine: 'My texts', lib: 'Texts', allTexts: 'All texts', questions: 'Questions', paste: 'Paste a Vietnamese text…', hear: 'Write what you hear…', write: 'Write what you hear…', writeLong: 'Write here…', writing: 'Writing', allTasks: 'All tasks', me: 'Bạn', situations: 'Situations', allSit: 'All situations', translateTo: 'Write it in Vietnamese…', word: 'Word, e.g. cây cầu', word2: 'Word, e.g. thư viện', ex: 'nhà&#9;house', examTitle: 'Mock exam', passed: 'Passed', failed: 'Not passed yet' } }
+      t: { mine: 'My texts', lib: 'Texts', allTexts: 'All texts', questions: 'Questions', paste: 'Paste a Vietnamese text…', hear: 'Write what you hear…', write: 'Write what you hear…', writeLong: 'Write here…', writing: 'Writing', allTasks: 'All tasks', me: 'Bạn', situations: 'Situations', allSit: 'All situations', translateTo: 'Write it in Vietnamese…', word: 'Word, e.g. cây cầu', word2: 'Word, e.g. thư viện', ex: 'nhà&#9;house', examTitle: 'Mock exam', passed: 'Passed', failed: 'Not passed yet' } },
+    it: { P: 'it-', vp: 'it-voc-', dir: 'it/', decks: ['it/vocabulary/decks/it-core.tsv'], forms: 'it/vocabulary/decks/it-forms.json', cloze: 'it/vocabulary/decks/it-cloze.json',
+      t: { mine: 'My texts', lib: 'Texts', allTexts: 'All texts', questions: 'Questions', paste: 'Paste an Italian text…', hear: 'Write what you hear…', write: 'Write what you hear…', writeLong: 'Write here…', writing: 'Writing', allTasks: 'All tasks', me: 'Tu', situations: 'Situations', allSit: 'All situations', translateTo: 'Write it in Italian…', word: 'Word, e.g. il ponte', word2: 'Word, e.g. la biblioteca', ex: 'casa&#9;house', examTitle: 'Mock exam', passed: 'Passed', failed: 'Not passed yet' } }
   };
   Object.keys(C).forEach(k => Object.assign(C[k], X[k], { code: k, id: x => k === 'ru' ? x : k + '-' + x, low: k === 'tr' ? (s => String(s).replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase()) : (s => String(s).toLowerCase()) }));
   window.GR_LANGS = C;

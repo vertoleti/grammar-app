@@ -1,0 +1,126 @@
+# Pronouns {#pronouns}
+
+## Direct and indirect object pronouns {#pron-obj}
+
+@for it-pron:dirind
+
+| | subject | direct | indirect |
+| me | io | mi | mi |
+| you | tu | ti | ti |
+| him | lui | lo | gli |
+| her | lei | la | le |
+| you (formal) | Lei | La | Le |
+| us | noi | ci | ci |
+| you (pl.) | voi | vi | vi |
+| them | loro | li (m), le (f) | gli |
+
+A verb that takes its object without a preposition takes a direct pronoun: _vedo Marco → lo vedo_. With a + person, it is indirect: _telefono a Marco → gli telefono_.
+
+!! Some verbs work differently from English. Direct: _aspettare_ (wait for), _ascoltare_ (listen to), _cercare_ (look for), _aiutare_, _ringraziare_. Indirect: _telefonare a, chiedere a, rispondere a, piacere a_.
+
+> Aspetti i tuoi amici? Sì, li aspetto. — Are you waiting for your friends? Yes, I’m waiting for them.
+
+## ci and ne {#ci-ne}
+
+@for it-pron:cine
+
+| Pronoun | Replaces | Example |
+| ci | a place (there) | Vai a Roma? Sì, ci vado domani. |
+| ci | a + a thing | Pensi alle vacanze? Sì, ci penso. Ci credo. Ci riesco. |
+| ne | a quantity | Quanti caffè bevi? Ne bevo tre. Ne prendo un po’. |
+| ne | di + a thing | Parlate del film? Sì, ne parliamo. Non ne ho bisogno. |
+| ne | from there; of it | Ne vengo adesso. Che ne pensi? |
+
+_c’è, ci sono_ (there is, there are) use the same ci.
+
+## Combined pronouns {#pron-comb}
+
+@for it-pron:comb
+
+When two pronouns go together, the indirect one comes first, and mi, ti, ci, vi become me, te, ce, ve. gli and le both become glie- and join the second pronoun in one word.
+
+| | + lo | + la | + li | + le | + ne |
+| mi | me lo | me la | me li | me le | me ne |
+| ti | te lo | te la | te li | te le | te ne |
+| gli, le | glielo | gliela | glieli | gliele | gliene |
+| ci | ce lo | ce la | ce li | ce le | ce ne |
+| vi | ve lo | ve la | ve li | ve le | ve ne |
+| si | se lo | se la | se li | se le | se ne |
+
+> Dai il libro a Marco? Sì, glielo do. — Are you giving the book to Marco? Yes, I’m giving it to him.
+> È tardi, me ne vado. — It’s late, I’m off.
+
+## Where pronouns go {#pron-pos}
+
+@for it-pron:pos
+
+| Before the verb | Attached to the end |
+| a conjugated verb: ti vedo, l’ho visto | an infinitive (drop -e): vederti, dirglielo |
+| the auxiliary in compound tenses: l’ho chiamato | a gerund: leggendolo |
+| the formal imperative: si accomodi, mi dica | the tu, noi, voi imperative: dimmi, guardiamolo |
+
+With a modal verb both places work: _ti voglio vedere_ or _voglio vederti_. With the short imperatives _da’, di’, fa’, sta’, va’_ the consonant doubles: _dammi, dimmelo, fammi, vattene_.
+
+# The subjunctive {#subjunctive}
+
+## When to use the congiuntivo {#cong-uso}
+
+@for it-cong:trigger
+
+The congiuntivo is used in a che-clause after verbs that express an opinion, a wish, a feeling or a doubt, and after some impersonal phrases.
+
+| congiuntivo | indicativo |
+| penso, credo, mi sembra, immagino che | so, sono sicuro, è vero, è chiaro che |
+| voglio, preferisco, spero che | vedo, sento, dico che |
+| è importante, è necessario, bisogna che | |
+| sono felice, mi dispiace, ho paura che | |
+| dubito, non sono sicuro che | |
+
+If both verbs have the same subject, use the infinitive instead: _Voglio venire. Spero di vincere. Penso di partire._
+
+| | essere | avere | parlare | prendere |
+| io | sia | abbia | parli | prenda |
+| tu | sia | abbia | parli | prenda |
+| lui, lei | sia | abbia | parli | prenda |
+| noi | siamo | abbiamo | parliamo | prendiamo |
+| voi | siate | abbiate | parliate | prendiate |
+| loro | siano | abbiano | parlino | prendano |
+
+Irregular: _vada, faccia, venga, stia, dia, sappia, possa, voglia, debba, dica, esca_.
+
+## Conjunctions {#cong-conj}
+
+@for it-cong:sub
+
+| congiuntivo | indicativo |
+| benché, sebbene, nonostante (although) | anche se (even if, although) |
+| affinché, perché (so that) | perché (because), siccome, dato che |
+| prima che, a meno che (non), senza che | quando, mentre, dopo che |
+
+A relative clause takes the congiuntivo when it describes something wanted, not known (_cerco una casa che abbia un giardino_), and after a superlative (_il film più bello che io abbia visto_).
+
+## If-clauses {#periodo-ipotetico}
+
+@for it-cong:ipot
+
+| Type | se … | result | Example |
+| real | indicativo | indicativo or future | Se piove, restiamo a casa. |
+| unreal now | congiuntivo imperfetto | condizionale | Se avessi tempo, verrei. |
+| unreal past | congiuntivo trapassato | condizionale passato | Se l’avessi saputo, te l’avrei detto. |
+
+!! Never se + condizionale: _se avessi_, not _se avrei_.
+
+Imperfect subjunctive: _essere → fossi, fossi, fosse, fossimo, foste, fossero_; _avere → avessi …_; _parlare → parlassi …_; _fare → facessi_, _dire → dicessi_, _stare → stessi_, _dare → dessi_.
+
+## Sequence of tenses {#concordanza}
+
+@for it-cong:conc
+
+The tense of the congiuntivo follows the main verb.
+
+| Main verb | same time or later | earlier |
+| present: penso che | sia | sia stato |
+| past or conditional: pensavo, vorrei che | fosse | fosse stato |
+
+> Pensavo che tu fossi a casa. — I thought you were at home.
+> Credevo che fosse già partito. — I thought he had already left.

@@ -1,0 +1,360 @@
+#separator:tab
+#html:true
+#notetype:Vocab
+#deck:Languages::Italian
+#guid column:24
+#tags column:25
+#columns:term	language	kind	category	article	gender	forms	grammar	meaning_en	example_target	example_en	common_mistake	register	cefr	frequency	notes	ipa	image	audio	audio_sentence	voice	headword	partner_word	id	tags
+la persona	it	word	noun	la	f	le persone		person	È una persona molto gentile.	She’s a very kind person.			A1							it_IT			it-wrd-0001	it word people a1
+l’uomo	it	word	noun	l’	m	gli uomini		man	Quell’uomo è mio zio.	That man is my uncle.			A1							it_IT			it-wrd-0002	it word people a1
+la donna	it	word	noun	la	f	le donne		woman	La donna con il cappello è la mia insegnante.	The woman with the hat is my teacher.			A1							it_IT			it-wrd-0003	it word people a1
+il ragazzo	it	word	noun	il	m	i ragazzi		boy, young man; boyfriend	Il ragazzo di Giulia si chiama Luca.	Giulia’s boyfriend is called Luca.			A1							it_IT			it-wrd-0004	it word people a1
+la ragazza	it	word	noun	la	f	le ragazze		girl, young woman; girlfriend	Le ragazze giocano a pallavolo.	The girls are playing volleyball.			A1							it_IT			it-wrd-0005	it word people a1
+il bambino	it	word	noun	il	m	i bambini		child, little boy	Il bambino dorme.	The child is asleep.			A1							it_IT			it-wrd-0006	it word people a1
+l’amico	it	word	noun	l’	m	gli amici		friend (male)	Esco con un amico.	I’m going out with a friend.			A1							it_IT			it-wrd-0007	it word people a1
+l’amica	it	word	noun	l’	f	le amiche		friend (female)	La mia amica abita a Torino.	My friend lives in Turin.			A1							it_IT			it-wrd-0008	it word people a1
+il signore	it	word	noun	il	m	i signori		gentleman; Mr	Buongiorno, signore!	Good morning, sir!			A1							it_IT			it-wrd-0009	it word people a1
+la signora	it	word	noun	la	f	le signore		lady; Mrs	La signora Rossi è al telefono.	Mrs Rossi is on the phone.			A1							it_IT			it-wrd-0010	it word people a1
+la gente	it	word	noun	la	f			people (always singular)	C’è molta gente in piazza.	There are a lot of people in the square.			A2							it_IT			it-wrd-0011	it word people a2
+il vicino	it	word	noun	il	m	i vicini		neighbour	I miei vicini sono molto simpatici.	My neighbours are very nice.			A2							it_IT			it-wrd-0012	it word people a2
+la famiglia	it	word	noun	la	f	le famiglie		family	La mia famiglia è grande.	My family is big.			A1							it_IT			it-wrd-0013	it word family a1
+la madre	it	word	noun	la	f	le madri		mother	Mia madre è medico.	My mother is a doctor.			A1							it_IT			it-wrd-0014	it word family a1
+il padre	it	word	noun	il	m	i padri		father	Suo padre lavora in banca.	His father works in a bank.			A1							it_IT			it-wrd-0015	it word family a1
+il fratello	it	word	noun	il	m	i fratelli		brother	Ho due fratelli.	I have two brothers.			A1							it_IT			it-wrd-0016	it word family a1
+la sorella	it	word	noun	la	f	le sorelle		sister	Mia sorella studia a Bologna.	My sister studies in Bologna.			A1							it_IT			it-wrd-0017	it word family a1
+il figlio	it	word	noun	il	m	i figli		son; (pl.) children	Hanno tre figli.	They have three children.			A1							it_IT			it-wrd-0018	it word family a1
+la figlia	it	word	noun	la	f	le figlie		daughter	Mia figlia ha sei anni.	My daughter is six.			A1							it_IT			it-wrd-0019	it word family a1
+il marito	it	word	noun	il	m	i mariti		husband	Suo marito è di Napoli.	Her husband is from Naples.			A1							it_IT			it-wrd-0020	it word family a1
+la moglie	it	word	noun	la	f	le mogli		wife	Mia moglie insegna matematica.	My wife teaches maths.			A1							it_IT			it-wrd-0021	it word family a1
+il nonno	it	word	noun	il	m	i nonni		grandfather	Mio nonno ha novant’anni.	My grandfather is ninety.			A1							it_IT			it-wrd-0022	it word family a1
+la nonna	it	word	noun	la	f	le nonne		grandmother	La nonna fa i tortellini.	Grandma makes tortellini.			A1							it_IT			it-wrd-0023	it word family a1
+i genitori	it	word	noun	i	m	i genitori		parents	I miei genitori sono in vacanza.	My parents are on holiday.			A1							it_IT			it-wrd-0024	it word family a1
+lo zio	it	word	noun	lo	m	gli zii		uncle	Lo zio Paolo vive in America.	Uncle Paolo lives in America.			A2							it_IT			it-wrd-0025	it word family a2
+la casa	it	word	noun	la	f	le case		house, home	Torno a casa alle sei.	I get home at six.			A1							it_IT			it-wrd-0026	it word home a1
+l’appartamento	it	word	noun	l’	m	gli appartamenti		flat, apartment	Cerco un appartamento in centro.	I’m looking for a flat in the centre.			A1							it_IT			it-wrd-0027	it word home a1
+la camera	it	word	noun	la	f	le camere		room, bedroom	La camera da letto è piccola.	The bedroom is small.			A1							it_IT			it-wrd-0028	it word home a1
+la cucina	it	word	noun	la	f	le cucine		kitchen; cooking	Siamo in cucina.	We’re in the kitchen.			A1							it_IT			it-wrd-0029	it word home a1
+il bagno	it	word	noun	il	m	i bagni		bathroom	Dov’è il bagno?	Where’s the bathroom?			A1							it_IT			it-wrd-0030	it word home a1
+la finestra	it	word	noun	la	f	le finestre		window	Apri la finestra, per favore.	Open the window, please.			A1							it_IT			it-wrd-0031	it word home a1
+la porta	it	word	noun	la	f	le porte		door	Chiudi la porta!	Close the door!			A1							it_IT			it-wrd-0032	it word home a1
+il tavolo	it	word	noun	il	m	i tavoli		table	Il pane è sul tavolo.	The bread is on the table.			A1							it_IT			it-wrd-0033	it word home a1
+la sedia	it	word	noun	la	f	le sedie		chair	Prendi una sedia.	Take a chair.			A1							it_IT			it-wrd-0034	it word home a1
+il letto	it	word	noun	il	m	i letti		bed	Vado a letto presto.	I go to bed early.			A1							it_IT			it-wrd-0035	it word home a1
+la chiave	it	word	noun	la	f	le chiavi		key	Ho perso le chiavi.	I’ve lost my keys.			A1							it_IT			it-wrd-0036	it word home a1
+il giardino	it	word	noun	il	m	i giardini		garden	I bambini giocano in giardino.	The children are playing in the garden.			A2							it_IT			it-wrd-0037	it word home a2
+l’affitto	it	word	noun	l’	m	gli affitti		rent	L’affitto è troppo alto.	The rent is too high.			B1							it_IT			it-wrd-0038	it word home b1
+il frigorifero	it	word	noun	il	m	i frigoriferi		fridge	Il latte è nel frigorifero.	The milk is in the fridge.			A2							it_IT			it-wrd-0039	it word home a2
+il cibo	it	word	noun	il	m	i cibi		food	Il cibo italiano è famoso in tutto il mondo.	Italian food is famous all over the world.			A1							it_IT			it-wrd-0040	it word food a1
+il pane	it	word	noun	il	m	i pani		bread	Compro il pane ogni mattina.	I buy bread every morning.			A1							it_IT			it-wrd-0041	it word food a1
+l’acqua	it	word	noun	l’	f			water	Vorrei un bicchiere d’acqua.	I’d like a glass of water.			A1							it_IT			it-wrd-0042	it word food a1
+il vino	it	word	noun	il	m	i vini		wine	Un bicchiere di vino rosso, per favore.	A glass of red wine, please.			A1							it_IT			it-wrd-0043	it word food a1
+il caffè	it	word	noun	il	m	i caffè		coffee; café	Prendiamo un caffè?	Shall we have a coffee?			A1							it_IT			it-wrd-0044	it word food a1
+il latte	it	word	noun	il	m			milk	Bevo il caffè con il latte.	I drink coffee with milk.			A1							it_IT			it-wrd-0045	it word food a1
+la carne	it	word	noun	la	f	le carni		meat	Non mangio carne.	I don’t eat meat.			A1							it_IT			it-wrd-0046	it word food a1
+il pesce	it	word	noun	il	m	i pesci		fish	Il pesce è freschissimo.	The fish is very fresh.			A1							it_IT			it-wrd-0047	it word food a1
+la frutta	it	word	noun	la	f			fruit	Mangio molta frutta.	I eat a lot of fruit.			A1							it_IT			it-wrd-0048	it word food a1
+la verdura	it	word	noun	la	f			vegetables	Compra la verdura al mercato.	Buy the vegetables at the market.			A1							it_IT			it-wrd-0049	it word food a1
+il formaggio	it	word	noun	il	m	i formaggi		cheese	Il parmigiano è un formaggio duro.	Parmesan is a hard cheese.			A1							it_IT			it-wrd-0050	it word food a1
+l’uovo	it	word	noun	l’	m	le uova		egg	Ho comprato sei uova.	I bought six eggs.			A2							it_IT			it-wrd-0051	it word food a2
+la colazione	it	word	noun	la	f	le colazioni		breakfast	Faccio colazione al bar.	I have breakfast at the café.			A1							it_IT			it-wrd-0052	it word food a1
+il pranzo	it	word	noun	il	m	i pranzi		lunch	Il pranzo è all’una.	Lunch is at one.			A1							it_IT			it-wrd-0053	it word food a1
+la cena	it	word	noun	la	f	le cene		dinner	Stasera la cena la preparo io.	Tonight I’m making dinner.			A1							it_IT			it-wrd-0054	it word food a1
+il ristorante	it	word	noun	il	m	i ristoranti		restaurant	Conosco un buon ristorante.	I know a good restaurant.			A1							it_IT			it-wrd-0055	it word food a1
+il conto	it	word	noun	il	m	i conti		bill	Il conto, per favore.	The bill, please.			A1							it_IT			it-wrd-0056	it word food a1
+il bicchiere	it	word	noun	il	m	i bicchieri		glass	Mi passi un bicchiere?	Could you pass me a glass?			A2							it_IT			it-wrd-0057	it word food a2
+il piatto	it	word	noun	il	m	i piatti		plate; dish	Questo piatto è tipico della Sicilia.	This dish is typical of Sicily.			A2							it_IT			it-wrd-0058	it word food a2
+la mela	it	word	noun	la	f	le mele		apple	Una mela al giorno …	An apple a day …			A1							it_IT			it-wrd-0059	it word food a1
+il gelato	it	word	noun	il	m	i gelati		ice cream	Un gelato al cioccolato, per favore.	A chocolate ice cream, please.			A1							it_IT			it-wrd-0060	it word food a1
+il lavoro	it	word	noun	il	m	i lavori		work, job	Cerco lavoro.	I’m looking for work.			A1							it_IT			it-wrd-0061	it word work a1
+l’ufficio	it	word	noun	l’	m	gli uffici		office	Sono ancora in ufficio.	I’m still at the office.			A1							it_IT			it-wrd-0062	it word work a1
+il collega	it	word	noun	il	m	i colleghi		colleague	Il mio collega è in ferie.	My colleague is on holiday.			A2							it_IT			it-wrd-0063	it word work a2
+il capo	it	word	noun	il	m	i capi		boss	Il capo è in riunione.	The boss is in a meeting.			A2							it_IT			it-wrd-0064	it word work a2
+la riunione	it	word	noun	la	f	le riunioni		meeting	La riunione comincia alle dieci.	The meeting starts at ten.			B1							it_IT			it-wrd-0065	it word work b1
+lo stipendio	it	word	noun	lo	m	gli stipendi		salary	Lo stipendio arriva il 27.	The salary comes on the 27th.			B1							it_IT			it-wrd-0066	it word work b1
+il medico	it	word	noun	il	m	i medici		doctor	Domani vado dal medico.	Tomorrow I’m going to the doctor’s.			A1							it_IT			it-wrd-0067	it word work a1
+l’insegnante	it	word	noun	l’	m	gli insegnanti		teacher	L’insegnante spiega la regola.	The teacher explains the rule.			A1							it_IT			it-wrd-0068	it word work a1
+il colloquio	it	word	noun	il	m	i colloqui		interview	Ho un colloquio di lavoro.	I have a job interview.			B1							it_IT			it-wrd-0069	it word work b1
+la scuola	it	word	noun	la	f	le scuole		school	I bambini vanno a scuola a piedi.	The children walk to school.			A1							it_IT			it-wrd-0070	it word school a1
+l’università	it	word	noun	l’	f	le università		university	Studio all’università di Padova.	I study at the University of Padua.			A1							it_IT			it-wrd-0071	it word school a1
+lo studente	it	word	noun	lo	m	gli studenti		student	Lo studente fa una domanda.	The student asks a question.			A1							it_IT			it-wrd-0072	it word school a1
+la lezione	it	word	noun	la	f	le lezioni		lesson, class	La lezione dura un’ora.	The lesson lasts an hour.			A1							it_IT			it-wrd-0073	it word school a1
+il libro	it	word	noun	il	m	i libri		book	Sto leggendo un libro bellissimo.	I’m reading a wonderful book.			A1							it_IT			it-wrd-0074	it word school a1
+la parola	it	word	noun	la	f	le parole		word	Non conosco questa parola.	I don’t know this word.			A1							it_IT			it-wrd-0075	it word school a1
+la lingua	it	word	noun	la	f	le lingue		language; tongue	Parlo tre lingue.	I speak three languages.			A1							it_IT			it-wrd-0076	it word school a1
+la domanda	it	word	noun	la	f	le domande		question	Posso fare una domanda?	Can I ask a question?			A1							it_IT			it-wrd-0077	it word school a1
+la risposta	it	word	noun	la	f	le risposte		answer	La risposta è giusta.	The answer is right.			A1							it_IT			it-wrd-0078	it word school a1
+l’esame	it	word	noun	l’	m	gli esami		exam	Domani ho un esame.	Tomorrow I have an exam.			A2							it_IT			it-wrd-0079	it word school a2
+la città	it	word	noun	la	f	le città		city, town	Bologna è una città universitaria.	Bologna is a university city.			A1							it_IT			it-wrd-0080	it word city a1
+la strada	it	word	noun	la	f	le strade		street, road	Questa strada è molto stretta.	This street is very narrow.			A1							it_IT			it-wrd-0081	it word city a1
+la piazza	it	word	noun	la	f	le piazze		square	Ci vediamo in piazza.	See you in the square.			A1							it_IT			it-wrd-0082	it word city a1
+il negozio	it	word	noun	il	m	i negozi		shop	Il negozio chiude alle otto.	The shop closes at eight.			A1							it_IT			it-wrd-0083	it word city a1
+la banca	it	word	noun	la	f	le banche		bank	Lavoro in banca.	I work in a bank.			A1							it_IT			it-wrd-0084	it word city a1
+la chiesa	it	word	noun	la	f	le chiese		church	La chiesa è del Seicento.	The church is from the 17th century.			A2							it_IT			it-wrd-0085	it word city a2
+il museo	it	word	noun	il	m	i musei		museum	Il museo è chiuso il lunedì.	The museum is closed on Mondays.			A1							it_IT			it-wrd-0086	it word city a1
+il ponte	it	word	noun	il	m	i ponti		bridge	Il Ponte Vecchio è a Firenze.	The Ponte Vecchio is in Florence.			A2							it_IT			it-wrd-0087	it word city a2
+la stazione	it	word	noun	la	f	le stazioni		station	La stazione è vicina.	The station is nearby.			A1							it_IT			it-wrd-0088	it word travel a1
+il treno	it	word	noun	il	m	i treni		train	Il treno è in ritardo.	The train is late.			A1							it_IT			it-wrd-0089	it word travel a1
+l’autobus	it	word	noun	l’	m	gli autobus		bus	Prendo l’autobus alle otto.	I take the bus at eight.			A1							it_IT			it-wrd-0090	it word travel a1
+la macchina	it	word	noun	la	f	le macchine		car	Ho lasciato la macchina in garage.	I left the car in the garage.			A1							it_IT			it-wrd-0091	it word travel a1
+l’aereo	it	word	noun	l’	m	gli aerei		plane	L’aereo parte alle sei.	The plane leaves at six.			A1							it_IT			it-wrd-0092	it word travel a1
+il biglietto	it	word	noun	il	m	i biglietti		ticket	Due biglietti per Roma, per favore.	Two tickets to Rome, please.			A1							it_IT			it-wrd-0093	it word travel a1
+il viaggio	it	word	noun	il	m	i viaggi		journey, trip	Buon viaggio!	Have a good trip!			A1							it_IT			it-wrd-0094	it word travel a1
+la valigia	it	word	noun	la	f	le valigie		suitcase	La mia valigia è pesante.	My suitcase is heavy.			A2							it_IT			it-wrd-0095	it word travel a2
+l’albergo	it	word	noun	l’	m	gli alberghi		hotel	L’albergo è vicino al mare.	The hotel is near the sea.			A1							it_IT			it-wrd-0096	it word travel a1
+le vacanze	it	word	noun	le	f	le vacanze		holidays	Dove vai in vacanza?	Where are you going on holiday?			A1							it_IT			it-wrd-0097	it word travel a1
+il mare	it	word	noun	il	m	i mari		sea	Andiamo al mare!	Let’s go to the seaside!			A1							it_IT			it-wrd-0098	it word nature a1
+la montagna	it	word	noun	la	f	le montagne		mountain	In inverno vado in montagna.	In winter I go to the mountains.			A1							it_IT			it-wrd-0099	it word nature a1
+la spiaggia	it	word	noun	la	f	le spiagge		beach	La spiaggia è affollata.	The beach is crowded.			A2							it_IT			it-wrd-0100	it word nature a2
+il lago	it	word	noun	il	m	i laghi		lake	Il lago di Como è bellissimo.	Lake Como is beautiful.			A2							it_IT			it-wrd-0101	it word nature a2
+il fiume	it	word	noun	il	m	i fiumi		river	Il Tevere è il fiume di Roma.	The Tiber is Rome’s river.			A2							it_IT			it-wrd-0102	it word nature a2
+il sole	it	word	noun	il	m	i soli		sun	Oggi c’è il sole.	It’s sunny today.			A1							it_IT			it-wrd-0103	it word weather a1
+la pioggia	it	word	noun	la	f	le piogge		rain	Domani è prevista pioggia.	Rain is forecast for tomorrow.			A2							it_IT			it-wrd-0104	it word weather a2
+il tempo	it	word	noun	il	m	i tempi		weather; time	Che tempo fa?	What’s the weather like?			A1							it_IT			it-wrd-0105	it word weather a1
+il caldo	it	word	noun	il	m			heat	Che caldo!	It’s so hot!			A1							it_IT			it-wrd-0106	it word weather a1
+il freddo	it	word	noun	il	m			cold	Ho freddo.	I’m cold.			A1							it_IT			it-wrd-0107	it word weather a1
+il giorno	it	word	noun	il	m	i giorni		day	Ci vediamo tra tre giorni.	See you in three days.			A1							it_IT			it-wrd-0108	it word time a1
+la settimana	it	word	noun	la	f	le settimane		week	La settimana prossima sono a Milano.	Next week I’m in Milan.			A1							it_IT			it-wrd-0109	it word time a1
+il mese	it	word	noun	il	m	i mesi		month	Il mese scorso sono stato in Grecia.	Last month I was in Greece.			A1							it_IT			it-wrd-0110	it word time a1
+l’anno	it	word	noun	l’	m	gli anni		year	Ho trent’anni.	I’m thirty.			A1							it_IT			it-wrd-0111	it word time a1
+la mattina	it	word	noun	la	f	le mattine		morning	La mattina bevo un caffè.	In the morning I drink a coffee.			A1							it_IT			it-wrd-0112	it word time a1
+la sera	it	word	noun	la	f	le sere		evening	Stasera esco.	Tonight I’m going out.			A1							it_IT			it-wrd-0113	it word time a1
+la notte	it	word	noun	la	f	le notti		night	Buona notte!	Good night!			A1							it_IT			it-wrd-0114	it word time a1
+l’ora	it	word	noun	l’	f	le ore		hour; time (of day)	Che ora è?	What time is it?			A1							it_IT			it-wrd-0115	it word time a1
+il fine settimana	it	word	noun	il	m	i fine settimana		weekend	Che fai il fine settimana?	What are you doing at the weekend?			A1							it_IT			it-wrd-0116	it word time a1
+la volta	it	word	noun	la	f	le volte		time (occasion)	Ci sono stato tre volte.	I’ve been there three times.			A2							it_IT			it-wrd-0117	it word time a2
+il corpo	it	word	noun	il	m	i corpi		body	Il nuoto fa bene al corpo.	Swimming is good for the body.			A2							it_IT			it-wrd-0118	it word body a2
+la testa	it	word	noun	la	f	le teste		head	Ho mal di testa.	I have a headache.			A1							it_IT			it-wrd-0119	it word body a1
+la mano	it	word	noun	la	f	le mani		hand	Lavati le mani!	Wash your hands!			A1							it_IT			it-wrd-0120	it word body a1
+il braccio	it	word	noun	il	m	le braccia		arm	Mi fa male il braccio.	My arm hurts.			A2							it_IT			it-wrd-0121	it word body a2
+l’occhio	it	word	noun	l’	m	gli occhi		eye	Ha gli occhi azzurri.	She has blue eyes.			A1							it_IT			it-wrd-0122	it word body a1
+il dente	it	word	noun	il	m	i denti		tooth	Mi fa male un dente.	I’ve got toothache.			A2							it_IT			it-wrd-0123	it word body a2
+la salute	it	word	noun	la	f			health	Alla salute!	Cheers! (to health)			A2							it_IT			it-wrd-0124	it word health a2
+la farmacia	it	word	noun	la	f	le farmacie		chemist’s, pharmacy	La farmacia è aperta fino alle otto.	The chemist’s is open until eight.			A1							it_IT			it-wrd-0125	it word health a1
+l’ospedale	it	word	noun	l’	m	gli ospedali		hospital	L’hanno portato all’ospedale.	They took him to hospital.			A2							it_IT			it-wrd-0126	it word health a2
+la febbre	it	word	noun	la	f	le febbri		fever, temperature	Ho la febbre.	I have a temperature.			A2							it_IT			it-wrd-0127	it word health a2
+il soldo	it	word	noun	il	m	i soldi		money (usually pl. i soldi)	Non ho soldi.	I have no money.			A1							it_IT			it-wrd-0128	it word shopping a1
+il prezzo	it	word	noun	il	m	i prezzi		price	Il prezzo è giusto.	The price is fair.			A1							it_IT			it-wrd-0129	it word shopping a1
+la borsa	it	word	noun	la	f	le borse		bag	Ho dimenticato la borsa.	I forgot my bag.			A1							it_IT			it-wrd-0130	it word shopping a1
+il vestito	it	word	noun	il	m	i vestiti		dress; suit; (pl.) clothes	Ho comprato un vestito nuovo.	I bought a new dress.			A1							it_IT			it-wrd-0131	it word shopping a1
+la camicia	it	word	noun	la	f	le camicie		shirt	Questa camicia è troppo stretta.	This shirt is too tight.			A2							it_IT			it-wrd-0132	it word shopping a2
+le scarpe	it	word	noun	le	f	le scarpe		shoes	Queste scarpe sono comode.	These shoes are comfortable.			A1							it_IT			it-wrd-0133	it word shopping a1
+il mercato	it	word	noun	il	m	i mercati		market	Il sabato vado al mercato.	On Saturdays I go to the market.			A1							it_IT			it-wrd-0134	it word shopping a1
+la taglia	it	word	noun	la	f	le taglie		size (clothes)	Che taglia porta?	What size do you wear?			A2							it_IT			it-wrd-0135	it word shopping a2
+lo sconto	it	word	noun	lo	m	gli sconti		discount	C’è uno sconto del venti per cento.	There’s a twenty per cent discount.			B1							it_IT			it-wrd-0136	it word shopping b1
+la vita	it	word	noun	la	f	le vite		life	La vita è bella.	Life is beautiful.			A1							it_IT			it-wrd-0137	it word basic a1
+la cosa	it	word	noun	la	f	le cose		thing	Ho tante cose da fare.	I have lots of things to do.			A1							it_IT			it-wrd-0138	it word basic a1
+il nome	it	word	noun	il	m	i nomi		name	Come si scrive il tuo nome?	How do you spell your name?			A1							it_IT			it-wrd-0139	it word basic a1
+il telefono	it	word	noun	il	m	i telefoni		telephone	Ti chiamo al telefono stasera.	I’ll phone you tonight.			A1							it_IT			it-wrd-0140	it word basic a1
+la lettera	it	word	noun	la	f	le lettere		letter	Ho ricevuto una lettera.	I received a letter.			A1							it_IT			it-wrd-0141	it word basic a1
+il problema	it	word	noun	il	m	i problemi		problem	Nessun problema!	No problem!			A1							it_IT			it-wrd-0142	it word basic a1
+l’idea	it	word	noun	l’	f	le idee		idea	Che bella idea!	What a great idea!			A1							it_IT			it-wrd-0143	it word basic a1
+il paese	it	word	noun	il	m	i paesi		country; village	Vengo da un piccolo paese.	I come from a small village.			A2							it_IT			it-wrd-0144	it word society a2
+il mondo	it	word	noun	il	m	i mondi		world	Voglio girare il mondo.	I want to travel the world.			A2							it_IT			it-wrd-0145	it word society a2
+la storia	it	word	noun	la	f	le storie		history; story	Mi piace la storia dell’arte.	I like art history.			A2							it_IT			it-wrd-0146	it word culture a2
+il film	it	word	noun	il	m	i film		film	Hai visto l’ultimo film di Sorrentino?	Have you seen Sorrentino’s latest film?			A1							it_IT			it-wrd-0147	it word culture a1
+la musica	it	word	noun	la	f	le musiche		music	Ascolto musica mentre lavoro.	I listen to music while I work.			A1							it_IT			it-wrd-0148	it word culture a1
+la canzone	it	word	noun	la	f	le canzoni		song	Questa canzone è di Lucio Dalla.	This song is by Lucio Dalla.			A2							it_IT			it-wrd-0149	it word culture a2
+il giornale	it	word	noun	il	m	i giornali		newspaper	Leggo il giornale online.	I read the newspaper online.			A1							it_IT			it-wrd-0150	it word culture a1
+la festa	it	word	noun	la	f	le feste		party; holiday	Sabato faccio una festa.	On Saturday I’m having a party.			A1							it_IT			it-wrd-0151	it word culture a1
+il governo	it	word	noun	il	m	i governi		government	Il governo ha approvato la legge.	The government passed the law.			B1							it_IT			it-wrd-0152	it word society b1
+la legge	it	word	noun	la	f	le leggi		law	È contro la legge.	It’s against the law.			B1							it_IT			it-wrd-0153	it word society b1
+l’ambiente	it	word	noun	l’	m	gli ambienti		environment	Dobbiamo proteggere l’ambiente.	We must protect the environment.			B1							it_IT			it-wrd-0154	it word society b1
+la crisi	it	word	noun	la	f	le crisi		crisis	È un periodo di crisi.	It’s a time of crisis.			B1							it_IT			it-wrd-0155	it word society b1
+il cambiamento	it	word	noun	il	m	i cambiamenti		change	È un grande cambiamento.	It’s a big change.			B1							it_IT			it-wrd-0156	it word society b1
+l’opinione	it	word	noun	l’	f	le opinioni		opinion	Secondo la mia opinione, hai ragione.	In my opinion, you’re right.			B1							it_IT			it-wrd-0157	it word society b1
+essere	it	word	verb			sono, sei, è …; sono stato	essere	to be	Sono di Milano.	I’m from Milan.			A1							it_IT			it-wrd-0158	it word basic a1
+avere	it	word	verb			ho, hai, ha …; ho avuto		to have	Ho due fratelli.	I have two brothers.			A1							it_IT			it-wrd-0159	it word basic a1
+fare	it	word	verb			faccio, fai, fa …; ho fatto		to do, to make	Che lavoro fai?	What do you do for a living?			A1							it_IT			it-wrd-0160	it word basic a1
+andare	it	word	verb			vado, vai, va …; sono andato	essere	to go	Stasera andiamo al cinema.	Tonight we’re going to the cinema.			A1							it_IT			it-wrd-0161	it word movement a1
+venire	it	word	verb			vengo, vieni, viene …; sono venuto	essere	to come	Vieni con noi?	Are you coming with us?			A1							it_IT			it-wrd-0162	it word movement a1
+stare	it	word	verb			sto, stai, sta …; sono stato	essere	to stay; to be (well)	Come stai?	How are you?			A1							it_IT			it-wrd-0163	it word basic a1
+dare	it	word	verb			do, dai, dà …; ho dato		to give	Mi dai una mano?	Can you give me a hand?			A1							it_IT			it-wrd-0164	it word basic a1
+dire	it	word	verb			dico, dici, dice …; ho detto		to say, to tell	Cosa hai detto?	What did you say?			A1							it_IT			it-wrd-0165	it word basic a1
+volere	it	word	verb			voglio, vuoi, vuole …; ho voluto		to want	Voglio imparare l’italiano.	I want to learn Italian.			A1							it_IT			it-wrd-0166	it word basic a1
+potere	it	word	verb			posso, puoi, può …; ho potuto		can, to be able	Posso entrare?	May I come in?			A1							it_IT			it-wrd-0167	it word basic a1
+dovere	it	word	verb			devo, devi, deve …; ho dovuto		must, to have to	Devo partire domani.	I have to leave tomorrow.			A1							it_IT			it-wrd-0168	it word basic a1
+sapere	it	word	verb			so, sai, sa …; ho saputo		to know (a fact); can (a skill)	Sai nuotare?	Can you swim?			A1							it_IT			it-wrd-0169	it word basic a1
+conoscere	it	word	verb			conosco, conosci, conosce …; ho conosciuto		to know (a person, a place)	Conosci Marco?	Do you know Marco?			A1							it_IT			it-wrd-0170	it word basic a1
+parlare	it	word	verb			parlo, parli, parla …; ho parlato		to speak, to talk	Parli italiano?	Do you speak Italian?			A1							it_IT			it-wrd-0171	it word basic a1
+mangiare	it	word	verb			mangio, mangi, mangia …; ho mangiato		to eat	Cosa mangiamo stasera?	What are we eating tonight?			A1							it_IT			it-wrd-0172	it word food a1
+bere	it	word	verb			bevo, bevi, beve …; ho bevuto		to drink	Cosa bevi?	What are you drinking?			A1							it_IT			it-wrd-0173	it word food a1
+prendere	it	word	verb			prendo, prendi, prende …; ho preso		to take; to have (food, drink)	Prendo un cappuccino.	I’ll have a cappuccino.			A1							it_IT			it-wrd-0174	it word daily a1
+mettere	it	word	verb			metto, metti, mette …; ho messo		to put	Dove hai messo le chiavi?	Where did you put the keys?			A2							it_IT			it-wrd-0175	it word daily a2
+lavorare	it	word	verb			lavoro, lavori, lavora …; ho lavorato		to work	Lavoro in un ufficio.	I work in an office.			A1							it_IT			it-wrd-0176	it word work a1
+studiare	it	word	verb			studio, studi, studia …; ho studiato		to study	Studio medicina.	I’m studying medicine.			A1							it_IT			it-wrd-0177	it word school a1
+leggere	it	word	verb			leggo, leggi, legge …; ho letto		to read	Leggo un libro al mese.	I read one book a month.			A1							it_IT			it-wrd-0178	it word culture a1
+scrivere	it	word	verb			scrivo, scrivi, scrive …; ho scritto		to write	Ti scrivo un messaggio.	I’ll write you a message.			A1							it_IT			it-wrd-0179	it word school a1
+capire	it	word	verb			capisco, capisci, capisce …; ho capito		to understand	Non capisco.	I don’t understand.			A1							it_IT			it-wrd-0180	it word school a1
+finire	it	word	verb			finisco, finisci, finisce …; ho finito		to finish	A che ora finisci?	What time do you finish?			A1							it_IT			it-wrd-0181	it word work a1
+preferire	it	word	verb			preferisco, preferisci, preferisce …; ho preferito		to prefer	Preferisco il mare.	I prefer the sea.			A1							it_IT			it-wrd-0182	it word basic a1
+dormire	it	word	verb			dormo, dormi, dorme …; ho dormito		to sleep	Hai dormito bene?	Did you sleep well?			A1							it_IT			it-wrd-0183	it word daily a1
+aprire	it	word	verb			apro, apri, apre …; ho aperto		to open	Il museo apre alle nove.	The museum opens at nine.			A1							it_IT			it-wrd-0184	it word daily a1
+chiudere	it	word	verb			chiudo, chiudi, chiude …; ho chiuso		to close	Chiudi la porta, per favore.	Close the door, please.			A1							it_IT			it-wrd-0185	it word daily a1
+partire	it	word	verb			parto, parti, parte …; sono partito	essere	to leave, to depart	Il treno parte alle otto.	The train leaves at eight.			A1							it_IT			it-wrd-0186	it word travel a1
+arrivare	it	word	verb			arrivo, arrivi, arriva …; sono arrivato	essere	to arrive	A che ora arrivi?	What time do you arrive?			A1							it_IT			it-wrd-0187	it word travel a1
+tornare	it	word	verb			torno, torni, torna …; sono tornato	essere	to come back, to return	Torno subito.	I’ll be right back.			A1							it_IT			it-wrd-0188	it word movement a1
+uscire	it	word	verb			esco, esci, esce …; sono uscito	essere	to go out	Stasera esco con gli amici.	Tonight I’m going out with friends.			A1							it_IT			it-wrd-0189	it word movement a1
+restare	it	word	verb			resto, resti, resta …; sono restato	essere	to stay, to remain	Resto a casa.	I’m staying at home.			A2							it_IT			it-wrd-0190	it word movement a2
+rimanere	it	word	verb			rimango, rimani, rimane …; sono rimasto	essere	to stay, to remain	Siamo rimasti a Roma una settimana.	We stayed in Rome for a week.			A2							it_IT			it-wrd-0191	it word movement a2
+vedere	it	word	verb			vedo, vedi, vede …; ho visto		to see	Ci vediamo domani!	See you tomorrow!			A1							it_IT			it-wrd-0192	it word basic a1
+guardare	it	word	verb			guardo, guardi, guarda …; ho guardato		to look at, to watch	Guardo la TV.	I’m watching TV.			A1							it_IT			it-wrd-0193	it word daily a1
+sentire	it	word	verb			sento, senti, sente …; ho sentito		to hear; to feel	Mi senti?	Can you hear me?			A1							it_IT			it-wrd-0194	it word basic a1
+ascoltare	it	word	verb			ascolto, ascolti, ascolta …; ho ascoltato		to listen to	Ascolto la radio.	I listen to the radio.			A1							it_IT			it-wrd-0195	it word culture a1
+abitare	it	word	verb			abito, abiti, abita …; ho abitato		to live (somewhere)	Abito a Napoli.	I live in Naples.			A1							it_IT			it-wrd-0196	it word home a1
+vivere	it	word	verb			vivo, vivi, vive …; ho vissuto		to live	Vivo in Italia da due anni.	I’ve been living in Italy for two years.			A1							it_IT			it-wrd-0197	it word home a1
+comprare	it	word	verb			compro, compri, compra …; ho comprato		to buy	Ho comprato il pane.	I bought the bread.			A1							it_IT			it-wrd-0198	it word shopping a1
+pagare	it	word	verb			pago, paghi, paga …; ho pagato		to pay	Posso pagare con la carta?	Can I pay by card?			A1							it_IT			it-wrd-0199	it word shopping a1
+costare	it	word	verb			costo, costi, costa …; sono costato	essere	to cost	Quanto costa?	How much is it?			A1							it_IT			it-wrd-0200	it word shopping a1
+aspettare	it	word	verb			aspetto, aspetti, aspetta …; ho aspettato		to wait for	Ti aspetto qui.	I’ll wait for you here.			A1							it_IT			it-wrd-0201	it word daily a1
+cercare	it	word	verb			cerco, cerchi, cerca …; ho cercato		to look for	Cerco la stazione.	I’m looking for the station.			A1							it_IT			it-wrd-0202	it word daily a1
+trovare	it	word	verb			trovo, trovi, trova …; ho trovato		to find	Non trovo il telefono.	I can’t find my phone.			A1							it_IT			it-wrd-0203	it word daily a1
+chiamare	it	word	verb			chiamo, chiami, chiama …; ho chiamato		to call	Ti chiamo stasera.	I’ll call you tonight.			A1							it_IT			it-wrd-0204	it word daily a1
+chiamarsi	it	word	verb			mi chiamo, ti chiami, si chiama …; mi sono chiamato	essere	to be called	Come ti chiami?	What’s your name?			A1							it_IT			it-wrd-0205	it word people a1
+alzarsi	it	word	verb			mi alzo, ti alzi, si alza …; mi sono alzato	essere	to get up	Mi alzo alle sette.	I get up at seven.			A1							it_IT			it-wrd-0206	it word daily a1
+svegliarsi	it	word	verb			mi sveglio, ti svegli, si sveglia …; mi sono svegliato	essere	to wake up	Mi sono svegliato tardi.	I woke up late.			A2							it_IT			it-wrd-0207	it word daily a2
+divertirsi	it	word	verb			mi diverto, ti diverti, si diverte …; mi sono divertito	essere	to have fun	Ci siamo divertiti molto.	We had a lot of fun.			A2							it_IT			it-wrd-0208	it word feelings a2
+sposarsi	it	word	verb			mi sposo, ti sposi, si sposa …; mi sono sposato	essere	to get married	Si sposano a giugno.	They’re getting married in June.			A2							it_IT			it-wrd-0209	it word family a2
+cucinare	it	word	verb			cucino, cucini, cucina …; ho cucinato		to cook	Mio padre cucina benissimo.	My father cooks really well.			A1							it_IT			it-wrd-0210	it word food a1
+giocare	it	word	verb			gioco, giochi, gioca …; ho giocato		to play (a game, a sport)	I bambini giocano a calcio.	The children are playing football.			A1							it_IT			it-wrd-0211	it word daily a1
+nascere	it	word	verb			nasco, nasci, nasce …; sono nato	essere	to be born	Sono nato a Genova.	I was born in Genoa.			A2							it_IT			it-wrd-0212	it word people a2
+morire	it	word	verb			muoio, muori, muore …; sono morto	essere	to die	Il nonno è morto l’anno scorso.	Grandpa died last year.			A2							it_IT			it-wrd-0213	it word people a2
+piacere	it	word	verb			piaccio, piaci, piace …; sono piaciuto	essere	to please (mi piace = I like)	Mi piace il gelato.	I like ice cream.			A1							it_IT			it-wrd-0214	it word feelings a1
+pensare	it	word	verb			penso, pensi, pensa …; ho pensato		to think	Penso di sì.	I think so.			A1							it_IT			it-wrd-0215	it word basic a1
+credere	it	word	verb			credo, credi, crede …; ho creduto		to believe	Non ci credo!	I don’t believe it!			A2							it_IT			it-wrd-0216	it word basic a2
+sperare	it	word	verb			spero, speri, spera …; ho sperato		to hope	Spero di vederti presto.	I hope to see you soon.			A2							it_IT			it-wrd-0217	it word feelings a2
+aiutare	it	word	verb			aiuto, aiuti, aiuta …; ho aiutato		to help	Mi puoi aiutare?	Can you help me?			A1							it_IT			it-wrd-0218	it word basic a1
+chiedere	it	word	verb			chiedo, chiedi, chiede …; ho chiesto		to ask	Posso chiederti un favore?	Can I ask you a favour?			A2							it_IT			it-wrd-0219	it word basic a2
+rispondere	it	word	verb			rispondo, rispondi, risponde …; ho risposto		to answer	Non risponde al telefono.	He isn’t answering the phone.			A2							it_IT			it-wrd-0220	it word basic a2
+spiegare	it	word	verb			spiego, spieghi, spiega …; ho spiegato		to explain	Mi spieghi questa regola?	Can you explain this rule to me?			A2							it_IT			it-wrd-0221	it word school a2
+imparare	it	word	verb			imparo, impari, impara …; ho imparato		to learn	Sto imparando l’italiano.	I’m learning Italian.			A1							it_IT			it-wrd-0222	it word school a1
+insegnare	it	word	verb			insegno, insegni, insegna …; ho insegnato		to teach	Insegna inglese in un liceo.	She teaches English at a secondary school.			A2							it_IT			it-wrd-0223	it word school a2
+cominciare	it	word	verb			comincio, cominci, comincia …; ho cominciato		to begin, to start	Il film comincia alle nove.	The film starts at nine.			A1							it_IT			it-wrd-0224	it word time a1
+succedere	it	word	verb			succedo, succedi, succede …; sono successo	essere	to happen	Cos’è successo?	What happened?			A2							it_IT			it-wrd-0225	it word basic a2
+diventare	it	word	verb			divento, diventi, diventa …; sono diventato	essere	to become	È diventato medico.	He became a doctor.			A2							it_IT			it-wrd-0226	it word work a2
+decidere	it	word	verb			decido, decidi, decide …; ho deciso		to decide	Abbiamo deciso di partire.	We’ve decided to leave.			A2							it_IT			it-wrd-0227	it word basic a2
+scegliere	it	word	verb			scelgo, scegli, sceglie …; ho scelto		to choose	Hai scelto il ristorante?	Have you chosen the restaurant?			B1							it_IT			it-wrd-0228	it word basic b1
+perdere	it	word	verb			perdo, perdi, perde …; ho perso		to lose; to miss (a train)	Ho perso il treno.	I missed the train.			A2							it_IT			it-wrd-0229	it word travel a2
+vincere	it	word	verb			vinco, vinci, vince …; ho vinto		to win	Chi ha vinto la partita?	Who won the match?			A2							it_IT			it-wrd-0230	it word culture a2
+portare	it	word	verb			porto, porti, porta …; ho portato		to bring; to carry; to wear	Porto il vino.	I’ll bring the wine.			A1							it_IT			it-wrd-0231	it word daily a1
+lasciare	it	word	verb			lascio, lasci, lascia …; ho lasciato		to leave (something); to let	Ho lasciato l’ombrello in treno.	I left my umbrella on the train.			A2							it_IT			it-wrd-0232	it word daily a2
+viaggiare	it	word	verb			viaggio, viaggi, viaggia …; ho viaggiato		to travel	Mi piace viaggiare.	I love travelling.			A1							it_IT			it-wrd-0233	it word travel a1
+camminare	it	word	verb			cammino, cammini, cammina …; ho camminato		to walk	Camminiamo un po’?	Shall we walk for a bit?			A2							it_IT			it-wrd-0234	it word movement a2
+correre	it	word	verb			corro, corri, corre …; ho corso		to run	Corro tutte le mattine.	I run every morning.			A2							it_IT			it-wrd-0235	it word movement a2
+salire	it	word	verb			salgo, sali, sale …; sono salito	essere	to go up; to get on	Sali sull’autobus!	Get on the bus!			A2							it_IT			it-wrd-0236	it word movement a2
+scendere	it	word	verb			scendo, scendi, scende …; sono sceso	essere	to go down; to get off	Scendo alla prossima fermata.	I’m getting off at the next stop.			A2							it_IT			it-wrd-0237	it word movement a2
+entrare	it	word	verb			entro, entri, entra …; sono entrato	essere	to come in, to enter	Posso entrare?	May I come in?			A1							it_IT			it-wrd-0238	it word movement a1
+pulire	it	word	verb			pulisco, pulisci, pulisce …; ho pulito		to clean	Pulisco la casa il sabato.	I clean the house on Saturdays.			A2							it_IT			it-wrd-0239	it word home a2
+mandare	it	word	verb			mando, mandi, manda …; ho mandato		to send	Ti mando le foto.	I’ll send you the photos.			A2							it_IT			it-wrd-0240	it word daily a2
+ricordare	it	word	verb			ricordo, ricordi, ricorda …; ho ricordato		to remember	Non ricordo il suo nome.	I don’t remember his name.			A2							it_IT			it-wrd-0241	it word basic a2
+dimenticare	it	word	verb			dimentico, dimentichi, dimentica …; ho dimenticato		to forget	Ho dimenticato le chiavi.	I forgot my keys.			A2							it_IT			it-wrd-0242	it word basic a2
+riuscire	it	word	verb			riesco, riesci, riesce …; sono riuscito	essere	to manage, to succeed	Non riesco a dormire.	I can’t get to sleep.			B1							it_IT			it-wrd-0243	it word basic b1
+sembrare	it	word	verb			sembro, sembri, sembra …; sono sembrato	essere	to seem	Sembra stanco.	He seems tired.			B1							it_IT			it-wrd-0244	it word feelings b1
+bastare	it	word	verb			basto, basti, basta …; sono bastato	essere	to be enough	Basta così, grazie.	That’s enough, thanks.			B1							it_IT			it-wrd-0245	it word basic b1
+grande	it	word	adjective			grande, grandi		big; great; grown-up	Abitiamo in una casa grande.	We live in a big house.			A1							it_IT			it-wrd-0246	it word adjectives a1
+piccolo	it	word	adjective			piccolo, piccola, piccoli, piccole		small, little	Ho un cane piccolo.	I have a small dog.			A1							it_IT			it-wrd-0247	it word adjectives a1
+bello	it	word	adjective			bello, bella, belli, belle		beautiful, nice, lovely	Che bella giornata!	What a lovely day!			A1							it_IT			it-wrd-0248	it word adjectives a1
+brutto	it	word	adjective			brutto, brutta, brutti, brutte		ugly; bad (weather)	Oggi fa brutto tempo.	The weather is bad today.			A1							it_IT			it-wrd-0249	it word adjectives a1
+buono	it	word	adjective			buono, buona, buoni, buone		good; tasty	Questa pizza è buonissima.	This pizza is delicious.			A1							it_IT			it-wrd-0250	it word adjectives a1
+cattivo	it	word	adjective			cattivo, cattiva, cattivi, cattive		bad; naughty; nasty	Non essere cattivo!	Don’t be mean!			A1							it_IT			it-wrd-0251	it word adjectives a1
+nuovo	it	word	adjective			nuovo, nuova, nuovi, nuove		new	Ho un telefono nuovo.	I have a new phone.			A1							it_IT			it-wrd-0252	it word adjectives a1
+vecchio	it	word	adjective			vecchio, vecchia, vecchi, vecchie		old	Questa casa è molto vecchia.	This house is very old.			A1							it_IT			it-wrd-0253	it word adjectives a1
+giovane	it	word	adjective			giovane, giovani		young	È un medico giovane.	He’s a young doctor.			A1							it_IT			it-wrd-0254	it word adjectives a1
+lungo	it	word	adjective			lungo, lunga, lunghi, lunghe		long	È stata una giornata lunga.	It’s been a long day.			A1							it_IT			it-wrd-0255	it word adjectives a1
+corto	it	word	adjective			corto, corta, corti, corte		short	Ha i capelli corti.	She has short hair.			A2							it_IT			it-wrd-0256	it word adjectives a2
+alto	it	word	adjective			alto, alta, alti, alte		tall, high	Marco è molto alto.	Marco is very tall.			A1							it_IT			it-wrd-0257	it word adjectives a1
+basso	it	word	adjective			basso, bassa, bassi, basse		short, low	Il tavolo è troppo basso.	The table is too low.			A1							it_IT			it-wrd-0258	it word adjectives a1
+caro	it	word	adjective			caro, cara, cari, care		dear; expensive	Milano è una città cara.	Milan is an expensive city.			A1							it_IT			it-wrd-0259	it word shopping a1
+economico	it	word	adjective			economico, economica, economici, economiche		cheap	Cerco un albergo economico.	I’m looking for a cheap hotel.			A2							it_IT			it-wrd-0260	it word shopping a2
+facile	it	word	adjective			facile, facili		easy	L’esercizio è facile.	The exercise is easy.			A1							it_IT			it-wrd-0261	it word school a1
+difficile	it	word	adjective			difficile, difficili		difficult	L’italiano non è difficile.	Italian isn’t difficult.			A1							it_IT			it-wrd-0262	it word school a1
+felice	it	word	adjective			felice, felici		happy	Sono felice di vederti.	I’m happy to see you.			A1							it_IT			it-wrd-0263	it word feelings a1
+triste	it	word	adjective			triste, tristi		sad	Perché sei triste?	Why are you sad?			A1							it_IT			it-wrd-0264	it word feelings a1
+stanco	it	word	adjective			stanco, stanca, stanchi, stanche		tired	Sono stanchissimo.	I’m really tired.			A1							it_IT			it-wrd-0265	it word feelings a1
+contento	it	word	adjective			contento, contenta, contenti, contente		glad, pleased	Siamo contenti del risultato.	We’re pleased with the result.			A1							it_IT			it-wrd-0266	it word feelings a1
+arrabbiato	it	word	adjective			arrabbiato, arrabbiata, arrabbiati, arrabbiate		angry	Perché sei arrabbiata?	Why are you angry?			A2							it_IT			it-wrd-0267	it word feelings a2
+simpatico	it	word	adjective			simpatico, simpatica, simpatici, simpatiche		nice, likeable	Il tuo amico è simpatico.	Your friend is nice.			A1							it_IT			it-wrd-0268	it word people a1
+gentile	it	word	adjective			gentile, gentili		kind, polite	Grazie, sei molto gentile.	Thanks, you’re very kind.			A1							it_IT			it-wrd-0269	it word people a1
+caldo	it	word	adjective			caldo, calda, caldi, calde		hot, warm	Il caffè è troppo caldo.	The coffee is too hot.			A1							it_IT			it-wrd-0270	it word weather a1
+freddo	it	word	adjective			freddo, fredda, freddi, fredde		cold	L’acqua è fredda.	The water is cold.			A1							it_IT			it-wrd-0271	it word weather a1
+pieno	it	word	adjective			pieno, piena, pieni, piene		full	Il treno è pieno.	The train is full.			A2							it_IT			it-wrd-0272	it word adjectives a2
+vuoto	it	word	adjective			vuoto, vuota, vuoti, vuote		empty	La bottiglia è vuota.	The bottle is empty.			A2							it_IT			it-wrd-0273	it word adjectives a2
+pronto	it	word	adjective			pronto, pronta, pronti, pronte		ready; hello (on the phone)	La cena è pronta!	Dinner’s ready!			A1							it_IT			it-wrd-0274	it word daily a1
+libero	it	word	adjective			libero, libera, liberi, libere		free	Questo posto è libero?	Is this seat free?			A1							it_IT			it-wrd-0275	it word daily a1
+importante	it	word	adjective			importante, importanti		important	È importante dormire bene.	It’s important to sleep well.			A2							it_IT			it-wrd-0276	it word basic a2
+possibile	it	word	adjective			possibile, possibili		possible	È possibile prenotare?	Is it possible to book?			A2							it_IT			it-wrd-0277	it word basic a2
+vero	it	word	adjective			vero, vera, veri, vere		true	Non è vero!	That’s not true!			A1							it_IT			it-wrd-0278	it word basic a1
+sicuro	it	word	adjective			sicuro, sicura, sicuri, sicure		sure; safe	Sei sicuro?	Are you sure?			A2							it_IT			it-wrd-0279	it word basic a2
+diverso	it	word	adjective			diverso, diversa, diversi, diverse		different	Siamo molto diversi.	We’re very different.			A2							it_IT			it-wrd-0280	it word adjectives a2
+stesso	it	word	adjective			stesso, stessa, stessi, stesse		same	Abbiamo la stessa età.	We’re the same age.			A2							it_IT			it-wrd-0281	it word adjectives a2
+italiano	it	word	adjective			italiano, italiana, italiani, italiane		Italian	La cucina italiana è famosa.	Italian cooking is famous.			A1							it_IT			it-wrd-0282	it word culture a1
+rosso	it	word	adjective			rosso, rossa, rossi, rosse		red	Un bicchiere di vino rosso.	A glass of red wine.			A1							it_IT			it-wrd-0283	it word adjectives a1
+bianco	it	word	adjective			bianco, bianca, bianchi, bianche		white	La neve è bianca.	Snow is white.			A1							it_IT			it-wrd-0284	it word adjectives a1
+verde	it	word	adjective			verde, verdi		green	Mi piace il verde.	I like green.			A1							it_IT			it-wrd-0285	it word adjectives a1
+blu	it	word	adjective					blue (dark), never changes	Ho una giacca blu.	I have a blue jacket.			A1							it_IT			it-wrd-0286	it word adjectives a1
+azzurro	it	word	adjective			azzurro, azzurra, azzurri, azzurre		light blue	Il cielo è azzurro.	The sky is blue.			A1							it_IT			it-wrd-0287	it word adjectives a1
+nero	it	word	adjective			nero, nera, neri, nere		black	Prendo un caffè nero.	I’ll have a black coffee.			A1							it_IT			it-wrd-0288	it word adjectives a1
+ricco	it	word	adjective			ricco, ricca, ricchi, ricche		rich	Non sono ricco.	I’m not rich.			A2							it_IT			it-wrd-0289	it word society a2
+povero	it	word	adjective			povero, povera, poveri, povere		poor	Povero te!	Poor you!			A2							it_IT			it-wrd-0290	it word society a2
+pubblico	it	word	adjective			pubblico, pubblica, pubblici, pubbliche		public	I trasporti pubblici funzionano bene.	Public transport works well.			B1							it_IT			it-wrd-0291	it word society b1
+molto	it	word	adverb					very; a lot (adj.: much, many)	Ti ringrazio molto.	Thank you very much.			A1							it_IT			it-wrd-0292	it word basic a1
+poco	it	word	adverb					little, not much	Mangio poco la sera.	I don’t eat much in the evening.			A1							it_IT			it-wrd-0293	it word basic a1
+bene	it	word	adverb					well	Sto bene, grazie.	I’m fine, thanks.			A1							it_IT			it-wrd-0294	it word basic a1
+male	it	word	adverb					badly	Ho dormito male.	I slept badly.			A1							it_IT			it-wrd-0295	it word basic a1
+sempre	it	word	adverb					always	Arrivi sempre in ritardo!	You’re always late!			A1							it_IT			it-wrd-0296	it word time a1
+mai	it	word	adverb					never; ever	Non bevo mai il caffè.	I never drink coffee.			A1							it_IT			it-wrd-0297	it word time a1
+spesso	it	word	adverb					often	Andiamo spesso al cinema.	We often go to the cinema.			A1							it_IT			it-wrd-0298	it word time a1
+ancora	it	word	adverb					still; again; yet	Sei ancora qui?	Are you still here?			A1							it_IT			it-wrd-0299	it word time a1
+già	it	word	adverb					already	Hai già mangiato?	Have you already eaten?			A1							it_IT			it-wrd-0300	it word time a1
+subito	it	word	adverb					immediately, right away	Arrivo subito!	I’m coming right away!			A1							it_IT			it-wrd-0301	it word time a1
+presto	it	word	adverb					early; soon	A presto!	See you soon!			A1							it_IT			it-wrd-0302	it word time a1
+tardi	it	word	adverb					late	È tardi, devo andare.	It’s late, I have to go.			A1							it_IT			it-wrd-0303	it word time a1
+oggi	it	word	adverb					today	Oggi fa caldo.	It’s hot today.			A1							it_IT			it-wrd-0304	it word time a1
+domani	it	word	adverb					tomorrow	Ci vediamo domani.	See you tomorrow.			A1							it_IT			it-wrd-0305	it word time a1
+ieri	it	word	adverb					yesterday	Ieri sono andato al mare.	Yesterday I went to the seaside.			A1							it_IT			it-wrd-0306	it word time a1
+adesso	it	word	adverb					now	Adesso non posso.	I can’t right now.			A1							it_IT			it-wrd-0307	it word time a1
+qui	it	word	adverb					here	Vieni qui!	Come here!			A1							it_IT			it-wrd-0308	it word basic a1
+lì	it	word	adverb					there	Metti la borsa lì.	Put the bag there.			A1							it_IT			it-wrd-0309	it word basic a1
+insieme	it	word	adverb					together	Ceniamo insieme stasera?	Shall we have dinner together tonight?			A1							it_IT			it-wrd-0310	it word basic a1
+forse	it	word	adverb					maybe, perhaps	Forse domani piove.	Maybe it will rain tomorrow.			A1							it_IT			it-wrd-0311	it word basic a1
+purtroppo	it	word	adverb					unfortunately	Purtroppo non posso venire.	Unfortunately I can’t come.			A2							it_IT			it-wrd-0312	it word basic a2
+quasi	it	word	adverb					almost	Ho quasi finito.	I’ve almost finished.			A2							it_IT			it-wrd-0313	it word basic a2
+davvero	it	word	adverb					really	Davvero? Non ci credo!	Really? I don’t believe it!			A2							it_IT			it-wrd-0314	it word basic a2
+invece	it	word	adverb					instead; on the other hand	Io prendo il tè, tu invece?	I’ll have tea, what about you?			A2							it_IT			it-wrd-0315	it word basic a2
+perché	it	word	conjunction					because; why	Perché ridi?	Why are you laughing?			A1							it_IT			it-wrd-0316	it word questions a1
+quando	it	word	conjunction					when	Quando parti?	When are you leaving?			A1							it_IT			it-wrd-0317	it word questions a1
+dove	it	word	adverb					where	Dove abiti?	Where do you live?			A1							it_IT			it-wrd-0318	it word questions a1
+come	it	word	adverb					how; like, as	Come stai?	How are you?			A1							it_IT			it-wrd-0319	it word questions a1
+quanto	it	word	adverb					how much, how many	Quanto costa?	How much is it?			A1							it_IT			it-wrd-0320	it word questions a1
+chi	it	word	pronoun					who	Chi è?	Who is it?			A1							it_IT			it-wrd-0321	it word questions a1
+che cosa	it	word	pronoun					what	Che cosa fai stasera?	What are you doing tonight?			A1							it_IT			it-wrd-0322	it word questions a1
+quale	it	word	pronoun					which	Quale preferisci?	Which do you prefer?			A1							it_IT			it-wrd-0323	it word questions a1
+ma	it	word	conjunction					but	Vorrei venire, ma non posso.	I’d like to come, but I can’t.			A1							it_IT			it-wrd-0324	it word basic a1
+anche	it	word	adverb					also, too; even	Vengo anche io.	I’m coming too.			A1							it_IT			it-wrd-0325	it word basic a1
+se	it	word	conjunction					if; whether	Se vuoi, ti accompagno.	If you like, I’ll go with you.			A2							it_IT			it-wrd-0326	it word basic a2
+mentre	it	word	conjunction					while	Mentre cucino, ascolto la radio.	While I cook, I listen to the radio.			A2							it_IT			it-wrd-0327	it word basic a2
+benché	it	word	conjunction					although (+ congiuntivo)	Benché sia stanco, esco.	Although I’m tired, I’m going out.			B1							it_IT			it-wrd-0328	it word basic b1
+quindi	it	word	conjunction					so, therefore	Piove, quindi resto a casa.	It’s raining, so I’m staying at home.			A2							it_IT			it-wrd-0329	it word basic a2
+uno	it	word	number					one	Ho un fratello e una sorella.	I have a brother and a sister.			A1							it_IT			it-wrd-0330	it word numbers a1
+due	it	word	number					two	Due caffè, per favore.	Two coffees, please.			A1							it_IT			it-wrd-0331	it word numbers a1
+tre	it	word	number					three	Ci sono tre camere.	There are three rooms.			A1							it_IT			it-wrd-0332	it word numbers a1
+dieci	it	word	number					ten	Arrivo tra dieci minuti.	I’ll be there in ten minutes.			A1							it_IT			it-wrd-0333	it word numbers a1
+venti	it	word	number					twenty	Ho venti anni.	I’m twenty.			A1							it_IT			it-wrd-0334	it word numbers a1
+cento	it	word	number					a hundred	Costa cento euro.	It costs a hundred euros.			A1							it_IT			it-wrd-0335	it word numbers a1
+mille	it	word	number					a thousand (pl. mila)	Duemila persone.	Two thousand people.			A1							it_IT			it-wrd-0336	it word numbers a1
+primo	it	word	adjective					first	È la prima volta che vengo qui.	It’s the first time I’ve come here.			A1							it_IT			it-wrd-0337	it word numbers a1
+buongiorno	it	phrase	phrase					good morning, hello	Buongiorno, signora!	Good morning, madam!			A1							it_IT			it-wrd-0338	it word phrases a1
+buonasera	it	phrase	phrase					good evening	Buonasera, un tavolo per due?	Good evening, a table for two?			A1							it_IT			it-wrd-0339	it word phrases a1
+ciao	it	phrase	phrase					hi; bye	Ciao, come stai?	Hi, how are you?			A1							it_IT			it-wrd-0340	it word phrases a1
+arrivederci	it	phrase	phrase					goodbye	Grazie e arrivederci!	Thank you and goodbye!			A1							it_IT			it-wrd-0341	it word phrases a1
+per favore	it	phrase	phrase					please	Un caffè, per favore.	A coffee, please.			A1							it_IT			it-wrd-0342	it word phrases a1
+grazie	it	phrase	phrase					thank you	Grazie mille!	Thanks a lot!			A1							it_IT			it-wrd-0343	it word phrases a1
+prego	it	phrase	phrase					you’re welcome; please, go ahead	Prego, si accomodi.	Please, take a seat.			A1							it_IT			it-wrd-0344	it word phrases a1
+scusi	it	phrase	phrase					excuse me (formal)	Scusi, dov’è la stazione?	Excuse me, where’s the station?			A1							it_IT			it-wrd-0345	it word phrases a1
+va bene	it	phrase	phrase					OK, all right	Va bene, ci vediamo alle otto.	OK, see you at eight.			A1							it_IT			it-wrd-0346	it word phrases a1
+non vedo l’ora	it	phrase	phrase					I can’t wait	Non vedo l’ora di partire!	I can’t wait to leave!			B1							it_IT			it-wrd-0347	it word phrases b1
+in bocca al lupo	it	phrase	phrase					good luck (reply: crepi!)	In bocca al lupo per l’esame!	Good luck with the exam!			B1							it_IT			it-wrd-0348	it word phrases b1
+fare una passeggiata	it	phrase	phrase					to go for a walk	Facciamo una passeggiata?	Shall we go for a walk?			A2							it_IT			it-wrd-0349	it word phrases a2
+avere fame	it	phrase	phrase					to be hungry	Ho una fame da lupo!	I’m starving!			A1							it_IT			it-wrd-0350	it word phrases a1
+avere ragione	it	phrase	phrase					to be right	Hai ragione tu.	You’re right.			A2							it_IT			it-wrd-0351	it word phrases a2
+c’è	it	phrase	phrase					there is	C’è un bar qui vicino?	Is there a café near here?			A1							it_IT			it-wrd-0352	it word phrases a1
+d’accordo	it	phrase	phrase					agreed, OK	Sono d’accordo con te.	I agree with you.			A2							it_IT			it-wrd-0353	it word phrases a2

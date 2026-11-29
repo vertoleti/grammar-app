@@ -1,0 +1,191 @@
+# The present {#present}
+
+## Regular verbs {#pres-reg}
+
+@for it-pres:reg
+
+Italian verbs end in -are, -ere or -ire. Take off the ending and add the endings for each person. The subject pronoun (io, tu …) is usually left out, because the ending shows it.
+
+| | parlare | prendere | dormire |
+| io | parlo | prendo | dormo |
+| tu | parli | prendi | dormi |
+| lui, lei, Lei | parla | prende | dorme |
+| noi | parliamo | prendiamo | dormiamo |
+| voi | parlate | prendete | dormite |
+| loro | parlano | prendono | dormono |
+
+Spelling: verbs in -care, -gare add h before i (_paghi, cerchiamo_); verbs in -ciare, -giare keep only one i (_mangi, cominciamo_).
+
+## -isc- verbs {#pres-isc}
+
+@for it-pres:isc
+
+Many -ire verbs add -isc- in four persons. noi and voi stay regular.
+
+| | capire | finire |
+| io | capisco | finisco |
+| tu | capisci | finisci |
+| lui, lei | capisce | finisce |
+| noi | capiamo | finiamo |
+| voi | capite | finite |
+| loro | capiscono | finiscono |
+
+Like capire: _finire, preferire, pulire, spedire, costruire, restituire_. Without -isc-: _aprire, dormire, partire, sentire, seguire, offrire, servire_.
+
+## Irregular verbs {#pres-irr}
+
+@for it-pres:irr
+
+| | essere | avere | andare | fare | venire | stare |
+| io | sono | ho | vado | faccio | vengo | sto |
+| tu | sei | hai | vai | fai | vieni | stai |
+| lui, lei | è | ha | va | fa | viene | sta |
+| noi | siamo | abbiamo | andiamo | facciamo | veniamo | stiamo |
+| voi | siete | avete | andate | fate | venite | state |
+| loro | sono | hanno | vanno | fanno | vengono | stanno |
+
+| | volere | potere | dovere | sapere | uscire | dire |
+| io | voglio | posso | devo | so | esco | dico |
+| tu | vuoi | puoi | devi | sai | esci | dici |
+| lui, lei | vuole | può | deve | sa | esce | dice |
+| noi | vogliamo | possiamo | dobbiamo | sappiamo | usciamo | diciamo |
+| voi | volete | potete | dovete | sapete | uscite | dite |
+| loro | vogliono | possono | devono | sanno | escono | dicono |
+
+Also: _bere_ (bevo, bevi …), _dare_ (do, dai, dà, diamo, date, danno), _rimanere_ (rimango … rimangono), _tenere_ (tengo, tieni …).
+
+## Reflexive verbs {#pres-rifl}
+
+@for it-pres:rifl
+
+A reflexive verb has a pronoun that refers back to the subject. The infinitive ends in -si: _alzarsi_ (to get up), _chiamarsi_ (to be called).
+
+| | alzarsi |
+| io | mi alzo |
+| tu | ti alzi |
+| lui, lei | si alza |
+| noi | ci alziamo |
+| voi | vi alzate |
+| loro | si alzano |
+
+In the plural it often means “each other”: _ci vediamo domani_ (see you tomorrow). Without the pronoun the verb acts on someone else: _lavo la macchina_ but _mi lavo_.
+
+# Past tenses {#past}
+
+## Passato prossimo: avere or essere {#pp-aux}
+
+@for it-pass:aux, it-pass:doppio
+
+The passato prossimo is the present of avere or essere + the participle. It is the everyday past for single, finished events.
+
+| essere | avere |
+| going, coming, arriving, leaving: andare, venire, arrivare, partire, tornare, entrare, uscire | verbs with a direct object: mangiare, leggere, comprare, vedere |
+| staying: restare, rimanere, stare | most activities: lavorare, dormire, camminare, viaggiare |
+| changing: nascere, morire, diventare | |
+| essere, piacere, succedere, costare, sembrare | |
+| every reflexive verb: mi sono alzato | |
+
+Some verbs take both: with an object avere (_ho finito il lavoro, abbiamo passato l’estate_), without one essere (_il film è finito, le vacanze sono passate_). Modals take the auxiliary of the next verb: _ho voluto mangiare, sono dovuto partire_.
+
+## Participles {#participles}
+
+@for it-pass:part
+
+Regular: _-are → -ato_ (parlato), _-ere → -uto_ (venduto), _-ire → -ito_ (dormito).
+
+| Verb | Participle | Verb | Participle |
+| fare | fatto | mettere | messo |
+| dire | detto | vedere | visto |
+| leggere | letto | chiudere | chiuso |
+| scrivere | scritto | chiedere | chiesto |
+| prendere | preso | rimanere | rimasto |
+| aprire | aperto | vincere | vinto |
+| essere, stare | stato | nascere | nato |
+| venire | venuto | morire | morto |
+| bere | bevuto | scegliere | scelto |
+| decidere | deciso | correre | corso |
+
+## Agreement of the participle {#pp-agree}
+
+@for it-pass:accordo
+
+With essere the participle agrees with the subject like an adjective: _Maria è partita, i ragazzi sono andati, le amiche sono andate_.
+
+With avere it normally stays -o: _Maria ha fatto una torta_. It agrees only with a direct object pronoun that comes before it: lo, la, li, le, and ne.
+
+> Hai visto Giulia? Sì, l’ho vista. — Did you see Giulia? Yes, I saw her.
+> Le mele? Le ho comprate. — The apples? I bought them.
+> Quanti libri hai letto? Ne ho letti tre. — How many books have you read? I’ve read three.
+
+## Imperfetto {#imperfetto}
+
+@for it-imp:abit, it-imp:sfondo
+
+The imperfetto describes the background: habits, descriptions, states, and actions in progress. The passato prossimo tells what happened.
+
+| imperfetto | passato prossimo |
+| habits: di solito, sempre, ogni estate, da bambino | one event: ieri, l’anno scorso, una volta, all’improvviso |
+| descriptions, age, weather, time | a set length: tre ore, cinque anni |
+| an action in progress (mentre …) | the event that interrupts it |
+| states and reasons: ero stanco, volevo, sapevo | |
+
+| | parlare | prendere | dormire | essere |
+| io | parlavo | prendevo | dormivo | ero |
+| tu | parlavi | prendevi | dormivi | eri |
+| lui, lei | parlava | prendeva | dormiva | era |
+| noi | parlavamo | prendevamo | dormivamo | eravamo |
+| voi | parlavate | prendevate | dormivate | eravate |
+| loro | parlavano | prendevano | dormivano | erano |
+
+Irregular stems: _fare → facevo, dire → dicevo, bere → bevevo_.
+
+> Mentre facevo la doccia, è suonato il telefono. — While I was having a shower, the phone rang.
+
+## Trapassato prossimo {#trapassato}
+
+@for it-imp:trap
+
+avere or essere in the imperfetto + participle: _avevo mangiato, era partito_. It is for something that had already happened before another past event.
+
+> Quando sono arrivato, il treno era già partito. — When I arrived, the train had already left.
+
+# Future and conditional {#future}
+
+## Futuro semplice {#futuro}
+
+@for it-fut:fut
+
+| | parlare | prendere | partire |
+| io | parlerò | prenderò | partirò |
+| tu | parlerai | prenderai | partirai |
+| lui, lei | parlerà | prenderà | partirà |
+| noi | parleremo | prenderemo | partiremo |
+| voi | parlerete | prenderete | partirete |
+| loro | parleranno | prenderanno | partiranno |
+
+Short stems: _andare → andrò, avere → avrò, potere → potrò, dovere → dovrò, sapere → saprò, vedere → vedrò, vivere → vivrò_; double r: _venire → verrò, volere → vorrò, rimanere → rimarrò, bere → berrò_; _essere → sarò, fare → farò, dare → darò, stare → starò_.
+
+Italian uses the future after _quando_ and _se_ when the meaning is future: _Quando sarò grande …_. It also expresses a guess about now: _Dov’è Marco? Sarà al lavoro._ (He’s probably at work.)
+
+## Condizionale {#condizionale}
+
+@for it-fut:cond
+
+Same stem as the future, with the endings -ei, -esti, -ebbe, -emmo, -este, -ebbero: _parlerei, vorrei, sarebbe, verremmo_.
+
+| Use | Example |
+| polite requests | Vorrei un caffè. Potresti aiutarmi? |
+| advice | Dovresti riposare. Al tuo posto, parlerei con lui. |
+| wishes | Mi piacerebbe vivere al mare. |
+| reported, unconfirmed news | Il ministro darebbe le dimissioni. |
+
+!! Future noi ends in -emo, conditional noi in -emmo: _verremo_ (we will come), _verremmo_ (we would come).
+
+## Condizionale passato {#cond-passato}
+
+@for it-fut:condp
+
+avere or essere in the conditional + participle: _avrei voluto, sarebbe venuto_. It is for what would have happened, and for a future seen from the past (where English uses “would”).
+
+> Avrei voluto venire, ma ero malato. — I would have liked to come, but I was ill.
+> Ha detto che sarebbe venuto. — He said he would come.

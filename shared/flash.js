@@ -9,7 +9,7 @@
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const strip = s => String(s || '').replace(/<[^>]+>/g, '');
-  const bare = s => L === 'vi' ? String(s || '').normalize('NFC') : String(s || '').normalize('NFD').replace(/́/g, '').normalize('NFC');   // in Vietnamese the acute is a tone, not a stress mark
+  const bare = s => L === 'vi' || L === 'it' ? String(s || '').normalize('NFC') : String(s || '').normalize('NFD').replace(/́/g, '').normalize('NFC');   // in Vietnamese the acute is a tone, not a stress mark
   const fold = s => bare(strip(s)).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ё/g, 'е').replace(/ß/g, 'ss');
   const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   const MIN = 60000, DAY = 86400000;

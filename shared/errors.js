@@ -67,5 +67,22 @@ window.GR_ERRORS = {
     particle: { name: 'Sentence-end particle', tip: 'nhé (friendly), nhỉ (isn’t it?), ạ (polite), đi (go on), à (surprise), chứ (surely).' },
     form: { name: 'Wrong word', tip: 'The rule was right, but the word wasn’t.' },
     spot: { name: 'Didn’t spot the mistake', tip: 'Check the classifier, the time marker and the “not” word first.' }
+  },
+  it: {
+    article: { name: 'Article', tip: 'lo / uno / gli before s + consonant, z, gn, ps; l’ before a vowel; un for every masculine noun, un’ only for feminine ones.' },
+    gender: { name: 'Gender of the noun', tip: 'Learn each noun with its article: il problema, la mano, il latte, la notte.' },
+    prep: { name: 'Preposition', tip: 'a + city, in + country; da + person; da + present for “since”; a, di, da, in, su join the article (al, del, dal, nel, sul).' },
+    agree: { name: 'Agreement', tip: 'Adjectives and participles with essere agree with the noun: -o, -a, -i, -e. A mixed group is masculine plural.' },
+    aux: { name: 'avere or essere', tip: 'essere for going somewhere, staying, changing, and all reflexive verbs; avere for verbs with an object and most activities.' },
+    participle: { name: 'Participle', tip: 'Irregular participles: fatto, detto, letto, scritto, preso, messo, visto, chiuso, chiesto, rimasto, aperto.' },
+    tense: { name: 'Tense', tip: 'imperfetto for habits, descriptions and background; passato prossimo for single events; trapassato for what had already happened.' },
+    mood: { name: 'Mood (subjunctive or not)', tip: 'congiuntivo after penso, voglio, spero, è importante che, benché, prima che; indicative after so che, è vero che, anche se, perché (because).' },
+    cond: { name: 'Conditional or future', tip: 'future for plans and guesses (sarà); conditional for wishes and advice (vorrei, dovresti); se + congiuntivo imperfetto, then the conditional.' },
+    pronoun: { name: 'Pronoun', tip: 'Direct (lo, la, li, le) without a; indirect (gli, le) with a + person; ci for places and a + thing; ne for quantities and di + thing.' },
+    possessive: { name: 'Possessive', tip: 'No article with a singular family word (mia madre), but with everything else (la mia macchina, i miei genitori, il loro padre).' },
+    compare: { name: 'Comparison', tip: 'più … di for two things; più … che for two qualities, verbs or quantities; il migliore, never il più migliore.' },
+    order: { name: 'Word order', tip: 'Pronouns go before a conjugated verb and are attached to infinitives, gerunds and the tu imperative.' },
+    form: { name: 'Wrong form', tip: 'The rule was right, but the form wasn’t. Look at the full table after a mistake.' },
+    spot: { name: 'Didn’t spot the mistake', tip: 'Check the article, the auxiliary and the agreement first, then the mood after che.' }
   }
 };

@@ -72,7 +72,7 @@ ANALYSIS = '''<section class="xcard"><h2>Diagnosis</h2><div id="summary"></div><
 <section class="xcard"><h2>Over time</h2><div id="trend"></div></section>
 <section class="xcard"><h2>Words</h2><div id="words"></div></section>
 <section class="xcard"><h2>Plan for this week</h2><div id="plan"></div><p class="abtns"><button class="btn" id="copy" type="button">Copy as text</button></p><p class="note">The text version lists your weak topics, mix-ups and examples. Paste it into a message to a teacher, or to Claude for a deeper look.</p><textarea id="copytext" hidden readonly rows="8" style="width:100%"></textarea></section>'''
-for lang, cat in (('ru', 'catalog'), ('de', 'catalog-de'), ('tr', 'catalog-tr'), ('vi', 'catalog-vi')):
+for lang, cat in (('ru', 'catalog'), ('de', 'catalog-de'), ('tr', 'catalog-tr'), ('vi', 'catalog-vi'), ('it', 'catalog-it')):
     path = ('' if lang == 'ru' else lang + '/') + 'analysis/index.html'
     built.append(shell(path, lang, 'Анализ', 'Where you need help', '?', '#b23a48', ANALYSIS,
       '<script src="{R}shared/levels.js"></script>\n<script src="{R}shared/%s.js"></script>\n<script src="{R}shared/guide-map.js"></script>\n<script src="{R}shared/errors.js"></script>\n<script src="{R}shared/coach.js"></script>\n<script src="{R}shared/analysis.js"></script>' % cat,
@@ -183,5 +183,17 @@ built.append(shell('vi/exam/index.html', 'vi', 'Thi thử', 'Mock exam', '✓', 
 built.append(shell('vi/dictionary/index.html', 'vi', 'Từ điển', 'Dictionary', 'Aa', '#7b5ea7', '<div id="main"></div>', DICT_JS, sub='every word in the app, with your progress', score=False))
 built.append(shell('vi/cloze/index.html', 'vi', 'Từ trong ngữ cảnh', 'Words in context', '_', '#b04a8a', '<div id="main"></div>', CZ_JS, sub='choose the word that fits the sentence', score=False))
 built.append(shell('vi/writing/index.html', 'vi', 'Viết', 'Writing', '✎', '#8d6e63', '<div id="main"></div>', WR_JS, sub='messages, emails and short essays, A1 to B2', score=False))
+if __name__ == '__main__':
+    for p in built[-7:]: print('built', p)
+
+# ---------- Italian ----------
+built.append(shell('it/review/index.html', 'it', 'Riepilogo', 'Weekly review', '↻', '#141414', REVIEW,
+  '<script src="{R}shared/levels.js"></script>\n<script src="{R}shared/catalog-it.js"></script>\n<script src="{R}shared/coach.js"></script>\n<script src="{R}shared/review.js"></script>', score=False))
+built.append(shell('it/reading/index.html', 'it', 'Lettura', 'Reading', '¶', '#00796b', '<div id="main"></div>', READ_JS, sub='graded texts and your own', score=False))
+built.append(shell('it/phrases/index.html', 'it', 'Frasario', 'Phrasebook', '“', '#5c6bc0', '<div id="main"></div>', PB_JS, sub='situations: phrases, dialogues, drills', score=False))
+built.append(shell('it/exam/index.html', 'it', 'Esame', 'Mock exam', '✓', '#37474f', '<div id="main"></div>', exam_js('it'), sub='timed, in the style of the CELI exams', score=False))
+built.append(shell('it/dictionary/index.html', 'it', 'Dizionario', 'Dictionary', 'Aa', '#7b5ea7', '<div id="main"></div>', DICT_JS, sub='every word in the app, with your progress', score=False))
+built.append(shell('it/cloze/index.html', 'it', 'Parole nel contesto', 'Words in context', '_', '#b04a8a', '<div id="main"></div>', CZ_JS, sub='choose the word that fits the sentence', score=False))
+built.append(shell('it/writing/index.html', 'it', 'Scrittura', 'Writing', '✎', '#8d6e63', '<div id="main"></div>', WR_JS, sub='messages, emails and short essays, A1 to B2', score=False))
 if __name__ == '__main__':
     for p in built[-7:]: print('built', p)

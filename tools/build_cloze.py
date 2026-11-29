@@ -21,7 +21,7 @@ def texts(path):
 
 
 def split_sents(p):
-    return [s for s in re.split(r'(?<=[.!?…»“”])\s+(?=[«„"“–—A-ZÄÖÜÇĞİŞА-ЯЁ])', p) if s]
+    return [s for s in re.split(r'(?<=[.!?…»“”])\s+(?=[«„"“–—A-ZÄÖÜÇĞİŞÈÀА-ЯЁ])', p) if s]
 
 
 def build(lang, decks, forms_path, text_paths, out_path):
@@ -33,20 +33,21 @@ def build(lang, decks, forms_path, text_paths, out_path):
         if c['kind'] != 'word': continue
         fs = set(forms.get(c['id'], {}).get('all', []))
         head = c['term'].replace(STRESS, '')
-        if c['category'] == 'noun' and lang == 'de': head = head.split(' ', 1)[-1]
+        if c['category'] == 'noun' and lang in ('de', 'it'): head = re.sub(r"^l[’']", '', head.split(' ', 1)[-1])
         fs.add(head)
         for f in fs:
             if ' ' in f: continue
             index.setdefault(K(f), set()).add(c['id'])
     byid = {c['id']: c for c in cards}
     items, seen = [], set()
+    W = re.compile(r'\w+', re.U) if lang == 'it' else WORD   # Italian: l’amico is two words
 
     def add(cid, sent, tok, en, src):
         key = (cid, sent)
         if key in seen: return
         seen.add(key)
         c = byid[cid]
-        s = sent.replace(tok, '___', 1)
+        s = re.sub(r'(?<!\w)' + re.escape(tok) + r'(?!\w)', '___', sent, count=1) if lang == 'it' else sent.replace(tok, '___', 1)
         if '___' not in s: return
         items.append({'id': cid, 's': s, 'a': tok, 'en': en, 'src': src, 'cat': c['category'], 'lv': c['cefr'].upper()})
 
@@ -59,7 +60,7 @@ def build(lang, decks, forms_path, text_paths, out_path):
             i = ex.lower().find(t.lower())
             if t and i >= 0 and c['kind'] == 'phrase': add(c['id'], ex, ex[i:i + len(t)], en, 'deck')
             if c['kind'] == 'phrase': continue
-        for tok in WORD.findall(ex):
+        for tok in W.findall(ex):
             if c['id'] in index.get(K(tok), ()):
                 add(c['id'], ex, tok, en, 'deck'); break
     for tp in text_paths:
@@ -68,7 +69,7 @@ def build(lang, decks, forms_path, text_paths, out_path):
                 txt = para[0] if isinstance(para, list) else para
                 for sent in split_sents(txt):
                     if len(sent) > 160: continue
-                    for tok in WORD.findall(sent):
+                    for tok in W.findall(sent):
                         for cid in index.get(K(tok), ()):
                             if byid[cid]['category'] in ('noun', 'verb', 'adjective', 'adverb') and sum(1 for x in items if x['id'] == cid) < 4:
                                 add(cid, sent, tok, '', 'text')
@@ -115,3 +116,4 @@ if __name__ == '__main__':
     build('de', ['de/vocabulary/decks/de-core.tsv'], 'de/vocabulary/decks/de-forms.json', ['de/reading/texts.js', 'de/reading/series.js'], 'de/vocabulary/decks/de-cloze.json')
     build('tr', ['tr/vocabulary/decks/tr-core.tsv'], 'tr/vocabulary/decks/tr-forms.json', ['tr/reading/texts.js', 'tr/reading/series.js'], 'tr/vocabulary/decks/tr-cloze.json')
     build_vi(['vi/vocabulary/decks/vi-core.tsv'], ['vi/reading/texts.js'], 'vi/vocabulary/decks/vi-cloze.json')
+    build('it', ['it/vocabulary/decks/it-core.tsv'], 'it/vocabulary/decks/it-forms.json', ['it/reading/texts.js'], 'it/vocabulary/decks/it-cloze.json')

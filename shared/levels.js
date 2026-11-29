@@ -14,3 +14,6 @@ if (window.GR_LANG === 'tr') window.CEFR.forEach(l => { l.ru = l.tr; l.test = l.
 // Vietnamese: the six levels of the Vietnamese proficiency framework for foreigners (Bậc 1–6) line up with A1–C2.
 window.CEFR.forEach((l, i) => { l.vi = ['Sơ cấp', 'Sơ cấp', 'Trung cấp', 'Trung cấp', 'Cao cấp', 'Cao cấp'][i]; l.testVi = 'Bậc ' + (i + 1); });
 if (window.GR_LANG === 'vi') window.CEFR.forEach(l => { l.ru = l.vi; l.test = l.testVi; });
+// Italian: the CELI exams of the Università per Stranieri di Perugia (CELI Impatto, 1–5) line up with A1–C2.
+window.CEFR.forEach((l, i) => { l.it = ['Contatto', 'Sopravvivenza', 'Soglia', 'Progresso', 'Efficacia', 'Padronanza'][i]; l.testIt = ['CELI Impatto', 'CELI 1', 'CELI 2', 'CELI 3', 'CELI 4', 'CELI 5'][i]; });
+if (window.GR_LANG === 'it') window.CEFR.forEach(l => { l.ru = l.it; l.test = l.testIt; });

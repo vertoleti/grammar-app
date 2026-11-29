@@ -1,0 +1,162 @@
+# Articles and nouns {#nouns}
+
+## The definite article {#def-art}
+
+@for it-art:def, it-art:plur
+
+Every noun is masculine or feminine, and the article shows it. Which masculine article you use depends on the first letters of the next word.
+
+| Before | m sg | m pl | f sg | f pl |
+| a consonant | il libro | i libri | la casa | le case |
+| s + consonant, z, gn, ps, x, y | lo studente, lo zaino | gli studenti, gli zaini |  |  |
+| a vowel | l’amico | gli amici | l’amica | le amiche |
+
+!! The article goes with the next word, not the noun: _lo zio_ but _il mio zio_; _gli studenti_ but _i bravi studenti_.
+
+> Lo zaino è pesante. — The backpack is heavy.
+> Gli amici di Marco sono simpatici. — Marco’s friends are nice.
+
+## The indefinite article {#indef-art}
+
+@for it-art:indef
+
+| Before | Masculine | Feminine |
+| a consonant | un libro | una casa |
+| s + consonant, z, gn, ps … | uno studente, uno zaino | una studentessa |
+| a vowel | un amico | un’amica |
+
+Masculine nouns never take an apostrophe: _un amico, un albergo_. Feminine ones always do before a vowel: _un’idea, un’ora_. In the plural, “some” is _dei, degli, delle_: _degli amici_.
+
+## Gender and plural {#gender}
+
+@for it-art:gen
+
+| Singular | Plural | Example |
+| -o (usually m) | -i | il libro → i libri |
+| -a (usually f) | -e | la casa → le case |
+| -e (m or f) | -i | il fiore → i fiori, la chiave → le chiavi |
+| -a, masculine (from Greek) | -i | il problema → i problemi, il programma |
+| -ca, -ga (f) | -che, -ghe | l’amica → le amiche, la riga → le righe |
+| accented vowel, consonant | no change | la città → le città, il bar → i bar |
+| short forms | no change | la foto, la radio, la moto, il cinema |
+
+Irregular: _l’uomo → gli uomini, la mano → le mani, l’uovo → le uova, il braccio → le braccia, il dito → le dita_. Masculine nouns in -co, -go usually make -chi, -ghi (_il gioco → i giochi_), but some make -ci, -gi (_l’amico → gli amici, il medico → i medici_).
+
+# Prepositions {#prepositions}
+
+## Articulated prepositions {#prep-art}
+
+@for it-prep:art
+
+a, di, da, in and su join the definite article into one word.
+
+| | il | lo | l’ | la | i | gli | le |
+| a | al | allo | all’ | alla | ai | agli | alle |
+| di | del | dello | dell’ | della | dei | degli | delle |
+| da | dal | dallo | dall’ | dalla | dai | dagli | dalle |
+| in | nel | nello | nell’ | nella | nei | negli | nelle |
+| su | sul | sullo | sull’ | sulla | sui | sugli | sulle |
+
+!! Singular family words with a possessive have no article, so the preposition stays simple: _telefono a mia madre_ (but _ai miei genitori_).
+
+## Places {#prep-place}
+
+@for it-prep:luogo
+
+| Where | Preposition | Example |
+| city | a | Abito a Roma. |
+| country, region, big island | in | in Italia, in Toscana, in Sicilia |
+| shops and offices (-ia, -teca, -ficio) | in | in banca, in farmacia, in biblioteca, in ufficio |
+| fixed places | a | a casa, a scuola, a teatro, a letto |
+| with the article | a + article | al cinema, al mare, al ristorante, all’università |
+| a person’s place, a professional | da | da Marco, dal medico, dal parrucchiere |
+| where you are from | essere di, venire da | Sono di Napoli. Vengo da Milano. |
+
+## Time {#prep-time}
+
+@for it-prep:tempo
+
+| Meaning | Form | Example |
+| since, for (still going on) | present + da | Studio italiano da due anni. Abito qui dal 2019. |
+| for (finished or planned) | per | Ho lavorato lì per tre anni. |
+| in (from now) | tra / fra | Parto tra una settimana. |
+| at (clock time) | a + article | alle otto, all’una, a mezzogiorno |
+| in (a year) | in + article | nel 1995 |
+| usually in the … | di | di mattina, di sera, d’estate |
+| ago | … fa | due giorni fa |
+
+## Verbs with a or di {#prep-verbs}
+
+@for it-prep:verbi
+
+Before an infinitive, many verbs need a or di.
+
+| a | di |
+| cominciare a, continuare a | finire di, smettere di |
+| riuscire a, provare a | decidere di, cercare di |
+| aiutare a, imparare a | dimenticare di, ricordarsi di |
+| abituarsi a, andare a | sperare di, sognare di, avere bisogno di |
+
+With a noun: _pensare a_ (think about), _credere a_ (believe something), _credere in_ (believe in), _parlare di_.
+
+# Adjectives {#adjectives}
+
+## Agreement {#agreement}
+
+@for it-agg:accordo
+
+Adjectives agree with the noun in gender and number, and usually come after it: _una casa piccola, i ragazzi stanchi_.
+
+| Type | m sg | f sg | m pl | f pl |
+| -o | piccolo | piccola | piccoli | piccole |
+| -e | grande | grande | grandi | grandi |
+| -co | stanco | stanca | stanchi | stanche |
+
+A mixed group is masculine plural: _Marco e Giulia sono contenti_. Some colours never change: _blu, rosa, viola, beige_.
+
+## bello, buono, quello {#bello}
+
+@for it-agg:bello
+
+Before a noun, bello and quello change like the definite article, and buono like the indefinite article.
+
+| like | bello | quello | buono |
+| il / un | bel | quel | buon |
+| lo / uno | bello | quello | buono |
+| l’ (m) | bell’ | quell’ | buon |
+| la / una | bella | quella | buona |
+| l’ / un’ (f) | bell’ | quell’ | buon’ |
+| i | bei | quei | buoni |
+| gli | begli | quegli | buoni |
+| le | belle | quelle | buone |
+
+> Abbiamo visto un bel film. — We saw a good film.
+> Conosci quegli studenti? — Do you know those students?
+
+## Possessives {#possessives}
+
+@for it-agg:poss
+
+Possessives agree with the thing owned, not the owner, and normally take the article: _la mia macchina, il suo libro_ (his or her book).
+
+| | m sg | f sg | m pl | f pl |
+| my | il mio | la mia | i miei | le mie |
+| your | il tuo | la tua | i tuoi | le tue |
+| his, her, your (formal) | il suo | la sua | i suoi | le sue |
+| our | il nostro | la nostra | i nostri | le nostre |
+| your (pl.) | il vostro | la vostra | i vostri | le vostre |
+| their | il loro | la loro | i loro | le loro |
+
+!! No article with a singular family word: _mia madre, tuo fratello, suo zio_. But the article comes back in the plural (_i miei fratelli_), with loro (_la loro madre_), with a diminutive (_la mia sorellina_) and with an adjective (_il mio caro zio_).
+
+## Comparing {#comparison}
+
+@for it-agg:comp
+
+| Pattern | Use | Example |
+| più / meno … di | two people or things, one quality | Roma è più grande di Firenze. |
+| più / meno … che | two qualities, two verbs, two quantities | È più facile parlare che scrivere. |
+| article + più … (di) | the most | la città più bella d’Italia |
+| -issimo | very | bellissimo, lunghissima |
+
+Special forms: _buono → migliore (il migliore), cattivo → peggiore, grande → maggiore, piccolo → minore_; adverbs _bene → meglio, male → peggio_. Never _più migliore_.

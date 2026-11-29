@@ -1,0 +1,356 @@
+# Italian core deck. term|category|meaning|example|example in English|level|theme|extra
+# extra: pl=plural (nouns, when not regular), g=m/f (for l’ nouns), pres=six present forms, pp=participle, aux=essere,
+#        f=feminine of an adjective when it is not regular. tools/build_it_deck.py turns this into the deck and the forms table.
+la persona|noun|person|È una persona molto gentile.|She’s a very kind person.|A1|people|
+l’uomo|noun|man|Quell’uomo è mio zio.|That man is my uncle.|A1|people|pl=gli uomini; g=m
+la donna|noun|woman|La donna con il cappello è la mia insegnante.|The woman with the hat is my teacher.|A1|people|
+il ragazzo|noun|boy, young man; boyfriend|Il ragazzo di Giulia si chiama Luca.|Giulia’s boyfriend is called Luca.|A1|people|
+la ragazza|noun|girl, young woman; girlfriend|Le ragazze giocano a pallavolo.|The girls are playing volleyball.|A1|people|
+il bambino|noun|child, little boy|Il bambino dorme.|The child is asleep.|A1|people|
+l’amico|noun|friend (male)|Esco con un amico.|I’m going out with a friend.|A1|people|pl=gli amici; g=m
+l’amica|noun|friend (female)|La mia amica abita a Torino.|My friend lives in Turin.|A1|people|pl=le amiche; g=f
+il signore|noun|gentleman; Mr|Buongiorno, signore!|Good morning, sir!|A1|people|
+la signora|noun|lady; Mrs|La signora Rossi è al telefono.|Mrs Rossi is on the phone.|A1|people|
+la gente|noun|people (always singular)|C’è molta gente in piazza.|There are a lot of people in the square.|A2|people|pl=—
+il vicino|noun|neighbour|I miei vicini sono molto simpatici.|My neighbours are very nice.|A2|people|
+la famiglia|noun|family|La mia famiglia è grande.|My family is big.|A1|family|
+la madre|noun|mother|Mia madre è medico.|My mother is a doctor.|A1|family|
+il padre|noun|father|Suo padre lavora in banca.|His father works in a bank.|A1|family|
+il fratello|noun|brother|Ho due fratelli.|I have two brothers.|A1|family|
+la sorella|noun|sister|Mia sorella studia a Bologna.|My sister studies in Bologna.|A1|family|
+il figlio|noun|son; (pl.) children|Hanno tre figli.|They have three children.|A1|family|pl=i figli
+la figlia|noun|daughter|Mia figlia ha sei anni.|My daughter is six.|A1|family|
+il marito|noun|husband|Suo marito è di Napoli.|Her husband is from Naples.|A1|family|
+la moglie|noun|wife|Mia moglie insegna matematica.|My wife teaches maths.|A1|family|pl=le mogli
+il nonno|noun|grandfather|Mio nonno ha novant’anni.|My grandfather is ninety.|A1|family|
+la nonna|noun|grandmother|La nonna fa i tortellini.|Grandma makes tortellini.|A1|family|
+i genitori|noun|parents|I miei genitori sono in vacanza.|My parents are on holiday.|A1|family|pl=i genitori
+lo zio|noun|uncle|Lo zio Paolo vive in America.|Uncle Paolo lives in America.|A2|family|pl=gli zii
+la casa|noun|house, home|Torno a casa alle sei.|I get home at six.|A1|home|
+l’appartamento|noun|flat, apartment|Cerco un appartamento in centro.|I’m looking for a flat in the centre.|A1|home|g=m
+la camera|noun|room, bedroom|La camera da letto è piccola.|The bedroom is small.|A1|home|
+la cucina|noun|kitchen; cooking|Siamo in cucina.|We’re in the kitchen.|A1|home|
+il bagno|noun|bathroom|Dov’è il bagno?|Where’s the bathroom?|A1|home|
+la finestra|noun|window|Apri la finestra, per favore.|Open the window, please.|A1|home|
+la porta|noun|door|Chiudi la porta!|Close the door!|A1|home|
+il tavolo|noun|table|Il pane è sul tavolo.|The bread is on the table.|A1|home|
+la sedia|noun|chair|Prendi una sedia.|Take a chair.|A1|home|pl=le sedie
+il letto|noun|bed|Vado a letto presto.|I go to bed early.|A1|home|
+la chiave|noun|key|Ho perso le chiavi.|I’ve lost my keys.|A1|home|
+il giardino|noun|garden|I bambini giocano in giardino.|The children are playing in the garden.|A2|home|
+l’affitto|noun|rent|L’affitto è troppo alto.|The rent is too high.|B1|home|g=m
+il frigorifero|noun|fridge|Il latte è nel frigorifero.|The milk is in the fridge.|A2|home|
+il cibo|noun|food|Il cibo italiano è famoso in tutto il mondo.|Italian food is famous all over the world.|A1|food|
+il pane|noun|bread|Compro il pane ogni mattina.|I buy bread every morning.|A1|food|
+l’acqua|noun|water|Vorrei un bicchiere d’acqua.|I’d like a glass of water.|A1|food|g=f; pl=—
+il vino|noun|wine|Un bicchiere di vino rosso, per favore.|A glass of red wine, please.|A1|food|
+il caffè|noun|coffee; café|Prendiamo un caffè?|Shall we have a coffee?|A1|food|
+il latte|noun|milk|Bevo il caffè con il latte.|I drink coffee with milk.|A1|food|pl=—
+la carne|noun|meat|Non mangio carne.|I don’t eat meat.|A1|food|
+il pesce|noun|fish|Il pesce è freschissimo.|The fish is very fresh.|A1|food|
+la frutta|noun|fruit|Mangio molta frutta.|I eat a lot of fruit.|A1|food|pl=—
+la verdura|noun|vegetables|Compra la verdura al mercato.|Buy the vegetables at the market.|A1|food|pl=—
+il formaggio|noun|cheese|Il parmigiano è un formaggio duro.|Parmesan is a hard cheese.|A1|food|pl=i formaggi
+l’uovo|noun|egg|Ho comprato sei uova.|I bought six eggs.|A2|food|pl=le uova; g=m
+la colazione|noun|breakfast|Faccio colazione al bar.|I have breakfast at the café.|A1|food|
+il pranzo|noun|lunch|Il pranzo è all’una.|Lunch is at one.|A1|food|
+la cena|noun|dinner|Stasera la cena la preparo io.|Tonight I’m making dinner.|A1|food|
+il ristorante|noun|restaurant|Conosco un buon ristorante.|I know a good restaurant.|A1|food|
+il conto|noun|bill|Il conto, per favore.|The bill, please.|A1|food|
+il bicchiere|noun|glass|Mi passi un bicchiere?|Could you pass me a glass?|A2|food|
+il piatto|noun|plate; dish|Questo piatto è tipico della Sicilia.|This dish is typical of Sicily.|A2|food|
+la mela|noun|apple|Una mela al giorno …|An apple a day …|A1|food|
+il gelato|noun|ice cream|Un gelato al cioccolato, per favore.|A chocolate ice cream, please.|A1|food|
+il lavoro|noun|work, job|Cerco lavoro.|I’m looking for work.|A1|work|
+l’ufficio|noun|office|Sono ancora in ufficio.|I’m still at the office.|A1|work|pl=gli uffici; g=m
+il collega|noun|colleague|Il mio collega è in ferie.|My colleague is on holiday.|A2|work|pl=i colleghi
+il capo|noun|boss|Il capo è in riunione.|The boss is in a meeting.|A2|work|
+la riunione|noun|meeting|La riunione comincia alle dieci.|The meeting starts at ten.|B1|work|
+lo stipendio|noun|salary|Lo stipendio arriva il 27.|The salary comes on the 27th.|B1|work|pl=gli stipendi
+il medico|noun|doctor|Domani vado dal medico.|Tomorrow I’m going to the doctor’s.|A1|work|pl=i medici
+l’insegnante|noun|teacher|L’insegnante spiega la regola.|The teacher explains the rule.|A1|work|g=m
+il colloquio|noun|interview|Ho un colloquio di lavoro.|I have a job interview.|B1|work|pl=i colloqui
+la scuola|noun|school|I bambini vanno a scuola a piedi.|The children walk to school.|A1|school|
+l’università|noun|university|Studio all’università di Padova.|I study at the University of Padua.|A1|school|g=f
+lo studente|noun|student|Lo studente fa una domanda.|The student asks a question.|A1|school|
+la lezione|noun|lesson, class|La lezione dura un’ora.|The lesson lasts an hour.|A1|school|
+il libro|noun|book|Sto leggendo un libro bellissimo.|I’m reading a wonderful book.|A1|school|
+la parola|noun|word|Non conosco questa parola.|I don’t know this word.|A1|school|
+la lingua|noun|language; tongue|Parlo tre lingue.|I speak three languages.|A1|school|
+la domanda|noun|question|Posso fare una domanda?|Can I ask a question?|A1|school|
+la risposta|noun|answer|La risposta è giusta.|The answer is right.|A1|school|
+l’esame|noun|exam|Domani ho un esame.|Tomorrow I have an exam.|A2|school|g=m
+la città|noun|city, town|Bologna è una città universitaria.|Bologna is a university city.|A1|city|
+la strada|noun|street, road|Questa strada è molto stretta.|This street is very narrow.|A1|city|
+la piazza|noun|square|Ci vediamo in piazza.|See you in the square.|A1|city|
+il negozio|noun|shop|Il negozio chiude alle otto.|The shop closes at eight.|A1|city|pl=i negozi
+la banca|noun|bank|Lavoro in banca.|I work in a bank.|A1|city|pl=le banche
+la chiesa|noun|church|La chiesa è del Seicento.|The church is from the 17th century.|A2|city|
+il museo|noun|museum|Il museo è chiuso il lunedì.|The museum is closed on Mondays.|A1|city|
+il ponte|noun|bridge|Il Ponte Vecchio è a Firenze.|The Ponte Vecchio is in Florence.|A2|city|
+la stazione|noun|station|La stazione è vicina.|The station is nearby.|A1|travel|
+il treno|noun|train|Il treno è in ritardo.|The train is late.|A1|travel|
+l’autobus|noun|bus|Prendo l’autobus alle otto.|I take the bus at eight.|A1|travel|g=m; pl=gli autobus
+la macchina|noun|car|Ho lasciato la macchina in garage.|I left the car in the garage.|A1|travel|
+l’aereo|noun|plane|L’aereo parte alle sei.|The plane leaves at six.|A1|travel|g=m
+il biglietto|noun|ticket|Due biglietti per Roma, per favore.|Two tickets to Rome, please.|A1|travel|
+il viaggio|noun|journey, trip|Buon viaggio!|Have a good trip!|A1|travel|pl=i viaggi
+la valigia|noun|suitcase|La mia valigia è pesante.|My suitcase is heavy.|A2|travel|pl=le valigie
+l’albergo|noun|hotel|L’albergo è vicino al mare.|The hotel is near the sea.|A1|travel|pl=gli alberghi; g=m
+le vacanze|noun|holidays|Dove vai in vacanza?|Where are you going on holiday?|A1|travel|pl=le vacanze
+il mare|noun|sea|Andiamo al mare!|Let’s go to the seaside!|A1|nature|
+la montagna|noun|mountain|In inverno vado in montagna.|In winter I go to the mountains.|A1|nature|
+la spiaggia|noun|beach|La spiaggia è affollata.|The beach is crowded.|A2|nature|pl=le spiagge
+il lago|noun|lake|Il lago di Como è bellissimo.|Lake Como is beautiful.|A2|nature|pl=i laghi
+il fiume|noun|river|Il Tevere è il fiume di Roma.|The Tiber is Rome’s river.|A2|nature|
+il sole|noun|sun|Oggi c’è il sole.|It’s sunny today.|A1|weather|
+la pioggia|noun|rain|Domani è prevista pioggia.|Rain is forecast for tomorrow.|A2|weather|pl=le piogge
+il tempo|noun|weather; time|Che tempo fa?|What’s the weather like?|A1|weather|
+il caldo|noun|heat|Che caldo!|It’s so hot!|A1|weather|pl=—
+il freddo|noun|cold|Ho freddo.|I’m cold.|A1|weather|pl=—
+il giorno|noun|day|Ci vediamo tra tre giorni.|See you in three days.|A1|time|
+la settimana|noun|week|La settimana prossima sono a Milano.|Next week I’m in Milan.|A1|time|
+il mese|noun|month|Il mese scorso sono stato in Grecia.|Last month I was in Greece.|A1|time|
+l’anno|noun|year|Ho trent’anni.|I’m thirty.|A1|time|g=m
+la mattina|noun|morning|La mattina bevo un caffè.|In the morning I drink a coffee.|A1|time|
+la sera|noun|evening|Stasera esco.|Tonight I’m going out.|A1|time|
+la notte|noun|night|Buona notte!|Good night!|A1|time|
+l’ora|noun|hour; time (of day)|Che ora è?|What time is it?|A1|time|g=f
+il fine settimana|noun|weekend|Che fai il fine settimana?|What are you doing at the weekend?|A1|time|pl=i fine settimana
+la volta|noun|time (occasion)|Ci sono stato tre volte.|I’ve been there three times.|A2|time|
+il corpo|noun|body|Il nuoto fa bene al corpo.|Swimming is good for the body.|A2|body|
+la testa|noun|head|Ho mal di testa.|I have a headache.|A1|body|
+la mano|noun|hand|Lavati le mani!|Wash your hands!|A1|body|pl=le mani
+il braccio|noun|arm|Mi fa male il braccio.|My arm hurts.|A2|body|pl=le braccia
+l’occhio|noun|eye|Ha gli occhi azzurri.|She has blue eyes.|A1|body|pl=gli occhi; g=m
+il dente|noun|tooth|Mi fa male un dente.|I’ve got toothache.|A2|body|
+la salute|noun|health|Alla salute!|Cheers! (to health)|A2|health|pl=—
+la farmacia|noun|chemist’s, pharmacy|La farmacia è aperta fino alle otto.|The chemist’s is open until eight.|A1|health|pl=le farmacie
+l’ospedale|noun|hospital|L’hanno portato all’ospedale.|They took him to hospital.|A2|health|g=m
+la febbre|noun|fever, temperature|Ho la febbre.|I have a temperature.|A2|health|
+il soldo|noun|money (usually pl. i soldi)|Non ho soldi.|I have no money.|A1|shopping|pl=i soldi
+il prezzo|noun|price|Il prezzo è giusto.|The price is fair.|A1|shopping|
+la borsa|noun|bag|Ho dimenticato la borsa.|I forgot my bag.|A1|shopping|
+il vestito|noun|dress; suit; (pl.) clothes|Ho comprato un vestito nuovo.|I bought a new dress.|A1|shopping|
+la camicia|noun|shirt|Questa camicia è troppo stretta.|This shirt is too tight.|A2|shopping|pl=le camicie
+le scarpe|noun|shoes|Queste scarpe sono comode.|These shoes are comfortable.|A1|shopping|pl=le scarpe
+il mercato|noun|market|Il sabato vado al mercato.|On Saturdays I go to the market.|A1|shopping|pl=i mercati
+la taglia|noun|size (clothes)|Che taglia porta?|What size do you wear?|A2|shopping|
+lo sconto|noun|discount|C’è uno sconto del venti per cento.|There’s a twenty per cent discount.|B1|shopping|
+la vita|noun|life|La vita è bella.|Life is beautiful.|A1|basic|
+la cosa|noun|thing|Ho tante cose da fare.|I have lots of things to do.|A1|basic|
+il nome|noun|name|Come si scrive il tuo nome?|How do you spell your name?|A1|basic|
+il telefono|noun|telephone|Ti chiamo al telefono stasera.|I’ll phone you tonight.|A1|basic|
+la lettera|noun|letter|Ho ricevuto una lettera.|I received a letter.|A1|basic|
+il problema|noun|problem|Nessun problema!|No problem!|A1|basic|pl=i problemi
+l’idea|noun|idea|Che bella idea!|What a great idea!|A1|basic|g=f
+il paese|noun|country; village|Vengo da un piccolo paese.|I come from a small village.|A2|society|
+il mondo|noun|world|Voglio girare il mondo.|I want to travel the world.|A2|society|
+la storia|noun|history; story|Mi piace la storia dell’arte.|I like art history.|A2|culture|pl=le storie
+il film|noun|film|Hai visto l’ultimo film di Sorrentino?|Have you seen Sorrentino’s latest film?|A1|culture|pl=i film
+la musica|noun|music|Ascolto musica mentre lavoro.|I listen to music while I work.|A1|culture|
+la canzone|noun|song|Questa canzone è di Lucio Dalla.|This song is by Lucio Dalla.|A2|culture|
+il giornale|noun|newspaper|Leggo il giornale online.|I read the newspaper online.|A1|culture|
+la festa|noun|party; holiday|Sabato faccio una festa.|On Saturday I’m having a party.|A1|culture|
+il governo|noun|government|Il governo ha approvato la legge.|The government passed the law.|B1|society|
+la legge|noun|law|È contro la legge.|It’s against the law.|B1|society|pl=le leggi
+l’ambiente|noun|environment|Dobbiamo proteggere l’ambiente.|We must protect the environment.|B1|society|g=m
+la crisi|noun|crisis|È un periodo di crisi.|It’s a time of crisis.|B1|society|pl=le crisi
+il cambiamento|noun|change|È un grande cambiamento.|It’s a big change.|B1|society|
+l’opinione|noun|opinion|Secondo la mia opinione, hai ragione.|In my opinion, you’re right.|B1|society|g=f
+essere|verb|to be|Sono di Milano.|I’m from Milan.|A1|basic|pres=sono, sei, è, siamo, siete, sono; pp=stato; aux=essere
+avere|verb|to have|Ho due fratelli.|I have two brothers.|A1|basic|pres=ho, hai, ha, abbiamo, avete, hanno; pp=avuto
+fare|verb|to do, to make|Che lavoro fai?|What do you do for a living?|A1|basic|pres=faccio, fai, fa, facciamo, fate, fanno; pp=fatto
+andare|verb|to go|Stasera andiamo al cinema.|Tonight we’re going to the cinema.|A1|movement|pres=vado, vai, va, andiamo, andate, vanno; pp=andato; aux=essere
+venire|verb|to come|Vieni con noi?|Are you coming with us?|A1|movement|pres=vengo, vieni, viene, veniamo, venite, vengono; pp=venuto; aux=essere
+stare|verb|to stay; to be (well)|Come stai?|How are you?|A1|basic|pres=sto, stai, sta, stiamo, state, stanno; pp=stato; aux=essere
+dare|verb|to give|Mi dai una mano?|Can you give me a hand?|A1|basic|pres=do, dai, dà, diamo, date, danno; pp=dato
+dire|verb|to say, to tell|Cosa hai detto?|What did you say?|A1|basic|pres=dico, dici, dice, diciamo, dite, dicono; pp=detto
+volere|verb|to want|Voglio imparare l’italiano.|I want to learn Italian.|A1|basic|pres=voglio, vuoi, vuole, vogliamo, volete, vogliono; pp=voluto
+potere|verb|can, to be able|Posso entrare?|May I come in?|A1|basic|pres=posso, puoi, può, possiamo, potete, possono; pp=potuto
+dovere|verb|must, to have to|Devo partire domani.|I have to leave tomorrow.|A1|basic|pres=devo, devi, deve, dobbiamo, dovete, devono; pp=dovuto
+sapere|verb|to know (a fact); can (a skill)|Sai nuotare?|Can you swim?|A1|basic|pres=so, sai, sa, sappiamo, sapete, sanno; pp=saputo
+conoscere|verb|to know (a person, a place)|Conosci Marco?|Do you know Marco?|A1|basic|pp=conosciuto
+parlare|verb|to speak, to talk|Parli italiano?|Do you speak Italian?|A1|basic|
+mangiare|verb|to eat|Cosa mangiamo stasera?|What are we eating tonight?|A1|food|
+bere|verb|to drink|Cosa bevi?|What are you drinking?|A1|food|pres=bevo, bevi, beve, beviamo, bevete, bevono; pp=bevuto
+prendere|verb|to take; to have (food, drink)|Prendo un cappuccino.|I’ll have a cappuccino.|A1|daily|pp=preso
+mettere|verb|to put|Dove hai messo le chiavi?|Where did you put the keys?|A2|daily|pp=messo
+lavorare|verb|to work|Lavoro in un ufficio.|I work in an office.|A1|work|
+studiare|verb|to study|Studio medicina.|I’m studying medicine.|A1|school|
+leggere|verb|to read|Leggo un libro al mese.|I read one book a month.|A1|culture|pp=letto
+scrivere|verb|to write|Ti scrivo un messaggio.|I’ll write you a message.|A1|school|pp=scritto
+capire|verb|to understand|Non capisco.|I don’t understand.|A1|school|isc
+finire|verb|to finish|A che ora finisci?|What time do you finish?|A1|work|isc
+preferire|verb|to prefer|Preferisco il mare.|I prefer the sea.|A1|basic|isc
+dormire|verb|to sleep|Hai dormito bene?|Did you sleep well?|A1|daily|
+aprire|verb|to open|Il museo apre alle nove.|The museum opens at nine.|A1|daily|pp=aperto
+chiudere|verb|to close|Chiudi la porta, per favore.|Close the door, please.|A1|daily|pp=chiuso
+partire|verb|to leave, to depart|Il treno parte alle otto.|The train leaves at eight.|A1|travel|aux=essere
+arrivare|verb|to arrive|A che ora arrivi?|What time do you arrive?|A1|travel|aux=essere
+tornare|verb|to come back, to return|Torno subito.|I’ll be right back.|A1|movement|aux=essere
+uscire|verb|to go out|Stasera esco con gli amici.|Tonight I’m going out with friends.|A1|movement|pres=esco, esci, esce, usciamo, uscite, escono; aux=essere
+restare|verb|to stay, to remain|Resto a casa.|I’m staying at home.|A2|movement|aux=essere
+rimanere|verb|to stay, to remain|Siamo rimasti a Roma una settimana.|We stayed in Rome for a week.|A2|movement|pres=rimango, rimani, rimane, rimaniamo, rimanete, rimangono; pp=rimasto; aux=essere
+vedere|verb|to see|Ci vediamo domani!|See you tomorrow!|A1|basic|pp=visto
+guardare|verb|to look at, to watch|Guardo la TV.|I’m watching TV.|A1|daily|
+sentire|verb|to hear; to feel|Mi senti?|Can you hear me?|A1|basic|
+ascoltare|verb|to listen to|Ascolto la radio.|I listen to the radio.|A1|culture|
+abitare|verb|to live (somewhere)|Abito a Napoli.|I live in Naples.|A1|home|
+vivere|verb|to live|Vivo in Italia da due anni.|I’ve been living in Italy for two years.|A1|home|pp=vissuto
+comprare|verb|to buy|Ho comprato il pane.|I bought the bread.|A1|shopping|
+pagare|verb|to pay|Posso pagare con la carta?|Can I pay by card?|A1|shopping|
+costare|verb|to cost|Quanto costa?|How much is it?|A1|shopping|aux=essere
+aspettare|verb|to wait for|Ti aspetto qui.|I’ll wait for you here.|A1|daily|
+cercare|verb|to look for|Cerco la stazione.|I’m looking for the station.|A1|daily|
+trovare|verb|to find|Non trovo il telefono.|I can’t find my phone.|A1|daily|
+chiamare|verb|to call|Ti chiamo stasera.|I’ll call you tonight.|A1|daily|
+chiamarsi|verb|to be called|Come ti chiami?|What’s your name?|A1|people|refl
+alzarsi|verb|to get up|Mi alzo alle sette.|I get up at seven.|A1|daily|refl
+svegliarsi|verb|to wake up|Mi sono svegliato tardi.|I woke up late.|A2|daily|refl
+divertirsi|verb|to have fun|Ci siamo divertiti molto.|We had a lot of fun.|A2|feelings|refl
+sposarsi|verb|to get married|Si sposano a giugno.|They’re getting married in June.|A2|family|refl
+cucinare|verb|to cook|Mio padre cucina benissimo.|My father cooks really well.|A1|food|
+giocare|verb|to play (a game, a sport)|I bambini giocano a calcio.|The children are playing football.|A1|daily|
+nascere|verb|to be born|Sono nato a Genova.|I was born in Genoa.|A2|people|pres=nasco, nasci, nasce, nasciamo, nascete, nascono; pp=nato; aux=essere
+morire|verb|to die|Il nonno è morto l’anno scorso.|Grandpa died last year.|A2|people|pres=muoio, muori, muore, moriamo, morite, muoiono; pp=morto; aux=essere
+piacere|verb|to please (mi piace = I like)|Mi piace il gelato.|I like ice cream.|A1|feelings|pres=piaccio, piaci, piace, piacciamo, piacete, piacciono; pp=piaciuto; aux=essere
+pensare|verb|to think|Penso di sì.|I think so.|A1|basic|
+credere|verb|to believe|Non ci credo!|I don’t believe it!|A2|basic|
+sperare|verb|to hope|Spero di vederti presto.|I hope to see you soon.|A2|feelings|
+aiutare|verb|to help|Mi puoi aiutare?|Can you help me?|A1|basic|
+chiedere|verb|to ask|Posso chiederti un favore?|Can I ask you a favour?|A2|basic|pp=chiesto
+rispondere|verb|to answer|Non risponde al telefono.|He isn’t answering the phone.|A2|basic|pp=risposto
+spiegare|verb|to explain|Mi spieghi questa regola?|Can you explain this rule to me?|A2|school|
+imparare|verb|to learn|Sto imparando l’italiano.|I’m learning Italian.|A1|school|
+insegnare|verb|to teach|Insegna inglese in un liceo.|She teaches English at a secondary school.|A2|school|
+cominciare|verb|to begin, to start|Il film comincia alle nove.|The film starts at nine.|A1|time|
+succedere|verb|to happen|Cos’è successo?|What happened?|A2|basic|pres=succedo, succedi, succede, succediamo, succedete, succedono; pp=successo; aux=essere
+diventare|verb|to become|È diventato medico.|He became a doctor.|A2|work|aux=essere
+decidere|verb|to decide|Abbiamo deciso di partire.|We’ve decided to leave.|A2|basic|pp=deciso
+scegliere|verb|to choose|Hai scelto il ristorante?|Have you chosen the restaurant?|B1|basic|pres=scelgo, scegli, sceglie, scegliamo, scegliete, scelgono; pp=scelto
+perdere|verb|to lose; to miss (a train)|Ho perso il treno.|I missed the train.|A2|travel|pp=perso
+vincere|verb|to win|Chi ha vinto la partita?|Who won the match?|A2|culture|pp=vinto
+portare|verb|to bring; to carry; to wear|Porto il vino.|I’ll bring the wine.|A1|daily|
+lasciare|verb|to leave (something); to let|Ho lasciato l’ombrello in treno.|I left my umbrella on the train.|A2|daily|
+viaggiare|verb|to travel|Mi piace viaggiare.|I love travelling.|A1|travel|
+camminare|verb|to walk|Camminiamo un po’?|Shall we walk for a bit?|A2|movement|
+correre|verb|to run|Corro tutte le mattine.|I run every morning.|A2|movement|pp=corso
+salire|verb|to go up; to get on|Sali sull’autobus!|Get on the bus!|A2|movement|pres=salgo, sali, sale, saliamo, salite, salgono; aux=essere
+scendere|verb|to go down; to get off|Scendo alla prossima fermata.|I’m getting off at the next stop.|A2|movement|pp=sceso; aux=essere
+entrare|verb|to come in, to enter|Posso entrare?|May I come in?|A1|movement|aux=essere
+pulire|verb|to clean|Pulisco la casa il sabato.|I clean the house on Saturdays.|A2|home|isc
+mandare|verb|to send|Ti mando le foto.|I’ll send you the photos.|A2|daily|
+ricordare|verb|to remember|Non ricordo il suo nome.|I don’t remember his name.|A2|basic|
+dimenticare|verb|to forget|Ho dimenticato le chiavi.|I forgot my keys.|A2|basic|
+riuscire|verb|to manage, to succeed|Non riesco a dormire.|I can’t get to sleep.|B1|basic|pres=riesco, riesci, riesce, riusciamo, riuscite, riescono; aux=essere
+sembrare|verb|to seem|Sembra stanco.|He seems tired.|B1|feelings|aux=essere
+bastare|verb|to be enough|Basta così, grazie.|That’s enough, thanks.|B1|basic|aux=essere
+grande|adjective|big; great; grown-up|Abitiamo in una casa grande.|We live in a big house.|A1|adjectives|
+piccolo|adjective|small, little|Ho un cane piccolo.|I have a small dog.|A1|adjectives|
+bello|adjective|beautiful, nice, lovely|Che bella giornata!|What a lovely day!|A1|adjectives|
+brutto|adjective|ugly; bad (weather)|Oggi fa brutto tempo.|The weather is bad today.|A1|adjectives|
+buono|adjective|good; tasty|Questa pizza è buonissima.|This pizza is delicious.|A1|adjectives|
+cattivo|adjective|bad; naughty; nasty|Non essere cattivo!|Don’t be mean!|A1|adjectives|
+nuovo|adjective|new|Ho un telefono nuovo.|I have a new phone.|A1|adjectives|
+vecchio|adjective|old|Questa casa è molto vecchia.|This house is very old.|A1|adjectives|f=vecchia; pl=vecchi, vecchie
+giovane|adjective|young|È un medico giovane.|He’s a young doctor.|A1|adjectives|
+lungo|adjective|long|È stata una giornata lunga.|It’s been a long day.|A1|adjectives|pl=lunghi, lunghe
+corto|adjective|short|Ha i capelli corti.|She has short hair.|A2|adjectives|
+alto|adjective|tall, high|Marco è molto alto.|Marco is very tall.|A1|adjectives|
+basso|adjective|short, low|Il tavolo è troppo basso.|The table is too low.|A1|adjectives|
+caro|adjective|dear; expensive|Milano è una città cara.|Milan is an expensive city.|A1|shopping|
+economico|adjective|cheap|Cerco un albergo economico.|I’m looking for a cheap hotel.|A2|shopping|pl=economici, economiche
+facile|adjective|easy|L’esercizio è facile.|The exercise is easy.|A1|school|
+difficile|adjective|difficult|L’italiano non è difficile.|Italian isn’t difficult.|A1|school|
+felice|adjective|happy|Sono felice di vederti.|I’m happy to see you.|A1|feelings|
+triste|adjective|sad|Perché sei triste?|Why are you sad?|A1|feelings|
+stanco|adjective|tired|Sono stanchissimo.|I’m really tired.|A1|feelings|pl=stanchi, stanche
+contento|adjective|glad, pleased|Siamo contenti del risultato.|We’re pleased with the result.|A1|feelings|
+arrabbiato|adjective|angry|Perché sei arrabbiata?|Why are you angry?|A2|feelings|
+simpatico|adjective|nice, likeable|Il tuo amico è simpatico.|Your friend is nice.|A1|people|pl=simpatici, simpatiche
+gentile|adjective|kind, polite|Grazie, sei molto gentile.|Thanks, you’re very kind.|A1|people|
+caldo|adjective|hot, warm|Il caffè è troppo caldo.|The coffee is too hot.|A1|weather|
+freddo|adjective|cold|L’acqua è fredda.|The water is cold.|A1|weather|
+pieno|adjective|full|Il treno è pieno.|The train is full.|A2|adjectives|
+vuoto|adjective|empty|La bottiglia è vuota.|The bottle is empty.|A2|adjectives|
+pronto|adjective|ready; hello (on the phone)|La cena è pronta!|Dinner’s ready!|A1|daily|
+libero|adjective|free|Questo posto è libero?|Is this seat free?|A1|daily|
+importante|adjective|important|È importante dormire bene.|It’s important to sleep well.|A2|basic|
+possibile|adjective|possible|È possibile prenotare?|Is it possible to book?|A2|basic|
+vero|adjective|true|Non è vero!|That’s not true!|A1|basic|
+sicuro|adjective|sure; safe|Sei sicuro?|Are you sure?|A2|basic|
+diverso|adjective|different|Siamo molto diversi.|We’re very different.|A2|adjectives|
+stesso|adjective|same|Abbiamo la stessa età.|We’re the same age.|A2|adjectives|
+italiano|adjective|Italian|La cucina italiana è famosa.|Italian cooking is famous.|A1|culture|
+rosso|adjective|red|Un bicchiere di vino rosso.|A glass of red wine.|A1|adjectives|
+bianco|adjective|white|La neve è bianca.|Snow is white.|A1|adjectives|pl=bianchi, bianche
+verde|adjective|green|Mi piace il verde.|I like green.|A1|adjectives|
+blu|adjective|blue (dark), never changes|Ho una giacca blu.|I have a blue jacket.|A1|adjectives|inv
+azzurro|adjective|light blue|Il cielo è azzurro.|The sky is blue.|A1|adjectives|
+nero|adjective|black|Prendo un caffè nero.|I’ll have a black coffee.|A1|adjectives|
+ricco|adjective|rich|Non sono ricco.|I’m not rich.|A2|society|pl=ricchi, ricche
+povero|adjective|poor|Povero te!|Poor you!|A2|society|
+pubblico|adjective|public|I trasporti pubblici funzionano bene.|Public transport works well.|B1|society|pl=pubblici, pubbliche
+molto|adverb|very; a lot (adj.: much, many)|Ti ringrazio molto.|Thank you very much.|A1|basic|
+poco|adverb|little, not much|Mangio poco la sera.|I don’t eat much in the evening.|A1|basic|
+bene|adverb|well|Sto bene, grazie.|I’m fine, thanks.|A1|basic|
+male|adverb|badly|Ho dormito male.|I slept badly.|A1|basic|
+sempre|adverb|always|Arrivi sempre in ritardo!|You’re always late!|A1|time|
+mai|adverb|never; ever|Non bevo mai il caffè.|I never drink coffee.|A1|time|
+spesso|adverb|often|Andiamo spesso al cinema.|We often go to the cinema.|A1|time|
+ancora|adverb|still; again; yet|Sei ancora qui?|Are you still here?|A1|time|
+già|adverb|already|Hai già mangiato?|Have you already eaten?|A1|time|
+subito|adverb|immediately, right away|Arrivo subito!|I’m coming right away!|A1|time|
+presto|adverb|early; soon|A presto!|See you soon!|A1|time|
+tardi|adverb|late|È tardi, devo andare.|It’s late, I have to go.|A1|time|
+oggi|adverb|today|Oggi fa caldo.|It’s hot today.|A1|time|
+domani|adverb|tomorrow|Ci vediamo domani.|See you tomorrow.|A1|time|
+ieri|adverb|yesterday|Ieri sono andato al mare.|Yesterday I went to the seaside.|A1|time|
+adesso|adverb|now|Adesso non posso.|I can’t right now.|A1|time|
+qui|adverb|here|Vieni qui!|Come here!|A1|basic|
+lì|adverb|there|Metti la borsa lì.|Put the bag there.|A1|basic|
+insieme|adverb|together|Ceniamo insieme stasera?|Shall we have dinner together tonight?|A1|basic|
+forse|adverb|maybe, perhaps|Forse domani piove.|Maybe it will rain tomorrow.|A1|basic|
+purtroppo|adverb|unfortunately|Purtroppo non posso venire.|Unfortunately I can’t come.|A2|basic|
+quasi|adverb|almost|Ho quasi finito.|I’ve almost finished.|A2|basic|
+davvero|adverb|really|Davvero? Non ci credo!|Really? I don’t believe it!|A2|basic|
+invece|adverb|instead; on the other hand|Io prendo il tè, tu invece?|I’ll have tea, what about you?|A2|basic|
+perché|conjunction|because; why|Perché ridi?|Why are you laughing?|A1|questions|
+quando|conjunction|when|Quando parti?|When are you leaving?|A1|questions|
+dove|adverb|where|Dove abiti?|Where do you live?|A1|questions|
+come|adverb|how; like, as|Come stai?|How are you?|A1|questions|
+quanto|adverb|how much, how many|Quanto costa?|How much is it?|A1|questions|
+chi|pronoun|who|Chi è?|Who is it?|A1|questions|
+che cosa|pronoun|what|Che cosa fai stasera?|What are you doing tonight?|A1|questions|
+quale|pronoun|which|Quale preferisci?|Which do you prefer?|A1|questions|
+ma|conjunction|but|Vorrei venire, ma non posso.|I’d like to come, but I can’t.|A1|basic|
+anche|adverb|also, too; even|Vengo anche io.|I’m coming too.|A1|basic|
+se|conjunction|if; whether|Se vuoi, ti accompagno.|If you like, I’ll go with you.|A2|basic|
+mentre|conjunction|while|Mentre cucino, ascolto la radio.|While I cook, I listen to the radio.|A2|basic|
+benché|conjunction|although (+ congiuntivo)|Benché sia stanco, esco.|Although I’m tired, I’m going out.|B1|basic|
+quindi|conjunction|so, therefore|Piove, quindi resto a casa.|It’s raining, so I’m staying at home.|A2|basic|
+uno|number|one|Ho un fratello e una sorella.|I have a brother and a sister.|A1|numbers|
+due|number|two|Due caffè, per favore.|Two coffees, please.|A1|numbers|
+tre|number|three|Ci sono tre camere.|There are three rooms.|A1|numbers|
+dieci|number|ten|Arrivo tra dieci minuti.|I’ll be there in ten minutes.|A1|numbers|
+venti|number|twenty|Ho venti anni.|I’m twenty.|A1|numbers|
+cento|number|a hundred|Costa cento euro.|It costs a hundred euros.|A1|numbers|
+mille|number|a thousand (pl. mila)|Duemila persone.|Two thousand people.|A1|numbers|
+primo|adjective|first|È la prima volta che vengo qui.|It’s the first time I’ve come here.|A1|numbers|
+buongiorno|phrase|good morning, hello|Buongiorno, signora!|Good morning, madam!|A1|phrases|
+buonasera|phrase|good evening|Buonasera, un tavolo per due?|Good evening, a table for two?|A1|phrases|
+ciao|phrase|hi; bye|Ciao, come stai?|Hi, how are you?|A1|phrases|
+arrivederci|phrase|goodbye|Grazie e arrivederci!|Thank you and goodbye!|A1|phrases|
+per favore|phrase|please|Un caffè, per favore.|A coffee, please.|A1|phrases|
+grazie|phrase|thank you|Grazie mille!|Thanks a lot!|A1|phrases|
+prego|phrase|you’re welcome; please, go ahead|Prego, si accomodi.|Please, take a seat.|A1|phrases|
+scusi|phrase|excuse me (formal)|Scusi, dov’è la stazione?|Excuse me, where’s the station?|A1|phrases|
+va bene|phrase|OK, all right|Va bene, ci vediamo alle otto.|OK, see you at eight.|A1|phrases|
+non vedo l’ora|phrase|I can’t wait|Non vedo l’ora di partire!|I can’t wait to leave!|B1|phrases|
+in bocca al lupo|phrase|good luck (reply: crepi!)|In bocca al lupo per l’esame!|Good luck with the exam!|B1|phrases|
+fare una passeggiata|phrase|to go for a walk|Facciamo una passeggiata?|Shall we go for a walk?|A2|phrases|
+avere fame|phrase|to be hungry|Ho una fame da lupo!|I’m starving!|A1|phrases|
+avere ragione|phrase|to be right|Hai ragione tu.|You’re right.|A2|phrases|
+c’è|phrase|there is|C’è un bar qui vicino?|Is there a café near here?|A1|phrases|
+d’accordo|phrase|agreed, OK|Sono d’accordo con te.|I agree with you.|A2|phrases|

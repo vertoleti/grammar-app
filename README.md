@@ -1,6 +1,6 @@
 # Venn
 
-Grammar and vocabulary practice for Russian, German, Turkish and Vietnamese in the browser (named after its icon: two languages overlapping, like a Venn diagram). Russian grammar and vocabulary practice in the browser, sorted by CEFR level (A1–C2). Each grammar question has two steps: pick the rule (which verb, which case, which form type), then the right form. Every answer gets a short verdict and a box with the full explanation: the rule, the signal words in the sentence, why the other options don't fit, and the full table of forms.
+Grammar and vocabulary practice for Russian, German, Turkish, Vietnamese and Italian in the browser (named after its icon: two languages overlapping, like a Venn diagram). Russian grammar and vocabulary practice in the browser, sorted by CEFR level (A1–C2). Each grammar question has two steps: pick the rule (which verb, which case, which form type), then the right form. Every answer gets a short verdict and a box with the full explanation: the rule, the signal words in the sentence, why the other options don't fit, and the full table of forms.
 
 Live site: https://vertoleti.github.io/grammar-app/
 
@@ -68,6 +68,15 @@ Both lines record progress per exercise type with the coach, and wrong answers c
 ### Daily mix and placement test
 
 `mix/` is one short daily session across every grammar line: mistakes that are due again come first, then one recommended question per line, lines with the most left to learn first. `placement/` asks four questions at each level from A1 to B2; passing a level takes 3 of 4. Accepting the result sets your level one above the highest level passed and marks the topics up to it as known. Both are built from all the lines' `data.js` files by `shared/multi.js`, and `tools/build_pages.py` generates their pages.
+
+## Italian (v50)
+
+`it/` mirrors the Vietnamese side.
+
+- **Grammar lines** (hand-written `it/<line>/data.js`, pages by `tools/build_it.py`): Articoli e nomi, Preposizioni, Aggettivi e possessivi, Presente, Passato prossimo, Imperfetto o passato prossimo, Futuro e condizionale, Pronomi, Congiuntivo: 422 sentences in 34 topics, A1 to B2.
+- **Harder tasks** (`it/challenge/`, 26), sentences (`it/frasi/`: translate, word order, dictation, find the mistake), daily mix, placement test, mock exam (CELI style), analysis, weekly review, guide (`guide/it/`, 4 chapters linked from every topic).
+- **Words**: 353-word deck from `tools/it_deck.txt`; `tools/build_it_deck.py` builds the deck and the word tables (noun plurals with articles, adjective forms, verbs in the present, passato prossimo, imperfetto and future). Flashcards, dictionary, words in context (`build_cloze.py`), 8 graded texts, 6 phrasebook situations, 5 writing tasks.
+- Italian keeps its accents (è, perché) in lookup and flashcards; answers accept ’ or ' for the apostrophe.
 
 ## Vietnamese (v43)
 
