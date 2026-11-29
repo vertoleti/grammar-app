@@ -196,3 +196,9 @@ code{font-size:13px;background:var(--sunk);padding:1px 5px;border-radius:5px}
   .fc-app svg{width:18px;height:18px}
   .fc-app a[aria-current=page]{background:var(--sunk)}
 }
+/* plain header, like every other page; the words colour stays on the current tab */
+.fc-head{background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line)}
+.fc-head h1{color:var(--ink)}
+.fc-back,.fc-head .fc-icon{background:var(--sunk);color:var(--ink)}
+.fc-tabs a{color:var(--mute)}
+.fc-tabs a[aria-current=page]{background:var(--wc);color:#fff}

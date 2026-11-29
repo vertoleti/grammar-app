@@ -321,3 +321,21 @@ html::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .dock{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;margin-top:12px;border-radius:0}
 .dock>span{display:none}
 .dock .btn.go{flex:1;min-height:48px;border-radius:12px;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.16)}
+
+/* ---------- the band is plain (white / dark surface), like the home screen: nothing coloured for iOS to blur at the top.
+   The exercise type still shows in the small tile and the progress line. ---------- */
+.top.tint{--tint:var(--surface);background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line)}
+:root[data-theme=dark] .top.tint,:root[data-theme=light] .top.tint{--tint:var(--surface)}
+@media(prefers-color-scheme:dark){.top.tint{--tint:var(--surface)}}
+.topnav a{color:var(--ink);background:var(--sunk)}
+.topnav a:active{background:var(--line)}
+@media(hover:hover){.topnav a:hover{background:var(--line)}}
+.top.tint .m{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;font-size:12px;background:var(--red);color:#fff}
+.top.tint h1{color:var(--ink)}
+.top.tint .sub{color:var(--mute)}
+.top.tint .score b{color:var(--ink)}
+.top.tint .score span{color:var(--mute)}
+.top.tint .rail{background:var(--line)}
+.top.tint .rail i{background:var(--red)}
+.top.tint .track .cnt{color:var(--mute)}
+.top.tint a:focus-visible{outline-color:var(--blue)}
