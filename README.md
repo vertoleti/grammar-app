@@ -1,6 +1,6 @@
-# Glossa
+# Venn
 
-Grammar and vocabulary practice for Russian, German, Turkish and Vietnamese in the browser (γλῶσσα, Greek for “tongue, language”). Russian grammar and vocabulary practice in the browser, sorted by CEFR level (A1–C2). Each grammar question has two steps: pick the rule (which verb, which case, which form type), then the right form. Every answer gets a short verdict and a box with the full explanation: the rule, the signal words in the sentence, why the other options don't fit, and the full table of forms.
+Grammar and vocabulary practice for Russian, German, Turkish and Vietnamese in the browser (named after its icon: two languages overlapping, like a Venn diagram). Russian grammar and vocabulary practice in the browser, sorted by CEFR level (A1–C2). Each grammar question has two steps: pick the rule (which verb, which case, which form type), then the right form. Every answer gets a short verdict and a box with the full explanation: the rule, the signal words in the sentence, why the other options don't fit, and the full table of forms.
 
 Live site: https://vertoleti.github.io/grammar-app/
 

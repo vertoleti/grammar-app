@@ -1,7 +1,7 @@
 s=open('tools/verbs-of-motion.src.html').read()
 s=s.replace('href="manifest.webmanifest"','href="../manifest.webmanifest"').replace('href="icons/','href="../icons/')
 s=s.replace('<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">','<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">\n<script src="../shared/progress.js"></script>\n<script src="../shared/config.js"></script>\n<script src="../shared/account.js"></script>')
-s=s.replace('<meta name="apple-mobile-web-app-title" content="Движение">','<meta name="apple-mobile-web-app-title" content="Glossa">')
+s=s.replace('<meta name="apple-mobile-web-app-title" content="Движение">','<meta name="apple-mobile-web-app-title" content="Venn">')
 s=s.replace("navigator.serviceWorker.register('sw.js')","navigator.serviceWorker.register('../sw.js',{scope:'../'})")
 s=s.replace('<div class="brand"><div class="m" aria-hidden="true">М</div>','<div class="brand"><a class="m" href="../" aria-label="All exercises" title="All exercises">1</a>')
 s=s.replace('.m{flex:none;','.m{text-decoration:none;flex:none;')
