@@ -1,3 +1,113 @@
+# Time expressions {#time}
+
+## Overview {#time-expr}
+
+@for time, prep:time
+
+Russian says "when", "how long" and "how often" with a case, often with no preposition at all. The case depends on the unit of time: days take the accusative, months and years the prepositional, weeks _на_ + prepositional, parts of the day and seasons the bare instrumental, dates the genitive.
+
+| What | Form | Example |
+| day of the week | в + Acc | в понедельник, в среду, в субботу |
+| part of day, season | Ins, no preposition | утром, вечером, летом, зимой |
+| month, year, century | в + Prep | в мае, в 2026 году, в XXI веке |
+| week | на + Prep | на этой неделе, на прошлой неделе |
+| date | Gen | пятого мая |
+| clock time | в + Acc | в три часа |
+| ago | Acc + назад | два дня назад, год назад |
+| in (from now) | через + Acc | через неделю |
+| for (duration, past or present) | Acc, no preposition | Я жил там год. |
+| for (planned period) | на + Acc | Я приехал на неделю. |
+| in (time needed) | за + Acc | Он сделал это за час. |
+| until, before | до + Gen | до обеда, до свидания |
+| after | после + Gen | после работы |
+| since | с + Gen | с утра, с 2020 года |
+| from … to | с + Gen … до + Gen | с девяти до пяти |
+| during | во время + Gen | во время урока |
+| regularly on | по + Dat pl | по понедельникам, по вечерам |
+
+## When? Days, months, weeks, seasons {#time-when}
+
+@for time:when
+
+| Unit | Case | Example |
+| day of the week | в + accusative | в понедельник, в среду, в пятницу, во вторник |
+| month | в + prepositional | в январе, в мае, в сентябре |
+| year | в + prepositional (ordinal) + году | в 2015 (две тысячи пятнадцатом) году |
+| century | в + prepositional | в девятнадцатом веке |
+| "this / next / last" month | в + prepositional | в следующем месяце, в прошлом году |
+| week | на + prepositional | на этой неделе, на прошлой неделе |
+| part of the day | instrumental, no preposition | утром, днём, вечером, ночью |
+| season | instrumental, no preposition | весной, летом, осенью, зимой; прошлым летом |
+
+!! Only the last word of a year changes: в тысяча девятьсот девяносто _пятом_ году. And the form is _году_, not _годе_.
+
+> Он родился в мае. — He was born in May.
+> На прошлой неделе я был в Москве. — Last week I was in Moscow.
+> Прошлой осенью мы переехали. — Last autumn we moved.
+
+## Dates {#time-dates}
+
+@for time:date
+
+| Use | Case | Example |
+| naming the date | nominative (neuter: число) | Сегодня третье июня. |
+| on a date | genitive, no preposition | пятого мая, первого сентября |
+| a full date | everything genitive | десятого апреля 1995 (девяносто пятого) года |
+| from, until a date | с / до + genitive | с первого января, до двадцатого августа |
+| by a date | к + dative | к пятнадцатому числу |
+| set for, moved to a date | на + accusative | Встречу перенесли на десятое. Билет на пятое мая. |
+
+> Какое сегодня число? — Сегодня первое мая. — What's the date? – It's the first of May.
+> Я родился пятого мая. — I was born on the fifth of May.
+
+## How long? How often? {#time-duration}
+
+@for time:dur
+
+| Meaning | Form | Example |
+| for (how long it went on) | accusative, no preposition | Я ждал целый час. Она спала всю ночь. |
+| every … | accusative, no preposition | каждый день, каждую неделю |
+| in (from now) | через + accusative | через неделю |
+| ago | accusative + назад | месяц назад |
+| in (time it took) | за + accusative | Он прочитал роман за неделю. |
+| for (planned period) | на + accusative | Мы сняли дачу на лето. |
+| on (every) Saturday | по + dative plural | по субботам, по утрам, по выходным |
+| over the course of | в течение + genitive | в течение недели |
+
+!! Three ways to say "for a week": _Я был там неделю_ (it lasted a week), _Я приехал на неделю_ (the plan was a week), _Я сделал это за неделю_ (it took a week to finish). And: _летом_ (in summer) but _на лето_ (for the summer).
+
+## Clock time {#time-clock}
+
+@for time:clock
+
+| Meaning | Form | Example |
+| at (full hour) | в + accusative | в два часа, в восемь часов |
+| half past | в половине + genitive of the next hour | в половине третьего (2:30) |
+| quarter past | четверть + genitive of the next hour | четверть пятого (4:15) |
+| to | без + genitive of the minutes | без пяти пять (4:55) |
+| about | около + genitive | около десяти часов |
+| by | к + dative | к шести часам |
+| from … to | с + genitive … до + genitive | с девяти до шести |
+| in the n-th hour | в + prepositional + часу | в пятом часу (after four) |
+
+Russian counts towards the coming hour: 2:30 is "half of the third hour". See also [telling the time](#clock).
+
+## Before, after, during {#time-order}
+
+@for time:order
+
+| Meaning | Form | Example |
+| after | после + genitive | после работы, после дождя |
+| before, until | до + genitive | до обеда, до войны |
+| just before | перед + instrumental | перед едой, перед экзаменом |
+| during | во время + genitive | во время урока |
+| over (a meal) | за + instrumental | за ужином, за чаем |
+| by | к + dative | к вечеру, к концу недели |
+| since | с + genitive | с утра, с детства |
+| on the eve of | накануне + genitive | накануне экзамена |
+
+!! _до_ is any time before; _перед_ is just before: _до войны_ (before the war, in those years) but _перед экзаменом_ (right before the exam).
+
 # Prepositions {#preps}
 
 ## Prepositions by case {#preps-table}

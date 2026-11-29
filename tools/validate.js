@@ -1,6 +1,6 @@
 const fs=require('fs');let total=0,bad=0;
-for(const ex of ['cases','numbers','aspect','advanced','prep','compare','gov','pron']){
-  const window={};new Function('window',fs.readFileSync(`${ex}/data.js`,'utf8'))(window);
+for(const ex of ['cases','numbers','aspect','advanced','prep','compare','gov','pron','time']){
+  const window={};new Function('window',fs.readFileSync('shared/lines.js','utf8'))(window);new Function('window','buildLine',fs.readFileSync(`${ex}/data.js`,'utf8'))(window,window.buildLine);
   const E=window.EXERCISE,seen=new Set();const cnt={};
   for(const q of E.items){cnt[q.t]=(cnt[q.t]||0)+1;
     const err=m=>{bad++;console.log(ex,'|',m,'|',q.ru)};

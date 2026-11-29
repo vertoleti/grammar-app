@@ -309,6 +309,43 @@ window.CATALOG = [
   "total": 79
  },
  {
+  "id": "de-time",
+  "href": "time/",
+  "n": 19,
+  "c": "#3f6fb5",
+  "ru": "Zeitangaben",
+  "en": "Time expressions",
+  "d": "am Montag, letzte Woche, eines Tages, seit, vor, während: which case",
+  "group": "nouns",
+  "topics": [
+   {
+    "k": "wann",
+    "name": "When: am, im, letzte Woche, eines Tages",
+    "lv": "A2",
+    "count": 14
+   },
+   {
+    "k": "dauer",
+    "name": "How long: seit, vor, in, für, den ganzen Tag",
+    "lv": "A2",
+    "count": 12
+   },
+   {
+    "k": "vornach",
+    "name": "Before, after, during",
+    "lv": "B1",
+    "count": 12
+   },
+   {
+    "k": "datum",
+    "name": "Dates",
+    "lv": "B1",
+    "count": 9
+   }
+  ],
+  "total": 47
+ },
+ {
   "id": "de-chal",
   "href": "challenge/",
   "n": 18,

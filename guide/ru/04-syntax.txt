@@ -155,29 +155,6 @@ Many Russian sentences have no subject. The person involved is dative and the ve
 
 _Нужен, нужна, нужно, нужны_ also agrees with a noun: _Мне нужна помощь. Нам нужны деньги._
 
-## Time expressions {#time-expr}
-
-@for prep:time
-
-| What | Form | Example |
-| day of the week | в + Acc | в понедельник, в среду, в субботу |
-| part of day, season | Ins, no preposition | утром, вечером, летом, зимой |
-| month, year, century | в + Prep | в мае, в 2026 году, в XXI веке |
-| week | на + Prep | на этой неделе, на прошлой неделе |
-| date | Gen | пятого мая |
-| clock time | в + Acc | в три часа |
-| ago | Acc + назад | два дня назад, год назад |
-| in (from now) | через + Acc | через неделю |
-| for (duration, past or present) | Acc, no preposition | Я жил там год. |
-| for (planned period) | на + Acc | Я приехал на неделю. |
-| in (time needed) | за + Acc | Он сделал это за час. |
-| until, before | до + Gen | до обеда, до свидания |
-| after | после + Gen | после работы |
-| since | с + Gen | с утра, с 2020 года |
-| from … to | с + Gen … до + Gen | с девяти до пяти |
-| during | во время + Gen | во время урока |
-| regularly on | по + Dat pl | по понедельникам, по вечерам |
-
 ## Reported speech {#reported}
 
 @for pron:li

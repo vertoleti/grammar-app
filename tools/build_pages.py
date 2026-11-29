@@ -143,19 +143,26 @@ pages['pron']=dict(num='17',color='#00838f',title='Местоимения и с�
  ['Genitive','себя','которого / которой / которых'],['Dative','себе','которому / которой / которым'],['Accusative','себя','который·которого / которую / которые·которых'],['Instrumental','собой','которым / которой / которыми'],['Prepositional','себе','котором / которой / которых']])+'<p class="note">который: gender and number from the noun, case from its own clause. A preposition goes in front: дом, в котором…</p></div><div><h3>Someone, anyone, nobody</h3>'+tbl(['Form','Meaning','Example'],[
  ['кто-то, что-то','a particular one, not named','Кто-то звонил.'],['кто-нибудь','any one: questions, requests, если, future','Ты что-нибудь ел?'],['кое-кто, кое-что','I know, but I’m not saying','Я тебе кое-что привёз.'],['никто + не','nobody (does)','Я никого не видел.'],['некого + infinitive','there is nobody to …','Мне некому позвонить.']])+'<h3>ли, если, что, чтобы</h3>'+tbl(['Word','Use'],[
  ['ли','whether: Не знаю, придёт ли он.'],['если','a condition: Если будет дождь, …'],['что','a fact: Он сказал, что придёт.'],['чтобы + past form','a wish or request: Я хочу, чтобы ты пришёл.']])+'</div></div>')
+pages['time']=dict(num='19',color='#3f6fb5',title='Время',en='Time expressions',sub='which case: когда, как долго, который час',desc='Russian time expressions and their cases: days, months, weeks, seasons, dates, duration, clock time, before and after.',
+ cheat='<div class="cols"><div><h3>When?</h3>'+tbl(['What','Form','Example'],[
+ ['day of the week','в + Acc','в понедельник, в среду'],['month, year, century','в + Prep','в мае, в 2015 году, в XX веке'],['week','на + Prep','на прошлой неделе'],['part of day, season','Ins, no preposition','утром, вечером, летом, прошлой зимой'],['date','Gen, no preposition','пятого мая (1995 года)'],['naming the date','Nom','Сегодня пятое мая.']])+
+ '<h3>Clock time</h3>'+tbl(['What','Form','Example'],[['at','в + Acc','в три часа'],['half past','в половине + Gen (next hour)','в половине третьего'],['quarter past','четверть + Gen','четверть пятого'],['to','без + Gen','без пяти пять'],['about','около + Gen','около десяти'],['from … to','с + Gen … до + Gen','с девяти до шести']])+'</div><div><h3>How long? How often?</h3>'+tbl(['What','Form','Example'],[
+ ['for (duration)','Acc, no preposition','всю ночь, целый час, каждую неделю'],['in (from now)','через + Acc','через неделю'],['ago','Acc + назад','месяц назад'],['time taken','за + Acc','за час'],['planned period','на + Acc','на лето, на месяц'],['every Monday','по + Dat pl','по понедельникам, по утрам'],['during (span)','в течение + Gen','в течение недели']])+
+ '<h3>Before, after, during</h3>'+tbl(['Meaning','Form','Example'],[['after','после + Gen','после работы'],['before, until','до + Gen','до обеда'],['just before','перед + Ins','перед едой'],['during','во время + Gen','во время урока'],['by','к + Dat','к вечеру, к пяти часам'],['since','с + Gen','с утра, с детства'],['over (a meal)','за + Ins','за ужином']])+'<p class="note">летом = in summer, на лето = for the summer. в субботу = this Saturday, по субботам = every Saturday.</p></div></div>')
+T=T.replace('<script src="data.js"></script>','<script src="../shared/lines.js"></script>\n<script src="data.js"></script>')
 for k,v in pages.items():
     os.makedirs(k,exist_ok=True)
     open(f'{k}/index.html','w').write(T.format(**v))
 print('ok')
 
 # ---------- combined pages: Daily mix and placement test ----------
-LINES=['cases','aspect','numbers','advanced','prep','compare','gov','pron']
+LINES=['cases','aspect','numbers','advanced','prep','compare','gov','pron','time']
 def multi(slug,builder,color,title,en,sub,desc,about,hide):
     h=T.format(num='★',color=color,title=title,en=en,sub=sub,desc=desc,cheat=about)
     h=h.replace(' · <span id="count"></span> sentences','<span id="count" hidden></span>')
     data=''.join(f'<script src="../{l}/data.js"></script><script>ALL.push(EXERCISE)</script>\n' for l in LINES)
     h=h.replace('<script src="data.js"></script>\n<script src="../shared/coach.js"></script>',
-      '<script src="../shared/catalog.js"></script>\n<script src="../shared/coach.js"></script>\n<script>window.ALL=[]</script>\n'+data+
+      '<script src="../shared/catalog.js"></script>\n<script src="../shared/coach.js"></script>\n<script src="../shared/lines.js"></script>\n<script>window.ALL=[]</script>\n'+data+
       f'<script src="../shared/multi.js"></script>\n<script>{builder}()</script>')
     if hide: h=h.replace('</style>','#lvls,#topics,#sizes{display:none}.grp:has(#lvls),.grp:has(#topics),.grp:has(#sizes){display:none}</style>')
     os.makedirs(slug,exist_ok=True); open(f'{slug}/index.html','w').write(h)

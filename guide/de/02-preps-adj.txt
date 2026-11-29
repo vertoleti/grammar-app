@@ -109,6 +109,8 @@ The contraction is normal and often required in set phrases (_im Sommer, zum Gl�
 
 ## Prepositions of time {#time-preps}
 
+Which case each time expression needs, with and without a preposition, is in [Time expressions](#time).
+
 | What | Preposition | Example |
 | clock time | um | um acht Uhr |
 | days, dates, parts of the day | am | am Montag, am 3. Mai, am Abend (but in der Nacht) |
@@ -134,6 +136,84 @@ With verbs and adjectives that take a preposition (_warten auf, sich freuen übe
 | question | Worauf wartest du? — What are you waiting for? | Auf wen wartest du? — Who are you waiting for? |
 
 _-r-_ is added before a vowel: _darauf, daran, darüber, worum, worüber_. _Da-_ words also point ahead to a clause: _Ich freue mich darauf, dich zu sehen._
+
+# Time expressions {#time}
+
+## Overview {#time-overview}
+
+@for de-time
+
+German time expressions use all four cases. With no preposition a time is accusative (_nächsten Montag_); the common time prepositions _an, in, vor, nach, seit_ take the dative; _für, über, gegen_ take the accusative; _während, innerhalb_ and fixed phrases like _eines Tages_ take the genitive. The prepositions alone are in [Prepositions of time](#time-preps).
+
+| Question | Form | Example |
+| wann? (no preposition) | Akkusativ | nächsten Montag, letzte Woche, jeden Tag |
+| wann? (day, date, part of day) | am + Dativ | am Montag, am Abend, am 3. Mai |
+| wann? (month, season, week) | im / in der + Dativ | im Mai, im Sommer, in der nächsten Woche |
+| wie lange? | Akkusativ | den ganzen Tag, drei Wochen (lang) |
+| seit wann? | seit + Dativ | seit einem Jahr |
+| wann? (ago) | vor + Dativ | vor zwei Jahren |
+| während? | während + Genitiv | während des Films |
+
+## When? {#time-when}
+
+@for de-time:wann
+
+| What | Form | Example |
+| no preposition | Akkusativ | nächsten Montag, letzte Woche, diesen Sommer, jeden Morgen, nächstes Jahr |
+| days, parts of the day, weekend | an + Dativ (am) | am Montag, am Wochenende, an diesem Abend |
+| months, seasons, weeks, holidays | in + Dativ (im) | im Mai, im Winter, in der nächsten Woche, in den Ferien |
+| one day, one evening | Genitiv | eines Tages, eines Abends |
+| beginning, middle, end | Anfang / Mitte / Ende + Genitiv | Anfang des Jahres, Ende des Monats; with a month no article: Anfang Mai |
+| clock time | um (no case visible) | um acht Uhr |
+
+!! Without a preposition the masculine shows the accusative: _nächsten Montag, letzten Sommer, jeden Tag_. Feminine and neuter look like the nominative: _letzte Woche, nächstes Jahr_.
+
+> Ich habe nächsten Montag einen Termin. — I have an appointment next Monday.
+> Eines Tages stand er vor der Tür. — One day he was at the door.
+> Ende des Monats habe ich Urlaub. — I'm on holiday at the end of the month.
+
+## How long? {#time-duration}
+
+@for de-time:dauer
+
+| Meaning | Form | Example |
+| for (no preposition) | Akkusativ (+ lang) | den ganzen Tag, drei Tage (lang), eine halbe Stunde |
+| since, for (still going on) | seit + Dativ, present tense | Ich lerne seit einem Jahr Deutsch. |
+| ago | vor + Dativ | vor zwei Jahren |
+| in (from now) | in + Dativ | in einer Stunde |
+| for (planned) | für + Akkusativ | für eine Woche nach Wien |
+| over | über + Akkusativ | übers Wochenende |
+| from … on | ab + Dativ | ab nächstem Montag |
+| until | bis + Akkusativ (no article), bis zum / zur + Dativ | bis nächsten Freitag, bis zum Freitag |
+
+!! English "for" has three German equivalents: _Ich war drei Wochen dort_ (finished), _Ich bin seit drei Wochen hier_ (still here, present tense), _Ich fahre für drei Wochen weg_ (planned).
+
+## Before, after, during {#time-order}
+
+@for de-time:vornach
+
+| Meaning | Form | Example |
+| after | nach + Dativ | nach dem Essen, nach einem Monat |
+| before | vor + Dativ | vor der Prüfung, vor jeder Mahlzeit |
+| while, at | bei + Dativ | beim Essen, bei der Arbeit |
+| since (an event) | seit + Dativ | seit dem Unfall |
+| towards, around | gegen + Akkusativ | gegen Abend, gegen acht |
+| during | während + Genitiv | während des Films |
+| within, outside | innerhalb / außerhalb + Genitiv | innerhalb einer Woche, außerhalb der Öffnungszeiten |
+
+## Dates {#time-dates}
+
+@for de-time:datum
+
+The ordinal number is an adjective, so it takes the adjective endings.
+
+| Use | Case | Example |
+| Heute ist … / Der Wievielte ist heute? | Nominativ | der dritte Mai, der zwanzigste |
+| on a date | am + Dativ | am dritten Mai |
+| letter heading; Heute haben wir … | Akkusativ | Berlin, den 5. März; Heute haben wir den ersten April. |
+| from, until a date | ab dem / bis zum + Dativ | ab dem ersten Januar, bis zum fünfzehnten März |
+| years | no preposition, or im Jahr | 1990, im Jahr 1990 (never in 1990) |
+
 
 # Adjectives {#adjectives}
 

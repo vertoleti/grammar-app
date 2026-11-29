@@ -18,6 +18,7 @@ const LINES = [
   { id: 'cloze', href: 'cloze/', n: 15, c: '#b04a8a', ru: 'Слова в контексте', en: 'Words in context', d: 'Choose the word that fits the sentence', group: 'practice', practice: 'cloze', dir: 'vocabulary/decks/ru-cloze.json' },
   { id: 'writing', href: 'writing/', n: 16, c: '#8d6e63', ru: 'Письмо', en: 'Writing', d: 'Messages, emails and essays with a model answer', group: 'practice', practice: 'writing', dir: 'writing' },
   { id: 'pron', href: 'pron/', n: 17, c: '#00838f', ru: 'Местоимения и связки', en: 'Pronouns and clauses', d: 'свой or его, себя, который, -то / -нибудь, ни- / не-, ли / чтобы', group: 'syntax', src: 'pron' },
+  { id: 'time', href: 'time/', n: 19, c: '#3f6fb5', ru: 'Время', en: 'Time expressions', d: 'в понедельник, в мае, на неделе, утром, пятого мая, через, за, на: which case', group: 'nouns', src: 'time' },
   { id: 'chal', href: 'challenge/', n: 18, c: '#b23a48', ru: 'Сложные задания', en: 'Harder tasks', d: 'Several rules in one sentence, rewriting, finding the mistake', group: 'mixed', challenge: 'challenge/data.js' },
   { id: 'gov', href: 'gov/', n: 11, c: '#9a7b00', ru: 'Управление', en: 'Government', d: 'Cases after verbs and formal prepositions (B2–C2)', group: 'adv', src: 'gov' },
   { id: 'sent', href: 'sentences/', n: 9, c: '#3949ab', ru: 'Предложения', en: 'Sentences', d: 'Translate, word order, dictation, find the mistake', group: 'practice', practice: 'sentences' },
@@ -38,8 +39,8 @@ for (const L of LINES) {
   delete line.src; delete line.challenge;
   if (L.challenge) challengeLine(line, L.challenge);
   else if (L.src) {
-    const window = {};
-    new Function('window', fs.readFileSync(`${L.src}/data.js`, 'utf8'))(window);
+    const window = {}; new Function('window', fs.readFileSync('shared/lines.js', 'utf8'))(window);
+    new Function('window', 'buildLine', fs.readFileSync(`${L.src}/data.js`, 'utf8'))(window, window.buildLine);
     const E = window.EXERCISE, cnt = {};
     E.items.forEach(q => { cnt[q.t] = (cnt[q.t] || 0) + 1; });
     line.topics = Object.keys(E.topics).map(k => ({ k, name: E.topics[k], lv: E.levels[k], count: cnt[k] || 0 }));
@@ -104,6 +105,7 @@ const DE = [
   { id: 'de-konj', href: 'konj/', n: 6, c: '#7a2a8c', ru: 'Konjunktiv II & Passiv', en: 'Subjunctive and passive', d: 'würde, hätte, wäre; wird gebaut, wurde gebaut', group: 'adv', src: 'de/konj' },
   { id: 'de-adv', href: 'adv/', n: 7, c: '#9a7b00', ru: 'Fortgeschritten', en: 'Advanced grammar', d: 'Konjunktiv I, verbs with prepositions, participles (B2–C2)', group: 'adv', src: 'de/adv' },
   { id: 'de-rel', href: 'rel/', n: 17, c: '#00838f', ru: 'Relativsätze & Pronomen', en: 'Clauses and pronouns', d: 'der/dem/dessen, mich or mir, darauf, zu + infinitive, ob', group: 'syntax', src: 'de/rel' },
+  { id: 'de-time', href: 'time/', n: 19, c: '#3f6fb5', ru: 'Zeitangaben', en: 'Time expressions', d: 'am Montag, letzte Woche, eines Tages, seit, vor, während: which case', group: 'nouns', src: 'de/time' },
   { id: 'de-chal', href: 'challenge/', n: 18, c: '#b23a48', ru: 'Schwierigere Aufgaben', en: 'Harder tasks', d: 'Several rules in one sentence, rewriting, finding the mistake', group: 'mixed', challenge: 'de/challenge/data.js' },
   { id: 'de-sent', href: 'saetze/', n: 8, c: '#3949ab', ru: 'Sätze', en: 'Sentences', d: 'Translate, word order, dictation, find the mistake', group: 'practice', practice: 'sentences', dir: 'de/saetze' },
   { id: 'de-tables', href: 'tabellen/', n: 9, c: '#5d7a00', ru: 'Tabellen', en: 'Tables', d: 'Fill in conjugation and declension tables', group: 'practice', practice: 'tables', dir: 'de/tabellen' },

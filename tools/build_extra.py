@@ -123,7 +123,7 @@ import re as _re
 def exam_js(lang):
     place = open(('' if lang == 'ru' else lang + '/') + 'placement/index.html', encoding='utf-8').read()
     data = ''.join(m + '\n' for m in _re.findall(r'<script src="\.\./[a-z]+/data\.js"></script><script>ALL\.push\(EXERCISE\)</script>', place))
-    lines = '<script src="{R}shared/lines.js"></script>\n' if lang != 'ru' else ''
+    lines = '<script src="{R}shared/lines.js"></script>\n'
     return ('<script src="{R}shared/coach.js"></script>\n<script src="{R}shared/speech.js"></script>\n' + lines + '<script>window.ALL=[]</script>\n' + data +
             '<script src="../reading/texts.js"></script>\n<script src="../reading/series.js"></script>\n<script src="../phrases/data.js"></script>\n<script src="{R}shared/lookup.js"></script>\n<script src="{R}shared/exam.js"></script>')
 built.append(shell('exam/index.html', 'ru', 'Экзамен', 'Mock exam', '✓', '#37474f', '<div id="main"></div>', exam_js('ru'), sub='timed, in the style of ТРКИ', score=False))

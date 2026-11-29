@@ -504,6 +504,49 @@ window.CATALOG = [
   "total": 98
  },
  {
+  "id": "time",
+  "href": "time/",
+  "n": 19,
+  "c": "#3f6fb5",
+  "ru": "Время",
+  "en": "Time expressions",
+  "d": "в понедельник, в мае, на неделе, утром, пятого мая, через, за, на: which case",
+  "group": "nouns",
+  "topics": [
+   {
+    "k": "when",
+    "name": "Days, months, weeks, seasons",
+    "lv": "A2",
+    "count": 14
+   },
+   {
+    "k": "date",
+    "name": "Dates and years",
+    "lv": "B1",
+    "count": 12
+   },
+   {
+    "k": "dur",
+    "name": "How long, how often",
+    "lv": "A2",
+    "count": 14
+   },
+   {
+    "k": "clock",
+    "name": "Clock time",
+    "lv": "B1",
+    "count": 12
+   },
+   {
+    "k": "order",
+    "name": "Before, after, during",
+    "lv": "B1",
+    "count": 12
+   }
+  ],
+  "total": 64
+ },
+ {
   "id": "chal",
   "href": "challenge/",
   "n": 18,
