@@ -326,3 +326,9 @@ main.hw{padding-top:16px;padding-bottom:28px}
 .sbs a{min-height:30px;padding:3px 10px;font-size:13px;border-radius:8px}
 .tpl{padding:0}
 .mist .shead .mall{font-size:13px;font-weight:600;color:var(--mute);text-decoration:none}
+
+/* Home header stays pinned on phones and tablets. iOS Safari colours the status bar with a pinned header's own
+   background (white, or the dark surface), so nothing scrolls under the clock and nothing gets blurred there. */
+@media not all and (min-width:900px) and (hover:hover) and (pointer:fine){
+  .hh{position:sticky;top:0;z-index:21}
+}
