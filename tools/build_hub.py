@@ -18,7 +18,7 @@ LANGS = {
              head='', redirect='<script>try{var gl=JSON.parse(localStorage.getItem(\'gr-lang\')||\'"ru"\');if((gl===\'de\'||gl===\'tr\'||gl===\'vi\')&&!/[?&]ru\\b/.test(location.search))location.replace(gl+\'/\'+location.hash)}catch(e){}</script>\n',
              h=dict(today='Сегодня', grammar='Грамматика', words='Слова', reading='Чтение', progress='Прогресс'),
              cfg=dict(code='ru', levelKey='gr-level', placedKey='gr-placed', vp='voc-', read='gr-', last='gr-last', exams='gr-exams', me='I',
-                      mix='Ежедневно', dict='Словарь', profile='profile/', sw='sw.js', examName='ТРКИ',
+                      mix='Ежедневно', dict='Словарь', profile='#progress', sw='sw.js', examName='ТРКИ',
                       groups=[['mixed', 'Harder: mixed tasks'], ['verbs', 'Verbs'], ['nouns', 'Nouns and prepositions'], ['adj', 'Adjectives'], ['syntax', 'Pronouns and clauses'], ['adv', 'Advanced']])),
   'de': dict(path='de/index.html', R='../', title='German', mark='D', sub='Grammar, words, reading', color='#1f2937',
              catalog='catalog-de.js', texts='reading/texts.js',
@@ -26,7 +26,7 @@ LANGS = {
              head="<script>window.GR_LANG='de'</script>\n", redirect='',
              h=dict(today='Heute', grammar='Grammatik', words='Wörter', reading='Lesen', progress='Fortschritt'),
              cfg=dict(code='de', levelKey='de-level', placedKey='de-placed', vp='de-voc-', read='de-', last='de-last', exams='de-exams', me='I',
-                      mix='Täglich', dict='Wörterbuch', profile='../profile/', sw='../sw.js', examName='Goethe',
+                      mix='Täglich', dict='Wörterbuch', profile='#progress', sw='../sw.js', examName='Goethe',
                       groups=[['mixed', 'Harder: mixed tasks'], ['verbs', 'Verbs'], ['nouns', 'Nouns and prepositions'], ['adj', 'Adjectives'], ['syntax', 'Sentence structure'], ['adv', 'Advanced']])),
   'tr': dict(path='tr/index.html', R='../', title='Turkish', mark='T', sub='Grammar, words, reading', color='#b4232a',
              catalog='catalog-tr.js', texts='reading/texts.js',
@@ -34,7 +34,7 @@ LANGS = {
              head="<script>window.GR_LANG='tr'</script>\n", redirect='',
              h=dict(today='Bugün', grammar='Dilbilgisi', words='Kelimeler', reading='Okuma', progress='İlerleme'),
              cfg=dict(code='tr', levelKey='tr-level', placedKey='tr-placed', vp='tr-voc-', read='tr-', last='tr-last', exams='tr-exams', me='I',
-                      mix='Günlük', dict='Sözlük', profile='../profile/', sw='../sw.js', examName='TYS',
+                      mix='Günlük', dict='Sözlük', profile='#progress', sw='../sw.js', examName='TYS',
                       groups=[['basics', 'The basics'], ['nouns', 'Cases, possession, postpositions'], ['verbs', 'Verbs and tenses'], ['adv', 'Linking clauses']])),
   'vi': dict(path='vi/index.html', R='../', title='Vietnamese', mark='V', sub='Grammar, words, reading', color='#c8102e',
              catalog='catalog-vi.js', texts='reading/texts.js',
@@ -42,7 +42,7 @@ LANGS = {
              head="<script>window.GR_LANG='vi'</script>\n", redirect='',
              h=dict(today='Hôm nay', grammar='Ngữ pháp', words='Từ vựng', reading='Đọc', progress='Tiến bộ'),
              cfg=dict(code='vi', levelKey='vi-level', placedKey='vi-placed', vp='vi-voc-', read='vi-', last='vi-last', exams='vi-exams', me='I',
-                      mix='Hằng ngày', dict='Từ điển', profile='../profile/', sw='../sw.js', examName='Bậc',
+                      mix='Hằng ngày', dict='Từ điển', profile='#progress', sw='../sw.js', examName='Bậc',
                       groups=[['mixed', 'Harder: mixed tasks'], ['basics', 'The basics'], ['nouns', 'Nouns, classifiers and people'], ['verbs', 'Verbs and time'], ['syntax', 'Sentences and connectors']])),
 }
 
@@ -97,7 +97,7 @@ def page(L):
   <h1 class="vh">{L['title']} practice</h1>
   {sw}
   <button id="sbtn" class="iconbtn" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
-  <a id="me" href="{L['cfg']['profile']}" aria-label="Profile and daily goal"></a>
+  <a id="me" href="#progress" aria-label="Progress and daily goal"></a>
 </div></header>
 <nav class="tabs" aria-label="Sections">{tabs}</nav>
 <div id="srch" class="srch" hidden role="dialog" aria-label="Search"><div class="hw"><div class="sbar"><input id="sq" type="search" placeholder="Search words, rules, texts…" autocomplete="off" aria-label="Search"><button id="sclose" class="btnplain">Close</button></div><div id="sres"></div></div></div>
@@ -138,14 +138,22 @@ def page(L):
 
 <section class="tab" id="t-progress" aria-label="Progress" hidden>
   <h2>Progress</h2>
+  <div class="panel metoday" id="me-today"></div>
   <div class="panel" id="lvl"></div>
   <div class="nums" id="nums"></div>
+  <h3 class="sh">Practice calendar</h3>
+  <div class="panel"><div class="mecal" id="me-cal"></div><p class="legend"><span><i style="background:var(--line)"></i>no practice</span><span><i style="background:color-mix(in srgb,var(--red) 40%,var(--bg))"></i>some</span><span><i style="background:var(--red)"></i>goal met</span></p></div>
+  <div class="mefigs">
+    <div class="panel"><h4>Last 30 days <small>answers and accuracy</small></h4><div class="mefig" id="me-act"></div></div>
+    <div class="panel"><h4>Level over time</h4><div class="mefig" id="me-lvl"></div></div>
+  </div>
   <h3 class="sh">Check and test yourself</h3>
   <ul class="nxl" id="plinks"></ul>
   <details class="fold mapfold"><summary>Skill map <small>every grammar topic by level</small></summary><div class="foldin">
     <p class="legend"><span>grey: started</span><span>orange: needs work</span><span>yellow: good</span><span>green: mastered</span></p><div class="map" id="map"></div></div></details>
   <h3 class="sh">Settings</h3>
-  <a class="fold" href="{L['cfg']['profile']}">Account and profile <small>login, sync, daily goal</small></a>
+  <details class="fold" id="fold-goal"><summary>Daily goal and target <small id="goalst"></small></summary><div class="foldin" id="me-form"></div></details>
+  <details class="fold" id="fold-acct"><summary>Account <small id="acst">sign in, sync</small></summary><div class="foldin" id="acct"></div></details>
   <details class="fold" id="fold-rem"><summary>Daily reminder <small id="remst">not set</small></summary><div class="foldin">
     <p>Add a short daily study slot to your phone’s calendar. The calendar reminds you, even when the app is closed, and the event links straight to today’s session.</p>
     <div class="remrow"><label for="remt">Time</label><input type="time" id="remt" value="19:00"><label for="remd">Length</label><select id="remd"><option value="10">10 min</option><option value="15" selected>15 min</option><option value="20">20 min</option><option value="30">30 min</option></select></div>
@@ -158,7 +166,7 @@ def page(L):
     <p>Download everything the app remembers as one file, and restore it on any device. Newer progress always wins.</p>
     <div class="btns"><button class="btn fill" id="bexp">Download backup</button><label class="btn" for="bimp" tabindex="0">Restore from file</label><input type="file" id="bimp" accept="application/json,.json" hidden></div><p class="msg" id="bmsg"></p>
     <h4>Older option: sync through a GitHub Gist</h4>
-    <div id="sync-off"><p>Signing in on the profile page is simpler. If you prefer GitHub, paste a token with Gist read and write access.</p><input type="password" id="tok" placeholder="github_pat_…" autocomplete="off" aria-label="GitHub token"><div class="btns"><button class="btn" id="bcon">Connect</button></div></div>
+    <div id="sync-off"><p>Signing in under Account above is simpler. If you prefer GitHub, paste a token with Gist read and write access.</p><input type="password" id="tok" placeholder="github_pat_…" autocomplete="off" aria-label="GitHub token"><div class="btns"><button class="btn" id="bcon">Connect</button></div></div>
     <div id="sync-on" hidden><div class="btns"><button class="btn" id="bsync">Sync now</button><button class="btn" id="bdis">Disconnect</button></div></div><p class="msg" id="smsg"></p>
   </div></details>
   <details class="fold"><summary>Install on your phone</summary><div class="foldin"><p><b>iPhone:</b> open in Safari, tap Share, then “Add to Home Screen”. <b>Android:</b> Chrome menu → “Install app”.</p><button class="btn" id="install" hidden>Install</button></div></details>
@@ -171,6 +179,7 @@ def page(L):
 <script src="{R}shared/coach.js"></script>
 <script src="{L['texts']}"></script>
 <script src="reading/series.js"></script>
+<script src="{R}shared/me.js"></script>
 <script src="{R}shared/hub.js"></script>
 <script src="{R}shared/search.js"></script>
 </body>

@@ -104,6 +104,8 @@
   // ---------- tabs ----------
   const TABS = ['today', 'grammar', 'words', 'reading', 'progress'];
   function show(t, scroll) {
+    const sub = { account: 'fold-acct', goal: 'fold-goal', settings: 'fold-data', 'progress-settings': 'fold-data' }[t];
+    if (sub) { t = 'progress'; const f = $(sub); if (f) { f.open = true; setTimeout(() => f.scrollIntoView({ block: 'start' }), 50); } }
     if (!TABS.includes(t)) t = 'today';
     TABS.forEach(k => { $('t-' + k).hidden = k !== t; const b = document.querySelector(`.tabs [data-tab="${k}"]`); if (b) b.setAttribute('aria-current', k === t ? 'page' : 'false'); });
     if (scroll) window.scrollTo(0, 0);
@@ -115,7 +117,7 @@
     const est = C.estimate(GRAM); C.logLevel(est); C.snapshot(GRAM.concat(PRAC));
     const pf = C.profile(), td = C.today(), sk = C.streak(), v = vocab(), fr = Math.min(1, td.done / td.goal), R = 15, LN = 2 * Math.PI * R;
     $('me').innerHTML = `<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="${R}" fill="none" stroke="var(--line)" stroke-width="3"/><circle cx="18" cy="18" r="${R}" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${LN}" stroke-dashoffset="${LN * (1 - fr)}" transform="rotate(-90 18 18)"/><text x="18" y="22.5" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">${esc((pf.name || H.me).slice(0, 1).toUpperCase())}</text></svg>`;
-    $('me').title = `Profile · today ${td.done} of ${td.goal}`;
+    $('me').title = `Progress · today ${td.done} of ${td.goal}`;
 
     // Today
     const last = lastPlace(), sg = suggestions(est);
@@ -197,17 +199,20 @@ ${nxt ? `<a class="hbtn" href="${withS(nxt.href)}">${nDone ? 'Next step' : 'Star
     $('lvl').innerHTML = `<div class="lvtop"><div><span class="eyebrow">Grammar level</span><p class="lvbig">${est.reached || '—'}</p><small>${est.reached ? lvName(est.reached) : 'Answer a few rounds to get an estimate'}</small></div>
 <div class="ladder2">${ORDER.map((c, i) => `<span class="${i <= rI ? 'done' : i === wI ? 'now' : ''}">${c}</span>`).join('')}</div></div>
 ${wp ? `<p class="note">Working on <b>${est.working}</b>: ${wp.solid} of ${wp.total} topics solid. A level counts as reached at 70%.</p>` : ''}`;
-    $('nums').innerHTML = [[sk.now, 'day streak', `best ${sk.best}`], [weekAnswers(), 'answers', 'last 7 days'], [v.learned, 'words learned', `${v.started} started`], [Object.keys(d).length, 'texts read', `${READ ? TEXTS.length : 0} available`]]
+    const log = LS.get('gr-log', {}); let ans = 0, ok = 0; Object.values(log).forEach(x => { ans += x.a || 0; ok += x.ok || 0; });
+    let topN = 0, mastN = 0; GRAM.forEach(L => { const ls = lineState(L); topN += L.topics.length; mastN += ls.mastered; });
+    const dueAll = GRAM.concat(PRAC).reduce((a, L) => a + C.dueReviews(L.id).length, 0);
+    $('nums').innerHTML = [[weekAnswers(), 'answers', 'last 7 days'], [ans ? Math.round(ok / ans * 100) + '%' : '—', 'right', `${ans} answers in all`], [v.learned, 'words learned', `${v.started} started`], [`${mastN}/${topN}`, 'topics mastered', 'grammar'], [dueAll, 'mistakes due', dueAll ? 'on Today' : 'all clear'], [Object.keys(d).length, 'texts read', `${READ ? TEXTS.length : 0} available`]]
       .map(([n, a, b]) => `<div><b>${n}</b><span>${a}</span><small>${b}</small></div>`).join('');
     const exams = LS.get(H.exams, []);
     $('plinks').innerHTML = [
       ['analysis/', 'Where you need help', est.answers >= 25 ? 'Your weak topics, typical mix-ups and a plan' : 'A diagnosis from all your answers'],
       ['review/', 'Weekly review', 'This week against last, and a plan'],
-      [H.profile, 'Charts and daily goal', 'Answers per day, level over time'],
       [EXAM ? EXAM.href : 'exam/', `Mock exam · ${H.examName}`, exams[0] ? `Last: ${exams[0].level} · ${exams[0].pct}% ${exams[0].pass ? 'passed' : ''}` : 'Timed, A1 to C1'],
       ['placement/', 'Placement test', LS.get(H.placedKey, null) ? 'Retake it to update your level' : 'Find your level in 16 questions']
     ].map(([h, t, s]) => `<li><a class="nx" href="${h}"><span class="nt"><b>${t}</b><small>${s}</small></span><span class="chev" aria-hidden="true"></span></a></li>`).join('');
     $('map').innerHTML = ORDER.filter(c => GRAM.some(L => L.topics.some(t => t.lv === c))).map(c => `<div class="mrow"><b>${c}</b><div class="chips">${GRAM.flatMap(L => { const s = C.stats(L.id); return L.topics.filter(t => t.lv === c).map(t => { const m = C.state(L.id, t.k, s); return `<a class="chip ${m.st === 'new' ? '' : m.st}" href="${L.href}#${t.k}" data-level="${c}">${esc(short(t.name))}</a>`; }); }).join('')}</div></div>`).join('');
+    if (window.GRMe) window.GRMe.draw();
   }
 
   // ---------- events ----------
@@ -231,8 +236,8 @@ ${wp ? `<p class="note">Working on <b>${est.working}</b>: ${wp.solid} of ${wp.to
     const st = !a.enabled ? '' : !a.signedIn ? 'off' : s.error ? 'err' : s.busy ? 'busy' : 'ok';
     $('me').dataset.sync = st;
     const bar = $('syncbar'), ago = s.last ? Math.round((Date.now() - s.last) / 60000) : null;
-    if (st === 'err') { bar.hidden = false; bar.className = 'syncbar err'; bar.innerHTML = `<b>Progress isn’t syncing.</b> ${esc(s.error)} <a href="${H.profile}">Fix it</a>`; }
-    else if (st === 'off') { bar.hidden = false; bar.className = 'syncbar'; bar.innerHTML = `Signed out on this ${matchMedia('(display-mode: standalone)').matches ? 'app' : 'browser'}: progress stays here only. <a href="${H.profile}">Sign in to sync</a>`; }
+    if (st === 'err') { bar.hidden = false; bar.className = 'syncbar err'; bar.innerHTML = `<b>Progress isn’t syncing.</b> ${esc(s.error)} <a href="#account">Fix it</a>`; }
+    else if (st === 'off') { bar.hidden = false; bar.className = 'syncbar'; bar.innerHTML = `Signed out on this ${matchMedia('(display-mode: standalone)').matches ? 'app' : 'browser'}: progress stays here only. <a href="#account">Sign in to sync</a>`; }
     else bar.hidden = true;
     $('me').title = st === 'ok' ? `Synced${ago !== null ? ago < 1 ? ' just now' : ` ${ago} min ago` : ''}` : st === 'off' ? 'Not signed in' : st === 'err' ? 'Sync problem' : 'Profile';
   }
@@ -282,7 +287,7 @@ ${wp ? `<p class="note">Working on <b>${est.working}</b>: ${wp.solid} of ${wp.to
   }
   window.GR_BADGE = badge;
 
+  if (window.GRMe) window.GRMe.init(draw);
   draw();
-  show(location.hash === '#settings' ? 'progress' : location.hash.slice(1));
-  if (location.hash === '#settings' || location.hash === '#progress-settings') { const f = $('fold-data'); if (f) f.open = true; }
+  show(location.hash.slice(1));
 })();
