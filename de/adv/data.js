@@ -185,5 +185,21 @@ pa|Das ___ Kind schlief sofort ein.|The crying child fell asleep at once.|weinen
 pa|Die ___ Briefe liegen auf dem Tisch.|The letters that have been written are on the table.|schreiben|p1;p2;p1zu|p2|geschriebenen;schreibenden;zu schreibenden;geschriebene|geschriebenen|part_attr|Briefe|
 pa|Die noch ___ Rechnungen müssen bis Montag bezahlt werden.|The invoices still to be paid must be paid by Monday.|bezahlen|p1;p2;p1zu|p1zu|zu bezahlenden;bezahlten;bezahlenden;zu bezahlende|zu bezahlenden|part_gerundiv|noch|With separable verbs the zu goes inside: die abzuholenden Pakete.|C1
 pa|Der vor einer Stunde ___ Zug hatte Verspätung.|The train that arrived an hour ago was late.|ankommen|p1;p2;p1zu|p2|angekommene;ankommende;anzukommende;angekommenen|angekommene|part_attr|vor einer Stunde|
+vp|Ich freue mich ___.|I’m looking forward to the weekend.|das Wochenende|akk;dat|akk|auf das Wochenende;auf dem Wochenende;über dem Wochenende;für das Wochenende|auf das Wochenende|vp_akk|freue mich|sich freuen auf (something ahead) + accusative.
+vp|Ich interessiere mich ___.|I’m interested in politics.|die Politik|akk;dat|akk|für die Politik;für der Politik;an der Politik;über die Politik|für die Politik|vp_akk|interessiere mich|
+nd|Kennst du ___?|Do you know Mr Müller?|Herr Müller|ndekl;normal|ndekl|Herrn Müller;Herr Müller;Herren Müller;Herrns Müller|Herrn Müller|n_dekl|Kennst|Herr becomes Herrn in every case except the nominative.
+nd|Wir fragen ___ nach dem Weg.|We ask the tourist the way.|der Tourist|ndekl;normal|ndekl|den Touristen;den Tourist;dem Tourist;des Tourists|den Touristen|n_dekl|fragen|
+nd|Sie hilft ___.|She is helping the guest.|der Gast|ndekl;normal|normal|dem Gast;dem Gasten;den Gasten;des Gasten|dem Gast|n_normal|hilft|Gast is not an n-noun: dem Gast.
+gf|Infolge ___ musste die Straße gesperrt werden.|As a result of the accident, the road had to be closed.|der Unfall|akk;dat;gen|gen|des Unfalls;dem Unfall;den Unfall|des Unfalls|formal_gen|Infolge|
+gf|Entgegen ___ hat unser Team gewonnen.|Contrary to all expectations, our team won.|alle Erwartungen|akk;dat;gen|dat|allen Erwartungen;alle Erwartungen;aller Erwartungen|allen Erwartungen|formal_dat|Entgegen|
+gf|Mithilfe ___ fanden sie den Weg.|With the help of a compass they found the way.|der Kompass|akk;dat;gen|gen|des Kompasses;dem Kompass;den Kompass|des Kompasses|formal_gen|Mithilfe|
+k1|Sie sagt, sie ___ keine Zeit.|She says she has no time.|haben|k1;k2e;ind|k1|habe;hätte;hat;hatte|habe|konj1|sagt|
+k1|Die Zeugen sagen, sie ___ nichts gesehen.|The witnesses say they saw nothing.|haben|k1;k2e;ind|k2e|hätten;haben;habe;hatten|hätten|konj1_ersatz|Die Zeugen|sie haben would look like the indicative, so Konjunktiv II replaces it: hätten.
+k1|Er behauptet, er ___ krank gewesen.|He claims he was ill.|sein|k1;k2e;ind|k1|sei;wäre;ist;war|sei|konj1|behauptet|
+k1|Er sagt, seine Frau ___ morgen.|He says his wife is coming tomorrow.|kommen|k1;k2e;ind|k1|komme;käme;kommt;kam|komme|konj1|sagt|
+pa|Das ___ Kind braucht Ruhe.|The sleeping child needs quiet.|schlafen|p1;p2;p1zu|p1|schlafende;geschlafene;zu schlafende;schlafend|schlafende|part_attr|Kind|
+pa|Das ist eine schwer ___ Aufgabe.|That is a task that is hard to solve.|lösen|p1;p2;p1zu|p1zu|zu lösende;lösende;gelöste;zu lösen|zu lösende|part_gerundiv|schwer|
+pa|Wir suchen den ___ Hund.|We’re looking for the runaway dog.|entlaufen|p1;p2;p1zu|p2|entlaufenen;entlaufenden;zu entlaufenden;entlaufene|entlaufenen|part_attr|Hund|
+pa|Die noch ___ Rechnungen liegen hier.|The bills still to be paid are here.|bezahlen|p1;p2;p1zu|p1zu|zu bezahlenden;bezahlenden;bezahlten;zu bezahlende|zu bezahlenden|part_gerundiv|noch|
 `
 });

@@ -265,8 +265,28 @@ function nextButtons() {
   return '';
 }
 
+// What went wrong, for the analysis page: the wrong rule (case, aspect, preposition…) or the right rule with a wrong form
+function diagnose(q) {
+  const r = st.res[st.i] || {}; if (r.a && r.f) return null;
+  // the rule's own name (Accusative, Perfective …), not the word on the button (a verb, a preposition)
+  const kname = o => o ? String(opt(o).name).split(' · ').pop() : '';
+  const want = kname(q.o1[q.a1]), f = st.pickF || '';
+  if (!ONE()) {
+    if (!r.a) return { s: 'rule', w: want, g: kname(q.o1[st.p1]) };
+    return { s: 'form', w: (q.labels && q.labels[q.a2]) || q.forms[q.a2], g: kindOfForm(q, f) || f };
+  }
+  if (GP(q)) {
+    const p = optLabel(q.o1[q.a1]);
+    if (norm(f).startsWith(norm(p) + ' ') || st.mode === 'type') { const rest = norm(f).startsWith(norm(p) + ' ') ? f.slice(p.length + 1) : f; const k = kindOfForm(q, q.forms.find(x => norm(x) === norm(rest)) || ''); return { s: 'form', w: (q.labels && q.labels[q.a2]) || want, g: k || rest }; }
+    return { s: 'prep', w: p, g: f.split(' ')[0] };
+  }
+  const k = kindOfForm(q, q.forms.find(x => norm(x) === norm(f)) || '');
+  if (k && k !== shortName(q.o1[q.a1])) { const j = q.forms.findIndex(x => norm(x) === norm(f)); return { s: 'rule', w: want, g: q.o1[j] ? kname(q.o1[j]) : k }; }
+  return { s: 'form', w: q.forms[q.a2], g: f };
+}
 function track(q, ok) {
   if (COACH) COACH.record(q.ex || EX.id, q.ot || q.t, ok, q.ru);
+  if (COACH && COACH.logErr && !ok) { const d = diagnose(q); if (d) COACH.logErr(Object.assign({ l: q.ex || EX.id, t: q.ot || q.t, lv: q.lv, ru: q.ru }, d)); }
   seen.add(q.ru); LS.set(EX.id + '-seen', [...seen]);
   if (ok) miss.delete(q.ru); else miss.add(q.ru);
   LS.set(EX.id + '-miss', [...miss]);

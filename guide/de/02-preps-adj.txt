@@ -125,6 +125,8 @@ The contraction is normal and often required in set phrases (_im Sommer, zum Gl√
 
 ## da- and wo- compounds {#da-wo}
 
+@for de-rel:dawo
+
 With verbs and adjectives that take a preposition (_warten auf, sich freuen √ºber_), a **thing** is replaced by _da(r)- + preposition_, and asked about with _wo(r)- + preposition_. People keep the preposition and a pronoun.
 
 | | Things | People |

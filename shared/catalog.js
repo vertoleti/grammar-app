@@ -63,28 +63,28 @@ window.CATALOG = [
     "k": "past",
     "name": "Past",
     "lv": "B1",
-    "count": 22
+    "count": 27
    },
    {
     "k": "fut",
     "name": "Future",
     "lv": "B1",
-    "count": 20
+    "count": 23
    },
    {
     "k": "imp",
     "name": "Imperative",
     "lv": "A2",
-    "count": 18
+    "count": 23
    },
    {
     "k": "irr",
     "name": "Irregular verbs",
     "lv": "A2",
-    "count": 19
+    "count": 24
    }
   ],
-  "total": 79
+  "total": 97
  },
  {
   "id": "cases",
@@ -100,31 +100,31 @@ window.CATALOG = [
     "k": "place",
     "name": "Location and “about”",
     "lv": "A1",
-    "count": 17
+    "count": 22
    },
    {
     "k": "object",
     "name": "Objects and direction",
     "lv": "A1",
-    "count": 18
+    "count": 25
    },
    {
     "k": "gen",
     "name": "Genitive",
     "lv": "A2",
-    "count": 18
+    "count": 24
    },
    {
     "k": "dat",
     "name": "Dative",
     "lv": "A2",
-    "count": 17
+    "count": 22
    },
    {
     "k": "ins",
     "name": "Instrumental",
     "lv": "A2",
-    "count": 18
+    "count": 20
    },
    {
     "k": "pron",
@@ -136,16 +136,16 @@ window.CATALOG = [
     "k": "adj",
     "name": "Adjectives",
     "lv": "B1",
-    "count": 22
+    "count": 27
    },
    {
     "k": "plur",
     "name": "Plural",
     "lv": "B1",
-    "count": 23
+    "count": 28
    }
   ],
-  "total": 149
+  "total": 184
  },
  {
   "id": "prep",
@@ -161,40 +161,40 @@ window.CATALOG = [
     "k": "where",
     "name": "Where",
     "lv": "A1",
-    "count": 17
+    "count": 21
    },
    {
     "k": "whereto",
     "name": "Where to",
     "lv": "A1",
-    "count": 17
+    "count": 21
    },
    {
     "k": "from",
     "name": "Where from",
     "lv": "A2",
-    "count": 17
+    "count": 22
    },
    {
     "k": "person",
     "name": "People",
     "lv": "A2",
-    "count": 16
+    "count": 20
    },
    {
     "k": "time",
     "name": "Time",
     "lv": "B1",
-    "count": 17
+    "count": 22
    },
    {
     "k": "other",
     "name": "Other",
     "lv": "A2",
-    "count": 20
+    "count": 25
    }
   ],
-  "total": 104
+  "total": 131
  },
  {
   "id": "numbers",
@@ -210,34 +210,34 @@ window.CATALOG = [
     "k": "count",
     "name": "Counting",
     "lv": "A1",
-    "count": 23
+    "count": 28
    },
    {
     "k": "age",
     "name": "Age",
     "lv": "A1",
-    "count": 11
+    "count": 14
    },
    {
     "k": "time",
     "name": "Time",
     "lv": "A1",
-    "count": 14
+    "count": 16
    },
    {
     "k": "money",
     "name": "Money",
     "lv": "A2",
-    "count": 12
+    "count": 15
    },
    {
     "k": "qty",
     "name": "Quantity",
     "lv": "A2",
-    "count": 18
+    "count": 22
    }
   ],
-  "total": 78
+  "total": 95
  },
  {
   "id": "compare",
@@ -253,28 +253,28 @@ window.CATALOG = [
     "k": "comp",
     "name": "Comparatives",
     "lv": "B1",
-    "count": 22
+    "count": 24
    },
    {
     "k": "sup",
     "name": "Superlatives",
     "lv": "B1",
-    "count": 18
+    "count": 21
    },
    {
     "k": "short",
     "name": "Short forms",
     "lv": "B1",
-    "count": 20
+    "count": 24
    },
    {
     "k": "adv",
     "name": "Adjective or adverb",
     "lv": "A2",
-    "count": 19
+    "count": 24
    }
   ],
-  "total": 79
+  "total": 93
  },
  {
   "id": "advanced",
@@ -290,28 +290,28 @@ window.CATALOG = [
     "k": "part",
     "name": "Participles",
     "lv": "B2",
-    "count": 31
+    "count": 33
    },
    {
     "k": "adv",
     "name": "Verbal adverbs",
     "lv": "B2",
-    "count": 25
+    "count": 29
    },
    {
     "k": "sya",
     "name": "Глаголы на -ся · -ся verbs",
     "lv": "B1",
-    "count": 24
+    "count": 27
    },
    {
     "k": "cond",
     "name": "Conditional and purpose",
     "lv": "B2",
-    "count": 25
+    "count": 30
    }
   ],
-  "total": 105
+  "total": 119
  },
  {
   "id": "read",
@@ -453,6 +453,99 @@ window.CATALOG = [
    "B2": 1,
    "C1": 1
   }
+ },
+ {
+  "id": "pron",
+  "href": "pron/",
+  "n": 17,
+  "c": "#00838f",
+  "ru": "Местоимения и связки",
+  "en": "Pronouns and clauses",
+  "d": "свой or его, себя, который, -то / -нибудь, ни- / не-, ли / чтобы",
+  "group": "syntax",
+  "topics": [
+   {
+    "k": "svoj",
+    "name": "Свой или его? · свой or его",
+    "lv": "B1",
+    "count": 17
+   },
+   {
+    "k": "sebya",
+    "name": "Себя · себя",
+    "lv": "B1",
+    "count": 15
+   },
+   {
+    "k": "kot",
+    "name": "Который · который",
+    "lv": "B1",
+    "count": 18
+   },
+   {
+    "k": "indef",
+    "name": "Someone, anyone",
+    "lv": "B1",
+    "count": 16
+   },
+   {
+    "k": "neg",
+    "name": "Nobody, nowhere",
+    "lv": "B2",
+    "count": 16
+   },
+   {
+    "k": "li",
+    "name": "Whether, if, that",
+    "lv": "B2",
+    "count": 16
+   }
+  ],
+  "total": 98
+ },
+ {
+  "id": "chal",
+  "href": "challenge/",
+  "n": 18,
+  "c": "#b23a48",
+  "ru": "Сложные задания",
+  "en": "Harder tasks",
+  "d": "Several rules in one sentence, rewriting, finding the mistake",
+  "group": "mixed",
+  "topics": [
+   {
+    "k": "mixcase",
+    "name": "Several cases at once",
+    "lv": "B1",
+    "count": 8
+   },
+   {
+    "k": "verbs",
+    "name": "Aspect, tense and motion together",
+    "lv": "B1",
+    "count": 8
+   },
+   {
+    "k": "numbers",
+    "name": "Numbers in full sentences",
+    "lv": "B2",
+    "count": 7
+   },
+   {
+    "k": "rewrite",
+    "name": "Rewrite: participles, verbal adverbs, reported speech",
+    "lv": "B2",
+    "count": 10
+   },
+   {
+    "k": "fix",
+    "name": "Find the mistake",
+    "lv": "B1",
+    "count": 10
+   }
+  ],
+  "total": 43,
+  "unit": "tasks"
  },
  {
   "id": "gov",

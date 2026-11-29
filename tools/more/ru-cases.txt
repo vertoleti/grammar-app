@@ -21,3 +21,50 @@ adj|Мы говорили о ___.|We talked about the last film.|последн�
 adj|У нас нет ___.|We don't have hot water.|горячая вода|G|G_neg|нет||adj
 adj|Мы любим ___.|We love our grandmother.|наша бабушка|A|A_obj|любим||adj
 adj|Он работает с ___.|He works with a young colleague.|молодой коллега|I|I_with|с|Коллега is feminine in form but here a man: молодым коллегой.|adj
+place|Мы отдыхали в ___.|We had a holiday in Spain.|Испания|P|P_loc|отдыхали в||fi
+place|Ключи лежат на ___.|The keys are on the windowsill.|подоконник|P|P_loc|лежат на||m
+place|Она мечтает о ___.|She dreams of a big family.|большая семья|P|P_about|мечтает о||adj
+place|Я забыл телефон в ___.|I left my phone in the car.|машина|P|P_loc|забыл телефон в||f
+place|Расскажи мне о ___.|Tell me about your job.|твоя работа|P|P_about|Расскажи мне о||adj
+place|Мы ужинали в ___.|We had dinner in a small restaurant.|маленький ресторан|P|P_loc|ужинали в||adj
+object|Я жду ___ уже час.|I’ve been waiting for my sister for an hour.|сестра|A|A_obj|жду|ждать + a particular person: accusative.|f
+object|Положи книгу на ___.|Put the book on the table.|стол|A|A_dir|Положи книгу на|Putting something somewhere answers куда?|m
+object|Мы едем в ___ в пятницу.|We’re going to the village on Friday.|деревня|A|A_dir|едем в||fy
+object|Ты знаешь ___?|Do you know this teacher?|эта учительница|A|A_obj|знаешь||adj
+object|Он вернётся через ___.|He’ll be back in a week.|неделя|A|A_time|через||fy
+object|Мы очень любим ___.|We love our grandfather very much.|наш дедушка|A|A_obj|любим|дедушка is masculine but declines like a feminine noun in -а: дедушку.|f
+object|Повесь картину на ___.|Hang the picture on the wall.|стена|A|A_dir|Повесь картину на||f
+gen|Это квартира ___.|This is my parents’ flat.|мои родители|G|G_poss|квартира||pl
+gen|Я выпил стакан ___.|I drank a glass of juice.|сок|G|G_qty|стакан||m
+gen|Мы вернулись после ___.|We came back after the concert.|концерт|G|G_prep|после||m
+gen|В этом городе нет ___.|There’s no airport in this town.|аэропорт|G|G_neg|нет||m
+gen|Я живу недалеко от ___.|I live not far from the station.|вокзал|G|G_prep|от||m
+gen|У ___ болит голова.|My sister has a headache.|моя сестра|G|G_prep|У||adj
+gen|Сколько стоит килограмм ___?|How much is a kilo of tomatoes?|помидоры|G|G_qty|килограмм||pl
+dat|Я подарил ___ цветы.|I gave Mum flowers.|мама|D|D_ind|подарил||f
+dat|___ нравится этот фильм.|My brother likes this film.|мой брат|D|D_imp|нравится|The person who likes is dative; the thing liked is the subject.|adj
+dat|Мы гуляли по ___.|We walked around the old town.|старый город|D|D_prep|по||adj
+dat|___ надо больше отдыхать.|Grandma needs to rest more.|бабушка|D|D_imp|надо||f
+dat|Помоги, пожалуйста, ___.|Please help my friend.|мой друг|D|D_ind|Помоги|помогать takes the dative.|adj
+dat|Завтра я иду к ___.|Tomorrow I’m going to the dentist.|зубной врач|D|D_prep|к||adj
+dat|Сколько лет ___?|How old is your son?|ваш сын|D|D_imp|Сколько лет|Age: the person is in the dative.|adj
+ins|Мой отец работает ___.|My father works as an engineer.|инженер|I|I_role|работает||m
+ins|Я пью чай с ___.|I drink tea with lemon.|лимон|I|I_with|с||m
+ins|Она интересуется ___.|She is interested in modern art.|современное искусство|I|I_verb|интересуется||adj
+ins|Машина стоит перед ___.|The car is parked in front of the house.|дом|I|I_prep|перед||m
+ins|Он всегда пишет ___.|He always writes with a pencil.|карандаш|I|I_means|пишет|The tool you use: instrumental, no preposition.|m
+ins|Мы гордимся ___.|We are proud of our daughter.|наша дочь|I|I_verb|гордимся||adj
+ins|Кошка спит под ___.|The cat sleeps under the bed.|кровать|I|I_prep|под||fs
+adj|Мы говорили о ___.|We talked about the new film.|новый фильм|P|P_about|о||adj
+adj|Я подарил ___ книгу.|I gave my younger brother a book.|младший брат|D|D_ind|подарил||adj
+adj|Она работает ___.|She works as a school teacher.|школьная учительница|I|I_role|работает||adj
+adj|Вчера я встретил ___.|Yesterday I met an old friend.|старый друг|A|A_obj|встретил|Animate masculine: the accusative looks like the genitive.|adj
+adj|Мы живём рядом с ___.|We live next to a big park.|большой парк|I|I_with|рядом с||adj
+adj|Он вернулся из ___.|He came back from a long business trip.|долгая командировка|G|G_prep|из||adj
+plur|У нас много ___.|We have lots of friends.|друзья|G|G_qty|много||pl
+plur|Я позвонил ___.|I called my parents.|родители|D|D_ind|позвонил||pl
+plur|Мы говорили о ___.|We talked about the holidays.|каникулы|P|P_about|о||pl
+plur|Она работает с ___.|She works with children.|дети|I|I_with|с||pl
+plur|В магазине нет ___.|There are no apples in the shop.|яблоки|G|G_neg|нет||pl
+plur|Я вижу ___.|I can see the students.|студенты|A|A_obj|вижу|Animate plural: the accusative looks like the genitive.|pl
+plur|Мы купили подарки для ___.|We bought presents for our neighbours.|наши соседи|G|G_prep|для||pl

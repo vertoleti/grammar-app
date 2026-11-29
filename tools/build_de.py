@@ -44,11 +44,14 @@ pages = {
  'adv': dict(num='7', color='#9a7b00', title='Fortgeschritten', en='Advanced grammar', sub='B2 to C2', desc='Advanced German: verbs with prepositions, n-declension, formal prepositions, Konjunktiv I, participle attributes.',
   cheat=C2('<h3>Verbs with prepositions</h3>' + tbl(['Accusative', 'Dative'], [['warten auf, denken an', 'teilnehmen an, abhängen von'], ['sich freuen auf / über', 'Angst haben vor, träumen von'], ['sich interessieren für', 'bestehen aus'], ['sich gewöhnen an, sprechen über', 'zweifeln an']]) + '<h3>Konjunktiv I</h3>' + tbl(['', 'sein', 'haben', 'werden'], [['er/sie', 'sei', 'habe', 'werde'], ['sie (pl)', 'seien', 'hätten*', 'würden*']]) + '<p class="note">* where Konjunktiv I looks like the indicative, Konjunktiv II replaces it.</p>',
    '<h3>n-declension</h3><p>Masculine nouns for people and animals in -e (Kollege, Junge, Kunde), in -ent, -ant, -ist, -at (Student, Polizist), and Herr, Mensch, Nachbar: -(e)n everywhere except the nominative singular.</p><h3>Participles before a noun</h3>' + tbl(['Form', 'Meaning', 'Example'], [['Partizip I', 'active, ongoing', 'die steigenden Preise'], ['Partizip II', 'done, passive', 'das reparierte Auto'], ['zu + Partizip I', 'must or can be done', 'die zu lösende Aufgabe']]))),
+ 'rel': dict(num='8', color='#00838f', title='Relativsätze & Pronomen', en='Clauses and pronouns', sub='pick the type, then the form', desc='German relative pronouns, mich or mir, darauf or auf ihn, zu + infinitive and indirect questions.',
+  cheat=C2('<h3>Relative pronouns</h3>' + tbl(['', 'm', 'f', 'n', 'pl'], [['Nom', 'der', 'die', 'das', 'die'], ['Akk', 'den', 'die', 'das', 'die'], ['Dat', 'dem', 'der', 'dem', '<b>denen</b>'], ['Gen', '<b>dessen</b>', '<b>deren</b>', '<b>dessen</b>', '<b>deren</b>']]) + '<p class="note">Gender from the noun, case from the relative clause. The verb goes to the end. A preposition goes in front: die Stadt, in der …</p><h3>mich or mir?</h3><p>No other object: <b>mich, dich</b> (ich wasche mich). Already an accusative object: <b>mir, dir</b> (ich wasche mir die Hände).</p>',
+   '<h3>darauf or auf ihn?</h3>' + tbl(['', 'Thing', 'Person'], [['Statement', 'darauf, daran, darüber', 'auf ihn, an sie, über ihn'], ['Question', 'worauf, woran, worüber', 'auf wen, an wen, mit wem']]) + '<h3>zu or no zu?</h3>' + tbl(['No zu', 'zu'], [['modal verbs, werden', 'most other verbs: versuchen, vergessen, anfangen'], ['lassen, sehen, hören', 'Lust / Zeit haben, es ist schwer'], ['gehen, bleiben, lernen', 'um … zu, ohne … zu']]) + '<p class="note">Separable verbs: anzurufen, umzuziehen. Indirect questions: ob / wann / wo … verb at the end.</p>')),
 }
 for k, v in pages.items(): page(k, v)
 
 # ---------- Täglicher Mix and Einstufungstest ----------
-LINES = ['verbs', 'cases', 'prep', 'adj', 'conn', 'konj', 'adv']
+LINES = ['verbs', 'cases', 'prep', 'adj', 'conn', 'konj', 'adv', 'rel']
 def multi(slug, builder, color, title, en, sub, desc, about, hide):
     h = de(T.format(num='★', color=color, title=title, en=en, sub=sub, desc=desc, cheat=about))
     h = h.replace(' · <span id="count"></span> sentences', '<span id="count" hidden></span>')

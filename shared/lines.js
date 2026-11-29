@@ -15,11 +15,12 @@ window.buildLine = function (spec) {
     const kinds = ch ? ch.split(';').map(s => s.trim()) : spec.kinds;
     const a1 = /^\d+$/.test(ans) ? +ans : kinds.indexOf(ans);
     const fl = forms.split(';').map(s => s.trim());
-    const a2 = fa !== '' ? (/^\d+$/.test(fa) ? +fa : fl.indexOf(fa)) : spec.parallel ? a1 : 0;
+    const par = spec.parallel || (spec.autoParallel && fa === '' && fl.length === kinds.length);   // one form per choice, in the same order
+    const a2 = fa !== '' ? (/^\d+$/.test(fa) ? +fa : fl.indexOf(fa)) : par ? a1 : 0;
     if (a1 < 0 || a2 < 0 || a2 >= fl.length) console.warn('bad answer on line', n, l);
     const q = { t, ru, en, hint, o1: kinds.map(k => ({ kind: k })), a1, forms: fl, a2, rule, cue, note, tag: '' };
     if (lv) q.lv = lv;
-    if (spec.parallel && spec.labels) q.labels = kinds.map(k => spec.opts[k].name.split(' · ')[0]);
+    if (par && spec.labels) q.labels = kinds.map(k => spec.opts[k].name.split(' · ')[0]);
     q.fnote = spec.fnote ? spec.fnote(q) : '';
     items.push(q);
   });

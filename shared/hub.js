@@ -142,6 +142,7 @@ ${nxt ? `<a class="hbtn" href="${withS(nxt.href)}">${nDone ? 'Next step' : 'Star
       const rows = [
         gm.size ? `<a class="mrow2" href="mix/#mistakes"><b>${gm.size}</b><span>grammar sentence${gm.size > 1 ? 's' : ''} you got wrong${gdue ? ` · ${gdue} due today` : ''}</span><i>Review</i></a>` : '',
         fm.size ? `<a class="mrow2" href="${VOC.href}#study=miss"><b>${fm.size}</b><span>flashcard${fm.size > 1 ? 's' : ''} you forgot</span><i>Review</i></a>` : '',
+        est.answers >= 25 ? `<a class="mrow2" href="analysis/"><b>?</b><span>where you need help: weak topics and typical mix-ups</span><i>See</i></a>` : '',
         gr ? `<a class="mrow2" href="${GENUS.href}#repeat"><b>${gr}</b><span>${GENUS.practice === 'harmony' ? 'endings' : 'nouns (der · die · das)'} you got wrong last time</span><i>Repeat</i></a>` : ''].join('');
       $('mist').hidden = !rows;
       $('mist').innerHTML = rows ? `<div class="shead"><b>Mistakes to review</b><span>they come back until you get them right</span></div>${rows}` : '';
@@ -200,6 +201,7 @@ ${wp ? `<p class="note">Working on <b>${est.working}</b>: ${wp.solid} of ${wp.to
       .map(([n, a, b]) => `<div><b>${n}</b><span>${a}</span><small>${b}</small></div>`).join('');
     const exams = LS.get(H.exams, []);
     $('plinks').innerHTML = [
+      ['analysis/', 'Where you need help', est.answers >= 25 ? 'Your weak topics, typical mix-ups and a plan' : 'A diagnosis from all your answers'],
       ['review/', 'Weekly review', 'This week against last, and a plan'],
       [H.profile, 'Charts and daily goal', 'Answers per day, level over time'],
       [EXAM ? EXAM.href : 'exam/', `Mock exam · ${H.examName}`, exams[0] ? `Last: ${exams[0].level} · ${exams[0].pct}% ${exams[0].pass ? 'passed' : ''}` : 'Timed, A1 to C1'],

@@ -163,5 +163,23 @@ praet|Sie ___ ihm einen Brief.|She wrote him a letter.|schreiben|weak;strong;mix
 praet|Damals ___ wir noch keine Kinder.|Back then we didn't have children yet.|haben|weak;strong;mixed;aux|aux|hatten;habten;hätten;hattet|hatten|praet_aux|Damals|
 praet|Er ___ früher Lehrer werden.|He wanted to become a teacher in the past.|wollen|weak;strong;mixed;aux|aux|wollte;willte;wollt;wöllte|wollte|praet_aux|früher|Modals lose the umlaut in the Präteritum: konnte, musste, durfte.
 praet|Wir ___ lange auf den Bus.|We waited a long time for the bus.|warten|weak;strong;mixed;aux|weak|warteten;wartten;warten;wartet|warteten|praet_weak|lange|Stems in -t add -e-: warteten.
+praes|Er ___ jeden Abend die Zeitung.|He reads the newspaper every evening.|lesen|reg;stem;irr|stem|lest;liest;lesst;lies|liest|praes_stem|Er|
+praes|Ihr ___ sehr gut Deutsch.|You (all) speak German very well.|sprechen|reg;stem;irr|reg|sprecht;sprichst;spricht;sprechen|sprecht|praes_reg|Ihr|The vowel change only happens with du and er/sie/es.
+praes|Sie ___ Lehrerin.|She is a teacher.|sein|reg;stem;irr|irr|ist;seid;sind;bist|ist|praes_irr|Lehrerin|
+modal|___ du schwimmen?|Can you swim?||koennen;muessen;duerfen;wollen;sollen|koennen|Kannst;Musst;Darfst;Willst;Sollst|Kannst|modal|schwimmen|
+perf|Ich ___ gestern lange geschlafen.|I slept for a long time yesterday.||haben;sein|haben|habe;bin;hatte;war|habe|perf_haben|geschlafen|schlafen is not movement: haben.
+perf|Wann ___ du aufgewacht?|When did you wake up?||haben;sein|sein|bist;hast;warst;hattest|bist|perf_sein|aufgewacht|A change of state: sein.
+perf|Wir ___ das Auto in die Garage gefahren.|We drove the car into the garage.||haben;sein|haben|haben;sind;hatten;waren|haben|perf_object|das Auto|fahren with an object takes haben.
+perf|Sie ___ zwei Jahre in Wien geblieben.|She stayed in Vienna for two years.||haben;sein|sein|ist;hat;war;hatte|ist|perf_sein|geblieben|bleiben takes sein.
+part|Hast du den Schlüssel ___?|Have you found the key?|finden|weak;strong;mixed;noge;sep|strong|gefunden;gefindet;gefundet;findet|gefunden|part_strong|Hast|
+part|Wir haben im Kurs viel ___.|We learned a lot on the course.|lernen|weak;strong;mixed;noge;sep|weak|gelernt;gelernen;lernt;gelernte|gelernt|part_weak|haben|
+part|Ich habe dir das schon ___.|I’ve already told you that.|erzählen|weak;strong;mixed;noge;sep|noge|erzählt;geerzählt;erzählen;ergezählt|erzählt|part_noge|habe|No ge- after er-.
+part|Hast du an den Termin ___?|Did you remember the appointment?|denken|weak;strong;mixed;noge;sep|mixed|gedacht;gedenkt;gedenken;gedachtet|gedacht|part_mixed|Hast|
+part|Der Film hat um acht ___.|The film started at eight.|anfangen|weak;strong;mixed;noge;sep|sep|angefangen;geanfangen;angefangt;anfangen|angefangen|part_sep|hat|
+praet|Früher ___ wir jeden Sommer ans Meer.|We used to go to the seaside every summer.|fahren|weak;strong;mixed;aux|strong|fuhren;fahrten;fuhrten;fahren|fuhren|praet_strong|Früher|
+praet|Gestern ___ ich keine Zeit.|Yesterday I had no time.|haben|weak;strong;mixed;aux|aux|hatte;habte;hätte;hat|hatte|praet_aux|Gestern|
+praet|Sie ___ die Antwort nicht.|She didn’t know the answer.|wissen|weak;strong;mixed;aux|mixed|wusste;wisste;weiß;wusst|wusste|praet_mixed|nicht|
+praet|Der Hund ___ die ganze Nacht.|The dog barked all night.|bellen|weak;strong;mixed;aux|weak|bellte;ball;bellt;bellten|bellte|praet_weak|die ganze Nacht|
+praet|Es ___ einmal ein König.|Once upon a time there was a king.|sein|weak;strong;mixed;aux|aux|war;wurde;ist;seite|war|praet_aux|einmal|
 `
 });

@@ -123,6 +123,8 @@ _Мой, твой, наш, ваш_ decline like adjectives and agree with the no
 
 ### свой {#svoy}
 
+@for pron:svoj
+
 _Свой_ means "one's own" and refers back to the subject of the same clause. It declines like _мой_. With _он, она, они_ it is required when the owner is the subject, because _его_ would mean someone else's.
 
 > Он любит свою жену. — He loves his (own) wife.
@@ -156,6 +158,8 @@ _Чей_ (whose) agrees like an adjective: _чей, чья, чьё, чьи_. _К
 
 ## который: relative clauses {#kotory}
 
+@for pron:kot, pron
+
 _Который_ joins a clause that describes a noun. It takes the **gender and number of the noun** it refers to and the **case of its role inside its own clause**. A comma always comes before it.
 
 > Это книга, которая мне нравится. — This is the book that I like. (subject → Nom)
@@ -185,6 +189,8 @@ With a preposition, it goes between _ни_ and the pronoun: _ни о чём, н�
 
 ## некого, нечего: "there is no one to" {#nekogo}
 
+@for pron:neg
+
 _Не́кого, не́чего, не́где, не́куда, не́когда_ (stressed _не-_) mean "there is no one / nothing / nowhere / no time to …". They go with an infinitive and the person in the dative, and there is no _не_ before the verb.
 
 > Мне некого спросить. — There's no one I can ask.
@@ -196,6 +202,8 @@ Compare: _Я никого не спросил_ (I didn't ask anyone) with _Мн�
 
 ## Indefinite pronouns: -то, -нибудь, кое- {#indefinite}
 
+@for pron:indef
+
 | Suffix | Meaning | Example |
 | -то | a specific thing, but unknown or unnamed | Кто-то звонил. — Somebody called. |
 | -нибудь | any one, it doesn't matter which; questions, requests, future | Купи что-нибудь. — Buy something (anything). Ты был когда-нибудь в Риме? — Have you ever been to Rome? |
@@ -204,6 +212,8 @@ Compare: _Я никого не спросил_ (I didn't ask anyone) with _Мн�
 !! Rule of thumb: if it already happened, use _-то_; if it's a question, a request or the future, use _-нибудь_.
 
 ## The reflexive pronoun себя {#sebya}
+
+@for pron:sebya
 
 _Себя_ (oneself) has no nominative: _себя, себе, собой, о себе_. It refers to the subject: _Он думает только о себе. Возьми зонт с собой. Как вы себя чувствуете?_
 

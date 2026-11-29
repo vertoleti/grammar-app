@@ -19,7 +19,7 @@ LANGS = {
              h=dict(today='Сегодня', grammar='Грамматика', words='Слова', reading='Чтение', progress='Прогресс'),
              cfg=dict(code='ru', levelKey='gr-level', placedKey='gr-placed', vp='voc-', read='gr-', last='gr-last', exams='gr-exams', me='I',
                       mix='Ежедневно', dict='Словарь', profile='profile/', sw='sw.js', examName='ТРКИ',
-                      groups=[['verbs', 'Verbs'], ['nouns', 'Nouns and prepositions'], ['adj', 'Adjectives'], ['adv', 'Advanced']])),
+                      groups=[['mixed', 'Harder: mixed tasks'], ['verbs', 'Verbs'], ['nouns', 'Nouns and prepositions'], ['adj', 'Adjectives'], ['syntax', 'Pronouns and clauses'], ['adv', 'Advanced']])),
   'de': dict(path='de/index.html', R='../', title='German', mark='D', sub='Grammar, words, reading', color='#1f2937',
              catalog='catalog-de.js', texts='reading/texts.js',
              cur=('./', 'de'), other=('../?ru', 'ru'),
@@ -27,7 +27,7 @@ LANGS = {
              h=dict(today='Heute', grammar='Grammatik', words='Wörter', reading='Lesen', progress='Fortschritt'),
              cfg=dict(code='de', levelKey='de-level', placedKey='de-placed', vp='de-voc-', read='de-', last='de-last', exams='de-exams', me='I',
                       mix='Täglich', dict='Wörterbuch', profile='../profile/', sw='../sw.js', examName='Goethe',
-                      groups=[['verbs', 'Verbs'], ['nouns', 'Nouns and prepositions'], ['adj', 'Adjectives'], ['syntax', 'Sentence structure'], ['adv', 'Advanced']])),
+                      groups=[['mixed', 'Harder: mixed tasks'], ['verbs', 'Verbs'], ['nouns', 'Nouns and prepositions'], ['adj', 'Adjectives'], ['syntax', 'Sentence structure'], ['adv', 'Advanced']])),
   'tr': dict(path='tr/index.html', R='../', title='Turkish', mark='T', sub='Grammar, words, reading', color='#b4232a',
              catalog='catalog-tr.js', texts='reading/texts.js',
              cur=('./', 'tr'), other=('../?ru', 'ru'),
@@ -62,12 +62,12 @@ def page(L):
 <head>
 <meta charset="utf-8">
 {L['redirect']}<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{L['title']}</title>
+<title>Kasus · {L['title']}</title>
 <meta name="description" content="{L['title']} grammar, vocabulary and reading practice with a coach that tracks your level.">
 <meta name="theme-color" content="#f6f6f4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Грамматика">
+<meta name="apple-mobile-web-app-title" content="Kasus">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="{R}manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="{R}icons/favicon-32.png">

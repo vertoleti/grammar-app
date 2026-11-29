@@ -129,5 +129,18 @@ purpose|Ich frage mich, ___ sie die Wahrheit gesagt hat.|I wonder whether she to
 cause|Es regnete stark, ___ das Spiel abgesagt wurde.|It rained so heavily that the match was cancelled.|||sub|sodass;deshalb;denn|sodass|conn_sub|wurde|
 cause|Er war krank. ___ konnte er nicht kommen.|He was ill. That's why he couldn't come.|||adv|Deshalb;Weil;Denn|Deshalb|conn_adv|konnte er|
 cause|___ der Zug Verspätung hatte, kamen wir zu spät.|Because the train was late, we arrived too late.|||sub|Da;Denn;Deshalb|Da|conn_sub|hatte|Da, like weil, sends the verb to the end; it often starts the sentence.|B2
+cause|Ich gehe früh ins Bett, ___ ich bin müde.|I’m going to bed early, because I’m tired.|||coord|denn;weil;deshalb|denn|conn_coord|ich bin|denn keeps the normal word order.
+cause|Es regnet, ___ bleiben wir zu Hause.|It’s raining, so we’re staying at home.|||adv|deshalb;weil;denn|deshalb|conn_adv|bleiben wir|After deshalb: verb, then subject.
+cause|Ich komme nicht mit, ___ ich habe keine Zeit.|I’m not coming, because I haven’t got time.|||coord|denn;weil;deshalb|denn|conn_coord|ich habe|
+contrast|Er ist reich, ___ er ist nicht glücklich.|He’s rich, but he isn’t happy.|||coord|aber;obwohl;trotzdem|aber|conn_coord|er ist|
+contrast|Das ist nicht mein Bruder, ___ mein Cousin.|That’s not my brother but my cousin.|||coord|sondern;aber;obwohl|sondern|conn_sondern|nicht|
+contrast|Es war kalt, ___ sind wir schwimmen gegangen.|It was cold; we went swimming anyway.|||adv|trotzdem;obwohl;aber|trotzdem|conn_adv|sind wir|
+contrast|Ich gehe zur Arbeit, ___ ich krank bin.|I’m going to work although I’m ill.|||sub|obwohl;trotzdem;aber|obwohl|conn_sub|bin|
+time|Weißt du, ___ der Film anfängt?|Do you know when the film starts?|||sub|wann;wenn;als|wann|conn_wann|anfängt|
+time|___ er gegessen hatte, ging er schlafen.|After he had eaten, he went to bed.|||sub|Nachdem;Als;Wann|Nachdem|conn_nachdem|hatte|
+time|Immer ___ ich ihn sehe, lacht er.|Whenever I see him, he laughs.|||sub|wenn;als;wann|wenn|conn_wenn|Immer|
+purpose|Ich erkläre es dir noch einmal, ___ du es verstehst.|I’ll explain it again so that you understand.|||sub|damit;um;deshalb|damit|conn_damit|verstehst|
+purpose|Sie öffnet das Fenster, ___ frische Luft hereinkommt.|She opens the window so that fresh air comes in.|||sub|damit;um;deshalb|damit|conn_damit|hereinkommt|
+purpose|Wir fahren früh los, ___ den Zug nicht zu verpassen.|We’re leaving early so as not to miss the train.|||inf|um;damit;deshalb|um|conn_um|zu verpassen|
 `
 });

@@ -1,4 +1,4 @@
-/* Progress storage for Грамматика.
+/* Progress storage for Kasus.
    Everything the app remembers lives in localStorage under these prefixes. This file:
    - stamps every write with a time, so two copies can be merged (newest wins);
    - asks the browser to keep the data (persistent storage);
@@ -9,7 +9,7 @@
 try { const t = JSON.parse(localStorage.getItem('gr-theme') || 'null'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
 window.GRSetTheme = function (t) { try { if (t === 'light' || t === 'dark') { localStorage.setItem('gr-theme', JSON.stringify(t)); document.documentElement.dataset.theme = t; } else { localStorage.removeItem('gr-theme'); delete document.documentElement.dataset.theme; } } catch (e) {} };
 (function () {
-  const PREFIXES = ['vom-', 'cases-', 'aspect-', 'numbers-', 'advanced-', 'prep-', 'compare-', 'voc-', 'gr-', 'mix-', 'placement-', 'sent-', 'tables-', 'gov-', 'de-', 'tr-'];
+  const PREFIXES = ['vom-', 'cases-', 'aspect-', 'numbers-', 'advanced-', 'prep-', 'compare-', 'voc-', 'gr-', 'mix-', 'placement-', 'sent-', 'tables-', 'gov-', 'pron-', 'chal-', 'de-', 'tr-'];
   const META = 'gr-meta', SYNC = 'gr-sync', FILE = 'grammar-app-progress.json';
   const SKIP = new Set([META, SYNC, 'gr-auth']);
   const tracked = k => typeof k === 'string' && !SKIP.has(k) && PREFIXES.some(p => k.startsWith(p));
@@ -45,7 +45,7 @@ window.GRSetTheme = function (t) { try { if (t === 'light' || t === 'dark') { lo
   }
   // Merge one snapshot into this device. Returns true if anything changed here.
   function merge(snap) {
-    if (!snap || snap.app !== 'grammar-app' || !snap.data) throw new Error('This is not a Грамматика progress file.');
+    if (!snap || snap.app !== 'grammar-app' || !snap.data) throw new Error('This is not a Kasus progress file.');
     let changed = false;
     Object.entries(snap.data).forEach(([k, rec]) => {
       if (!tracked(k) || !rec) return;
@@ -137,7 +137,7 @@ window.GRSetTheme = function (t) { try { if (t === 'light' || t === 'dark') { lo
       const changedHere = remote ? merge(remote) : false;
       const body = JSON.stringify({ files: { [FILE]: { content: JSON.stringify(snapshot()) } } });
       if (id) await gh('/gists/' + id, { method: 'PATCH', body });
-      else { const g = await gh('/gists', { method: 'POST', body: JSON.stringify({ description: 'Грамматика: Russian grammar app progress', public: false, files: { [FILE]: { content: JSON.stringify(snapshot()) } } }) }); id = g.id; }
+      else { const g = await gh('/gists', { method: 'POST', body: JSON.stringify({ description: 'Kasus: grammar app progress', public: false, files: { [FILE]: { content: JSON.stringify(snapshot()) } } }) }); id = g.id; }
       syncCfg.gist = id; syncCfg.last = Date.now();
       rawSet.call(ls, SYNC, JSON.stringify(syncCfg));
       if (changedHere) { window.dispatchEvent(new CustomEvent('gr-progress-merged')); toast(); }

@@ -180,6 +180,8 @@ _Нужен, нужна, нужно, нужны_ also agrees with a noun: _Мн�
 
 ## Reported speech {#reported}
 
+@for pron:li
+
 Russian keeps the tense of the original words: _Он сказал: «Я устал»_ → _Он сказал, что устал_ (he said he was tired). Questions use the question word or _ли_: _Она спросила, где я живу. Он спросил, приду ли я._ Commands use _чтобы_: _Он сказал, чтобы я подождал._
 
 # Verb government {#government}

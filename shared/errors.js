@@ -1,0 +1,52 @@
+/* Kinds of mistake, for the harder tasks and the analysis page.
+   Each wrong option in shared/challenge.js data carries one of these codes. */
+window.GR_ERRORS = {
+  ru: {
+    case: { name: 'Wrong case', tip: 'Find what decides the case before you choose the ending: the verb, the preposition, or the word’s role (subject, object, receiver).' },
+    anim: { name: 'Animate accusative', tip: 'Masculine nouns for people and animals, and all animate plurals, use the genitive form in the accusative: вижу брата, люблю собак.' },
+    agree: { name: 'Agreement', tip: 'Adjectives, participles, который and свой copy the gender, number and case of their noun. Check the noun first.' },
+    prep: { name: 'Wrong preposition', tip: 'Learn prepositions with their case and question: в/на + accusative for куда?, + prepositional for где?; из/с/от for откуда?' },
+    aspect: { name: 'Aspect', tip: 'One complete, finished result → perfective; a process, a repeated action or a plain fact → imperfective.' },
+    tense: { name: 'Tense', tip: 'Check the time words (вчера, завтра, сейчас) and whether the main verb is past, present or future.' },
+    vom: { name: 'Motion: one way or round trip', tip: 'идти, ехать, лететь: one direction, now or on a single trip. ходить, ездить, летать: repeated trips, round trips, or moving around.' },
+    vprefix: { name: 'Motion: prefix', tip: 'The prefix gives the direction: при- arrive, у- leave, в- enter, вы- exit, пере- cross, под- approach, от- move away, за- drop in.' },
+    num: { name: 'Number + noun', tip: '1 → nominative singular, 2–4 → genitive singular, 5–20 and many → genitive plural. The last word of the number decides.' },
+    svoj: { name: 'свой or его', tip: 'If the owner is the subject of the same clause, use свой; otherwise его, её, их.' },
+    part: { name: 'Participle or verbal adverb', tip: 'Participle (-щий, -вший, -емый, -нный) describes a noun and agrees with it; verbal adverb (-я, -в) describes the action of the subject and never changes.' },
+    voice: { name: 'Active or passive', tip: 'Does the noun do the action (active: читающий, прочитавший) or receive it (passive: читаемый, прочитанный)?' },
+    short: { name: 'Short or long adjective', tip: 'Long forms stand before a noun; short forms stand after the subject as the predicate: готов, занят, рад.' },
+    comp: { name: 'Comparative form', tip: 'Short comparative (быстрее) after the noun or verb; более + adjective before a noun; irregular: лучше, хуже, больше, меньше.' },
+    conj: { name: 'Conjugation', tip: 'Learn the stem changes: писать → пишу, пишешь; мочь → могу, можешь; and the ending of the я and они forms.' },
+    mood: { name: 'ли, если, что or чтобы', tip: 'Whether → ли; condition → если; fact → что; wish, request or purpose with another subject → чтобы + past form.' },
+    sya: { name: '-ся', tip: 'Verbs without an object often need -ся (начинаться, открываться, встречаться); the version without -ся needs an object.' },
+    neg: { name: 'Negation', tip: 'никто/ничего + не for “nobody, nothing”; некого/нечего + infinitive for “there is nobody to …”; нет + genitive.' },
+    speech: { name: 'Reported speech', tip: 'Change the pronouns (я → он), keep the original tense (будущее stays future), questions take ли, requests take чтобы + past form.' },
+    order: { name: 'Word order', tip: 'ли comes right after the word in question; prepositions come before который.' },
+    form: { name: 'Wrong form', tip: 'The rule was right, but the ending wasn’t. Look at the full table of forms after a mistake.' },
+    spot: { name: 'Didn’t spot the mistake', tip: 'Read the sentence word by word and check each ending against what governs it.' }
+  },
+  de: {
+    case: { name: 'Wrong case', tip: 'Ask what decides the case: the verb (helfen + dative), the preposition, or the word’s role (subject, object, receiver).' },
+    gender: { name: 'Gender or article', tip: 'Learn every noun with its article. Endings help: -ung, -heit, -keit → die; -chen, -lein → das.' },
+    adj: { name: 'Adjective ending', tip: 'If the article already shows case and gender (der, dem), the adjective takes -e/-en; if not (ein, no article), the adjective shows it: -er, -es, -em.' },
+    prep: { name: 'Preposition and case', tip: 'Two-way prepositions: wohin? → accusative, wo? → dative. Learn the fixed groups: mit, bei, von, zu + dative; für, durch, ohne + accusative.' },
+    v2: { name: 'Verb in second place', tip: 'In a main clause the conjugated verb is always the second element, even after a time word or a whole clause: Morgen fahre ich …, Weil …, fahre ich.' },
+    vend: { name: 'Verb at the end', tip: 'After weil, dass, ob, wenn, als, obwohl and in relative clauses, the conjugated verb goes to the very end.' },
+    sep: { name: 'Separable verb', tip: 'In a main clause the prefix goes to the end (Ich rufe dich an); in a subclause and with zu it stays joined (dass ich anrufe, anzurufen).' },
+    aux: { name: 'haben or sein', tip: 'sein for movement from A to B and change of state (gehen, fahren, aufwachen), plus sein and bleiben; haben for everything else.' },
+    part2: { name: 'Past participle', tip: 'Weak: ge-…-t (gemacht); strong: ge-…-en, often with a vowel change (gefunden); no ge- after be-, ver-, er- or -ieren.' },
+    tense: { name: 'Tense', tip: 'Check the time words and the other verbs in the sentence. Präteritum in writing, Perfekt in speech; Plusquamperfekt for “had done”.' },
+    k2: { name: 'Konjunktiv', tip: 'Unreal wishes and conditions: würde + infinitive, or hätte, wäre, könnte. Reported speech in writing: Konjunktiv I (er sei, er habe).' },
+    passive: { name: 'Passive', tip: 'werden + participle for the process (wird gebaut), sein + participle for the result (ist gebaut); the agent with von.' },
+    rel: { name: 'Relative pronoun', tip: 'Gender from the noun, case from the relative clause; dative plural denen; whose = dessen / deren.' },
+    refl: { name: 'mich or mir', tip: 'No other object → mich, dich; already an accusative object → mir, dir.' },
+    dawo: { name: 'darauf or auf ihn', tip: 'Things: da- / wo- + preposition; people: preposition + pronoun or wen / wem.' },
+    zu: { name: 'zu + infinitive', tip: 'No zu after modal verbs, lassen, sehen, hören, gehen; zu after most other verbs; separable: anzurufen.' },
+    plural: { name: 'Plural', tip: 'Learn plurals with the noun. Dative plural adds -n: mit den Kindern.' },
+    ndecl: { name: 'n-declension', tip: 'Masculine nouns like Kollege, Student, Herr, Mensch, Nachbar take -(e)n in every case except the nominative singular.' },
+    conj: { name: 'Connector', tip: 'als: once in the past; wenn: repeated or future, and “if”; dass: that; ob: whether; damit: so that; um … zu: in order to (same subject).' },
+    agree: { name: 'Subject and verb', tip: 'The verb agrees with the subject, which is not always first: find the nominative.' },
+    form: { name: 'Wrong form', tip: 'The rule was right, but the form wasn’t. Look at the full table after a mistake.' },
+    spot: { name: 'Didn’t spot the mistake', tip: 'Read the sentence part by part: verb position, case after each preposition, adjective endings.' }
+  }
+};

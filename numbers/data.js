@@ -94,7 +94,24 @@ qty|Добавь немного ___.|Add a little salt.|соль|1|соль,со
 qty|В холодильнике несколько ___.|There are a few eggs in the fridge.|яйцо|2|яйцо,яйца,яиц|qty|несколько|яйцо has an irregular genitive plural: яиц.
 qty|Сколько у нас ___?|How much time do we have?|время|1|время,времени,времён|qty_mass|Сколько|
 qty|На концерте было много ___.|There were a lot of people at the concert.|человек|2|человек,человека,людей|qty|много|After много, use людей; after numbers, use человек (пять человек).
-qty|Купи килограмм ___.|Buy a kilo of apples.|яблоко|2|яблоко,яблока,яблок|qty|килограмм|`;
+qty|Купи килограмм ___.|Buy a kilo of apples.|яблоко|2|яблоко,яблока,яблок|qty|килограмм|
+count|В нашем доме пять ___.|There are five floors in our building.|этаж|2|этаж,этажа,этажей|many|пять|
+count|У меня одна ___.|I have one sister.|сестра|0|сестра,сестры,сестёр|one|одна|
+count|На парковке стоят четыре ___.|Four cars are parked in the car park.|машина|1|машина,машины,машин|few|четыре|
+count|В группе двадцать два ___.|There are twenty-two students in the group.|студент|1|студент,студента,студентов|few|двадцать два|
+count|Я прочитал сто ___.|I’ve read a hundred pages.|страница|2|страница,страницы,страниц|many|сто|
+age|Моему сыну пятнадцать ___.|My son is fifteen.|год|2|год,года,лет|age|пятнадцать|
+age|Ей тридцать три ___.|She is thirty-three.|год|1|год,года,лет|age|тридцать три|
+age|Дедушке девяносто один ___.|Grandad is ninety-one.|год|0|год,года,лет|age|девяносто один|
+time|Я ждал тебя сорок ___!|I waited forty minutes for you!|минута|2|минута,минуты,минут|many|сорок|
+time|Мы жили в Москве три ___.|We lived in Moscow for three years.|год|1|год,года,лет|few|три|
+money|Кофе стоит сто пятьдесят ___.|The coffee costs a hundred and fifty roubles.|рубль|2|рубль,рубля,рублей|many|сто пятьдесят|
+money|Это стоит двадцать один ___.|That costs twenty-one roubles.|рубль|0|рубль,рубля,рублей|one|двадцать один|
+money|У меня только три ___.|I only have three dollars.|доллар|1|доллар,доллара,долларов|few|три|
+qty|В холодильнике много ___.|There’s plenty of cheese in the fridge.|сыр|1|сыр,сыра,сыров|qty_mass|много|
+qty|На улице мало ___.|There are few cars in the street.|машина|2|машина,машины,машин|qty|мало|
+qty|Я выпил немного ___.|I drank a little water.|вода|1|вода,воды,вод|qty_mass|немного|
+qty|Купи несколько ___.|Buy a few eggs.|яйцо|2|яйцо,яйца,яиц|qty|несколько|`;
 const KINDS = ['ns', 'gs', 'gp'];
 const GP = 'Genitive plural endings: -ов / -ев (студентов, музеев), -ей after soft consonants and ж, ш, ч, щ (рублей, этажей, гостей), and no ending for most nouns in -а / -о (книг, минут, яблок), sometimes with an inserted vowel (ошибок, копеек). A few are irregular: лет, человек, друзей, братьев, сестёр.';
 window.EXERCISE = {

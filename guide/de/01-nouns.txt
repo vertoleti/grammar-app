@@ -253,6 +253,8 @@ Possessives are ein-words: the stem shows the owner, the ending agrees with the 
 
 ## Reflexive pronouns {#reflexive}
 
+@for de-rel:refl
+
 Reflexive pronouns refer back to the subject. They are the same as the personal pronouns except in the third person and with _Sie_, which all use _sich_.
 
 | | ich | du | er / sie / es | wir | ihr | sie / Sie |
@@ -262,6 +264,8 @@ Reflexive pronouns refer back to the subject. They are the same as the personal 
 The dative form is used when there is already an accusative object: _Ich wasche mich_ (I wash myself) but _Ich wasche mir die Hände_ (I wash my hands). See [reflexive verbs](#reflexive-verbs).
 
 ## Relative pronouns {#relative}
+
+@for de-rel:rel, de-rel
 
 Relative clauses describe a noun. The relative pronoun takes the **gender and number of the noun** and the **case of its role in the relative clause**. The verb goes to the end, and a comma separates the clause.
 

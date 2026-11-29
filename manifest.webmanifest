@@ -1,7 +1,7 @@
 {
-  "name": "Грамматика: Russian grammar and vocabulary",
-  "short_name": "Грамматика",
-  "description": "Russian grammar exercises and Anki-style vocabulary, sorted by CEFR level.",
+  "name": "Kasus: Russian, German and Turkish grammar",
+  "short_name": "Kasus",
+  "description": "Kasus: grammar drills, harder mixed tasks, a diagnosis of where you need help, and Anki-style flashcards for Russian, German and Turkish, sorted by CEFR level.",
   "lang": "ru",
   "start_url": "./",
   "scope": "./",
@@ -27,6 +27,28 @@
     }
   ],
   "shortcuts": [
+    {
+      "name": "Where you need help",
+      "short_name": "Analysis",
+      "url": "analysis/",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Harder tasks",
+      "short_name": "Harder",
+      "url": "challenge/",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
     {
       "name": "Словарь · Vocabulary",
       "short_name": "Словарь",

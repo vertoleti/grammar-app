@@ -104,7 +104,21 @@ adv|У нас ___ гости.|We have important guests.|важный|long;adv;sh
 adv|Тебе не ___?|Aren't you cold?|холодный|adv;long;short|0|холодно;холодный;холоден;холоднее|0|adv_state|Тебе|
 adv|Она ___ поёт.|She sings beautifully.|красивый|adv;long;short|0|красиво;красивая;красива;красивее|0|adv_verb|поёт|
 adv|Это ___ упражнение.|This is an easy exercise.|лёгкий|long;adv;short|0|лёгкое;легко;лёгок;легче|0|adj_noun|упражнение|
-adv|Мне ___ это понять.|It's hard for me to understand this.|трудный|adv;long;short|0|трудно;трудный;труден;труднее|0|adv_state|Мне|`;
+adv|Мне ___ это понять.|It's hard for me to understand this.|трудный|adv;long;short|0|трудно;трудный;труден;труднее|0|adv_state|Мне|
+comp|Мой брат ___ меня на два года.|My brother is two years older than me.|старый|comp_simple;long;sup|0|старше;старый;самый старый;более старый|0|comp_irr|меня|For age, старый → старше.
+comp|Этот вариант ___ того.|This option is cheaper than that one.|дешёвый|comp_simple;long;sup|0|дешевле;дешёвый;самый дешёвый;более дешёвый|0|comp_irr|того|
+sup|Это ___ музей в городе.|This is the most interesting museum in the city.|интересный|sup;comp_simple;long|0|самый интересный;интереснее;интересный;более интересный|0|sup_samyj|в городе|
+sup|Мой ___ брат живёт в Минске.|My elder brother lives in Minsk.|старый|sup;comp_simple;long|0|старший;старше;старый;самый старый|0|sup_irr|брат|For brothers and sisters: старший, младший.
+sup|Это ___ задача из всех.|This is the hardest problem of all.|трудный|sup;comp_simple;long|0|самая трудная;труднее;трудная;более трудная|0|sup_samyj|из всех|
+short|Магазин сегодня ___.|The shop is closed today.|закрытый|short;long|0|закрыт;закрытый;закрыта;закрыто|0|short_state|сегодня|
+short|Вы ___: это хорошая идея.|You’re right: it’s a good idea.|правый|short;long|0|правы;правый;прав;правые|0|short_only|Вы|
+short|Эти джинсы мне ___.|These jeans are too small for me.|маленький|short;long|0|малы;маленькие;мал;мала|0|short_size|мне|
+short|Мы ___ с вами.|We agree with you.|согласный|short;long|0|согласны;согласные;согласен;согласно|0|short_only|с вами|
+adv|Он ___ говорит по-русски.|He speaks Russian well.|хороший|adv;long;short|0|хорошо;хороший;хорош;лучше|0|adv_verb|говорит|
+adv|На улице очень ___.|It’s very cold outside.|холодный|adv;long;short|0|холодно;холодный;холоден;холоднее|0|adv_state|На улице|
+adv|Это ___ решение.|That’s the right decision.|правильный|long;adv;short|0|правильное;правильно;правильна;правильнее|0|adj_noun|решение|
+adv|Нам было ___ без тебя.|We were sad without you.|грустный|adv;long;short|0|грустно;грустные;грустны;грустнее|0|adv_state|Нам|
+adv|Она ___ улыбнулась.|She smiled happily.|радостный|adv;long;short|0|радостно;радостная;радостна;радостнее|0|adv_verb|улыбнулась|`;
 window.EXERCISE = {
   id: 'compare', step1: 'Which form?', step1Short: 'Form type', scoreLabel: 'Form types right',
   topics: TOPICS, levels: LEVELS, opts: OPTS, rules: RULES,

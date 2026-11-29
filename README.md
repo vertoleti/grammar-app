@@ -1,6 +1,6 @@
-# Грамматика
+# Kasus
 
-Russian grammar and vocabulary practice in the browser, sorted by CEFR level (A1–C2). Each grammar question has two steps: pick the rule (which verb, which case, which form type), then the right form. Every answer gets a short verdict and a box with the full explanation: the rule, the signal words in the sentence, why the other options don't fit, and the full table of forms.
+Grammar and vocabulary practice for Russian, German and Turkish in the browser (all three are languages with cases, hence the name). Russian grammar and vocabulary practice in the browser, sorted by CEFR level (A1–C2). Each grammar question has two steps: pick the rule (which verb, which case, which form type), then the right form. Every answer gets a short verdict and a box with the full explanation: the rule, the signal words in the sentence, why the other options don't fit, and the full table of forms.
 
 Live site: https://vertoleti.github.io/grammar-app/
 
@@ -68,6 +68,15 @@ Both lines record progress per exercise type with the coach, and wrong answers c
 ### Daily mix and placement test
 
 `mix/` is one short daily session across every grammar line: mistakes that are due again come first, then one recommended question per line, lines with the most left to learn first. `placement/` asks four questions at each level from A1 to B2; passing a level takes 3 of 4. Accepting the result sets your level one above the highest level passed and marks the topics up to it as known. Both are built from all the lines' `data.js` files by `shared/multi.js`, and `tools/build_pages.py` generates their pages.
+
+## Harder tasks, analysis and level-following flashcards (v42)
+
+- **Harder tasks** (`challenge/`, `de/challenge/`, engine `shared/challenge.js`, data in each `data.js`): sentences with two or three gaps that each test a different rule, rewriting (participles, passive, reported speech, unreal conditions) and find-the-mistake (tap the wrong word, then correct it). Every wrong option carries an error code (`shared/errors.js`: wrong case, animate accusative, aspect, verb position, adjective ending …) and the grammar line it belongs to. Russian: 43 tasks, German: 41. Build: `python3 tools/build_challenge.py`.
+- **New lines**: `pron/` (Russian: свой or его, себя, который, -то / -нибудь / кое-, ни- or не-, ли / если / что / чтобы, 98 sentences) and `de/rel/` (German: relative pronouns, mich or mir, darauf or auf ihn, zu + infinitive, indirect questions, 79 sentences). About 125 new Russian and 100 new German sentences in the existing topics (`tools/more/*-2.txt`, `*-3.txt`).
+- **Mistake log**: every wrong answer now records what was needed and what was chosen (`gr-errlog`, `de-errlog`, via `GRCoach.logErr`): the wrong rule (Dative instead of Instrumental, perfective instead of imperfective), a wrong preposition, or the right rule with a wrong ending.
+- **Where you need help** (`analysis/`, `de/analysis/`, `tr/analysis/`, `shared/analysis.js`): a written diagnosis (level, strongest and weakest areas, most frequent mix-up), the four topics that need most help with what goes wrong in each (rule or endings) and buttons to practise and read the rule, mix-ups across the app with a one-line explanation, mistake types in the harder tasks, accuracy by area, topics that have too few answers, trends, flashcard retention, a plan, and a text version to copy for a teacher or for Claude.
+- **Check-up round** (`mix/#checkup`): two questions from every topic at or one above your level that has fewer than four answers, then one from each weak topic.
+- **Flashcards follow your level** (Settings → Follow my level, on by default): new cards come from the level chosen on the home page, or else the lowest level whose words are under 80% learned (at most one level above the measured grammar level). Leftover words from lower levels come first; once 60% of the level is learned, every fifth new card is from the next level. Started cards are always reviewed, hard ones first.
 
 ## Home page
 

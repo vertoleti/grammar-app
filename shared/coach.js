@@ -43,6 +43,15 @@
     set(id + '-rev', R);
   }
   function dueReviews(id) { const R = get(id + '-rev', {}), now = Date.now(); return Object.keys(R).filter(k => R[k].due <= now); }
+  // Every wrong answer, with what was needed and what was chosen, for the "Where you need help" analysis.
+  // e: { l: line id, t: topic, s: 'rule' | 'form' | 'prep' | code, w: what was needed, g: what you chose, ru: the sentence }
+  function logErr(e) {
+    const key = ((window.GR_L && window.GR_L.P) || 'gr-') + 'errlog', L = get(key, []);
+    L.push(Object.assign({ d: Date.now() }, e, { ru: String(e.ru || '').slice(0, 90) }));
+    while (L.length > 1500) L.shift();
+    set(key, L);
+  }
+  function errors() { return get(((window.GR_L && window.GR_L.P) || 'gr-') + 'errlog', []); }
   function record(id, topic, ok, ru) {
     logDay('a', 1, ok); review(id, ru, ok);
     const s = stats(id), t = s[topic] || { n: 0, ok: 0, r: '' };
@@ -154,5 +163,5 @@
     all[wk] = cur; const ks = Object.keys(all).sort(); while (ks.length > 12) delete all[ks.shift()];
     set(key, all); return all;
   }
-  window.GRCoach = { ORDER, LABEL, stats, record, state, solid, topicsOf, frontier, smartPick, nextStep, estimate, logCard, profile, today, streak, dueReviews, logLevel, dkey, weekKey, snapshot };
+  window.GRCoach = { ORDER, LABEL, stats, record, logErr, errors, state, solid, topicsOf, frontier, smartPick, nextStep, estimate, logCard, profile, today, streak, dueReviews, logLevel, dkey, weekKey, snapshot };
 })();

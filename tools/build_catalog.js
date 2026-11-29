@@ -17,16 +17,27 @@ const LINES = [
   { id: 'exam', href: 'exam/', n: 14, c: '#37474f', ru: 'Экзамен', en: 'Mock exam', d: 'Timed practice exam in the style of ТРКИ, A1 to C1', group: 'practice', practice: 'exam', dir: 'exam' },
   { id: 'cloze', href: 'cloze/', n: 15, c: '#b04a8a', ru: 'Слова в контексте', en: 'Words in context', d: 'Choose the word that fits the sentence', group: 'practice', practice: 'cloze', dir: 'vocabulary/decks/ru-cloze.json' },
   { id: 'writing', href: 'writing/', n: 16, c: '#8d6e63', ru: 'Письмо', en: 'Writing', d: 'Messages, emails and essays with a model answer', group: 'practice', practice: 'writing', dir: 'writing' },
+  { id: 'pron', href: 'pron/', n: 17, c: '#00838f', ru: 'Местоимения и связки', en: 'Pronouns and clauses', d: 'свой or его, себя, который, -то / -нибудь, ни- / не-, ли / чтобы', group: 'syntax', src: 'pron' },
+  { id: 'chal', href: 'challenge/', n: 18, c: '#b23a48', ru: 'Сложные задания', en: 'Harder tasks', d: 'Several rules in one sentence, rewriting, finding the mistake', group: 'mixed', challenge: 'challenge/data.js' },
   { id: 'gov', href: 'gov/', n: 11, c: '#9a7b00', ru: 'Управление', en: 'Government', d: 'Cases after verbs and formal prepositions (B2–C2)', group: 'adv', src: 'gov' },
   { id: 'sent', href: 'sentences/', n: 9, c: '#3949ab', ru: 'Предложения', en: 'Sentences', d: 'Translate, word order, dictation, find the mistake', group: 'practice', practice: 'sentences' },
   { id: 'tables', href: 'tables/', n: 10, c: '#5d7a00', ru: 'Таблицы', en: 'Tables', d: 'Fill in conjugation and declension tables', group: 'practice', practice: 'tables' },
   { id: 'voc', href: 'vocabulary/', n: 6, c: '#00897b', ru: 'Карточки', en: 'Flashcards', d: 'Anki-style flashcards with spaced repetition', group: 'vocab', vocab: true }
 ];
+// The harder tasks: topics from window.CHALLENGE, counted from the "= topic | level" lines
+function challengeLine(line, file) {
+  const W = {}; new Function('window', fs.readFileSync(file, 'utf8'))(W);
+  const C = W.CHALLENGE, cnt = {};
+  C.data.split('\n').filter(l => l.startsWith('= ')).forEach(l => { const t = l.slice(2).split('|')[0].trim(); cnt[t] = (cnt[t] || 0) + 1; });
+  line.topics = Object.keys(C.topics).map(k => ({ k, name: C.topics[k], lv: C.levels[k], count: cnt[k] || 0 }));
+  line.total = Object.values(cnt).reduce((a, b) => a + b, 0); line.unit = 'tasks';
+}
 const out = [];
 for (const L of LINES) {
   const line = Object.assign({}, L);
-  delete line.src;
-  if (L.src) {
+  delete line.src; delete line.challenge;
+  if (L.challenge) challengeLine(line, L.challenge);
+  else if (L.src) {
     const window = {};
     new Function('window', fs.readFileSync(`${L.src}/data.js`, 'utf8'))(window);
     const E = window.EXERCISE, cnt = {};
@@ -92,6 +103,8 @@ const DE = [
   { id: 'de-conn', href: 'conn/', n: 5, c: '#c25e00', ru: 'Satzbau & Konnektoren', en: 'Word order and connectors', d: 'weil, denn, deshalb: where the verb goes', group: 'syntax', src: 'de/conn' },
   { id: 'de-konj', href: 'konj/', n: 6, c: '#7a2a8c', ru: 'Konjunktiv II & Passiv', en: 'Subjunctive and passive', d: 'würde, hätte, wäre; wird gebaut, wurde gebaut', group: 'adv', src: 'de/konj' },
   { id: 'de-adv', href: 'adv/', n: 7, c: '#9a7b00', ru: 'Fortgeschritten', en: 'Advanced grammar', d: 'Konjunktiv I, verbs with prepositions, participles (B2–C2)', group: 'adv', src: 'de/adv' },
+  { id: 'de-rel', href: 'rel/', n: 17, c: '#00838f', ru: 'Relativsätze & Pronomen', en: 'Clauses and pronouns', d: 'der/dem/dessen, mich or mir, darauf, zu + infinitive, ob', group: 'syntax', src: 'de/rel' },
+  { id: 'de-chal', href: 'challenge/', n: 18, c: '#b23a48', ru: 'Schwierigere Aufgaben', en: 'Harder tasks', d: 'Several rules in one sentence, rewriting, finding the mistake', group: 'mixed', challenge: 'de/challenge/data.js' },
   { id: 'de-sent', href: 'saetze/', n: 8, c: '#3949ab', ru: 'Sätze', en: 'Sentences', d: 'Translate, word order, dictation, find the mistake', group: 'practice', practice: 'sentences', dir: 'de/saetze' },
   { id: 'de-tables', href: 'tabellen/', n: 9, c: '#5d7a00', ru: 'Tabellen', en: 'Tables', d: 'Fill in conjugation and declension tables', group: 'practice', practice: 'tables', dir: 'de/tabellen' },
   { id: 'de-read', href: 'reading/', n: 12, c: '#00796b', ru: 'Lesen', en: 'Reading', d: 'Graded texts with questions, your own texts, speaking', group: 'practice', practice: 'reading', dir: 'de/reading' },
@@ -105,8 +118,9 @@ const DE = [
 const LINESJS = fs.readFileSync('shared/lines.js', 'utf8');
 const de = [];
 for (const L of DE) {
-  const line = Object.assign({}, L); delete line.src; delete line.dir; delete line.decks;
-  if (L.src) {
+  const line = Object.assign({}, L); delete line.src; delete line.dir; delete line.decks; delete line.challenge;
+  if (L.challenge) challengeLine(line, L.challenge);
+  else if (L.src) {
     const W = {}; new Function('window', LINESJS)(W);
     new Function('window', 'buildLine', fs.readFileSync(`${L.src}/data.js`, 'utf8'))(W, W.buildLine);
     const E = W.EXERCISE, cnt = {};

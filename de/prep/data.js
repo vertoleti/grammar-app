@@ -107,5 +107,20 @@ genp|Trotz ___ sind wir spazieren gegangen.|We went for a walk despite the rain.
 genp|Wegen ___ müssen wir den Termin verschieben.|Because of the strike we have to postpone the appointment.|der Streik|akk;dat;gen|gen|den Streik;dem Streik;des Streiks|des Streiks|gen_prep|Wegen|
 genp|Während ___ arbeitete sie in einer Bank.|During her studies she worked in a bank.|ihr Studium|akk;dat;gen|gen|ihr Studium;ihrem Studium;ihres Studiums|ihres Studiums|gen_prep|Während|
 genp|Trotz ___ gab er nicht auf.|Despite all the problems he didn't give up.|alle Probleme|akk;dat;gen|gen|alle Probleme;allen Problemen;aller Probleme|aller Probleme|gen_prep|Trotz||C1
+akkp|Sie läuft jeden Morgen um ___.|She runs around the lake every morning.|der See|akk;dat;gen|akk|den See;dem See;des Sees|den See|akk_prep|um|
+akkp|Ohne ___ kann ich nicht lesen.|I can’t read without my glasses.|meine Brille|akk;dat;gen|akk|meine Brille;meiner Brille;meiner Brille|meine Brille|akk_prep|Ohne|
+datp|Ich wohne seit ___ in Berlin.|I’ve lived in Berlin for a year.|ein Jahr|akk;dat;gen|dat|ein Jahr;einem Jahr;eines Jahres|einem Jahr|dat_prep|seit|
+datp|Er arbeitet bei ___.|He works for a big company.|eine große Firma|akk;dat;gen|dat|eine große Firma;einer großen Firma;einer großen Firma|einer großen Firma|dat_prep|bei|
+datp|Das Hotel liegt gegenüber ___.|The hotel is opposite the station.|der Bahnhof|akk;dat;gen|dat|den Bahnhof;dem Bahnhof;des Bahnhofs|dem Bahnhof|dat_prep|gegenüber|
+wech|Die Katze sitzt auf ___.|The cat is sitting on the sofa.|das Sofa|akk;dat|dat|das Sofa;dem Sofa|dem Sofa|wechsel_dat|sitzt|
+wech|Stell die Flasche in ___!|Put the bottle in the fridge!|der Kühlschrank|akk;dat|akk|den Kühlschrank;dem Kühlschrank|den Kühlschrank|wechsel_akk|Stell|
+wech|Das Bild hängt über ___.|The picture hangs above the bed.|das Bett|akk;dat|dat|das Bett;dem Bett|dem Bett|wechsel_dat|hängt|
+wech|Wir setzen uns neben ___.|We sit down next to the window.|das Fenster|akk;dat|akk|das Fenster;dem Fenster|das Fenster|wechsel_akk|setzen uns|
+wech|Der Schlüssel liegt unter ___.|The key is under the mat.|die Matte|akk;dat|dat|die Matte;der Matte|der Matte|wechsel_dat|liegt|
+genp|Während ___ darf man nicht sprechen.|You mustn’t talk during the exam.|die Prüfung|akk;dat;gen|gen|die Prüfung;der Prüfung;der Prüfung|der Prüfung|gen_prep|Während|
+genp|Innerhalb ___ müssen Sie bezahlen.|You must pay within a week.|eine Woche|akk;dat;gen|gen|eine Woche;einer Woche;einer Woche|einer Woche|gen_prep|Innerhalb|
+genp|Außerhalb ___ gibt es keine Läden.|There are no shops outside the village.|der Ort|akk;dat;gen|gen|den Ort;dem Ort;des Ortes|des Ortes|gen_prep|Außerhalb|
+genp|Statt ___ nehme ich das Fahrrad.|Instead of the car I’ll take the bike.|das Auto|akk;dat;gen|gen|das Auto;dem Auto;des Autos|des Autos|gen_prep|Statt|
+genp|Trotz ___ war er pünktlich.|Despite the traffic jam he was on time.|der Stau|akk;dat;gen|gen|den Stau;dem Stau;des Staus|des Staus|gen_prep|Trotz|
 `
 });

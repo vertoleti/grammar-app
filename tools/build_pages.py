@@ -9,7 +9,7 @@ T='''<!DOCTYPE html>
 <meta name="theme-color" content="#f6f6f4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Грамматика">
+<meta name="apple-mobile-web-app-title" content="Kasus">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
@@ -137,13 +137,19 @@ pages['gov']=dict(num='11',color='#9a7b00',title='Управление',en='Gove
  ['Dative','благодаря, согласно, вопреки, в ущерб, в угоду'],
  ['Accusative','несмотря на, невзирая на'],
  ['Instrumental','в связи с, по сравнению с, наряду с, в соответствии с']])+'<p class="note">Согласно takes the dative: согласно договору. Согласно договора is a frequent mistake, even in official texts.</p></div></div>')
+pages['pron']=dict(num='17',color='#00838f',title='Местоимения и связки',en='Pronouns and clauses',sub='свой, себя, который, -то, ни-, ли',desc='Russian свой or его, себя, который, -то / -нибудь / кое-, никто or некого, and ли, если, что, чтобы.',
+ cheat='<div class="cols"><div><h3>свой or его?</h3>'+tbl(['Owner','Use','Example'],[
+ ['the subject of the same clause','свой (agrees like an adjective)','Антон любит свою работу.'],['someone else','его, её, их (never change)','Я знаю Олега и его жену.'],['inside the subject','его, её, их','Его брат живёт в Казани.']])+'<h3>себя and который</h3>'+tbl(['Case','себя','который (m / f / pl)'],[
+ ['Genitive','себя','которого / которой / которых'],['Dative','себе','которому / которой / которым'],['Accusative','себя','который·которого / которую / которые·которых'],['Instrumental','собой','которым / которой / которыми'],['Prepositional','себе','котором / которой / которых']])+'<p class="note">который: gender and number from the noun, case from its own clause. A preposition goes in front: дом, в котором…</p></div><div><h3>Someone, anyone, nobody</h3>'+tbl(['Form','Meaning','Example'],[
+ ['кто-то, что-то','a particular one, not named','Кто-то звонил.'],['кто-нибудь','any one: questions, requests, если, future','Ты что-нибудь ел?'],['кое-кто, кое-что','I know, but I’m not saying','Я тебе кое-что привёз.'],['никто + не','nobody (does)','Я никого не видел.'],['некого + infinitive','there is nobody to …','Мне некому позвонить.']])+'<h3>ли, если, что, чтобы</h3>'+tbl(['Word','Use'],[
+ ['ли','whether: Не знаю, придёт ли он.'],['если','a condition: Если будет дождь, …'],['что','a fact: Он сказал, что придёт.'],['чтобы + past form','a wish or request: Я хочу, чтобы ты пришёл.']])+'</div></div>')
 for k,v in pages.items():
     os.makedirs(k,exist_ok=True)
     open(f'{k}/index.html','w').write(T.format(**v))
 print('ok')
 
 # ---------- combined pages: Daily mix and placement test ----------
-LINES=['cases','aspect','numbers','advanced','prep','compare','gov']
+LINES=['cases','aspect','numbers','advanced','prep','compare','gov','pron']
 def multi(slug,builder,color,title,en,sub,desc,about,hide):
     h=T.format(num='★',color=color,title=title,en=en,sub=sub,desc=desc,cheat=about)
     h=h.replace(' · <span id="count"></span> sentences','<span id="count" hidden></span>')

@@ -1,0 +1,20 @@
+cause|Ich gehe früh ins Bett, ___ ich bin müde.|I’m going to bed early, because I’m tired.|||coord|denn;weil;deshalb|denn|conn_coord|ich bin|denn keeps the normal word order.
+cause|Es regnet, ___ bleiben wir zu Hause.|It’s raining, so we’re staying at home.|||adv|deshalb;weil;denn|deshalb|conn_adv|bleiben wir|After deshalb: verb, then subject.
+cause|Er lernt viel, ___ er die Prüfung bestehen will.|He studies a lot because he wants to pass the exam.|||sub|weil;denn;deshalb|weil|conn_sub|will|
+cause|Ich komme nicht mit, ___ ich habe keine Zeit.|I’m not coming, because I haven’t got time.|||coord|denn;weil;deshalb|denn|conn_coord|ich habe|
+cause|Der Zug hatte Verspätung, ___ kam ich zu spät.|The train was late, so I was late.|||adv|deshalb;weil;denn|deshalb|conn_adv|kam ich|
+contrast|Er ist reich, ___ er ist nicht glücklich.|He’s rich, but he isn’t happy.|||coord|aber;obwohl;trotzdem|aber|conn_coord|er ist|
+contrast|Das ist nicht mein Bruder, ___ mein Cousin.|That’s not my brother but my cousin.|||coord|sondern;aber;obwohl|sondern|conn_sondern|nicht|
+contrast|Es war kalt, ___ sind wir schwimmen gegangen.|It was cold; we went swimming anyway.|||adv|trotzdem;obwohl;aber|trotzdem|conn_adv|sind wir|
+contrast|Ich gehe zur Arbeit, ___ ich krank bin.|I’m going to work although I’m ill.|||sub|obwohl;trotzdem;aber|obwohl|conn_sub|bin|
+contrast|___ er viel arbeitet, verdient er wenig.|Although he works a lot, he earns little.|||sub|Obwohl;Trotzdem;Aber|Obwohl|conn_sub|arbeitet|
+time|___ ich nach Hause komme, koche ich.|When I get home, I cook.|||sub|Wenn;Als;Wann|Wenn|conn_wenn|komme|
+time|___ wir in Rom waren, hat es geregnet.|When we were in Rome, it rained.|||sub|Als;Wenn;Wann|Als|conn_als|waren|
+time|Weißt du, ___ der Film anfängt?|Do you know when the film starts?|||sub|wann;wenn;als|wann|conn_wann|anfängt|
+time|___ er gegessen hatte, ging er schlafen.|After he had eaten, he went to bed.|||sub|Nachdem;Als;Wann|Nachdem|conn_nachdem|hatte|
+time|Immer ___ ich ihn sehe, lacht er.|Whenever I see him, he laughs.|||sub|wenn;als;wann|wenn|conn_wenn|Immer|
+purpose|Ich spare Geld, ___ ein Auto zu kaufen.|I’m saving money to buy a car.|||inf|um;damit;deshalb|um|conn_um|zu kaufen|
+purpose|Ich erkläre es dir noch einmal, ___ du es verstehst.|I’ll explain it again so that you understand.|||sub|damit;um;deshalb|damit|conn_damit|verstehst|
+purpose|Er ging, ___ sich zu verabschieden.|He left without saying goodbye.|||inf|ohne;um;damit|ohne|conn_inf|zu verabschieden|
+purpose|Sie öffnet das Fenster, ___ frische Luft hereinkommt.|She opens the window so that fresh air comes in.|||sub|damit;um;deshalb|damit|conn_damit|hereinkommt|
+purpose|Wir fahren früh los, ___ den Zug nicht zu verpassen.|We’re leaving early so as not to miss the train.|||inf|um;damit;deshalb|um|conn_um|zu verpassen|

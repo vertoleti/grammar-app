@@ -155,7 +155,34 @@ other|Мы живём ___.|We live near the station.|вокзал|около;н�
 other|Кот спрятался ___.|The cat hid under the sofa.|диван|под;на;за|0|диван,дивана,дивану,диван,диваном,диване|A|pod|спрятался|Movement under something: под + accusative.
 other|Он скучает ___.|He misses his home.|дом|по;о;за|0|дом,дома,дому,дом,домом,доме|D|po|скучает|Скучать по + dative.
 other|Мы поговорили ___.|We talked about the weather.|погода|о;об;с|0|погода,погоды,погоде,погоду,погодой,погоде|P|o_about|поговорили|
-other|Чай ___ — мой любимый.|Tea with lemon is my favourite.|лимон|с;без;для|0|лимон,лимона,лимону,лимон,лимоном,лимоне|I|s_with|Чай|`;
+other|Чай ___ — мой любимый.|Tea with lemon is my favourite.|лимон|с;без;для|0|лимон,лимона,лимону,лимон,лимоном,лимоне|I|s_with|Чай|
+where|Мы были ___.|We were at the exhibition.|выставка|в;на;у|1|выставка,выставки,выставке,выставку,выставкой,выставке|P|na_place|были|Events take на: на выставке.
+where|Он учится ___.|He goes to school.|школа|в;на;к|0|школа,школы,школе,школу,школой,школе|P|v_place|учится|
+where|Я живу ___.|I live in the centre.|центр|в;на;из|0|центр,центра,центру,центр,центром,центре|P|v_place|живу|
+where|Мы отдыхали ___.|We had a holiday in the Caucasus.|Кавказ|в;на;к|1|Кавказ,Кавказа,Кавказу,Кавказ,Кавказом,Кавказе|P|na_place|отдыхали|Mountain regions often take на: на Кавказе, на Урале.
+whereto|Завтра я пойду ___.|Tomorrow I’ll go to the bank.|банк|в;на;к|0|банк,банка,банку,банк,банком,банке|A|v_dir|пойду|
+whereto|Он поехал ___.|He went to the station.|вокзал|в;на;к|1|вокзал,вокзала,вокзалу,вокзал,вокзалом,вокзале|A|na_dir|поехал|
+whereto|Мы идём ___.|We’re going to a concert.|концерт|в;на;к|1|концерт,концерта,концерту,концерт,концертом,концерте|A|na_dir|идём|
+whereto|Положи молоко ___.|Put the milk in the fridge.|холодильник|в;на;под|0|холодильник,холодильника,холодильнику,холодильник,холодильником,холодильнике|A|v_dir|Положи|
+from|Я поздно вернулся ___.|I came back from work late.|работа|из;с;от|1|работа,работы,работе,работу,работой,работе|G|s_from|вернулся|на работе → с работы.
+from|Он приехал ___.|He came from Germany.|Германия|из;с;от|0|Германия,Германии,Германии,Германию,Германией,Германии|G|iz_from|приехал|
+from|Достань книги ___.|Take the books out of the bag.|сумка|из;с;от|0|сумка,сумки,сумке,сумку,сумкой,сумке|G|iz_from|Достань|
+from|Я получил письмо ___.|I got a letter from my brother.|брат|из;с;от|2|брат,брата,брату,брата,братом,брате|G|ot_person|письмо|People: от.
+from|Мы только что вернулись ___.|We’ve just come back from the theatre.|театр|из;с;от|0|театр,театра,театру,театр,театром,театре|G|iz_from|вернулись|
+person|Завтра я иду ___.|Tomorrow I’m going to my friend’s.|друг|у;к;от|1|друг,друга,другу,друга,другом,друге|D|k_person|иду|
+person|Я узнал об этом ___.|I found out about it from a colleague.|коллега|у;к;от|2|коллега,коллеги,коллеге,коллегу,коллегой,коллеге|G|ot_person|узнал|
+person|Я знаю, что ___ есть собака.|I know that the neighbour has a dog.|сосед|у;к;от|0|сосед,соседа,соседу,соседа,соседом,соседе|G|u_have|есть|
+person|Мы были в гостях ___.|We were visiting our friends.|друзья|у;к;от|0|друзья,друзей,друзьям,друзей,друзьями,друзьях|G|u_person|в гостях|
+time|Я позвоню тебе ___.|I’ll call you in an hour.|час|через;за;в|0|час,часа,часу,час,часом,часе|A|cherez|позвоню|
+time|Он прочитал роман ___.|He read the novel in a week.|неделя|через;за;на|1|неделя,недели,неделе,неделю,неделей,неделе|A|za_time|прочитал|
+time|Мы уехали ___.|We went away for a month.|месяц|на;за;через|0|месяц,месяца,месяцу,месяц,месяцем,месяце|A|na_time|уехали|
+time|Магазин работает ___.|The shop is open until the evening.|вечер|до;после;через|0|вечер,вечера,вечеру,вечер,вечером,вечере|G|do_time|работает|
+time|Я родился ___.|I was born in May.|май|в;на;через|0|май,мая,маю,май,маем,мае|P|v_month|родился|
+other|Я купил подарок ___.|I bought a present for my sister.|сестра|для;без;о|0|сестра,сестры,сестре,сестру,сестрой,сестре|G|dlya|подарок|
+other|Он пьёт кофе ___.|He drinks coffee without sugar.|сахар|без;с;для|0|сахар,сахара,сахару,сахар,сахаром,сахаре|G|bez|пьёт кофе|
+other|Мы долго говорили ___.|We talked about politics for a long time.|политика|о;с;для|0|политика,политики,политике,политику,политикой,политике|P|o_about|говорили|
+other|Я пойду в кино ___.|I’ll go to the cinema with a friend.|подруга|с;без;для|0|подруга,подруги,подруге,подругу,подругой,подруге|I|s_with|пойду|
+other|Мы гуляли ___.|We walked around the town.|город|по;о;с|0|город,города,городу,город,городом,городе|D|po|гуляли|`;
 window.EXERCISE = {
   id: 'prep', step1: 'Which preposition?', step1Short: 'Preposition', scoreLabel: 'Prepositions right', gapPrefix: true,
   topics: TOPICS, levels: LEVELS, opts: OPTS, rules: RULES,

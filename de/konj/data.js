@@ -127,5 +127,18 @@ pas|Die Aufgabe muss bis Freitag erledigt ___.|The task must be done by Friday.|
 pas|Hier darf nicht geparkt ___.|Parking is not allowed here.|werden|pp;ppt;pmod;zust|pmod|werden;worden;wird;sein|werden|pass_modal|darf|
 pas|Der Vertrag ___ von beiden Seiten unterschrieben.|The contract was signed by both sides.|werden|pp;ppt;pperf;zust|ppt|wurde;wird;ist;war|wurde|pass|von beiden Seiten|The agent comes with von + dative.|B2
 pas|Das Restaurant ___ seit Montag geschlossen.|The restaurant has been closed since Monday.|sein|pp;ppt;pperf;zust|zust|ist;wird;wurde;worden|ist|pass_state|seit Montag|A state that lasts: Zustandspassiv.|B2
+k2|Wenn ich reich ___, würde ich um die Welt reisen.|If I were rich, I’d travel around the world.|sein|k2hs;k2w;k2m;ind|k2hs|wäre;war;bin;würde|wäre|k2_unreal|würde|
+k2|Ich ___ gern einen Kaffee.|I’d like a coffee.|haben|k2hs;k2w;k2m;ind|k2hs|hätte;habe;hatte;würde|hätte|k2_polite|gern|
+k2|Wenn es morgen regnet, ___ wir zu Hause.|If it rains tomorrow, we’ll stay at home.|bleiben|k2hs;k2w;k2m;ind|ind|bleiben;würden bleiben;blieben;wären|bleiben|k2_real|morgen|A real possibility: indicative.
+pas|Hier ___ ein neues Kino gebaut.|A new cinema is being built here.|werden|pp;ppt;pperf;zust|pp|wird;wurde;ist;worden|wird|pass|Hier|
+pas|Das Paket ___ gestern geschickt.|The parcel was sent yesterday.|werden|pp;ppt;pperf;zust|ppt|wurde;wird;ist;worden|wurde|pass|gestern|
+pas|Die Tür ___ schon geöffnet. Wir können rein.|The door is already open. We can go in.|sein|pp;ppt;pperf;zust|zust|ist;wird;wurde;worden|ist|pass_state|schon|The result, not the process: sein + participle.
+pas|Das Problem muss sofort gelöst ___.|The problem must be solved immediately.|werden|pp;ppt;pperf;pmod|pmod|werden;worden;wird;sein|werden|pass_modal|muss|
+pas|Die Fenster sind gestern geputzt ___.|The windows were cleaned yesterday.|werden|pp;ppt;pperf;zust|pperf|worden;geworden;wurden;gewesen|worden|pass_perf|geputzt||B2
+k2p|Wenn du früher gekommen ___, hättest du ihn gesehen.|If you’d come earlier, you’d have seen him.|sein|k2hs;k2w;k2m;ind|k2hs|wärst;hättest;warst;bist|wärst|k2_past|gekommen|kommen takes sein: wärst gekommen.
+k2p|Ich ___ dir gern geholfen, aber ich hatte keine Zeit.|I’d gladly have helped you, but I had no time.|haben|k2hs;k2w;k2m;ind|k2hs|hätte;wäre;hatte;würde|hätte|k2_past|geholfen|
+k2p|Fast ___ ich den Zug verpasst.|I nearly missed the train.|haben|k2hs;k2w;k2m;ind|k2hs|hätte;habe;hatte;wäre|hätte|k2_fast|Fast|
+k2p|Du ___ früher anrufen sollen.|You should have called earlier.|haben|k2hs;k2w;k2m;ind|k2hs|hättest;hast;hattest;würdest|hättest|k2_modal_past|sollen|
+k2p|Wenn wir den Bus genommen ___, wären wir pünktlich gewesen.|If we’d taken the bus, we would have been on time.|haben|k2hs;k2w;k2m;ind|k2hs|hätten;wären;hatten;würden|hätten|k2_past|genommen|
 `
 });

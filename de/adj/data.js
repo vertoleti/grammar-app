@@ -112,5 +112,19 @@ quant|Wir haben einige ___ Ideen.|We have some new ideas.|neu||strong|neue;neuen
 quant|Mit allen ___ Kollegen bin ich zufrieden.|I'm happy with all my new colleagues.|neu||weak|neue;neuen;neuer;neues;neuem|neuen|adj_quant|allen|After alle: weak endings, like after die.
 quant|Wir haben etwas ___ gehört.|We've heard something interesting.|interessant||strong|Interessantes;interessantes;Interessante;interessante;Interessanten|Interessantes|adj_nom|etwas|After etwas, nichts, viel: capital letter and -es.
 quant|Ich wünsche dir alles ___.|I wish you all the best.|gut||weak|Gute;Gutes;gute;Guten;guten|Gute|adj_nom|alles|After alles: weak ending -e and a capital letter.
+weak|Ich nehme den ___ Pullover.|I’ll take the red jumper.|rot||weak|rote;roten;roter;rotes;rotem|roten|adj_weak|den|After den: -en.
+weak|Das ___ Kind schläft.|The little child is asleep.|klein||weak|kleine;kleinen;kleiner;kleines;kleinem|kleine|adj_weak|Das|
+weak|Die ___ Leute sind sehr freundlich.|The young people are very friendly.|jung||weak|junge;jungen;junger;junges;jungem|jungen|adj_weak|Die|Plural after die: -en.
+weak|Wo ist die ___ Tasche?|Where is the black bag?|schwarz||weak|schwarze;schwarzen;schwarzer;schwarzes;schwarzem|schwarze|adj_weak|die|
+mixed|Er hat ein ___ Auto.|He has a fast car.|schnell||mixed|schnelle;schnellen;schneller;schnelles;schnellem|schnelles|adj_mixed|ein|
+mixed|Das ist mein ___ Freund.|This is my best friend.|best||mixed|beste;besten;bester;bestes;bestem|bester|adj_mixed|mein|
+mixed|Wir haben keine ___ Ideen.|We have no new ideas.|neu||mixed|neue;neuen;neuer;neues;neuem|neuen|adj_mixed|keine|Plural after kein: -en.
+strong|___ Wein ist mir zu süß.|Red wine is too sweet for me.|rot||strong|Rote;Roten;Roter;Rotes;Rotem|Roter|adj_strong|Wein|
+strong|Sie trinkt ___ Milch.|She drinks cold milk.|kalt||strong|kalte;kalten;kalter;kaltes;kaltem|kalte|adj_strong|trinkt|
+quant|Einige ___ Studenten fehlen heute.|Some new students are missing today.|neu||strong|neue;neuen;neuer;neues;neuem|neue|adj_quant|Einige|
+quant|Alle ___ Plätze sind besetzt.|All the free seats are taken.|frei||weak|freie;freien;freier;freies;freiem|freien|adj_quant|Alle|After alle: -en, as after die.
+quant|Ich habe mit vielen ___ Leuten gesprochen.|I talked to lots of interesting people.|interessant||strong|interessante;interessanten;interessanter;interessantes;interessantem|interessanten|adj_quant|vielen|
+quant|Wir haben ein paar ___ Fotos gemacht.|We took a few nice photos.|schön||strong|schöne;schönen;schöner;schönes;schönem|schöne|adj_quant|ein paar|
+quant|Beide ___ Kinder spielen Klavier.|Both younger children play the piano.|jung||weak|junge;jungen;junger;junges;jungem|jungen|adj_quant|Beide|After beide: -en.
 `
 });

@@ -30,7 +30,7 @@
 
   let cards = [], byId = {}, forms = null;
   let srs = LS.get(K('srs'), {});
-  let cfg = Object.assign({ levels: LV.slice(), theme: 'all', dir: 'both', perDay: 20, auto: false, type: false }, LS.get(K('settings'), {}));
+  let cfg = Object.assign({ levels: LV.slice(), theme: 'all', dir: 'both', perDay: 20, auto: false, type: false, follow: true }, LS.get(K('settings'), {}));
   const saveCfg = () => LS.set(K('settings'), cfg);
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
   const endOfDay = () => { const d = new Date(); d.setHours(23, 59, 59, 999); return d.getTime(); };
@@ -107,7 +107,33 @@
   // “My mistakes”: every card you have forgotten at least once (pressed Again after learning it), in either direction
   const missedKey = k => { const s = srs[k]; return !!s && (s.q === 'relearn' || (s.lap || 0) > 0); };
   const isMissed = c => ['r', 'p'].some(d => missedKey(c.id + '|' + d));
-  const inScope = (c, scope) => !scope ? ((cfg.levels.includes(c.level) && (cfg.theme === 'all' || c.theme === cfg.theme)) || pinned(c) || isMissed(c) || isMine(c)) : scope === 'mine' ? isMine(c) : scope === 'miss' ? isMissed(c) : c.level === scope;
+  // ---------- following your level ----------
+  // New cards come from your level: the level you chose on the home page, or else the lowest level whose words are
+  // less than 80% learned, kept at most one level above your measured grammar level. Lower levels with words left over
+  // come first; once 60% of your level is learned, about one new card in five comes from the next level.
+  // Cards you have already started are always reviewed, whatever their level.
+  const following = () => cfg.follow !== false;
+  const started = c => ['r', 'p'].some(d => srs[c.id + '|' + d]);
+  let MEAS = null;
+  function measure() {
+    const P = LGX.P || 'gr-', chosen = LS.get(P + 'level', 'all');
+    const share = l => { const ls = cards.filter(c => c.level === l && !isMine(c)); return ls.length ? ls.filter(c => ['young', 'mature'].includes(status(c))).length / ls.length : null; };
+    const shares = {}; LV.forEach(l => { shares[l] = share(l); });
+    const vocab = LV.find(l => shares[l] !== null && shares[l] < 0.8) || LV[LV.length - 1];
+    const hist = LS.get(P + 'levels', {}), days = Object.keys(hist).sort(), reached = days.length ? hist[days[days.length - 1]] : '';
+    const gram = reached ? LV[Math.min(LV.indexOf(reached) + 1, LV.length - 1)] : null;
+    let target, why;
+    if (chosen !== 'all' && LV.includes(chosen)) { target = chosen; why = `your level on the home page is ${chosen}`; }
+    else {
+      target = vocab; why = `${Math.round((shares[vocab] || 0) * 100)}% of ${vocab} words are learned`;
+      if (gram && LV.indexOf(target) > LV.indexOf(gram) + 1) { target = LV[LV.indexOf(gram) + 1]; why = `your grammar is at ${gram}`; }
+      else if (gram) why += `, grammar ${gram}`;
+    }
+    const ti = LV.indexOf(target), next = (shares[target] || 0) >= 0.6 && ti + 1 < LV.length ? LV[ti + 1] : null;
+    return { target, next, why, shares, levels: LV.slice(0, ti + 1).concat(next ? [next] : []) };
+  }
+  const lvOk = c => following() ? ((MEAS || (MEAS = measure())).levels.includes(c.level) || started(c)) : cfg.levels.includes(c.level);
+  const inScope = (c, scope) => !scope ? ((lvOk(c) && (cfg.theme === 'all' || c.theme === cfg.theme)) || pinned(c) || isMissed(c) || isMine(c)) : scope === 'mine' ? isMine(c) : scope === 'miss' ? isMissed(c) : c.level === scope;
   function queue(scope, now = Date.now()) {
     if (scope === 'miss') {
       // Practise forgotten cards now, whether or not they are due. Cards not yet due keep their schedule unless you press Again.
@@ -134,7 +160,16 @@
       else if (s.due <= end) review.push(k);
     }); });
     const by = (a, b) => srs[a].due - srs[b].due; learn.sort(by); review.sort(by); ahead.sort(by);
-    const seen = new Set(), freshOne = []; fresh.forEach(k => { const id = k.split('|')[0]; if (!seen.has(id)) { seen.add(id); freshOne.push(k); } });
+    const seen = new Set(); let freshOne = []; fresh.forEach(k => { const id = k.split('|')[0]; if (!seen.has(id)) { seen.add(id); freshOne.push(k); } });
+    if (following() && !scope) {
+      // leftovers from lower levels first, then your level, with every fifth card from the next level
+      const M = MEAS || (MEAS = measure()), lvOf = k => (byId[k.split('|')[0]] || {}).level;
+      const cur = freshOne.filter(k => lvOf(k) !== M.next).sort((a, b) => LV.indexOf(lvOf(a)) - LV.indexOf(lvOf(b))), up = freshOne.filter(k => lvOf(k) === M.next);
+      freshOne = []; while (cur.length || up.length) { for (let i = 0; i < 4 && cur.length; i++) freshOne.push(cur.shift()); if (up.length) freshOne.push(up.shift()); }
+      // reviews: the cards that are hard for you first, so a long queue starts with what matters most
+      const hardK = k => { const x = srs[k]; return x && ((x.lap || 0) > 0 || x.ease < 2.3) ? 1 : 0; };
+      review.sort((a, b) => hardK(b) - hardK(a) || srs[a].due - srs[b].due);
+    }
     // new cards: recognition of new words, mixed with production cards of words you already recognise
     const nr = freshOne.slice(0, newLeft), np = freshP.slice(0, prodLeft), newCards = [];
     // about one recall card after every two new words: the queue is rebuilt after each answer, so decide from today's counts
@@ -202,7 +237,7 @@ ${cfg.dir === 'both' && q.locked ? `<p class="fc-note">${q.locked} EN → ${TL} 
 <h2 class="fc-sh">Decks <small>new · learning · review</small></h2>
 ${cards.some(isMissed) ? `<ul class="fc-decks fc-miss">${deckRow('miss', 'My mistakes', 'cards you forgot at least once')}</ul>` : ''}
 <ul class="fc-decks">${LEVELS.map(l => deckRow(l.code, `${l.code} · ${l.en}`, '')).join('')}${mine ? deckRow('mine', 'My cards', 'added by you') : ''}</ul>
-<p class="fc-note">“Study now” mixes every deck in your settings (levels: ${cfg.levels.length === LV.length ? 'all' : cfg.levels.join(', ')}${cfg.theme !== 'all' ? ', theme: ' + esc(String(THEMES[cfg.theme] || cfg.theme).split(' · ').pop()) : ''}). Tap a deck to study only that one.</p>`,
+${following() ? (() => { const M = MEAS = measure(); return `<p class="fc-note"><b>Following your level: ${M.target}</b> (${esc(M.why)}). New cards come from ${M.target}${M.levels.length > (M.next ? 2 : 1) ? ' and words left over at lower levels' : ''}${M.next ? `, with some ${M.next} words mixed in` : ''}. Cards you have started are reviewed whatever their level; hard ones come first. <a href="#settings">Change</a></p>`; })() : ''}<p class="fc-note">“Study now” mixes every deck in your settings (levels: ${following() ? 'following your level' : cfg.levels.length === LV.length ? 'all' : cfg.levels.join(', ')}${cfg.theme !== 'all' ? ', theme: ' + esc(String(THEMES[cfg.theme] || cfg.theme).split(' · ').pop()) : ''}). Tap a deck to study only that one.</p>`,
       { right: `<a class="fc-icon" href="#settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M4.2 7.5l2 1.2M17.8 15.3l2 1.2M4.2 16.5l2-1.2M17.8 8.7l2-1.2"/></svg></a>` });
   }
 
@@ -381,7 +416,7 @@ ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe 
     frame('settings', 'Settings', `<section class="fc-panel"><h3>Daily study</h3>
 <label class="fc-lab">Card direction</label>${seg('sdir', [['both', 'Both ways'], ['r', `${TL} → EN`], ['p', `EN → ${TL}`]], cfg.dir)}
 <label class="fc-lab">New cards per day</label>${seg('snew', [[5, '5'], [10, '10'], [20, '20'], [30, '30'], [50, '50']], cfg.perDay)}
-<label class="fc-lab">Levels in “Study now”</label><div class="fc-seg multi" id="slv">${LV.map(l => `<button data-v="${l}" aria-pressed="${cfg.levels.includes(l)}">${l}</button>`).join('')}</div>
+<label class="fc-lab">Levels in “Study now”</label>${seg('sfol', [['1', 'Follow my level'], ['0', 'Choose levels']], following() ? '1' : '0')}${following() ? `<p class="fc-note">Now: ${(MEAS = measure()).target}${MEAS.next ? ` with some ${MEAS.next}` : ''} (${esc(MEAS.why)}).</p>` : ''}<div class="fc-seg multi" id="slv" ${following() ? 'hidden' : ''}>${LV.map(l => `<button data-v="${l}" aria-pressed="${cfg.levels.includes(l)}">${l}</button>`).join('')}</div>
 <label class="fc-lab">Theme</label><select id="sth" class="fc-select"><option value="all">All themes</option>${Object.keys(THEMES).filter(t => themeCounts[t]).map(t => `<option value="${t}" ${cfg.theme === t ? 'selected' : ''}>${esc(String(THEMES[t]).split(' · ').pop())} (${themeCounts[t]})</option>`).join('')}</select>
 <label class="fc-check"><input type="checkbox" id="stype" ${cfg.type ? 'checked' : ''}> Type the answer on EN → ${TL} cards</label>
 <label class="fc-check"><input type="checkbox" id="sauto" ${cfg.auto ? 'checked' : ''}> Read ${LNAME} words aloud automatically</label>
@@ -396,6 +431,7 @@ ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe 
     const segBind = (id, fn) => $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; fn(b.dataset.v, b); saveCfg(); });
     segBind('sdir', v => { cfg.dir = v; $('sdir').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === v)); });
     segBind('snew', v => { cfg.perDay = +v; $('snew').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === v)); });
+    segBind('sfol', v => { cfg.follow = v === '1'; MEAS = null; saveCfg(); route(); });
     segBind('slv', (v, b) => { const on = cfg.levels.includes(v); if (on && cfg.levels.length === 1) return; cfg.levels = on ? cfg.levels.filter(x => x !== v) : LV.filter(x => x === v || cfg.levels.includes(x)); b.setAttribute('aria-pressed', !on); });
     $('sth').addEventListener('change', () => { cfg.theme = $('sth').value; saveCfg(); });
     $('sauto').addEventListener('change', () => { cfg.auto = $('sauto').checked; saveCfg(); });
@@ -443,6 +479,7 @@ ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe 
   let formsP = null;
   const loadForms = () => formsP || (formsP = fetch(VC.forms).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(j => (forms = j)));
   function route() {
+    MEAS = null;
     srs = LS.get(K('srs'), {});
     const h = location.hash.slice(1);
     if (h.startsWith('study')) { S = { scope: h.split('=')[1] || '', undo: [], done: 0, missDone: new Set() }; pickNext(); viewStudy(); if (!forms) loadForms(); }

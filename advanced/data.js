@@ -135,7 +135,21 @@ cond|Я позвонил, чтобы ___ о встрече.|I called to remind y
 cond|Мама попросила, чтобы мы ___ раньше.|Mum asked us to come back earlier.|вернуться|chtoby_past;chtoby_inf|0|вернулись;вернуться;вернёмся;вернулись бы|0|chtoby_diff|попросила, чтобы|Different subject: чтобы + past tense.|
 cond|На твоём месте я бы ___ врачу.|In your place I'd go to the doctor.|обратиться|cond;real|0|обратился;обращусь;обратился бы;обращался|0|cond_unreal|На твоём месте|
 cond|Хорошо бы ___ отпуск!|It would be nice to have a holiday!|взять|cond;real|0|взять;возьму;взял;брал бы|0|cond_unreal|Хорошо бы|Хорошо бы / было бы хорошо + infinitive: a wish.|
-cond|Я говорю медленно, чтобы все ___.|I speak slowly so that everyone understands.|понять|chtoby_past;chtoby_inf|0|поняли;понять;поймут;поняли бы|0|chtoby_diff|чтобы все|`;
+cond|Я говорю медленно, чтобы все ___.|I speak slowly so that everyone understands.|понять|chtoby_past;chtoby_inf|0|поняли;понять;поймут;поняли бы|0|chtoby_diff|чтобы все|
+part|Мы обсудили ___ вчера вопрос.|We discussed the question raised yesterday.|поднять|ppast;apast;apres|0|поднятый;поднявший;поднимающий;поднятого|0|part_ppast|вчера|Agrees with вопрос: masculine accusative, which looks like the nominative.|
+part|Это правило, ___ на первом курсе.|This is a rule studied in the first year.|изучать|ppres;apres;ppast|0|изучаемое;изучающее;изученное;изучаемый|0|part_ppres||Agrees with правило: neuter nominative.|
+adv|___ на вопрос, он вышел из комнаты.|Having answered the question, he left the room.|ответить|advp;advi|0|Ответив;Отвечая;Ответивший;Отвечающий|0|adv_pf||
+adv|Она читала, ___ на диване.|She was reading, lying on the sofa.|лежать|advi;advp|0|лёжа;полежав;лежащая;лежавшая|0|adv_impf||лежать gives the irregular лёжа.|
+adv|___ по-русски каждый день, вы быстрее выучите язык.|By speaking Russian every day, you’ll learn the language faster.|говорить|advi;advp|0|Говоря;Сказав;Говорящий;Говоривший|0|adv_impf|каждый день|
+adv|___ домой, позвони мне.|When you get home, call me.|вернуться|advp;advi|0|Вернувшись;Возвращаясь;Вернувшийся;Вернув|0|adv_pf||Verbs in -ся keep -сь: вернувшись.|
+sya|Я ___ работу в девять.|I start work at nine.|начинать / начинаться|начинать:trans;начинаться:refl|0|начинаю;начинаешь;начинает;начинаем;начинаете;начинают|0|sya_trans|работу||n
+sya|Мы ___ у метро в шесть.|We’re meeting at the metro at six.|встречать / встречаться|встречать:trans;встречаться:refl|1|встречаюсь;встречаешься;встречается;встречаемся;встречаетесь;встречаются|3|sya_recip|у метро|Meeting each other: -ся.|n
+sya|Вчера я ___ брата на вокзале.|Yesterday I met my brother at the station.|встречать / встречаться|встречать:trans;встречаться:refl|0|встречал;встречала;встречало;встречали|0|sya_trans|брата||p
+cond|Если бы я знал, я ___ тебе.|If I’d known, I would have called you.|позвонить|cond;real|0|позвонил бы;позвоню;позвонил;звонил бы|0|cond_unreal|Если бы||
+cond|Если ты ___ домой рано, мы пойдём в кино.|If you come home early, we’ll go to the cinema.|прийти|real;cond|0|придёшь;пришёл бы;приходишь;пришёл|0|cond_real|мы пойдём|
+cond|Я хочу, чтобы ты ___ врачом.|I want you to become a doctor.|стать|chtoby_past;chtoby_inf|0|стал;стать;станешь;станет|0|chtoby_diff|чтобы||
+cond|Я пришёл, чтобы ___ с тобой.|I’ve come to talk to you.|поговорить|chtoby_inf;chtoby_past|0|поговорить;поговорил;поговорю;поговорил бы|0|chtoby_same|чтобы|Same subject (я): чтобы + infinitive.|
+cond|Было бы хорошо, если бы ты ___ нам.|It would be good if you helped us.|помочь|cond;real|0|помог;поможешь;помогаешь;поможет|0|cond_unreal|если бы|After если бы the verb is in the past form; бы is already there.|`;
 const LAB = { n: ['я', 'ты', 'он / она', 'мы', 'вы', 'они'], p: ['он', 'она', 'оно', 'они'] };
 window.EXERCISE = {
   id: 'advanced', step1: 'Which form or construction?', step1Short: 'Choice', scoreLabel: 'Choices right',

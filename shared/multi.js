@@ -29,8 +29,22 @@
     return out;
   }
   window.GRMistakes = { count: () => openMistakes().length };
-  const MISTAKES = location.hash === '#mistakes';
+  const MISTAKES = location.hash === '#mistakes', CHECKUP = location.hash === '#checkup';
+  // Check-up: two questions from every topic around your level that has little or no evidence yet, then one from each weak topic
+  function checkupPick(level) {
+    const est = COACH.estimate(CAT), base = level && level !== 'all' ? level : (est.working || est.reached || 'A1');
+    const top = Math.min(ORDER.indexOf(base) + 1, ORDER.length - 1);
+    const groups = {};
+    items.forEach((q, k) => { if (ORDER.indexOf(q.lv) <= top && !q.two) (groups[q.ex + ':' + q.ot] = groups[q.ex + ':' + q.ot] || []).push(k); });
+    const info = Object.keys(groups).map(key => { const [id, t] = [key.slice(0, key.indexOf(':')), key.slice(key.indexOf(':') + 1)]; const r = (COACH.stats(id)[t] || {}); const ev = r.placed ? 0 : (r.r || '').length; const st = COACH.state(id, t); return { key, ev, pct: st.pct === null ? 0 : st.pct, st: st.st }; });
+    const out = [];
+    info.filter(x => x.ev < 4).sort((a, b) => a.ev - b.ev).forEach(x => out.push(...shuf(groups[x.key]).slice(0, 2)));
+    info.filter(x => x.ev >= 4 && x.st === 'weak').sort((a, b) => a.pct - b.pct).forEach(x => out.push(shuf(groups[x.key])[0]));
+    if (out.length < 12) info.filter(x => x.ev >= 4 && x.st !== 'weak').sort((a, b) => a.pct - b.pct).forEach(x => { if (out.length < 12) out.push(shuf(groups[x.key])[0]); });
+    return { picks: shuf(out.slice(0, 24)) };
+  }
   function mixPick(want, seen, level) {
+    if (CHECKUP) return checkupPick(level);
     if (MISTAKES) {
       const ids = ALL.map(E => E.id), due = new Set(ids.flatMap(id => COACH.dueReviews(id))), all = openMistakes();
       return { picks: shuf(all).sort((a, b) => (due.has(items[b].ru) ? 1 : 0) - (due.has(items[a].ru) ? 1 : 0)).slice(0, Math.max(want, 20)) };
@@ -59,7 +73,7 @@
 
   window.buildMix = function () {
     window.EXERCISE = {
-      id: PFX + 'mix', multi: true, step1: 'Which rule?', step1Short: 'Rule', scoreLabel: 'Rules right', smartName: MISTAKES ? 'My mistakes from every line' : LG.mix, lockTopic: MISTAKES,
+      id: PFX + 'mix', multi: true, step1: 'Which rule?', step1Short: 'Rule', scoreLabel: 'Rules right', smartName: MISTAKES ? 'My mistakes from every line' : CHECKUP ? 'Check-up: topics the app knows least about' : LG.mix, lockTopic: MISTAKES || CHECKUP,
       topics, levels: {}, opts, rules, items, label, pick: mixPick,
       after() { const n = flashcardsDue(); return n ? `<p class="coachline">You also have ${n} flashcard${n > 1 ? 's' : ''} due today. <a href="../vocabulary/">Review them →</a></p>` : ''; }
     };

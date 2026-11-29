@@ -112,5 +112,15 @@ gen|Die Zimmer ___ sind sehr modern.|The rooms of the hotel are very modern.|das
 gen|Die Eltern ___ wohnen in Wien.|My friends' parents live in Vienna.|meine Freunde||gen|meine Freunde;meine Freunde;meinen Freunden;meiner Freunde||gen_poss|Die Eltern|Plural genitive: meiner, no ending on the noun.|B2
 dat|Das Kleid steht ___ sehr gut.|The dress really suits your sister.|deine Schwester||dat|deine Schwester;deine Schwester;deiner Schwester;deiner Schwester||dat_verb|steht|Stehen (to suit) takes the dative.|B1
 dat|Er hat ___ die Wahrheit verschwiegen.|He hid the truth from his parents.|seine Eltern||dat|seine Eltern;seine Eltern;seinen Eltern;seiner Eltern||dat_io|verschwiegen||B2
+akk|___ kommt aus Polen.|My colleague comes from Poland.|mein Kollege||nom|Mein Kollege;Meinen Kollegen;Meinem Kollegen;Meines Kollegen||nom_subj|kommt|
+akk|Im Park gibt es ___.|There’s a big pond in the park.|ein großer Teich||akk|ein großer Teich;einen großen Teich;einem großen Teich;eines großen Teiches||akk_es_gibt|gibt es|
+akk|Er wird bestimmt ___.|He’ll certainly make a good doctor.|ein guter Arzt||nom|ein guter Arzt;einen guten Arzt;einem guten Arzt;eines guten Arztes||nom_pred|wird|werden links two nominatives.
+dat|Der Pullover gehört ___.|The jumper belongs to my father.|mein Vater||dat|mein Vater;meinen Vater;meinem Vater;meines Vaters||dat_verb|gehört|
+dat|Ich gebe ___ das Geld zurück.|I’m giving the money back to the customer.|der Kunde||dat|der Kunde;den Kunden;dem Kunden;des Kunden||dat_io|gebe|Kunde is an n-noun: dem Kunden.
+dat|Sie erklärt ___ die Aufgabe.|She explains the task to the children.|die Kinder||dat|die Kinder;die Kinder;den Kindern;der Kinder||dat_io|erklärt|Dative plural adds -n: den Kindern.
+pron|Gefällt ___ die Stadt?|Do you like the city?|du|nom;akk;dat|dat|du;dich;dir||pron_dat|Gefällt|
+pron|Wir gehen mit ___ ins Kino.|We’re going to the cinema with her.|sie (she)|nom;akk;dat|dat|sie;sie;ihr|2|pron_dat|mit|
+gen|Während ___ war es sehr laut.|During the concert it was very loud.|das Konzert||gen|das Konzert;das Konzert;dem Konzert;des Konzerts||gen_prep|Während|
+gen|Statt ___ trinke ich lieber Tee.|Instead of coffee I’d rather drink tea.|der Kaffee||gen|der Kaffee;den Kaffee;dem Kaffee;des Kaffees||gen_prep|Statt|
 `
 });

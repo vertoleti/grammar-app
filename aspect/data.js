@@ -99,7 +99,25 @@ irr|Кто ___ этот торт?|Who baked this cake?|печь/испечь|p|p
 irr|Можно я ___ твою ручку?|Can I take your pen?|брать/взять|p|f|возьму,возьмёшь,возьмёт,возьмём,возьмёте,возьмут|0|fut_result||брать / взять come from different roots; взять: возьму, возьмёшь.
 irr|Она всегда ___ правду.|She always tells the truth.|говорить/сказать|i|n|говорю,говоришь,говорит,говорим,говорите,говорят|2|repeat|всегда|
 irr|Дети пьют много сока, а взрослые ___ кофе.|The children drink a lot of juice, and the adults drink coffee.|пить/выпить|i|n|пью,пьёшь,пьёт,пьём,пьёте,пьют|5|present||
-irr|Мы ___ тебе, когда всё узнаем.|We’ll write to you when we find everything out.|писать/написать|p|f|напишу,напишешь,напишет,напишем,напишете,напишут|3|fut_result|когда всё узнаем|`;
+irr|Мы ___ тебе, когда всё узнаем.|We’ll write to you when we find everything out.|писать/написать|p|f|напишу,напишешь,напишет,напишем,напишете,напишут|3|fut_result|когда всё узнаем|
+past|Вчера я весь вечер ___ телевизор.|Yesterday I watched TV all evening.|смотреть/посмотреть|i|p|смотрел,смотрела,смотрело,смотрели|0|process|весь вечер|
+past|Ты ___ домашнее задание? Можно идти гулять?|Have you done your homework? Can we go out?|делать/сделать|p|p|сделал,сделала,сделало,сделали|0|result|Можно идти гулять|
+past|Анна ___ чемодан, вызвала такси и уехала.|Anna packed her case, called a taxi and left.|собирать/собрать|p|p|собрал,собрала,собрало,собрали|1|sequence|вызвала такси|
+past|Пока я ___ посуду, дети смотрели мультфильмы.|While I was washing the dishes, the children watched cartoons.|мыть/помыть|i|p|мыл,мыла,мыло,мыли|0|simult|Пока|
+past|Раньше он часто ___ мне письма.|He used to write me letters often.|писать/написать|i|p|писал,писала,писало,писали|0|repeat|часто|
+fut|Завтра я весь день ___ к экзамену.|Tomorrow I’ll spend all day preparing for the exam.|готовиться/подготовиться|i|f|буду готовиться,будешь готовиться,будет готовиться,будем готовиться,будете готовиться,будут готовиться|0|fut_process|весь день|
+fut|Когда ты ___ работу, позвони мне.|When you finish the work, call me.|заканчивать/закончить|p|f|закончу,закончишь,закончит,закончим,закончите,закончат|1|fut_result|позвони мне|
+fut|Я ___ тебе ответ завтра утром.|I’ll send you the answer tomorrow morning.|отправлять/отправить|p|f|отправлю,отправишь,отправит,отправим,отправите,отправят|0|fut_result|завтра утром|
+imp|Саша, ___ мне, пожалуйста, соль.|Sasha, pass me the salt, please.|передавать/передать|p|imp|передай,передайте|0|imp_request|пожалуйста|
+imp|Не ___ так быстро, я не понимаю.|Don’t speak so fast, I don’t understand.|говорить/сказать|i|imp|говори,говорите|0|imp_neg|Не|
+imp|___, пожалуйста! Садитесь!|Come in, please! Sit down!|входить/войти|i|imp|входи,входите|1|imp_invite|Садитесь|Inviting someone in: imperfective (входите, проходите).
+imp|Ребята, ___ домашнее задание к среде.|Guys, do the homework for Wednesday.|делать/сделать|p|imp|сделай,сделайте|1|imp_request|к среде|
+imp|Не ___ ключи!|Don’t forget the keys!|забывать/забыть|i|imp|забывай,забывайте|0|imp_neg|Не|
+irr|Ты ___ мне помочь?|Can you help me?|мочь/смочь|i|n|могу,можешь,может,можем,можете,могут|1|present||мочь: могу, можешь, может … могут.
+irr|Куда вы ___?|Where are you going?|идти/пойти|i|n|иду,идёшь,идёт,идём,идёте,идут|4|present||идти: иду, идёшь … идут.
+irr|Я всегда ___ ему деньги в долг.|I always lend him money.|давать/дать|i|n|даю,даёшь,даёт,даём,даёте,дают|0|repeat|всегда|давать: даю, даёшь, даёт (stem да-).
+irr|Дети ___ молоко каждый день.|The children drink milk every day.|пить/выпить|i|n|пью,пьёшь,пьёт,пьём,пьёте,пьют|5|repeat|каждый день|пить: пью, пьёшь … пьют.
+irr|Я сейчас ___ письмо.|I’m writing a letter now.|писать/написать|i|n|пишу,пишешь,пишет,пишем,пишете,пишут|0|present|сейчас|писать: пишу, пишешь … пишут (с → ш).`;
 const LAB = { n: ['я', 'ты', 'он / она', 'мы', 'вы', 'они'], f: ['я', 'ты', 'он / она', 'мы', 'вы', 'они'], p: ['он', 'она', 'оно', 'они'], imp: ['ты', 'вы'] };
 const PERS = { n: ['я-form', 'ты-form', 'он/она-form', 'мы-form', 'вы-form', 'они-form'], f: ['я-form', 'ты-form', 'он/она-form', 'мы-form', 'вы-form', 'они-form'], p: ['masculine', 'feminine', 'neuter', 'plural'], imp: ['ты-form', 'вы-form'] };
 window.EXERCISE = {

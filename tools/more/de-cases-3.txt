@@ -1,0 +1,20 @@
+akk|Kennst du ___?|Do you know the new teacher?|der neue Lehrer||akk|der neue Lehrer;den neuen Lehrer;dem neuen Lehrer;des neuen Lehrers||akk_obj|Kennst|
+akk|___ kommt aus Polen.|My colleague comes from Poland.|mein Kollege||nom|Mein Kollege;Meinen Kollegen;Meinem Kollegen;Meines Kollegen||nom_subj|kommt|
+akk|Im Park gibt es ___.|There’s a big pond in the park.|ein großer Teich||akk|ein großer Teich;einen großen Teich;einem großen Teich;eines großen Teiches||akk_es_gibt|gibt es|
+akk|Er wird bestimmt ___.|He’ll certainly make a good doctor.|ein guter Arzt||nom|ein guter Arzt;einen guten Arzt;einem guten Arzt;eines guten Arztes||nom_pred|wird|werden links two nominatives.
+akk|Wir besuchen morgen ___.|We’re visiting our grandad tomorrow.|unser Opa||akk|unser Opa;unseren Opa;unserem Opa;unseres Opas||akk_obj|besuchen|
+dat|Der Pullover gehört ___.|The jumper belongs to my father.|mein Vater||dat|mein Vater;meinen Vater;meinem Vater;meines Vaters||dat_verb|gehört|
+dat|Ich gebe ___ das Geld zurück.|I’m giving the money back to the customer.|der Kunde||dat|der Kunde;den Kunden;dem Kunden;des Kunden||dat_io|gebe|Kunde is an n-noun: dem Kunden.
+dat|Wie geht es ___?|How is your father?|Ihr Vater||dat|Ihr Vater;Ihren Vater;Ihrem Vater;Ihres Vaters||dat_es|Wie geht es|
+dat|Wir danken ___ für die Hilfe.|We thank the doctor for the help.|der Arzt||dat|der Arzt;den Arzt;dem Arzt;des Arztes||dat_verb|danken|
+dat|Sie erklärt ___ die Aufgabe.|She explains the task to the children.|die Kinder||dat|die Kinder;die Kinder;den Kindern;der Kinder||dat_io|erklärt|Dative plural adds -n: den Kindern.
+pron|Ich rufe ___ morgen an.|I’ll call you tomorrow.|du|nom;akk;dat|akk|du;dich;dir||pron_akk|rufe|anrufen takes the accusative.
+pron|Gefällt ___ die Stadt?|Do you like the city?|du|nom;akk;dat|dat|du;dich;dir||pron_dat|Gefällt|
+pron|Ich warte auf ___.|I’m waiting for him.|er|nom;akk;dat|akk|er;ihn;ihm||pron_akk|auf|warten auf + accusative.
+pron|Ich schenke ___ ein Buch.|I’m giving him a book.|er|nom;akk;dat|dat|er;ihn;ihm||pron_dat|schenke|
+pron|Wir gehen mit ___ ins Kino.|We’re going to the cinema with her.|sie (she)|nom;akk;dat|dat|sie;sie;ihr|2|pron_dat|mit|
+gen|Das ist das Haus ___.|That’s my grandparents’ house.|meine Großeltern||gen|meine Großeltern;meine Großeltern;meinen Großeltern;meiner Großeltern||gen_poss|das Haus|
+gen|Während ___ war es sehr laut.|During the concert it was very loud.|das Konzert||gen|das Konzert;das Konzert;dem Konzert;des Konzerts||gen_prep|Während|
+gen|Statt ___ trinke ich lieber Tee.|Instead of coffee I’d rather drink tea.|der Kaffee||gen|der Kaffee;den Kaffee;dem Kaffee;des Kaffees||gen_prep|Statt|
+gen|Die Farbe ___ gefällt mir.|I like the colour of the car.|das Auto||gen|das Auto;das Auto;dem Auto;des Autos||gen_poss|Die Farbe|
+gen|Das Ende ___ war traurig.|The end of the film was sad.|der Film||gen|der Film;den Film;dem Film;des Films||gen_poss|Das Ende|

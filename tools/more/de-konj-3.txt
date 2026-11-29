@@ -1,0 +1,15 @@
+k2|Wenn ich reich ___, würde ich um die Welt reisen.|If I were rich, I’d travel around the world.|sein|k2hs;k2w;k2m;ind|k2hs|wäre;war;bin;würde|wäre|k2_unreal|würde|
+k2|___ Sie mir bitte helfen?|Could you help me, please?|können|k2hs;k2w;k2m;ind|k2m|Könnten;Können;Konnten;Würden|Könnten|k2_polite|bitte|
+k2|An deiner Stelle ___ ich zum Arzt gehen.|If I were you, I’d go to the doctor.|werden|k2hs;k2w;k2m;ind|k2w|würde;werde;wurde;wäre|würde|k2_advice|An deiner Stelle|
+k2|Ich ___ gern einen Kaffee.|I’d like a coffee.|haben|k2hs;k2w;k2m;ind|k2hs|hätte;habe;hatte;würde|hätte|k2_polite|gern|
+k2|Wenn es morgen regnet, ___ wir zu Hause.|If it rains tomorrow, we’ll stay at home.|bleiben|k2hs;k2w;k2m;ind|ind|bleiben;würden bleiben;blieben;wären|bleiben|k2_real|morgen|A real possibility: indicative.
+pas|Hier ___ ein neues Kino gebaut.|A new cinema is being built here.|werden|pp;ppt;pperf;zust|pp|wird;wurde;ist;worden|wird|pass|Hier|
+pas|Das Paket ___ gestern geschickt.|The parcel was sent yesterday.|werden|pp;ppt;pperf;zust|ppt|wurde;wird;ist;worden|wurde|pass|gestern|
+pas|Die Tür ___ schon geöffnet. Wir können rein.|The door is already open. We can go in.|sein|pp;ppt;pperf;zust|zust|ist;wird;wurde;worden|ist|pass_state|schon|The result, not the process: sein + participle.
+pas|Das Problem muss sofort gelöst ___.|The problem must be solved immediately.|werden|pp;ppt;pperf;pmod|pmod|werden;worden;wird;sein|werden|pass_modal|muss|
+pas|Die Fenster sind gestern geputzt ___.|The windows were cleaned yesterday.|werden|pp;ppt;pperf;zust|pperf|worden;geworden;wurden;gewesen|worden|pass_perf|geputzt||B2
+k2p|Wenn du früher gekommen ___, hättest du ihn gesehen.|If you’d come earlier, you’d have seen him.|sein|k2hs;k2w;k2m;ind|k2hs|wärst;hättest;warst;bist|wärst|k2_past|gekommen|kommen takes sein: wärst gekommen.
+k2p|Ich ___ dir gern geholfen, aber ich hatte keine Zeit.|I’d gladly have helped you, but I had no time.|haben|k2hs;k2w;k2m;ind|k2hs|hätte;wäre;hatte;würde|hätte|k2_past|geholfen|
+k2p|Fast ___ ich den Zug verpasst.|I nearly missed the train.|haben|k2hs;k2w;k2m;ind|k2hs|hätte;habe;hatte;wäre|hätte|k2_fast|Fast|
+k2p|Du ___ früher anrufen sollen.|You should have called earlier.|haben|k2hs;k2w;k2m;ind|k2hs|hättest;hast;hattest;würdest|hättest|k2_modal_past|sollen|
+k2p|Wenn wir den Bus genommen ___, wären wir pünktlich gewesen.|If we’d taken the bus, we would have been on time.|haben|k2hs;k2w;k2m;ind|k2hs|hätten;wären;hatten;würden|hätten|k2_past|genommen|

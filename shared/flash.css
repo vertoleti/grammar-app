@@ -167,3 +167,4 @@ code{font-size:13px;background:var(--sunk);padding:1px 5px;border-radius:5px}
 .fc-type input{flex:1;font:18px Inter,sans-serif;min-height:46px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-align:center}
 .fc-typed{margin:12px 0 0;font-size:15px}.fc-typed.ok{color:var(--ok);font-weight:600}.fc-typed.no{color:var(--bad)}
 .fc-rate.sug{box-shadow:0 0 0 2px var(--ink)}
+.fc-seg[hidden]{display:none!important}

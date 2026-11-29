@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pronouns and clauses</title>
+<meta name="description" content="Russian свой or его, себя, который, -то / -нибудь / кое-, никто or некого, and ли, если, что, чтобы.">
+<meta name="theme-color" content="#f6f6f4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kasus">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<script src="../shared/progress.js"></script>
+<script src="../shared/lang.js"></script>
+<script src="../shared/config.js"></script>
+<script src="../shared/account.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/engine.css">
+<link rel="stylesheet" href="../shared/ui.css">
+<style>:root{--red:#00838f}</style>
+<link rel="stylesheet" href="../shared/theme.css">
+</head>
+<body>
+<header class="top band">
+  <div class="wrap">
+    <div class="head">
+      <div class="brand"><a class="m" href="../" aria-label="All exercises" title="All exercises">17</a><div><p class="home"><a href="../">← All exercises</a> · <a href="../grammar/">Grammar guide</a></p><h1>Pronouns and clauses</h1><p class="sub">свой, себя, который, -то, ни-, ли<span id="count" hidden></span></p></div></div>
+      <div class="score" id="score"></div>
+    </div>
+    <div class="track" id="track" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap layout">
+    <div class="maincol">
+      <section class="card" id="card" aria-live="polite"></section>
+      <p class="keys">Keyboard: <kbd>1</kbd>–<kbd>6</kbd> to choose, <kbd>Enter</kbd> for the next station. Tap any Russian word to look it up.</p>
+    </div>
+    <aside class="ctrls" data-sheet>
+      <section class="grp" data-all="All levels" data-fmt="Level {v}"><h3>Level</h3><div class="seg segctl" id="lvls" role="group" aria-label="Level"></div></section>
+      <section class="grp" data-all="All topics"><h3>Topic</h3><div class="seg list" id="topics" role="group" aria-label="Topic"></div></section>
+      <section class="grp" data-fmt="{v} the form"><h3>Answer by</h3><div class="seg segctl" id="modes" role="group" aria-label="Answer mode"><button id="m-pick" data-m="pick">Choose</button><button id="m-type" data-m="type">Type</button><button id="m-listen" data-m="listen">Listen</button></div></section>
+      <section class="grp" data-fmt="Translation {v}"><h3>Translation</h3><div class="seg segctl" id="ens" role="group" aria-label="Translation"><button id="e-after" data-e="after">after answering</button><button id="e-always" data-e="always">always</button></div></section>
+      <section class="grp" data-fmt="{v}"><h3>Steps</h3><div class="seg segctl" id="steps" role="group" aria-label="Steps"><button id="s-one" data-s="one">One step</button><button id="s-two" data-s="two">Two steps</button></div></section>
+      <section class="grp" data-fmt="{v} per round" data-all="Every question"><h3>Questions per round</h3><div class="seg segctl" id="sizes" role="group" aria-label="Questions per round"></div></section>
+      <p class="note">Progress is saved in this browser. <a href="../profile/">Sign in to keep it on every device</a></p>
+    </aside>
+  </div>
+</main>
+
+<section class="band ref">
+  <div class="wrap">
+    <details class="refbox"><summary>Quick reference <a href="../grammar/">Full grammar guide →</a></summary><div class="refin">
+<div class="cols"><div><h3>свой or его?</h3><div class="tbl"><table><thead><tr><th>Owner</th><th>Use</th><th>Example</th></tr></thead><tbody><tr><td>the subject of the same clause</td><td>свой (agrees like an adjective)</td><td>Антон любит свою работу.</td></tr><tr><td>someone else</td><td>его, её, их (never change)</td><td>Я знаю Олега и его жену.</td></tr><tr><td>inside the subject</td><td>его, её, их</td><td>Его брат живёт в Казани.</td></tr></tbody></table></div><h3>себя and который</h3><div class="tbl"><table><thead><tr><th>Case</th><th>себя</th><th>который (m / f / pl)</th></tr></thead><tbody><tr><td>Genitive</td><td>себя</td><td>которого / которой / которых</td></tr><tr><td>Dative</td><td>себе</td><td>которому / которой / которым</td></tr><tr><td>Accusative</td><td>себя</td><td>который·которого / которую / которые·которых</td></tr><tr><td>Instrumental</td><td>собой</td><td>которым / которой / которыми</td></tr><tr><td>Prepositional</td><td>себе</td><td>котором / которой / которых</td></tr></tbody></table></div><p class="note">который: gender and number from the noun, case from its own clause. A preposition goes in front: дом, в котором…</p></div><div><h3>Someone, anyone, nobody</h3><div class="tbl"><table><thead><tr><th>Form</th><th>Meaning</th><th>Example</th></tr></thead><tbody><tr><td>кто-то, что-то</td><td>a particular one, not named</td><td>Кто-то звонил.</td></tr><tr><td>кто-нибудь</td><td>any one: questions, requests, если, future</td><td>Ты что-нибудь ел?</td></tr><tr><td>кое-кто, кое-что</td><td>I know, but I’m not saying</td><td>Я тебе кое-что привёз.</td></tr><tr><td>никто + не</td><td>nobody (does)</td><td>Я никого не видел.</td></tr><tr><td>некого + infinitive</td><td>there is nobody to …</td><td>Мне некому позвонить.</td></tr></tbody></table></div><h3>ли, если, что, чтобы</h3><div class="tbl"><table><thead><tr><th>Word</th><th>Use</th></tr></thead><tbody><tr><td>ли</td><td>whether: Не знаю, придёт ли он.</td></tr><tr><td>если</td><td>a condition: Если будет дождь, …</td></tr><tr><td>что</td><td>a fact: Он сказал, что придёт.</td></tr><tr><td>чтобы + past form</td><td>a wish or request: Я хочу, чтобы ты пришёл.</td></tr></tbody></table></div></div></div>
+    </div></details>
+  </div>
+</section>
+<script src="../shared/levels.js"></script>
+<script src="../shared/guide-map.js"></script>
+<script src="data.js"></script>
+<script src="../shared/coach.js"></script>
+<script src="../shared/ui.js"></script>
+<script src="../shared/engine.js"></script>
+<script src="../shared/lookup.js"></script>
+</body>
+</html>

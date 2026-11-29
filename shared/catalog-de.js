@@ -14,34 +14,34 @@ window.CATALOG = [
     "k": "praes",
     "name": "Present tense",
     "lv": "A1",
-    "count": 22
+    "count": 25
    },
    {
     "k": "modal",
     "name": "Modal verbs",
     "lv": "A2",
-    "count": 19
+    "count": 20
    },
    {
     "k": "perf",
     "name": "Perfect: haben or sein",
     "lv": "A2",
-    "count": 20
+    "count": 24
    },
    {
     "k": "part",
     "name": "Past participle",
     "lv": "A2",
-    "count": 20
+    "count": 25
    },
    {
     "k": "praet",
     "name": "Simple past",
     "lv": "B1",
-    "count": 31
+    "count": 36
    }
   ],
-  "total": 112
+  "total": 130
  },
  {
   "id": "de-cases",
@@ -57,28 +57,28 @@ window.CATALOG = [
     "k": "akk",
     "name": "Subject or object",
     "lv": "A1",
-    "count": 19
+    "count": 22
    },
    {
     "k": "dat",
     "name": "Dative",
     "lv": "A2",
-    "count": 19
+    "count": 22
    },
    {
     "k": "pron",
     "name": "Pronouns",
     "lv": "A2",
-    "count": 18
+    "count": 20
    },
    {
     "k": "gen",
     "name": "Genitive",
     "lv": "B1",
-    "count": 26
+    "count": 28
    }
   ],
-  "total": 82
+  "total": 92
  },
  {
   "id": "de-prep",
@@ -94,28 +94,28 @@ window.CATALOG = [
     "k": "akkp",
     "name": "Mit Akkusativ · durch, für, gegen, ohne, um",
     "lv": "A2",
-    "count": 17
+    "count": 19
    },
    {
     "k": "datp",
     "name": "Mit Dativ · aus, bei, mit, nach, seit, von, zu",
     "lv": "A2",
-    "count": 17
+    "count": 20
    },
    {
     "k": "wech",
     "name": "Two-way prepositions",
     "lv": "B1",
-    "count": 24
+    "count": 29
    },
    {
     "k": "genp",
     "name": "Mit Genitiv · wegen, trotz, während, statt",
     "lv": "B2",
-    "count": 26
+    "count": 31
    }
   ],
-  "total": 84
+  "total": 99
  },
  {
   "id": "de-adj",
@@ -131,28 +131,28 @@ window.CATALOG = [
     "k": "weak",
     "name": "After the definite article",
     "lv": "A2",
-    "count": 19
+    "count": 23
    },
    {
     "k": "mixed",
     "name": "After ein-words",
     "lv": "B1",
-    "count": 23
+    "count": 26
    },
    {
     "k": "strong",
     "name": "No article",
     "lv": "B1",
-    "count": 23
+    "count": 25
    },
    {
     "k": "quant",
     "name": "After quantifiers",
     "lv": "B2",
-    "count": 24
+    "count": 29
    }
   ],
-  "total": 89
+  "total": 103
  },
  {
   "id": "de-conn",
@@ -168,28 +168,28 @@ window.CATALOG = [
     "k": "cause",
     "name": "Cause and result",
     "lv": "A2",
-    "count": 23
+    "count": 26
    },
    {
     "k": "contrast",
     "name": "Contrast",
     "lv": "B1",
-    "count": 24
+    "count": 28
    },
    {
     "k": "time",
     "name": "Time",
     "lv": "B1",
-    "count": 23
+    "count": 26
    },
    {
     "k": "purpose",
     "name": "Purpose and reported questions",
     "lv": "B1",
-    "count": 26
+    "count": 29
    }
   ],
-  "total": 96
+  "total": 109
  },
  {
   "id": "de-konj",
@@ -205,22 +205,22 @@ window.CATALOG = [
     "k": "k2",
     "name": "Would, could, if",
     "lv": "B1",
-    "count": 33
+    "count": 36
    },
    {
     "k": "pas",
     "name": "Passive",
     "lv": "B1",
-    "count": 30
+    "count": 35
    },
    {
     "k": "k2p",
     "name": "Would have",
     "lv": "B2",
-    "count": 28
+    "count": 33
    }
   ],
-  "total": 91
+  "total": 104
  },
  {
   "id": "de-adv",
@@ -236,34 +236,121 @@ window.CATALOG = [
     "k": "vp",
     "name": "Verbs with prepositions",
     "lv": "B2",
-    "count": 31
+    "count": 33
    },
    {
     "k": "nd",
     "name": "Weak masculine nouns",
     "lv": "B2",
-    "count": 29
+    "count": 32
    },
    {
     "k": "gf",
     "name": "Formal prepositions",
     "lv": "C1",
-    "count": 30
+    "count": 33
    },
    {
     "k": "k1",
     "name": "Reported speech",
     "lv": "C1",
-    "count": 30
+    "count": 34
    },
    {
     "k": "pa",
     "name": "Participles as adjectives",
     "lv": "C1",
-    "count": 27
+    "count": 31
    }
   ],
-  "total": 147
+  "total": 163
+ },
+ {
+  "id": "de-rel",
+  "href": "rel/",
+  "n": 17,
+  "c": "#00838f",
+  "ru": "Relativsätze & Pronomen",
+  "en": "Clauses and pronouns",
+  "d": "der/dem/dessen, mich or mir, darauf, zu + infinitive, ob",
+  "group": "syntax",
+  "topics": [
+   {
+    "k": "rel",
+    "name": "Relative pronouns",
+    "lv": "B1",
+    "count": 16
+   },
+   {
+    "k": "refl",
+    "name": "Reflexivpronomen · mich or mir",
+    "lv": "A2",
+    "count": 16
+   },
+   {
+    "k": "dawo",
+    "name": "da- und wo-Wörter · darauf, worauf, auf ihn",
+    "lv": "B1",
+    "count": 16
+   },
+   {
+    "k": "zu",
+    "name": "Infinitiv mit zu · zu or no zu",
+    "lv": "B1",
+    "count": 16
+   },
+   {
+    "k": "indq",
+    "name": "Indirekte Fragen · ob, wann, dass",
+    "lv": "B1",
+    "count": 15
+   }
+  ],
+  "total": 79
+ },
+ {
+  "id": "de-chal",
+  "href": "challenge/",
+  "n": 18,
+  "c": "#b23a48",
+  "ru": "Schwierigere Aufgaben",
+  "en": "Harder tasks",
+  "d": "Several rules in one sentence, rewriting, finding the mistake",
+  "group": "mixed",
+  "topics": [
+   {
+    "k": "kasus",
+    "name": "Cases, articles and endings together",
+    "lv": "B1",
+    "count": 8
+   },
+   {
+    "k": "satz",
+    "name": "Word order in long sentences",
+    "lv": "B1",
+    "count": 8
+   },
+   {
+    "k": "zeit",
+    "name": "Tenses in context",
+    "lv": "B1",
+    "count": 7
+   },
+   {
+    "k": "umform",
+    "name": "Rewrite: passive, Konjunktiv, participles",
+    "lv": "B2",
+    "count": 8
+   },
+   {
+    "k": "fix",
+    "name": "Find the mistake",
+    "lv": "B1",
+    "count": 10
+   }
+  ],
+  "total": 41,
+  "unit": "tasks"
  },
  {
   "id": "de-sent",

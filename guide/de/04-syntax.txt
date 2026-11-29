@@ -118,6 +118,8 @@ A subordinate clause at the start counts as position 1, so the main clause begin
 
 ## dass, ob, and indirect questions {#dass-ob}
 
+@for de-rel:indq
+
 | Word | Use | Example |
 | dass | that (statements) | Ich hoffe, dass du bald kommst. |
 | ob | whether (yes/no questions) | Ich weiß nicht, ob er heute kommt. |
@@ -134,6 +136,8 @@ _Dass_ (conjunction) has two s; _das_ (article, pronoun, relative) has one. If y
 | damit + clause | different subjects, or a modal in the clause | Sprich langsam, damit alle dich verstehen. |
 
 ## Infinitive clauses with zu {#zu}
+
+@for de-rel:zu
 
 Many verbs, nouns and adjectives are followed by _zu_ + infinitive at the end of the clause: _Ich versuche, pünktlich zu sein. Es ist schwer, Deutsch zu lernen. Ich habe keine Zeit, einzukaufen._ With separable verbs, _zu_ goes between the prefix and the verb: _anzurufen, einzukaufen, aufzustehen_.
 
