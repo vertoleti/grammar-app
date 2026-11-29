@@ -94,7 +94,7 @@
   function lineCard(L) {
     const s = lineState(L), lvs = ORDER.filter(c => L.topics.some(t => t.lv === c)), n = L.topics.length;
     const rows = L.topics.map((t, i) => { const x = s.st[i] || {};
-      return `<li><a class="tp" href="${L.href}#${t.k}"><i class="${x.st || ''}" aria-hidden="true"></i><span>${esc(t.name)}</span><small>${t.lv}${x.pct != null && x.n ? ' · ' + x.pct + '%' : ''}</small></a>${(t.subs || []).length ? `<span class="sbs">${t.subs.map(u => `<a href="${L.href}#${t.k}/${u.k}">${esc(u.name)}<small>${u.count}</small></a>`).join('')}</span>` : ''}</li>`; }).join('');
+      return `<li><a class="tp" href="${L.href}#${t.k}"><i class="${x.st || ''}" aria-hidden="true"></i><span><b>${esc(t.name)}</b><small>${t.lv}${x.pct != null && x.n ? ' · ' + x.pct + '% right' : ''}${(t.subs || []).length ? ' · ' + t.subs.length + ' subtopics' : ''}</small></span></a>${(t.subs || []).length ? `<span class="sbs">${t.subs.map(u => `<a href="${L.href}#${t.k}/${u.k}">${esc(u.name)}<small>${u.count}</small></a>`).join('')}</span>` : ''}</li>`; }).join('');
     return `<div class="lc gl" style="--c:${L.c}"><a class="lch" href="${L.href}"><span class="nd">${L.n}</span><span class="lt"><b>${esc(L.ru)}</b><small>${lvs[0]}${lvs.length > 1 ? '–' + lvs[lvs.length - 1] : ''}${L.d ? ' · ' + esc(L.d) : ''}</small></span><span class="chev" aria-hidden="true"></span></a>
 <details class="tps" data-line="${L.id}"${OPEN.has(L.id) ? ' open' : ''}><summary><span class="bar" aria-hidden="true">${s.st.map(x => `<i class="${x.st === 'new' ? '' : x.st}"></i>`).join('')}</span><span class="lf">${s.started ? `${s.mastered}/${n} mastered` : `${n} topics`}</span></summary><ul class="tpl">${rows}</ul></details></div>`;
   }
@@ -150,10 +150,10 @@ ${nxt ? `<a class="hbtn" href="${withS(nxt.href)}">${nDone ? 'Next step' : 'Star
       const rows = [
         gm.size ? `<a class="mrow2" href="mix/#mistakes"><b>${gm.size}</b><span>grammar sentence${gm.size > 1 ? 's' : ''} you got wrong${gdue ? ` · ${gdue} due today` : ''}</span><i>Review</i></a>` : '',
         fm.size ? `<a class="mrow2" href="${VOC.href}#study=miss"><b>${fm.size}</b><span>flashcard${fm.size > 1 ? 's' : ''} you forgot</span><i>Review</i></a>` : '',
-        est.answers >= 25 ? `<a class="mrow2" href="analysis/"><b>?</b><span>where you need help: weak topics and typical mix-ups</span><i>See</i></a>` : '',
+
         gr ? `<a class="mrow2" href="${GENUS.href}#repeat"><b>${gr}</b><span>${GENUS.practice === 'harmony' ? 'endings' : 'nouns (der · die · das)'} you got wrong last time</span><i>Repeat</i></a>` : ''].join('');
-      $('mist').hidden = !rows;
-      $('mist').innerHTML = rows ? `<div class="shead"><b>Mistakes to review</b><span>they come back until you get them right</span></div>${rows}` : '';
+      $('mist').hidden = !rows && est.answers < 25;
+      $('mist').innerHTML = rows || est.answers >= 25 ? `<div class="shead"><b>Mistakes to review</b><a class="mall" href="analysis/">Notebook →</a></div>${rows || '<p class="note" style="margin:0">Nothing open. Your mistake notebook shows what went wrong lately.</p>'}` : '';
     }
     $('goal').innerHTML = `<div class="gtxt"><b>${td.met ? 'Daily goal reached' : `${td.done} of ${td.goal}`}</b><span>${td.met ? `${td.done} answers today` : 'answers today'}</span></div><div class="gbar"><i style="width:${Math.round(fr * 100)}%"></i></div><div class="gstreak"><b>${sk.now}</b><span>day streak</span></div>`;
     const inSession = h => ['mix/', VOC.href, READ && READ.href, CLOZE && CLOZE.href].includes(h.split('#')[0]);

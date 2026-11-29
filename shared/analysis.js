@@ -112,23 +112,75 @@ ${untested.length ? `<p>${untested.length} topic${untested.length > 1 ? 's' : ''
   }
   $('summary').innerHTML = summary + `<div class="abtns"><a class="btn go" href="../mix/#checkup">Run a check-up round</a>${CAT.find(L => String(L.id).endsWith('chal')) ? `<a class="btn" href="../${CAT.find(L => String(L.id).endsWith('chal')).href}">Harder tasks</a>` : ''}</div>`;
 
+  // ---------- 5. mistakes hub: status, notebook, weak spots ----------
+  const ago = t => { const d = Math.floor((now - t) / DAY); return d <= 0 ? 'today' : d === 1 ? 'yesterday' : d < 7 ? d + ' days ago' : d < 14 ? 'last week' : Math.round(d / 7) + ' weeks ago'; };
+  const cut = x => String(x || '').slice(0, 90);
+  const mixKey = (LG.code === 'ru' ? '' : LG.code + '-') + 'mix-miss';
+  const open = new Set(LS.get(mixKey, []).map(cut));
+  GRAM.forEach(L => LS.get(L.id + '-miss', []).forEach(x => open.add(cut(x))));
+  const dueN = GRAM.reduce((a, L) => a + C.dueReviews(L.id).length, 0);
+  const week = log.filter(e => now - e.d < 7 * DAY), weekSet = new Set(week.map(e => e.ru));
+  const fixedN = [...weekSet].filter(x => !open.has(x)).length;
+  const srs0 = LS.get(LG.vocPrefix + 'srs', {}), forgot = new Set(Object.entries(srs0).filter(([k, v]) => v.q === 'relearn' || (v.lap || 0) > 0).map(([k]) => k.split('|')[0])).size;
+  const VOC0 = CAT.find(L => L.vocab);
+  const topicEntry = (id, k) => { const L = lineOf(id); return L && L.topics ? L.topics.find(t => t.k === k) : null; };
+  const subFor = (id, k, r) => { const tp = topicEntry(id, k); return tp && r ? (tp.subs || []).find(x => String(x.r || '').split(/\s+/).includes(r)) || null : null; };
+  $('mstat').innerHTML = `<div class="mnums"><div><b>${open.size}</b><span>open mistakes</span></div><div><b>${dueN}</b><span>due today</span></div><div><b>${fixedN}</b><span>fixed this week</span></div>${forgot ? `<div><b>${forgot}</b><span>flashcards forgotten</span></div>` : ''}</div>
+<div class="mgo">${open.size ? `<a class="btn go" href="../mix/#mistakes">Review open mistakes</a>` : ''}${forgot && VOC0 ? `<a class="btn" href="../${VOC0.href}#study=miss">Forgotten flashcards</a>` : ''}</div>`;
+
+  // notebook: the latest wrong answers, one per sentence, with the correction
+  const seenNb = new Set(), nb = [];
+  for (let i = log.length - 1; i >= 0 && nb.length < 40; i--) { const e = log[i]; if (now - e.d > 60 * DAY) break; if (!e.ru || seenNb.has(e.ru)) continue; seenNb.add(e.ru); nb.push(e); }
+  const gapped = e => {
+    const ru = esc(e.ru), w = esc(e.w || ''), g = esc(e.g || '');
+    if (ru.includes('___') && e.s !== 'rule' && w) return ru.replace('___', `${g ? `<del>${g}</del> ` : ''}<ins>${w}</ins>`);
+    return ru.replace('___', '<span class="nbgap">___</span>');
+  };
+  const nbRow = e => {
+    const L = lineOf(e.l), tp = topicEntry(e.l, e.t), sub = subFor(e.l, e.t, e.r), isOpen = open.has(e.ru), chal = String(e.l).endsWith('chal');
+    const where = [sub ? sub.name : tp ? en(tp.name) : '', L ? L.en : ''].filter(Boolean).join(' · ');
+    const why = (!e.ru.includes('___') || e.s === 'rule') && e.w ? `<p class="nbw">Needed <b>${esc(e.w)}</b>${e.g ? `, you chose <b>${esc(e.g)}</b>` : ''}${pairHint(e.w, e.g) ? `<small>${esc(pairHint(e.w, e.g))}</small>` : ''}</p>` : '';
+    const go = L ? href(L, chal ? '' : e.t + (sub ? '/' + sub.k : '')) : '';
+    return `<li class="nb" data-l="${esc(e.l)}" data-open="${isOpen ? 1 : 0}"><p class="nbs" lang="${LG.code}">${gapped(e)}</p>${why}<p class="nbm"><span>${esc(where)}</span><span>${ago(e.d)}</span><span class="${isOpen ? 'st-open' : 'st-fixed'}">${isOpen ? 'open' : 'fixed ✓'}</span>${go ? `<a href="${go}">Practise</a>` : ''}</p></li>`;
+  };
+  if (nb.length) {
+    const lines = {}; nb.forEach(e => { lines[e.l] = (lines[e.l] || 0) + 1; });
+    const openN = nb.filter(e => open.has(e.ru)).length;
+    const chips = [['all', 'All', nb.length], ['open', 'Open', openN], ...Object.entries(lines).sort((a, b) => b[1] - a[1]).map(([id, n]) => [id, (lineOf(id) || {}).en || id, n])];
+    $('notebook').innerHTML = `<div class="nbf" role="group" aria-label="Show">${chips.map(([k, n, c], i) => `<button type="button" data-f="${esc(k)}" aria-pressed="${i === 0}">${esc(n)} <small>${c}</small></button>`).join('')}</div><ol class="nbl">${nb.map(nbRow).join('')}</ol><button type="button" class="btn nbmore" id="nbmore">Show more</button>`;
+    let filt = 'all', lim = 6;
+    const apply = () => { let shown = 0, match = 0; document.querySelectorAll('.nb').forEach(li => { const ok = filt === 'all' || (filt === 'open' ? li.dataset.open === '1' : li.dataset.l === filt); if (ok) match++; li.hidden = !ok || shown >= lim; if (ok && shown < lim) shown++; }); $('nbmore').hidden = match <= lim; };
+    $('notebook').addEventListener('click', e => { const b = e.target.closest('.nbf button'); if (b) { filt = b.dataset.f; lim = 6; document.querySelectorAll('.nbf button').forEach(x => x.setAttribute('aria-pressed', x === b)); apply(); } if (e.target.id === 'nbmore') { lim += 10; apply(); } });
+    apply();
+  } else $('notebook').innerHTML = '<p class="note">No mistakes logged yet. Every wrong answer lands here with the correction, and stays open until you get that sentence right.</p>';
+
+  // weak spots: where mistakes cluster, down to the subtopic
+  const spots = {};
+  log.filter(e => now - e.d < 30 * DAY && !String(e.l).endsWith('chal')).forEach(e => {
+    const tp = topicEntry(e.l, e.t); if (!tp) return; const sub = subFor(e.l, e.t, e.r), key = e.l + '|' + e.t + '|' + (sub ? sub.k : '');
+    const x = spots[key] = spots[key] || { L: lineOf(e.l), tp, sub, n: 0, open: 0, last: 0 }; x.n++; if (open.has(e.ru)) x.open++; x.last = Math.max(x.last, e.d);
+  });
+  const spotList = Object.values(spots).filter(x => x.n >= 2).sort((a, b) => b.open - a.open || b.n - a.n).slice(0, 6);
+  $('spots').innerHTML = spotList.length ? `<ul class="spl">${spotList.map(x => `<li><a href="${href(x.L, x.tp.k + (x.sub ? '/' + x.sub.k : ''))}"><span class="spn"><b>${esc(x.sub ? x.sub.name : en(x.tp.name))}</b><small>${esc(x.sub ? en(x.tp.name) + ' · ' : '')}${esc(x.L.en)}</small></span><span class="spc"><b>${x.n}×</b><small>${x.open ? x.open + ' open' : 'all fixed'}</small></span></a></li>`).join('')}</ul><p class="note">Tap one to drill just that ${spotList.some(x => x.sub) ? 'subtopic' : 'topic'}.</p>` : '<p class="note">Weak spots show once the same topic has gone wrong at least twice in 30 days.</p>';
+
   // focus cards
   const focus = need.slice(0, 4).map(t => {
     const key = t.L.id + ':' + t.k, k = kind[key] || { rule: 0, form: 0, prep: 0 }, tot = k.rule + k.form + k.prep;
     const tc = confs.filter(c => c.l === t.L.id).slice(0, 2);
     let what = '';
     if (tot >= 3) {
-      if (k.rule >= k.form * 1.5) what = `Mostly the <b>rule</b> (${k.rule} of ${tot} mistakes): you pick the wrong ${t.L.id.includes('aspect') ? 'aspect' : 'case or form type'}, not just a wrong ending.`;
-      else if (k.form >= k.rule * 1.5) what = `Mostly the <b>endings</b> (${k.form} of ${tot} mistakes): you usually know the rule but the form comes out wrong. The tables help here.`;
-      else if (k.prep >= 2) what = `Often the <b>preposition</b> itself (${k.prep} of ${tot} mistakes).`;
+      if (k.rule >= k.form * 1.5) what = `Mostly the <b>rule</b> (${k.rule} of ${tot}): you pick the wrong ${t.L.id.includes('aspect') ? 'aspect' : 'case or form type'}.`;
+      else if (k.form >= k.rule * 1.5) what = `Mostly the <b>endings</b> (${k.form} of ${tot}): the rule is right, the form isn’t.`;
+      else if (k.prep >= 2) what = `Often the <b>preposition</b> itself (${k.prep} of ${tot}).`;
       else what = `A mix of wrong rules (${k.rule}) and wrong endings (${k.form}).`;
     }
-    const mix = tc.map(c => `<li>${esc(c.g)} instead of ${esc(c.w)} <b>${c.n}×</b>${pairHint(c.w, c.g) ? `<small>${esc(pairHint(c.w, c.g))}</small>` : ''}</li>`).join('');
-    const tr = t.trend >= 15 ? '<span class="up">getting better</span>' : t.trend <= -15 ? '<span class="down">getting worse</span>' : '';
-    return `<article class="focus"><div class="fh"><b>${esc(t.name)}</b><span class="lvb">${t.lv}</span></div><p class="fl">${esc(t.L.en)}</p>
-<div class="meter"><i style="width:${t.recent}%"></i></div><p class="fnum"><b>${t.recent}%</b> right in your last ${t.ev} answers ${tr}</p>
-${what ? `<p>${what}</p>` : ''}${mix ? `<ul class="mixups">${mix}</ul>` : ''}
-<p class="factions"><a class="btn go" href="${href(t.L, t.k)}">Practise</a><a class="btn" href="${guide(t.L.id, t.k)}">Read the rule</a></p></article>`;
+    const mix = tc.map(c => `<li>${esc(c.g)} instead of ${esc(c.w)} <b>${c.n}×</b></li>`).join('');
+    const tr = t.trend >= 15 ? '<span class="up">↑ improving</span>' : t.trend <= -15 ? '<span class="down">↓ slipping</span>' : '';
+    const cls = t.recent < 65 ? 'low' : 'mid';
+    return `<article class="focus"><div class="fh"><span class="fn"><b>${esc(t.name)}</b><small>${esc(t.L.en)} · ${t.lv}</small></span><span class="fp ${cls}">${t.recent}%</span></div>
+<div class="meter ${cls}"><i style="width:${t.recent}%"></i></div><p class="fnum">last ${t.ev} answers ${tr}</p>
+${what ? `<p class="fwhat">${what}</p>` : ''}${mix ? `<ul class="mixups">${mix}</ul>` : ''}
+<p class="factions"><a class="btn go" href="${href(t.L, t.k)}">Practise</a><a class="flink" href="${guide(t.L.id, t.k)}">Read the rule →</a></p></article>`;
   }).join('');
   $('focus').innerHTML = focus || `<p class="note">${answered < 25 ? 'Nothing to show yet.' : 'No weak topics right now: every topic you have practised is above 80%. Try the next level or the harder tasks.'}</p>`;
 

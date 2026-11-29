@@ -294,3 +294,30 @@ html::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .top.tint .track.long{height:auto;display:flex;align-items:center;gap:10px}
 .top.tint .track.long .rail{position:relative;flex:1;left:auto;right:auto;top:auto}
 .top.tint .track.long .cnt{position:static;font-size:12px;opacity:.85;white-space:nowrap}
+
+/* The band stays at the top on phones and tablets. A fixed/sticky header is what iOS Safari uses to colour the
+   status bar, so the band runs up under it instead of the content being blurred there. */
+@media(max-width:1099px){
+  .top.tint{position:sticky;top:0;z-index:20}
+  body:has(.xbar,.dsearch) .top.tint{position:relative}
+}
+
+/* ---------- compact exercise card ---------- */
+@media(max-width:600px){
+  main.band{padding-top:12px}
+  .card{padding:14px 16px 16px;border-radius:16px}
+  .ru{font-size:clamp(20px,5.6vw,24px);margin:6px 0 2px;line-height:1.35}
+  .en{font-size:14px;margin:0 0 12px}
+  .opts{gap:6px}
+  .opt{min-height:46px;font-size:17px;border-radius:11px}
+  .sumbar,.setbar{margin-bottom:10px}
+}
+.fb{margin-top:12px;padding-top:10px}
+.fb .verdict{font-size:15px}
+.fb .links{flex-wrap:nowrap;gap:12px;margin-top:8px;font-size:14px}
+.fb .links button{flex:none;padding:4px 12px!important;min-height:32px}
+.fb .links a{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Next: one full-width button, no second counter */
+.dock{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0;margin-top:12px;border-radius:0}
+.dock>span{display:none}
+.dock .btn.go{flex:1;min-height:48px;border-radius:12px;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.16)}

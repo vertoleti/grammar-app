@@ -6,7 +6,7 @@ const EN = t => { const p = String(t).split(' · '), last = p[p.length - 1]; ret
 // Subtopics (EX.subs): [key, name, 'rule rule'] → { k, name, count }
 function topicEntry(E, k, cnt) {
   const t = { k, name: E.topics[k], lv: E.levels[k], count: cnt[k] || 0 };
-  if (E.subs && E.subs[k]) t.subs = E.subs[k].map(([sk, name, rules]) => { const rs = rules.split(/\s+/); return { k: sk, name, count: E.items.filter(q => q.t === k && rs.includes(q.rule)).length }; });
+  if (E.subs && E.subs[k]) t.subs = E.subs[k].map(([sk, name, rules]) => { const rs = rules.split(/\s+/); return { k: sk, name, r: rules, count: E.items.filter(q => q.t === k && rs.includes(q.rule)).length }; });
   return t;
 }
 // One colour per kind of exercise: the home page tiles and each exercise's banner use it (tools/topnav.py reads it from the catalogs).

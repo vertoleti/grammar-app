@@ -313,3 +313,16 @@ main.hw{padding-top:16px;padding-bottom:28px}
 .guidecard span.s{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .guidecard .go{font-size:0;width:8px;height:8px;border-right:2px solid var(--mute);border-top:2px solid var(--mute);transform:rotate(45deg);margin-right:4px;flex:none}
 .lvnote{font-size:12px}
+/* topic list: name with its level underneath, smaller subtopic chips, room between rows */
+.cards{align-items:start}
+.lc.gl{min-height:0}
+.tp{align-items:flex-start;padding:10px 0 8px;min-height:0;gap:0}
+.tp i{margin:7px 14px 0 12px}
+.tp span{display:block}
+.tp span b{display:block;font-size:15px;font-weight:600;line-height:1.3}
+.tp span small{display:block;font-size:12px;color:var(--mute);margin-top:1px}
+.tp::after{align-self:center;margin-right:6px}
+.sbs{gap:6px;padding:0 0 12px 34px;margin-top:0}
+.sbs a{min-height:30px;padding:3px 10px;font-size:13px;border-radius:8px}
+.tpl{padding:0}
+.mist .shead .mall{font-size:13px;font-weight:600;color:var(--mute);text-decoration:none}

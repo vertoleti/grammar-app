@@ -19,16 +19,19 @@ window.CATALOG = [
      {
       "k": "reg",
       "name": "Regular verbs",
+      "r": "praes_reg",
       "count": 6
      },
      {
       "k": "stem",
-      "name": "Vowel change: du fährst, er liest",
+      "name": "Vowel change: fährst, liest",
+      "r": "praes_stem",
       "count": 12
      },
      {
       "k": "irr",
       "name": "sein, haben, werden, wissen",
+      "r": "praes_irr",
       "count": 7
      }
     ]
@@ -42,11 +45,13 @@ window.CATALOG = [
      {
       "k": "which",
       "name": "Which modal verb",
+      "r": "modal",
       "count": 14
      },
      {
       "k": "neg",
       "name": "nicht müssen and möchten",
+      "r": "modal_neg modal_polite",
       "count": 6
      }
     ]
@@ -66,16 +71,19 @@ window.CATALOG = [
      {
       "k": "wsm",
       "name": "Weak, strong or mixed",
+      "r": "part_weak part_strong part_mixed",
       "count": 12
      },
      {
       "k": "noge",
-      "name": "No ge-: studiert, verstanden",
+      "name": "No ge-: studiert",
+      "r": "part_noge",
       "count": 7
      },
      {
       "k": "sep",
-      "name": "Separable verbs: eingekauft",
+      "name": "Separable: eingekauft",
+      "r": "part_sep",
       "count": 6
      }
     ]
@@ -89,21 +97,25 @@ window.CATALOG = [
      {
       "k": "weak",
       "name": "Weak verbs: machte",
+      "r": "praet_weak",
       "count": 11
      },
      {
       "k": "strong",
       "name": "Strong verbs: kam, ging",
+      "r": "praet_strong",
       "count": 9
      },
      {
       "k": "mixed",
       "name": "Mixed verbs: brachte, dachte",
+      "r": "praet_mixed",
       "count": 7
      },
      {
       "k": "aux",
       "name": "sein, haben, werden and modals",
+      "r": "praet_aux",
       "count": 9
      }
     ]
@@ -131,11 +143,13 @@ window.CATALOG = [
      {
       "k": "so",
       "name": "Subject or object",
+      "r": "nom_subj akk_obj",
       "count": 16
      },
      {
       "k": "special",
       "name": "After sein, werden and es gibt",
+      "r": "nom_pred akk_es_gibt",
       "count": 6
      }
     ]
@@ -148,12 +162,14 @@ window.CATALOG = [
     "subs": [
      {
       "k": "verbs",
-      "name": "Verbs with the dative: helfen, gefallen",
+      "name": "helfen, gefallen + dative",
+      "r": "dat_verb dat_es",
       "count": 14
      },
      {
       "k": "io",
       "name": "The receiver: indirect object",
+      "r": "dat_io",
       "count": 8
      }
     ]
@@ -172,12 +188,14 @@ window.CATALOG = [
     "subs": [
      {
       "k": "poss",
-      "name": "Whose: das Auto meines Vaters",
+      "name": "Whose: meines Vaters",
+      "r": "gen_poss",
       "count": 19
      },
      {
       "k": "prep",
       "name": "Prepositions with the genitive",
+      "r": "gen_prep",
       "count": 9
      }
     ]
@@ -261,11 +279,13 @@ window.CATALOG = [
      {
       "k": "quant",
       "name": "After viele, einige, alle",
+      "r": "adj_quant",
       "count": 21
      },
      {
       "k": "nom",
-      "name": "After etwas, nichts, alles: etwas Neues",
+      "name": "etwas Neues, nichts Gutes",
+      "r": "adj_nom",
       "count": 8
      }
     ]
@@ -299,11 +319,13 @@ window.CATALOG = [
      {
       "k": "main",
       "name": "obwohl, aber, trotzdem",
+      "r": "conn_sub conn_adv conn_coord",
       "count": 21
      },
      {
       "k": "sondern",
       "name": "sondern after a negation",
+      "r": "conn_sondern",
       "count": 7
      }
     ]
@@ -317,11 +339,13 @@ window.CATALOG = [
      {
       "k": "als",
       "name": "als, wenn or wann",
+      "r": "conn_als conn_wenn conn_wann",
       "count": 15
      },
      {
       "k": "other",
       "name": "nachdem, bevor, während",
+      "r": "conn_nachdem conn_sub conn_adv",
       "count": 11
      }
     ]
@@ -335,16 +359,19 @@ window.CATALOG = [
      {
       "k": "damit",
       "name": "damit or um … zu",
+      "r": "conn_damit conn_um",
       "count": 11
      },
      {
       "k": "dassob",
       "name": "dass or ob",
+      "r": "conn_dass conn_ob",
       "count": 8
      },
      {
       "k": "inf",
       "name": "ohne … zu, statt … zu, two-part",
+      "r": "conn_inf conn_two conn_sub",
       "count": 10
      }
     ]
@@ -372,16 +399,19 @@ window.CATALOG = [
      {
       "k": "cond",
       "name": "Unreal or real conditions",
+      "r": "k2_unreal k2_real",
       "count": 20
      },
      {
       "k": "polite",
       "name": "Polite requests and advice",
+      "r": "k2_polite k2_advice",
       "count": 11
      },
      {
       "k": "wish",
       "name": "Wishes and als ob",
+      "r": "k2_wish k2_als_ob",
       "count": 5
      }
     ]
@@ -394,22 +424,26 @@ window.CATALOG = [
     "subs": [
      {
       "k": "werden",
-      "name": "Passive with werden: wird gebaut",
+      "name": "wird gebaut",
+      "r": "pass",
       "count": 14
      },
      {
       "k": "perf",
-      "name": "Passive perfect: ist gebaut worden",
+      "name": "ist gebaut worden",
+      "r": "pass_perf",
       "count": 6
      },
      {
       "k": "state",
-      "name": "Zustandspassiv: ist geöffnet",
+      "name": "ist geöffnet",
+      "r": "pass_state",
       "count": 7
      },
      {
       "k": "modal",
-      "name": "With a modal: muss gemacht werden",
+      "name": "muss gemacht werden",
+      "r": "pass_modal",
       "count": 8
      }
     ]
@@ -423,16 +457,19 @@ window.CATALOG = [
      {
       "k": "past",
       "name": "hätte / wäre + participle",
+      "r": "k2_past k2_real k2_als_ob",
       "count": 21
      },
      {
       "k": "fast",
       "name": "fast, beinahe",
+      "r": "k2_fast",
       "count": 5
      },
      {
       "k": "modal",
-      "name": "Modal verbs: hätte kommen sollen",
+      "name": "hätte kommen sollen",
+      "r": "k2_modal_past",
       "count": 7
      }
     ]
@@ -477,12 +514,14 @@ window.CATALOG = [
     "subs": [
      {
       "k": "k1",
-      "name": "Konjunktiv I: er sei, er habe",
+      "name": "er sei, er habe",
+      "r": "konj1 konj1_ind",
       "count": 26
      },
      {
       "k": "ersatz",
       "name": "Replacement: Konjunktiv II",
+      "r": "konj1_ersatz",
       "count": 8
      }
     ]
@@ -496,11 +535,13 @@ window.CATALOG = [
      {
       "k": "attr",
       "name": "Participles as adjectives",
+      "r": "part_attr",
       "count": 23
      },
      {
       "k": "zu",
-      "name": "zu + Partizip I: die zu lösende Aufgabe",
+      "name": "die zu lösende Aufgabe",
+      "r": "part_gerundiv",
       "count": 8
      }
     ]
@@ -528,11 +569,13 @@ window.CATALOG = [
      {
       "k": "case",
       "name": "der, den, dem: the case",
+      "r": "rel_case",
       "count": 9
      },
      {
       "k": "prep",
       "name": "mit dem, dessen, deren",
+      "r": "rel_prep rel_gen",
       "count": 7
      }
     ]
@@ -552,11 +595,13 @@ window.CATALOG = [
      {
       "k": "da",
       "name": "darauf or auf ihn",
+      "r": "dawo_da dawo_pp dawo_dass",
       "count": 9
      },
      {
       "k": "wo",
-      "name": "Questions: worauf or auf wen",
+      "name": "worauf or auf wen",
+      "r": "dawo_wo dawo_pq",
       "count": 7
      }
     ]
@@ -569,12 +614,14 @@ window.CATALOG = [
     "subs": [
      {
       "k": "zu",
-      "name": "zu + infinitive: anzurufen",
+      "name": "zu + infinitive",
+      "r": "zu_inf zu_sep zu_umzu zu_brauchen",
       "count": 11
      },
      {
       "k": "bare",
       "name": "No zu: modals, lassen, sehen",
+      "r": "zu_modal zu_bare",
       "count": 5
      }
     ]
@@ -588,11 +635,13 @@ window.CATALOG = [
      {
       "k": "ob",
       "name": "ob: yes/no questions",
+      "r": "indq_ob indq_ob_sep",
       "count": 6
      },
      {
       "k": "w",
-      "name": "Question words: wann, wo, warum",
+      "name": "wann, wo, warum",
+      "r": "indq_w",
       "count": 6
      }
     ]
@@ -619,12 +668,14 @@ window.CATALOG = [
     "subs": [
      {
       "k": "noprep",
-      "name": "No preposition: letzte Woche, eines Tages",
+      "name": "letzte Woche, eines Tages",
+      "r": "w_akk w_gen",
       "count": 6
      },
      {
       "k": "amim",
       "name": "am, im, Anfang des Monats",
+      "r": "w_an w_in w_anfang",
       "count": 8
      }
     ]
@@ -638,11 +689,13 @@ window.CATALOG = [
      {
       "k": "seit",
       "name": "seit, vor, in, ab",
+      "r": "d_seit d_vor d_in d_ab",
       "count": 5
      },
      {
       "k": "long",
-      "name": "How long: den ganzen Tag, für, bis",
+      "name": "den ganzen Tag, für, bis",
+      "r": "d_akk d_fuer d_ueber d_bis",
       "count": 7
      }
     ]
@@ -656,11 +709,13 @@ window.CATALOG = [
      {
       "k": "nach",
       "name": "nach, vor, bei, seit, gegen",
+      "r": "v_nach v_vor v_bei v_seit v_gegen",
       "count": 8
      },
      {
       "k": "gen",
       "name": "während, innerhalb, außerhalb",
+      "r": "v_waehrend v_innerhalb",
       "count": 4
      }
     ]

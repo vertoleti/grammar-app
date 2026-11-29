@@ -12,8 +12,8 @@ buildLine({
   // Subtopics: [key, name, rule keys]. Open one with #topic/key.
   subs: {
     akk: [['so', 'Subject or object', 'nom_subj akk_obj'], ['special', 'After sein, werden and es gibt', 'nom_pred akk_es_gibt']],
-    dat: [['verbs', 'Verbs with the dative: helfen, gefallen', 'dat_verb dat_es'], ['io', 'The receiver: indirect object', 'dat_io']],
-    gen: [['poss', 'Whose: das Auto meines Vaters', 'gen_poss'], ['prep', 'Prepositions with the genitive', 'gen_prep']]
+    dat: [['verbs', 'helfen, gefallen + dative', 'dat_verb dat_es'], ['io', 'The receiver: indirect object', 'dat_io']],
+    gen: [['poss', 'Whose: meines Vaters', 'gen_poss'], ['prep', 'Prepositions with the genitive', 'gen_prep']]
   },
   opts: {
     nom: { name: 'Nominativ · Nominative', use: 'the subject (who does it), and after sein, werden, heißen: der, ein, mein' },

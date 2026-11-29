@@ -236,3 +236,69 @@ li.open .dm{white-space:normal}
 .abtns a.btn,.factions a.btn{text-decoration:none}
 .plist small.ex{background:none;border:0;padding:0;box-shadow:none;margin-top:4px}
 .tl2{color:var(--mute);font-size:.9em}
+
+/* ---------- mistakes hub ---------- */
+.mstrip{display:grid;gap:10px;margin-bottom:14px}
+.mnums{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}
+.mnums div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.mnums b{display:block;font-size:22px;font-weight:650;line-height:1.1;font-variant-numeric:tabular-nums}
+.mnums span{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.mgo{display:flex;flex-wrap:wrap;gap:8px}.mgo:empty{display:none}
+.mgo .btn{text-decoration:none;min-height:42px;font-size:15px;display:inline-flex;align-items:center}
+.mgo .btn.go{flex:1;justify-content:center}
+.xcard h2 small{display:block;margin:2px 0 0;font-size:13px;font-weight:400;color:var(--mute)}
+/* notebook */
+.nbf{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -2px 10px;padding:0 2px}
+.nbf::-webkit-scrollbar{display:none}
+.nbf button{flex:none;font:500 13px Inter,sans-serif;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;min-height:32px;padding:0 12px;cursor:pointer;white-space:nowrap}
+.nbf button small{color:var(--mute);margin-left:2px}
+.nbf button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.nbf button[aria-pressed=true] small{color:inherit;opacity:.7}
+.nbl{list-style:none;margin:0;padding:0}
+.nb{padding:10px 0;border-top:1px solid var(--line)}
+.nb:first-child{border-top:0;padding-top:2px}
+.nb[hidden]{display:none}
+.nbs{margin:0;font-size:16px;line-height:1.45;font-weight:500}
+.nbs del{color:var(--bad);text-decoration-thickness:1.5px}
+.nbs ins{color:var(--ok);text-decoration:none;font-weight:650}
+.nbgap{color:var(--mute)}
+.nbw{margin:3px 0 0;font-size:14px}
+.nbw small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.nbm{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin:4px 0 0;font-size:12px;color:var(--mute)}
+.nbm .st-open{color:var(--bad);font-weight:600}.nbm .st-fixed{color:var(--ok);font-weight:600}
+.nbm a{margin-left:auto;font-weight:600;color:var(--ink);text-decoration:none}
+.nbmore{margin-top:8px;width:100%;min-height:40px}
+.nbmore[hidden]{display:none}
+/* weak spots */
+.spl{list-style:none;margin:0;padding:0}
+.spl li+li{border-top:1px solid var(--line)}
+.spl a{display:flex;align-items:center;gap:12px;padding:9px 0;text-decoration:none;color:var(--ink)}
+.spn{flex:1;min-width:0}.spn b{display:block;font-size:15px;font-weight:600}.spn small{display:block;font-size:12px;color:var(--mute)}
+.spc{flex:none;text-align:right}.spc b{display:block;font-size:15px;color:var(--bad)}.spc small{display:block;font-size:11px;color:var(--mute)}
+.spl a::after{content:"";flex:none;width:6px;height:6px;border-right:1.8px solid var(--mute);border-top:1.8px solid var(--mute);transform:rotate(45deg)}
+/* focus cards, compact */
+.focusgrid{gap:8px}
+.focus{padding:12px 14px;border-radius:12px}
+.focus .fh{align-items:center}
+.focus .fn{flex:1;min-width:0}.focus .fn b{display:block;font-size:16px;font-weight:600;line-height:1.25}.focus .fn small{display:block;font-size:12px;color:var(--mute)}
+.focus .fp{flex:none;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.focus .fp.low{color:var(--bad)}.focus .fp.mid{color:var(--good)}
+.focus .meter{height:4px;margin-top:8px;background:var(--sunk)}
+.focus .meter.mid i{background:var(--good)}
+.focus .fnum{margin:4px 0 0!important;font-size:12px!important}
+.fnum .up{color:var(--ok);font-weight:600}.fnum .down{color:var(--bad);font-weight:600}
+.focus .fwhat{font-size:13px!important;margin:6px 0 0!important;color:var(--mute)}
+.focus .fwhat b{color:var(--ink)}
+.focus .mixups{margin:4px 0 0;font-size:13px;padding-left:16px}
+.focus .factions{display:flex;align-items:center;gap:14px;margin-top:10px!important}
+.focus .factions .btn{min-height:36px;padding:0 16px;font-size:14px;display:inline-flex;align-items:center}
+.focus .flink{font-size:14px;font-weight:500;color:var(--mute);text-decoration:none}
+/* secondary sections fold away */
+details.xfold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px}
+details.xfold>summary::-webkit-details-marker{display:none}
+details.xfold>summary h2{flex:1;margin:0}
+details.xfold>summary::after{content:"";flex:none;width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s;margin:0 4px 4px 0}
+details.xfold[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+details.xfold[open]>summary{margin-bottom:12px}
+.xcard>h2{flex-direction:column;align-items:flex-start;gap:0}
+.nbm span:first-child{flex-basis:100%}

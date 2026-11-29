@@ -65,20 +65,23 @@ def shell(path, lang, title, en, num, color, body, scripts, sub='', score=True):
 built = []
 
 # ---------- where you need help (analysis) ----------
-ANALYSIS = '''<section class="xcard"><h2>Diagnosis</h2><div id="summary"></div></section>
-<section class="xcard"><h2>Focus on these <small>weakest first, with what goes wrong</small></h2><div id="focus" class="focusgrid"></div></section>
-<section class="xcard"><h2>Mistake patterns <small>what you chose against what was needed</small></h2><div id="patterns"></div></section>
-<section class="xcard"><h2>By area</h2><div id="areas"></div></section>
-<section class="xcard"><h2>Strong</h2><div id="strong"></div></section>
-<section class="xcard"><h2>Not tested enough</h2><div id="gaps"></div></section>
-<section class="xcard"><h2>Over time</h2><div id="trend"></div></section>
-<section class="xcard"><h2>Words</h2><div id="words"></div></section>
+ANALYSIS = '''<section class="mstrip" id="mstat"></section>
+<section class="xcard"><h2>Mistake notebook <small>your latest wrong answers, corrected</small></h2><div id="notebook"></div></section>
+<section class="xcard"><h2>Weak spots <small>where mistakes cluster, last 30 days</small></h2><div id="spots"></div></section>
+<section class="xcard"><h2>Focus on these <small>weakest topics first</small></h2><div id="focus" class="focusgrid"></div></section>
+<section class="xcard"><h2>Diagnosis</h2><div id="summary"></div></section>
+<details class="xcard xfold"><summary><h2>Mix-ups <small>what you chose against what was needed</small></h2></summary><div id="patterns"></div></details>
+<details class="xcard xfold"><summary><h2>By area</h2></summary><div id="areas"></div></details>
+<details class="xcard xfold"><summary><h2>Strong</h2></summary><div id="strong"></div></details>
+<details class="xcard xfold"><summary><h2>Not tested enough</h2></summary><div id="gaps"></div></details>
+<details class="xcard xfold"><summary><h2>Over time</h2></summary><div id="trend"></div></details>
+<details class="xcard xfold"><summary><h2>Words</h2></summary><div id="words"></div></details>
 <section class="xcard"><h2>Plan for this week</h2><div id="plan"></div><p class="abtns"><button class="btn" id="copy" type="button">Copy as text</button></p><p class="note">The text version lists your weak topics, mix-ups and examples. Paste it into a message to a teacher, or to Claude for a deeper look.</p><textarea id="copytext" hidden readonly rows="8" style="width:100%"></textarea></section>'''
 for lang, cat in (('ru', 'catalog'), ('de', 'catalog-de'), ('tr', 'catalog-tr'), ('vi', 'catalog-vi'), ('it', 'catalog-it')):
     path = ('' if lang == 'ru' else lang + '/') + 'analysis/index.html'
-    built.append(shell(path, lang, 'Анализ', 'Where you need help', '?', '#b23a48', ANALYSIS,
+    built.append(shell(path, lang, 'Анализ', 'Mistakes', '!', '#b23a48', ANALYSIS,
       '<script src="{R}shared/levels.js"></script>\n<script src="{R}shared/%s.js"></script>\n<script src="{R}shared/guide-map.js"></script>\n<script src="{R}shared/errors.js"></script>\n<script src="{R}shared/coach.js"></script>\n<script src="{R}shared/analysis.js"></script>' % cat,
-      sub='a diagnosis from all your answers', score=False))
+      sub='what goes wrong, and how to fix it', score=False))
 
 # ---------- weekly review ----------
 REVIEW = '''<section class="xcard"><h2>This week <small>Monday to Sunday</small></h2><div id="week"></div></section>

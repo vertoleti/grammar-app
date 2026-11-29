@@ -233,7 +233,7 @@ ${ok ? `<p class="verdict ok">✓ Correct: <b lang="${LG.code}">${rightShown}</b
   : `<p class="verdict bad">✗ Not correct</p>
 <dl class="cmp"><dt>You answered</dt><dd class="yours" lang="${LG.code}">${yourShown || '—'}${one && yourKind ? ` <span class="kind">${yourKind}</span>` : ''}</dd><dt>Correct</dt><dd class="right" lang="${LG.code}">${rightShown}${one && rightKind ? ` <span class="kind">${rightKind}</span>` : ''}</dd></dl>
 <p class="why"><b>The mistake:</b> ${mistake}</p>`}
-<p class="links"><button id="more" type="button" data-act="more" aria-expanded="${open}" aria-controls="panel"><span>${open ? 'Hide explanation' : (ok ? 'Explain the rule' : 'Why? Explain')}</span></button><a href="${guideHref(q)}" target="_blank" rel="noopener">Grammar guide: ${esc(guideTitle(q))} →</a></p></div>
+<p class="links"><button id="more" type="button" data-act="more" aria-expanded="${open}" aria-controls="panel"><span>${open ? 'Hide' : (ok ? 'Explain' : 'Why?')}</span></button><a href="${guideHref(q)}" target="_blank" rel="noopener">Guide: ${esc(guideTitle(q))} →</a></p></div>
 <div class="panel ${open ? 'open' : ''}" id="panel" ${open ? '' : 'inert'}><div><div class="exp">
 <section><h3>In this sentence</h3><p>${reason}</p><p class="idn">${q.en}</p></section>
 <section><h3>The rule: ${R[0]}</h3><p>${R[1]}</p><p class="idn">Example: <span lang="${LG.code}">${R[2]}</span></p></section>
@@ -304,7 +304,7 @@ function diagnose(q) {
 }
 function track(q, ok) {
   if (COACH) COACH.record(q.ex || EX.id, q.ot || q.t, ok, q.ru);
-  if (COACH && COACH.logErr && !ok) { const d = diagnose(q); if (d) COACH.logErr(Object.assign({ l: q.ex || EX.id, t: q.ot || q.t, lv: q.lv, ru: q.ru }, d)); }
+  if (COACH && COACH.logErr && !ok) { const d = diagnose(q); if (d) COACH.logErr(Object.assign({ l: q.ex || EX.id, t: q.ot || q.t, lv: q.lv, ru: q.ru, r: q.rule || '' }, d)); }
   seen.add(q.ru); LS.set(EX.id + '-seen', [...seen]);
   if (ok) miss.delete(q.ru); else miss.add(q.ru);
   LS.set(EX.id + '-miss', [...miss]);
@@ -342,7 +342,7 @@ function toggleMore() {
   st.open = !st.open;
   const p = $('panel'), b = $('more'); if (!p || !b) return;
   p.classList.toggle('open', st.open); p.toggleAttribute('inert', !st.open);
-  b.setAttribute('aria-expanded', st.open); b.querySelector('span').textContent = st.open ? 'Hide explanation' : 'Why? Explain';
+  b.setAttribute('aria-expanded', st.open); b.querySelector('span').textContent = st.open ? 'Hide' : 'Why?';
   if (st.open) setTimeout(() => reveal(p), RM.matches ? 0 : 120);
 }
 const savePrefs = () => LS.set(EX.id + '-prefs', { topic: st.topic, mode: st.mode });

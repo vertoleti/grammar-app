@@ -13,8 +13,8 @@ buildLine({
   levels: { wann: 'A2', dauer: 'A2', vornach: 'B1', datum: 'B1' },
   // Subtopics: [key, name, rule keys]. Open one with #topic/key.
   subs: {
-    wann: [['noprep', 'No preposition: letzte Woche, eines Tages', 'w_akk w_gen'], ['amim', 'am, im, Anfang des Monats', 'w_an w_in w_anfang']],
-    dauer: [['seit', 'seit, vor, in, ab', 'd_seit d_vor d_in d_ab'], ['long', 'How long: den ganzen Tag, für, bis', 'd_akk d_fuer d_ueber d_bis']],
+    wann: [['noprep', 'letzte Woche, eines Tages', 'w_akk w_gen'], ['amim', 'am, im, Anfang des Monats', 'w_an w_in w_anfang']],
+    dauer: [['seit', 'seit, vor, in, ab', 'd_seit d_vor d_in d_ab'], ['long', 'den ganzen Tag, für, bis', 'd_akk d_fuer d_ueber d_bis']],
     vornach: [['nach', 'nach, vor, bei, seit, gegen', 'v_nach v_vor v_bei v_seit v_gegen'], ['gen', 'während, innerhalb, außerhalb', 'v_waehrend v_innerhalb']]
   },
   opts: {

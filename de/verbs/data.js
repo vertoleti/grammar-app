@@ -12,9 +12,9 @@ buildLine({
   levels: { praes: 'A1', modal: 'A2', perf: 'A2', part: 'A2', praet: 'B1' },
   // Subtopics: [key, name, rule keys]. Open one with #topic/key.
   subs: {
-    praes: [['reg', 'Regular verbs', 'praes_reg'], ['stem', 'Vowel change: du fährst, er liest', 'praes_stem'], ['irr', 'sein, haben, werden, wissen', 'praes_irr']],
+    praes: [['reg', 'Regular verbs', 'praes_reg'], ['stem', 'Vowel change: fährst, liest', 'praes_stem'], ['irr', 'sein, haben, werden, wissen', 'praes_irr']],
     modal: [['which', 'Which modal verb', 'modal'], ['neg', 'nicht müssen and möchten', 'modal_neg modal_polite']],
-    part: [['wsm', 'Weak, strong or mixed', 'part_weak part_strong part_mixed'], ['noge', 'No ge-: studiert, verstanden', 'part_noge'], ['sep', 'Separable verbs: eingekauft', 'part_sep']],
+    part: [['wsm', 'Weak, strong or mixed', 'part_weak part_strong part_mixed'], ['noge', 'No ge-: studiert', 'part_noge'], ['sep', 'Separable: eingekauft', 'part_sep']],
     praet: [['weak', 'Weak verbs: machte', 'praet_weak'], ['strong', 'Strong verbs: kam, ging', 'praet_strong'], ['mixed', 'Mixed verbs: brachte, dachte', 'praet_mixed'], ['aux', 'sein, haben, werden and modals', 'praet_aux']]
   },
   opts: {

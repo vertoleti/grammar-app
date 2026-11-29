@@ -11,7 +11,7 @@ buildLine({
   levels: { weak: 'A2', mixed: 'B1', strong: 'B1', quant: 'B2' },
   // Subtopics: [key, name, rule keys]. Open one with #topic/key.
   subs: {
-    quant: [['quant', 'After viele, einige, alle', 'adj_quant'], ['nom', 'After etwas, nichts, alles: etwas Neues', 'adj_nom']]
+    quant: [['quant', 'After viele, einige, alle', 'adj_quant'], ['nom', 'etwas Neues, nichts Gutes', 'adj_nom']]
   },
   opts: {
     weak: { name: 'Schwach · Weak', use: 'after der, die, das, dieser, jeder, welcher, alle, beide: the article already shows the case, so the adjective only takes -e (nominative singular, and accusative feminine and neuter) or -en (everything else)' },
