@@ -213,3 +213,11 @@ code{font-size:13px;background:var(--sunk);padding:1px 5px;border-radius:5px}
 .fc-link{border:0;background:none;padding:0 0 0 6px;color:var(--ink);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 .fc-num-in{width:110px;min-height:42px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 16px Inter,sans-serif}
 .fc-due .fc-row:first-of-type{margin-top:4px}
+/* banner: words tile, title and what is waiting today */
+.fc-brand{flex:1;min-width:0;display:flex;align-items:center;gap:10px}
+.fc-brand>div{min-width:0}
+.fc-tile{flex:none;width:34px;height:34px;border-radius:10px;background:var(--wc);color:#fff;display:grid;place-items:center}
+.fc-tile svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.fc-head .fc-brand h1{flex:none;font-size:18px;line-height:1.15;margin:0}
+.fc-hsub{margin:1px 0 0;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc-hsub b{font-weight:700}.fc-hsub .n{color:var(--fn)}.fc-hsub .l{color:var(--fl)}.fc-hsub .r{color:var(--fr)}

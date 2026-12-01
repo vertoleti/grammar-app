@@ -254,9 +254,16 @@
   // the app's own tab bar, with Words current: the flashcards are the Words part of the app
   const APP = [['today', 'Today', '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>'], ['grammar', 'Grammar', '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7h6M9 10.5h4"/>'], ['words', 'Words', '<rect x="7" y="3" width="13" height="15" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/><path d="M11 12.5l2.2-6 2.3 6M11.8 10.7h2.9"/>'], ['reading', 'Reading', '<path d="M2.5 5.5C6 4.5 9 5 12 7c3-2 6-2.5 9.5-1.5v13c-3.5-1-6.5-.5-9.5 1.5-3-2-6-2.5-9.5-1.5z"/><path d="M12 7v13"/>'], ['progress', 'Progress', '<path d="M5 20v-6M12 20V9M19 20V4"/>']];
   
+  // the line under the title: what is waiting today
+  function headSub() {
+    if (!cards.length) return esc(LNAME);
+    const q = queue(), n = q.counts.n, l = q.counts.l, r = q.counts.r;
+    if (!(n + l + r)) return `${esc(LNAME)} · all done for today${isFinite(q.nextDue) ? ` · next in ${fmt(q.nextDue - Date.now())}` : ''}`;
+    return `${esc(LNAME)} · ${[n && `<b class="n">${n}</b> new`, l && `<b class="l">${l}</b> learning`, r && `<b class="r">${r}</b> to review`].filter(Boolean).join(' · ')}`;
+  }
   function frame(view, title, body, opts = {}) {
     document.body.dataset.view = view;
-    $('app').innerHTML = `${opts.bare ? '' : `<header class="fc-head"><div class="fc-w fc-hrow"><a class="fc-back" href="${homeHref()}" aria-label="${inSession() ? 'Back to today’s session' : 'Back to Words'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><h1>${VC.name}</h1>${opts.right || ''}</div>
+    $('app').innerHTML = `${opts.bare ? '' : `<header class="fc-head"><div class="fc-w fc-hrow"><a class="fc-back" href="${homeHref()}" aria-label="${inSession() ? 'Back to today’s session' : 'Back to Words'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><div class="fc-brand"><span class="fc-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="7" width="12.5" height="13" rx="2.2"/><path d="M8 4h10.3A2.2 2.2 0 0 1 20.5 6.2V16"/></svg></span><div><h1>${VC.name}</h1><p class="fc-hsub">${headSub()}</p></div></div>${opts.right || ''}</div>
 <nav class="fc-w fc-tabs" aria-label="Flashcards">${NAV.map(([k, n]) => `<a href="#${k}" ${view === k ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</nav></header>`}
 <main class="fc-w fc-main">${body}</main>
 ${opts.bare ? '' : `<nav class="fc-app" aria-label="Sections">${APP.map(([k, n, ic]) => `<a href="${VC.home}#${k}" ${k === 'words' ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${n}</a>`).join('')}</nav>`}`;
