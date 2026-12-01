@@ -22,7 +22,7 @@ async def main():
             print(lang,"rated:", len(await pg.evaluate("Object.keys(window.__fc.srs())")), "| left:", (await pg.locator(".fc-left").inner_text()).replace("\n"," "))
             await pg.click('[data-act="undo"]'); await pg.wait_for_timeout(300)
             print(lang,"after undo:", len(await pg.evaluate("Object.keys(window.__fc.srs())")), "| showing answer:", await pg.locator(".fc-rates").count()>0)
-            await pg.click(".fc-x"); await pg.wait_for_timeout(300)
+            await pg.click('.fc-shead a.fc-back'); await pg.wait_for_timeout(300)
             for v in ["browse","stats","settings"]:
                 await pg.click(f'.fc-tabs a[href="#{v}"]'); await pg.wait_for_timeout(400)
                 if lang=="de": await pg.screenshot(path=f"/tmp/fc-{v}.png", full_page=True)

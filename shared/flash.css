@@ -221,3 +221,13 @@ code{font-size:13px;background:var(--sunk);padding:1px 5px;border-radius:5px}
 .fc-head .fc-brand h1{flex:none;font-size:18px;line-height:1.15;margin:0}
 .fc-hsub{margin:1px 0 0;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fc-hsub b{font-weight:700}.fc-hsub .n{color:var(--fn)}.fc-hsub .l{color:var(--fl)}.fc-hsub .r{color:var(--fr)}
+/* study screen: the same banner, with close, Retire and undo */
+.fc-shead .fc-hrow{gap:8px}
+.fc-shead .fc-back svg path{stroke-width:2.4}
+.fc-shead button.fc-back{border:0;cursor:pointer;padding:0}
+.fc-shead button.fc-back:disabled{opacity:.35;cursor:default}
+.fc-shead .fc-ret{height:36px;padding:0 12px;border-radius:999px;font-size:13px}
+.fc-hsub.fc-left{display:flex;gap:7px;font:400 13px Inter,sans-serif}
+.fc-hsub.fc-left em{min-width:0;font-weight:700}
+@media(max-width:385px){.fc-shead .fc-tile{display:none}}
+body[data-view=study] .fc-main{padding-top:14px}

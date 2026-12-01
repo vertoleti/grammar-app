@@ -265,7 +265,7 @@
     document.body.dataset.view = view;
     $('app').innerHTML = `${opts.bare ? '' : `<header class="fc-head"><div class="fc-w fc-hrow"><a class="fc-back" href="${homeHref()}" aria-label="${inSession() ? 'Back to today’s session' : 'Back to Words'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><div class="fc-brand"><span class="fc-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="7" width="12.5" height="13" rx="2.2"/><path d="M8 4h10.3A2.2 2.2 0 0 1 20.5 6.2V16"/></svg></span><div><h1>${VC.name}</h1><p class="fc-hsub">${headSub()}</p></div></div>${opts.right || ''}</div>
 <nav class="fc-w fc-tabs" aria-label="Flashcards">${NAV.map(([k, n]) => `<a href="#${k}" ${view === k ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</nav></header>`}
-<main class="fc-w fc-main">${body}</main>
+${opts.head || ''}<main class="fc-w fc-main">${body}</main>
 ${opts.bare ? '' : `<nav class="fc-app" aria-label="Sections">${APP.map(([k, n, ic]) => `<a href="${VC.home}#${k}" ${k === 'words' ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${n}</a>`).join('')}</nav>`}`;
     window.scrollTo(0, 0);
   }
@@ -310,13 +310,19 @@ ${following() ? (() => { const M = MEAS = measure(); return `<p class="fc-note">
     const lab = f.r.some(r => r[0]);
     return `<details class="fc-sec fc-forms"><summary><h4>All forms</h4><span lang="${L}">${esc(c.forms || f.r[0].slice(1).join(' · '))}</span></summary><div class="fc-tw"><table lang="${L}">${f.h.some(Boolean) ? `<thead><tr>${lab ? '<th></th>' : ''}${f.h.map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead>` : ''}<tbody>${f.r.map(r => `<tr>${lab ? `<th>${esc(r[0])}</th>` : ''}${r.slice(1).map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${(f.x || []).map(x => `<p class="fc-x">${esc(x)}</p>`).join('')}</details>`;
   }
+  // the study screen's banner: close, the words tile and title, what is left (the current kind underlined), Retire and undo
+  function studyHead(q, state, actions) {
+    const em = (k, n, label) => `<span><em class="${k}${state === k ? ' on' : ''}">${n}</em> ${label}</span>`;
+    return `<header class="fc-head fc-shead"><div class="fc-w fc-hrow"><a class="fc-back" href="#decks" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+<div class="fc-brand"><span class="fc-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="7" width="12.5" height="13" rx="2.2"/><path d="M8 4h10.3A2.2 2.2 0 0 1 20.5 6.2V16"/></svg></span><div><h1>${VC.name}</h1><p class="fc-hsub fc-left">${em('n', q.counts.n, 'new')}${em('l', q.counts.l, 'learning')}${em('r', q.counts.r, 'due')}</p></div></div>
+${actions ? `<span class="fc-tr"><button class="fc-ret" data-act="retire" title="I know this word: don’t show it again">Retire</button><button class="fc-back" data-act="undo" aria-label="Undo" ${S.undo.length ? '' : 'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button></span>` : ''}</div></header>`;
+  }
   function viewStudy() {
     if (!S.cur) {
       const q = queue(S.scope);
       if (!S.scope && C) LS.set(LGX.P + 'done-cards', C.dkey());
-      frame('study', '', `<div class="fc-studytop"><a class="fc-x" href="#decks" aria-label="Close">✕</a><span></span></div>
-<div class="fc-empty"><p class="fc-big">${S.done ? 'Well done!' : 'Nothing due'}</p><p class="fc-sub">${S.done ? `You studied ${S.done} card${S.done > 1 ? 's' : ''}.` : ''} ${isFinite(q.nextDue) ? `The next card is due in ${fmt(q.nextDue - Date.now())}.` : ''}</p>
-<div class="fc-row"><a class="fc-btn" href="#decks">Back to decks</a><button class="fc-btn" data-act="more">Learn 10 more</button></div></div>`, { bare: true });
+      frame('study', '', `<div class="fc-empty"><p class="fc-big">${S.done ? 'Well done!' : 'Nothing due'}</p><p class="fc-sub">${S.done ? `You studied ${S.done} card${S.done > 1 ? 's' : ''}.` : ''} ${isFinite(q.nextDue) ? `The next card is due in ${fmt(q.nextDue - Date.now())}.` : ''}</p>
+<div class="fc-row"><a class="fc-btn" href="#decks">Back to decks</a><button class="fc-btn" data-act="more">Learn 10 more</button></div></div>`, { bare: true, head: studyHead(q, '', false) });
       if (window.GRSession) GRSession.offer(document.querySelector('.fc-empty'));
       return;
     }
@@ -335,13 +341,10 @@ ${c.notes ? `<div class="fc-sec"><h4>Note</h4><p>${esc(strip(c.notes))}</p></div
     const sug = S.typed !== undefined && S.typed !== null && S.shown ? S.typedOk : 0;
     const btn = (r, cls, label) => `<button class="fc-rate ${cls}${sug === r ? ' sug' : ''}" data-act="rate" data-r="${r}"><b>${label}</b><small>${fmt(next(s, r, now, d).due - now)}</small></button>`;
     const hint = (+localStorage.getItem('gr-vtaps') || 0) < 6;
-    frame('study', '', `<div class="fc-studytop"><a class="fc-x" href="#decks" aria-label="Close">✕</a>
-<span class="fc-left"><em class="n${state === 'new' ? ' on' : ''}">${q.counts.n}</em><em class="l${state === 'learning' ? ' on' : ''}">${q.counts.l}</em><em class="r${state === 'review' ? ' on' : ''}">${q.counts.r}</em></span>
-<span class="fc-tr"><button class="fc-ret" data-act="retire" title="I know this word: don’t show it again">Retire</button><button class="fc-x" data-act="undo" aria-label="Undo" ${S.undo.length ? '' : 'disabled'}>↶</button></span></div>
-<article class="fc-card${S.shown ? ' shown' : ''}" id="fcard"><div class="fc-meta"><span>${c.level}${c.theme && THEMES[c.theme] ? ' · ' + esc(String(THEMES[c.theme]).split(' · ').pop()) : ''}</span><span>${d === 'r' ? `${TL} → EN · recognise` : `EN → ${TL} · recall`}</span></div>
+    frame('study', '', `<article class="fc-card${S.shown ? ' shown' : ''}" id="fcard"><div class="fc-meta"><span>${c.level}${c.theme && THEMES[c.theme] ? ' · ' + esc(String(THEMES[c.theme]).split(' · ').pop()) : ''}</span><span>${d === 'r' ? `${TL} → EN · recognise` : `EN → ${TL} · recall`}</span></div>
 <div class="fc-front">${front}</div>${back}<span class="fc-flash" aria-hidden="true"></span></article>
 ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe right Good, left Again' : 'Tap the card to see the answer · double-tap if you knew it'}</p>` : ''}
-<div class="fc-bottom">${S.shown ? `<div class="fc-rates">${btn(1, 'again', 'Again')}${btn(2, 'hard', 'Hard')}${btn(3, 'good', 'Good')}${btn(4, 'easy', 'Easy')}</div>` : '<button class="fc-show" data-act="show">Show answer</button>'}</div>`, { bare: true });
+<div class="fc-bottom">${S.shown ? `<div class="fc-rates">${btn(1, 'again', 'Again')}${btn(2, 'hard', 'Hard')}${btn(3, 'good', 'Good')}${btn(4, 'easy', 'Easy')}</div>` : '<button class="fc-show" data-act="show">Show answer</button>'}</div>`, { bare: true, head: studyHead(q, state === 'new' ? 'n' : state === 'review' ? 'r' : 'l', true) });
     if (cfg.auto && !S.shown && d === 'r') say(c.term);
     if ($('fans')) setTimeout(() => $('fans').focus(), 50);
     bindSwipe();
