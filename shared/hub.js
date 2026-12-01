@@ -201,6 +201,7 @@ ${nxt ? `<a class="hbtn" href="${withS(nxt.href)}">${nDone ? 'Next step' : 'Star
     $('reading').innerHTML = pracCard(READ, `${Object.keys(d).filter(k => TEXTS.some(t => t.id === k)).length} of ${TEXTS.length} texts done${my ? ` · ${my} of your own` : ''} · import your own`) + (WRITE ? pracCard(WRITE, `${Object.values(LS.get(H.read + 'writing', {})).filter(x => x.done).length} of ${WRITE.total} tasks done · model answers`) : '') + (PB ? pracCard(PB, `${PB.total} situations · phrases, dialogues, speaking`) : '');
 
     // Progress
+    if (window.GRTree) GRTree.render($('tree'), sk.now, sk.best, td);
     const rI = est.reached ? ORDER.indexOf(est.reached) : -1, wI = est.working ? ORDER.indexOf(est.working) : -1, wp = est.working && est.per[est.working];
     $('lvl').innerHTML = `<div class="lvtop"><div><span class="eyebrow">Grammar level</span><p class="lvbig">${est.reached || '—'}</p><small>${est.reached ? lvName(est.reached) : 'Answer a few rounds to get an estimate'}</small></div>
 <div class="ladder2">${ORDER.map((c, i) => `<span class="${i <= rI ? 'done' : i === wI ? 'now' : ''}">${c}</span>`).join('')}</div></div>

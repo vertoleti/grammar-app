@@ -332,3 +332,34 @@ main.hw{padding-top:16px;padding-bottom:28px}
 @media not all and (min-width:900px) and (hover:hover) and (pointer:fine){
   .hh{position:sticky;top:0;z-index:21}
 }
+/* streak tree (shared/tree.js) */
+.treep{display:block;padding-top:6px}
+.treebox{height:min(62vw,250px);margin:0 auto 4px;background:radial-gradient(ellipse at 50% 100%,var(--sunk),transparent 70%);border-radius:14px}
+.tree{width:100%;height:100%;display:block;overflow:visible}
+.tree .gd{fill:var(--sunk)}
+.tree .br{fill:none;stroke:#7a5230;stroke-linecap:round}
+:root[data-theme=dark] .tree .br{stroke:#a0703f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tree .br{stroke:#a0703f}}
+.tree .bl{fill:#f48fb1}.tree .fr{fill:#e5533d}
+.tree .lf,.tree .bl,.tree .fr{transform-box:fill-box;transform-origin:center}
+.tree .crown{transform-box:view-box;transform-origin:100px 186px}
+.tree:not(.grow):not(.still) .nw{opacity:0}
+.tree.grow .br.nw{animation:tdraw .9s ease-out both;animation-delay:calc(.15s + var(--d) * .14s)}
+.tree.grow .lf.nw,.tree.grow .bl.nw,.tree.grow .fr.nw{animation:tpop .55s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(.5s + var(--d) * .14s)}
+.tree.grow .crown{animation:tgrow 1.6s cubic-bezier(.2,.8,.3,1) both,tsway 7s ease-in-out 1.6s infinite}
+.tree.still .crown{animation:tsway 7s ease-in-out infinite}
+@keyframes tdraw{from{stroke-dashoffset:var(--l)}to{stroke-dashoffset:0}}
+@keyframes tpop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes tgrow{from{transform:scale(var(--from))}to{transform:scale(1)}}
+@keyframes tsway{0%,100%{transform:rotate(-.9deg)}50%{transform:rotate(.9deg)}}
+@media(prefers-reduced-motion:reduce){.tree .crown,.tree .nw{animation:none!important}}
+.treetxt{min-width:0}
+.trow{display:flex;align-items:center;gap:14px}
+.treetxt .tbig{font-size:40px;font-weight:700;line-height:1;margin:0;white-space:nowrap}.treetxt .tbig span{font-size:17px;font-weight:600;color:var(--mute)}
+.treetxt b{display:block;font-size:17px;margin-top:1px}
+.treetxt small{display:block;color:var(--mute);font-size:13px;margin-top:2px}
+.tmsg{margin:10px 0 0;font-size:14px;color:var(--ink)}.tmsg.ok{color:var(--ok)}
+.tree .gs{fill:none;stroke:#5aa55f;stroke-width:1;stroke-linecap:round}
+.tree .gf path{fill:none;stroke:#5aa55f;stroke-width:.8}
+.tree .bd{fill:none;stroke:var(--mute);stroke-width:1.1;stroke-linecap:round;animation:tbird 9s ease-in-out infinite}
+@keyframes tbird{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,-3px)}}

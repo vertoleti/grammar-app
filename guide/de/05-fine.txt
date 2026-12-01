@@ -1,0 +1,142 @@
+# Fine points (C1–C2) {#fine}
+
+## Funktionsverbgefüge {#fvg}
+
+@for de-pro:fvg
+
+Formal German often uses a noun for the meaning and a general verb for the grammar. The verb is fixed and has to be learned with the noun; many have a one-word equivalent.
+
+| Funktionsverbgefüge | Simple verb | Meaning |
+| zur Verfügung stellen | bereitstellen | provide |
+| in Kraft treten | gelten | come into force |
+| zum Ausdruck bringen | ausdrücken | express |
+| eine Entscheidung treffen | entscheiden | decide |
+| Rücksicht nehmen auf | berücksichtigen | be considerate of |
+| in Frage kommen | möglich sein | be an option |
+| in Betracht ziehen | erwägen | consider |
+| in Kenntnis setzen | informieren | inform |
+| Zustimmung finden | zugestimmt werden | meet with approval |
+| kurz vor dem Abschluss stehen | fast fertig sein | be close to completion |
+
+!! *eine Entscheidung machen* is an anglicism: say _eine Entscheidung treffen_.
+
+## The Ersatzinfinitiv {#ersatzinfinitiv}
+
+@for de-pro:ersatz
+
+When a modal verb (or lassen, brauchen, often sehen and hören) has a second infinitive with it, the Perfekt uses the **infinitive** instead of the participle. On its own, the modal has a normal participle.
+
+| With another infinitive | On its own |
+| Ich habe nicht kommen **können**. | Das habe ich nicht **gekonnt**. |
+| Wir haben die Kinder spielen **lassen**. | Ich habe die Schlüssel zu Hause **gelassen**. |
+| Er hat sich die Haare schneiden **lassen**. | Das haben wir nicht **gewollt**. |
+
+In a subordinate clause, the finite verb goes **in front of** the two infinitives, not at the very end:
+
+> …, dass er gestern länger hat arbeiten müssen. — … that he had to work late yesterday.
+> Obwohl sie früher hätte gehen dürfen, blieb sie. — Although she could have left earlier, she stayed.
+
+## Futur II and guesses {#futur2}
+
+@for de-pro:fut2
+
+| Form | Use | Example |
+| werden + infinitive | a guess about now | _Er wird wohl im Stau stehen._ |
+| werden + participle + haben / sein | done by a point in the future | _Bis morgen werde ich den Bericht geschrieben haben._ |
+| werden + participle + haben / sein | a guess about the past | _Er wird den Termin vergessen haben._ |
+
+## Alternatives to the passive {#passiversatz}
+
+@for de-pro:passers
+
+| Form | Meaning | Example |
+| sein + zu + infinitive | must / can be done | _Der Antrag ist bis Freitag einzureichen._ |
+| sich lassen + infinitive | can be done | _Das Problem lässt sich lösen._ |
+| -bar | can be done (adjective) | _lösbar, trinkbar, machbar_ |
+| bekommen + participle | receives something done | _Ich bekomme das Paket zugestellt._ |
+
+With separable verbs zu goes between the prefix and the stem: _einzureichen, einzuhalten, auszufüllen_.
+
+## Modalpartikeln {#modal-particles}
+
+@for de-pro:mp
+
+Small unstressed words that colour a sentence. They cannot be translated word for word, but leaving them out makes German sound stiff.
+
+| Particle | Effect | Example |
+| mal | softens a request | _Kannst du mal kurz kommen?_ |
+| denn | interest in a question | _Wo warst du denn?_ |
+| etwa | surprised yes/no question (hoping for no) | _Hast du etwa keinen Hunger?_ |
+| ja | shared knowledge; astonishment | _Das weißt du ja. Das ist ja toll!_ |
+| doch | urging; reminding | _Komm doch rein! Das habe ich dir doch gesagt._ |
+| eben, halt | that’s how it is | _Das ist eben so._ |
+| wohl | probably | _Er ist wohl krank._ |
+| schon | reassurance | _Das wird schon klappen._ |
+| eigentlich | by the way, actually | _Was machst du hier eigentlich?_ |
+
+## Korrelate: darauf, dass … {#correlates}
+
+@for de-pro:korr
+
+When a verb with a fixed preposition is followed by a clause, the preposition appears as **da(r)- + preposition** in the main clause. **es** stands in for a clause that follows.
+
+> Ich freue mich darauf, dich zu sehen. — I’m looking forward to seeing you.
+> Es kommt darauf an, wie man es sagt. — It depends on how you say it.
+> Es ist wichtig, dass alle pünktlich sind. — It’s important that everyone is on time.
+> Er hat es abgelehnt, mit uns zu sprechen. — He refused to talk to us.
+
+## Less common connectors {#rare-connectors}
+
+@for de-pro:konn
+
+| Connector | Meaning | Example |
+| je … desto / umso | the more … the more | _Je mehr ich übe, desto besser spreche ich._ |
+| als ob + Konj. II | as if | _Er tut so, als ob er nichts wüsste._ |
+| so …, dass | so … that | _Er war so müde, dass er einschlief._ |
+| ohne zu / ohne dass | without | _Er ging, ohne sich zu verabschieden. Er ging, ohne dass ihn jemand sah._ |
+| (an)statt zu / statt dass | instead of | _Statt zu arbeiten, spielt er._ |
+| es sei denn | unless | _Wir fahren, es sei denn, es regnet._ |
+| sofern | provided that | _Ich helfe, sofern ich Zeit habe._ |
+| zumal | especially as | _…, zumal ich ohnehin erkältet bin._ |
+
+## Nominalstil {#nominal-style}
+
+@for de-pro:nom
+
+Formal and academic German turns subordinate clauses into noun phrases with a preposition. The subject or object of the verb becomes a genitive.
+
+| Clause (Verbalstil) | Noun phrase (Nominalstil) |
+| nachdem er zurückgekehrt war | nach seiner Rückkehr |
+| bevor sie den Vertrag unterschrieb | vor der Unterzeichnung des Vertrags |
+| als er die Prüfung schrieb | bei der Prüfung |
+| obwohl es stark regnete | trotz des starken Regens |
+| weil die Kosten stiegen | wegen des Anstiegs der Kosten |
+| um die Daten auszuwerten | zur Auswertung der Daten |
+| indem er regelmäßig trainierte | durch regelmäßiges Training |
+| falls Sie etwas brauchen | bei Bedarf |
+
+## Adjectives with a case or a preposition {#adjective-objects}
+
+@for de-pro:adjrek
+
+| Case | Adjectives |
+| Dativ | dankbar, behilflich, ähnlich, treu, bekannt, fremd |
+| Genitiv (formal) | sich bewusst, überdrüssig, würdig, schuldig, sicher, mächtig |
+| auf / an / für + Akkusativ | stolz auf, gespannt auf, gewöhnt an, verantwortlich für |
+| von / mit + Dativ | abhängig von, zufrieden mit, begeistert von |
+
+> Er ist sich des Risikos bewusst. — He is aware of the risk.
+> Sie ist stolz auf ihren Sohn. — She is proud of her son.
+
+## Pronouns, objects and nicht in the Mittelfeld {#mittelfeld-order}
+
+@for de-pro:mf
+
+Between the finite verb and the end of the clause (the Mittelfeld) the neutral order is:
+
+| Rule | Example |
+| two pronouns: accusative before dative | _Ich gebe es dir._ |
+| two nouns: dative before accusative | _Ich schenke meiner Schwester ein Buch._ |
+| pronouns before nouns, even a noun subject | _Ich zeige ihm die Wohnung. Gestern hat mir der Nachbar geholfen._ |
+| adverbials: temporal – kausal – modal – lokal | _Er fährt morgen wegen der Konferenz mit dem Zug nach Berlin._ |
+| nicht for the whole sentence: late, before the verb at the end | _Ich habe ihn gestern nicht gesehen._ |

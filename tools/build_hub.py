@@ -90,7 +90,7 @@ def page(L):
     to = lambda t: ('./?ru' if t == 'ru' else t + '/') if ru_first else ('../?ru' if t == 'ru' else ('./' if t == code else '../' + t + '/'))
     sw = (f'<label class="langsel" title="Language: {L["title"]}"><span class="flag" aria-hidden="true">{FLAGS[code]}</span><span class="lcode" aria-hidden="true">{code.upper()}</span>'
           f'<select id="langsel" aria-label="Language" data-ru="{to("ru")}" data-de="{to("de")}" data-tr="{to("tr")}" data-vi="{to("vi")}" data-it="{to("it")}" data-fr="{to("fr")}" data-uk="{to("uk")}">'
-          + ''.join(f'<option value="{k}"{" selected" if k == code else ""}>{n}</option>' for k, n in (('ru', 'Russian'), ('de', 'German'), ('tr', 'Turkish'), ('vi', 'Vietnamese'), ('it', 'Italian'), ('fr', 'French'), ('uk', 'Ukrainian'))) + '</select></label>')
+          + ''.join(f'<option value="{k}"{" selected" if k == code else ""}>{n}</option>' for k, n in sorted((('ru', 'Russian'), ('de', 'German'), ('tr', 'Turkish'), ('vi', 'Vietnamese'), ('it', 'Italian'), ('fr', 'French'), ('uk', 'Ukrainian')), key=lambda x: x[1])) + '</select></label>')
     tabs = ''.join(f'<a href="#{k}" data-tab="{k}"><svg viewBox="0 0 24 24" aria-hidden="true">{ICON[k]}</svg>{n}</a>' for k, n in TABS)
     h = L['h']
     return f'''<!DOCTYPE html>
@@ -167,6 +167,7 @@ def page(L):
 <section class="tab" id="t-progress" aria-label="Progress" hidden>
   <h2>Progress</h2>
   <div class="panel metoday" id="me-today"></div>
+  <div class="panel treep" id="tree"></div>
   <div class="panel" id="lvl"></div>
   <div class="nums" id="nums"></div>
   <h3 class="sh">Practice calendar</h3>
@@ -208,6 +209,7 @@ def page(L):
 <script src="{L['texts']}"></script>
 <script src="reading/series.js"></script>
 <script src="{R}shared/me.js"></script>
+<script src="{R}shared/tree.js"></script>
 <script src="{R}shared/hub.js"></script>
 <script src="{R}shared/search.js"></script>
 </body>

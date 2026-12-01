@@ -46,6 +46,8 @@ window.GR_ERRORS = {
     ndecl: { name: 'n-declension', tip: 'Masculine nouns like Kollege, Student, Herr, Mensch, Nachbar take -(e)n in every case except the nominative singular.' },
     conj: { name: 'Connector', tip: 'als: once in the past; wenn: repeated or future, and “if”; dass: that; ob: whether; damit: so that; um … zu: in order to (same subject).' },
     agree: { name: 'Subject and verb', tip: 'The verb agrees with the subject, which is not always first: find the nominative.' },
+    fvg: { name: 'Fixed verb + noun', tip: 'Funktionsverbgefüge have a fixed verb: zur Verfügung stellen, in Kraft treten, eine Entscheidung treffen, in Betracht ziehen. Learn them as one unit.' },
+    order: { name: 'Word order in the middle', tip: 'Pronouns first (accusative before dative: es dir), then nouns (dative before accusative); adverbials temporal – causal – modal – local; nicht late, just before the verb at the end.' },
     form: { name: 'Wrong form', tip: 'The rule was right, but the form wasn’t. Look at the full table after a mistake.' },
     spot: { name: 'Didn’t spot the mistake', tip: 'Read the sentence part by part: verb position, case after each preposition, adjective endings.' }
   },

@@ -6,9 +6,10 @@ window.CHALLENGE = {
     satz: 'Word order in long sentences',
     zeit: 'Tenses in context',
     umform: 'Rewrite: passive, Konjunktiv, participles',
-    fix: 'Find the mistake'
+    fix: 'Find the mistake',
+    profi: 'C1–C2: several fine points at once'
   },
-  levels: { kasus: 'B1', satz: 'B1', zeit: 'B1', umform: 'B2', fix: 'B1' },
+  levels: { kasus: 'B1', satz: 'B1', zeit: 'B1', umform: 'B2', fix: 'B1', profi: 'C1' },
   data: `
 = kasus | B1 | gaps
 > Ich habe {1} {2} zum Geburtstag geschenkt.
@@ -242,5 +243,127 @@ window.CHALLENGE = {
 > Ich warte {1} den Bus.
 ~ I’m waiting for the bus.
 1 | auf | adv:warten auf | warten auf + accusative. | für = prep:English “for” ; an = prep:wrong preposition ; nach = prep:wrong preposition
+
+= profi | C1 | gaps
+> Der Antrag {1} bis Ende des Monats {2}, {3} die Frist verlängert wird.
+~ The application must be submitted by the end of the month, unless the deadline is extended.
+1 | ist | pro:sein + zu | sein + zu + infinitive = must be done. | wird = passive:werden passive needs a participle ; lässt sich = passive:sich lassen means can ; hat = aux:haben
+2 | einzureichen | pro:zu inside a separable verb | With a separable verb, zu goes between the prefix and the stem. | zu einreichen = zu:zu before the prefix ; eingereicht = part2:participle ; einreichen = zu:missing zu
+3 | es sei denn | pro:es sei denn = unless | es sei denn introduces an exception; after it a main-clause order follows. | sofern = conj:provided that ; obwohl = conj:although ; zumal = conj:especially since
+
+= profi | C1 | gaps
+> Gestern hat {1} geholfen, und ich habe {2} gleich zurückgegeben.
+~ Yesterday the neighbour lent me his drill, and I gave it back to him straight away.
+1 | mir der Nachbar mit seiner Bohrmaschine | pro:pronoun before the noun subject | A pronoun comes before nouns in the Mittelfeld, even before a noun subject. | der Nachbar mich mit seiner Bohrmaschine = case:helfen + dative ; mich der Nachbar mit seiner Bohrmaschine = case:helfen + dative ; der Nachbar mit seiner Bohrmaschine mir = order:pronoun after the noun
+2 | sie ihm | pro:two pronouns: accusative first | Two pronouns: accusative before dative. | ihm sie = order:dative before accusative ; sie ihn = case:accusative for the receiver ; ihr ihm = case:dative for the thing
+
+= profi | C1 | gaps
+> Ich hätte dir gern früher {1}, aber ich habe es nicht {2}, weil ich länger {3}.
+~ I’d have liked to tell you sooner, but I couldn’t, because I had to work late.
+1 | Bescheid sagen wollen | pro:Ersatzinfinitiv | Modal + another infinitive in the Perfekt: double infinitive. | Bescheid gesagt wollen = part2:participle of the main verb ; Bescheid sagen gewollt = part2:participle of the modal ; Bescheid gesagt haben wollen = form:extra haben
+2 | gekonnt | pro:modal as the main verb | No second infinitive: the normal participle. | können = part2:double infinitive without a verb ; konnte = tense:Präteritum ; gekannt = part2:participle of kennen
+3 | habe arbeiten müssen | pro:double infinitive in a subclause | In a weil-clause the finite verb goes before the two infinitives. | arbeiten müssen habe = vend:finite verb last ; arbeiten gemusst habe = part2:participle of the modal ; habe arbeiten gemusst = part2:participle of the modal
+
+= profi | C1 | gaps
+> {1} des Vertrags {2} die Geschäftsführung den Betriebsrat in Kenntnis {3}.
+~ Before the contract was signed, the management informed the works council.
+1 | Vor der Unterzeichnung | pro:vor + Nominalstil | bevor … unterschrieben wurde → vor der Unterzeichnung. | Nach der Unterzeichnung = conj:after ; Bei der Unterzeichnung = conj:during ; Vor dem Unterzeichnen = form:verb noun
+2 | hatte | konj:Plusquamperfekt | The action came before another past event: Plusquamperfekt. | hat = tense:Perfekt ; würde = k2:Konjunktiv ; wird = tense:present
+3 | gesetzt | pro:in Kenntnis setzen | in Kenntnis setzen = to inform. | gestellt = fvg:stellen ; gebracht = fvg:bringen ; gegeben = fvg:geben
+
+= profi | C1 | gaps
+> Der Minister erklärte, die Reform {1} notwendig, und man {2} sie nicht länger aufschieben.
+~ The minister said the reform was necessary and that it could not be postponed any longer.
+1 | sei | adv:Konjunktiv I | Reported speech in the news: Konjunktiv I. | ist = k2:indicative ; wäre = k2:Konjunktiv II without need ; sein = form:infinitive
+2 | könne | adv:Konjunktiv I | man könne: Konjunktiv I of können. | kann = k2:indicative ; könnte = k2:Konjunktiv II without need ; konnte = tense:Präteritum
+
+= profi | C1 | gaps
+> Je länger ich darüber nachdenke, {1} {2} mir die Idee, {3} ich ohnehin wenig Zeit habe.
+~ The longer I think about it, the less I like the idea, especially as I have little time anyway.
+1 | desto weniger | pro:je … desto | je … desto + comparative. | umso wenig = form:comparative needed ; desto wenig = form:comparative needed ; als weniger = conj:als
+2 | gefällt | pro:verb right after desto + comparative | After desto + comparative comes the verb (second place). | mir gefällt = v2:verb not second ; gefiel = tense:Präteritum ; gefalle = agree:wrong person
+3 | zumal | pro:zumal = especially as | zumal adds another reason; verb at the end. | sofern = conj:provided that ; es sei denn = conj:unless ; obwohl = conj:although
+
+= profi | C1 | gaps
+> Die {1} Maßnahmen haben sich als wenig wirksam erwiesen; das Problem {2} so kaum {3}.
+~ The measures that were introduced have proved not very effective; the problem can hardly be solved this way.
+1 | eingeführten | adv:Partizip II as an adjective | Completed action done to the noun: Partizip II + ending. | einführenden = adv:Partizip I (active) ; eingeführte = adj:ending after die (plural) ; einzuführenden = adv:must be introduced
+2 | lässt sich | pro:sich lassen = can be done | sich lassen + infinitive = can be done. | ist = passive:sein + zu needs zu ; wird = passive:werden needs a participle ; hat sich = aux:haben
+3 | lösen | pro:infinitive after sich lassen | sich lassen takes a plain infinitive. | zu lösen = zu:no zu after lassen ; gelöst = part2:participle ; löst = form:conjugated
+
+= profi | C2 | gaps
+> {1} Wirtschaftskrise mussten viele Firmen Mitarbeiter entlassen, {2} es staatliche Hilfen gab.
+~ Because of the economic crisis many firms had to lay off staff, although there was state aid.
+1 | Infolge der | adv:infolge + genitive | infolge takes the genitive. | Infolge die = case:accusative ; Infolge von die = prep:von + accusative ; Infolge dem = case:dative
+2 | obwohl | conn:obwohl = although | A concession with the verb at the end: obwohl. | trotz = prep:preposition, not a conjunction ; zumal = conj:especially since ; sofern = conj:provided that
+
+= profi | C1 | transform | Turn the clause into a noun phrase (Nominalstil).
+< Nachdem die Gäste angekommen waren, begann das Essen.
+> {1} der Gäste begann das Essen.
+~ After the guests arrived, the meal began.
+1 | Nach der Ankunft | pro:nachdem → nach + noun | nachdem + clause becomes nach + noun; the subject becomes a genitive. | Nachdem der Ankunft = conj:conjunction kept ; Nach dem Ankommen = form:verb noun ; Bei der Ankunft = conj:during
+
+= profi | C1 | transform | Say it with sich lassen.
+< Man kann das Fenster nicht öffnen.
+> Das Fenster {1} nicht öffnen.
+~ The window can’t be opened.
+1 | lässt sich | pro:sich lassen | man kann … = lässt sich … | ist zu = zu:zu after lassen ; kann sich = form:wrong verb ; wird sich = passive:werden
+
+= profi | C1 | transform | Say it with sein + zu.
+< Man muss die Formulare vollständig ausfüllen.
+> Die Formulare {1} vollständig {2}.
+~ The forms must be filled in completely.
+1 | sind | pro:sein + zu | sein + zu = must be done; plural subject. | ist = agree:singular ; werden = passive:werden ; müssen = form:modal kept
+2 | auszufüllen | pro:zu inside a separable verb | zu goes between aus- and füllen. | zu ausfüllen = zu:zu before the prefix ; ausgefüllt = part2:participle ; ausfüllen = zu:missing zu
+
+= profi | C1 | transform | Put it in the Perfekt.
+< Er musste den ganzen Abend arbeiten.
+> Er {1} den ganzen Abend {2}.
+~ He had to work all evening.
+1 | hat | pro:haben with a modal | Modal verbs form the Perfekt with haben. | ist = aux:sein ; hatte = tense:Plusquamperfekt ; wird = tense:future
+2 | arbeiten müssen | pro:Ersatzinfinitiv | Modal + infinitive in the Perfekt: double infinitive. | arbeiten gemusst = part2:participle of the modal ; gearbeitet müssen = part2:participle of the main verb ; gearbeitet gemusst = part2:two participles
+
+= profi | C1 | transform | Make it a guess about the past (Futur II).
+< Wahrscheinlich hat er den Termin vergessen.
+> Er {1} den Termin wohl {2}.
+~ He’ll have forgotten the appointment.
+1 | wird | pro:Futur II with werden | Futur II: werden + participle + haben. | hat = tense:Perfekt ; würde = k2:Konjunktiv ; ist = aux:sein
+2 | vergessen haben | pro:participle + haben | The participle comes before haben at the end. | haben vergessen = order:wrong order ; vergessen sein = aux:sein ; vergessen = form:haben missing
+
+= profi | C2 | transform | Turn the relative clause into a participle before the noun.
+< Das ist ein Problem, das schnell gelöst werden muss.
+> Das ist ein schnell {1} Problem.
+~ This is a problem that needs to be solved quickly.
+1 | zu lösendes | adv:zu + Partizip I | must be done → zu + Partizip I + ending. | gelöstes = adv:Partizip II (already done) ; lösendes = adv:Partizip I (active) ; zu lösende = adj:ending after ein (neuter)
+
+= profi | C1 | fix
+> Wir müssen bald eine Entscheidung {1}.
+~ We have to make a decision soon.
+1 | treffen | pro:eine Entscheidung treffen | Decide = eine Entscheidung treffen (or entscheiden). | machen = fvg:English “make” ; nehmen = fvg:nehmen ; geben = fvg:geben
+
+= profi | C1 | fix
+> Ich habe ihn gestern nicht {1}.
+~ I couldn’t see him yesterday.
+1 | sehen können | pro:Ersatzinfinitiv | Modal + infinitive in the Perfekt: double infinitive. | sehen gekonnt = part2:participle of the modal ; gesehen gekonnt = part2:two participles ; gesehen können = part2:participle of the main verb
+
+= profi | C1 | fix
+> Kannst du es mir geben? — Ja, ich gebe {1} sofort.
+~ Can you give it to me? — Yes, I’ll give it to you right away.
+1 | es dir | pro:two pronouns: accusative first | Two pronouns: accusative before dative. | dir es = order:dative before accusative ; es dich = case:accusative for the receiver ; dich es = case:accusative for the receiver
+
+= profi | C1 | fix
+> Er tut so, als ob er alles {1}.
+~ He acts as if he knew everything.
+1 | wüsste | pro:als ob + Konjunktiv II | als ob takes the Konjunktiv II. | weiß = k2:indicative ; wusste = k2:Präteritum ; wisse = k2:Konjunktiv I
+
+= profi | C1 | fix
+> Er ist sich {1} durchaus bewusst.
+~ He’s fully aware of the danger.
+1 | der Gefahr | pro:sich bewusst + genitive | sich einer Sache bewusst sein takes the genitive: die Gefahr → der Gefahr. | die Gefahr = case:accusative ; über die Gefahr = prep:English “of” ; von der Gefahr = prep:von
+
+= profi | C2 | fix
+> Das neue Gesetz {1} im Januar in Kraft.
+~ The new law comes into force in January.
+1 | tritt | pro:in Kraft treten | in Kraft treten = come into force. | kommt = fvg:kommen ; geht = fvg:gehen ; stellt = fvg:stellen
 `
 };

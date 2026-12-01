@@ -29,7 +29,7 @@
 <header class="hh"><div class="hw">
   <a class="brand" href="./" aria-label="Venn: Italian home"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="vclip"><circle cx="15" cy="20" r="11"/></clipPath></defs><circle cx="15" cy="20" r="11" fill="#d4202c"/><circle cx="25" cy="20" r="11" fill="#2f6fd6"/><circle cx="25" cy="20" r="11" fill="#270e25" clip-path="url(#vclip)"/></svg><span>Venn</span></a>
   <h1 class="vh">Italian practice</h1>
-  <label class="langsel" title="Language: Italian"><span class="flag" aria-hidden="true"><svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/></svg></span><span class="lcode" aria-hidden="true">IT</span><select id="langsel" aria-label="Language" data-ru="../?ru" data-de="../de/" data-tr="../tr/" data-vi="../vi/" data-it="./" data-fr="../fr/" data-uk="../uk/"><option value="ru">Russian</option><option value="de">German</option><option value="tr">Turkish</option><option value="vi">Vietnamese</option><option value="it" selected>Italian</option><option value="fr">French</option><option value="uk">Ukrainian</option></select></label>
+  <label class="langsel" title="Language: Italian"><span class="flag" aria-hidden="true"><svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/></svg></span><span class="lcode" aria-hidden="true">IT</span><select id="langsel" aria-label="Language" data-ru="../?ru" data-de="../de/" data-tr="../tr/" data-vi="../vi/" data-it="./" data-fr="../fr/" data-uk="../uk/"><option value="fr">French</option><option value="de">German</option><option value="it" selected>Italian</option><option value="ru">Russian</option><option value="tr">Turkish</option><option value="uk">Ukrainian</option><option value="vi">Vietnamese</option></select></label>
   <button id="sbtn" class="iconbtn" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
   <a id="me" href="#progress" aria-label="Progress and daily goal"></a>
 </div></header>
@@ -73,6 +73,7 @@
 <section class="tab" id="t-progress" aria-label="Progress" hidden>
   <h2>Progress</h2>
   <div class="panel metoday" id="me-today"></div>
+  <div class="panel treep" id="tree"></div>
   <div class="panel" id="lvl"></div>
   <div class="nums" id="nums"></div>
   <h3 class="sh">Practice calendar</h3>
@@ -114,6 +115,7 @@
 <script src="reading/texts.js"></script>
 <script src="reading/series.js"></script>
 <script src="../shared/me.js"></script>
+<script src="../shared/tree.js"></script>
 <script src="../shared/hub.js"></script>
 <script src="../shared/search.js"></script>
 </body>

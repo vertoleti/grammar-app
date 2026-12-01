@@ -731,6 +731,156 @@ window.CATALOG = [
   "type": "nouns"
  },
  {
+  "id": "de-pro",
+  "href": "pro/",
+  "n": 20,
+  "c": "#7a2a8c",
+  "ru": "Feinheiten",
+  "en": "Fine points",
+  "d": "C1–C2: Funktionsverbgefüge, Ersatzinfinitiv, Modalpartikeln, Nominalstil and more",
+  "group": "adv",
+  "topics": [
+   {
+    "k": "fvg",
+    "name": "Funktionsverbgefüge · zur Verfügung stellen",
+    "lv": "C1",
+    "count": 10
+   },
+   {
+    "k": "ersatz",
+    "name": "Ersatzinfinitiv · hat kommen können",
+    "lv": "C1",
+    "count": 11,
+    "subs": [
+     {
+      "k": "inf",
+      "name": "hat kommen können or hat gekonnt",
+      "r": "ersatz part",
+      "count": 7
+     },
+     {
+      "k": "order",
+      "name": "dass er hat kommen können",
+      "r": "ersatz_order",
+      "count": 4
+     }
+    ]
+   },
+   {
+    "k": "fut2",
+    "name": "Futur II und Vermutung · wird … gewesen sein",
+    "lv": "B2",
+    "count": 9
+   },
+   {
+    "k": "passers",
+    "name": "Passiversatz · ist zu tun, lässt sich tun, -bar",
+    "lv": "C1",
+    "count": 10,
+    "subs": [
+     {
+      "k": "zu",
+      "name": "ist zu tun, bekommt … zugestellt",
+      "r": "p_zu p_bek",
+      "count": 5
+     },
+     {
+      "k": "lassen",
+      "name": "lässt sich tun, -bar",
+      "r": "p_lassen p_bar",
+      "count": 5
+     }
+    ]
+   },
+   {
+    "k": "mp",
+    "name": "Modalpartikeln · doch, ja, mal, eben, wohl",
+    "lv": "B2",
+    "count": 11,
+    "subs": [
+     {
+      "k": "ask",
+      "name": "Requests and questions: mal, denn, etwa",
+      "r": "mp_mal mp_denn mp_etwa",
+      "count": 4
+     },
+     {
+      "k": "state",
+      "name": "Statements: ja, doch, eben, wohl, schon",
+      "r": "mp_ja mp_doch mp_eben mp_wohl mp_schon mp_eig",
+      "count": 7
+     }
+    ]
+   },
+   {
+    "k": "korr",
+    "name": "Korrelate · darauf, dass …; es ist wichtig, dass …",
+    "lv": "C1",
+    "count": 10
+   },
+   {
+    "k": "konn",
+    "name": "Seltene Konnektoren · je … desto, als ob, ohne dass, zumal",
+    "lv": "C1",
+    "count": 13,
+    "subs": [
+     {
+      "k": "comp",
+      "name": "je … desto, als ob, so … dass",
+      "r": "k_je k_alsob k_sodass",
+      "count": 5
+     },
+     {
+      "k": "ohne",
+      "name": "ohne / statt (dass, zu)",
+      "r": "k_ohne k_statt",
+      "count": 4
+     },
+     {
+      "k": "cond",
+      "name": "es sei denn, sofern, zumal",
+      "r": "k_cond k_zumal",
+      "count": 4
+     }
+    ]
+   },
+   {
+    "k": "nom",
+    "name": "Nominalstil · nach der Ankunft des Zuges",
+    "lv": "C2",
+    "count": 10
+   },
+   {
+    "k": "adjrek",
+    "name": "Adjektive mit Kasus · sich einer Sache bewusst",
+    "lv": "C1",
+    "count": 12
+   },
+   {
+    "k": "mf",
+    "name": "Mittelfeld · gibt es ihm, zeigt ihm die Wohnung",
+    "lv": "B2",
+    "count": 12,
+    "subs": [
+     {
+      "k": "obj",
+      "name": "es dir, meiner Schwester ein Buch",
+      "r": "mf_pron mf_noun mf_mix",
+      "count": 8
+     },
+     {
+      "k": "adv",
+      "name": "TeKaMoLo and nicht",
+      "r": "mf_tkml mf_nicht",
+      "count": 4
+     }
+    ]
+   }
+  ],
+  "total": 108,
+  "type": "adv"
+ },
+ {
   "id": "de-chal",
   "href": "challenge/",
   "n": 18,
@@ -769,9 +919,15 @@ window.CATALOG = [
     "name": "Find the mistake",
     "lv": "B1",
     "count": 10
+   },
+   {
+    "k": "profi",
+    "name": "C1–C2: several fine points at once",
+    "lv": "C1",
+    "count": 20
    }
   ],
-  "total": 41,
+  "total": 61,
   "unit": "tasks",
   "type": "tests"
  },

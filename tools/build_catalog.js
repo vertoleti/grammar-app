@@ -120,6 +120,7 @@ const DE = [
   { id: 'de-adv', href: 'adv/', n: 7, c: '#9a7b00', ru: 'Fortgeschritten', en: 'Advanced grammar', d: 'Konjunktiv I, verbs with prepositions, participles (B2–C2)', group: 'adv', src: 'de/adv' },
   { id: 'de-rel', href: 'rel/', n: 17, c: '#00838f', ru: 'Relativsätze & Pronomen', en: 'Clauses and pronouns', d: 'der/dem/dessen, mich or mir, darauf, zu + infinitive, ob', group: 'syntax', src: 'de/rel' },
   { id: 'de-time', href: 'time/', n: 19, c: '#3f6fb5', ru: 'Zeitangaben', en: 'Time expressions', d: 'am Montag, letzte Woche, eines Tages, seit, vor, während: which case', group: 'nouns', src: 'de/time' },
+  { id: 'de-pro', href: 'pro/', n: 20, c: '#5e35b1', ru: 'Feinheiten', en: 'Fine points', d: 'C1–C2: Funktionsverbgefüge, Ersatzinfinitiv, Modalpartikeln, Nominalstil and more', group: 'adv', src: 'de/pro' },
   { id: 'de-chal', href: 'challenge/', n: 18, c: '#b23a48', ru: 'Schwierigere Aufgaben', en: 'Harder tasks', d: 'Several rules in one sentence, rewriting, finding the mistake', group: 'mixed', challenge: 'de/challenge/data.js' },
   { id: 'de-sent', href: 'saetze/', n: 8, c: '#3949ab', ru: 'Sätze', en: 'Sentences', d: 'Translate, word order, dictation, find the mistake', group: 'practice', practice: 'sentences', dir: 'de/saetze' },
   { id: 'de-tables', href: 'tabellen/', n: 9, c: '#5d7a00', ru: 'Tabellen', en: 'Tables', d: 'Fill in conjugation and declension tables', group: 'practice', practice: 'tables', dir: 'de/tabellen' },
