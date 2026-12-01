@@ -2,6 +2,8 @@
    Views (hash): #decks (home), #study[=LEVEL|mine], #browse, #card=ID, #stats, #settings.
    Scheduling follows Anki's defaults: learning steps 1 and 10 minutes, graduating interval 1 day, easy 4 days,
    starting ease 250 %, lapses relearn in 10 minutes. Progress keys are the same as before (prefix + srs, settings, day, custom).
+   A retired word (too easy, or simply known) keeps its schedule in `was` and is never shown again until brought back.
+   Every change stamps the card with m, and resets are recorded in prefix + srs-del, so progress.js can merge two devices card by card.
    Config: window.VOC_CFG { decks, prefix, lang, tts, name, themes, forms }. */
 (function () {
   const VC = window.VOC_CFG, L = VC.lang, DE = L === 'de', K = n => VC.prefix + n;
@@ -60,6 +62,46 @@
   const custom = () => LS.get(K('custom'), []);
   const isMine = c => c.src === 'import' || /^(de-)?my-/.test(c.id);
 
+  // ---------- saving, resetting, retiring, due dates ----------
+  const saveSrs = () => LS.set(K('srs'), srs);
+  function forget(keys) {   // back to new, on every device (the reset is recorded for the sync)
+    const del = LS.get(K('srs-del'), {}), now = Date.now();
+    keys.forEach(k => { if (srs[k]) { delete srs[k]; del[k] = now; } });
+    LS.set(K('srs-del'), del); saveSrs();
+  }
+  const FAR = 36500;   // days: a retired card is "due" in a hundred years, so nothing else in the app counts it as due
+  const isRet = c => ['r', 'p'].some(d => { const x = srs[c.id + '|' + d]; return !!(x && x.ret); });
+  function retire(ids) {
+    const now = Date.now(); let n = 0;
+    ids.forEach(id => { if (!byId[id] || isRet(byId[id])) return; n++; ['r', 'p'].forEach(d => {
+      const k = id + '|' + d, prev = srs[k] || null;
+      srs[k] = { q: 'review', s: 0, ease: DIR[d].ease, ivl: FAR, lap: 0, reps: prev ? prev.reps || 0 : 0, due: now + FAR * DAY, m: now, ret: now, was: prev };
+    }); });
+    saveSrs(); return n;
+  }
+  function unretire(ids) {
+    const now = Date.now(), gone = []; let n = 0;
+    ids.forEach(id => { let hit = false; ['r', 'p'].forEach(d => { const k = id + '|' + d, x = srs[k]; if (!x || !x.ret) return; hit = true;
+      if (x.was) srs[k] = Object.assign({}, x.was, { m: now }); else gone.push(k); }); if (hit) n++; });
+    saveSrs(); if (gone.length) forget(gone); return n;
+  }
+  // Set the due date, as Anki does: the card becomes a review card due in `days` days (0 = now).
+  function setDue(ids, days) {
+    const now = Date.now();
+    ids.forEach(id => {
+      if (byId[id] && isRet(byId[id])) unretire([id]);
+      let ds = ['r', 'p'].filter(d => srs[id + '|' + d]); if (!ds.length) ds = ['r'];
+      ds.forEach(d => {
+        const k = id + '|' + d, x = Object.assign({ s: 0, ease: DIR[d].ease, ivl: 0, lap: 0, reps: 0 }, srs[k] || {});
+        delete x.ret; delete x.was; delete x.pin;
+        x.q = 'review'; x.s = 0; x.ivl = Math.max(1, days || x.ivl || 1); x.due = days ? now + days * DAY : now; x.m = now;
+        srs[k] = x;
+      });
+    });
+    saveSrs();
+  }
+  const dueDate = t => { const d = new Date(t); return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: d.getFullYear() !== new Date().getFullYear() ? 'numeric' : undefined }); };
+
   // ---------- scheduling ----------
   function next(state, rating, now, dir = 'r') {
     const P = DIR[dir] || DIR.r;
@@ -117,7 +159,7 @@
   let MEAS = null;
   function measure() {
     const P = LGX.P || 'gr-', chosen = LS.get(P + 'level', 'all');
-    const share = l => { const ls = cards.filter(c => c.level === l && !isMine(c)); return ls.length ? ls.filter(c => ['young', 'mature'].includes(status(c))).length / ls.length : null; };
+    const share = l => { const ls = cards.filter(c => c.level === l && !isMine(c)); return ls.length ? ls.filter(c => ['young', 'mature', 'retired'].includes(status(c))).length / ls.length : null; };
     const shares = {}; LV.forEach(l => { shares[l] = share(l); });
     const vocab = LV.find(l => shares[l] !== null && shares[l] < 0.8) || LV[LV.length - 1];
     const hist = LS.get(P + 'levels', {}), days = Object.keys(hist).sort(), reached = days.length ? hist[days[days.length - 1]] : '';
@@ -149,7 +191,7 @@
     const prodLeft = Math.max(0, cfg.perDay + (day.extra || 0) - (day.np || 0));              // newly unlocked production cards
     const learn = [], review = [], fresh = [], freshP = [], ahead = []; let learnToday = 0, locked = 0;
     const touchedToday = id => ['r', 'p'].some(d => { const s = srs[id + '|' + d]; return s && s.m && new Date(s.m).toDateString() === new Date(now).toDateString(); });
-    cards.forEach(c => { if (!inScope(c, scope)) return; dirs().forEach(d => {
+    cards.forEach(c => { if (!inScope(c, scope) || isRet(c)) return; dirs().forEach(d => {
       const k = c.id + '|' + d, s = srs[k];
       if (!s) {
         if (!unlocked(c, d)) { locked++; return; }
@@ -179,6 +221,7 @@
     return { learn, review, newCards, ahead, locked, counts: { n: newCards.length, l: learnToday, r: review.length }, nextDue: Object.values(srs).filter(s => s.due > now).reduce((m, s) => Math.min(m, s.due), Infinity) };
   }
   function status(c) {
+    if (isRet(c)) return 'retired';
     const ss = ['r', 'p'].map(d => srs[c.id + '|' + d]).filter(Boolean);
     if (!ss.length) return 'new';
     if (ss.some(s => s.q !== 'review')) return 'learning';
@@ -287,7 +330,7 @@ ${c.notes ? `<div class="fc-sec"><h4>Note</h4><p>${esc(strip(c.notes))}</p></div
     const hint = (+localStorage.getItem('gr-vtaps') || 0) < 6;
     frame('study', '', `<div class="fc-studytop"><a class="fc-x" href="#decks" aria-label="Close">✕</a>
 <span class="fc-left"><em class="n${state === 'new' ? ' on' : ''}">${q.counts.n}</em><em class="l${state === 'learning' ? ' on' : ''}">${q.counts.l}</em><em class="r${state === 'review' ? ' on' : ''}">${q.counts.r}</em></span>
-<button class="fc-x" data-act="undo" aria-label="Undo" ${S.undo.length ? '' : 'disabled'}>↶</button></div>
+<span class="fc-tr"><button class="fc-ret" data-act="retire" title="I know this word: don’t show it again">Retire</button><button class="fc-x" data-act="undo" aria-label="Undo" ${S.undo.length ? '' : 'disabled'}>↶</button></span></div>
 <article class="fc-card${S.shown ? ' shown' : ''}" id="fcard"><div class="fc-meta"><span>${c.level}${c.theme && THEMES[c.theme] ? ' · ' + esc(String(THEMES[c.theme]).split(' · ').pop()) : ''}</span><span>${d === 'r' ? `${TL} → EN · recognise` : `EN → ${TL} · recall`}</span></div>
 <div class="fc-front">${front}</div>${back}<span class="fc-flash" aria-hidden="true"></span></article>
 ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe right Good, left Again' : 'Tap the card to see the answer · double-tap if you knew it'}</p>` : ''}
@@ -322,11 +365,26 @@ ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe 
   }
   function undo() {
     const u = S.undo.pop(); if (!u) return;
-    if (u.prev) srs[u.k] = u.prev; else delete srs[u.k];
-    LS.set(K('srs'), srs);
+    const now = Date.now();
+    if (u.ret) {   // a word retired during study comes back with its old schedule
+      ['r', 'p'].forEach(d => { const k = u.ret + '|' + d; if (u.prev[d]) srs[k] = Object.assign({}, u.prev[d], { m: now }); });
+      const gone = ['r', 'p'].filter(d => !u.prev[d]).map(d => u.ret + '|' + d); saveSrs(); if (gone.length) forget(gone);
+      S.cur = u.k; S.shown = false; viewStudy(); return;
+    }
+    if (u.prev) { srs[u.k] = Object.assign({}, u.prev, { m: now }); saveSrs(); } else forget([u.k]);
     if (u.wasNew) { const d = dayInfo(); if (u.dir === 'p' && cfg.dir !== 'p') d.np = Math.max(0, (d.np || 0) - 1); else d.n = Math.max(0, d.n - 1); LS.set(K('day'), d); }
     const log = LS.get(K('log'), {}), x = log[dk()]; if (x) { x.r = Math.max(0, x.r - 1); LS.set(K('log'), log); }
     S.done = Math.max(0, S.done - 1); S.cur = u.k; S.shown = true; viewStudy();
+  }
+  // Retire the word on screen: both directions, until you bring it back (Browse, Retired)
+  function retireCur() {
+    if (!S.cur) return;
+    const id = S.cur.split('|')[0], prev = {};
+    ['r', 'p'].forEach(d => { const x = srs[id + '|' + d]; prev[d] = x ? Object.assign({}, x) : null; });
+    S.undo.push({ ret: id, prev, k: S.cur });
+    retire([id]);
+    const f = document.querySelector('.fc-flash'); if (f) { f.textContent = 'Retired'; f.className = 'fc-flash on retired'; }
+    setTimeout(() => { pickNext(); viewStudy(); }, 320);
   }
   function quick(r, label) {
     const f = document.querySelector('.fc-flash'); if (f) { f.textContent = label; f.className = 'fc-flash on ' + (r === 1 ? 'again' : 'good'); }
@@ -352,37 +410,76 @@ ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe 
   }
 
   // ---------- browse and card detail ----------
-  let B = { q: '', f: 'all', shown: 60 };
+  let B = { q: '', f: 'all', lv: 'all', shown: 60, arm: '', msg: '', undo: null };
+  const lvMatch = c => B.lv === 'all' || c.level === B.lv;
   function viewBrowse() {
-    const cnt = { all: cards.length, new: 0, learning: 0, young: 0, mature: 0, hard: 0, mine: 0 };
-    cards.forEach(c => { const s = status(c); cnt[s]++; if (hardCard(c)) cnt.hard++; if (isMine(c)) cnt.mine++; });
-    const F = [['all', 'All'], ['new', 'New'], ['learning', 'Learning'], ['young', 'Young'], ['mature', 'Mature'], ['hard', 'Hard'], ['mine', 'Mine']].filter(([k]) => k === 'all' || cnt[k]);
+    const cnt = { all: 0, new: 0, learning: 0, young: 0, mature: 0, hard: 0, mine: 0, retired: 0 };
+    cards.forEach(c => { if (!lvMatch(c)) return; cnt.all++; const s = status(c); cnt[s]++; if (hardCard(c) && s !== 'retired') cnt.hard++; if (isMine(c)) cnt.mine++; });
+    const F = [['all', 'All'], ['new', 'New'], ['learning', 'Learning'], ['young', 'Young'], ['mature', 'Mature'], ['hard', 'Hard'], ['retired', 'Retired'], ['mine', 'Mine']].filter(([k]) => k === 'all' || cnt[k] || B.f === k);
+    const lvs = LV.filter(l => cards.some(c => c.level === l));
     frame('browse', 'Browse', `<div class="fc-search"><input id="bq" type="search" placeholder="Search ${LNAME} or English" value="${esc(B.q)}" autocomplete="off" lang="${L}"></div>
+<div class="fc-chips" id="blv">${[['all', 'All levels']].concat(lvs.map(l => [l, l])).map(([k, n]) => `<button data-lv="${k}" aria-pressed="${B.lv === k}">${n}</button>`).join('')}</div>
 <div class="fc-chips" id="bf">${F.map(([k, n]) => `<button data-f="${k}" aria-pressed="${B.f === k}">${n} <small>${cnt[k]}</small></button>`).join('')}</div>
+<div class="fc-bulk" id="bb"></div>
 <ul class="fc-list" id="bl"></ul><button class="fc-btn wide" id="bm" hidden>Show more</button>`);
     list();
-    $('bq').addEventListener('input', () => { B.q = $('bq').value; B.shown = 60; list(); });
-    $('bf').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; B.f = b.dataset.f; B.shown = 60; $('bf').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); list(); });
+    $('bq').addEventListener('input', () => { B.q = $('bq').value; B.shown = 60; B.arm = ''; list(); });
+    $('bf').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; B.f = b.dataset.f; B.shown = 60; B.arm = ''; B.msg = ''; $('bf').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); list(); });
+    $('blv').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; B.lv = b.dataset.lv; B.shown = 60; B.arm = ''; B.msg = ''; viewBrowse(); });
     $('bm').addEventListener('click', () => { B.shown += 60; list(); });
+    $('bb').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const act = b.dataset.bulk, items = shown();
+      if (act === 'undo' && B.undo) {
+        const now = Date.now(), gone = [];
+        Object.entries(B.undo).forEach(([k, x]) => { if (x) srs[k] = Object.assign({}, x, { m: now }); else if (srs[k]) gone.push(k); });
+        saveSrs(); if (gone.length) forget(gone); B.undo = null; B.msg = 'Undone.'; MEAS = null; viewBrowse(); return;
+      }
+      if (B.arm !== act) { B.arm = act; list(); return; }   // first tap asks, the second one does it
+      const ids = items.map(c => c.id), snap = {};
+      ids.forEach(id => ['r', 'p'].forEach(d => { const k = id + '|' + d; snap[k] = srs[k] ? Object.assign({}, srs[k]) : null; }));
+      let n = 0;
+      if (act === 'retire') n = retire(ids.filter(id => !isRet(byId[id])));
+      else if (act === 'back') n = unretire(ids);
+      else if (act === 'today') { setDue(ids, 0); n = ids.length; }
+      B.undo = snap; B.arm = ''; MEAS = null;
+      B.msg = act === 'retire' ? `Retired ${n} word${n === 1 ? '' : 's'}. They won’t come up again.` : act === 'back' ? `Brought back ${n} word${n === 1 ? '' : 's'}.` : `${n} word${n === 1 ? ' is' : 's are'} due now.`;
+      viewBrowse();
+    });
   }
+  const shown = () => { const q = fold(B.q.trim()); return cards.filter(c => lvMatch(c) && (B.f === 'all' || (B.f === 'hard' ? hardCard(c) && !isRet(c) : B.f === 'mine' ? isMine(c) : status(c) === B.f)) && (!q || fold(c.term + ' ' + c.meaning).includes(q))); };
   function list() {
-    const q = fold(B.q.trim()), now = Date.now();
-    const items = cards.filter(c => (B.f === 'all' || (B.f === 'hard' ? hardCard(c) : B.f === 'mine' ? isMine(c) : status(c) === B.f)) && (!q || fold(c.term + ' ' + c.meaning).includes(q)));
+    const now = Date.now(), items = shown();
     $('bl').innerHTML = items.slice(0, B.shown).map(c => {
-      const st = status(c), due = Math.min(...['r', 'p'].map(d => (srs[c.id + '|' + d] || {}).due || Infinity));
-      const dfs = ['r', 'p'].map(d => difficulty(srs[c.id + '|' + d], d)).filter(Boolean), df = dfs.includes('hard') ? 'hard' : dfs.includes('medium') ? 'medium' : dfs[0] || '';
-      return `<li><a href="#card=${encodeURIComponent(c.id)}"><span class="fc-lt"><b lang="${L}">${esc(c.term)}</b><small>${esc(c.meaning)}</small></span><span class="fc-lr"><i class="fc-st ${st}">${st}</i>${df && df !== 'easy' ? ` <i class="fc-df ${df}">${df}</i>` : ''}<small>${c.level}${isFinite(due) ? ' · ' + (due <= now ? 'due' : fmt(due - now)) : ''}</small></span></a></li>`;
+      const st = status(c), due = st === 'retired' ? Infinity : Math.min(...['r', 'p'].map(d => (srs[c.id + '|' + d] || {}).due || Infinity));
+      const dfs = st === 'retired' ? [] : ['r', 'p'].map(d => difficulty(srs[c.id + '|' + d], d)).filter(Boolean), df = dfs.includes('hard') ? 'hard' : dfs.includes('medium') ? 'medium' : dfs[0] || '';
+      return `<li><a href="#card=${encodeURIComponent(c.id)}"><span class="fc-lt"><b lang="${L}">${esc(c.term)}</b><small>${esc(c.meaning)}</small></span><span class="fc-lr"><i class="fc-st ${st}">${st}</i>${df && df !== 'easy' ? ` <i class="fc-df ${df}">${df}</i>` : ''}<small>${c.level}${isFinite(due) ? ' · ' + (due <= now ? 'due' : 'due ' + fmt(due - now)) : ''}</small></span></a></li>`;
     }).join('') || '<li class="fc-none">No cards match.</li>';
     $('bm').hidden = items.length <= B.shown;
+    // actions for everything listed (with the level, filter and search above)
+    const live = items.filter(c => !isRet(c)).length, ret = items.length - live;
+    const btn = (act, label, ask) => `<button class="fc-btn${B.arm === act ? ' armed' : ''}" data-bulk="${act}">${B.arm === act ? ask : label}</button>`;
+    $('bb').innerHTML = (items.length ? `<div class="fc-row">${live ? btn('retire', `Retire ${live === items.length ? 'all ' : ''}${live}`, `Tap again to retire ${live} word${live === 1 ? '' : 's'}`) : ''}${ret ? btn('back', `Bring back ${ret}`, `Tap again to bring back ${ret}`) : ''}${live && B.f !== 'new' ? btn('today', `Make ${live} due now`, `Tap again: ${live} due now`) : ''}</div>` : '')
+      + (B.msg ? `<p class="fc-msg">${esc(B.msg)}${B.undo ? ' <button class="fc-link" data-bulk="undo">Undo</button>' : ''}</p>` : '')
+      + (items.length && B.f === 'all' && !B.q && !B.msg ? `<p class="fc-note">Too easy? Pick a level and <b>New</b>, then retire them all: they stop coming up in Study, and count as known.</p>` : '');
   }
   function viewCard(id) {
     const c = byId[id]; if (!c) { location.hash = '#browse'; return; }
-    const rows = ['r', 'p'].map(d => { const s2 = srs[id + '|' + d], df = difficulty(s2, d); return `<tr><th>${d === 'r' ? `${TL} → EN · recognise` : `EN → ${TL} · recall`}</th><td>${!s2 ? (unlocked(c, d) ? 'new' : 'unlocks later') : s2.q === 'review' ? `every ${fmt(s2.ivl * DAY)}` : 'learning'}</td><td>${df ? `<i class="fc-df ${df}">${df}</i>` : ''}</td><td>${s2 ? `${s2.reps || 0} reviews${s2.lap ? ` · ${s2.lap} lapse${s2.lap > 1 ? 's' : ''}` : ''}` : ''}</td></tr>`; }).join('');
+    const ret = isRet(c), now = Date.now();
+    const rows = ['r', 'p'].map(d => { const s2 = srs[id + '|' + d], df = ret ? '' : difficulty(s2, d);
+      const when = ret ? 'retired' : !s2 ? (unlocked(c, d) ? 'new' : 'unlocks later') : s2.q === 'review' ? `every ${fmt(s2.ivl * DAY)}` : 'learning';
+      const due = ret || !s2 ? '' : s2.due <= now ? '<b>due now</b>' : `due ${dueDate(s2.due)}`;
+      return `<tr><th>${d === 'r' ? `${TL} → EN · recognise` : `EN → ${TL} · recall`}</th><td>${when}${due ? `<br><small>${due}</small>` : ''}</td><td>${df ? `<i class="fc-df ${df}">${df}</i>` : ''}</td><td>${s2 && !ret ? `${s2.reps || 0} reviews${s2.lap ? ` · ${s2.lap} lapse${s2.lap > 1 ? 's' : ''}` : ''}` : ''}</td></tr>`; }).join('');
+    const D = (n, l) => `<button class="fc-btn" data-act="due" data-d="${n}" data-id="${esc(id)}">${l}</button>`;
     frame('browse', '', `<p class="fc-crumb"><a href="#browse">‹ Browse</a></p><article class="fc-card static"><div class="fc-meta"><span>${c.level} · ${esc(String(THEMES[c.theme] || c.theme).split(' · ').pop())}</span><span>${status(c)}</span></div>
 <div class="fc-front"><p class="fc-term" lang="${L}">${esc(c.term)}</p><p class="fc-info">${esc(info(c))}</p>${TTS ? '<button class="fc-say" data-act="saycard" aria-label="Listen">▶</button>' : ''}<p class="fc-mean sm">${esc(c.meaning)}</p></div>
 <div class="fc-back-side">${formTable(c)}${c.grammar ? `<div class="fc-sec"><h4>Grammar</h4><p>${esc(c.grammar)}</p></div>` : ''}${c.ex ? `<div class="fc-sec fc-ex"><h4>Example</h4><p lang="${L}">${esc(strip(c.ex))}</p><p class="fc-en">${esc(strip(c.exEn))}</p></div>` : ''}
 <div class="fc-sec"><h4>Your progress</h4><div class="fc-tw"><table class="plain">${rows}</table></div></div></div></article>
-<div class="fc-row"><button class="fc-btn" data-act="learnnow" data-id="${esc(id)}">${pinned(c) ? 'In today’s queue ✓' : 'Study it today'}</button><button class="fc-btn" data-act="reset" data-id="${esc(id)}">Reset progress</button>${isMine(c) ? `<button class="fc-btn danger" data-act="del" data-id="${esc(id)}">Delete card</button>` : ''}</div>`, { right: '' });
+${ret ? `<p class="fc-note">Retired ${dueDate(Math.max(...['r', 'p'].map(d => (srs[id + '|' + d] || {}).ret || 0)))}: this word doesn’t come up in Study. Bring it back to continue where you left off.</p>` : ''}
+<div class="fc-row">${ret ? `<button class="fc-btn" data-act="unretire1" data-id="${esc(id)}">Bring back</button>` : `<button class="fc-btn" data-act="learnnow" data-id="${esc(id)}">${pinned(c) ? 'In today’s queue ✓' : 'Study it today'}</button><button class="fc-btn" data-act="retire1" data-id="${esc(id)}">Retire (too easy)</button>`}<button class="fc-btn" data-act="reset" data-id="${esc(id)}">Reset progress</button>${isMine(c) ? `<button class="fc-btn danger" data-act="del" data-id="${esc(id)}">Delete card</button>` : ''}</div>
+<section class="fc-panel fc-due"><h3>Set due date</h3><div class="fc-row">${D(0, 'Now')}${D(1, 'Tomorrow')}${D(7, 'In a week')}${D(30, 'In a month')}</div>
+<div class="fc-row"><input id="duen" class="fc-num-in" type="number" inputmode="numeric" min="0" max="3650" placeholder="days" aria-label="Due in this many days"><button class="fc-btn" data-act="due" data-d="x" data-id="${esc(id)}">Set</button></div>
+<p class="fc-note">The card becomes a review card due on that day; its interval becomes that many days. Reset progress makes it new again.</p></section>`, { right: '' });
     if (!forms) loadForms().then(() => { if (location.hash === '#card=' + encodeURIComponent(id)) viewCard(id); });
   }
 
@@ -393,24 +490,24 @@ ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe 
   }
   function viewStats() {
     const log = LS.get(K('log'), {}), now = Date.now();
-    const st = { new: 0, learning: 0, young: 0, mature: 0 }; cards.forEach(c => st[status(c)]++);
+    const st = { new: 0, learning: 0, young: 0, mature: 0, retired: 0 }; cards.forEach(c => st[status(c)]++);
     const tot = cards.length || 1;
     const days14 = [...Array(14)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 13 + i); return d; });
     const rev = days14.map(d => (log[dk(d)] || {}).r || 0);
     let r30 = 0, a30 = 0; const dr = { r: [0, 0], p: [0, 0] };
     for (let i = 0; i < 30; i++) { const d = new Date(); d.setDate(d.getDate() - i); const x = log[dk(d)]; if (x) { r30 += x.r; a30 += x.a; ['r', 'p'].forEach(k => { dr[k][0] += x['r' + k] || 0; dr[k][1] += x['a' + k] || 0; }); } }
-    const byDir = ['r', 'p'].map(k => { const vals = Object.entries(srs).filter(([kk]) => kk.endsWith('|' + k)).map(([, v]) => v), learned = vals.filter(v => v.q === 'review').length; const lv = { easy: 0, medium: 0, hard: 0 }; vals.forEach(v => { const df = difficulty(v, k); if (df) lv[df]++; }); return { k, n: vals.length, learned, lv, ret: dr[k][0] ? Math.round((1 - dr[k][1] / dr[k][0]) * 100) : null }; });
+    const byDir = ['r', 'p'].map(k => { const vals = Object.entries(srs).filter(([kk, v]) => kk.endsWith('|' + k) && !v.ret).map(([, v]) => v), learned = vals.filter(v => v.q === 'review').length; const lv = { easy: 0, medium: 0, hard: 0 }; vals.forEach(v => { const df = difficulty(v, k); if (df) lv[df]++; }); return { k, n: vals.length, learned, lv, ret: dr[k][0] ? Math.round((1 - dr[k][1] / dr[k][0]) * 100) : null }; });
     const fc = [...Array(7)].map((_, i) => { const s0 = new Date(); s0.setHours(0, 0, 0, 0); const a = s0.getTime() + i * DAY, b = a + DAY; return Object.values(srs).filter(s => s.q === 'review' && (i === 0 ? s.due < b : s.due >= a && s.due < b)).length; });
     const wd = d => d.toLocaleDateString('en', { weekday: 'narrow' });
     let streak = 0; { const d = new Date(); if (!(log[dk(d)] || {}).r) d.setDate(d.getDate() - 1); while ((log[dk(d)] || {}).r) { streak++; d.setDate(d.getDate() - 1); } }
     const td = log[dk()] || { r: 0, a: 0, n: 0 };
     frame('stats', 'Statistics', `<div class="fc-grid4">${num(td.r, '', 'reviews today')}${num(td.n, '', 'new today')}${num(streak, '', 'day streak')}${num(r30 ? Math.round((1 - a30 / r30) * 100) + '%' : '–', '', 'right, 30 days')}</div>
-<section class="fc-panel"><h3>Your cards</h3><div class="fc-stack">${['mature', 'young', 'learning', 'new'].map(k => `<i class="${k}" style="flex:${st[k]}"></i>`).join('')}</div>
-<ul class="fc-legend">${[['mature', 'Mature', 'interval 3 weeks or more'], ['young', 'Young', 'learned, shorter interval'], ['learning', 'Learning', 'in the learning steps'], ['new', 'New', 'not seen yet']].map(([k, n, s]) => `<li><i class="${k}"></i><b>${st[k]}</b> ${n} <small>${s}</small></li>`).join('')}</ul></section>
+<section class="fc-panel"><h3>Your cards</h3><div class="fc-stack">${['retired', 'mature', 'young', 'learning', 'new'].map(k => `<i class="${k}" style="flex:${st[k]}"></i>`).join('')}</div>
+<ul class="fc-legend">${[['retired', 'Retired', 'too easy, not shown'], ['mature', 'Mature', 'interval 3 weeks or more'], ['young', 'Young', 'learned, shorter interval'], ['learning', 'Learning', 'in the learning steps'], ['new', 'New', 'not seen yet']].map(([k, n, s]) => `<li><i class="${k}"></i><b>${st[k]}</b> ${n} <small>${s}</small></li>`).join('')}</ul></section>
 <section class="fc-panel"><h3>By direction</h3><table class="fc-dir"><thead><tr><th></th><th>started</th><th>learned</th><th>right (30 d)</th><th>easy · medium · hard</th></tr></thead><tbody>${byDir.map(x => `<tr><th>${x.k === 'r' ? `${TL} → EN<small>recognise</small>` : `EN → ${TL}<small>recall</small>`}</th><td>${x.n}</td><td>${x.learned}</td><td>${x.ret === null ? '–' : x.ret + '%'}</td><td><i class="fc-df easy">${x.lv.easy}</i> <i class="fc-df medium">${x.lv.medium}</i> <i class="fc-df hard">${x.lv.hard}</i></td></tr>`).join('')}</tbody></table><p class="fc-note">Recall is usually harder: expect fewer right answers there, and more cards marked hard.</p></section>
 <section class="fc-panel"><h3>Reviews, last 14 days</h3>${bars(rev, days14.map(wd))}</section>
 <section class="fc-panel"><h3>Due in the next 7 days</h3>${bars(fc, fc.map((_, i) => { const d = new Date(); d.setDate(d.getDate() + i); return i ? wd(d) : 'today'; }), 'fc')}</section>
-<section class="fc-panel"><h3>Learned by level</h3><ul class="fc-lvl">${LEVELS.map(l => { const ls = cards.filter(c => c.level === l.code); if (!ls.length) return ''; const n = ls.filter(c => ['young', 'mature'].includes(status(c))).length; return `<li><b>${l.code}</b><i class="fc-bar"><i style="width:${Math.round(n / ls.length * 100)}%"></i></i><span>${n}/${ls.length}</span></li>`; }).join('')}</ul></section>`);
+<section class="fc-panel"><h3>Learned by level</h3><ul class="fc-lvl">${LEVELS.map(l => { const ls = cards.filter(c => c.level === l.code); if (!ls.length) return ''; const n = ls.filter(c => ['young', 'mature', 'retired'].includes(status(c))).length; return `<li><b>${l.code}</b><i class="fc-bar"><i style="width:${Math.round(n / ls.length * 100)}%"></i></i><span>${n}/${ls.length}</span></li>`; }).join('')}</ul></section>`);
   }
 
   // ---------- settings ----------
@@ -425,6 +522,8 @@ ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe 
 <label class="fc-check"><input type="checkbox" id="stype" ${cfg.type ? 'checked' : ''}> Type the answer on EN → ${TL} cards</label>
 <label class="fc-check"><input type="checkbox" id="sauto" ${cfg.auto ? 'checked' : ''}> Read ${LNAME} words aloud automatically</label>
 <p class="fc-note"><b>${TL} → EN (recognise)</b> is the easier direction: steps 1 and 10 minutes, then 1 day, “Easy” 4 days. <b>EN → ${TL} (recall)</b> is harder, so it has an extra 1-hour step, starts with a lower ease, “Easy” gives 3 days and intervals grow a little more slowly. A word’s EN → ${TL} card only appears once you recognise it reliably (its ${TL} → EN card is due in ${UNLOCK} days or more).</p></section>
+<section class="fc-panel"><h3>Words that are too easy</h3><p class="fc-note">Retire every word of a level you haven’t started yet: they stop coming up in Study and count as known. Retire single words from a card (Retire) or from Browse; the Retired filter in Browse brings them back.</p>
+<div class="fc-row" id="sret">${LV.map(l => { const n = cards.filter(c => c.level === l && status(c) === 'new' && !isMine(c)).length; return n ? `<button class="fc-btn" data-lv="${l}">${l} · ${n} new</button>` : ''; }).join('')}</div><p class="fc-msg" id="sretm">${(() => { const n = cards.filter(isRet).length; return n ? `${n} word${n === 1 ? '' : 's'} retired.` : ''; })()}</p></section>
 <section class="fc-panel"><h3>Add cards</h3><form id="addf" class="fc-form"><input id="at" required placeholder="${LGX.t.word}" lang="${L}"><input id="am" required placeholder="Meaning in English"><div class="lk-sugs" id="asug"></div><input id="ae" placeholder="Example sentence (optional)" lang="${L}"><button class="fc-go">Add card</button></form><p class="fc-msg" id="amsg"></p></section>
 <section class="fc-panel"><h3>Import from Anki</h3><p class="fc-note">Paste or open an Anki text export (.txt or .tsv). With a <code>#columns:</code> header all fields are kept; otherwise column 1 is ${LNAME} and column 2 English.</p>
 <input type="file" id="ifile" accept=".txt,.tsv,.csv,text/plain"><textarea id="itext" rows="4" placeholder="${LGX.t.ex}"></textarea>
@@ -438,6 +537,13 @@ ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe 
     segBind('sfol', v => { cfg.follow = v === '1'; MEAS = null; saveCfg(); route(); });
     segBind('slv', (v, b) => { const on = cfg.levels.includes(v); if (on && cfg.levels.length === 1) return; cfg.levels = on ? cfg.levels.filter(x => x !== v) : LV.filter(x => x === v || cfg.levels.includes(x)); b.setAttribute('aria-pressed', !on); });
     $('sth').addEventListener('change', () => { cfg.theme = $('sth').value; saveCfg(); });
+    $('sret').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return; const l = b.dataset.lv;
+      const ids = cards.filter(c => c.level === l && status(c) === 'new' && !isMine(c)).map(c => c.id);
+      if (!b.classList.contains('armed')) { $('sret').querySelectorAll('.armed').forEach(x => { x.classList.remove('armed'); x.textContent = x.dataset.t; }); b.dataset.t = b.textContent; b.classList.add('armed'); b.textContent = `Tap again to retire ${ids.length} ${l} words`; return; }
+      const n = retire(ids); MEAS = null; b.remove();
+      $('sretm').textContent = `Retired ${n} ${l} word${n === 1 ? '' : 's'}. Browse › Retired brings them back.`;
+    });
     $('sauto').addEventListener('change', () => { cfg.auto = $('sauto').checked; saveCfg(); });
     $('stype').addEventListener('change', () => { cfg.type = $('stype').checked; saveCfg(); });
     let st2 = null;
@@ -510,13 +616,17 @@ ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe 
     if (a === 'show') show();
     else if (a === 'rate') rate(+b.dataset.r);
     else if (a === 'undo') undo();
+    else if (a === 'retire') retireCur();
     else if (a === 'say' && c) say(c.term);
     else if (a === 'sayex' && c) say(c.ex);
     else if (a === 'saycard') { const m = location.hash.match(/card=(.+)/); if (m) say(byId[decodeURIComponent(m[1])].term); }
     else if (a === 'more') { const d = dayInfo(); d.extra = (d.extra || 0) + 10; LS.set(K('day'), d); location.hash = '#study'; route(); }
-    else if (a === 'learnnow') { const k = b.dataset.id + '|r'; if (!srs[k]) srs[k] = { q: 'learn', s: 0, ease: 2.5, ivl: 0, lap: 0, reps: 0, due: Date.now(), m: Date.now(), pin: true }; else { srs[k].due = Date.now(); srs[k].pin = true; } LS.set(K('srs'), srs); b.textContent = 'In today’s queue ✓'; }
-    else if (a === 'reset' && confirm('Reset the progress of this card? It becomes new again.')) { ['r', 'p'].forEach(d => delete srs[b.dataset.id + '|' + d]); LS.set(K('srs'), srs); route(); }
-    else if (a === 'del' && confirm('Delete this card?')) { LS.set(K('custom'), custom().filter(x => x.id !== b.dataset.id)); ['r', 'p'].forEach(d => delete srs[b.dataset.id + '|' + d]); LS.set(K('srs'), srs); setCards(cards.filter(x => x.id !== b.dataset.id)); location.hash = '#browse'; }
+    else if (a === 'learnnow') { const k = b.dataset.id + '|r'; if (!srs[k]) srs[k] = { q: 'learn', s: 0, ease: 2.5, ivl: 0, lap: 0, reps: 0, due: Date.now(), m: Date.now(), pin: true }; else { srs[k].due = Date.now(); srs[k].pin = true; srs[k].m = Date.now(); } LS.set(K('srs'), srs); b.textContent = 'In today’s queue ✓'; }
+    else if (a === 'reset' && confirm('Reset the progress of this card? It becomes new again.')) { forget(['r', 'p'].map(d => b.dataset.id + '|' + d)); route(); }
+    else if (a === 'retire1') { retire([b.dataset.id]); route(); }
+    else if (a === 'unretire1') { unretire([b.dataset.id]); route(); }
+    else if (a === 'due') { const n = b.dataset.d === 'x' ? Math.round(+(($('duen') || {}).value || NaN)) : +b.dataset.d; if (n >= 0 && n <= 3650) { setDue([b.dataset.id], n); route(); } }
+    else if (a === 'del' && confirm('Delete this card?')) { LS.set(K('custom'), custom().filter(x => x.id !== b.dataset.id)); forget(['r', 'p'].map(d => b.dataset.id + '|' + d)); setCards(cards.filter(x => x.id !== b.dataset.id)); location.hash = '#browse'; }
   });
   document.addEventListener('submit', e => { if (e.target.id === 'ftype') { e.preventDefault(); check(); } });
   document.addEventListener('keydown', e => {

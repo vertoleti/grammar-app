@@ -12,6 +12,7 @@ window.GRSetTheme = function (t) { try { if (t === 'light' || t === 'dark') { lo
   const PREFIXES = ['vom-', 'cases-', 'aspect-', 'numbers-', 'advanced-', 'prep-', 'compare-', 'voc-', 'gr-', 'mix-', 'placement-', 'sent-', 'tables-', 'gov-', 'pron-', 'chal-', 'de-', 'tr-', 'vi-', 'it-', 'fr-', 'uk-'];
   const META = 'gr-meta', SYNC = 'gr-sync', FILE = 'grammar-app-progress.json';
   const SKIP = new Set([META, SYNC, 'gr-auth']);
+  const isSrs = k => /(^|-)voc-srs$/.test(k), isDel = k => /(^|-)voc-srs-del$/.test(k);   // flashcard schedules and their resets
   const tracked = k => typeof k === 'string' && !SKIP.has(k) && PREFIXES.some(p => k.startsWith(p));
   let ls; try { ls = window.localStorage; ls.getItem('x'); } catch (e) { ls = null; }
   const listeners = new Set();
@@ -50,11 +51,15 @@ window.GRSetTheme = function (t) { try { if (t === 'light' || t === 'dark') { lo
     Object.entries(snap.data).forEach(([k, rec]) => {
       if (!tracked(k) || !rec) return;
       const localT = meta[k] || 0;
-      if (k === 'voc-srs' && rec.v && ls.getItem(k)) {
-        // Card by card: keep the most recently reviewed version of each card.
+      if ((isSrs(k) || isDel(k)) && rec.v && ls.getItem(k)) {
+        // Flashcard schedules, card by card: keep the most recently changed version of each card.
+        // The -del key records when cards were reset, so a reset on one device also resets them on the other.
         let a, b; try { a = JSON.parse(ls.getItem(k)) || {}; b = JSON.parse(rec.v) || {}; } catch (e) { return; }
         let ch = false;
-        Object.entries(b).forEach(([id, c]) => { if (!a[id] || (c.m || 0) > (a[id].m || 0)) { a[id] = c; ch = true; } });
+        Object.entries(b).forEach(([id, c]) => {
+          if (isDel(k)) { if ((+c || 0) > (+a[id] || 0)) { a[id] = c; ch = true; } }
+          else if (!a[id] || (c.m || 0) > (a[id].m || 0)) { a[id] = c; ch = true; }
+        });
         if (ch) { rawSet.call(ls, k, JSON.stringify(a)); meta[k] = Math.max(localT, rec.t || 0); changed = true; }
         return;
       }
@@ -62,6 +67,13 @@ window.GRSetTheme = function (t) { try { if (t === 'light' || t === 'dark') { lo
         if (rec.v === null) rawRemove.call(ls, k); else rawSet.call(ls, k, rec.v);
         meta[k] = rec.t; changed = true;
       }
+    });
+    // drop cards that were reset after their last change
+    keys().filter(isSrs).forEach(k => {
+      const del = readJSON(k + '-del', null); if (!del) return;
+      const a = readJSON(k, {}); let ch = false;
+      Object.keys(a).forEach(id => { if (del[id] && del[id] >= (a[id].m || 0)) { delete a[id]; ch = true; } });
+      if (ch) { rawSet.call(ls, k, JSON.stringify(a)); changed = true; }
     });
     rawSet.call(ls, META, JSON.stringify(meta));
     return changed;

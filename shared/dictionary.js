@@ -97,7 +97,7 @@
         else if (a.dataset.act === 'learn' && window.GRLookup) { window.GRLookup.pin(L, a.dataset.id); view(); }
         else if (a.dataset.act === 'del' && confirm('Remove this word from your dictionary and flashcards?')) {
           LS.set(VP + 'custom', LS.get(VP + 'custom', []).filter(c => c.id !== a.dataset.id));
-          const s = LS.get(VP + 'srs', {}); ['r', 'p'].forEach(d => delete s[a.dataset.id + '|' + d]); LS.set(VP + 'srs', s);
+          const s = LS.get(VP + 'srs', {}), del = LS.get(VP + 'srs-del', {}); ['r', 'p'].forEach(d => { delete s[a.dataset.id + '|' + d]; del[a.dataset.id + '|' + d] = Date.now(); }); LS.set(VP + 'srs-del', del); LS.set(VP + 'srs', s);
           cards = cards.filter(c => c.id !== a.dataset.id); view();
         }
         return;
