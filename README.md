@@ -75,6 +75,16 @@ Both lines record progress per exercise type with the coach, and wrong answers c
 
 `mix/` is one short daily session across every grammar line: mistakes that are due again come first, then one recommended question per line, lines with the most left to learn first. `placement/` asks four questions at each level from A1 to B2; passing a level takes 3 of 4. Accepting the result sets your level one above the highest level passed and marks the topics up to it as known. Both are built from all the lines' `data.js` files by `shared/multi.js`, and `tools/build_pages.py` generates their pages.
 
+## Grammar reviews (v63)
+
+Every grammar exercise now feeds an Anki-like schedule, in `shared/coach.js` (`GRCoach.srs`), stored per language in `<prefix>gram-srs` and synced card by card like the flashcards.
+
+- **Cards**: one per grammar rule (`L:<line>:<topic>:<rule>`; a review shows a fresh sentence for that rule), one per kind of harder task and level (`C:<id>:<type>:<level>`), and one per sentence-practice sentence (`S:<id>:<key>`). A card is made the first time you answer it.
+- **Grading** is automatic: a wrong answer brings the card back tomorrow; a right one pushes it out by its ease (2.5 to start), further when the answer was fast, less when it was slow. Right answers before a card is due don't move it; wrong ones always do. **Too easy** (under each right answer) sends the card at least two months away, with Undo.
+- **Where**: the Daily mix starts with every rule that is due (no daily cap), one sentence per rule, then fills up with new and weak questions. Today's session shows the number of grammar reviews due and adds steps for harder tasks and sentences that are due (`challenge/#due`, `sentences/#due`).
+- **History**: the first time a line is opened (or, in the background, from the home page), every rule with a sentence you have seen gets a card: open mistakes and weak topics are due today, good and mastered topics are spread over the next days.
+- Test: `python3 tools/test_reviews.py`.
+
 ## Finnish (v62)
 
 Modelled on the Ukrainian section, in `fi/`.

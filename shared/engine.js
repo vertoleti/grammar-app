@@ -68,7 +68,7 @@ function poolFor(t, lv) {
 function enterQ() {
   st.showEn = false; st.open = false;
   const q = cur(); if (!q) return;
-  st.wasMiss = miss.has(q.ru);
+  st.wasMiss = miss.has(q.ru); st.t0 = Date.now(); st.srsR = null;
   st.step = ONE() ? 2 : 1; st.p1 = null; st.pickF = null;
   const idx = q.o1.map((_, k) => k);
   st.o1 = (q.ko !== undefined ? q.ko : EX.keepOrder1) ? idx : shuf(idx);
@@ -87,9 +87,9 @@ function enterQ() {
 }
 function newRound() {
   let pick;
-  st.frontier = null;
+  st.frontier = null; st.note = '';
   if (st.topic === 'smart' && EX.pick) {
-    const r = EX.pick(st.size || 15, seen, st.level); pick = r.picks || r; st.frontier = r.frontier || null;
+    const r = EX.pick(st.size || 15, seen, st.level); pick = r.picks || r; st.frontier = r.frontier || null; st.note = r.note || '';
   } else if (st.topic === 'smart' && COACH) {
     const want = st.size || 20;
     const r = COACH.smartPick(EX.id, Q, want, seen, st.level);
@@ -233,7 +233,7 @@ ${ok ? `<p class="verdict ok">✓ Correct: <b lang="${LG.code}">${rightShown}</b
   : `<p class="verdict bad">✗ Not correct</p>
 <dl class="cmp"><dt>You answered</dt><dd class="yours" lang="${LG.code}">${yourShown || '—'}${one && yourKind ? ` <span class="kind">${yourKind}</span>` : ''}</dd><dt>Correct</dt><dd class="right" lang="${LG.code}">${rightShown}${one && rightKind ? ` <span class="kind">${rightKind}</span>` : ''}</dd></dl>
 <p class="why"><b>The mistake:</b> ${mistake}</p>`}
-<p class="links"><button id="more" type="button" data-act="more" aria-expanded="${open}" aria-controls="panel"><span>${open ? 'Hide' : (ok ? 'Explain' : 'Why?')}</span></button><a href="${guideHref(q)}" target="_blank" rel="noopener">Guide: ${esc(guideTitle(q))} →</a></p></div>
+${srsLine()}<p class="links"><button id="more" type="button" data-act="more" aria-expanded="${open}" aria-controls="panel"><span>${open ? 'Hide' : (ok ? 'Explain' : 'Why?')}</span></button><a href="${guideHref(q)}" target="_blank" rel="noopener">Guide: ${esc(guideTitle(q))} →</a></p></div>
 <div class="panel ${open ? 'open' : ''}" id="panel" ${open ? '' : 'inert'}><div><div class="exp">
 <section><h3>In this sentence</h3><p>${reason}</p><p class="idn">${q.en}</p></section>
 <section><h3>The rule: ${R[0]}</h3><p>${R[1]}</p><p class="idn">Example: <span lang="${LG.code}">${R[2]}</span></p></section>
@@ -243,8 +243,8 @@ ${ok ? `<p class="verdict ok">✓ Correct: <b lang="${LG.code}">${rightShown}</b
   }
   const L = (window.CEFR || []).find(l => l.code === q.lv);
   const first = st.i === 0 && st.step === (one ? 2 : 1);
-  const up = (first && st.topic === 'smart' && st.frontier && st.frontier.up ? `<p class="coachline">${st.frontier.base} is solid here, so this round adds ${st.frontier.up} sentences.</p>` : '') +
-    (first && st.reviewN ? `<p class="coachline rep">↻ ${st.reviewN} of these ${st.round.length} are sentences you got wrong before. A mistake keeps coming back (after 1, 3, 7 and 21 days) until you answer it right.</p>` : '');
+  const up = (first && st.note ? `<p class="coachline rep">${st.note}</p>` : '') + (first && st.topic === 'smart' && st.frontier && st.frontier.up ? `<p class="coachline">${st.frontier.base} is solid here, so this round adds ${st.frontier.up} sentences.</p>` : '') +
+    (first && st.reviewN ? `<p class="coachline rep">↻ ${st.reviewN} of these ${st.round.length} are sentences you got wrong before. Mistakes keep coming back in your grammar reviews until you get them right.</p>` : '');
   const enLine = st.step === 3 || st.en === 'always' || st.showEn ? `<p class="en">${q.en}</p>` : `<button class="entog" type="button" data-act="en">Show translation</button>`;
   return `${up}<div class="meta"><span>${st.wasMiss ? '<b class="repbadge">↻ Missed before</b> ' : ''}${st.step === 3 ? (EX.label ? EX.label(q) : (NAMES[q.t] || TOP[q.t])) + ' · ' + q.lv : ''}</span><span>${st.i + 1} / ${st.round.length}</span></div>
 ${st.mode === 'listen' && st.step < 3 && TTS ? `<div class="listen"><button class="btn go" data-act="say">${LG.listen}</button><button class="btn" data-act="slow">Slower</button><span class="note">Pick the form you hear. The sentence appears after you answer.</span></div>` : `<p class="ru" lang="${LG.code}">${mark(a)}<span class="gap ${gc}">${gap}</span>${mark(b)}</p>${enLine}${st.mode === 'listen' && TTS ? `<p><button class="btn" data-act="say">Listen again</button></p>` : ''}`}
@@ -302,8 +302,14 @@ function diagnose(q) {
   if (k && k !== shortName(q.o1[q.a1])) { const j = q.forms.findIndex(x => norm(x) === norm(f)); return { s: 'rule', w: want, g: q.o1[j] ? kname(q.o1[j]) : k }; }
   return { s: 'form', w: q.forms[q.a2], g: f };
 }
+// the grammar-review card of an item: its line, topic and rule (the mix prefixes rules with the line id)
+function srsKey(q) {
+  const line = q.ex || EX.id, rule = q.ex && String(q.rule || '').startsWith(q.ex + ':') ? q.rule.slice(q.ex.length + 1) : q.rule;
+  return COACH.srs.keys.line(line, q.ot || q.t, rule);
+}
 function track(q, ok) {
   if (COACH) COACH.record(q.ex || EX.id, q.ot || q.t, ok, q.ru);
+  if (COACH && COACH.srs) { const typed = st.mode === 'type', k = ONE() ? 1 : 1.5; st.srsR = COACH.srs.answer(srsKey(q), ok, COACH.srs.speed(Date.now() - (st.t0 || 0), (typed ? 12000 : 8000) * k, (typed ? 40000 : 25000) * k)); }
   if (COACH && COACH.logErr && !ok) { const d = diagnose(q); if (d) COACH.logErr(Object.assign({ l: q.ex || EX.id, t: q.ot || q.t, lv: q.lv, ru: q.ru, r: q.rule || '' }, d)); }
   seen.add(q.ru); LS.set(EX.id + '-seen', [...seen]);
   if (ok) miss.delete(q.ru); else miss.add(q.ru);
@@ -327,11 +333,19 @@ function pickF(f) {
   const nx = $('next'); if (nx) nx.focus({ preventScroll: true });
   reveal($('exp'));
 }
+// "↻ Next review of this rule: in 4 days · Too easy"
+function srsLine() {
+  const R = st.srsR; if (!R || !COACH || !COACH.srs) return '';
+  const when = COACH.srs.when(R.card), ok = R.card.ok;
+  if (st.srsEasy) return `<p class="srsline">↻ Too easy: this rule comes back ${when}. <button type="button" class="srsbtn" data-act="easyundo">Undo</button></p>`;
+  if (!ok) return `<p class="srsline bad">↻ This rule comes back ${when === 'today' ? 'later today' : when} in your reviews.</p>`;
+  return `<p class="srsline">↻ Next review of this rule: ${when}. <button type="button" class="srsbtn" data-act="easy" title="Push this rule at least two months away">Too easy</button></p>`;
+}
 function next() {
   if (st.busy) return; st.busy = true;
   const card = $('card');
   const go = () => {
-    st.busy = false; st.i++; enterQ(); st.fx = 'card'; render();
+    st.busy = false; st.i++; st.srsEasy = null; enterQ(); st.fx = 'card'; render();
     const top = card.getBoundingClientRect().top;
     if (top < 0 || top > innerHeight * 0.5) window.scrollBy({ top: top - 16, behavior: RM.matches ? 'auto' : 'smooth' });
     if (st.i >= st.round.length) { const a = $('again'); if (a) a.focus({ preventScroll: true }); if (COACH) LS.set((LG.P || 'gr-') + 'done-' + EX.id, COACH.dkey()); if (window.GRSession) GRSession.offer($('card')); }
@@ -364,6 +378,8 @@ $('card').addEventListener('click', e => {
   else if (a === 'new') newRound();
   else if (a === 'topic') setTopic(b.dataset.k);
   else if (a === 'more') toggleMore();
+  else if (a === 'easy' && st.srsR) { const r = COACH.srs.tooEasy(st.srsR.key); if (r) { st.srsEasy = r.prev; st.srsR = r; } st.fx = ''; render(); }
+  else if (a === 'easyundo' && st.srsR) { COACH.srs.restore(st.srsR.key, st.srsEasy); st.srsR = { card: COACH.srs.card(st.srsR.key), key: st.srsR.key }; st.srsEasy = null; st.fx = ''; render(); }
   else if (a === 'en') { st.showEn = true; render(); }
   else if (a === 'say' || a === 'slow') { const q = cur(); if (q) say(spoken(q), a === 'slow'); }
   else if (a === 'level') setLevel(b.dataset.k);
@@ -393,6 +409,7 @@ st = { level: lvPref === 'all' || LEVELS.some(l => l.code === lvPref) ? lvPref :
 st.sub = !EX.lockTopic && st.topic === hashT && subOf(hashT, hashSub) ? hashSub : null;
 // a topic opened from a link: if your level filter leaves nothing in it, show every level
 if (TOP[hashT] && EX.topics[hashT] && !poolFor(st.topic).length) st.level = 'all';
+if (COACH && COACH.srs && !EX.multi) COACH.srs.seed(EX.id, Q);
 newRound();
 try { if ('serviceWorker' in navigator && window.top === window && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register(LG.root + 'sw.js', { scope: LG.root }).catch(() => {})); } catch (e) {}
 window.__gr = { answer: () => full(cur()) };   // used by the automated tests

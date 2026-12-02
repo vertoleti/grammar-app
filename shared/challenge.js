@@ -42,7 +42,10 @@
     });
     if (it.t && it.text && it.gaps.length) { it.ru = it.text; items.push(it); }
   });
-  const TOP = Object.assign({ smart: 'Recommended', all: 'All topics' }, CH.topics, { miss: 'My mistakes' });
+  const TOP = Object.assign({ smart: 'Recommended', due: 'Due reviews', all: 'All topics' }, CH.topics, { miss: 'My mistakes' });
+  // grammar reviews: one card per kind of task and level; a review shows a fresh task of that kind
+  const SRS = COACH && COACH.srs, cardOf = q => SRS.keys.chal(CH.id, q.t, q.lv);
+  const dueKeys = () => SRS ? SRS.due('C:' + CH.id + ':') : [];
   const NAMES = Object.assign({}, CH.topics);
   const LEVELS = (window.CEFR || []).filter(l => items.some(q => q.lv === l.code));
   const miss = new Set(LS.get(CH.id + '-miss', [])), seen = new Set(LS.get(CH.id + '-seen', []));
@@ -55,16 +58,26 @@
   const lvPref = LS.get(LG.levelKey, 'all');
   const hashT = decodeURIComponent((location.hash || '').slice(1));
   const st = { level: lvPref === 'all' || LEVELS.some(l => l.code === lvPref) ? lvPref : 'all', topic: TOP[hashT] ? hashT : TOP[prefs.topic] ? prefs.topic : 'smart', mode: prefs.mode === 'type' ? 'type' : 'pick', size: SIZES.includes(prefs.size) ? prefs.size : 8, round: [], i: 0, res: [] };
-  const save = () => LS.set(CH.id + '-prefs', { topic: st.topic, mode: st.mode, size: st.size });
+  const save = () => LS.set(CH.id + '-prefs', { topic: st.topic === 'due' ? 'smart' : st.topic, mode: st.mode, size: st.size });
+  function duePick() {
+    const out = [];
+    dueKeys().forEach(key => {
+      const ks = items.map((q, k) => k).filter(k => cardOf(items[k]) === key && !out.includes(k)); if (!ks.length) return;
+      const fresh = ks.filter(k => !seen.has(items[k].ru)); out.push(shuf(fresh.length ? fresh : ks)[0]);
+    });
+    return out;
+  }
 
   function pool(t, lv) {
     lv = lv || st.level;
+    if (t === 'due') { const d = new Set(dueKeys()); return items.map((q, k) => k).filter(k => d.has(cardOf(items[k]))); }
     return items.map((q, k) => k).filter(k => (lv === 'all' || items[k].lv === lv) && (t === 'all' || t === 'smart' || (t === 'miss' ? miss.has(items[k].ru) : items[k].t === t)));
   }
   function newRound() {
     const want = st.size || 0;
     let pick;
-    if (st.topic === 'smart' && COACH) pick = COACH.smartPick(CH.id, items, want || 8, seen, st.level).picks;
+    if (st.topic === 'due') pick = duePick();
+    else if (st.topic === 'smart' && COACH) pick = COACH.smartPick(CH.id, items, want || 8, seen, st.level).picks;
     else {
       const p = pool(st.topic); let fresh = p.filter(k => !seen.has(items[k].ru));
       const n = want ? Math.min(want, p.length) : p.length;
@@ -78,7 +91,7 @@
   const cur = () => items[st.round[st.i]];
   function enter() {
     const q = cur(); if (!q) return;
-    st.gi = 0; st.picks = []; st.phase = q.kind === 'fix' ? 'spot' : 'gaps'; st.spot = null;
+    st.gi = 0; st.picks = []; st.t0 = Date.now(); st.srsR = null; st.srsEasy = null; st.phase = q.kind === 'fix' ? 'spot' : 'gaps'; st.spot = null;
     st.opts = q.gaps.map(g => shuf([g.a, ...g.d.map(x => x.f)].filter((f, i, a) => a.indexOf(f) === i)));
     if (q.kind === 'fix') st.opts[0] = st.opts[0].filter(f => f !== q.gaps[0].d[0].f);   // the shown mistake is not offered as its own correction
   }
@@ -96,6 +109,7 @@
     const ok = gs.every(x => x.ok) && spotOk;
     st.res[st.i] = { ok, gs, spotOk };
     st.phase = 'done';
+    if (SRS) { const g = q.gaps.length + (q.kind === 'fix' ? 1 : 0); st.srsR = SRS.answer(cardOf(q), ok, SRS.speed(Date.now() - st.t0, 9000 * g, 35000 * g)); }
     if (COACH) {
       COACH.record(CH.id, q.t, ok, q.ru);
       const plain = q.text.replace(/\{(\d)\}/g, (m, n) => q.gaps[n - 1] ? q.gaps[n - 1].a : '…');
@@ -161,8 +175,16 @@
 <p class="note">${esc(g.why)} <a href="${guideHref(g.area)}" target="_blank" rel="noopener">${esc(lineName(g.area))} in the guide →</a></p></div></li>`;
     }).join('');
     const spotRow = q.kind === 'fix' ? `<p class="quick ${r.spotOk ? 'ok' : 'bad'}">${r.spotOk ? '✓ You found the mistake.' : '✗ You didn’t spot the mistake at first.'}</p>` : '';
-    return `<div class="fb in" id="exp"><p class="verdict ${r.ok ? 'ok' : 'bad'}">${r.ok ? '✓ All correct' : `✗ ${r.gs.filter(x => !x.ok).length + (r.spotOk ? 0 : 1)} to look at`}</p>${spotRow}<ul class="cres">${rows}</ul></div>
+    return `<div class="fb in" id="exp"><p class="verdict ${r.ok ? 'ok' : 'bad'}">${r.ok ? '✓ All correct' : `✗ ${r.gs.filter(x => !x.ok).length + (r.spotOk ? 0 : 1)} to look at`}</p>${spotRow}<ul class="cres">${rows}</ul>${srsLine()}</div>
 <div class="dock"><span>${st.i + 1} / ${st.round.length}</span><button class="btn go" id="next" data-act="next">${st.i + 1 < st.round.length ? 'Next' : 'See results'}</button></div>`;
+  }
+  // "↻ This kind of task comes back in 6 days · Too easy"
+  function srsLine() {
+    const R = st.srsR; if (!R) return '';
+    const when = SRS.when(R.card), what = 'This kind of task';
+    if (st.srsEasy) return `<p class="srsline">↻ Too easy: ${what.toLowerCase()} comes back ${when}. <button type="button" class="srsbtn" data-act="easyundo">Undo</button></p>`;
+    if (!R.card.ok) return `<p class="srsline bad">↻ ${what} comes back ${when === 'today' ? 'later today' : when} in your reviews.</p>`;
+    return `<p class="srsline">↻ ${what} comes back ${when}. <button type="button" class="srsbtn" data-act="easy" title="Push it at least two months away">Too easy</button></p>`;
   }
   function qHTML() {
     const q = cur(), r = st.res[st.i];
@@ -189,7 +211,7 @@ ${rows ? `<h3 class="rh">${esc(LG.how || 'How you’re doing')}</h3><ul class="m
   function render(soft) {
     $('lvls').innerHTML = `<button data-l="all" aria-pressed="${st.level === 'all'}">All<small>${pool('all', 'all').length}</small></button>` + LEVELS.map(l => `<button data-l="${l.code}" aria-pressed="${st.level === l.code}">${l.code}<small>${pool('all', l.code).length}</small></button>`).join('');
     const cs = COACH ? COACH.stats(CH.id) : {};
-    $('topics').innerHTML = Object.entries(TOP).map(([k, v]) => { const m = CH.topics[k] && COACH ? COACH.state(CH.id, k, cs) : null; return `<button data-t="${k}" aria-pressed="${k === st.topic}"${m ? ` data-st="${m.st}"` : ''}>${esc(String(v).split(' · ').pop())}<small>${pool(k).length}${m && m.pct !== null ? ' · ' + m.pct + '%' : ''}</small></button>`; }).join('');
+    $('topics').innerHTML = Object.entries(TOP).filter(([k]) => k !== 'due' || st.topic === 'due' || dueKeys().length).map(([k, v]) => { const m = CH.topics[k] && COACH ? COACH.state(CH.id, k, cs) : null; return `<button data-t="${k}" aria-pressed="${k === st.topic}"${m ? ` data-st="${m.st}"` : ''}>${esc(String(v).split(' · ').pop())}<small>${pool(k).length}${m && m.pct !== null ? ' · ' + m.pct + '%' : ''}</small></button>`; }).join('');
     document.querySelectorAll('#modes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === st.mode));
     $('sizes').innerHTML = SIZES.map(n => `<button data-n="${n}" aria-pressed="${n === st.size}">${n || 'All'}</button>`).join('');
     const n = st.round.length, done = st.res.filter(Boolean), okN = done.filter(r => r.ok).length;
@@ -197,7 +219,9 @@ ${rows ? `<h3 class="rh">${esc(LG.how || 'How you’re doing')}</h3><ul class="m
     const pct = n > 1 ? Math.min(st.i, n - 1) / (n - 1) * 100 : 0;
     $('track').innerHTML = `<div class="rail"><i style="width:${pct}%"></i></div><div class="stops">${st.round.map((_, k) => { const r = st.res[k]; return `<span class="st ${k === st.i && st.i < n ? 'now' : r ? (r.ok ? 'ok' : 'bad') : ''}"></span>`; }).join('')}</div>`;
     const card = $('card');
-    card.innerHTML = !n ? `<p class="ru" style="font-size:22px">Nothing here at this level.</p><button class="btn go" data-act="level" data-k="all">Show all levels</button>` : st.i >= n ? endHTML() : qHTML();
+    const nextDue = () => { const S = SRS ? SRS.all() : {}, ks = Object.keys(S).filter(k => k.startsWith('C:' + CH.id + ':')).sort((a, b) => S[a].due - S[b].due); return ks.length ? SRS.when(S[ks[0]]) : ''; };
+    card.innerHTML = !n && st.topic === 'due' ? `<p class="ru" style="font-size:22px">No harder tasks due for review.</p><p class="note">${nextDue() ? `The next one is due ${nextDue()}.` : 'Tasks you answer join the reviews: easy kinds come back later and later, hard ones sooner.'}</p><button class="btn go" data-act="topic" data-k="smart">Recommended round</button>`
+      : !n ? `<p class="ru" style="font-size:22px">Nothing here at this level.</p><button class="btn go" data-act="level" data-k="all">Show all levels</button>` : st.i >= n ? endHTML() : qHTML();
     if (!soft) { card.classList.remove('enter'); void card.offsetWidth; card.classList.add('enter'); }
     const inp = $('cans'); if (inp && soft) inp.focus({ preventScroll: true });
     const nx = $('next'); if (nx && soft) nx.focus({ preventScroll: true });
@@ -212,6 +236,9 @@ ${rows ? `<h3 class="rh">${esc(LG.how || 'How you’re doing')}</h3><ul class="m
     else if (a === 'en') { st.showEn = true; render(true); }
     else if (a === 'next') { st.i++; st.showEn = false; enter(); render(); window.scrollTo({ top: 0 }); if (st.i >= st.round.length && COACH) LS.set(P + 'done-' + CH.id, COACH.dkey()); }
     else if (a === 'new') newRound();
+    else if (a === 'topic') { st.topic = k; save(); newRound(); }
+    else if (a === 'easy' && st.srsR) { const r = SRS.tooEasy(st.srsR.key); if (r) { st.srsEasy = r.prev; st.srsR = r; } render(true); }
+    else if (a === 'easyundo' && st.srsR) { SRS.restore(st.srsR.key, st.srsEasy); st.srsR = { card: SRS.card(st.srsR.key), key: st.srsR.key }; st.srsEasy = null; render(true); }
     else if (a === 'level') { st.level = k; LS.set(LG.levelKey, k); newRound(); }
   });
   document.addEventListener('submit', e => { if (e.target.id !== 'cf') return; e.preventDefault(); const v = $('cans').value.trim(); if (v) pick(v); });

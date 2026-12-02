@@ -12,7 +12,7 @@ window.GRSetTheme = function (t) { try { if (t === 'light' || t === 'dark') { lo
   const PREFIXES = ['vom-', 'cases-', 'aspect-', 'numbers-', 'advanced-', 'prep-', 'compare-', 'voc-', 'gr-', 'mix-', 'placement-', 'sent-', 'tables-', 'gov-', 'pron-', 'chal-', 'de-', 'tr-', 'vi-', 'it-', 'fr-', 'uk-', 'fi-'];
   const META = 'gr-meta', SYNC = 'gr-sync', FILE = 'grammar-app-progress.json';
   const SKIP = new Set([META, SYNC, 'gr-auth']);
-  const isSrs = k => /(^|-)voc-srs$/.test(k), isDel = k => /(^|-)voc-srs-del$/.test(k);   // flashcard schedules and their resets
+  const isSrs = k => /(^|-)(voc|gram)-srs$/.test(k), isDel = k => /(^|-)voc-srs-del$/.test(k);   // flashcard and grammar-review schedules, and flashcard resets
   const tracked = k => typeof k === 'string' && !SKIP.has(k) && PREFIXES.some(p => k.startsWith(p));
   let ls; try { ls = window.localStorage; ls.getItem('x'); } catch (e) { ls = null; }
   const listeners = new Set();
@@ -52,7 +52,7 @@ window.GRSetTheme = function (t) { try { if (t === 'light' || t === 'dark') { lo
       if (!tracked(k) || !rec) return;
       const localT = meta[k] || 0;
       if ((isSrs(k) || isDel(k)) && rec.v && ls.getItem(k)) {
-        // Flashcard schedules, card by card: keep the most recently changed version of each card.
+        // Flashcard and grammar-review schedules, card by card: keep the most recently changed version of each card.
         // The -del key records when cards were reset, so a reset on one device also resets them on the other.
         let a, b; try { a = JSON.parse(ls.getItem(k)) || {}; b = JSON.parse(rec.v) || {}; } catch (e) { return; }
         let ch = false;

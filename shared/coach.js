@@ -163,5 +163,97 @@
     all[wk] = cur; const ks = Object.keys(all).sort(); while (ks.length > 12) delete all[ks.shift()];
     set(key, all); return all;
   }
-  window.GRCoach = { ORDER, LABEL, stats, record, logErr, errors, state, solid, topicsOf, frontier, smartPick, nextStep, estimate, logCard, profile, today, streak, dueReviews, logLevel, dkey, weekKey, snapshot };
+  // ---------- grammar reviews: an Anki-like schedule ----------
+  // Cards, kept in "<lang>gram-srs" (synced card by card, like the flashcards):
+  //   L:<line>:<topic>:<rule>   one grammar rule; a review shows a fresh sentence for it
+  //   C:<id>:<task type>:<level> one kind of harder task at one level; a review shows a fresh task of that kind
+  //   S:<id>:<sentence key>      one sentence in sentence practice
+  // A card is made the first time you answer it. Right answers push it further away (faster = further),
+  // a wrong answer brings it back tomorrow, and "Too easy" sends it at least two months away.
+  // Right answers before a card is due don't change its date; wrong ones always do.
+  const SRSK = () => ((window.GR_L && window.GR_L.P) || 'gr-') + 'gram-srs';
+  const dayStart = (t, add) => { const d = new Date(t); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + (add || 0)); return d.getTime(); };
+  const endToday = () => dayStart(Date.now(), 1) - 1;
+  const fuzz = d => d < 3 ? d : d * (0.92 + Math.random() * 0.16);
+  const srsAll = () => get(SRSK(), {});
+  const srsKeys = {
+    line: (l, t, r) => `L:${l}:${t}:${r || t}`,
+    chal: (id, t, lv) => `C:${id}:${t}:${lv}`,
+    sent: (id, k) => `S:${id}:${k}`
+  };
+  function srsAnswer(key, ok, speed) {
+    const S = srsAll(), now = Date.now(), had = S[key];
+    const c = had ? Object.assign({}, had) : { ease: 2.5, reps: 0, lap: 0, ivl: 0, due: 0 };
+    if (had && ok && c.due > endToday()) return { card: c, key, ahead: true };   // practised ahead of time
+    if (had && !ok && c.ok === 0 && c.t >= dayStart(now)) return { card: c, key, again: true };   // already missed today: no second lapse
+    if (!ok) { c.lap++; c.ease = Math.max(1.3, c.ease - 0.2); c.ivl = 1; c.due = dayStart(now, 1); }
+    else {
+      let d;
+      if (!c.reps || !c.ivl) d = speed === 'easy' ? 4 : 1;
+      else {
+        const base = c.ivl + Math.max(0, (now - c.due) / DAY) / 2;   // a late review that is still right counts for a bit more
+        d = speed === 'easy' ? base * c.ease * 1.3 : speed === 'hard' ? Math.max(c.ivl + 1, base * 1.2) : Math.max(c.ivl + 1, base * c.ease);
+      }
+      if (speed === 'easy') c.ease = Math.min(3, c.ease + 0.1);
+      if (speed === 'hard') c.ease = Math.max(1.3, c.ease - 0.1);
+      c.ivl = Math.min(3650, Math.max(1, Math.round(fuzz(d))));
+      c.due = dayStart(now, c.ivl);
+    }
+    c.reps++; c.ok = ok ? 1 : 0; c.t = now; c.m = now;
+    S[key] = c; set(SRSK(), S);
+    return { card: c, key, prev: had || null };
+  }
+  function srsTooEasy(key) {
+    const S = srsAll(), c = S[key]; if (!c) return null;
+    const prev = Object.assign({}, c), now = Date.now();
+    c.ivl = Math.min(3650, Math.round(fuzz(Math.max(60, (c.ivl || 1) * 3))));
+    c.due = dayStart(now, c.ivl); c.ease = Math.min(3, (c.ease || 2.5) + 0.15); c.easy = (c.easy || 0) + 1; c.m = now;
+    S[key] = c; set(SRSK(), S);
+    return { card: c, key, prev };
+  }
+  function srsRestore(key, prev) { if (!prev) return; const S = srsAll(); S[key] = Object.assign({}, prev, { m: Date.now() }); set(SRSK(), S); }
+  // keys due by the end of today, most overdue first; prefix 'L:', 'C:<id>:', 'S:<id>:' …
+  function srsDue(prefix) {
+    const S = srsAll(), end = endToday();
+    return Object.keys(S).filter(k => k[0] !== '_' && (!prefix || k.startsWith(prefix)) && S[k].due <= end).sort((a, b) => S[a].due - S[b].due);
+  }
+  function srsCard(key) { return srsAll()[key] || null; }
+  // "tomorrow", "in 5 days", "in 3 weeks", "in 2 months"
+  function srsWhen(c) {
+    if (!c) return '';
+    const d = Math.round((c.due - dayStart(Date.now())) / DAY);
+    if (d <= 0) return 'today'; if (d === 1) return 'tomorrow';
+    if (d < 14) return `in ${d} days`; if (d < 60) return `in ${Math.round(d / 7)} weeks`;
+    if (d < 365) return `in ${Math.round(d / 30)} months`; const y = Math.round(d / 36.5) / 10; return `in ${y} year${y === 1 ? '' : 's'}`;
+  }
+  // Start the schedule from what you did before this existed: every rule with a sentence you have seen gets a card.
+  // Rules with an open mistake are due today; the others are spread out by how well the topic is going.
+  function srsSeed(lineId, items) {
+    if (!lineId || !items || !items.length) return false;
+    const S = srsAll(); if (S['_seed:' + lineId]) return false;
+    const code = (window.GR_L && window.GR_L.code) || 'ru', mx = code === 'ru' ? '' : code + '-';
+    const seen = new Set([...get(lineId + '-seen', []), ...get(mx + 'mix-seen', [])]);
+    const miss = new Set([...get(lineId + '-miss', []), ...get(mx + 'mix-miss', [])]);
+    const rev = get(lineId + '-rev', {}), s = stats(lineId), now = Date.now(), groups = {};
+    items.forEach(q => { const k = srsKeys.line(lineId, q.t, q.rule); (groups[k] = groups[k] || { t: q.t, seen: false, miss: false }); if (seen.has(q.ru)) groups[k].seen = true; if (miss.has(q.ru) || rev[q.ru]) groups[k].miss = true; });
+    let n = 0;
+    Object.entries(groups).forEach(([k, g]) => {
+      if (S[k] || !(g.seen || g.miss)) return;
+      const st = state(lineId, g.t, s).st, r = Math.random();
+      let ivl = 1, due = dayStart(now, 1), ease = 2.5;
+      if (g.miss || st === 'weak') { due = dayStart(now); ease = 2.2; }
+      else if (st === 'good') { ivl = 4; due = dayStart(now, 1 + Math.floor(r * 4)); }
+      else if (st === 'mastered') { ivl = 12; due = dayStart(now, 2 + Math.floor(r * 11)); ease = 2.7; }
+      S[k] = { ease, reps: 1, lap: 0, ivl, due, ok: g.miss ? 0 : 1, t: now - DAY, m: now, seed: 1 }; n++;
+    });
+    S['_seed:' + lineId] = { m: now, n };
+    set(SRSK(), S);
+    return true;
+  }
+  const srsSeeded = lineId => !!srsAll()['_seed:' + lineId];
+  // how fast was it: 'easy' under `fast` ms, 'hard' over `slow` ms
+  const srsSpeed = (ms, fast, slow) => !ms || ms < 0 ? 'good' : ms < fast ? 'easy' : ms > slow ? 'hard' : 'good';
+  const srs = { keys: srsKeys, answer: srsAnswer, tooEasy: srsTooEasy, restore: srsRestore, due: srsDue, card: srsCard, when: srsWhen, seed: srsSeed, seeded: srsSeeded, speed: srsSpeed, all: srsAll };
+
+  window.GRCoach = { ORDER, LABEL, stats, record, logErr, errors, state, solid, topicsOf, frontier, smartPick, nextStep, estimate, logCard, profile, today, streak, dueReviews, logLevel, dkey, weekKey, snapshot, srs };
 })();

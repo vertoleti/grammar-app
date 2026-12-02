@@ -11,7 +11,10 @@ const norm = s => LG.norm(s).replace(/[.,!?;:«»"“”„()]/g, ' ').replace(/
 const words = s => norm(s).split(' ').filter(Boolean);
 const ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const MODES = { tr: 'Translate', order: 'Word order', dict: 'Dictation', err: 'Find the mistake' };
-const TOP = Object.assign({ smart: LG.smart || 'Recommended' }, MODES);
+const TOP = Object.assign({ smart: LG.smart || 'Recommended', due: 'Due reviews' }, MODES);
+// grammar reviews: every sentence (in each exercise) is a card once you have answered it
+const SRS = COACH && COACH.srs, cardOf = q => SRS.keys.sent(ID, q.key);
+const dueSet = () => new Set(SRS ? SRS.due('S:' + ID + ':') : []);
 const TTS = 'speechSynthesis' in window;
 const SIZES = [5, 10, 20];
 
@@ -82,8 +85,10 @@ let st = { level: lvPref === 'all' || ORDER.includes(lvPref) ? lvPref : 'all', t
 if (!TTS && st.topic === 'dict') st.topic = 'tr';
 const seen = new Set(LS.get(ID + '-seen', []));
 const inLevel = q => st.level === 'all' || q.lv === st.level;
-function poolFor(t) { return Q.map((q, k) => k).filter(k => (t === 'smart' || Q[k].m === t) && (TTS || Q[k].m !== 'dict') && inLevel(Q[k])); }
+function poolFor(t) { if (t === 'due') { const d = dueSet(); return Q.map((q, k) => k).filter(k => d.has(cardOf(Q[k])) && (TTS || Q[k].m !== 'dict')); }
+  return Q.map((q, k) => k).filter(k => (t === 'smart' || Q[k].m === t) && (TTS || Q[k].m !== 'dict') && inLevel(Q[k])); }
 function newRound() {
+  if (st.topic === 'due') { st.round = shuf(poolFor('due')); st.i = 0; st.res = []; st.done = false; st.before = {}; if (COACH) { const s = COACH.stats(ID); MSTATS.forEach(m => { st.before[m] = COACH.state(ID, m, s).pct; }); } fresh(); render(true); return; }
   let pool = poolFor(st.topic);
   if (!pool.length) pool = Q.map((q, k) => k).filter(k => st.topic === 'smart' || Q[k].m === st.topic);
   const due = new Set(COACH ? COACH.dueReviews(ID) : []), s = COACH ? COACH.stats(ID) : {};
@@ -95,7 +100,7 @@ function newRound() {
   if (COACH) MSTATS.forEach(m => { st.before[m] = COACH.state(ID, m, s).pct; });
   fresh(); render(true);
 }
-function fresh() { st.ans = []; st.bank = null; st.typed = ''; st.result = null; st.pick = null; }
+function fresh() { st.t0 = Date.now(); st.ans = []; st.bank = null; st.typed = ''; st.result = null; st.pick = null; }
 const cur = () => Q[st.round[st.i]];
 
 // ---------- answering ----------
@@ -103,20 +108,29 @@ function submit(text) {
   const q = cur(); if (!q || st.result) return;
   if (q.m === 'order') { const r = check(text, q.vars.filter(v => bag(words(v)) === bag(words(text))), false); st.result = r && r.ok ? r : { ok: false, v: q.ru, a: align(words(text), words(q.ru)) }; }
   else st.result = check(text, q.vars, q.m === 'tr' && !DE && LG.code !== 'vi' && LG.code !== 'it' && LG.code !== 'fr');   // German, Vietnamese, Italian and French word order is grammar: only listed versions count
-  st.typed = text; st.res[st.i] = { ok: st.result.ok }; render();
+  st.typed = text; st.res[st.i] = { ok: st.result.ok, ms: Date.now() - st.t0 }; render();
 }
 function pickWord(i) {
   const q = cur(); if (!q || st.result) return;
-  st.pick = i; st.result = { ok: i === q.bad }; st.res[st.i] = { ok: st.result.ok }; render();
+  st.pick = i; st.result = { ok: i === q.bad }; st.res[st.i] = { ok: st.result.ok, ms: Date.now() - st.t0 }; render();
 }
 function commit() {   // the answer is recorded when you move on, so “count it as right” can still change it
   const q = cur(), r = st.res[st.i];
   if (!q || !r || r.saved) return;
   r.saved = true;
   if (COACH) COACH.record(ID, q.m, r.ok, q.key);
+  if (SRS) { SRS.answer(cardOf(q), r.ok, SRS.speed(r.ms, q.m === 'err' ? 8000 : 15000, q.m === 'err' ? 30000 : 60000)); if (r.ok && r.tooEasy) SRS.tooEasy(cardOf(q)); }
   seen.add(q.key); LS.set(ID + '-seen', [...seen]);
 }
-function next() { commit(); st.i++; fresh(); if (st.i >= st.round.length) st.done = true; render(true); }
+function next() { commit(); st.i++; fresh(); if (st.i >= st.round.length) { st.done = true; if (COACH) LS.set((LG.P || 'gr-') + 'done-' + ID, COACH.dkey()); } render(true); }
+// "↻ Comes back in 5 days · Too easy" (the answer is saved on Next, so Too easy is just a switch until then)
+function srsLine(q) {
+  if (!SRS) return '';
+  const r = st.res[st.i] || {};
+  if (!r.ok) return `<p class="srsline bad">↻ This sentence comes back tomorrow in your reviews.</p>`;
+  const c = SRS.card(cardOf(q)), w = c && c.due > Date.now() + 86400000 && !(st.topic === 'due') ? ` Next review: ${SRS.when(c)}.` : '';
+  return `<p class="srsline">↻ Right answers push this sentence further away.${w} <button type="button" class="srsbtn" data-act="easy" aria-pressed="${!!r.tooEasy}" title="See it again in two months or more">${r.tooEasy ? '✓ Too easy' : 'Too easy'}</button></p>`;
+}
 function override() { const r = st.res[st.i]; if (!r || r.saved) return; r.ok = true; st.result.ok = true; st.result.how = 'self'; render(); }
 
 // ---------- rendering ----------
@@ -124,7 +138,7 @@ function renderControls() {
   $('lvls').innerHTML = `<button data-l="all" aria-pressed="${st.level === 'all'}">All<small>${Q.filter(q => st.topic === 'smart' || q.m === st.topic).length}</small></button>` +
     ORDER.filter(l => Q.some(q => q.lv === l)).map(l => `<button data-l="${l}" aria-pressed="${st.level === l}">${l}<small>${Q.filter(q => q.lv === l && (st.topic === 'smart' || q.m === st.topic)).length}</small></button>`).join('');
   const s = COACH ? COACH.stats(ID) : {};
-  $('topics').innerHTML = Object.entries(TOP).map(([k, v]) => { const m = MODES[k] && COACH ? COACH.state(ID, k, s) : null; const off = k === 'dict' && !TTS; return `<button data-t="${k}" aria-pressed="${k === st.topic}"${m ? ` data-st="${m.st}"` : ''}${off ? ' disabled title="Your browser has no Russian voice"' : ''}>${v}<small>${poolFor(k).length}${m && m.pct !== null ? ' · ' + m.pct + '%' : ''}</small></button>`; }).join('');
+  $('topics').innerHTML = Object.entries(TOP).filter(([k]) => k !== 'due' || st.topic === 'due' || dueSet().size).map(([k, v]) => { const m = MODES[k] && COACH ? COACH.state(ID, k, s) : null; const off = k === 'dict' && !TTS; return `<button data-t="${k}" aria-pressed="${k === st.topic}"${m ? ` data-st="${m.st}"` : ''}${off ? ' disabled title="Your browser has no Russian voice"' : ''}>${v}<small>${poolFor(k).length}${m && m.pct !== null ? ' · ' + m.pct + '%' : ''}</small></button>`; }).join('');
   $('sizes').innerHTML = SIZES.map(n => `<button data-n="${n}" aria-pressed="${n === st.size}">${n}</button>`).join('');
 }
 function render(anim) {
@@ -136,7 +150,8 @@ function render(anim) {
   $('track').className = 'track';
   $('track').innerHTML = `<div class="rail"><i style="width:${pct}%"></i></div><div class="stops">${st.round.map((_, k) => `<span class="st ${k === st.i && !st.done ? 'now' : st.res[k] ? (st.res[k].ok ? 'ok' : 'bad') : ''}"></span>`).join('')}</div>`;
   const card = $('card');
-  card.innerHTML = !n ? '<p>No sentences for this level and exercise. Choose another level.</p>' : st.done ? endHTML() : qHTML();
+  card.innerHTML = !n && st.topic === 'due' ? `<p class="ru" style="font-size:22px">No sentences due for review.</p><p class="note">Sentences you answer join the reviews: easy ones come back later and later, hard ones sooner.</p><button class="btn go" data-act="smart">Recommended round</button>`
+    : !n ? '<p>No sentences for this level and exercise. Choose another level.</p>' : st.done ? endHTML() : qHTML();
   if (anim) { card.classList.remove('enter'); void card.offsetWidth; card.classList.add('enter'); }
   const q = cur();
   if (!st.done && q && !st.result) {
@@ -172,7 +187,7 @@ ${r ? '' : `<div class="bank">${st.bank.map((x, i) => `<button class="tile" data
       if (q.m === 'dict') fb += `<p class="en">${esc(q.en)}</p>`;
     }
     fb += `${TTS && q.m !== 'dict' ? `<p><button class="btn" data-act="say">Listen</button></p>` : TTS ? `<p><button class="btn" data-act="say">Listen again</button></p>` : ''}
-<div class="dock"><span>${r.ok ? 'Right ✓' : (st.i + 1) + ' / ' + st.round.length}</span><button class="btn go" id="next" data-act="next">${st.i + 1 < st.round.length ? 'Next station →' : 'See results'}</button></div>`;
+${srsLine(q)}<div class="dock"><span>${r.ok ? 'Right ✓' : (st.i + 1) + ' / ' + st.round.length}</span><button class="btn go" id="next" data-act="next">${st.i + 1 < st.round.length ? 'Next station →' : 'See results'}</button></div>`;
   }
   return meta + body + `<div class="sum in">${fb}</div>`;
 }
@@ -200,6 +215,8 @@ document.addEventListener('click', e => {
   else if (a === 'say') say(q.ru);
   else if (a === 'slow') say(q.ru, true);
   else if (a === 'self') override();
+  else if (a === 'easy') { const r = st.res[st.i]; if (r && r.ok && !r.saved) { r.tooEasy = !r.tooEasy; render(); } }
+  else if (a === 'smart') { st.topic = 'smart'; LS.set(ID + '-prefs', { topic: 'smart' }); history.replaceState(null, '', '#smart'); newRound(); }
   else if (a === 'next') next();
   else if (a === 'new') newRound();
 });
@@ -207,7 +224,7 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && st.result && !st.done && e.target.tagName !== 'BUTTON') { e.preventDefault(); next(); }
   else if (e.key === 'Enter' && cur() && cur().m === 'order' && !st.result && st.bank && st.ans.length === st.bank.length) submit(st.ans.map(i => st.bank[i].w).join(' '));
 });
-$('topics').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; st.topic = b.dataset.t; LS.set(ID + '-prefs', { topic: st.topic }); history.replaceState(null, '', '#' + st.topic); newRound(); });
+$('topics').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; st.topic = b.dataset.t; LS.set(ID + '-prefs', { topic: st.topic === 'due' ? 'smart' : st.topic }); history.replaceState(null, '', '#' + st.topic); newRound(); });
 $('lvls').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.level = b.dataset.l; LS.set(LG.levelKey, st.level); newRound(); });
 $('sizes').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.size = +b.dataset.n; LS.set('gr-size', st.size); newRound(); });
 window.addEventListener('gr-progress-merged', () => render());

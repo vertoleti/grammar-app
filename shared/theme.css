@@ -339,3 +339,10 @@ html::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .top.tint .rail i{background:var(--red)}
 .top.tint .track .cnt{color:var(--mute)}
 .top.tint a:focus-visible{outline-color:var(--blue)}
+
+/* grammar reviews: when a rule, task type or sentence comes back */
+.srsline{margin:10px 0 0;font-size:14px;color:var(--mute);display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.srsline.bad{color:var(--bad)}
+.srsbtn{font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:var(--sunk);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;min-height:32px}
+.srsbtn:hover{border-color:var(--mute)}
+.srsbtn[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}

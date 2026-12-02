@@ -19,6 +19,12 @@
     })));
   });
   const label = q => `${q.lineEn}: ${String(q.tname).split(' · ').pop()}`;
+  // grammar reviews: every rule card -> the sentences that practise it; start the schedule from your history once
+  const SRS = COACH && COACH.srs, byCard = {};
+  if (SRS) {
+    ALL.forEach(E => SRS.seed(E.id, E.items));
+    items.forEach((q, k) => { const key = SRS.keys.line(q.ex, q.ot, q.rule.slice(q.ex.length + 1)); (byCard[key] = byCard[key] || []).push(k); });
+  }
   const ORDER = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
   // every grammar mistake not yet put right, from every line page and from earlier mixes
@@ -50,10 +56,13 @@
       return { picks: shuf(all).sort((a, b) => (due.has(items[b].ru) ? 1 : 0) - (due.has(items[a].ru) ? 1 : 0)).slice(0, Math.max(want, 20)) };
     }
     const out = [], ids = ALL.map(E => E.id);
-    // 1. grammar mistakes that are due come first (up to a third of the round)
-    const due = [];
-    ids.forEach(id => { const d = new Set(COACH.dueReviews(id)); items.forEach((q, k) => { if (q.ex === id && d.has(q.ru)) due.push(k); }); });
-    out.push(...shuf(due).slice(0, Math.ceil(want / 3)));
+    // 1. every grammar review due today, one fresh sentence per rule (no daily cap)
+    let nDue = 0;
+    if (SRS) SRS.due('L:').forEach(key => {
+      const ks = (byCard[key] || []).filter(k => !out.includes(k)); if (!ks.length) return;
+      const fresh = ks.filter(k => !seen || !seen.has(items[k].ru));
+      out.push(shuf(fresh.length ? fresh : ks)[0]); nDue++;
+    });
     // 2. then one recommended question per line in turn, lines with most to learn first
     const open = id => { const s = COACH.stats(id); return [...new Set(items.filter(q => q.ex === id).map(q => q.ot))].filter(t => !COACH.solid(COACH.state(id, t, s).st)).length; };
     const order = ids.slice().sort((a, b) => open(b) - open(a));
@@ -64,7 +73,8 @@
       const r = COACH.smartPick(id, sub.map(k => Object.assign({}, items[k], { t: items[k].ot })), 1, seen, level);
       if (r.picks.length) out.push(sub[r.picks[0]]);
     }
-    return { picks: shuf(out) };
+    const extra = out.length - nDue;
+    return { picks: shuf(out), note: nDue ? `↻ ${nDue} grammar review${nDue > 1 ? 's are' : ' is'} due today, one sentence per rule${extra > 0 ? `, plus ${extra} new or weak question${extra > 1 ? 's' : ''}` : ''}. Rules you answer quickly and correctly come back later and later.` : '' };
   }
   function flashcardsDue() {
     let n = 0; try { const s = JSON.parse(localStorage.getItem(LG.vocPrefix + 'srs') || '{}'), end = new Date(); end.setHours(23, 59, 59, 999); Object.values(s).forEach(v => { if (v.due <= end.getTime()) n++; }); } catch (e) {}
@@ -75,7 +85,15 @@
     window.EXERCISE = {
       id: PFX + 'mix', multi: true, step1: 'Which rule?', step1Short: 'Rule', scoreLabel: 'Rules right', smartName: MISTAKES ? 'My mistakes from every line' : CHECKUP ? 'Check-up: topics the app knows least about' : LG.mix, lockTopic: MISTAKES || CHECKUP,
       topics, levels: {}, opts, rules, items, label, pick: mixPick,
-      after() { const n = flashcardsDue(); return n ? `<p class="coachline">You also have ${n} flashcard${n > 1 ? 's' : ''} due today. <a href="../vocabulary/">Review them →</a></p>` : ''; }
+      after() {
+        const n = flashcardsDue(), out = [];
+        if (n) out.push(`<p class="coachline">You also have ${n} flashcard${n > 1 ? 's' : ''} due today. <a href="../vocabulary/">Review them →</a></p>`);
+        if (SRS) {
+          const left = SRS.due('L:').length; if (left) out.push(`<p class="coachline">${left} more grammar review${left > 1 ? 's' : ''} due today. <a href="#" onclick="location.reload();return false">Next round →</a></p>`);
+          CAT.filter(x => /(^|-)chal$/.test(x.id) || x.practice === 'sentences').forEach(x => { const ch = /(^|-)chal$/.test(x.id), d = SRS.due((ch ? 'C:' : 'S:') + x.id + ':').length; if (d) out.push(`<p class="coachline">${d} ${ch ? 'harder task' : 'sentence'}${d > 1 ? 's' : ''} to review today. <a href="../${x.href}#due">Review them →</a></p>`); });
+        }
+        return out.join('');
+      }
     };
   };
 

@@ -15,6 +15,29 @@
   const ago = t => { const s = Math.round((Date.now() - t) / 1000); return s < 90 ? 'just now' : s < 3600 ? Math.round(s / 60) + ' min ago' : s < 86400 ? Math.round(s / 3600) + ' h ago' : s < 172800 ? 'yesterday' : Math.round(s / 86400) + ' days ago'; };
   const lvName = c => { const l = (window.CEFR || []).find(x => x.code === c); return l ? l.en : ''; };
   const level = () => LS.get(H.levelKey, 'all');
+  // ---------- grammar reviews (Anki-like schedule for rules, harder tasks and sentences) ----------
+  const SRS = C.srs, CHAL = CAT.find(x => /(^|-)chal$/.test(x.id)), SENT = CAT.find(x => x.practice === 'sentences');
+  const reviews = () => ({ L: SRS ? SRS.due('L:').length : 0, C: SRS && CHAL ? SRS.due('C:' + CHAL.id + ':').length : 0, S: SRS && SENT ? SRS.due('S:' + SENT.id + ':').length : 0 });
+  const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const mixWhy = (r, dueN) => r.L ? `${plural(r.L, 'grammar review')} due, then weak topics` : dueN ? `${plural(dueN, 'mistake')} to review, then weak topics` : 'Your weakest grammar, about 10 minutes';
+  // Start the review schedule from your history: load each practised line's sentences once, in the background.
+  function seedReviews() {
+    if (!SRS) return;
+    const todo = GRAM.filter(L => !SRS.seeded(L.id) && Object.values(C.stats(L.id)).some(t => t && t.n && !t.placed));
+    if (!todo.length) return;
+    const root = (window.GR_L && window.GR_L.root) || '../';
+    const load = src => new Promise(ok => { const sc = document.createElement('script'); sc.src = src; sc.onload = () => ok(true); sc.onerror = () => ok(false); document.head.appendChild(sc); });
+    (async () => {
+      if (!window.buildLine) await load(root + 'shared/lines.js');
+      let n = 0;
+      for (const L of todo) {
+        window.EXERCISE = null;
+        try { if (await load(L.href + 'data.js')) { const E = window.EXERCISE; if (E && E.items && E.items.length && E.items[0].ru !== undefined && SRS.seed(L.id, E.items)) n++; } } catch (e) {}
+      }
+      window.EXERCISE = null;
+      if (n) draw();
+    })();
+  }
 
   // ---------- data ----------
   function vocab() {
@@ -58,7 +81,8 @@
     const out = [], lvl = level(), target = lvl !== 'all' ? lvl : (est.working || 'A1'), v = vocab();
     if (!LS.get(H.placedKey, null) && est.answers < 40) out.push({ c: '#1b1b1f', n: '?', title: 'Find your level', why: 'Placement test: 16 questions, skips what you already know', href: 'placement/' });
     const dueN = GRAM.reduce((a, L) => a + C.dueReviews(L.id).length, 0);
-    out.push({ c: '#1b1b1f', n: '★', title: 'Daily mix', why: (dueN ? `${dueN} mistake${dueN > 1 ? 's' : ''} to review, then` : 'About 10 minutes:') + ' your weakest grammar', href: 'mix/' });
+    const rv = reviews();
+    out.push({ c: '#1b1b1f', n: '★', title: 'Daily mix', why: rv.L ? mixWhy(rv, dueN) : (dueN ? `${dueN} mistake${dueN > 1 ? 's' : ''} to review, then` : 'About 10 minutes:') + ' your weakest grammar', href: 'mix/' });
     if (v.due) out.push({ c: VOC.c, n: VOC.n, title: `${v.due} flashcard${v.due > 1 ? 's' : ''} due`, why: 'Review them today, while they’re fresh', href: VOC.href });
     const all = []; GRAM.forEach(L => { const s = C.stats(L.id); L.topics.forEach(t => all.push(Object.assign({ L, t }, C.state(L.id, t.k, s)))); });
     const weak = all.filter(x => x.st === 'weak').sort((a, b) => a.pct - b.pct)[0];
@@ -81,7 +105,11 @@
     const steps = [];
     if (v.started) steps.push({ title: v.due ? `Review ${v.due} flashcard${v.due > 1 ? 's' : ''}` : 'Flashcards', why: v.due ? 'Due today' : 'Nothing due right now', href: VOC.href + '#study', done: v.due === 0 || done('cards'), keys: [H.read + 'done-cards'] });
     else steps.push({ title: 'Learn your first words', why: 'A few new flashcards', href: VOC.href + '#study', done: (log.c || 0) > 0 || done('cards'), keys: [H.read + 'done-cards'] });
-    steps.push({ title: 'Daily mix', why: dueN ? `${dueN} mistake${dueN > 1 ? 's' : ''} to review, then weak topics` : 'Your weakest grammar, about 10 minutes', href: 'mix/', done: done(H.code === 'ru' ? 'mix' : H.code + '-mix'), keys: [H.read + 'done-' + (H.code === 'ru' ? 'mix' : H.code + '-mix')] });
+    const rv = reviews();
+    steps.push({ title: rv.L ? 'Grammar reviews and daily mix' : 'Daily mix', why: mixWhy(rv, dueN), href: 'mix/', done: done(H.code === 'ru' ? 'mix' : H.code + '-mix'), keys: [H.read + 'done-' + (H.code === 'ru' ? 'mix' : H.code + '-mix')] });
+    const rvDone = k => done(k) && !rv[k === (CHAL && CHAL.id) ? 'C' : 'S'];
+    if (CHAL && (rv.C || rvDone(CHAL.id))) steps.push({ title: rv.C ? `Review ${plural(rv.C, 'harder task')}` : 'Harder tasks reviewed', why: 'Kinds of task due again today', href: CHAL.href + '#due', done: !rv.C, keys: [H.read + 'done-' + CHAL.id] });
+    if (SENT && (rv.S || rvDone(SENT.id))) steps.push({ title: rv.S ? `Review ${plural(rv.S, 'sentence')}` : 'Sentences reviewed', why: 'Sentences due again today', href: SENT.href + '#due', done: !rv.S, keys: [H.read + 'done-' + SENT.id] });
     if (CLOZE) steps.push({ title: 'Words in context', why: '10 sentences with your words', href: CLOZE.href, done: done(CLOZE.id), keys: [H.read + 'done-' + CLOZE.id] });
     const nt = nextText();
     if (READ) steps.push({ title: nt ? `Read: ${nt.title}` : 'Read a text', why: nt ? `${nt.lv} · questions, or try the dictation` : 'Any text you like', href: nt ? `${READ.href}#t=${nt.id}` : READ.href, done: done('read') || done('dict'), keys: [H.read + 'done-read', H.read + 'done-dict'], lang: nt ? H.code : '' });
@@ -296,5 +324,6 @@ ${wp ? `<p class="note">Working on <b>${est.working}</b>: ${wp.solid} of ${wp.to
 
   if (window.GRMe) window.GRMe.init(draw);
   draw();
+  seedReviews();
   show(location.hash.slice(1));
 })();
