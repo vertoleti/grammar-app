@@ -21,7 +21,7 @@ def texts(path):
 
 
 def split_sents(p):
-    return [s for s in re.split(r'(?<=[.!?…»“”])\s+(?=[«„"“–—A-ZÄÖÜÇĞİŞÈÀА-ЯЁІЇЄҐ])', p) if s]
+    return [s for s in re.split(r'(?<=[.!?…»“”])\s+(?=[«„"“–—A-ZÄÖÜÇĞİŞÈÀА-ЯЁІЇЄҐÄÖÅ])', p) if s]
 
 
 def build(lang, decks, forms_path, text_paths, out_path):
@@ -119,3 +119,4 @@ if __name__ == '__main__':
     build('it', ['it/vocabulary/decks/it-core.tsv'], 'it/vocabulary/decks/it-forms.json', ['it/reading/texts.js'], 'it/vocabulary/decks/it-cloze.json')
     build('fr', ['fr/vocabulary/decks/fr-core.tsv'], 'fr/vocabulary/decks/fr-forms.json', ['fr/reading/texts.js'], 'fr/vocabulary/decks/fr-cloze.json')
     build('uk', ['uk/vocabulary/decks/uk-core.tsv'], 'uk/vocabulary/decks/uk-forms.json', ['uk/reading/texts.js'], 'uk/vocabulary/decks/uk-cloze.json')
+    build('fi', ['fi/vocabulary/decks/fi-core.tsv'], 'fi/vocabulary/decks/fi-forms.json', ['fi/reading/texts.js'], 'fi/vocabulary/decks/fi-cloze.json')

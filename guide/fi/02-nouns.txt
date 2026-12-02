@@ -1,0 +1,203 @@
+# Cases {#cases}
+
+## The grammatical cases {#gramcases}
+
+| Case | Ending | Use | Example |
+| Nominatiivi | — | the subject; a whole plural object | _talo, talot_ |
+| Genetiivi | -n | whose; a whole singular object; with postpositions | _talon, talon edessä_ |
+| Partitiivi | -a / -ä, -ta / -tä, -tta / -ttä | an amount, after numbers, after a negative | _taloa, vettä, huonetta_ |
+| Essiivi | -na / -nä | as, in the role of; on a day | _lapsena, maanantaina_ |
+| Translatiivi | -ksi | becoming, into | _lääkäriksi, valmiiksi_ |
+
+## The genitive {#gen}
+
+The genitive ends in -n and shows the owner: _Matin auto_ (Matti’s car). Postpositions take it: _talon edessä_ (in front of the house), _ystävän kanssa_ (with a friend). The genitive form without -n is the weak stem used for most other endings.
+
+> Tämä on Liisan kirja. — This is Liisa’s book.
+> Odotan sinua aseman edessä. — I’ll wait for you in front of the station.
+
+@for fi-cases:gen
+
+## The partitive {#part}
+
+| Word ends in | Partitive | Example |
+| one short vowel | -a / -ä | _talo → taloa, kissa → kissaa_ |
+| two vowels | -ta / -tä | _maa → maata, työ → työtä_ |
+| a consonant | -ta / -tä | _avain → avainta, ihminen → ihmistä_ |
+| -e | -tta / -ttä | _huone → huonetta_ |
+| -i (old words) | -ea / -eä or -ta | _kivi → kiveä, vesi → vettä_ |
+
+Use the partitive for an amount of a mass (_juon vettä_), after numbers from two up (_kaksi kahvia_), after a negative (_en ostanut autoa_), and with verbs whose action never “finishes” its object (_rakastan, odotan_).
+
+@for fi-cases:part
+
+## Essive and translative {#esstr}
+
+The essive (-na / -nä) is a state or role: _Olen töissä opettajana_ (I work as a teacher), _lapsena_ (as a child), _maanantaina_ (on Monday). The translative (-ksi) is a change into a state: _Hän tuli sairaaksi_, _Haluan lääkäriksi_ (I want to become a doctor).
+
+> Hän toimii oppaana kesäisin. — He works as a guide in the summers.
+> Sää muuttui kylmäksi. — The weather turned cold.
+
+@for fi-cases:esstr
+
+## Personal pronouns {#pron}
+
+| | minä | sinä | hän | me | te | he |
+| Genetiivi | minun | sinun | hänen | meidän | teidän | heidän |
+| Partitiivi | minua | sinua | häntä | meitä | teitä | heitä |
+| Akkusatiivi | minut | sinut | hänet | meidät | teidät | heidät |
+| Adessiivi | minulla | sinulla | hänellä | meillä | teillä | heillä |
+
+Personal pronouns have a separate accusative in -t for a whole object: _Näin sinut eilen_ (I saw you yesterday).
+
+@for fi-cases:pron
+
+# Place cases {#local}
+
+## In, out of, into {#inner}
+
+The inner place cases are for being inside something, and for most towns and countries.
+
+| Question | Case | Ending | Example |
+| missä? where? | Inessiivi | -ssa / -ssä | _talossa, Helsingissä_ |
+| mistä? from where? | Elatiivi | -sta / -stä | _talosta, Suomesta_ |
+| mihin? where to? | Illatiivi | -Vn, -hVn, -seen | _taloon, maahan, huoneeseen_ |
+
+!! The illative uses the strong grade: _kauppa → kaupassa_ but _kauppaan_.
+
+@for fi-local:in
+
+## On, off, onto {#outer}
+
+The outer place cases are for surfaces, open places, some towns (_Tampereella_), and people.
+
+| Question | Case | Ending | Example |
+| missä? | Adessiivi | -lla / -llä | _pöydällä, asemalla_ |
+| mistä? | Ablatiivi | -lta / -ltä | _pöydältä, äidiltä_ |
+| mihin? | Allatiivi | -lle | _pöydälle, äidille_ |
+
+@for fi-local:on
+
+## Having: minulla on {#have}
+
+Finnish has no verb “to have”. The owner goes in the adessive and the verb is _on_: _Minulla on auto_. In the negative: _Minulla ei ole autoa_ (the thing owned goes into the partitive).
+
+> Kenellä on avain? — Who has the key?
+> Meillä on kiire. — We’re in a hurry.
+
+@for fi-local:have
+
+## Verbs with place cases {#verbcases}
+
+| Verb | Case | Example |
+| pitää, tykätä (like), kiinnostua, puhua (about) | elative | _Pidän kahvista._ |
+| tutustua, luottaa, osallistua, vastata | illative | _Luotan sinuun._ |
+| soittaa, antaa, sanoa, kertoa | allative | _Soitan äidille._ |
+| kysyä, näyttää (look), maistua, tuntua | ablative | _Näytät väsyneeltä._ |
+
+@for fi-local:verbs
+
+# The object {#object}
+
+## Partitive, -n or no ending {#objcase}
+
+| Situation | Object | Example |
+| a whole object, a result | -n (singular) | _Ostin auton._ |
+| an amount, or an action still going on | partitive | _Juon maitoa. Luen kirjaa._ |
+| a negative sentence | partitive | _En ostanut autoa._ |
+| partitive verbs (rakastaa, odottaa, auttaa …) | partitive | _Odotan bussia._ |
+| after an imperative, täytyy, or the passive | no ending | _Osta leipä! Minun täytyy ostaa auto._ |
+| a whole plural group | nominative plural | _Luin kirjat._ |
+
+@for fi-obj:basic
+@for fi-obj:neg
+@for fi-obj:verbs
+@for fi-obj:nom
+@for fi-obj:plural
+
+# Consonant gradation {#gradation}
+
+## Strong and weak grade {#grades}
+
+k, p and t at the start of the last syllable change when that syllable is closed by a consonant: _kauppa → kaupan_. The basic form, the partitive and the illative keep the strong grade.
+
+| Strong | Weak | Example |
+| kk, pp, tt | k, p, t | _kauppa → kaupassa, ottaa → otan_ |
+| k | — | _joki → joessa, lukea → luen_ |
+| p | v | _tupa → tuvassa_ |
+| t | d | _katu → kadulla, lähteä → lähden_ |
+| nk | ng | _sänky → sängyssä_ |
+| mp | mm | _kampa → kammassa_ |
+| lt, nt, rt | ll, nn, rr | _ilta → illalla, ranta → rannalla, ymmärtää → ymmärrän_ |
+
+@for fi-grad:nouns
+@for fi-grad:verbs
+
+## Inverse gradation {#inverse}
+
+In words whose basic form is already closed (verb types 3, 4, 6 and nouns in -as, -es, -is, -in), the basic form has the weak grade and the inflected forms the strong one.
+
+> tavata → tapaan — to meet → I meet
+> rengas → renkaan — tyre → of the tyre
+> hammas → hampaat — tooth → teeth
+
+@for fi-grad:inv
+
+# Plural {#plural}
+
+## The plural forms {#plforms}
+
+| Form | Marker | Example |
+| nominative | -t (on the weak stem) | _kadut, talot_ |
+| other cases | -i- before the ending | _taloissa, kaduilla_ |
+| partitive | -ja, -ita, -ia | _taloja, perunoita, avaimia_ |
+| genitive | -jen, -ien, -iden, -ten | _talojen, järvien, maiden, ihmisten_ |
+
+The -i- changes the vowel before it: o, u, y, ö stay; e drops; i becomes e (_naapureille_); a, ä drop or become o (_kirja → kirjoissa_).
+
+@for fi-plural
+
+# Numbers and time {#numbers}
+
+## Number + partitive {#count}
+
+After numbers from two up the noun is in the singular partitive: _kaksi kahvia, kolme lasta_. When the whole phrase takes another case, the number and noun share it: _kahdessa päivässä_.
+
+@for fi-num:count, fi-num:cases
+
+## The time {#time}
+
+| Finnish | English |
+| Kello on kolme. | It’s three o’clock. |
+| puoli neljä | half past three |
+| varttia yli kolme | quarter past three |
+| viittä vaille neljä | five to four |
+| kolmelta / kello kolme | at three |
+
+@for fi-num:time
+
+## Ordinals and dates {#ord}
+
+Ordinals end in -s: _ensimmäinen, toinen, kolmas, neljäs, viides_. A date takes the month in the partitive: _viides toukokuuta_.
+
+@for fi-num:date
+
+# Adjectives {#adjectives}
+
+## Agreement {#agree}
+
+An adjective in front of a noun takes the same case and number: _isossa talossa, uusilla autoilla_. After _olla_, a mass noun takes a partitive adjective: _Kahvi on kuumaa_.
+
+@for fi-adj:agree, fi-adj:pred
+
+## Comparison {#comparison}
+
+| | Comparative | Superlative |
+| iso | isompi | isoin |
+| vanha | vanhempi | vanhin |
+| kaunis | kauniimpi | kaunein |
+| hyvä | parempi | paras |
+
+“Than” is _kuin_ (_isompi kuin minä_) or the partitive in front (_minua isompi_).
+
+@for fi-adj:comp, fi-adj:sup

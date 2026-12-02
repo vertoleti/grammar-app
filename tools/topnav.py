@@ -14,7 +14,7 @@ BOOK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 
 HOME_RE = re.compile(r'<p class="home"><a href="([^"]*)">← All exercises</a> · <a href="([^"]*)">Grammar guide</a></p>')
 NAV_RE = re.compile(r'<nav class="topnav"[^>]*><a class="back" href="([^"]*)"[^>]*>.*?</a><a class="guide" href="([^"]*)"[^>]*>.*?</a></nav>', re.S)
 ACCENT_RE = re.compile(r'<style>:root\{--red:(#[0-9a-fA-F]{3,8})\}</style>')
-LANGS = {'de': 'catalog-de.js', 'tr': 'catalog-tr.js', 'vi': 'catalog-vi.js', 'it': 'catalog-it.js', 'fr': 'catalog-fr.js', 'uk': 'catalog-uk.js'}
+LANGS = {'de': 'catalog-de.js', 'tr': 'catalog-tr.js', 'vi': 'catalog-vi.js', 'it': 'catalog-it.js', 'fr': 'catalog-fr.js', 'uk': 'catalog-uk.js', 'fi': 'catalog-fi.js'}
 # pages that are not in a catalog: daily mix, reviews, tests and the dictionary
 EXTRA_TYPE = {'mix': 'tests', 'review': 'tests', 'placement': 'tests', 'analysis': 'tests', 'exam': 'tests', 'dictionary': 'words'}
 _cat = {}

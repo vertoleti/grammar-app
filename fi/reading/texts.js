@@ -1,0 +1,73 @@
+/* Graded Finnish texts. p: [Finnish paragraph, English translation]; q: questions (a = index of the right option). */
+window.TEXTS = [
+{ id: 'fi-a1-perhe', lv: 'A1', title: 'Minun perheeni', en: 'My family', p: [
+['Hei! Nimeni on Liisa ja olen kaksikymmentäneljä vuotta vanha. Asun Tampereella pienessä asunnossa keskustan lähellä. Tampere on kaunis kaupunki kahden järven välissä.', 'Hi! My name is Liisa and I’m twenty-four. I live in Tampere in a small flat near the centre. Tampere is a beautiful town between two lakes.'],
+['Perheeni ei ole iso. Isäni on insinööri ja äitini on opettaja. Minulla on yksi veli, Mikko. Hän on seitsemäntoista vuotta vanha ja käy vielä koulua.', 'My family isn’t big. My father is an engineer and my mother is a teacher. I have one brother, Mikko. He’s seventeen and still at school.'],
+['Sunnuntaisin syömme yhdessä mummolassa. Mummo tekee karjalanpiirakoita ja kalakeittoa, ja me juttelemme pöydän ääressä monta tuntia.', 'On Sundays we eat together at Granny’s. Granny makes Karelian pies and fish soup, and we chat at the table for hours.']],
+q: [ { q: 'Where does Liisa live?', o: ['In Helsinki', 'In Tampere', 'In Turku'], a: 1 },
+     { q: 'What does her mother do?', o: ['She’s an engineer', 'She’s a teacher', 'She’s a student'], a: 1 },
+     { q: 'What do they do on Sundays?', o: ['Go to the sauna', 'Eat at their grandmother’s', 'Go to a restaurant'], a: 1 } ] },
+{ id: 'fi-a1-kahvila', lv: 'A1', title: 'Kahvilassa', en: 'At the café', p: [
+['Kello on kahdeksan aamulla. Matti menee pieneen kahvilaan toimiston lähellä. Kahvilassa on aina paljon ihmisiä, koska kahvi on hyvää ja halpaa.', 'It’s eight in the morning. Matti goes into a small café near his office. There are always lots of people in the café, because the coffee is good and cheap.'],
+['– Huomenta! Yksi kahvi ja korvapuusti, kiitos, Matti sanoo. – Tässä, olkaa hyvä. Mukaan vai täällä? – Täällä, kiitos.', '“Morning! One coffee and a cinnamon bun, please,” Matti says. “Here you are. To take away or here?” “Here, thanks.”'],
+['Matti maksaa kuusi euroa ja istuu ikkunan viereen. Hän juo kahvia, lukee uutisia puhelimesta eikä hänellä ole kiire: työ alkaa vasta yhdeksältä.', 'Matti pays six euros and sits down by the window. He drinks his coffee, reads the news on his phone and isn’t in a hurry: work only starts at nine.']],
+q: [ { q: 'Why is the café always busy?', o: ['It’s near the station', 'The coffee is good and cheap', 'It’s open all night'], a: 1 },
+     { q: 'What does Matti order?', o: ['Tea and a sandwich', 'Coffee and a cinnamon bun', 'Two coffees'], a: 1 },
+     { q: 'When does his work start?', o: ['At eight', 'At nine', 'At ten'], a: 1 } ] },
+{ id: 'fi-a1-paiva', lv: 'A1', title: 'Tavallinen päivä', en: 'An ordinary day', p: [
+['Herään joka aamu kello seitsemän. Käyn suihkussa, syön puuroa ja juon kupin kahvia. Sitten lähden töihin pyörällä.', 'I wake up every morning at seven. I have a shower, eat porridge and drink a cup of coffee. Then I cycle to work.'],
+['Olen töissä kirjastossa. Työ on rauhallista ja pidän siitä paljon. Syön lounasta kahdeltatoista työkaverin kanssa.', 'I work in a library. The work is calm and I like it a lot. I have lunch at twelve with a colleague.'],
+['Illalla käyn kaupassa ja laitan ruokaa. Joskus menen saunaan tai lenkille. Menen nukkumaan noin kello yksitoista.', 'In the evening I go to the shop and cook. Sometimes I go to the sauna or for a run. I go to bed at about eleven.']],
+q: [ { q: 'How does the writer get to work?', o: ['By bus', 'By bike', 'On foot'], a: 1 },
+     { q: 'Where does the writer work?', o: ['In a shop', 'In a library', 'In a school'], a: 1 },
+     { q: 'What does the writer sometimes do in the evening?', o: ['Goes to the sauna', 'Goes to the cinema', 'Works late'], a: 0 } ] },
+{ id: 'fi-a2-helsinki', lv: 'A2', title: 'Viikonloppu Helsingissä', en: 'A weekend in Helsinki', p: [
+['Viime viikonloppuna matkustin junalla Helsinkiin. Matka Tampereelta kesti vähän alle kaksi tuntia. Asuin pienessä hotellissa Kalliossa.', 'Last weekend I took the train to Helsinki. The journey from Tampere took a little under two hours. I stayed in a small hotel in Kallio.'],
+['Lauantaina kävelin Kauppatorille ja söin lohikeittoa kauppahallissa. Sen jälkeen menin lautalla Suomenlinnaan. Saarella oli tuulista, mutta maisemat olivat upeita.', 'On Saturday I walked to the Market Square and ate salmon soup in the market hall. After that I took the ferry to Suomenlinna. It was windy on the island, but the views were wonderful.'],
+['Sunnuntaina satoi, joten kävin Ateneumissa katsomassa suomalaista taidetta. Illalla palasin kotiin väsyneenä mutta iloisena.', 'On Sunday it rained, so I went to the Ateneum to look at Finnish art. In the evening I went home tired but happy.']],
+q: [ { q: 'How did the writer travel to Helsinki?', o: ['By car', 'By train', 'By plane'], a: 1 },
+     { q: 'How did they get to Suomenlinna?', o: ['By ferry', 'By bus', 'On foot'], a: 0 },
+     { q: 'Why did they go to the Ateneum?', o: ['A friend works there', 'It was raining', 'It was free'], a: 1 } ] },
+{ id: 'fi-a2-asunto', lv: 'A2', title: 'Uusi asunto', en: 'A new flat', p: [
+['Muutimme kuukausi sitten uuteen asuntoon. Vanha asunto oli liian pieni, koska meillä on nyt vauva. Uudessa asunnossa on kolme huonetta, keittiö ja oma sauna.', 'We moved into a new flat a month ago. The old flat was too small, because we have a baby now. The new flat has three rooms, a kitchen and its own sauna.'],
+['Asunto on kolmannessa kerroksessa, ja parvekkeelta näkyy puisto. Talossa on hissi, mikä on tärkeää lastenvaunujen takia.', 'The flat is on the third floor, and you can see a park from the balcony. The building has a lift, which is important because of the pram.'],
+['Vuokra on vähän kalliimpi kuin ennen, mutta olemme tyytyväisiä. Naapurit ovat ystävällisiä ja kauppa on aivan lähellä.', 'The rent is a bit higher than before, but we’re happy. The neighbours are friendly and the shop is very close.']],
+q: [ { q: 'Why did they move?', o: ['The old flat was too small', 'The rent was too high', 'They changed jobs'], a: 0 },
+     { q: 'What can you see from the balcony?', o: ['A lake', 'A park', 'The sea'], a: 1 },
+     { q: 'Why is the lift important?', o: ['Because of the pram', 'Because of the shopping', 'Because they are old'], a: 0 } ] },
+{ id: 'fi-a2-laakari', lv: 'A2', title: 'Lääkärissä', en: 'At the doctor’s', p: [
+['Heräsin maanantaina ja kurkkuni oli kipeä. Minulla oli myös kuumetta. Soitin terveyskeskukseen ja sain ajan samalle päivälle.', 'I woke up on Monday and had a sore throat. I also had a temperature. I called the health centre and got an appointment for the same day.'],
+['Lääkäri kysyi, kuinka kauan olin ollut sairas, ja katsoi kurkkuani. – Se on tavallinen flunssa, hän sanoi. – Lepää kotona muutama päivä ja juo paljon vettä.', 'The doctor asked how long I had been ill and looked at my throat. “It’s an ordinary flu,” he said. “Rest at home for a few days and drink plenty of water.”'],
+['Hän kirjoitti minulle sairauslomaa kolmeksi päiväksi. Apteekista ostin kurkkupastilleja. Torstaina olin jo paljon parempi.', 'He wrote me sick leave for three days. At the pharmacy I bought throat lozenges. By Thursday I was already much better.']],
+q: [ { q: 'What was wrong with the writer?', o: ['A sore throat and a temperature', 'A broken arm', 'A headache'], a: 0 },
+     { q: 'What did the doctor tell them to do?', o: ['Go to hospital', 'Rest and drink water', 'Take antibiotics'], a: 1 },
+     { q: 'How long was the sick leave?', o: ['One day', 'Three days', 'A week'], a: 1 } ] },
+{ id: 'fi-b1-mokki', lv: 'B1', title: 'Kesä mökillä', en: 'Summer at the cottage', p: [
+['Monelle suomalaiselle kesä tarkoittaa mökkiä. Suomessa on noin puoli miljoonaa kesämökkiä, ja useimmat niistä sijaitsevat järven tai meren rannalla. Mökillä ei aina ole sähköä eikä juoksevaa vettä, mutta sauna on melkein aina.', 'For many Finns summer means the cottage. There are about half a million summer cottages in Finland, and most of them are on the shore of a lake or the sea. A cottage doesn’t always have electricity or running water, but there is almost always a sauna.'],
+['Mökillä päivät kuluvat hitaasti. Kalastetaan, uidaan, luetaan ja pilkotaan puita. Juhannuksena poltetaan kokkoa ja valvotaan, koska aurinko ei juuri laske.', 'Days pass slowly at the cottage. People fish, swim, read and chop wood. At Midsummer a bonfire is lit and people stay up, because the sun hardly sets.'],
+['Moni sanoo, että mökillä he lepäävät paremmin kuin ulkomaanmatkalla. Hiljaisuus ja luonto ovat suomalaisille tärkeitä, ja mökki on paikka, jossa voi olla oma itsensä.', 'Many say they rest better at the cottage than on a trip abroad. Silence and nature are important to Finns, and the cottage is a place where you can be yourself.']],
+q: [ { q: 'What does almost every cottage have?', o: ['Electricity', 'A sauna', 'Running water'], a: 1 },
+     { q: 'Why do people stay up at Midsummer?', o: ['The sun hardly sets', 'There is a concert', 'It is too hot to sleep'], a: 0 },
+     { q: 'Why do many prefer the cottage to travelling abroad?', o: ['It is cheaper', 'They rest better there', 'Their family lives there'], a: 1 } ] },
+{ id: 'fi-b1-kieli', lv: 'B1', title: 'Miksi opiskelen suomea', en: 'Why I study Finnish', p: [
+['Muutin Suomeen kolme vuotta sitten työn takia. Aluksi puhuin töissä vain englantia, koska kaikki osasivat sitä hyvin. Huomasin kuitenkin pian, että ilman suomea jäin monesta asiasta paitsi.', 'I moved to Finland three years ago for work. At first I only spoke English at work, because everyone knew it well. But I soon noticed that without Finnish I was missing out on a lot.'],
+['Suomen kieli tuntui ensin mahdottomalta: viisitoista sijamuotoa, astevaihtelu ja pitkät sanat. Opettajani sanoi, että kannattaa oppia sanoja kokonaisina lauseina eikä yksitellen.', 'Finnish felt impossible at first: fifteen cases, consonant gradation and long words. My teacher said it’s worth learning words in whole sentences rather than one by one.'],
+['Nyt pystyn hoitamaan asioita suomeksi ja ymmärrän työkavereiden vitsejä. Kun naapurini ensimmäisen kerran vastasi minulle suomeksi eikä englanniksi, olin todella ylpeä.', 'Now I can deal with things in Finnish and understand my colleagues’ jokes. When my neighbour answered me in Finnish rather than English for the first time, I was really proud.']],
+q: [ { q: 'Why did the writer first speak only English at work?', o: ['Everyone knew it well', 'It was the rule', 'Their Finnish was too strong'], a: 0 },
+     { q: 'What was the teacher’s advice?', o: ['Learn words in whole sentences', 'Read the newspaper every day', 'Learn the cases first'], a: 0 },
+     { q: 'What made the writer proud?', o: ['Passing an exam', 'A neighbour answering in Finnish', 'Getting a new job'], a: 1 } ] },
+{ id: 'fi-b2-sauna', lv: 'B2', title: 'Saunan merkitys', en: 'What the sauna means', p: [
+['Suomalainen sauna on paljon muutakin kuin kuuma huone. Vuonna 2020 saunakulttuuri hyväksyttiin Unescon aineettoman kulttuuriperinnön luetteloon. Arvioiden mukaan Suomessa on noin kolme miljoonaa saunaa, eli suunnilleen yksi jokaista kahta asukasta kohden.', 'The Finnish sauna is much more than a hot room. In 2020 sauna culture was added to UNESCO’s list of intangible cultural heritage. It’s estimated that there are about three million saunas in Finland, roughly one for every two people.'],
+['Saunassa ei ole kiire, eikä siellä kuulu puhua työasioista – vaikka monet tärkeät päätökset on kuulemma tehty juuri lauteilla. Perinteisesti sauna oli myös paikka, jossa synnytettiin ja hoidettiin sairaita, koska se oli talon puhtain tila.', 'There’s no hurry in the sauna, and you’re not supposed to talk about work there – although many important decisions are said to have been made on the benches. Traditionally the sauna was also where babies were born and the sick were cared for, because it was the cleanest room in the house.'],
+['Nykyään saunomisen terveysvaikutuksia tutkitaan paljon. Säännöllisen saunomisen on havaittu olevan yhteydessä parempaan sydänterveyteen, mutta tutkijat muistuttavat, että syy-yhteys ei ole täysin selvä.', 'Today the health effects of the sauna are widely studied. Regular sauna use has been found to be linked with better heart health, but researchers point out that cause and effect aren’t entirely clear.']],
+q: [ { q: 'What happened in 2020?', o: ['Sauna culture was added to a UNESCO list', 'A law about saunas was passed', 'The first public sauna opened'], a: 0 },
+     { q: 'Why was the sauna used for births?', o: ['It was the warmest room', 'It was the cleanest room', 'It was far from the house'], a: 1 },
+     { q: 'What do researchers say about the health effects?', o: ['They are proven', 'Cause and effect aren’t entirely clear', 'There are none'], a: 1 } ] },
+{ id: 'fi-b2-etatyo', lv: 'B2', title: 'Etätyö muuttaa kaupunkeja', en: 'Remote work changes towns', p: [
+['Etätyön yleistyminen on muuttanut suomalaisten asumistoiveita. Kun töihin ei tarvitse lähteä joka päivä, moni on muuttanut suurista kaupungeista pienempiin kuntiin tai jopa maaseudulle, josta asunnon saa huomattavasti halvemmalla.', 'The spread of remote work has changed what Finns want from housing. When you don’t have to go to work every day, many have moved from big cities to smaller municipalities or even to the countryside, where housing is considerably cheaper.'],
+['Pienille kunnille kehitys on ollut tervetullut: kouluissa on taas oppilaita ja kyläkauppa pysyy auki. Toisaalta nopeat nettiyhteydet eivät vielä ulotu kaikkialle, mikä rajoittaa muuttoa.', 'For small municipalities the trend has been welcome: there are pupils in the schools again and the village shop stays open. On the other hand, fast internet connections don’t reach everywhere yet, which limits the move.'],
+['Asiantuntijoiden mukaan on liian aikaista sanoa, onko kyse pysyvästä muutoksesta. Monet työnantajat haluavat työntekijöiden palaavan toimistolle ainakin osaksi viikkoa.', 'According to experts it’s too early to say whether this is a permanent change. Many employers want their staff to return to the office for at least part of the week.']],
+q: [ { q: 'Why have people moved to the countryside?', o: ['Housing is cheaper there', 'Jobs are better there', 'Schools are bigger there'], a: 0 },
+     { q: 'What limits the move?', o: ['Fast internet doesn’t reach everywhere', 'There are no shops', 'Taxes are higher'], a: 0 },
+     { q: 'What do many employers want?', o: ['Fully remote work', 'Staff back in the office part of the week', 'New offices in villages'], a: 1 } ] }
+];

@@ -15,7 +15,7 @@ LANGS = {
   'ru': dict(path='index.html', R='', title='Russian', mark='Р', sub='Grammar, words, reading', color='#c8102e',
              catalog='catalog.js', texts='reading/texts.js',
              cur=('./?ru', 'ru'), other=('de/', 'de'),
-             head='', redirect='<script>try{var gl=JSON.parse(localStorage.getItem(\'gr-lang\')||\'"ru"\');if((gl===\'de\'||gl===\'tr\'||gl===\'vi\'||gl===\'it\'||gl===\'fr\'||gl===\'uk\')&&!/[?&]ru\\b/.test(location.search))location.replace(gl+\'/\'+location.hash)}catch(e){}</script>\n',
+             head='', redirect='<script>try{var gl=JSON.parse(localStorage.getItem(\'gr-lang\')||\'"ru"\');if((gl===\'de\'||gl===\'tr\'||gl===\'vi\'||gl===\'it\'||gl===\'fr\'||gl===\'uk\'||gl===\'fi\')&&!/[?&]ru\\b/.test(location.search))location.replace(gl+\'/\'+location.hash)}catch(e){}</script>\n',
              h=dict(today='Сегодня', grammar='Грамматика', words='Слова', reading='Чтение', progress='Прогресс'),
              cfg=dict(code='ru', levelKey='gr-level', placedKey='gr-placed', vp='voc-', read='gr-', last='gr-last', exams='gr-exams', me='I',
                       mix='Ежедневно', dict='Словарь', profile='#progress', sw='sw.js', examName='ТРКИ',
@@ -52,6 +52,14 @@ LANGS = {
              cfg=dict(code='it', levelKey='it-level', placedKey='it-placed', vp='it-voc-', read='it-', last='it-last', exams='it-exams', me='I',
                       mix='Ogni giorno', dict='Dizionario', profile='#progress', sw='../sw.js', examName='CELI',
                       groups=[['mixed', 'Harder: mixed tasks'], ['nouns', 'Articles, nouns and prepositions'], ['verbs', 'Verbs and tenses'], ['syntax', 'Pronouns and clauses'], ['adv', 'Advanced']])),
+  'fi': dict(path='fi/index.html', R='../', title='Finnish', mark='S', sub='Grammar, words, reading', color='#003580',
+             catalog='catalog-fi.js', texts='reading/texts.js',
+             cur=('./', 'fi'), other=('../?ru', 'ru'),
+             head="<script>window.GR_LANG='fi'</script>\n", redirect='',
+             h=dict(today='Tänään', grammar='Kielioppi', words='Sanat', reading='Lukeminen', progress='Edistyminen'),
+             cfg=dict(code='fi', levelKey='fi-level', placedKey='fi-placed', vp='fi-voc-', read='fi-', last='fi-last', exams='fi-exams', me='I',
+                      mix='Päivän sekoitus', dict='Sanakirja', profile='#progress', sw='../sw.js', examName='YKI',
+                      groups=[['mixed', 'Harder: mixed tasks'], ['verbs', 'Verbs'], ['nouns', 'Cases and nouns'], ['adj', 'Adjectives and numbers'], ['syntax', 'Sentences'], ['adv', 'Advanced']])),
   'uk': dict(path='uk/index.html', R='../', title='Ukrainian', mark='У', sub='Grammar, words, reading', color='#0057b7',
              catalog='catalog-uk.js', texts='reading/texts.js',
              cur=('./', 'uk'), other=('../?ru', 'ru'),
@@ -78,6 +86,7 @@ FLAGS = {
   'tr': '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#e30a17"/><circle cx="11.25" cy="10" r="5" fill="#fff"/><circle cx="12.5" cy="10" r="4" fill="#e30a17"/>'
         '<polygon fill="#fff" points="15.10,10.00 16.79,9.41 16.83,7.62 17.91,9.05 19.62,8.53 18.60,10.00 19.62,11.47 17.91,10.95 16.83,12.38 16.79,10.59"/></svg>',
   'it': '<svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/></svg>',
+  'fi': '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect x="8" width="5" height="20" fill="#003580"/><rect y="7.5" width="30" height="5" fill="#003580"/></svg>',
   'uk': '<svg viewBox="0 0 30 20"><rect width="30" height="10" fill="#0057b7"/><rect y="10" width="30" height="10" fill="#ffd700"/></svg>',
   'fr': '<svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#002395"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ed2939"/></svg>',
   'vi': '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#da251d"/><polygon fill="#ff0" points="15,4 16.41,8.06 20.71,8.15 17.28,10.74 18.53,14.85 15,12.4 11.47,14.85 12.72,10.74 9.29,8.15 13.59,8.06"/></svg>',
@@ -89,8 +98,8 @@ def page(L):
     ru_first = code == 'ru'
     to = lambda t: ('./?ru' if t == 'ru' else t + '/') if ru_first else ('../?ru' if t == 'ru' else ('./' if t == code else '../' + t + '/'))
     sw = (f'<label class="langsel" title="Language: {L["title"]}"><span class="flag" aria-hidden="true">{FLAGS[code]}</span><span class="lcode" aria-hidden="true">{code.upper()}</span>'
-          f'<select id="langsel" aria-label="Language" data-ru="{to("ru")}" data-de="{to("de")}" data-tr="{to("tr")}" data-vi="{to("vi")}" data-it="{to("it")}" data-fr="{to("fr")}" data-uk="{to("uk")}">'
-          + ''.join(f'<option value="{k}"{" selected" if k == code else ""}>{n}</option>' for k, n in sorted((('ru', 'Russian'), ('de', 'German'), ('tr', 'Turkish'), ('vi', 'Vietnamese'), ('it', 'Italian'), ('fr', 'French'), ('uk', 'Ukrainian')), key=lambda x: x[1])) + '</select></label>')
+          f'<select id="langsel" aria-label="Language" data-ru="{to("ru")}" data-de="{to("de")}" data-tr="{to("tr")}" data-vi="{to("vi")}" data-it="{to("it")}" data-fr="{to("fr")}" data-uk="{to("uk")}" data-fi="{to("fi")}">'
+          + ''.join(f'<option value="{k}"{" selected" if k == code else ""}>{n}</option>' for k, n in sorted((('ru', 'Russian'), ('de', 'German'), ('tr', 'Turkish'), ('vi', 'Vietnamese'), ('it', 'Italian'), ('fr', 'French'), ('uk', 'Ukrainian'), ('fi', 'Finnish')), key=lambda x: x[1])) + '</select></label>')
     tabs = ''.join(f'<a href="#{k}" data-tab="{k}"><svg viewBox="0 0 24 24" aria-hidden="true">{ICON[k]}</svg>{n}</a>' for k, n in TABS)
     h = L['h']
     return f'''<!DOCTYPE html>

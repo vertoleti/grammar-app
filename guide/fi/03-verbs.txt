@@ -1,0 +1,116 @@
+# Verbs {#verbs}
+
+## The six verb types {#types}
+
+| Type | Infinitive | Stem | minä | hän |
+| 1 | -Va (puhua) | drop -a | _puhun_ | _puhuu_ |
+| 2 | -da (syödä) | drop -da | _syön_ | _syö_ |
+| 3 | -la, -na, -ra, -sta (tulla) | drop -a, add e | _tulen_ | _tulee_ |
+| 4 | -Vta (haluta) | drop -ta, add a | _haluan_ | _haluaa_ |
+| 5 | -ita (tarvita) | -itse- | _tarvitsen_ | _tarvitsee_ |
+| 6 | -eta (vanheta) | -ene- | _vanhenen_ | _vanhenee_ |
+
+Personal endings: -n, -t, (long vowel), -mme, -tte, -vat. Type 1 verbs use the weak grade in minä, sinä, me, te: _otan_, but _ottaa_.
+
+@for fi-verbs:pres
+
+## The negative {#neg}
+
+The negative is a verb of its own: _en, et, ei, emme, ette, eivät_, followed by the stem without an ending: _en puhu, hän ei tule_. In the past: _en puhunut, emme puhuneet_.
+
+@for fi-verbs:neg
+
+## Past, perfect, pluperfect {#tenses}
+
+| Tense | Form | Example |
+| Imperfekti | -i- + ending | _puhuin, tulin, söin_ |
+| Perfekti | olen + -nut / -neet | _olen puhunut, olemme puhuneet_ |
+| Pluskvamperfekti | olin + -nut / -neet | _olin puhunut_ |
+
+@for fi-verbs:tense
+
+## The imperative {#imp}
+
+_Puhu!_ (to one person), _Puhukaa!_ (to several or formally), _Älä puhu! Älkää puhuko!_ (don’t). Spoken Finnish uses the passive for “let’s”: _Mennään!_
+
+@for fi-verbs:imp
+
+# Sentences {#sentences}
+
+## Questions {#questions}
+
+Put the word asked about first and add -ko / -kö: _Puhutko suomea? Onko sinulla aikaa? Eikö hän tule?_ -han / -hän makes a softer statement or question: _Tulethan?_
+
+@for fi-syntax:q
+
+## Conjunctions {#conj}
+
+| Finnish | English |
+| että | that |
+| kun | when, as |
+| jos | if |
+| koska | because |
+| vaikka | although |
+| joten | so |
+
+@for fi-syntax:conj
+
+## joka in cases {#joka}
+
+_joka_ (plural _jotka_) takes the case its role in its own clause needs: _mies, joka asuu tuolla; kirja, jonka luin; talo, jossa asun; ystävä, jolle soitin_.
+
+@for fi-syntax:rel
+
+## Possessive suffixes {#poss}
+
+| | Suffix | Example |
+| minun | -ni | _kirjani, talossani_ |
+| sinun | -si | _kirjasi_ |
+| hänen | -nsa / -nsä, -Vn | _kirjansa, talossaan_ |
+| meidän | -mme | _kirjamme_ |
+| teidän | -nne | _kirjanne_ |
+| heidän | -nsa / -nsä | _kirjansa_ |
+
+@for fi-syntax:poss
+
+## Must: minun täytyy {#nec}
+
+_täytyy, pitää, on pakko, tarvitsee_ take the doer in the genitive and stay in the 3rd person singular: _Minun täytyy lähteä._ _Meidän ei tarvitse tulla._
+
+@for fi-syntax:nec
+
+# Advanced verb forms {#advanced}
+
+## The conditional {#cond}
+
+-isi- after the stem: _puhuisin, tulisit, olisi_. A short e or i drops (_lukisin_), a long vowel shortens (_saisin, joisin, söisin_). The past conditional: _olisin tullut_.
+
+> Haluaisin kahvin. — I’d like a coffee.
+> Jos olisin tiennyt, olisin tullut. — If I had known, I would have come.
+
+@for fi-adv:cond
+
+## The passive {#passive}
+
+The passive has no named doer: _Suomessa puhutaan suomea._ Present: _puhutaan, syödään, mennään_; past: _puhuttiin, syötiin, mentiin_; negative: _ei puhuta, ei puhuttu_.
+
+@for fi-adv:pass
+
+## The MA-infinitive {#ma}
+
+| Form | Use | Example |
+| -maan | going to do | _Menen syömään._ |
+| -massa | in the middle of | _Olen syömässä._ |
+| -masta | coming from | _Tulin uimasta._ |
+| -matta | without doing | _Lähdin syömättä._ |
+
+@for fi-adv:ma
+
+## Participles {#participles}
+
+| Participle | Meaning | Example |
+| -va / -vä | who does | _lukeva poika_ |
+| -nut / -nyt | who has done | _väsynyt mies_ |
+| -ttu / -tty | which has been done | _luettu kirja, suljettu ovi_ |
+
+@for fi-adv:part

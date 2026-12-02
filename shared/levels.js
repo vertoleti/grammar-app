@@ -22,4 +22,6 @@ window.CEFR.forEach((l, i) => { l.fr = ['Découverte', 'Survie', 'Seuil', 'Avanc
 if (window.GR_LANG === 'fr') window.CEFR.forEach(l => { l.ru = l.fr; l.test = l.testFr; });
 // Ukrainian: the CEFR level names in Ukrainian.
 window.CEFR.forEach((l, i) => { l.uk = ['Початковий', 'Елементарний', 'Середній', 'Вищий середній', 'Просунутий', 'Вільний'][i]; l.testUk = 'Рівень ' + l.code; });
+window.CEFR.forEach((l, i) => { l.fi = ['Alkeistaso', 'Perustaso', 'Keskitaso', 'Ylempi keskitaso', 'Edistynyt', 'Taitava'][i]; l.testFi = 'Taso ' + l.code; });
+if (window.GR_LANG === 'fi') window.CEFR.forEach(l => { l.ru = l.fi; l.test = l.testFi; });
 if (window.GR_LANG === 'uk') window.CEFR.forEach(l => { l.ru = l.uk; l.test = l.testUk; });

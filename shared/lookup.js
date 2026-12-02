@@ -9,6 +9,7 @@
     tr: { decks: ['tr/vocabulary/decks/tr-core.tsv'], prefix: 'tr-voc-', word: /[A-Za-zÇçĞğİıÖöŞşÜüÂâÎîÛû’'-]/, has: /[A-Za-zÇçĞğİıÖöŞşÜüÂâÎîÛû]/, level: 'tr-level', vocab: 'Kelimeler · Vocabulary' },
     vi: { decks: ['vi/vocabulary/decks/vi-core.tsv'], prefix: 'vi-voc-', word: /[\p{L}\p{M}]/u, has: /\p{L}/u, level: 'vi-level', vocab: 'Từ vựng · Vocabulary' },
     it: { decks: ['it/vocabulary/decks/it-core.tsv'], prefix: 'it-voc-', word: /[A-Za-zÀÈÉÌÒÙàèéìíòóùú]/, has: /[A-Za-zàèéìòù]/, level: 'it-level', vocab: 'Vocabolario · Vocabulary' },
+    fi: { decks: ['fi/vocabulary/decks/fi-core.tsv'], prefix: 'fi-voc-', word: /[A-Za-zÄÖÅäöåŠšŽž'’-]/, has: /[A-Za-zÄÖÅäöå]/, level: 'fi-level', vocab: 'Sanasto · Vocabulary' },
     uk: { decks: ['uk/vocabulary/decks/uk-core.tsv'], prefix: 'uk-voc-', word: /[А-ЩЬЮЯҐЄІЇа-щьюяґєії́’'ʼ-]/, has: /[А-ЩЬЮЯҐЄІЇа-щьюяґєії]/, level: 'uk-level', vocab: 'Словник · Vocabulary' },
     fr: { decks: ['fr/vocabulary/decks/fr-core.tsv'], prefix: 'fr-voc-', word: /[A-Za-zÀÂÆÇÉÈÊËÎÏÔŒÙÛÜŸàâæçéèêëîïôœùûüÿ-]/, has: /[A-Za-zàâçéèêëîïôœùûü]/, level: 'fr-level', vocab: 'Vocabulaire · Vocabulary' }
   };
@@ -244,7 +245,7 @@
 <div id="lkdeck"></div>
 <form><label class="note" style="margin:0">Meaning</label><div class="row2">${artSel}<input id="lkm" placeholder="Meaning in English" aria-label="Meaning in English" autocomplete="off"></div>
 <div class="lk-sugs" id="lksug"><span class="lk-wait">Finding meanings…</span></div><button class="go">Add ${multi ? 'phrase' : 'word'} to my flashcards</button></form>
-<p class="note">The sentence becomes the card’s example. Look it up: <a href="https://en.wiktionary.org/wiki/${encodeURIComponent(bare(lang === 'de' && /^[A-ZÄÖÜ]/.test(text) && ctx.i > 0 ? text : key(text)).replace(/ /g, '_'))}#${({ de: 'German', tr: 'Turkish', ru: 'Russian', vi: 'Vietnamese', it: 'Italian', fr: 'French', uk: 'Ukrainian' })[lang]}" target="_blank" rel="noopener">Wiktionary</a></p>`;
+<p class="note">The sentence becomes the card’s example. Look it up: <a href="https://en.wiktionary.org/wiki/${encodeURIComponent(bare(lang === 'de' && /^[A-ZÄÖÜ]/.test(text) && ctx.i > 0 ? text : key(text)).replace(/ /g, '_'))}#${({ de: 'German', tr: 'Turkish', ru: 'Russian', vi: 'Vietnamese', it: 'Italian', fr: 'French', uk: 'Ukrainian', fi: 'Finnish' })[lang]}" target="_blank" rel="noopener">Wiktionary</a></p>`;
     load(lang).then(cards => {
       if (!ctx || seq !== ctx.seq) return;
       const r = find(cards, text, lang, ctx && ctx.sentence);
@@ -272,7 +273,7 @@
   function offsetIn(el, node, off) { const r = document.createRange(); r.setStart(el, 0); r.setEnd(node, off); return r.toString().length; }
   document.addEventListener('click', e => {
     if (!e.target.isConnected || (box && box.contains(e.target))) return;   // clicks inside the popover (even on a button it just replaced)
-    const near = e.target.closest('[lang]'), host = near && ['ru', 'de', 'tr', 'vi', 'it', 'fr', 'uk'].includes(near.getAttribute('lang')) ? near : null;   // English notes inside a Turkish text don't count
+    const near = e.target.closest('[lang]'), host = near && ['ru', 'de', 'tr', 'vi', 'it', 'fr', 'uk', 'fi'].includes(near.getAttribute('lang')) ? near : null;   // English notes inside a Turkish text don't count
     if (!host || e.target.closest('button, a, input, textarea, select, label, .tile, .wtok, .gap, .art, .hid') || !host.closest('#card, .misses, .reader, .pb')) { close(); return; }
     if (String(window.getSelection && window.getSelection()).trim().includes(' ')) return;   // a selection is handled below
     const lang = host.getAttribute('lang'), C = CFG[lang]; if (!C) return;
@@ -296,7 +297,7 @@
     const sel = window.getSelection && window.getSelection(); if (!sel || sel.isCollapsed || !sel.rangeCount) return;
     const txt = String(sel).trim(); if (!txt.includes(' ') || txt.split(/\s+/).length > 10) return;
     const r = sel.getRangeAt(0), anc = r.commonAncestorContainer.nodeType === 3 ? r.commonAncestorContainer.parentNode : r.commonAncestorContainer;
-    const near = anc.closest && anc.closest('[lang]'), host = near && ['ru', 'de', 'tr', 'vi', 'it', 'fr', 'uk'].includes(near.getAttribute('lang')) ? near : null; if (!host || !host.closest('#card, .misses, .reader, .pb')) return;
+    const near = anc.closest && anc.closest('[lang]'), host = near && ['ru', 'de', 'tr', 'vi', 'it', 'fr', 'uk', 'fi'].includes(near.getAttribute('lang')) ? near : null; if (!host || !host.closest('#card, .misses, .reader, .pb')) return;
     const el = anc.closest('.sent') || host, lang = host.getAttribute('lang'); if (!CFG[lang]) return;
     unmark();
     const a = offsetIn(el, r.startContainer, r.startOffset), b = offsetIn(el, r.endContainer, r.endOffset);

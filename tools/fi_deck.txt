@@ -1,0 +1,219 @@
+# Finnish core deck. term|category|meaning|example|example in English|level|theme|extra
+# extra (separated by ;):
+#   nouns, adjectives: f=genitive,partitive,illative,plural partitive
+#   adjectives:        cmp=comparative (the superlative is built from the plural stem only when sup= is missing: sup=superlative)
+#   verbs:             pres=minä-form,hän-form; past=minä-form,hän-form; pp=past participle (-nut / -nyt);
+#                      pres6=all six present forms when irregular; t=verb type when it can't be read off the infinitive
+#   tools/build_fi_deck.py turns this into the deck and the forms table.
+ihminen|noun|person, human being|Hän on mukava ihminen.|She’s a nice person.|A1|people|f=ihmisen,ihmistä,ihmiseen,ihmisiä
+mies|noun|man; husband|Tuo mies on naapurini.|That man is my neighbour.|A1|people|f=miehen,miestä,mieheen,miehiä
+nainen|noun|woman|Nainen punaisessa takissa on opettajani.|The woman in the red coat is my teacher.|A1|people|f=naisen,naista,naiseen,naisia
+poika|noun|boy; son|Poika pelaa jalkapalloa.|The boy is playing football.|A1|people|f=pojan,poikaa,poikaan,poikia
+tyttö|noun|girl|Tyttö puhuu kolmea kieltä.|The girl speaks three languages.|A1|people|f=tytön,tyttöä,tyttöön,tyttöjä
+lapsi|noun|child|Lapsi nukkuu jo.|The child is already asleep.|A1|people|f=lapsen,lasta,lapseen,lapsia
+ystävä|noun|friend|Ystäväni asuu Oulussa.|My friend lives in Oulu.|A1|people|f=ystävän,ystävää,ystävään,ystäviä
+kaveri|noun|mate, pal|Menen elokuviin kaverin kanssa.|I’m going to the cinema with a mate.|A1|people|f=kaverin,kaveria,kaveriin,kavereita
+naapuri|noun|neighbour|Naapurit ovat todella ystävällisiä.|The neighbours are really friendly.|A2|people|f=naapurin,naapuria,naapuriin,naapureita
+perhe|noun|family|Minulla on iso perhe.|I have a big family.|A1|family|f=perheen,perhettä,perheeseen,perheitä
+äiti|noun|mother|Äitini on lääkäri.|My mother is a doctor.|A1|family|f=äidin,äitiä,äitiin,äitejä
+isä|noun|father|Isä on töissä pankissa.|Dad works in a bank.|A1|family|f=isän,isää,isään,isiä
+veli|noun|brother|Minulla on kaksi veljeä.|I have two brothers.|A1|family|f=veljen,veljeä,veljeen,veljiä
+sisko|noun|sister|Siskoni opiskelee Turussa.|My sister studies in Turku.|A1|family|f=siskon,siskoa,siskoon,siskoja
+tytär|noun|daughter|Tyttäremme on kuusi vuotta vanha.|Our daughter is six.|A1|family|f=tyttären,tytärtä,tyttäreen,tyttäriä
+mummo|noun|granny|Mummo leipoo hyviä pullia.|Granny bakes good buns.|A1|family|f=mummon,mummoa,mummoon,mummoja
+vaimo|noun|wife|Hänen vaimonsa on Ruotsista.|His wife is from Sweden.|A1|family|f=vaimon,vaimoa,vaimoon,vaimoja
+talo|noun|house; building|Asumme vanhassa talossa.|We live in an old house.|A1|home|f=talon,taloa,taloon,taloja
+koti|noun|home|Menen kotiin kello viisi.|I go home at five.|A1|home|f=kodin,kotia,kotiin,koteja
+asunto|noun|flat, apartment|Asunto on kolmannessa kerroksessa.|The flat is on the third floor.|A1|home|f=asunnon,asuntoa,asuntoon,asuntoja
+huone|noun|room|Huoneessa on iso ikkuna.|The room has a big window.|A1|home|f=huoneen,huonetta,huoneeseen,huoneita
+keittiö|noun|kitchen|Olemme keittiössä.|We’re in the kitchen.|A1|home|f=keittiön,keittiötä,keittiöön,keittiöitä
+ikkuna|noun|window|Avaa ikkuna, kiitos.|Open the window, please.|A1|home|f=ikkunan,ikkunaa,ikkunaan,ikkunoita
+ovi|noun|door|Ovi on lukossa.|The door is locked.|A1|home|f=oven,ovea,oveen,ovia
+pöytä|noun|table|Kirja on pöydällä.|The book is on the table.|A1|home|f=pöydän,pöytää,pöytään,pöytiä
+tuoli|noun|chair|Istu tuolille.|Sit on the chair.|A1|home|f=tuolin,tuolia,tuoliin,tuoleja
+sänky|noun|bed|Lapsi on jo sängyssä.|The child is already in bed.|A1|home|f=sängyn,sänkyä,sänkyyn,sänkyjä
+sauna|noun|sauna|Mennään saunaan!|Let’s go to the sauna!|A1|home|f=saunan,saunaa,saunaan,saunoja
+avain|noun|key|En löydä avainta.|I can’t find the key.|A1|home|f=avaimen,avainta,avaimeen,avaimia
+jääkaappi|noun|fridge|Maito on jääkaapissa.|The milk is in the fridge.|A2|home|f=jääkaapin,jääkaappia,jääkaappiin,jääkaappeja
+parveke|noun|balcony|Parvekkeelta näkyy järvi.|You can see the lake from the balcony.|A2|home|f=parvekkeen,parveketta,parvekkeeseen,parvekkeita
+kerros|noun|floor, storey|Asun neljännessä kerroksessa.|I live on the fourth floor.|A2|home|f=kerroksen,kerrosta,kerrokseen,kerroksia
+vuokra|noun|rent|Vuokra on liian korkea.|The rent is too high.|A2|money|f=vuokran,vuokraa,vuokraan,vuokria
+ruoka|noun|food; meal|Ruoka oli todella hyvää.|The food was really good.|A1|food|f=ruoan,ruokaa,ruokaan,ruokia
+kahvi|noun|coffee|Juon kahvia joka aamu.|I drink coffee every morning.|A1|food|f=kahvin,kahvia,kahviin,kahveja
+tee|noun|tea|Haluaisin kupin teetä.|I’d like a cup of tea.|A1|food|f=teen,teetä,teehen,teitä
+vesi|noun|water|Saisinko lasin vettä?|Could I have a glass of water?|A1|food|f=veden,vettä,veteen,vesiä
+maito|noun|milk|Ostin maitoa ja leipää.|I bought milk and bread.|A1|food|f=maidon,maitoa,maitoon,maitoja
+leipä|noun|bread|Ruisleipä on suomalaisten lempileipä.|Rye bread is the Finns’ favourite bread.|A1|food|f=leivän,leipää,leipään,leipiä
+juusto|noun|cheese|Laitan leivälle juustoa.|I put cheese on my bread.|A1|food|f=juuston,juustoa,juustoon,juustoja
+kala|noun|fish|Järvessä on paljon kalaa.|There’s plenty of fish in the lake.|A1|food|f=kalan,kalaa,kalaan,kaloja
+liha|noun|meat|En syö lihaa.|I don’t eat meat.|A1|food|f=lihan,lihaa,lihaan,lihoja
+peruna|noun|potato|Keitetään perunoita.|Let’s boil some potatoes.|A1|food|f=perunan,perunaa,perunaan,perunoita
+omena|noun|apple|Söin omenan.|I ate an apple.|A1|food|f=omenan,omenaa,omenaan,omenoita
+olut|noun|beer|Yksi olut, kiitos.|One beer, please.|A1|food|f=oluen,olutta,olueen,oluita
+aamiainen|noun|breakfast|Aamiainen on seitsemältä.|Breakfast is at seven.|A1|food|f=aamiaisen,aamiaista,aamiaiseen,aamiaisia
+lounas|noun|lunch|Syödään lounasta yhdessä.|Let’s have lunch together.|A1|food|f=lounaan,lounasta,lounaaseen,lounaita
+illallinen|noun|dinner|Illallinen on valmis.|Dinner is ready.|A2|food|f=illallisen,illallista,illalliseen,illallisia
+kauppa|noun|shop|Menen kauppaan.|I’m going to the shop.|A1|town|f=kaupan,kauppaa,kauppaan,kauppoja
+kaupunki|noun|town, city|Turku on Suomen vanhin kaupunki.|Turku is the oldest town in Finland.|A1|town|f=kaupungin,kaupunkia,kaupunkiin,kaupunkeja
+katu|noun|street|Asun tällä kadulla.|I live on this street.|A1|town|f=kadun,katua,katuun,katuja
+tori|noun|market square|Tulin juuri torilta.|I’ve just come from the market.|A1|town|f=torin,toria,toriin,toreja
+pankki|noun|bank|Pankki on kiinni.|The bank is closed.|A1|town|f=pankin,pankkia,pankkiin,pankkeja
+kirjasto|noun|library|Lainasin kirjan kirjastosta.|I borrowed a book from the library.|A1|town|f=kirjaston,kirjastoa,kirjastoon,kirjastoja
+ravintola|noun|restaurant|Söimme hyvässä ravintolassa.|We ate in a good restaurant.|A1|town|f=ravintolan,ravintolaa,ravintolaan,ravintoloita
+kahvila|noun|café|Tavataan kahvilassa.|Let’s meet at the café.|A1|town|f=kahvilan,kahvilaa,kahvilaan,kahviloita
+kirkko|noun|church|Kirkko on keskustassa.|The church is in the centre.|A2|town|f=kirkon,kirkkoa,kirkkoon,kirkkoja
+sairaala|noun|hospital|Hän on sairaalassa.|She’s in hospital.|A2|town|f=sairaalan,sairaalaa,sairaalaan,sairaaloita
+apteekki|noun|pharmacy|Apteekki on aivan nurkan takana.|The pharmacy is just round the corner.|A2|town|f=apteekin,apteekkia,apteekkiin,apteekkeja
+asema|noun|station|Odotan sinua asemalla.|I’ll wait for you at the station.|A1|travel|f=aseman,asemaa,asemaan,asemia
+juna|noun|train|Juna lähtee kello kuusi.|The train leaves at six.|A1|travel|f=junan,junaa,junaan,junia
+bussi|noun|bus|Odotan bussia.|I’m waiting for the bus.|A1|travel|f=bussin,bussia,bussiin,busseja
+auto|noun|car|Ostin uuden auton.|I bought a new car.|A1|travel|f=auton,autoa,autoon,autoja
+pyörä|noun|bike|Menen töihin pyörällä.|I cycle to work.|A1|travel|f=pyörän,pyörää,pyörään,pyöriä
+lippu|noun|ticket|Paljonko lippu maksaa?|How much does the ticket cost?|A1|travel|f=lipun,lippua,lippuun,lippuja
+matka|noun|journey, trip|Matka kesti kaksi tuntia.|The journey took two hours.|A1|travel|f=matkan,matkaa,matkaan,matkoja
+lentokenttä|noun|airport|Lähdemme lentokentälle kuudelta.|We leave for the airport at six.|A2|travel|f=lentokentän,lentokenttää,lentokenttään,lentokenttiä
+hotelli|noun|hotel|Asuimme pienessä hotellissa.|We stayed in a small hotel.|A1|travel|f=hotellin,hotellia,hotelliin,hotelleja
+loma|noun|holiday|Olen lomalla ensi viikolla.|I’m on holiday next week.|A1|travel|f=loman,lomaa,lomaan,lomia
+mökki|noun|summer cottage|Vietämme kesän mökillä.|We spend the summer at the cottage.|A2|travel|f=mökin,mökkiä,mökkiin,mökkejä
+työ|noun|work, job|Työ alkaa yhdeksältä.|Work starts at nine.|A1|work|f=työn,työtä,työhön,töitä
+toimisto|noun|office|Lähden toimistosta viideltä.|I leave the office at five.|A1|work|f=toimiston,toimistoa,toimistoon,toimistoja
+työkaveri|noun|colleague|Työkaverini ovat mukavia.|My colleagues are nice.|A2|work|f=työkaverin,työkaveria,työkaveriin,työkavereita
+kokous|noun|meeting|Osallistun kokoukseen.|I’ll take part in the meeting.|A2|work|f=kokouksen,kokousta,kokoukseen,kokouksia
+opettaja|noun|teacher|Kysy opettajalta!|Ask the teacher!|A1|school|f=opettajan,opettajaa,opettajaan,opettajia
+opiskelija|noun|student|Olen opiskelija.|I’m a student.|A1|school|f=opiskelijan,opiskelijaa,opiskelijaan,opiskelijoita
+koulu|noun|school|Lapset ovat koulussa.|The children are at school.|A1|school|f=koulun,koulua,kouluun,kouluja
+kirja|noun|book|Luen hyvää kirjaa.|I’m reading a good book.|A1|school|f=kirjan,kirjaa,kirjaan,kirjoja
+kieli|noun|language; tongue|Puhun kolmea kieltä.|I speak three languages.|A1|school|f=kielen,kieltä,kieleen,kieliä
+sana|noun|word|Mitä tämä sana tarkoittaa?|What does this word mean?|A1|school|f=sanan,sanaa,sanaan,sanoja
+kysymys|noun|question|Minulla on kysymys.|I have a question.|A1|school|f=kysymyksen,kysymystä,kysymykseen,kysymyksiä
+päivä|noun|day|Hyvää päivää!|Good afternoon!|A1|time|f=päivän,päivää,päivään,päiviä
+aamu|noun|morning|Herään aikaisin aamulla.|I wake up early in the morning.|A1|time|f=aamun,aamua,aamuun,aamuja
+ilta|noun|evening|Tulen kotiin illalla.|I’ll come home in the evening.|A1|time|f=illan,iltaa,iltaan,iltoja
+yö|noun|night|Hyvää yötä!|Good night!|A1|time|f=yön,yötä,yöhön,öitä
+viikko|noun|week|Nähdään ensi viikolla.|See you next week.|A1|time|f=viikon,viikkoa,viikkoon,viikkoja
+kuukausi|noun|month|Muutimme kuukausi sitten.|We moved a month ago.|A1|time|f=kuukauden,kuukautta,kuukauteen,kuukausia
+vuosi|noun|year|Olen asunut täällä viisi vuotta.|I’ve lived here for five years.|A1|time|f=vuoden,vuotta,vuoteen,vuosia
+tunti|noun|hour; lesson|Odotin tunnin.|I waited an hour.|A1|time|f=tunnin,tuntia,tuntiin,tunteja
+aika|noun|time|Minulla ei ole aikaa.|I don’t have time.|A1|time|f=ajan,aikaa,aikaan,aikoja
+kesä|noun|summer|Kesällä on valoisaa.|It’s light in the summer.|A1|time|f=kesän,kesää,kesään,kesiä
+talvi|noun|winter|Talvi on pitkä ja pimeä.|The winter is long and dark.|A1|time|f=talven,talvea,talveen,talvia
+järvi|noun|lake|Uimme järvessä.|We swam in the lake.|A1|nature|f=järven,järveä,järveen,järviä
+meri|noun|sea|Helsinki on meren rannalla.|Helsinki is on the coast.|A1|nature|f=meren,merta,mereen,meriä
+metsä|noun|forest|Lapset leikkivät metsässä.|The children are playing in the forest.|A1|nature|f=metsän,metsää,metsään,metsiä
+sää|noun|weather|Millainen sää on huomenna?|What’s the weather like tomorrow?|A1|nature|f=sään,säätä,säähän,säitä
+lumi|noun|snow|Ulkona on paljon lunta.|There’s a lot of snow outside.|A1|nature|f=lumen,lunta,lumeen,lumia
+aurinko|noun|sun|Aurinko paistaa.|The sun is shining.|A1|nature|f=auringon,aurinkoa,aurinkoon,aurinkoja
+puu|noun|tree; wood|Puut ovat jo vihreitä.|The trees are already green.|A1|nature|f=puun,puuta,puuhun,puita
+koira|noun|dog|Naapurilla on kolme koiraa.|The neighbour has three dogs.|A1|nature|f=koiran,koiraa,koiraan,koiria
+kissa|noun|cat|Kissa nukkuu sohvalla.|The cat is sleeping on the sofa.|A1|nature|f=kissan,kissaa,kissaan,kissoja
+pää|noun|head|Päätäni särkee.|I have a headache.|A1|body|f=pään,päätä,päähän,päitä
+käsi|noun|hand; arm|Pese kädet!|Wash your hands!|A1|body|f=käden,kättä,käteen,käsiä
+jalka|noun|foot; leg|Jalkani on kipeä.|My leg hurts.|A1|body|f=jalan,jalkaa,jalkaan,jalkoja
+silmä|noun|eye|Hänellä on siniset silmät.|She has blue eyes.|A1|body|f=silmän,silmää,silmään,silmiä
+lääkäri|noun|doctor|Minun täytyy mennä lääkäriin.|I have to go to the doctor.|A1|body|f=lääkärin,lääkäriä,lääkäriin,lääkäreitä
+takki|noun|coat, jacket|Ota takki mukaan!|Take your coat with you!|A1|clothes|f=takin,takkia,takkiin,takkeja
+kenkä|noun|shoe|Tarvitsen uudet kengät.|I need new shoes.|A1|clothes|f=kengän,kenkää,kenkään,kenkiä
+raha|noun|money|Minulla ei ole rahaa.|I don’t have any money.|A1|money|f=rahan,rahaa,rahaan,rahoja
+euro|noun|euro|Se maksaa kymmenen euroa.|It costs ten euros.|A1|money|f=euron,euroa,euroon,euroja
+hinta|noun|price|Hinnat nousevat.|Prices are going up.|A2|money|f=hinnan,hintaa,hintaan,hintoja
+elokuva|noun|film|Katsotaanko elokuva?|Shall we watch a film?|A1|culture|f=elokuvan,elokuvaa,elokuvaan,elokuvia
+musiikki|noun|music|Pidän klassisesta musiikista.|I like classical music.|A1|culture|f=musiikin,musiikkia,musiikkiin,musiikkeja
+harrastus|noun|hobby|Mikä on lempiharrastuksesi?|What’s your favourite hobby?|A2|culture|f=harrastuksen,harrastusta,harrastukseen,harrastuksia
+juhla|noun|party, celebration|Juhlat olivat hauskat.|The party was fun.|A2|culture|f=juhlan,juhlaa,juhlaan,juhlia
+asia|noun|thing, matter|Se on tärkeä asia.|It’s an important matter.|A1|ideas|f=asian,asiaa,asiaan,asioita
+mielipide|noun|opinion|Mikä on sinun mielipiteesi?|What’s your opinion?|B1|ideas|f=mielipiteen,mielipidettä,mielipiteeseen,mielipiteitä
+ongelma|noun|problem|Ei ongelmaa!|No problem!|A2|ideas|f=ongelman,ongelmaa,ongelmaan,ongelmia
+syy|noun|reason; fault|Mikä on syy?|What’s the reason?|B1|ideas|f=syyn,syytä,syyhyn,syitä
+maa|noun|country; land; ground|Suomi on kaunis maa.|Finland is a beautiful country.|A1|society|f=maan,maata,maahan,maita
+kunta|noun|municipality|Asun pienessä kunnassa.|I live in a small municipality.|B1|society|f=kunnan,kuntaa,kuntaan,kuntia
+iso|adjective|big|Asumme isossa talossa.|We live in a big house.|A1|describe|f=ison,isoa,isoon,isoja; cmp=isompi; sup=isoin
+pieni|adjective|small|Meillä on pieni asunto.|We have a small flat.|A1|describe|f=pienen,pientä,pieneen,pieniä; cmp=pienempi; sup=pienin
+uusi|adjective|new|Ostin uuden puhelimen.|I bought a new phone.|A1|describe|f=uuden,uutta,uuteen,uusia; cmp=uudempi; sup=uusin
+vanha|adjective|old|Tämä on vanha kaupunki.|This is an old town.|A1|describe|f=vanhan,vanhaa,vanhaan,vanhoja; cmp=vanhempi; sup=vanhin
+hyvä|adjective|good|Ruoka oli hyvää.|The food was good.|A1|describe|f=hyvän,hyvää,hyvään,hyviä; cmp=parempi; sup=paras
+huono|adjective|bad|Sää on huono.|The weather is bad.|A1|describe|f=huonon,huonoa,huonoon,huonoja; cmp=huonompi; sup=huonoin
+kaunis|adjective|beautiful|Mikä kaunis päivä!|What a beautiful day!|A1|describe|f=kauniin,kaunista,kauniiseen,kauniita; cmp=kauniimpi; sup=kaunein
+kallis|adjective|expensive|Helsinki on kallis kaupunki.|Helsinki is an expensive town.|A1|money|f=kalliin,kallista,kalliiseen,kalliita; cmp=kalliimpi; sup=kallein
+halpa|adjective|cheap|Tämä takki on halpa.|This coat is cheap.|A1|money|f=halvan,halpaa,halpaan,halpoja; cmp=halvempi; sup=halvin
+pitkä|adjective|long; tall|Talvi on pitkä.|The winter is long.|A1|describe|f=pitkän,pitkää,pitkään,pitkiä; cmp=pidempi; sup=pisin
+lyhyt|adjective|short|Kesä on lyhyt.|The summer is short.|A1|describe|f=lyhyen,lyhyttä,lyhyeen,lyhyitä; cmp=lyhyempi; sup=lyhyin
+nopea|adjective|fast|Juna on nopea.|The train is fast.|A1|describe|f=nopean,nopeaa,nopeaan,nopeita; cmp=nopeampi; sup=nopein
+helppo|adjective|easy|Tehtävä oli helppo.|The task was easy.|A1|describe|f=helpon,helppoa,helppoon,helppoja; cmp=helpompi; sup=helpoin
+vaikea|adjective|difficult|Suomi ei ole niin vaikea kieli.|Finnish isn’t such a difficult language.|A1|describe|f=vaikean,vaikeaa,vaikeaan,vaikeita; cmp=vaikeampi; sup=vaikein
+kylmä|adjective|cold|Vesi on kylmää.|The water is cold.|A1|nature|f=kylmän,kylmää,kylmään,kylmiä; cmp=kylmempi; sup=kylmin
+lämmin|adjective|warm|Tänään on lämmin päivä.|Today is a warm day.|A1|nature|f=lämpimän,lämmintä,lämpimään,lämpimiä; cmp=lämpimämpi; sup=lämpimin
+kuuma|adjective|hot|Kahvi on kuumaa.|The coffee is hot.|A1|food|f=kuuman,kuumaa,kuumaan,kuumia; cmp=kuumempi; sup=kuumin
+iloinen|adjective|happy, cheerful|Olen tosi iloinen.|I’m really happy.|A1|feelings|f=iloisen,iloista,iloiseen,iloisia; cmp=iloisempi; sup=iloisin
+väsynyt|adjective|tired|Näytät väsyneeltä.|You look tired.|A1|feelings|f=väsyneen,väsynyttä,väsyneeseen,väsyneitä; cmp=väsyneempi; sup=väsynein
+sairas|adjective|ill|Olen ollut sairas kolme päivää.|I’ve been ill for three days.|A1|body|f=sairaan,sairasta,sairaaseen,sairaita; cmp=sairaampi; sup=sairain
+mukava|adjective|nice, pleasant|Hän on mukava ihminen.|She’s a nice person.|A1|people|f=mukavan,mukavaa,mukavaan,mukavia; cmp=mukavampi; sup=mukavin
+tärkeä|adjective|important|Tämä on tärkeä kysymys.|This is an important question.|A2|ideas|f=tärkeän,tärkeää,tärkeään,tärkeitä; cmp=tärkeämpi; sup=tärkein
+hiljainen|adjective|quiet|Suomalaiset ovat hiljaisia.|Finns are quiet.|A2|people|f=hiljaisen,hiljaista,hiljaiseen,hiljaisia; cmp=hiljaisempi; sup=hiljaisin
+punainen|adjective|red|Hänellä on punainen takki.|She has a red coat.|A1|colour|f=punaisen,punaista,punaiseen,punaisia; cmp=punaisempi; sup=punaisin
+sininen|adjective|blue|Suomen lipussa on sininen risti.|The Finnish flag has a blue cross.|A1|colour|f=sinisen,sinistä,siniseen,sinisiä; cmp=sinisempi; sup=sinisin
+valkoinen|adjective|white|Talo on valkoinen.|The house is white.|A1|colour|f=valkoisen,valkoista,valkoiseen,valkoisia; cmp=valkoisempi; sup=valkoisin
+musta|adjective|black|Juon kahvini mustana.|I drink my coffee black.|A1|colour|f=mustan,mustaa,mustaan,mustia; cmp=mustempi; sup=mustin
+vihreä|adjective|green|Puut ovat jo vihreitä.|The trees are already green.|A1|colour|f=vihreän,vihreää,vihreään,vihreitä; cmp=vihreämpi; sup=vihrein
+olla|verb|to be|Olen kotona.|I’m at home.|A1|basic|pres6=olen,olet,on,olemme,olette,ovat; past=olin,oli; pp=ollut; t=3
+puhua|verb|to speak|Puhutko suomea?|Do you speak Finnish?|A1|basic|pres=puhun,puhuu; past=puhuin,puhui; pp=puhunut
+asua|verb|to live (somewhere)|Asun Helsingissä.|I live in Helsinki.|A1|home|pres=asun,asuu; past=asuin,asui; pp=asunut
+ottaa|verb|to take|Otan tämän.|I’ll take this one.|A1|basic|pres=otan,ottaa; past=otin,otti; pp=ottanut
+antaa|verb|to give|Annoin kirjan veljelle.|I gave the book to my brother.|A1|basic|pres=annan,antaa; past=annoin,antoi; pp=antanut
+lukea|verb|to read|Luen joka ilta.|I read every evening.|A1|school|pres=luen,lukee; past=luin,luki; pp=lukenut
+kirjoittaa|verb|to write|Kirjoitan kirjettä.|I’m writing a letter.|A1|school|pres=kirjoitan,kirjoittaa; past=kirjoitin,kirjoitti; pp=kirjoittanut
+ostaa|verb|to buy|Ostin uuden takin.|I bought a new coat.|A1|money|pres=ostan,ostaa; past=ostin,osti; pp=ostanut
+maksaa|verb|to pay; to cost|Paljonko se maksaa?|How much does it cost?|A1|money|pres=maksan,maksaa; past=maksoin,maksoi; pp=maksanut
+nukkua|verb|to sleep|Nukuin hyvin.|I slept well.|A1|home|pres=nukun,nukkuu; past=nukuin,nukkui; pp=nukkunut
+ymmärtää|verb|to understand|En ymmärrä.|I don’t understand.|A1|school|pres=ymmärrän,ymmärtää; past=ymmärsin,ymmärsi; pp=ymmärtänyt
+tietää|verb|to know (a fact)|En tiedä.|I don’t know.|A1|basic|pres=tiedän,tietää; past=tiesin,tiesi; pp=tiennyt
+lähteä|verb|to leave|Lähden huomenna.|I’m leaving tomorrow.|A1|travel|pres=lähden,lähtee; past=lähdin,lähti; pp=lähtenyt
+odottaa|verb|to wait (for)|Odotan bussia.|I’m waiting for the bus.|A1|travel|pres=odotan,odottaa; past=odotin,odotti; pp=odottanut
+auttaa|verb|to help|Voitko auttaa minua?|Can you help me?|A1|people|pres=autan,auttaa; past=autoin,auttoi; pp=auttanut
+rakastaa|verb|to love|Rakastan sinua.|I love you.|A1|feelings|pres=rakastan,rakastaa; past=rakastin,rakasti; pp=rakastanut
+kysyä|verb|to ask|Kysy opettajalta!|Ask the teacher!|A1|school|pres=kysyn,kysyy; past=kysyin,kysyi; pp=kysynyt
+etsiä|verb|to look for|Etsin avaimiani.|I’m looking for my keys.|A1|basic|pres=etsin,etsii; past=etsin,etsi; pp=etsinyt
+soittaa|verb|to call; to play (music)|Soitan äidille illalla.|I’ll call Mum this evening.|A1|people|pres=soitan,soittaa; past=soitin,soitti; pp=soittanut
+oppia|verb|to learn|Opin uimaan viisivuotiaana.|I learnt to swim at five.|A1|school|pres=opin,oppii; past=opin,oppi; pp=oppinut
+alkaa|verb|to begin|Työ alkaa yhdeksältä.|Work starts at nine.|A1|work|pres=alan,alkaa; past=aloin,alkoi; pp=alkanut
+syödä|verb|to eat|Mitä syöt?|What are you eating?|A1|food|pres=syön,syö; past=söin,söi; pp=syönyt
+juoda|verb|to drink|Juon teetä.|I drink tea.|A1|food|pres=juon,juo; past=join,joi; pp=juonut
+tehdä|verb|to do, make|Mitä teet huomenna?|What are you doing tomorrow?|A1|basic|pres=teen,tekee; past=tein,teki; pp=tehnyt
+nähdä|verb|to see|Nähdään huomenna!|See you tomorrow!|A1|basic|pres=näen,näkee; past=näin,näki; pp=nähnyt
+saada|verb|to get; may|Saanko istua tähän?|May I sit here?|A1|basic|pres=saan,saa; past=sain,sai; pp=saanut
+voida|verb|can, be able to|Voitko tulla?|Can you come?|A1|basic|pres=voin,voi; past=voin,voi; pp=voinut
+käydä|verb|to visit, go (and come back)|Kävin kaupassa.|I went to the shop.|A1|town|pres=käyn,käy; past=kävin,kävi; pp=käynyt
+tulla|verb|to come|Tuletko huomenna?|Are you coming tomorrow?|A1|travel|pres=tulen,tulee; past=tulin,tuli; pp=tullut
+mennä|verb|to go|Menen kotiin.|I’m going home.|A1|travel|pres=menen,menee; past=menin,meni; pp=mennyt
+opiskella|verb|to study|Opiskelen suomea.|I’m studying Finnish.|A1|school|pres=opiskelen,opiskelee; past=opiskelin,opiskeli; pp=opiskellut
+kuunnella|verb|to listen|Kuuntelen radiota.|I’m listening to the radio.|A1|culture|pres=kuuntelen,kuuntelee; past=kuuntelin,kuunteli; pp=kuunnellut
+ajatella|verb|to think|Ajattelen sinua usein.|I often think of you.|A2|ideas|pres=ajattelen,ajattelee; past=ajattelin,ajatteli; pp=ajatellut
+pestä|verb|to wash|Pese kädet!|Wash your hands!|A2|home|pres=pesen,pesee; past=pesin,pesi; pp=pessyt
+haluta|verb|to want|Haluan kahvia.|I want coffee.|A1|basic|pres=haluan,haluaa; past=halusin,halusi; pp=halunnut
+tavata|verb|to meet|Tapaan sinut huomenna.|I’ll meet you tomorrow.|A2|people|pres=tapaan,tapaa; past=tapasin,tapasi; pp=tavannut
+pelata|verb|to play (a game)|Pelaatko tennistä?|Do you play tennis?|A1|culture|pres=pelaan,pelaa; past=pelasin,pelasi; pp=pelannut
+herätä|verb|to wake up|Herään seitsemältä.|I wake up at seven.|A1|home|pres=herään,herää; past=heräsin,heräsi; pp=herännyt
+siivota|verb|to clean|Siivoan huoneeni.|I’ll clean my room.|A2|home|pres=siivoan,siivoaa; past=siivosin,siivosi; pp=siivonnut
+tarvita|verb|to need|Tarvitsen apua.|I need help.|A1|basic|pres=tarvitsen,tarvitsee; past=tarvitsin,tarvitsi; pp=tarvinnut
+valita|verb|to choose|Valitse yksi!|Choose one!|A2|basic|pres=valitsen,valitsee; past=valitsin,valitsi; pp=valinnut
+vanheta|verb|to grow old|Kaikki vanhenevat.|Everyone grows old.|B1|people|pres=vanhenen,vanhenee; past=vanhenin,vanheni; pp=vanhennut
+pitää|verb|to like (+ -sta); to hold; must|Pidän kahvista.|I like coffee.|A1|feelings|pres=pidän,pitää; past=pidin,piti; pp=pitänyt
+tykätä|verb|to like (+ -sta, informal)|Tykkään sinusta.|I like you.|A1|feelings|pres=tykkään,tykkää; past=tykkäsin,tykkäsi; pp=tykännyt
+täytyä|verb|must (minun täytyy)|Minun täytyy lähteä.|I have to leave.|A2|basic|pres6=täydyn,täydyt,täytyy,täydymme,täydytte,täytyvät; past=täydyin,täytyi; pp=täytynyt
+paljon|adverb|a lot, much|Kiitos paljon!|Thank you very much!|A1|basic|
+vähän|adverb|a little|Puhun vähän suomea.|I speak a little Finnish.|A1|basic|
+nyt|adverb|now|Minun täytyy lähteä nyt.|I have to leave now.|A1|time|
+huomenna|adverb|tomorrow|Nähdään huomenna!|See you tomorrow!|A1|time|
+eilen|adverb|yesterday|Eilen satoi.|It rained yesterday.|A1|time|
+tänään|adverb|today|Tänään on kaunis ilma.|The weather is nice today.|A1|time|
+aina|adverb|always|Hän on aina myöhässä.|He’s always late.|A1|time|
+usein|adverb|often|Käyn usein saunassa.|I often go to the sauna.|A1|time|
+joskus|adverb|sometimes|Joskus juon teetä.|Sometimes I drink tea.|A1|time|
+koskaan|adverb|ever; never (with a negative)|En ole koskaan käynyt Lapissa.|I’ve never been to Lapland.|A2|time|
+täällä|adverb|here|Asun täällä.|I live here.|A1|basic|
+siellä|adverb|there|Olin siellä viikon.|I was there for a week.|A1|basic|
+kiitos|phrase|thank you; please|Kaksi kahvia, kiitos.|Two coffees, please.|A1|basic|
+anteeksi|phrase|sorry; excuse me|Anteeksi, missä asema on?|Excuse me, where is the station?|A1|basic|
+hei|phrase|hi; bye|Hei, mitä kuuluu?|Hi, how are you?|A1|basic|
+mitä kuuluu?|phrase|how are you?|Moi! Mitä kuuluu?|Hi! How are you?|A1|basic|
+hauska tutustua|phrase|nice to meet you|Hauska tutustua, olen Anna.|Nice to meet you, I’m Anna.|A1|basic|
+ole hyvä|phrase|here you are; you’re welcome|Ole hyvä, tässä on kahvisi.|Here you are, here’s your coffee.|A1|basic|

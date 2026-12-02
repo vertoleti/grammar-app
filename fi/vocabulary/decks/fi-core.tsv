@@ -1,0 +1,219 @@
+#separator:tab
+#html:true
+#notetype:Vocab
+#deck:Languages::Finnish
+#guid column:24
+#tags column:25
+#columns:term	language	kind	category	article	gender	forms	grammar	meaning_en	example_target	example_en	common_mistake	register	cefr	frequency	notes	ipa	image	audio	audio_sentence	voice	headword	partner_word	id	tags
+ihminen	fi	word	noun			ihmisen, ihmistä		person, human being	Hän on mukava ihminen.	She’s a nice person.			A1							fi_FI			fi-wrd-0001	fi word people a1
+mies	fi	word	noun			miehen, miestä		man; husband	Tuo mies on naapurini.	That man is my neighbour.			A1							fi_FI			fi-wrd-0002	fi word people a1
+nainen	fi	word	noun			naisen, naista		woman	Nainen punaisessa takissa on opettajani.	The woman in the red coat is my teacher.			A1							fi_FI			fi-wrd-0003	fi word people a1
+poika	fi	word	noun			pojan, poikaa		boy; son	Poika pelaa jalkapalloa.	The boy is playing football.			A1							fi_FI			fi-wrd-0004	fi word people a1
+tyttö	fi	word	noun			tytön, tyttöä		girl	Tyttö puhuu kolmea kieltä.	The girl speaks three languages.			A1							fi_FI			fi-wrd-0005	fi word people a1
+lapsi	fi	word	noun			lapsen, lasta		child	Lapsi nukkuu jo.	The child is already asleep.			A1							fi_FI			fi-wrd-0006	fi word people a1
+ystävä	fi	word	noun			ystävän, ystävää		friend	Ystäväni asuu Oulussa.	My friend lives in Oulu.			A1							fi_FI			fi-wrd-0007	fi word people a1
+kaveri	fi	word	noun			kaverin, kaveria		mate, pal	Menen elokuviin kaverin kanssa.	I’m going to the cinema with a mate.			A1							fi_FI			fi-wrd-0008	fi word people a1
+naapuri	fi	word	noun			naapurin, naapuria		neighbour	Naapurit ovat todella ystävällisiä.	The neighbours are really friendly.			A2							fi_FI			fi-wrd-0009	fi word people a2
+perhe	fi	word	noun			perheen, perhettä		family	Minulla on iso perhe.	I have a big family.			A1							fi_FI			fi-wrd-0010	fi word family a1
+äiti	fi	word	noun			äidin, äitiä		mother	Äitini on lääkäri.	My mother is a doctor.			A1							fi_FI			fi-wrd-0011	fi word family a1
+isä	fi	word	noun			isän, isää		father	Isä on töissä pankissa.	Dad works in a bank.			A1							fi_FI			fi-wrd-0012	fi word family a1
+veli	fi	word	noun			veljen, veljeä		brother	Minulla on kaksi veljeä.	I have two brothers.			A1							fi_FI			fi-wrd-0013	fi word family a1
+sisko	fi	word	noun			siskon, siskoa		sister	Siskoni opiskelee Turussa.	My sister studies in Turku.			A1							fi_FI			fi-wrd-0014	fi word family a1
+tytär	fi	word	noun			tyttären, tytärtä		daughter	Tyttäremme on kuusi vuotta vanha.	Our daughter is six.			A1							fi_FI			fi-wrd-0015	fi word family a1
+mummo	fi	word	noun			mummon, mummoa		granny	Mummo leipoo hyviä pullia.	Granny bakes good buns.			A1							fi_FI			fi-wrd-0016	fi word family a1
+vaimo	fi	word	noun			vaimon, vaimoa		wife	Hänen vaimonsa on Ruotsista.	His wife is from Sweden.			A1							fi_FI			fi-wrd-0017	fi word family a1
+talo	fi	word	noun			talon, taloa		house; building	Asumme vanhassa talossa.	We live in an old house.			A1							fi_FI			fi-wrd-0018	fi word home a1
+koti	fi	word	noun			kodin, kotia		home	Menen kotiin kello viisi.	I go home at five.			A1							fi_FI			fi-wrd-0019	fi word home a1
+asunto	fi	word	noun			asunnon, asuntoa		flat, apartment	Asunto on kolmannessa kerroksessa.	The flat is on the third floor.			A1							fi_FI			fi-wrd-0020	fi word home a1
+huone	fi	word	noun			huoneen, huonetta		room	Huoneessa on iso ikkuna.	The room has a big window.			A1							fi_FI			fi-wrd-0021	fi word home a1
+keittiö	fi	word	noun			keittiön, keittiötä		kitchen	Olemme keittiössä.	We’re in the kitchen.			A1							fi_FI			fi-wrd-0022	fi word home a1
+ikkuna	fi	word	noun			ikkunan, ikkunaa		window	Avaa ikkuna, kiitos.	Open the window, please.			A1							fi_FI			fi-wrd-0023	fi word home a1
+ovi	fi	word	noun			oven, ovea		door	Ovi on lukossa.	The door is locked.			A1							fi_FI			fi-wrd-0024	fi word home a1
+pöytä	fi	word	noun			pöydän, pöytää		table	Kirja on pöydällä.	The book is on the table.			A1							fi_FI			fi-wrd-0025	fi word home a1
+tuoli	fi	word	noun			tuolin, tuolia		chair	Istu tuolille.	Sit on the chair.			A1							fi_FI			fi-wrd-0026	fi word home a1
+sänky	fi	word	noun			sängyn, sänkyä		bed	Lapsi on jo sängyssä.	The child is already in bed.			A1							fi_FI			fi-wrd-0027	fi word home a1
+sauna	fi	word	noun			saunan, saunaa		sauna	Mennään saunaan!	Let’s go to the sauna!			A1							fi_FI			fi-wrd-0028	fi word home a1
+avain	fi	word	noun			avaimen, avainta		key	En löydä avainta.	I can’t find the key.			A1							fi_FI			fi-wrd-0029	fi word home a1
+jääkaappi	fi	word	noun			jääkaapin, jääkaappia		fridge	Maito on jääkaapissa.	The milk is in the fridge.			A2							fi_FI			fi-wrd-0030	fi word home a2
+parveke	fi	word	noun			parvekkeen, parveketta		balcony	Parvekkeelta näkyy järvi.	You can see the lake from the balcony.			A2							fi_FI			fi-wrd-0031	fi word home a2
+kerros	fi	word	noun			kerroksen, kerrosta		floor, storey	Asun neljännessä kerroksessa.	I live on the fourth floor.			A2							fi_FI			fi-wrd-0032	fi word home a2
+vuokra	fi	word	noun			vuokran, vuokraa		rent	Vuokra on liian korkea.	The rent is too high.			A2							fi_FI			fi-wrd-0033	fi word money a2
+ruoka	fi	word	noun			ruoan, ruokaa		food; meal	Ruoka oli todella hyvää.	The food was really good.			A1							fi_FI			fi-wrd-0034	fi word food a1
+kahvi	fi	word	noun			kahvin, kahvia		coffee	Juon kahvia joka aamu.	I drink coffee every morning.			A1							fi_FI			fi-wrd-0035	fi word food a1
+tee	fi	word	noun			teen, teetä		tea	Haluaisin kupin teetä.	I’d like a cup of tea.			A1							fi_FI			fi-wrd-0036	fi word food a1
+vesi	fi	word	noun			veden, vettä		water	Saisinko lasin vettä?	Could I have a glass of water?			A1							fi_FI			fi-wrd-0037	fi word food a1
+maito	fi	word	noun			maidon, maitoa		milk	Ostin maitoa ja leipää.	I bought milk and bread.			A1							fi_FI			fi-wrd-0038	fi word food a1
+leipä	fi	word	noun			leivän, leipää		bread	Ruisleipä on suomalaisten lempileipä.	Rye bread is the Finns’ favourite bread.			A1							fi_FI			fi-wrd-0039	fi word food a1
+juusto	fi	word	noun			juuston, juustoa		cheese	Laitan leivälle juustoa.	I put cheese on my bread.			A1							fi_FI			fi-wrd-0040	fi word food a1
+kala	fi	word	noun			kalan, kalaa		fish	Järvessä on paljon kalaa.	There’s plenty of fish in the lake.			A1							fi_FI			fi-wrd-0041	fi word food a1
+liha	fi	word	noun			lihan, lihaa		meat	En syö lihaa.	I don’t eat meat.			A1							fi_FI			fi-wrd-0042	fi word food a1
+peruna	fi	word	noun			perunan, perunaa		potato	Keitetään perunoita.	Let’s boil some potatoes.			A1							fi_FI			fi-wrd-0043	fi word food a1
+omena	fi	word	noun			omenan, omenaa		apple	Söin omenan.	I ate an apple.			A1							fi_FI			fi-wrd-0044	fi word food a1
+olut	fi	word	noun			oluen, olutta		beer	Yksi olut, kiitos.	One beer, please.			A1							fi_FI			fi-wrd-0045	fi word food a1
+aamiainen	fi	word	noun			aamiaisen, aamiaista		breakfast	Aamiainen on seitsemältä.	Breakfast is at seven.			A1							fi_FI			fi-wrd-0046	fi word food a1
+lounas	fi	word	noun			lounaan, lounasta		lunch	Syödään lounasta yhdessä.	Let’s have lunch together.			A1							fi_FI			fi-wrd-0047	fi word food a1
+illallinen	fi	word	noun			illallisen, illallista		dinner	Illallinen on valmis.	Dinner is ready.			A2							fi_FI			fi-wrd-0048	fi word food a2
+kauppa	fi	word	noun			kaupan, kauppaa		shop	Menen kauppaan.	I’m going to the shop.			A1							fi_FI			fi-wrd-0049	fi word town a1
+kaupunki	fi	word	noun			kaupungin, kaupunkia		town, city	Turku on Suomen vanhin kaupunki.	Turku is the oldest town in Finland.			A1							fi_FI			fi-wrd-0050	fi word town a1
+katu	fi	word	noun			kadun, katua		street	Asun tällä kadulla.	I live on this street.			A1							fi_FI			fi-wrd-0051	fi word town a1
+tori	fi	word	noun			torin, toria		market square	Tulin juuri torilta.	I’ve just come from the market.			A1							fi_FI			fi-wrd-0052	fi word town a1
+pankki	fi	word	noun			pankin, pankkia		bank	Pankki on kiinni.	The bank is closed.			A1							fi_FI			fi-wrd-0053	fi word town a1
+kirjasto	fi	word	noun			kirjaston, kirjastoa		library	Lainasin kirjan kirjastosta.	I borrowed a book from the library.			A1							fi_FI			fi-wrd-0054	fi word town a1
+ravintola	fi	word	noun			ravintolan, ravintolaa		restaurant	Söimme hyvässä ravintolassa.	We ate in a good restaurant.			A1							fi_FI			fi-wrd-0055	fi word town a1
+kahvila	fi	word	noun			kahvilan, kahvilaa		café	Tavataan kahvilassa.	Let’s meet at the café.			A1							fi_FI			fi-wrd-0056	fi word town a1
+kirkko	fi	word	noun			kirkon, kirkkoa		church	Kirkko on keskustassa.	The church is in the centre.			A2							fi_FI			fi-wrd-0057	fi word town a2
+sairaala	fi	word	noun			sairaalan, sairaalaa		hospital	Hän on sairaalassa.	She’s in hospital.			A2							fi_FI			fi-wrd-0058	fi word town a2
+apteekki	fi	word	noun			apteekin, apteekkia		pharmacy	Apteekki on aivan nurkan takana.	The pharmacy is just round the corner.			A2							fi_FI			fi-wrd-0059	fi word town a2
+asema	fi	word	noun			aseman, asemaa		station	Odotan sinua asemalla.	I’ll wait for you at the station.			A1							fi_FI			fi-wrd-0060	fi word travel a1
+juna	fi	word	noun			junan, junaa		train	Juna lähtee kello kuusi.	The train leaves at six.			A1							fi_FI			fi-wrd-0061	fi word travel a1
+bussi	fi	word	noun			bussin, bussia		bus	Odotan bussia.	I’m waiting for the bus.			A1							fi_FI			fi-wrd-0062	fi word travel a1
+auto	fi	word	noun			auton, autoa		car	Ostin uuden auton.	I bought a new car.			A1							fi_FI			fi-wrd-0063	fi word travel a1
+pyörä	fi	word	noun			pyörän, pyörää		bike	Menen töihin pyörällä.	I cycle to work.			A1							fi_FI			fi-wrd-0064	fi word travel a1
+lippu	fi	word	noun			lipun, lippua		ticket	Paljonko lippu maksaa?	How much does the ticket cost?			A1							fi_FI			fi-wrd-0065	fi word travel a1
+matka	fi	word	noun			matkan, matkaa		journey, trip	Matka kesti kaksi tuntia.	The journey took two hours.			A1							fi_FI			fi-wrd-0066	fi word travel a1
+lentokenttä	fi	word	noun			lentokentän, lentokenttää		airport	Lähdemme lentokentälle kuudelta.	We leave for the airport at six.			A2							fi_FI			fi-wrd-0067	fi word travel a2
+hotelli	fi	word	noun			hotellin, hotellia		hotel	Asuimme pienessä hotellissa.	We stayed in a small hotel.			A1							fi_FI			fi-wrd-0068	fi word travel a1
+loma	fi	word	noun			loman, lomaa		holiday	Olen lomalla ensi viikolla.	I’m on holiday next week.			A1							fi_FI			fi-wrd-0069	fi word travel a1
+mökki	fi	word	noun			mökin, mökkiä		summer cottage	Vietämme kesän mökillä.	We spend the summer at the cottage.			A2							fi_FI			fi-wrd-0070	fi word travel a2
+työ	fi	word	noun			työn, työtä		work, job	Työ alkaa yhdeksältä.	Work starts at nine.			A1							fi_FI			fi-wrd-0071	fi word work a1
+toimisto	fi	word	noun			toimiston, toimistoa		office	Lähden toimistosta viideltä.	I leave the office at five.			A1							fi_FI			fi-wrd-0072	fi word work a1
+työkaveri	fi	word	noun			työkaverin, työkaveria		colleague	Työkaverini ovat mukavia.	My colleagues are nice.			A2							fi_FI			fi-wrd-0073	fi word work a2
+kokous	fi	word	noun			kokouksen, kokousta		meeting	Osallistun kokoukseen.	I’ll take part in the meeting.			A2							fi_FI			fi-wrd-0074	fi word work a2
+opettaja	fi	word	noun			opettajan, opettajaa		teacher	Kysy opettajalta!	Ask the teacher!			A1							fi_FI			fi-wrd-0075	fi word school a1
+opiskelija	fi	word	noun			opiskelijan, opiskelijaa		student	Olen opiskelija.	I’m a student.			A1							fi_FI			fi-wrd-0076	fi word school a1
+koulu	fi	word	noun			koulun, koulua		school	Lapset ovat koulussa.	The children are at school.			A1							fi_FI			fi-wrd-0077	fi word school a1
+kirja	fi	word	noun			kirjan, kirjaa		book	Luen hyvää kirjaa.	I’m reading a good book.			A1							fi_FI			fi-wrd-0078	fi word school a1
+kieli	fi	word	noun			kielen, kieltä		language; tongue	Puhun kolmea kieltä.	I speak three languages.			A1							fi_FI			fi-wrd-0079	fi word school a1
+sana	fi	word	noun			sanan, sanaa		word	Mitä tämä sana tarkoittaa?	What does this word mean?			A1							fi_FI			fi-wrd-0080	fi word school a1
+kysymys	fi	word	noun			kysymyksen, kysymystä		question	Minulla on kysymys.	I have a question.			A1							fi_FI			fi-wrd-0081	fi word school a1
+päivä	fi	word	noun			päivän, päivää		day	Hyvää päivää!	Good afternoon!			A1							fi_FI			fi-wrd-0082	fi word time a1
+aamu	fi	word	noun			aamun, aamua		morning	Herään aikaisin aamulla.	I wake up early in the morning.			A1							fi_FI			fi-wrd-0083	fi word time a1
+ilta	fi	word	noun			illan, iltaa		evening	Tulen kotiin illalla.	I’ll come home in the evening.			A1							fi_FI			fi-wrd-0084	fi word time a1
+yö	fi	word	noun			yön, yötä		night	Hyvää yötä!	Good night!			A1							fi_FI			fi-wrd-0085	fi word time a1
+viikko	fi	word	noun			viikon, viikkoa		week	Nähdään ensi viikolla.	See you next week.			A1							fi_FI			fi-wrd-0086	fi word time a1
+kuukausi	fi	word	noun			kuukauden, kuukautta		month	Muutimme kuukausi sitten.	We moved a month ago.			A1							fi_FI			fi-wrd-0087	fi word time a1
+vuosi	fi	word	noun			vuoden, vuotta		year	Olen asunut täällä viisi vuotta.	I’ve lived here for five years.			A1							fi_FI			fi-wrd-0088	fi word time a1
+tunti	fi	word	noun			tunnin, tuntia		hour; lesson	Odotin tunnin.	I waited an hour.			A1							fi_FI			fi-wrd-0089	fi word time a1
+aika	fi	word	noun			ajan, aikaa		time	Minulla ei ole aikaa.	I don’t have time.			A1							fi_FI			fi-wrd-0090	fi word time a1
+kesä	fi	word	noun			kesän, kesää		summer	Kesällä on valoisaa.	It’s light in the summer.			A1							fi_FI			fi-wrd-0091	fi word time a1
+talvi	fi	word	noun			talven, talvea		winter	Talvi on pitkä ja pimeä.	The winter is long and dark.			A1							fi_FI			fi-wrd-0092	fi word time a1
+järvi	fi	word	noun			järven, järveä		lake	Uimme järvessä.	We swam in the lake.			A1							fi_FI			fi-wrd-0093	fi word nature a1
+meri	fi	word	noun			meren, merta		sea	Helsinki on meren rannalla.	Helsinki is on the coast.			A1							fi_FI			fi-wrd-0094	fi word nature a1
+metsä	fi	word	noun			metsän, metsää		forest	Lapset leikkivät metsässä.	The children are playing in the forest.			A1							fi_FI			fi-wrd-0095	fi word nature a1
+sää	fi	word	noun			sään, säätä		weather	Millainen sää on huomenna?	What’s the weather like tomorrow?			A1							fi_FI			fi-wrd-0096	fi word nature a1
+lumi	fi	word	noun			lumen, lunta		snow	Ulkona on paljon lunta.	There’s a lot of snow outside.			A1							fi_FI			fi-wrd-0097	fi word nature a1
+aurinko	fi	word	noun			auringon, aurinkoa		sun	Aurinko paistaa.	The sun is shining.			A1							fi_FI			fi-wrd-0098	fi word nature a1
+puu	fi	word	noun			puun, puuta		tree; wood	Puut ovat jo vihreitä.	The trees are already green.			A1							fi_FI			fi-wrd-0099	fi word nature a1
+koira	fi	word	noun			koiran, koiraa		dog	Naapurilla on kolme koiraa.	The neighbour has three dogs.			A1							fi_FI			fi-wrd-0100	fi word nature a1
+kissa	fi	word	noun			kissan, kissaa		cat	Kissa nukkuu sohvalla.	The cat is sleeping on the sofa.			A1							fi_FI			fi-wrd-0101	fi word nature a1
+pää	fi	word	noun			pään, päätä		head	Päätäni särkee.	I have a headache.			A1							fi_FI			fi-wrd-0102	fi word body a1
+käsi	fi	word	noun			käden, kättä		hand; arm	Pese kädet!	Wash your hands!			A1							fi_FI			fi-wrd-0103	fi word body a1
+jalka	fi	word	noun			jalan, jalkaa		foot; leg	Jalkani on kipeä.	My leg hurts.			A1							fi_FI			fi-wrd-0104	fi word body a1
+silmä	fi	word	noun			silmän, silmää		eye	Hänellä on siniset silmät.	She has blue eyes.			A1							fi_FI			fi-wrd-0105	fi word body a1
+lääkäri	fi	word	noun			lääkärin, lääkäriä		doctor	Minun täytyy mennä lääkäriin.	I have to go to the doctor.			A1							fi_FI			fi-wrd-0106	fi word body a1
+takki	fi	word	noun			takin, takkia		coat, jacket	Ota takki mukaan!	Take your coat with you!			A1							fi_FI			fi-wrd-0107	fi word clothes a1
+kenkä	fi	word	noun			kengän, kenkää		shoe	Tarvitsen uudet kengät.	I need new shoes.			A1							fi_FI			fi-wrd-0108	fi word clothes a1
+raha	fi	word	noun			rahan, rahaa		money	Minulla ei ole rahaa.	I don’t have any money.			A1							fi_FI			fi-wrd-0109	fi word money a1
+euro	fi	word	noun			euron, euroa		euro	Se maksaa kymmenen euroa.	It costs ten euros.			A1							fi_FI			fi-wrd-0110	fi word money a1
+hinta	fi	word	noun			hinnan, hintaa		price	Hinnat nousevat.	Prices are going up.			A2							fi_FI			fi-wrd-0111	fi word money a2
+elokuva	fi	word	noun			elokuvan, elokuvaa		film	Katsotaanko elokuva?	Shall we watch a film?			A1							fi_FI			fi-wrd-0112	fi word culture a1
+musiikki	fi	word	noun			musiikin, musiikkia		music	Pidän klassisesta musiikista.	I like classical music.			A1							fi_FI			fi-wrd-0113	fi word culture a1
+harrastus	fi	word	noun			harrastuksen, harrastusta		hobby	Mikä on lempiharrastuksesi?	What’s your favourite hobby?			A2							fi_FI			fi-wrd-0114	fi word culture a2
+juhla	fi	word	noun			juhlan, juhlaa		party, celebration	Juhlat olivat hauskat.	The party was fun.			A2							fi_FI			fi-wrd-0115	fi word culture a2
+asia	fi	word	noun			asian, asiaa		thing, matter	Se on tärkeä asia.	It’s an important matter.			A1							fi_FI			fi-wrd-0116	fi word ideas a1
+mielipide	fi	word	noun			mielipiteen, mielipidettä		opinion	Mikä on sinun mielipiteesi?	What’s your opinion?			B1							fi_FI			fi-wrd-0117	fi word ideas b1
+ongelma	fi	word	noun			ongelman, ongelmaa		problem	Ei ongelmaa!	No problem!			A2							fi_FI			fi-wrd-0118	fi word ideas a2
+syy	fi	word	noun			syyn, syytä		reason; fault	Mikä on syy?	What’s the reason?			B1							fi_FI			fi-wrd-0119	fi word ideas b1
+maa	fi	word	noun			maan, maata		country; land; ground	Suomi on kaunis maa.	Finland is a beautiful country.			A1							fi_FI			fi-wrd-0120	fi word society a1
+kunta	fi	word	noun			kunnan, kuntaa		municipality	Asun pienessä kunnassa.	I live in a small municipality.			B1							fi_FI			fi-wrd-0121	fi word society b1
+iso	fi	word	adjective			ison, isoa; isompi		big	Asumme isossa talossa.	We live in a big house.			A1							fi_FI			fi-wrd-0122	fi word describe a1
+pieni	fi	word	adjective			pienen, pientä; pienempi		small	Meillä on pieni asunto.	We have a small flat.			A1							fi_FI			fi-wrd-0123	fi word describe a1
+uusi	fi	word	adjective			uuden, uutta; uudempi		new	Ostin uuden puhelimen.	I bought a new phone.			A1							fi_FI			fi-wrd-0124	fi word describe a1
+vanha	fi	word	adjective			vanhan, vanhaa; vanhempi		old	Tämä on vanha kaupunki.	This is an old town.			A1							fi_FI			fi-wrd-0125	fi word describe a1
+hyvä	fi	word	adjective			hyvän, hyvää; parempi		good	Ruoka oli hyvää.	The food was good.			A1							fi_FI			fi-wrd-0126	fi word describe a1
+huono	fi	word	adjective			huonon, huonoa; huonompi		bad	Sää on huono.	The weather is bad.			A1							fi_FI			fi-wrd-0127	fi word describe a1
+kaunis	fi	word	adjective			kauniin, kaunista; kauniimpi		beautiful	Mikä kaunis päivä!	What a beautiful day!			A1							fi_FI			fi-wrd-0128	fi word describe a1
+kallis	fi	word	adjective			kalliin, kallista; kalliimpi		expensive	Helsinki on kallis kaupunki.	Helsinki is an expensive town.			A1							fi_FI			fi-wrd-0129	fi word money a1
+halpa	fi	word	adjective			halvan, halpaa; halvempi		cheap	Tämä takki on halpa.	This coat is cheap.			A1							fi_FI			fi-wrd-0130	fi word money a1
+pitkä	fi	word	adjective			pitkän, pitkää; pidempi		long; tall	Talvi on pitkä.	The winter is long.			A1							fi_FI			fi-wrd-0131	fi word describe a1
+lyhyt	fi	word	adjective			lyhyen, lyhyttä; lyhyempi		short	Kesä on lyhyt.	The summer is short.			A1							fi_FI			fi-wrd-0132	fi word describe a1
+nopea	fi	word	adjective			nopean, nopeaa; nopeampi		fast	Juna on nopea.	The train is fast.			A1							fi_FI			fi-wrd-0133	fi word describe a1
+helppo	fi	word	adjective			helpon, helppoa; helpompi		easy	Tehtävä oli helppo.	The task was easy.			A1							fi_FI			fi-wrd-0134	fi word describe a1
+vaikea	fi	word	adjective			vaikean, vaikeaa; vaikeampi		difficult	Suomi ei ole niin vaikea kieli.	Finnish isn’t such a difficult language.			A1							fi_FI			fi-wrd-0135	fi word describe a1
+kylmä	fi	word	adjective			kylmän, kylmää; kylmempi		cold	Vesi on kylmää.	The water is cold.			A1							fi_FI			fi-wrd-0136	fi word nature a1
+lämmin	fi	word	adjective			lämpimän, lämmintä; lämpimämpi		warm	Tänään on lämmin päivä.	Today is a warm day.			A1							fi_FI			fi-wrd-0137	fi word nature a1
+kuuma	fi	word	adjective			kuuman, kuumaa; kuumempi		hot	Kahvi on kuumaa.	The coffee is hot.			A1							fi_FI			fi-wrd-0138	fi word food a1
+iloinen	fi	word	adjective			iloisen, iloista; iloisempi		happy, cheerful	Olen tosi iloinen.	I’m really happy.			A1							fi_FI			fi-wrd-0139	fi word feelings a1
+väsynyt	fi	word	adjective			väsyneen, väsynyttä; väsyneempi		tired	Näytät väsyneeltä.	You look tired.			A1							fi_FI			fi-wrd-0140	fi word feelings a1
+sairas	fi	word	adjective			sairaan, sairasta; sairaampi		ill	Olen ollut sairas kolme päivää.	I’ve been ill for three days.			A1							fi_FI			fi-wrd-0141	fi word body a1
+mukava	fi	word	adjective			mukavan, mukavaa; mukavampi		nice, pleasant	Hän on mukava ihminen.	She’s a nice person.			A1							fi_FI			fi-wrd-0142	fi word people a1
+tärkeä	fi	word	adjective			tärkeän, tärkeää; tärkeämpi		important	Tämä on tärkeä kysymys.	This is an important question.			A2							fi_FI			fi-wrd-0143	fi word ideas a2
+hiljainen	fi	word	adjective			hiljaisen, hiljaista; hiljaisempi		quiet	Suomalaiset ovat hiljaisia.	Finns are quiet.			A2							fi_FI			fi-wrd-0144	fi word people a2
+punainen	fi	word	adjective			punaisen, punaista; punaisempi		red	Hänellä on punainen takki.	She has a red coat.			A1							fi_FI			fi-wrd-0145	fi word colour a1
+sininen	fi	word	adjective			sinisen, sinistä; sinisempi		blue	Suomen lipussa on sininen risti.	The Finnish flag has a blue cross.			A1							fi_FI			fi-wrd-0146	fi word colour a1
+valkoinen	fi	word	adjective			valkoisen, valkoista; valkoisempi		white	Talo on valkoinen.	The house is white.			A1							fi_FI			fi-wrd-0147	fi word colour a1
+musta	fi	word	adjective			mustan, mustaa; mustempi		black	Juon kahvini mustana.	I drink my coffee black.			A1							fi_FI			fi-wrd-0148	fi word colour a1
+vihreä	fi	word	adjective			vihreän, vihreää; vihreämpi		green	Puut ovat jo vihreitä.	The trees are already green.			A1							fi_FI			fi-wrd-0149	fi word colour a1
+olla	fi	word	verb			olen, on; olin	type 3	to be	Olen kotona.	I’m at home.			A1							fi_FI			fi-wrd-0150	fi word basic a1
+puhua	fi	word	verb			puhun, puhuu; puhuin	type 1	to speak	Puhutko suomea?	Do you speak Finnish?			A1							fi_FI			fi-wrd-0151	fi word basic a1
+asua	fi	word	verb			asun, asuu; asuin	type 1	to live (somewhere)	Asun Helsingissä.	I live in Helsinki.			A1							fi_FI			fi-wrd-0152	fi word home a1
+ottaa	fi	word	verb			otan, ottaa; otin	type 1	to take	Otan tämän.	I’ll take this one.			A1							fi_FI			fi-wrd-0153	fi word basic a1
+antaa	fi	word	verb			annan, antaa; annoin	type 1	to give	Annoin kirjan veljelle.	I gave the book to my brother.			A1							fi_FI			fi-wrd-0154	fi word basic a1
+lukea	fi	word	verb			luen, lukee; luin	type 1	to read	Luen joka ilta.	I read every evening.			A1							fi_FI			fi-wrd-0155	fi word school a1
+kirjoittaa	fi	word	verb			kirjoitan, kirjoittaa; kirjoitin	type 1	to write	Kirjoitan kirjettä.	I’m writing a letter.			A1							fi_FI			fi-wrd-0156	fi word school a1
+ostaa	fi	word	verb			ostan, ostaa; ostin	type 1	to buy	Ostin uuden takin.	I bought a new coat.			A1							fi_FI			fi-wrd-0157	fi word money a1
+maksaa	fi	word	verb			maksan, maksaa; maksoin	type 1	to pay; to cost	Paljonko se maksaa?	How much does it cost?			A1							fi_FI			fi-wrd-0158	fi word money a1
+nukkua	fi	word	verb			nukun, nukkuu; nukuin	type 1	to sleep	Nukuin hyvin.	I slept well.			A1							fi_FI			fi-wrd-0159	fi word home a1
+ymmärtää	fi	word	verb			ymmärrän, ymmärtää; ymmärsin	type 1	to understand	En ymmärrä.	I don’t understand.			A1							fi_FI			fi-wrd-0160	fi word school a1
+tietää	fi	word	verb			tiedän, tietää; tiesin	type 1	to know (a fact)	En tiedä.	I don’t know.			A1							fi_FI			fi-wrd-0161	fi word basic a1
+lähteä	fi	word	verb			lähden, lähtee; lähdin	type 1	to leave	Lähden huomenna.	I’m leaving tomorrow.			A1							fi_FI			fi-wrd-0162	fi word travel a1
+odottaa	fi	word	verb			odotan, odottaa; odotin	type 1	to wait (for)	Odotan bussia.	I’m waiting for the bus.			A1							fi_FI			fi-wrd-0163	fi word travel a1
+auttaa	fi	word	verb			autan, auttaa; autoin	type 1	to help	Voitko auttaa minua?	Can you help me?			A1							fi_FI			fi-wrd-0164	fi word people a1
+rakastaa	fi	word	verb			rakastan, rakastaa; rakastin	type 1	to love	Rakastan sinua.	I love you.			A1							fi_FI			fi-wrd-0165	fi word feelings a1
+kysyä	fi	word	verb			kysyn, kysyy; kysyin	type 1	to ask	Kysy opettajalta!	Ask the teacher!			A1							fi_FI			fi-wrd-0166	fi word school a1
+etsiä	fi	word	verb			etsin, etsii; etsin	type 1	to look for	Etsin avaimiani.	I’m looking for my keys.			A1							fi_FI			fi-wrd-0167	fi word basic a1
+soittaa	fi	word	verb			soitan, soittaa; soitin	type 1	to call; to play (music)	Soitan äidille illalla.	I’ll call Mum this evening.			A1							fi_FI			fi-wrd-0168	fi word people a1
+oppia	fi	word	verb			opin, oppii; opin	type 1	to learn	Opin uimaan viisivuotiaana.	I learnt to swim at five.			A1							fi_FI			fi-wrd-0169	fi word school a1
+alkaa	fi	word	verb			alan, alkaa; aloin	type 1	to begin	Työ alkaa yhdeksältä.	Work starts at nine.			A1							fi_FI			fi-wrd-0170	fi word work a1
+syödä	fi	word	verb			syön, syö; söin	type 2	to eat	Mitä syöt?	What are you eating?			A1							fi_FI			fi-wrd-0171	fi word food a1
+juoda	fi	word	verb			juon, juo; join	type 2	to drink	Juon teetä.	I drink tea.			A1							fi_FI			fi-wrd-0172	fi word food a1
+tehdä	fi	word	verb			teen, tekee; tein	type 2	to do, make	Mitä teet huomenna?	What are you doing tomorrow?			A1							fi_FI			fi-wrd-0173	fi word basic a1
+nähdä	fi	word	verb			näen, näkee; näin	type 2	to see	Nähdään huomenna!	See you tomorrow!			A1							fi_FI			fi-wrd-0174	fi word basic a1
+saada	fi	word	verb			saan, saa; sain	type 2	to get; may	Saanko istua tähän?	May I sit here?			A1							fi_FI			fi-wrd-0175	fi word basic a1
+voida	fi	word	verb			voin, voi; voin	type 2	can, be able to	Voitko tulla?	Can you come?			A1							fi_FI			fi-wrd-0176	fi word basic a1
+käydä	fi	word	verb			käyn, käy; kävin	type 2	to visit, go (and come back)	Kävin kaupassa.	I went to the shop.			A1							fi_FI			fi-wrd-0177	fi word town a1
+tulla	fi	word	verb			tulen, tulee; tulin	type 3	to come	Tuletko huomenna?	Are you coming tomorrow?			A1							fi_FI			fi-wrd-0178	fi word travel a1
+mennä	fi	word	verb			menen, menee; menin	type 3	to go	Menen kotiin.	I’m going home.			A1							fi_FI			fi-wrd-0179	fi word travel a1
+opiskella	fi	word	verb			opiskelen, opiskelee; opiskelin	type 3	to study	Opiskelen suomea.	I’m studying Finnish.			A1							fi_FI			fi-wrd-0180	fi word school a1
+kuunnella	fi	word	verb			kuuntelen, kuuntelee; kuuntelin	type 3	to listen	Kuuntelen radiota.	I’m listening to the radio.			A1							fi_FI			fi-wrd-0181	fi word culture a1
+ajatella	fi	word	verb			ajattelen, ajattelee; ajattelin	type 3	to think	Ajattelen sinua usein.	I often think of you.			A2							fi_FI			fi-wrd-0182	fi word ideas a2
+pestä	fi	word	verb			pesen, pesee; pesin	type 3	to wash	Pese kädet!	Wash your hands!			A2							fi_FI			fi-wrd-0183	fi word home a2
+haluta	fi	word	verb			haluan, haluaa; halusin	type 4	to want	Haluan kahvia.	I want coffee.			A1							fi_FI			fi-wrd-0184	fi word basic a1
+tavata	fi	word	verb			tapaan, tapaa; tapasin	type 4	to meet	Tapaan sinut huomenna.	I’ll meet you tomorrow.			A2							fi_FI			fi-wrd-0185	fi word people a2
+pelata	fi	word	verb			pelaan, pelaa; pelasin	type 4	to play (a game)	Pelaatko tennistä?	Do you play tennis?			A1							fi_FI			fi-wrd-0186	fi word culture a1
+herätä	fi	word	verb			herään, herää; heräsin	type 4	to wake up	Herään seitsemältä.	I wake up at seven.			A1							fi_FI			fi-wrd-0187	fi word home a1
+siivota	fi	word	verb			siivoan, siivoaa; siivosin	type 4	to clean	Siivoan huoneeni.	I’ll clean my room.			A2							fi_FI			fi-wrd-0188	fi word home a2
+tarvita	fi	word	verb			tarvitsen, tarvitsee; tarvitsin	type 5	to need	Tarvitsen apua.	I need help.			A1							fi_FI			fi-wrd-0189	fi word basic a1
+valita	fi	word	verb			valitsen, valitsee; valitsin	type 5	to choose	Valitse yksi!	Choose one!			A2							fi_FI			fi-wrd-0190	fi word basic a2
+vanheta	fi	word	verb			vanhenen, vanhenee; vanhenin	type 6	to grow old	Kaikki vanhenevat.	Everyone grows old.			B1							fi_FI			fi-wrd-0191	fi word people b1
+pitää	fi	word	verb			pidän, pitää; pidin	type 1	to like (+ -sta); to hold; must	Pidän kahvista.	I like coffee.			A1							fi_FI			fi-wrd-0192	fi word feelings a1
+tykätä	fi	word	verb			tykkään, tykkää; tykkäsin	type 4	to like (+ -sta, informal)	Tykkään sinusta.	I like you.			A1							fi_FI			fi-wrd-0193	fi word feelings a1
+täytyä	fi	word	verb			täydyn, täytyy; täydyin	type 1	must (minun täytyy)	Minun täytyy lähteä.	I have to leave.			A2							fi_FI			fi-wrd-0194	fi word basic a2
+paljon	fi	word	adverb					a lot, much	Kiitos paljon!	Thank you very much!			A1							fi_FI			fi-wrd-0195	fi word basic a1
+vähän	fi	word	adverb					a little	Puhun vähän suomea.	I speak a little Finnish.			A1							fi_FI			fi-wrd-0196	fi word basic a1
+nyt	fi	word	adverb					now	Minun täytyy lähteä nyt.	I have to leave now.			A1							fi_FI			fi-wrd-0197	fi word time a1
+huomenna	fi	word	adverb					tomorrow	Nähdään huomenna!	See you tomorrow!			A1							fi_FI			fi-wrd-0198	fi word time a1
+eilen	fi	word	adverb					yesterday	Eilen satoi.	It rained yesterday.			A1							fi_FI			fi-wrd-0199	fi word time a1
+tänään	fi	word	adverb					today	Tänään on kaunis ilma.	The weather is nice today.			A1							fi_FI			fi-wrd-0200	fi word time a1
+aina	fi	word	adverb					always	Hän on aina myöhässä.	He’s always late.			A1							fi_FI			fi-wrd-0201	fi word time a1
+usein	fi	word	adverb					often	Käyn usein saunassa.	I often go to the sauna.			A1							fi_FI			fi-wrd-0202	fi word time a1
+joskus	fi	word	adverb					sometimes	Joskus juon teetä.	Sometimes I drink tea.			A1							fi_FI			fi-wrd-0203	fi word time a1
+koskaan	fi	word	adverb					ever; never (with a negative)	En ole koskaan käynyt Lapissa.	I’ve never been to Lapland.			A2							fi_FI			fi-wrd-0204	fi word time a2
+täällä	fi	word	adverb					here	Asun täällä.	I live here.			A1							fi_FI			fi-wrd-0205	fi word basic a1
+siellä	fi	word	adverb					there	Olin siellä viikon.	I was there for a week.			A1							fi_FI			fi-wrd-0206	fi word basic a1
+kiitos	fi	phrase	phrase					thank you; please	Kaksi kahvia, kiitos.	Two coffees, please.			A1							fi_FI			fi-wrd-0207	fi word basic a1
+anteeksi	fi	phrase	phrase					sorry; excuse me	Anteeksi, missä asema on?	Excuse me, where is the station?			A1							fi_FI			fi-wrd-0208	fi word basic a1
+hei	fi	phrase	phrase					hi; bye	Hei, mitä kuuluu?	Hi, how are you?			A1							fi_FI			fi-wrd-0209	fi word basic a1
+mitä kuuluu?	fi	phrase	phrase					how are you?	Moi! Mitä kuuluu?	Hi! How are you?			A1							fi_FI			fi-wrd-0210	fi word basic a1
+hauska tutustua	fi	phrase	phrase					nice to meet you	Hauska tutustua, olen Anna.	Nice to meet you, I’m Anna.			A1							fi_FI			fi-wrd-0211	fi word basic a1
+ole hyvä	fi	phrase	phrase					here you are; you’re welcome	Ole hyvä, tässä on kahvisi.	Here you are, here’s your coffee.			A1							fi_FI			fi-wrd-0212	fi word basic a1

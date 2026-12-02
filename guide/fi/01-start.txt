@@ -1,0 +1,45 @@
+# How to use this guide {#start}
+
+## Reading the guide {#reading}
+
+Each section gives the idea first, then a table, then examples. Finnish is in the tables and example lines; English follows a dash. After a wrong answer in an exercise, **Rule** opens the section that explains it. Use the search box to find any word.
+
+| Term | Meaning |
+| case (sija) | the ending a noun, adjective or pronoun takes for its job in the sentence; Finnish has about fifteen |
+| vowel harmony | a word with a, o or u takes endings with a, o, u; a word with only ä, ö, y, e, i takes ä, ö, y: _talossa, metsässä_ |
+| consonant gradation (astevaihtelu) | k, p, t change between a strong and a weak grade: _kauppa → kaupassa_ |
+| verb type | the six groups of verbs, read off the infinitive: _puhua, syödä, tulla, haluta, tarvita, vanheta_ |
+| stem | the form the endings attach to; for nouns, the genitive without -n: _kadun → kadu-_ |
+
+# Sounds and spelling {#sounds}
+
+## Letters and length {#letters}
+
+Finnish is written as it is spoken: every letter is pronounced, always the same way. Stress always falls on the first syllable.
+
+| Letter | Sound | Example |
+| a, o, u, e, i | as in Italian | _talo, kuu, ilta_ |
+| ä | the a in “cat” | _äiti, päivä_ |
+| ö | the vowel in French “peu”, German “schön” | _yö, tyttö_ |
+| y | the vowel in French “tu”, German “über” | _syy, kysyä_ |
+| r | rolled | _rakastaa_ |
+| h | always pronounced, also before consonants | _lahti, vihreä_ |
+| ng | the ng of “singer”, with no g sound | _Helsingissä_ |
+
+Length matters: a double letter is held twice as long, and it changes the meaning.
+
+> tuli — fire
+> tuuli — wind
+> tulli — customs
+
+## Vowel harmony {#harmony}
+
+A word takes back-vowel endings (a, o, u) if it has a, o or u in it, and front-vowel endings (ä, ö, y) if it doesn’t. e and i are neutral and go with both. In a compound word, the last part decides.
+
+| Word | Endings | Example |
+| talo, kauppa, Turku | back: -ssa, -sta, -lla, -ko | _talossa, kaupasta, Turussa, Onko?_ |
+| metsä, kylä, tyttö | front: -ssä, -stä, -llä, -kö | _metsässä, kylästä, Lähdetkö?_ |
+| kivi, Helsinki | only e and i: front | _kivessä, Helsingissä_ |
+| lentokenttä | compound: the last part | _lentokentällä_ |
+
+@for fi-syntax:q

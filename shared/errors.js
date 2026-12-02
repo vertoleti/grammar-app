@@ -117,5 +117,20 @@ window.GR_ERRORS = {
     pronoun: { name: 'Pronoun', tip: 'свій for the subject’s own thing (Він любить свою роботу); після прийменника н-: до нього, з нею.' },
     form: { name: 'Wrong form', tip: 'The rule was right, but the form wasn’t. Look at the full table after a mistake.' },
     spot: { name: 'Didn’t spot the mistake', tip: 'Check the case after the verb or preposition first, then the aspect and the ending.' }
+  },
+  fi: {
+    case: { name: 'Case', tip: 'Ask what the verb, the postposition or the place needs: talossa (in), talosta (from), taloon (into); minulla on (I have); pidän kahvista.' },
+    grad: { name: 'Consonant gradation', tip: 'kk, pp, tt weaken to k, p, t (and k, p, t to Ø, v, d) in a closed syllable: kauppa → kaupassa, katu → kadulla, pankki → pankissa.' },
+    harm: { name: 'Vowel harmony', tip: 'Words with a, o, u take endings with a; words with only ä, ö, y, e, i take ä: talossa, metsässä, kylässä.' },
+    obj: { name: 'Object case', tip: 'Partitive for part of something, ongoing actions, negatives and verbs like rakastaa, odottaa; the genitive / nominative object for one whole, finished result.' },
+    local: { name: 'Where, from where, to where', tip: 'Inside: -ssa, -sta, -Vn / -hVn / -seen; on and at: -lla, -lta, -lle.' },
+    verbtype: { name: 'Verb type', tip: 'Find the verb type from the infinitive (puhua, syödä, tulla, haluta, tarvita, vanheta) and build the stem from it.' },
+    neg: { name: 'Negative', tip: 'The negative verb carries the person (en, et, ei, emme, ette, eivät) and the main verb loses its ending: en puhu, hän ei tule.' },
+    tense: { name: 'Tense', tip: 'Past: -i- (puhuin, söin); perfect: olla + -nut / -nyt (olen puhunut); pluperfect: olin puhunut.' },
+    poss: { name: 'Possessive suffix', tip: 'kirjani, kirjasi, hänen kirjansa, kirjamme, kirjanne, heidän kirjansa; with a case: talossani.' },
+    num: { name: 'Number and noun', tip: 'After a number from 2 up, the noun is in the partitive singular: kaksi taloa, kolme kirjaa.' },
+    agree: { name: 'Agreement', tip: 'An adjective takes the same case and number as its noun: isossa talossa, isoja taloja.' },
+    form: { name: 'Wrong form', tip: 'The rule was right, but the form wasn’t. Look at the full table after a mistake.' },
+    spot: { name: 'Didn’t spot the mistake', tip: 'Check the case after the verb first, then vowel harmony and consonant gradation.' }
   }
 };

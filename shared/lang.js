@@ -1,4 +1,4 @@
-/* Which language a page practises. German, Turkish, Vietnamese, Italian, French and Ukrainian pages set window.GR_LANG = 'de', 'tr', 'vi', 'it', 'fr' or 'uk' before loading this file.
+/* Which language a page practises. German, Turkish, Vietnamese, Italian, French, Ukrainian and Finnish pages set window.GR_LANG = 'de', 'tr', 'vi', 'it', 'fr', 'fi' or 'uk' before loading this file.
    Everything language-specific in the shared engine reads from window.GR_L. */
 window.GR_L = (function () {
   const code = window.GR_LANG || 'ru';
@@ -60,6 +60,15 @@ window.GR_L = (function () {
       // NFC, so accents typed as separate marks still match; any apostrophe counts; œ can be typed as oe
       norm: s => String(s).normalize('NFC').toLowerCase().replace(/[’‘`´]/g, "'").replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/\s+/g, ' ').trim()
     },
+    fi: {
+      name: 'Suomi', en: 'Finnish', tts: 'fi-FI', root: '../../',
+      levelKey: 'fi-level', levelsKey: 'fi-levels', placedKey: 'fi-placed', vocPrefix: 'fi-voc-',
+      smart: 'Recommended', all: 'All topics', miss: 'My mistakes',
+      how: 'How you’re doing', listen: 'Listen', settings: 'Settings',
+      mix: 'Daily mix', place: 'Placement test',
+      typeHint: 'Type the answer', typeNote: 'Type ä and ö (hold a or o on a phone keyboard): they count, since vowel harmony is part of the answer.',
+      norm: s => String(s).normalize('NFC').toLowerCase().replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ').trim()
+    },
     uk: {
       name: 'Українська', en: 'Ukrainian', tts: 'uk-UA', root: '../../',
       levelKey: 'uk-level', levelsKey: 'uk-levels', placedKey: 'uk-placed', vocPrefix: 'uk-voc-',
@@ -85,6 +94,8 @@ window.GR_L = (function () {
       t: { mine: 'My texts', lib: 'Texts', allTexts: 'All texts', questions: 'Questions', paste: 'Paste an Italian text…', hear: 'Write what you hear…', write: 'Write what you hear…', writeLong: 'Write here…', writing: 'Writing', allTasks: 'All tasks', me: 'Tu', situations: 'Situations', allSit: 'All situations', translateTo: 'Write it in Italian…', word: 'Word, e.g. il ponte', word2: 'Word, e.g. la biblioteca', ex: 'casa&#9;house', examTitle: 'Mock exam', passed: 'Passed', failed: 'Not passed yet' } },
     fr: { P: 'fr-', vp: 'fr-voc-', dir: 'fr/', decks: ['fr/vocabulary/decks/fr-core.tsv'], forms: 'fr/vocabulary/decks/fr-forms.json', cloze: 'fr/vocabulary/decks/fr-cloze.json',
       t: { mine: 'My texts', lib: 'Texts', allTexts: 'All texts', questions: 'Questions', paste: 'Paste a French text…', hear: 'Write what you hear…', write: 'Write what you hear…', writeLong: 'Write here…', writing: 'Writing', allTasks: 'All tasks', me: 'Vous', situations: 'Situations', allSit: 'All situations', translateTo: 'Write it in French…', word: 'Word, e.g. le pont', word2: 'Word, e.g. la bibliothèque', ex: 'maison&#9;house', examTitle: 'Mock exam', passed: 'Passed', failed: 'Not passed yet' } },
+    fi: { P: 'fi-', vp: 'fi-voc-', dir: 'fi/', decks: ['fi/vocabulary/decks/fi-core.tsv'], forms: 'fi/vocabulary/decks/fi-forms.json', cloze: 'fi/vocabulary/decks/fi-cloze.json',
+      t: { mine: 'My texts', lib: 'Texts', allTexts: 'All texts', questions: 'Questions', paste: 'Paste a Finnish text…', hear: 'Write what you hear…', write: 'Write what you hear…', writeLong: 'Write here…', writing: 'Writing', allTasks: 'All tasks', me: 'Sinä', situations: 'Situations', allSit: 'All situations', translateTo: 'Write it in Finnish…', word: 'Word, e.g. talo', word2: 'Word, e.g. kirjasto', ex: 'talo&#9;house', examTitle: 'Mock exam', passed: 'Passed', failed: 'Not passed yet' } },
     uk: { P: 'uk-', vp: 'uk-voc-', dir: 'uk/', decks: ['uk/vocabulary/decks/uk-core.tsv'], forms: 'uk/vocabulary/decks/uk-forms.json', cloze: 'uk/vocabulary/decks/uk-cloze.json',
       t: { mine: 'My texts', lib: 'Texts', allTexts: 'All texts', questions: 'Questions', paste: 'Paste a Ukrainian text…', hear: 'Write what you hear…', write: 'Write what you hear…', writeLong: 'Write here…', writing: 'Writing', allTasks: 'All tasks', me: 'Ви', situations: 'Situations', allSit: 'All situations', translateTo: 'Write it in Ukrainian…', word: 'Word, e.g. міст', word2: 'Word, e.g. бібліотека', ex: 'дім&#9;house', examTitle: 'Mock exam', passed: 'Passed', failed: 'Not passed yet' } }
   };

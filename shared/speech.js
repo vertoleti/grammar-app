@@ -40,11 +40,11 @@ window.GRASR = (function () {
 })();
 
 window.GRSpeech = (function () {
-  const LANG = { ru: 'ru-RU', de: 'de-DE', tr: 'tr-TR', vi: 'vi-VN', it: 'it-IT', fr: 'fr-FR', uk: 'uk-UA' };
+  const LANG = { ru: 'ru-RU', de: 'de-DE', tr: 'tr-TR', vi: 'vi-VN', it: 'it-IT', fr: 'fr-FR', uk: 'uk-UA', fi: 'fi-FI' };
   const TTS = 'speechSynthesis' in window;
   const REC = window.SpeechRecognition || window.webkitSpeechRecognition || null;
   let voices = {};
-  const pick = () => { if (!TTS) return; const all = speechSynthesis.getVoices(); ['ru', 'de', 'tr', 'vi', 'it', 'fr', 'uk'].forEach(l => { const v = all.filter(x => x.lang && x.lang.toLowerCase().startsWith(l)); voices[l] = v.find(x => /google|milena|yuri|katya|anna|helena|markus|petra/i.test(x.name)) || v[0] || null; }); };
+  const pick = () => { if (!TTS) return; const all = speechSynthesis.getVoices(); ['ru', 'de', 'tr', 'vi', 'it', 'fr', 'uk', 'fi'].forEach(l => { const v = all.filter(x => x.lang && x.lang.toLowerCase().startsWith(l)); voices[l] = v.find(x => /google|milena|yuri|katya|anna|helena|markus|petra/i.test(x.name)) || v[0] || null; }); };
   if (TTS) { pick(); speechSynthesis.onvoiceschanged = pick; }
   function say(text, lang, slow, onend) {
     if (!TTS) return false;

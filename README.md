@@ -75,6 +75,16 @@ Both lines record progress per exercise type with the coach, and wrong answers c
 
 `mix/` is one short daily session across every grammar line: mistakes that are due again come first, then one recommended question per line, lines with the most left to learn first. `placement/` asks four questions at each level from A1 to B2; passing a level takes 3 of 4. Accepting the result sets your level one above the highest level passed and marks the topics up to it as known. Both are built from all the lines' `data.js` files by `shared/multi.js`, and `tools/build_pages.py` generates their pages.
 
+## Finnish (v62)
+
+Modelled on the Ukrainian section, in `fi/`.
+
+- **Grammar lines** (hand-written `fi/<line>/data.js`, pages by `tools/build_fi.py`): Verbit (the six verb types, the negative, past, perfect, imperative), Sijamuodot (genitive, partitive, essive, translative, pronouns), Paikallissijat (place cases, minulla on, verbs with place cases), Objekti, Astevaihtelu (including inverse gradation), Monikko, Numerot (numbers, the time, dates), Adjektiivit, Lauseoppi (-ko / -kö, conjunctions, joka, possessive suffixes, minun täytyy), Vaativammat muodot (conditional, passive, MA-infinitive, participles): about 400 sentences in 40 topics, A1 to B2. Hints show the base form, never the rule.
+- **Practice**: harder tasks (`fi/challenge/data.js`, 20), sentences (`fi/sentences`), tables (`fi/tables`: present, past and negative, perfect and conditional, imperative and passive, nouns in 11 cases, pronouns, comparison), daily mix, placement test, mock exam in the style of YKI, mistakes page, weekly review.
+- **Words**: 211-word deck from `tools/fi_deck.txt`; `tools/build_fi_deck.py` builds the deck and the word tables (nouns and adjectives: the main cases in the singular and plural, with the weak grade in the plural; adjective comparison; verbs: present, past and perfect from the minä- and hän-forms in the source, with the verb type and the negative). Flashcards, dictionary, words in context, 10 graded texts, 8 phrasebook situations, 4 writing tasks.
+- **Guide**: `guide/fi/*.txt`; every grammar topic links to its section. Answers keep ä and ö distinct from a and o.
+- Build order: `build_fi_deck.py`, `build_cloze.py`, `build_guide.py`, `build_challenge.py`, `build_flash.py`, `node build_catalog.js`, `build_fi.py`, `build_extra.py`, `node build_catalog.js`, `build_search.py`, `build_hub.py`, then `topnav.py`. Test: `python3 tools/test_fi.py`.
+
 ## Ukrainian (v57)
 
 Modelled on the Russian lines and the French practice pages, in `uk/`.
