@@ -789,6 +789,236 @@ window.CATALOG = [
   "type": "nouns"
  },
  {
+  "id": "de-pverb",
+  "href": "pverb/",
+  "n": 21,
+  "c": "#2f5fc4",
+  "ru": "Verben mit Präpositionen",
+  "en": "Verbs with prepositions",
+  "d": "denken an, nachdenken über, stoßen auf: which preposition, which case, which meaning",
+  "group": "verbs",
+  "topics": [
+   {
+    "k": "an",
+    "name": "an · denken an, teilnehmen an",
+    "lv": "B1",
+    "count": 15,
+    "subs": [
+     {
+      "k": "akk",
+      "name": "an + Akk: denken, erinnern, glauben",
+      "r": "an_a",
+      "count": 7
+     },
+     {
+      "k": "dat",
+      "name": "an + Dat: teilnehmen, arbeiten, zweifeln",
+      "r": "an_d",
+      "count": 8
+     }
+    ]
+   },
+   {
+    "k": "auf",
+    "name": "auf · warten auf, stoßen auf",
+    "lv": "B1",
+    "count": 17,
+    "subs": [
+     {
+      "k": "akk",
+      "name": "auf + Akk: warten, stoßen, achten",
+      "r": "auf_a",
+      "count": 15
+     },
+     {
+      "k": "dat",
+      "name": "auf + Dat: bestehen, beruhen",
+      "r": "auf_d",
+      "count": 2
+     }
+    ]
+   },
+   {
+    "k": "ueber",
+    "name": "über · nachdenken über, sich ärgern über",
+    "lv": "B1",
+    "count": 13
+   },
+   {
+    "k": "akk",
+    "name": "für, um, gegen, in · sich kümmern um",
+    "lv": "B1",
+    "count": 13
+   },
+   {
+    "k": "dat",
+    "name": "mit, von, vor, zu, nach, aus, bei",
+    "lv": "A2",
+    "count": 17
+   },
+   {
+    "k": "bed",
+    "name": "Andere Präposition, andere Bedeutung · denken an or nachdenken über",
+    "lv": "B2",
+    "count": 17,
+    "subs": [
+     {
+      "k": "denken",
+      "name": "denken an, nachdenken über, halten von",
+      "r": "m_denken m_halten",
+      "count": 5
+     },
+     {
+      "k": "other",
+      "name": "freuen, bestehen, leiden, bitten …",
+      "r": "m_freuen m_bestehen m_leiden m_sprechen m_ankommen m_bitten m_bedanken",
+      "count": 12
+     }
+    ]
+   },
+   {
+    "k": "dawo",
+    "name": "darüber, daran, worauf · da- and wo-words",
+    "lv": "B1",
+    "count": 15,
+    "subs": [
+     {
+      "k": "da",
+      "name": "darüber, daran, auf ihn",
+      "r": "dawo_da dawo_pp dawo_dass",
+      "count": 10
+     },
+     {
+      "k": "wo",
+      "name": "worüber or über wen",
+      "r": "dawo_wo dawo_pq",
+      "count": 5
+     }
+    ]
+   }
+  ],
+  "total": 107,
+  "type": "verbs"
+ },
+ {
+  "id": "de-trenn",
+  "href": "trenn/",
+  "n": 22,
+  "c": "#2f5fc4",
+  "ru": "Trennbar oder untrennbar",
+  "en": "Separable or inseparable",
+  "d": "angerufen or verstanden; durchschauen: ich schaue es durch or ich durchschaue dich",
+  "group": "verbs",
+  "topics": [
+   {
+    "k": "fest",
+    "name": "Feste Präfixe · verstanden or angerufen",
+    "lv": "A2",
+    "count": 20
+   },
+   {
+    "k": "satz",
+    "name": "Wo steht das Präfix? · rufe … an, dass ich anrufe, anzurufen",
+    "lv": "B1",
+    "count": 18,
+    "subs": [
+     {
+      "k": "main",
+      "name": "Main clause: prefix at the end",
+      "r": "s_main",
+      "count": 5
+     },
+     {
+      "k": "end",
+      "name": "weil … aufstehe, kannst … abholen",
+      "r": "s_sub s_modal",
+      "count": 7
+     },
+     {
+      "k": "zu",
+      "name": "anzurufen or zu verstehen",
+      "r": "s_zu",
+      "count": 6
+     }
+    ]
+   },
+   {
+    "k": "doppel",
+    "name": "durch-, über-, um-, unter-, wieder- · durchschaut or durchgeschaut",
+    "lv": "B2",
+    "count": 28,
+    "subs": [
+     {
+      "k": "durch",
+      "name": "durchschauen, durchbrechen",
+      "r": "d_tr d_un",
+      "count": 28
+     },
+     {
+      "k": "other",
+      "name": "übersetzen, umfahren, unterhalten …",
+      "r": "d_tr d_un",
+      "count": 28
+     }
+    ]
+   }
+  ],
+  "total": 66,
+  "type": "verbs"
+ },
+ {
+  "id": "de-indef",
+  "href": "indef/",
+  "n": 23,
+  "c": "#1f8a3b",
+  "ru": "einige, welche, einer",
+  "en": "Some, any and one",
+  "d": "welche or einige, einer and eins, ein paar, mehrere, irgendein, etwas",
+  "group": "nouns",
+  "topics": [
+   {
+    "k": "welche",
+    "name": "Ja, ich habe welche",
+    "lv": "B1",
+    "count": 15,
+    "subs": [
+     {
+      "k": "welche",
+      "name": "Ja, ich habe welche",
+      "r": "w_welche w_pron",
+      "count": 9
+     },
+     {
+      "k": "einige",
+      "name": "Einige Studenten …",
+      "r": "w_einige",
+      "count": 5
+     }
+    ]
+   },
+   {
+    "k": "einer",
+    "name": "Hast du einen?",
+    "lv": "A2",
+    "count": 12
+   },
+   {
+    "k": "menge",
+    "name": "ein paar, mehrere, manche, einige",
+    "lv": "B1",
+    "count": 11
+   },
+   {
+    "k": "irgend",
+    "name": "irgendein, irgendwelche, etwas, jemand",
+    "lv": "B1",
+    "count": 11
+   }
+  ],
+  "total": 49,
+  "type": "nouns"
+ },
+ {
   "id": "de-pro",
   "href": "pro/",
   "n": 20,
@@ -1245,13 +1475,13 @@ window.CATALOG = [
   "vocab": true,
   "levels": {
    "A1": 93,
-   "A2": 89,
-   "B1": 93,
-   "B2": 71,
-   "C1": 51,
-   "C2": 27
+   "A2": 91,
+   "B1": 95,
+   "B2": 80,
+   "C1": 61,
+   "C2": 32
   },
-  "total": 424,
+  "total": 452,
   "type": "words"
  }
 ];

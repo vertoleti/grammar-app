@@ -212,8 +212,11 @@ Grammar lines (`de/*/data.js`, compact text tables read by `shared/lines.js`):
 | Satzbau & Konnektoren | A2–C1 | where the verb goes after weil, denn, deshalb, obwohl, als, wenn, damit, um … zu |
 | Konjunktiv II & Passiv | B1–C1 | würde, hätte, wäre, könnte; still possible or too late (Gegenwart or Vergangenheit, hätte or wäre, mixed times); Oberfeldumstellung (…, dass er hätte kommen können); passive tenses, Zustandspassiv, modal passive |
 | Fortgeschritten | B2–C2 | verbs with prepositions, n-declension, formal prepositions, Konjunktiv I, participle attributes |
+| Verben mit Präpositionen (`de/pverb/`) | A2–C1 | an + Akk or Dat, auf, über, für/um/gegen, dative prepositions, same verb with another preposition (denken an, nachdenken über, halten von/für, bestehen aus/auf/in), da- and wo-words (107 sentences) |
+| Trennbar oder untrennbar (`de/trenn/`) | A2–C2 | fixed prefixes (angerufen, verstanden), where the prefix goes (rufe … an, dass ich anrufe, anzurufen, zu verstehen), two-way prefixes durch-, über-, um-, unter-, wieder- (durchgeschaut or durchschaut) (66 sentences) |
+| einige, welche, einer (`de/indef/`) | A1–B2 | welche or einige or sie, einer/eins/keiner, ein paar, mehrere, manche, irgendein, etwas, jemand (49 sentences) |
 
-Plus Sätze (translate, word order, dictation, find the mistake; German word order must be correct), Tabellen (present, past, articles, adjective endings, pronouns), and Wortschatz (424 cards A1–C2 in `de/vocabulary/decks/de-core.tsv`, same Anki columns). Typing accepts ss for ß and ae, oe, ue for umlauts.
+Plus Sätze (translate, word order, dictation, find the mistake; German word order must be correct), Tabellen (present, past, articles, adjective endings, pronouns), and Wortschatz (452 cards A1–C2 in `de/vocabulary/decks/de-core.tsv`, same Anki columns; nouns used as adjectives, such as der Neureiche, get `adjectival noun` in the grammar column and a table with ein-forms). Typing accepts ss for ß and ae, oe, ue for umlauts.
 
 Progress for German uses keys starting with `de-` and is saved and synced with everything else. The daily goal and streak count both languages.
 

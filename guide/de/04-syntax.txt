@@ -164,7 +164,7 @@ In _je … desto_, the je-clause has the verb at the end, and the desto-part has
 
 ## Verbs with prepositions {#verb-prep}
 
-@for de-adv:vp
+@for de-adv:vp, de-pverb, de-pverb:akk, de-pverb:dat
 
 Many verbs, adjectives and nouns take a fixed preposition. With _an, auf, über, in, vor_ the case is not predictable from the meaning, so learn each one as a set phrase. _Für, um, durch, gegen_ always take the accusative; _von, aus, mit, nach, bei, zu_ always the dative.
 
@@ -183,6 +183,52 @@ Many verbs, adjectives and nouns take a fixed preposition. With _an, auf, über,
 > Das hängt vom Wetter ab. — That depends on the weather.
 > Ich freue mich auf den Urlaub. — I'm looking forward to the holiday.
 > Ich freue mich über das Geschenk. — I'm pleased about the present.
+
+!! Learn the verb, the preposition and the case as one unit, the way you would learn a noun with its article: _denken an + Akk_, _teilnehmen an + Dat_, _nachdenken über + Akk_. A useful habit for flashcards: write a short example with a clear article, such as _an den Urlaub denken_.
+
+## an, auf, über: which case? {#verb-prep-case}
+
+@for de-pverb:an, de-pverb:auf, de-pverb:ueber
+
+These three are two-way prepositions, but after a verb they mostly follow three rules of thumb:
+
+| Preposition | Usually | Exceptions to learn |
+| über | always accusative after a verb | none (über + Dat only means position: _über dem Sofa_) |
+| auf | almost always accusative | bestehen auf, beruhen auf, basieren auf + Dat |
+| an | accusative with verbs of the mind: denken, sich erinnern, glauben, sich gewöhnen, sich wenden, schreiben | dative for taking part, working, doubting and illness: teilnehmen, arbeiten, zweifeln, leiden, sterben, hängen, es liegt an, interessiert sein an |
+
+> Ich denke oft an meine Kindheit. — I often think of my childhood.
+> Ich nehme an der Sitzung teil. — I'm taking part in the meeting.
+> Beim Aufräumen bin ich auf alte Briefe gestoßen. — While tidying up I came across some old letters.
+> Ich muss über dein Angebot nachdenken. — I need to think about your offer.
+> Ich bestehe auf einer Entschuldigung. — I insist on an apology.
+
+Phrasal verbs like _stoßen auf_ often have the Perfekt with sein when they describe a movement or an encounter: _Ich bin auf ein Problem gestoßen._ With a direct object _stoßen_ means push and takes haben: _Er hat mich gestoßen._
+
+## Same verb, different preposition {#verb-prep-meaning}
+
+@for de-pverb:bed
+
+Changing the preposition often changes the meaning. These pairs are worth learning side by side:
+
+| Verb | Meaning | Example |
+| denken an + Akk | have in mind, remember | _Ich denke an dich. Denk an den Schlüssel!_ |
+| nachdenken über + Akk | reflect on, turn over in your mind | _Ich muss darüber nachdenken._ |
+| denken über + Akk / halten von + Dat | have an opinion of | _Was denkst du über ihn? Was hältst du davon?_ |
+| halten für + Akk | consider to be | _Ich halte ihn für ehrlich._ |
+| sich freuen auf + Akk | look forward to | _Ich freue mich auf die Ferien._ |
+| sich freuen über + Akk | be glad about (now, past) | _Ich freue mich über die Blumen._ |
+| sich freuen für + Akk | be happy for someone | _Ich freue mich für dich._ |
+| bestehen aus + Dat | consist of | _Das Team besteht aus fünf Leuten._ |
+| bestehen auf + Dat | insist on | _Sie besteht auf einem Vertrag._ |
+| bestehen in + Dat | lie in (abstract) | _Das Problem besteht in der Finanzierung._ |
+| leiden an + Dat | have (an illness) | _Er leidet an Asthma._ |
+| leiden unter + Dat | suffer because of | _Wir leiden unter der Hitze._ |
+| bitten um + Akk | ask for | _Er bittet um Hilfe._ |
+| fragen nach + Dat | ask about | _Sie fragt nach dem Weg._ |
+| sprechen mit + Dat / über + Akk | talk to / about | _Ich spreche mit dem Chef über das Problem._ |
+| sich bedanken bei + Dat / für + Akk | thank someone / for something | _Ich bedanke mich bei dir für das Geschenk._ |
+| ankommen in + Dat / es kommt auf + Akk an | arrive in / it depends on | _Wir kommen in Rom an. Es kommt auf das Wetter an._ |
 
 ## Formal prepositions {#formal-gen}
 

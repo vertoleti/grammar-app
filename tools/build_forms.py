@@ -109,6 +109,13 @@ def de_noun(c):
         dat = p + 'n' if p.endswith(('e', 'er', 'el')) else p
         r = [['Nom', f'die {p}'], ['Akk', f'die {p}'], ['Dat', f'den {dat}'], ['Gen', f'der {p}']]
         return {'t': 'noun', 'h': ['Plural'], 'r': r, 'x': ['Only used in the plural.'], 'all': sorted({p, dat})}
+    if 'adjectival' in (c['grammar'] or ''):   # der Neureiche, ein Neureicher: adjective endings
+        st = sing[:-1] if sing.endswith('e') else sing
+        a = {'der': ('der', 'den', 'dem', 'des', 'ein', 'einen', 'einem', 'eines'), 'die': ('die', 'die', 'der', 'der', 'eine', 'eine', 'einer', 'einer')}.get(art)
+        if a:
+            e1 = ['e', 'en', 'en', 'en']; e2 = (['er', 'en', 'en', 'en'] if art == 'der' else ['e', 'e', 'en', 'en'])
+            r = [[lab, f'{a[i]} {st}{e1[i] if art == "der" else ["e", "e", "en", "en"][i]}', f'{a[4 + i]} {st}{e2[i]}', f'{["die", "die", "den", "der"][i]} {st}en'] for i, lab in enumerate(['Nom', 'Akk', 'Dat', 'Gen'])]
+            return {'t': 'noun', 'h': ['Singular', 'with ein', 'Plural'], 'r': r, 'x': ['An adjective used as a noun: it takes adjective endings (der Neureiche, ein Neureicher; without an article in the plural: Neureiche).'], 'all': sorted({st + e for e in ('e', 'en', 'er')})}
     last = low.split('-')[-1]
     weak = art == 'der' and last not in NOT_WEAK and plural and plural in (sing + 'n', sing + 'en') and (
         low.endswith('e') or last in WEAK_WORDS or any(low.endswith(w) for w in WEAK_WORDS) or (low.endswith(WEAK_END) and len(low) > 4))

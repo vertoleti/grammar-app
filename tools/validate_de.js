@@ -2,7 +2,7 @@
 const fs = require('fs');
 const LINESJS = fs.readFileSync('shared/lines.js', 'utf8');
 let bad = 0, total = 0;
-for (const id of ['cases', 'adj', 'verbs', 'prep', 'conn', 'konj', 'adv', 'rel', 'time']) {
+for (const id of ['cases', 'adj', 'verbs', 'prep', 'conn', 'konj', 'adv', 'rel', 'time', 'pro', 'pverb', 'trenn', 'indef']) {
   const W = {}, warn = []; const con = { warn: (...a) => warn.push(a.join(' ')) };
   new Function('window', 'console', LINESJS)(W, con);
   new Function('window', 'buildLine', fs.readFileSync(`de/${id}/data.js`, 'utf8'))(W, W.buildLine);

@@ -290,6 +290,57 @@ After _alles, etwas, nichts, das_ and whole sentences, use _was_: _Alles, was du
 - _etwas_ (something), _nichts_ (nothing), _alles_ (everything) don't change. After them an adjective becomes a noun: _etwas Neues, nichts Besonderes, alles Gute_ (see [adjectives as nouns](#adj-nouns)).
 - _einer, eine, eines_ (one), _keiner, keine, keines_ (none) as pronouns: _Hast du einen Stift? – Ja, ich habe einen. / Nein, ich habe keinen._
 
+## welche, einige, einer: some, any and one {#welche-einige}
+
+@for de-indef, de-indef:welche, de-indef:einer
+
+German has no single word for English “some” and “any”. Which word you use depends on what kind of noun you mean and whether the noun is there.
+
+| The noun would have … | Use | Example |
+| no article (plural, uncountable) | **welche**, welches, welchen | _Hast du Äpfel? – Ja, ich habe welche._ |
+| ein / eine (one thing) | **einer**, eine, eins, einen | _Hast du einen Stift? – Ja, ich habe einen._ |
+| der, die, das, mein (a particular one) | **sie**, ihn, es | _Hast du die Briefmarken? – Ja, ich habe sie._ |
+
+The negative of both _welche_ and _einer_ is _keiner_: _Nein, ich habe keine / keinen / keins._
+
+_welch-_ takes the ending of _der, die, das_ for the noun it replaces:
+
+| Noun | Replaced by | Example |
+| plural (Äpfel, Fragen) | welche | _Ich brauche Briefmarken. Hast du welche?_ |
+| feminine (Milch, Butter) | welche | _Im Kühlschrank ist noch welche._ |
+| neuter (Geld, Brot) | welches | _Ich habe noch welches._ |
+| masculine (Kaffee, Kuchen) | welcher (Nom), welchen (Akk) | _Ich habe gerade welchen gekocht._ |
+
+**einige** is different. It is not the neutral “some, any” that stands for a noun; it counts: “a few, a certain number, not many and not all”. It usually goes **before a noun**, where _welche_ is impossible (_welche Studenten_ would mean “which students”):
+
+> Einige Studenten haben die Prüfung nicht bestanden. — Some students didn't pass the exam.
+> Ich habe einige Fragen zum Vertrag. — I have a few questions about the contract.
+> Einige von uns kommen später. — Some of us are coming later.
+
+| | welche | einige |
+| meaning | some, any (amount not the point) | a few, several (a limited number) |
+| before a noun | no (welche = which) | yes: _einige Leute_ |
+| on its own | yes: _Ja, ich habe welche._ | yes, but it counts: _Ich habe einige_ = I have a few |
+| in a question | yes: _Hast du welche?_ | unusual |
+| uncountable | yes: _Ich habe noch welches (Geld)._ | means “quite a bit”: _nach einiger Zeit, Das hat einiges gekostet._ |
+
+!! A quick check: if English could say “some” or “any” with nothing after it, German uses _welche_. If you could say “a few” or “several”, especially before a noun, use _einige_ (or _ein paar_).
+
+_einer, eine, eins_ have the full endings of _der, die, das_: _einen_ (m accusative), _einem_ (dative). _Ein Taxi? Da kommt eins. Ich habe mit einem der Lehrer gesprochen._ The negative works the same: _keiner, keine, keins, keinen_.
+
+## ein paar, mehrere, manche, irgendein {#quantity-words}
+
+@for de-indef:menge, de-indef:irgend
+
+| Word | Meaning | Endings | Example |
+| ein paar | a few, a couple of (everyday) | never: _mit ein paar Freunden_ | _Ich bleibe ein paar Tage._ |
+| ein Paar | a pair (a noun) | | _ein Paar Schuhe_ |
+| einige | a few, some (a limited number) | like a plural adjective: _nach einigen Minuten_ | _Einige Gäste sind schon da._ |
+| mehrere | several (more than two) | _mit mehreren Kollegen_ | _Ich habe es mehrere Male versucht._ |
+| manche | some, as opposed to others | _in manchen Fällen_ | _Manche Leute mögen keinen Knoblauch._ |
+| irgendein, irgendwelche | any at all, some … or other | like ein; plural irgendwelche | _Hast du irgendwelche Fragen? Irgendein Mann hat angerufen._ |
+| etwas | something; a little | none | _Ich nehme etwas Zucker. Gibt es etwas Neues?_ |
+
 ## The many uses of es {#es}
 
 | Use | Example |

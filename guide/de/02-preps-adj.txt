@@ -127,7 +127,7 @@ Which case each time expression needs, with and without a preposition, is in [Ti
 
 ## da- and wo- compounds {#da-wo}
 
-@for de-rel:dawo
+@for de-rel:dawo, de-pverb:dawo
 
 With verbs and adjectives that take a preposition (_warten auf, sich freuen über_), a **thing** is replaced by _da(r)- + preposition_, and asked about with _wo(r)- + preposition_. People keep the preposition and a pronoun.
 

@@ -1,7 +1,7 @@
 import asyncio, json
 from playwright.async_api import async_playwright
 B="http://localhost:8765/"
-LINES=['verbs','cases','prep','adj','conn','konj','adv','rel','time','pro']
+LINES=['verbs','cases','prep','adj','conn','konj','adv','rel','time','pro','pverb','trenn','indef']
 async def answer_round(pg, n, tag):
     for i in range(n):
         if not await pg.locator('#card button[data-act="f"]').count():

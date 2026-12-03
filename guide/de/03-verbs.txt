@@ -78,12 +78,53 @@ In the Perfekt, a modal with an infinitive uses the infinitive instead of the pa
 
 ## Separable and inseparable verbs {#prefixes}
 
+@for de-trenn, de-trenn:fest, de-trenn:satz
+
 | Type | Prefixes | Present | Participle |
 | separable (stressed prefix) | ab-, an-, auf-, aus-, bei-, ein-, mit-, nach-, vor-, weg-, zu-, zurück-, zusammen-, fern-, los-, statt- | Ich rufe dich an. Der Zug fährt um acht ab. | angerufen, abgefahren |
 | inseparable (unstressed) | be-, emp-, ent-, er-, ge-, miss-, ver-, zer- | Ich verstehe das. Wir besuchen Oma. | verstanden, besucht |
 | either (meaning changes) | durch-, über-, um-, unter-, wieder- | Er übersetzt den Text (translates). Die Fähre setzt über (crosses). | übersetzt / übergesetzt |
 
 Separable prefixes go to the end of a main clause, but stay attached in a subordinate clause, in the infinitive and in the participle: _Ich weiß, dass er morgen anruft. Ich will dich anrufen. Ich habe dich angerufen. Ich versuche, dich anzurufen._
+
+| Position | Separable: anrufen | Inseparable: verstehen |
+| main clause | Ich **rufe** dich morgen **an**. | Ich **verstehe** dich. |
+| verb at the end (weil, dass, ob) | …, weil ich dich morgen **anrufe**. | …, weil ich dich **verstehe**. |
+| after a modal | Ich muss dich **anrufen**. | Ich kann dich **verstehen**. |
+| zu + infinitive | Vergiss nicht, mich **anzurufen**. | Es ist schwer, ihn **zu verstehen**. |
+| participle | Ich habe dich **angerufen**. | Ich habe dich **verstanden**. |
+
+!! Say the verb aloud: if the stress is on the prefix (_ANrufen, AUFstehen_), it is separable. If the stress is on the stem (_verSTEHen, beSUCHen_), it is inseparable.
+
+## durch-, über-, um-, unter-, wieder-: two verbs in one {#two-way-prefixes}
+
+@for de-trenn:doppel
+
+With these prefixes (and the rarer _hinter-, wider-, voll-_) the same spelling can be two different verbs. Three things go together:
+
+| | Separable | Inseparable |
+| stress | on the prefix: _DURCHschauen_ | on the stem: _durchSCHAUen_ |
+| meaning | literal, spatial: through, over, around, under, back | usually figurative or abstract |
+| participle | with ge-: _durchgeschaut_ | no ge-: _durchschaut_ |
+| present | _Ich schaue die Papiere durch._ | _Ich durchschaue dich._ |
+| zu + infinitive | _durchzuschauen_ | _zu durchschauen_ |
+
+| Verb | Separable (literal) | Inseparable (figurative) |
+| durchschauen | look through: _Ich habe die Unterlagen durchgeschaut._ | see through: _Ich habe ihn sofort durchschaut._ |
+| übersetzen | ferry across: _Die Fähre hat uns übergesetzt._ | translate: _Sie hat den Roman übersetzt._ |
+| umfahren | knock over: _Er hat ein Schild umgefahren._ | drive around: _Wir haben den Stau umfahren._ |
+| umgehen | deal with: _Sie ist gut mit Kindern umgegangen._ | avoid, get round: _Er hat das Problem umgangen._ |
+| umstellen | rearrange, switch: _Wir haben die Möbel umgestellt._ | surround: _Die Polizei hat das Haus umstellt._ |
+| umschreiben | rewrite: _Ich habe den Text umgeschrieben._ | paraphrase: _Sie hat das Wort umschrieben._ |
+| unterstellen | take shelter: _Wir haben uns untergestellt._ | insinuate: _Er hat mir Absicht unterstellt._ |
+| überziehen | put on (a coat): _Ich habe eine Jacke übergezogen._ | overdraw: _Ich habe mein Konto überzogen._ |
+| durchbrechen | break in two: _Der Ast ist durchgebrochen._ | break through: _Sie haben die Absperrung durchbrochen._ |
+| übertreten | convert, go over: _Er ist zum Islam übergetreten._ | break (a law): _Er hat das Gesetz übertreten._ |
+| wiederholen | fetch back: _Ich habe mein Rad wiedergeholt._ | repeat: _Er hat die Frage wiederholt._ |
+
+Some verbs with these prefixes exist only one way: _unterhalten, unterbrechen, übernachten, überlegen, wiederholen (repeat), widersprechen_ are inseparable; _umziehen, umsteigen, untergehen, wiederkommen, zurückkommen_ are separable.
+
+!! A quick test: if the meaning is the plain sum of “through / over / around” and the verb, it is usually separable. If the meaning has moved away from the picture (see through a person, translate, avoid a problem), it is usually inseparable.
 
 ## Reflexive verbs {#reflexive-verbs}
 
