@@ -297,9 +297,12 @@ ${following() ? (() => { const M = MEAS = measure(); return `<p class="fc-note">
 
   // ---------- study ----------
   let S = { scope: '', cur: null, shown: false, undo: [], done: 0 };
+  // Old and new cards jumbled together: every card that is ready now (learning steps due, reviews due, today's new
+  // words) is drawn at random, never the card you just answered twice in a row. Cards still waiting on a short
+  // learning step come only when nothing else is left.
   function pickNext() {
-    const q = queue(S.scope);
-    S.cur = q.learn[0] || q.review[0] || q.newCards[0] || q.ahead[0] || null; S.shown = false; S.q = q; S.typed = null; S.typedOk = null;
+    const q = queue(S.scope), ready = q.learn.concat(q.review, q.newCards), other = ready.filter(k => k !== S.cur), pool = other.length ? other : ready;
+    S.cur = pool.length ? pool[Math.floor(Math.random() * pool.length)] : (q.ahead[0] || null); S.shown = false; S.q = q; S.typed = null; S.typedOk = null;
   }
   function info(c) {
     const g = { m: DE ? 'masculine' : 'masculine', f: 'feminine', n: 'neuter', pl: 'plural' }[c.gender] || '';

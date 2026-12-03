@@ -287,3 +287,11 @@ Each `data.js` has a `DATA` block with one sentence per line; the comment at the
 ### Adding an exercise
 
 Copy one of the exercise folders, rewrite its `data.js` and cheat sheet, add it to the `EX` list in the home page `index.html`, add its files to `SHELL` in `sw.js`, and bump `VERSION`.
+
+### Home page behaviour (December 2026)
+
+- **Grammar path:** the Grammar tab shows every topic as one path of units, A1 first, like Duolingo. Within a unit the topics follow the line groups, and the harder mixed tasks close each unit as checkpoints. The next topic to do is marked *Start*. The exercise pages by type are folded under the path ("All exercises by type").
+- **Info boxes:** explanations (what My level does, what the word counts mean, how the level is worked out) sit behind small (i) buttons: `ib(id)` and `ibox(id, html)` in `shared/hub.js`.
+- **Mistakes last:** Today's session ends with "Review your mistakes" (`mix/#mistakes`), which has its own done marker (`…done-…mistakes`, via `EXERCISE.doneId`), so it no longer ticks off the daily mix. Forgotten flashcards and nouns to repeat are linked under that step.
+- **Continue:** any `…done-…` marker written on a page marks the last place as finished (`fin` in `gr-last` / `de-last` …), and the home page then shows no Continue card. Answering again a few seconds later clears it.
+- **Flashcards:** cards that are ready (learning steps due, reviews due, today's new words) are drawn at random, so old and new cards come jumbled together.

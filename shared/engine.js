@@ -348,7 +348,7 @@ function next() {
     st.busy = false; st.i++; st.srsEasy = null; enterQ(); st.fx = 'card'; render();
     const top = card.getBoundingClientRect().top;
     if (top < 0 || top > innerHeight * 0.5) window.scrollBy({ top: top - 16, behavior: RM.matches ? 'auto' : 'smooth' });
-    if (st.i >= st.round.length) { const a = $('again'); if (a) a.focus({ preventScroll: true }); if (COACH) LS.set((LG.P || 'gr-') + 'done-' + EX.id, COACH.dkey()); if (window.GRSession) GRSession.offer($('card')); }
+    if (st.i >= st.round.length) { const a = $('again'); if (a) a.focus({ preventScroll: true }); if (COACH) LS.set((LG.P || 'gr-') + 'done-' + (EX.doneId || EX.id), COACH.dkey()); if (window.GRSession) GRSession.offer($('card')); }
   };
   if (RM.matches) go(); else { card.classList.remove('enter'); card.classList.add('leave'); setTimeout(go, 170); }
 }

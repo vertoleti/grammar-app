@@ -41,6 +41,7 @@
     $('kinds').innerHTML = ['all', ...Object.keys(KINDS)].map(k => `<button data-k="${k}" aria-pressed="${st.kind === k}">${k === 'all' ? 'All endings' : esc(KINDS[k][0])}</button>`).join('');
     const card = $('card');
     if (st.i >= n) {
+      if (C) LS.set(ID.replace('-', '-done-'), C.dkey());   // round finished: nothing to continue on the home page
       const miss = st.set.filter((x, i) => !st.res[i]);
       card.innerHTML = `<p class="meta"><span>Round complete</span></p><p class="big">${ok}/${n}</p><p class="note">${N.filter(x => box[x.key] === 0).length} to repeat · ${N.filter(x => (box[x.key] || 0) >= 3).length} known · ${N.filter(x => box[x.key] === undefined).length} not seen yet, of ${N.length}</p>${miss.length ? `<h3 class="rh">To remember</h3><ul class="glist">${miss.map(x => `<li><b lang="tr">${esc(x.full)}</b> <span>${esc(x.en)}</span></li>`).join('')}</ul>` : '<p>Every ending right.</p>'}<div class="row" style="margin-top:16px"><button class="btn go" data-act="new">New round</button>${N.filter(x => box[x.key] === 0).length ? `<a class="btn" href="#repeat">Repeat my mistakes (${N.filter(x => box[x.key] === 0).length})</a>` : ''}<a class="btn" href="../">All exercises</a></div>`;
       return;

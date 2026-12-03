@@ -1,5 +1,8 @@
 /* Home page for one language: five tabs (Today, Grammar, Words, Reading, Progress).
-   Today opens with "Continue where you left off", then today's goal and up to three next steps.
+   Today opens with "Continue where you left off" (only while a task is unfinished), then today's session, which
+   ends with your mistakes, then today's goal and up to two more suggestions.
+   Grammar is one path of units, A1 first, like Duolingo; the exercise pages by type are folded under it.
+   Explanations sit behind small (i) buttons: ib(id) is the button, ibox(id, html) the box it opens.
    Config: window.HUB (keys and names for this language). Data: CATALOG, GRCoach, TEXTS. */
 (function () {
   const H = window.HUB, $ = id => document.getElementById(id);
@@ -15,6 +18,18 @@
   const ago = t => { const s = Math.round((Date.now() - t) / 1000); return s < 90 ? 'just now' : s < 3600 ? Math.round(s / 60) + ' min ago' : s < 86400 ? Math.round(s / 3600) + ' h ago' : s < 172800 ? 'yesterday' : Math.round(s / 86400) + ' days ago'; };
   const lvName = c => { const l = (window.CEFR || []).find(x => x.code === c); return l ? l.en : ''; };
   const level = () => LS.get(H.levelKey, 'all');
+  // ---------- (i) information boxes: closed by default, stay open across redraws until tapped again ----------
+  const IOPEN = new Set();
+  const ib = (id, label) => `<button type="button" class="ibtn" data-info="${id}" aria-controls="${id}" aria-expanded="${IOPEN.has(id)}" aria-label="${esc(label || 'More information')}" title="${esc(label || 'More information')}">i</button>`;
+  const ibox = (id, html) => `<div class="ibox" id="${id}"${IOPEN.has(id) ? '' : ' hidden'}>${html}</div>`;
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.ibtn'); if (!b) return;
+    e.preventDefault(); e.stopPropagation();
+    const id = b.dataset.info, box = $(id), open = !IOPEN.has(id);
+    open ? IOPEN.add(id) : IOPEN.delete(id);
+    if (box) box.hidden = !open;
+    document.querySelectorAll(`.ibtn[data-info="${id}"]`).forEach(x => x.setAttribute('aria-expanded', open));
+  });
   // ---------- grammar reviews (Anki-like schedule for rules, harder tasks and sentences) ----------
   const SRS = C.srs, CHAL = CAT.find(x => /(^|-)chal$/.test(x.id)), SENT = CAT.find(x => x.practice === 'sentences');
   const reviews = () => ({ L: SRS ? SRS.due('L:').length : 0, C: SRS && CHAL ? SRS.due('C:' + CHAL.id + ':').length : 0, S: SRS && SENT ? SRS.due('S:' + SENT.id + ':').length : 0 });
@@ -69,7 +84,7 @@
   const TYPEC = {}; CAT.forEach(x => { if (x.type) TYPEC[x.type] = x.c; });
   const EXTRA = { mix: { ru: 'Daily mix', en: 'Grammar from every line', c: TYPEC.tests || '#37474f', n: '★' }, dictionary: { ru: 'Dictionary', en: 'Every word in the app', c: TYPEC.words || '#8a6d00', n: 'Aa' } };
   function lastPlace() {
-    const l = LS.get(H.last, null); if (!l || Date.now() - l.at > 60 * 86400000) return null;
+    const l = LS.get(H.last, null); if (!l || l.fin || Date.now() - l.at > 60 * 86400000) return null;   // finished: nothing to continue
     const e = CAT.find(x => x.href === l.p + '/'), x = e || EXTRA[l.p]; if (!x) return null;
     let note = '';
     if (e && e.topics) { const s = lineState(e); note = `${s.mastered} of ${e.topics.length} topics mastered`; }
@@ -96,6 +111,16 @@
     if (!v.started) out.push({ c: VOC.c, n: VOC.n, title: 'Start the flashcards', why: `${VOC.total} words, spaced repetition`, href: VOC.href });
     return out;
   }
+  // ---------- mistakes: grammar sentences, forgotten flashcards, nouns / endings got wrong ----------
+  const MKEY = H.read + 'done-' + (H.code === 'ru' ? '' : H.code + '-') + 'mistakes';
+  function mistakes() {
+    const mixKey = (H.code === 'ru' ? '' : H.code + '-') + 'mix-miss', gm = new Set(LS.get(mixKey, []));
+    GRAM.forEach(L => LS.get(L.id + '-miss', []).forEach(x => gm.add(x)));
+    const gdue = GRAM.reduce((a, L) => a + C.dueReviews(L.id).length, 0);
+    const srs = LS.get(H.vp + 'srs', {}), fm = new Set(Object.entries(srs).filter(([k, s]) => s.q === 'relearn' || (s.lap || 0) > 0).map(([k]) => k.split('|')[0]));
+    const bx = GENUS ? LS.get(H.read + (GENUS.practice === 'harmony' ? 'uyum' : 'genus') + '-box', {}) : {}, gr = Object.values(bx).filter(b => b === 0).length;
+    return { g: gm.size, gdue, f: fm.size, n: gr };
+  }
   // ---------- today's session: a short fixed plan, ticked off from what you did today ----------
   const withS = h => h.includes('#') ? h.replace('#', '?s=1#') : h + '?s=1';
   function session(v) {
@@ -113,7 +138,18 @@
     if (CLOZE) steps.push({ title: 'Words in context', why: '10 sentences with your words', href: CLOZE.href, done: done(CLOZE.id), keys: [H.read + 'done-' + CLOZE.id] });
     const nt = nextText();
     if (READ) steps.push({ title: nt ? `Read: ${nt.title}` : 'Read a text', why: nt ? `${nt.lv} · questions, or try the dictation` : 'Any text you like', href: nt ? `${READ.href}#t=${nt.id}` : READ.href, done: done('read') || done('dict'), keys: [H.read + 'done-read', H.read + 'done-dict'], lang: nt ? H.code : '' });
+    // last: go over the mistakes, including the ones from the steps above
+    const m = mistakes();
+    steps.push({ title: m.g ? 'Review your mistakes' : 'Mistakes', why: m.g ? `${plural(m.g, 'grammar sentence')} you got wrong${m.gdue ? ` · ${m.gdue} due today` : ''}` : 'No open grammar mistakes', href: 'mix/#mistakes', done: !m.g || LS.get(MKEY, '') === today, keys: [MKEY], m });
     return steps;
+  }
+  // under the mistakes step: the other kinds of mistake, and the notebook
+  function mExtra(m) {
+    const a = [];
+    if (m.f) a.push(`<a href="${VOC.href}#study=miss">${plural(m.f, 'flashcard')} you forgot</a>`);
+    if (m.n && GENUS) a.push(`<a href="${GENUS.href}#repeat">${GENUS.practice === 'harmony' ? plural(m.n, 'ending') : `${m.n} noun${m.n === 1 ? '' : 's'} (der · die · das)`} to repeat</a>`);
+    a.push('<a href="analysis/">Mistake notebook</a>');
+    return `<p class="mextra">${a.join('<span aria-hidden="true"> · </span>')}</p>`;
   }
   const sugItem = x => `<li><a class="nx" href="${x.href}" style="--c:${x.c}" ${x.level ? `data-level="${x.level}"` : ''} ${x.setLevel ? `data-set="${x.setLevel}"` : ''}><span class="nd">${esc(x.n)}</span><span class="nt"><b ${x.lang ? `lang="${x.lang}"` : ''}>${esc(x.title)}</b><small>${esc(x.why)}</small></span><span class="chev" aria-hidden="true"></span></a></li>`;
 
@@ -134,6 +170,30 @@
   function simpleCard(href, c, n, title, en, sub) {
     return `<a class="lc" href="${href}" style="--c:${c}"><span class="lch"><span class="nd">${n}</span><span class="lt"><b>${esc(title)}</b><small>${esc(en)}</small></span><span class="chev" aria-hidden="true"></span></span><span class="lf">${sub}</span></a>`;
   }
+
+  // ---------- grammar path: units by level, easiest first; the harder mixed tasks close each unit ----------
+  const UNITC = { A1: '#2e9d5b', A2: '#1f86c4', B1: '#7356c9', B2: '#d0662a', C1: '#c23a5a', C2: '#3d4a57' };
+  const ZIG = [0, 1, 2, 1, 0, -1, -2, -1];
+  function path(est, lvl) {
+    const gi = g => g === 'mixed' ? 99 : (H.groups.findIndex(x => x[0] === g) + 1 || 50);
+    const lines = GRAM.slice().sort((a, b) => gi(a.group) - gi(b.group));
+    const units = ORDER.map(c => ({ c, nodes: lines.flatMap(L => { const s = C.stats(L.id); return L.topics.filter(t => t.lv === c).map(t => Object.assign({ L, t, chk: L.group === 'mixed' }, C.state(L.id, t.k, s))); }) })).filter(u => u.nodes.length);
+    const target = lvl !== 'all' ? lvl : (est.working || est.reached || 'A1');
+    const all = units.flatMap(u => u.nodes), ti = ORDER.indexOf(target);
+    const cur = all.find(x => ORDER.indexOf(x.t.lv) >= ti && !C.solid(x.st)) || all.find(x => !C.solid(x.st));
+    let z = 0;
+    return `<div class="path">${units.map((u, ui) => {
+      const m = u.nodes.filter(x => x.st === 'mastered').length, solid = u.nodes.filter(x => C.solid(x.st)).length, mine = u.c === target;
+      return `<section class="unit" style="--u:${UNITC[u.c] || '#3d4a57'}" aria-label="Unit ${ui + 1}: ${u.c}">
+<header class="uhead"><div><span class="ueb">Unit ${ui + 1}${mine ? ' · your level' : ''}</span><b>${u.c} · ${esc(lvName(u.c))}</b><small>${m} of ${u.nodes.length} mastered${solid > m ? ` · ${solid - m} good` : ''}</small></div><a class="uguide" href="grammar/" aria-label="Grammar guide">Guide</a></header>
+<ol class="nodes">${u.nodes.map(x => {
+        const off = ZIG[z++ % ZIG.length], now = x === cur, cls = now ? 'now' : x.st === 'new' ? '' : x.st;
+        const ico = x.st === 'mastered' ? '✓' : x.chk ? '★' : esc(x.L.n);
+        return `<li class="node ${cls}${x.chk ? ' chk' : ''}" style="--x:${off};--c:${x.L.c}"><a href="${x.L.href}#${x.t.k}">${now ? '<span class="start">Start</span>' : ''}<span class="nb" aria-hidden="true">${ico}</span><span class="nl"><b>${esc(short(x.t.name))}</b><small>${x.chk ? 'Checkpoint · ' : ''}${esc(short(x.L.en || x.L.ru))}${x.n && x.pct != null ? ` · ${x.pct}%` : ''}</small></span></a></li>`;
+      }).join('')}</ol></section>`;
+    }).join('')}</div>`;
+  }
+  document.addEventListener('toggle', e => { const d = e.target; if (d.id !== 'allx') return; d.open ? OPEN.add('allx') : OPEN.delete('allx'); LS.set('hub-open-lines', [...OPEN]); }, true);
 
   // ---------- tabs ----------
   const TABS = ['today', 'grammar', 'words', 'reading', 'progress'];
@@ -166,23 +226,8 @@
     if (!nxt) try { sessionStorage.removeItem('gr-session'); } catch (e) {}
     if (window.GR_BADGE) window.GR_BADGE(ss.length - nDone);
     $('sess').innerHTML = `<div class="shead"><b>Today’s session</b><span>${nDone} of ${ss.length} done</span></div>
-<ol class="steps">${ss.map((x, i) => `<li><a class="step${x.done ? ' done' : ''}${x === nxt ? ' now' : ''}" href="${withS(x.href)}"><span class="ck">${x.done ? '✓' : i + 1}</span><span class="nt"><b ${x.lang ? `lang="${x.lang}"` : ''}>${esc(x.title)}</b><small>${esc(x.why)}</small></span><span class="chev" aria-hidden="true"></span></a></li>`).join('')}</ol>
+<ol class="steps">${ss.map((x, i) => `<li><a class="step${x.done ? ' done' : ''}${x === nxt ? ' now' : ''}" href="${withS(x.href)}"><span class="ck">${x.done ? '✓' : i + 1}</span><span class="nt"><b ${x.lang ? `lang="${x.lang}"` : ''}>${esc(x.title)}</b><small>${esc(x.why)}</small></span><span class="chev" aria-hidden="true"></span></a>${x.m ? mExtra(x.m) : ''}</li>`).join('')}</ol>
 ${nxt ? `<a class="hbtn" href="${withS(nxt.href)}">${nDone ? 'Next step' : 'Start the session'}</a>` : '<p class="sdone">All done for today. Well done!</p>'}`;
-    // Mistakes to review: grammar, flashcards and the noun / ending drill, in one place
-    {
-      const mixKey = (H.code === 'ru' ? '' : H.code + '-') + 'mix-miss', gm = new Set(LS.get(mixKey, []));
-      GRAM.forEach(L => LS.get(L.id + '-miss', []).forEach(x => gm.add(x)));
-      const gdue = GRAM.reduce((a, L) => a + C.dueReviews(L.id).length, 0);
-      const srs = LS.get(H.vp + 'srs', {}), fm = new Set(Object.entries(srs).filter(([k, s]) => s.q === 'relearn' || (s.lap || 0) > 0).map(([k]) => k.split('|')[0]));
-      const bx = GENUS ? LS.get(H.read + (GENUS.practice === 'harmony' ? 'uyum' : 'genus') + '-box', {}) : {}, gr = Object.values(bx).filter(b => b === 0).length;
-      const rows = [
-        gm.size ? `<a class="mrow2" href="mix/#mistakes"><b>${gm.size}</b><span>grammar sentence${gm.size > 1 ? 's' : ''} you got wrong${gdue ? ` · ${gdue} due today` : ''}</span><i>Review</i></a>` : '',
-        fm.size ? `<a class="mrow2" href="${VOC.href}#study=miss"><b>${fm.size}</b><span>flashcard${fm.size > 1 ? 's' : ''} you forgot</span><i>Review</i></a>` : '',
-
-        gr ? `<a class="mrow2" href="${GENUS.href}#repeat"><b>${gr}</b><span>${GENUS.practice === 'harmony' ? 'endings' : 'nouns (der · die · das)'} you got wrong last time</span><i>Repeat</i></a>` : ''].join('');
-      $('mist').hidden = !rows && est.answers < 25;
-      $('mist').innerHTML = rows || est.answers >= 25 ? `<div class="shead"><b>Mistakes to review</b><a class="mall" href="analysis/">Notebook →</a></div>${rows || '<p class="note" style="margin:0">Nothing open. Your mistake notebook shows what went wrong lately.</p>'}` : '';
-    }
     $('goal').innerHTML = `<div class="gtxt"><b>${td.met ? 'Daily goal reached' : `${td.done} of ${td.goal}`}</b><span>${td.met ? `${td.done} answers today` : 'answers today'}</span></div><div class="gbar"><i style="width:${Math.round(fr * 100)}%"></i></div><div class="gstreak"><b>${sk.now}</b><span>day streak</span></div>`;
     const inSession = h => ['mix/', VOC.href, READ && READ.href, CLOZE && CLOZE.href].includes(h.split('#')[0]);
     const extra = rest.filter(x => !inSession(x.href)).slice(0, 2);
@@ -191,12 +236,13 @@ ${nxt ? `<a class="hbtn" href="${withS(nxt.href)}">${nDone ? 'Next step' : 'Star
     // Grammar
     const lvl = level();
     $('lvnote').innerHTML = lvl === 'all'
-      ? 'Set to <b>All</b>: exercises show every level, and Recommended rounds start from the level the app estimates from your answers. Pick a level to focus on it.'
+      ? 'Set to <b>All</b>: exercises show every level, and Recommended rounds start from the level the app estimates from your answers. Pick a level to focus on it. The path below always shows every level; your level’s unit is marked.'
       : `Set to <b>${lvl}</b>. This is used by: grammar exercises (only ${lvl} questions, plus the next level in Recommended rounds once ${lvl} is solid), the daily mix and Today’s session, new flashcards (only ${lvl} words), and the next text to read.`;
     $('lvrow').innerHTML = `<button data-l="all" aria-pressed="${lvl === 'all'}">All</button>` + (window.CEFR || []).map(l => `<button data-l="${l.code}" aria-pressed="${lvl === l.code}">${l.code}</button>`).join('');
     const order = H.groups.map(g => g[0]);
-    $('gram').innerHTML = H.groups.map(([k, name]) => { const ls = GRAM.filter(L => L.group === k); return ls.length ? `<h3 class="sh">${esc(name)}</h3><div class="cards">${ls.map(lineCard).join('')}</div>` : ''; }).join('') +
+    const byType = H.groups.map(([k, name]) => { const ls = GRAM.filter(L => L.group === k); return ls.length ? `<h3 class="sh">${esc(name)}</h3><div class="cards">${ls.map(lineCard).join('')}</div>` : ''; }).join('') +
       (GRAM.some(L => !order.includes(L.group)) ? `<div class="cards">${GRAM.filter(L => !order.includes(L.group)).map(lineCard).join('')}</div>` : '');
+    $('gram').innerHTML = path(est, lvl) + `<details class="fold allx" id="allx"${OPEN.has('allx') ? ' open' : ''}><summary>All exercises by type <small>every topic and subtopic</small></summary><div class="foldin">${byType}</div></details>`;
     $('skills').innerHTML = SKILLS.map(L => pracCard(L)).join('');
 
     // Words: what is done and what is left
@@ -207,14 +253,14 @@ ${nxt ? `<a class="hbtn" href="${withS(nxt.href)}">${nDone ? 'Next step' : 'Star
       const fcLearned = cls.filter(c => c === 'k').length, fcLapsed = cls.filter(c => c === 'r').length, fcStarted = cls.length;
       const row = (name, href, segs, foot) => { const tot = segs.reduce((a, s) => a + s[1], 0) || 1; return `<a class="ws" href="${href}"><span class="wsh"><b>${name}</b><span class="wsn">${segs.map(s => `<span class="${s[2]}"><b>${s[1]}</b> ${s[0]}</span>`).join('')}</span></span><span class="wsbar">${segs.map(s => `<i class="${s[2]}" style="flex:${s[1]}"></i>`).join('')}</span>${foot ? `<span class="wsf">${foot}</span>` : ''}</a>`; };
       let html = row('Flashcards', VOC.href, [['learned', fcLearned, 'k'], ['learning', Math.max(0, fcStarted - fcLearned - fcLapsed), 'p'], ['to relearn', fcLapsed, 'r'], ['not started', Math.max(0, VOC.total - fcStarted), 'n']],
-        `${v.due ? `<b>${v.due} due today</b> · ` : ''}Learned = passed the learning steps; a card you forget goes back to relearning.`);
+        v.due ? `<b>${v.due} due today</b>` : '');
       if (GENUS) {
         const bx = LS.get(H.read + (GENUS.practice === 'harmony' ? 'uyum' : 'genus') + '-box', {}), vals = Object.values(bx);
         const known = vals.filter(b => b >= 3).length, rep = vals.filter(b => b === 0).length, prac = vals.length - known - rep;
-        html += row(GENUS.ru, GENUS.href, [['known', known, 'k'], ['practising', prac, 'p'], ['to repeat', rep, 'r'], ['not seen', Math.max(0, GENUS.total - vals.length), 'n']],
-          'Known = right 3 times in a row. Ones you get wrong come back about 8 times as often.');
+        html += row(GENUS.ru, GENUS.href, [['known', known, 'k'], ['practising', prac, 'p'], ['to repeat', rep, 'r'], ['not seen', Math.max(0, GENUS.total - vals.length), 'n']], '');
       }
-      $('wstats').innerHTML = `<h3 class="sh">Your words</h3>${html}`;
+      const wi = `<p><b>Flashcards:</b> learned = passed the learning steps. A card you forget goes back to relearning.</p>${GENUS ? `<p><b>${esc(GENUS.ru)}:</b> known = right 3 times in a row. ${GENUS.practice === 'harmony' ? 'Endings' : 'Nouns'} you get wrong come back about 8 times as often.</p>` : ''}`;
+      $('wstats').innerHTML = `<h3 class="sh ihead">Your words ${ib('winfo', 'What the numbers mean')}</h3>${ibox('winfo', wi)}${html}`;
     }
     const dictN = LS.get(H.vp + 'custom', []).length;
     $('words').innerHTML = `<a class="lc" href="${VOC.href}" style="--c:${VOC.c}"><span class="lch"><span class="nd">${VOC.n}</span><span class="lt"><b>Flashcards</b><small>Spaced repetition, like Anki</small></span><span class="chev" aria-hidden="true"></span></span>
@@ -231,9 +277,10 @@ ${nxt ? `<a class="hbtn" href="${withS(nxt.href)}">${nDone ? 'Next step' : 'Star
     // Progress
     if (window.GRTree) GRTree.render($('tree'), sk.now, sk.best, td);
     const rI = est.reached ? ORDER.indexOf(est.reached) : -1, wI = est.working ? ORDER.indexOf(est.working) : -1, wp = est.working && est.per[est.working];
-    $('lvl').innerHTML = `<div class="lvtop"><div><span class="eyebrow">Grammar level</span><p class="lvbig">${est.reached || '—'}</p><small>${est.reached ? lvName(est.reached) : 'Answer a few rounds to get an estimate'}</small></div>
+    $('lvl').innerHTML = `<div class="lvtop"><div><span class="eyebrow ihead">Grammar level ${ib('lvinfo', 'How the level is worked out')}</span><p class="lvbig">${est.reached || '—'}</p><small>${est.reached ? lvName(est.reached) : 'Answer a few rounds to get an estimate'}</small></div>
 <div class="ladder2">${ORDER.map((c, i) => `<span class="${i <= rI ? 'done' : i === wI ? 'now' : ''}">${c}</span>`).join('')}</div></div>
-${wp ? `<p class="note">Working on <b>${est.working}</b>: ${wp.solid} of ${wp.total} topics solid. A level counts as reached at 70%.</p>` : ''}`;
+${ibox('lvinfo', '<p>A level counts as reached when 70% of its grammar topics are good or mastered. A topic is mastered at 85% right over at least 8 answers, and good at 65%.</p>')}
+${wp ? `<p class="note">Working on <b>${est.working}</b>: ${wp.solid} of ${wp.total} topics solid.</p>` : ''}`;
     const log = LS.get('gr-log', {}); let ans = 0, ok = 0; Object.values(log).forEach(x => { ans += x.a || 0; ok += x.ok || 0; });
     let topN = 0, mastN = 0; GRAM.forEach(L => { const ls = lineState(L); topN += L.topics.length; mastN += ls.mastered; });
     const dueAll = GRAM.concat(PRAC).reduce((a, L) => a + C.dueReviews(L.id).length, 0);
@@ -287,9 +334,9 @@ ${wp ? `<p class="note">Working on <b>${est.working}</b>: ${wp.solid} of ${wp.to
     $('bsync').onclick = async () => { await P.sync(); draw(); };
     $('bdis').onclick = () => { P.disconnect(); $('smsg').textContent = 'This device no longer syncs through GitHub.'; };
   } else $('sstate').textContent = 'this browser is blocking saved data';
-  let deferred = null; const ib = $('install');
-  addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; ib.hidden = false; });
-  ib.addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); try { await deferred.userChoice; } catch (e) {} deferred = null; ib.hidden = true; });
+  let deferred = null; const instB = $('install');
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; instB.hidden = false; });
+  instB.addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); try { await deferred.userChoice; } catch (e) {} deferred = null; instB.hidden = true; });
   try { if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register(H.sw, H.code !== 'ru' ? { scope: '../' } : undefined).catch(() => {})); } catch (e) {}
 
   // ---------- daily reminder (calendar file) and app badge ----------

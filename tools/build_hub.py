@@ -144,7 +144,6 @@ def page(L):
   <div class="syncbar" id="syncbar" hidden></div>
   <div id="hero"></div>
   <div class="sess" id="sess"></div>
-  <section class="mist" id="mist" hidden aria-label="Mistakes to review"></section>
   <div class="goal" id="goal"></div>
   <h3 class="sh" id="sugh">Also suggested</h3>
   <ul class="nxl" id="sugs"></ul>
@@ -152,8 +151,8 @@ def page(L):
 
 <section class="tab" id="t-grammar" aria-label="Grammar" hidden>
   <h2>Grammar</h2>
-  <div class="lvpick"><span>My level</span><div class="seg" id="lvrow" role="group" aria-label="My level"></div></div>
-  <p class="lvnote" id="lvnote"></p>
+  <div class="lvpick"><span class="ihead">My level <button type="button" class="ibtn" data-info="lvnote" aria-controls="lvnote" aria-expanded="false" aria-label="What My level does" title="What My level does">i</button></span><div class="seg" id="lvrow" role="group" aria-label="My level"></div></div>
+  <div class="ibox" id="lvnote" hidden></div>
   <a class="guidecard" href="grammar/"><span class="gi" aria-hidden="true">§</span><span><b>Grammar guide</b><span class="s">Every rule explained, with tables and examples</span></span><span class="go">Open →</span></a>
   <div id="gram"></div>
   <h3 class="sh">Whole sentences and tables</h3>

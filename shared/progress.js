@@ -28,7 +28,11 @@ window.GRSetTheme = function (t) { try { if (t === 'light' || t === 'dark') { lo
 
   Storage.prototype.setItem = function (k, v) {
     rawSet.call(this, k, v);
-    if (this === ls && tracked(k)) { meta[k] = Date.now(); rawSet.call(ls, META, JSON.stringify(meta)); schedule(); }
+    if (this === ls && tracked(k)) {
+      meta[k] = Date.now(); rawSet.call(ls, META, JSON.stringify(meta)); schedule();
+      // a page marking a task done today (…done-mix, …done-cards) finishes it; any other write is activity
+      if (!/-last$/.test(k)) try { dispatchEvent(new Event(/(^|-)done-/.test(k) ? 'gr-task-done' : 'gr-activity')); } catch (e) {}
+    }
   };
   Storage.prototype.removeItem = function (k) {
     rawRemove.call(this, k);
@@ -202,14 +206,19 @@ window.GRSetTheme = function (t) { try { if (t === 'light' || t === 'dark') { lo
 })();
 
 /* Where you left off: the last exercise page you opened, for "Continue" on the home page.
-   Saved as gr-last (Russian), de-last (German) or tr-last (Turkish): { p: folder, h: hash, d: detail, at: time }.
-   Pages can set document.body.dataset.where (e.g. the text you're reading) for a better label. */
+   Saved as gr-last (Russian), de-last (German) or tr-last (Turkish): { p: folder, h: hash, d: detail, at: time, fin }.
+   Pages can set document.body.dataset.where (e.g. the text you're reading) for a better label.
+   fin: the task on this page was finished (it wrote a done- marker) and nothing was answered after that,
+   so the home page has nothing to continue. Starting again (any answer a few seconds later) clears it. */
 (function () {
   try {
     const m = location.pathname.match(/\/((?:de|tr|vi|it)\/)?([a-z-]+)\/(?:index\.html)?$/);
     if (!m || ['de', 'tr', 'vi', 'it', 'fr', 'uk', 'fi', 'grammar-app', 'profile', 'grammar', 'review', 'exam', 'placement'].includes(m[2])) return;
     const key = m[1] ? m[1].slice(0, 2) + '-last' : 'gr-last';
-    const save = () => { try { localStorage.setItem(key, JSON.stringify({ p: m[2], h: location.hash.replace(/^#/, ''), d: (document.body && document.body.dataset.where) || '', at: Date.now() })); } catch (e) {} };
+    let fin = 0;
+    const save = () => { try { localStorage.setItem(key, JSON.stringify({ p: m[2], h: location.hash.replace(/^#/, ''), d: (document.body && document.body.dataset.where) || '', at: Date.now(), fin: fin || undefined })); } catch (e) {} };
+    addEventListener('gr-task-done', () => { fin = Date.now(); save(); });
+    addEventListener('gr-activity', () => { if (fin && Date.now() - fin > 2500) { fin = 0; save(); } });
     addEventListener('DOMContentLoaded', () => setTimeout(save, 300));
     addEventListener('hashchange', () => setTimeout(save, 300));
     addEventListener('pagehide', save);
@@ -239,7 +248,8 @@ window.GRSession = (function () {
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const active = () => { try { return sessionStorage.getItem('gr-session') === '1'; } catch (e) { return false; } };
   const isDone = s => (s.k || []).some(k => lget(k) === today());
-  const here = h => { try { return new URL(h, location.href).pathname === location.pathname; } catch (e) { return false; } };
+  // the daily mix and "Review your mistakes" share a page: tell them apart by #mistakes
+  const here = h => { try { const u = new URL(h, location.href), mk = x => x === '#mistakes'; return u.pathname === location.pathname && mk(u.hash) === mk(location.hash); } catch (e) { return false; } };
   function next() {
     const p = get('gr-session-plan', null); if (!p) return null;
     const i = p.steps.findIndex(s => here(s.h)), order = p.steps.slice(i + 1).concat(p.steps.slice(0, Math.max(0, i)));   // go forward, then wrap round

@@ -83,7 +83,7 @@
 
   window.buildMix = function () {
     window.EXERCISE = {
-      id: PFX + 'mix', multi: true, step1: 'Which rule?', step1Short: 'Rule', scoreLabel: 'Rules right', smartName: MISTAKES ? 'My mistakes from every line' : CHECKUP ? 'Check-up: topics the app knows least about' : LG.mix, lockTopic: MISTAKES || CHECKUP,
+      id: PFX + 'mix', multi: true, step1: 'Which rule?', step1Short: 'Rule', scoreLabel: 'Rules right', smartName: MISTAKES ? 'My mistakes from every line' : CHECKUP ? 'Check-up: topics the app knows least about' : LG.mix, lockTopic: MISTAKES || CHECKUP, doneId: MISTAKES ? PFX + 'mistakes' : CHECKUP ? PFX + 'checkup' : undefined,
       topics, levels: {}, opts, rules, items, label, pick: mixPick,
       after() {
         const n = flashcardsDue(), out = [];

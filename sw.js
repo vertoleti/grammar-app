@@ -1,5 +1,5 @@
 // Offline support for Venn. Bump VERSION whenever files change.
-const VERSION = 'grammar-v65';
+const VERSION = 'grammar-v66';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest',
   'verbs-of-motion/', 'verbs-of-motion/index.html',
