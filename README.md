@@ -210,7 +210,7 @@ Grammar lines (`de/*/data.js`, compact text tables read by `shared/lines.js`):
 | Präpositionen | A2–B2 | accusative, dative and genitive prepositions, two-way prepositions |
 | Adjektivendungen | A2–C1 | weak, mixed and strong endings, after quantifiers, adjectives as nouns |
 | Satzbau & Konnektoren | A2–C1 | where the verb goes after weil, denn, deshalb, obwohl, als, wenn, damit, um … zu |
-| Konjunktiv II & Passiv | B1–C1 | würde, hätte, wäre, könnte; passive tenses, Zustandspassiv, modal passive |
+| Konjunktiv II & Passiv | B1–C1 | würde, hätte, wäre, könnte; still possible or too late (Gegenwart or Vergangenheit, hätte or wäre, mixed times); Oberfeldumstellung (…, dass er hätte kommen können); passive tenses, Zustandspassiv, modal passive |
 | Fortgeschritten | B2–C2 | verbs with prepositions, n-declension, formal prepositions, Konjunktiv I, participle attributes |
 
 Plus Sätze (translate, word order, dictation, find the mistake; German word order must be correct), Tabellen (present, past, articles, adjective endings, pronouns), and Wortschatz (424 cards A1–C2 in `de/vocabulary/decks/de-core.tsv`, same Anki columns). Typing accepts ss for ß and ae, oe, ue for umlauts.

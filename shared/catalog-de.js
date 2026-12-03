@@ -473,9 +473,67 @@ window.CATALOG = [
       "count": 7
      }
     ]
+   },
+   {
+    "k": "k2zeit",
+    "name": "Still possible or too late",
+    "lv": "B1",
+    "count": 21,
+    "subs": [
+     {
+      "k": "now",
+      "name": "Still possible: würde / wäre / hätte",
+      "r": "k2_now k2_real",
+      "count": 7
+     },
+     {
+      "k": "gone",
+      "name": "Too late: hätte / wäre + participle",
+      "r": "k2_gone",
+      "count": 5
+     },
+     {
+      "k": "hw",
+      "name": "hätte or wäre?",
+      "r": "k2_hw",
+      "count": 6
+     },
+     {
+      "k": "mixed",
+      "name": "Past cause, result now",
+      "r": "k2_mixed",
+      "count": 3
+     }
+    ]
+   },
+   {
+    "k": "ofu",
+    "name": "Word order with a double infinitive",
+    "lv": "C1",
+    "count": 18,
+    "subs": [
+     {
+      "k": "k2",
+      "name": "…, dass er hätte kommen können",
+      "r": "ofu_k2",
+      "count": 6
+     },
+     {
+      "k": "perf",
+      "name": "…, weil er hat arbeiten müssen",
+      "r": "ofu_perf ofu_lassen",
+      "count": 5
+     },
+     {
+      "k": "end",
+      "name": "No double infinitive: verb last",
+      "r": "ofu_end ofu_modal",
+      "count": 7
+     }
+    ]
    }
   ],
-  "total": 104,
+  "total": 143,
   "type": "adv"
  },
  {
@@ -959,14 +1017,14 @@ window.CATALOG = [
     "name": "Find the mistake"
    }
   ],
-  "total": 104,
+  "total": 116,
   "unit": "sentences",
   "levels": {
    "A1": 23,
    "A2": 25,
    "B1": 25,
-   "B2": 19,
-   "C1": 12
+   "B2": 23,
+   "C1": 20
   },
   "type": "tests"
  },

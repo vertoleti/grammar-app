@@ -276,6 +276,60 @@ For things that didn't happen: _hätte_ or _wäre_ + Partizip II. Use _wäre_ wi
 
 With a modal verb, use a double infinitive: _Das hättest du nicht sagen sollen_ (you shouldn't have said that). _Ich hätte kommen können_ (I could have come).
 
+## Still possible or too late? {#konj2-time}
+
+@for de-konj:k2zeit
+
+Both forms of the Konjunktiv II are unreal. What separates them is time: can the thing still happen, or is the moment over?
+
+| | Gegenwart (still possible / imagined now) | Vergangenheit (too late) |
+| Form | würde + infinitive, or wäre, hätte, könnte, käme, wüsste | hätte / wäre + Partizip II |
+| Time | now, later | before now |
+| Signals | jetzt, noch, morgen, nächste Woche | gestern, damals, letztes Jahr, schon weg, schade |
+| Example | Wenn ich Zeit hätte, würde ich kommen. | Wenn ich Zeit gehabt hätte, wäre ich gekommen. |
+
+> Das Konzert ist erst morgen – ich würde so gern hingehen! — It's still ahead.
+> Das Konzert war gestern – ich wäre so gern hingegangen! — It's over.
+> Leider bin ich krank, sonst würde ich kommen. / Leider war ich krank, sonst wäre ich gekommen.
+
+!! Never use _würde_ for the past: not *ich würde gekommen*, but _ich wäre gekommen_. (_Würde … gekommen sein_ exists but is rare and stiff.)
+
+**hätte or wäre?** Choose as in the Perfekt. _Wäre_ goes with movement and change of state (gehen, fahren, kommen, ziehen, einschlafen, werden) and with sein, bleiben, passieren. _Hätte_ goes with everything else, including gefallen, helfen and leihen.
+
+**Mixed times.** Each half of the sentence takes its own time. A past cause can have a result now:
+
+> Wenn ich gestern nicht so lange gefeiert hätte, wäre ich jetzt nicht so müde.
+> Wenn ich mehr gespart hätte, könnte ich mir jetzt ein Auto kaufen.
+
+The present Konjunktiv II covers two cases: something that could still happen (_Wenn er morgen käme …_) and something that is simply untrue now (_Wenn ich ein Vogel wäre …_). The past form is always counterfactual, because the past can't change.
+
+## Oberfeldumstellung: …, dass er hätte kommen können {#oberfeld}
+
+@for de-konj:ofu
+
+In a subordinate clause the conjugated verb normally goes last: _…, dass er gekommen wäre_. There is one exception. With a **double infinitive** (Ersatzinfinitiv), the conjugated _hätte_, _hat_ or _hatte_ moves to the **front** of the verb group. The terms come from Gunnar Bech: the Oberfeld is the slot in front of the verb cluster.
+
+| | Main clause | Subordinate clause |
+| participle | Er wäre gekommen. | …, dass er gekommen wäre. |
+| double infinitive | Er hätte kommen können. | …, dass er **hätte** kommen können. |
+| Perfekt, double infinitive | Er hat arbeiten müssen. | …, weil er **hat** arbeiten müssen. |
+| lassen | Sie hat das Rad reparieren lassen. | …, dass sie das Rad **hat** reparieren lassen. |
+
+Not *dass er kommen können hätte*, and not *dass er kommen gekonnt hätte*.
+
+A double infinitive appears when a modal verb (können, müssen, sollen, wollen, dürfen), _lassen_, and often _sehen_, _hören_ or _helfen_, comes with another infinitive in a perfect form. The modal then stays an infinitive instead of becoming _gekonnt, gemusst_.
+
+> Mir ist jetzt klar, dass ich früher hätte losfahren sollen.
+> Wenn ich am Freitag hätte kommen können, hätte ich dir geholfen.
+> Es tut mir leid, dass ich dir nicht habe helfen können.
+
+**No double infinitive, no Umstellung.** The conjugated verb stays last with a participle (_gewusst hätte_), with _würde_ + infinitive (_kommen würde_), and with a modal used on its own (_gewollt hätte, gekonnt hätte_):
+
+> Ich glaube nicht, dass er das gewollt hätte. — wollen alone: participle gewollt.
+> Ich glaube nicht, dass er das so hätte sagen wollen. — wollen + sagen: double infinitive.
+
+!! In speech, people often avoid the indicative version: _weil er arbeiten musste_ rather than _weil er hat arbeiten müssen_. With _hätte_ there is no such way out, so learn _…, dass ich hätte … können_ as a block.
+
 ## als ob, als wenn, als {#als-ob}
 
 "As if" takes Konjunktiv II (Konjunktiv I in formal writing). With plain _als_, the verb comes right after it.

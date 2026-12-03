@@ -62,7 +62,14 @@ S: [
 ['C1','He said he was ill.','Er sagte, er sei krank.','Er hat gesagt, er sei krank.'],
 ['C1','The tasks still to be done are on the desk.','Die noch zu erledigenden Aufgaben liegen auf dem Schreibtisch.'],
 ['C1','It’s worth paying attention to this.','Es lohnt sich, darauf zu achten.'],
-['C1','Prices are rising, whereas wages stay the same.','Die Preise steigen, während die Löhne gleich bleiben.']
+['C1','Prices are rising, whereas wages stay the same.','Die Preise steigen, während die Löhne gleich bleiben.'],
+['B2','If I had time tomorrow, I would come.','Wenn ich morgen Zeit hätte, würde ich kommen.','Wenn ich morgen Zeit hätte, käme ich.','Hätte ich morgen Zeit, würde ich kommen.','Hätte ich morgen Zeit, käme ich.'],
+['B2','If I had had time yesterday, I would have come.','Wenn ich gestern Zeit gehabt hätte, wäre ich gekommen.','Hätte ich gestern Zeit gehabt, wäre ich gekommen.'],
+['C1','If I hadn’t partied so long yesterday, I wouldn’t be so tired now.','Wenn ich gestern nicht so lange gefeiert hätte, wäre ich jetzt nicht so müde.','Hätte ich gestern nicht so lange gefeiert, wäre ich jetzt nicht so müde.'],
+['C1','I know that I should have called earlier.','Ich weiß, dass ich früher hätte anrufen sollen.'],
+['C1','If I had been able to come, I would have helped you.','Wenn ich hätte kommen können, hätte ich dir geholfen.','Hätte ich kommen können, hätte ich dir geholfen.'],
+['C1','I’m sorry that I couldn’t help you.','Es tut mir leid, dass ich dir nicht habe helfen können.','Es tut mir leid, dass ich dir nicht helfen konnte.'],
+['C1','She says that she has had her bike repaired.','Sie sagt, dass sie ihr Fahrrad hat reparieren lassen.','Sie sagt, dass sie ihr Fahrrad habe reparieren lassen.','Sie sagt, sie hat ihr Fahrrad reparieren lassen.','Sie sagt, sie habe ihr Fahrrad reparieren lassen.'],
 ],
 M: [
 ['A1','Ich {wohnt|wohne} in Köln.','Ich takes the ich-form: wohne.'],
@@ -108,6 +115,11 @@ M: [
 ['C1','Gemäß {des Vertrags|dem Vertrag} ist das nicht erlaubt.','Gemäß takes the dative.'],
 ['C1','Ich freue mich schon {über|auf} den Urlaub im Sommer.','Something still to come: sich freuen auf.'],
 ['C1','Laut Bericht {wäre|sei} die Lage stabil.','Reported speech in the news: Konjunktiv I sei.'],
-['C1','Die Kosten, {die|deren} Höhe niemand kannte, waren enorm.','Whose, referring to a plural noun: deren.']
+['C1','Die Kosten, {die|deren} Höhe niemand kannte, waren enorm.','Whose, referring to a plural noun: deren.'],
+['B2','Wenn ich das gestern gewusst hätte, {würde ich kommen|wäre ich gekommen}.','Gestern is over, so it is too late: Konjunktiv II Vergangenheit, wäre + participle.'],
+['B2','Der Zug ist schon weg. Wenn wir früher losgefahren {hätten|wären}, hätten wir ihn erreicht.','Losfahren takes sein: wären losgefahren.'],
+['C1','Ich weiß, dass ich früher {anrufen sollen hätte|hätte anrufen sollen}.','Double infinitive in a subordinate clause: hätte moves to the front (Oberfeldumstellung).'],
+['C1','Es ärgert mich, dass er nicht {kommen gekonnt hat|hat kommen können}.','With another infinitive the modal stays können, and hat moves in front of the double infinitive.'],
+['C1','Ich glaube nicht, dass er das {hätte gewollt|gewollt hätte}.','Wollen has no other infinitive here, so there is no double infinitive: participle gewollt, and hätte goes last.']
 ]
 };
