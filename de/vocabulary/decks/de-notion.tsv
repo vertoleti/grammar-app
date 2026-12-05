@@ -1,0 +1,10 @@
+#separator:tab
+#html:true
+#notetype:Vocab
+#deck:Languages::German
+#guid column:24
+#tags column:25
+#columns:term	language	kind	category	article	gender	forms	grammar	meaning_en	example_target	example_en	common_mistake	register	cefr	frequency	notes	ipa	image	audio	audio_sentence	voice	headword	partner_word	id	tags
+eine unheilvolle Allianz	de	phrase						an ominous alliance / an unholy alliance					B1		English gloss added during migration; not present in Notion. CEFR not supplied; B1 is the app's default study bucket.					de_DE			de-notion-3	de notion imported check
+sperrig	de	word						bulky; unwieldy; difficult to deal with					B1		English gloss added during migration; not present in Notion. CEFR not supplied; B1 is the app's default study bucket.					de_DE			de-notion-2	de notion imported check
+dem Vernehmen nach	de	phrase						reportedly / according to what has been heard					B1		English gloss added during migration; not present in Notion. CEFR not supplied; B1 is the app's default study bucket.					de_DE			de-notion-1	de notion imported check

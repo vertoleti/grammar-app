@@ -265,6 +265,7 @@ ${nxt ? `<a class="hbtn" href="${withS(nxt.href)}">${nDone ? 'Next step' : 'Star
     const dictN = LS.get(H.vp + 'custom', []).length;
     $('words').innerHTML = `<a class="lc" href="${VOC.href}" style="--c:${VOC.c}"><span class="lch"><span class="nd">${VOC.n}</span><span class="lt"><b>Flashcards</b><small>Spaced repetition, like Anki</small></span><span class="chev" aria-hidden="true"></span></span>
 <span class="bar" aria-hidden="true"><i class="mastered" style="flex:${v.learned}"></i><i class="started" style="flex:${Math.max(0, v.started - v.learned)}"></i><i style="flex:${Math.max(1, VOC.total - v.started)}"></i></span><span class="lf">${v.due ? `<b class="due">${v.due} due today</b> · ` : ''}${v.learned} learned · ${v.started} started · ${VOC.total} in the decks</span></a>` +
+      simpleCard((H.code === 'ru' ? '' : '../') + 'en/vocabulary/', '#7b5ea7', 'Aa', 'English vocabulary', 'Imported vocabulary · definitions and spaced repetition', '22 words') +
       simpleCard('dictionary/', '#7b5ea7', 'Aa', 'Dictionary', 'Every word, searchable', `${VOC.total + dictN} words${dictN ? ` · ${dictN} of your own` : ''}`) +
       (CLOZE ? pracCard(CLOZE, `${CLOZE.total} sentences · learning words first`) : '') +
       (GENUS ? pracCard(GENUS, GENUS.practice === 'harmony' ? `${GENUS.total} words · endings by vowel harmony` : `${GENUS.total} nouns · ending rules`) : '');

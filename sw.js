@@ -1,6 +1,7 @@
 // Offline support for Venn. Bump VERSION whenever files change.
-const VERSION = 'grammar-v66';
+const VERSION = 'grammar-v67-notion';
 const SHELL = [
+  'vocabulary/decks/ru-notion.tsv', 'de/vocabulary/decks/de-notion.tsv', 'fr/vocabulary/decks/fr-notion.tsv', 'uk/vocabulary/decks/uk-notion.tsv', 'en/vocabulary/decks/en-notion.tsv', 'en/vocabulary/', 'en/vocabulary/decks/en-forms.json',
   './', 'index.html', 'manifest.webmanifest',
   'verbs-of-motion/', 'verbs-of-motion/index.html',
   'shared/engine.css', 'shared/engine.js', 'shared/progress.js', 'shared/levels.js', 'shared/ui.css', 'shared/ui.js', 'shared/coach.js', 'shared/catalog.js', 'shared/config.js', 'shared/account.js', 'profile/', 'mix/', 'placement/', 'shared/multi.js', 'shared/lookup.js', 'sentences/', 'sentences/data.js', 'sentences/app.js', 'tables/', 'tables/data.js', 'tables/app.js',

@@ -4,14 +4,15 @@
 (function () {
   const ROOT = new URL('../', document.currentScript.src);
   const CFG = {
-    ru: { decks: ['vocabulary/decks/ru-core.tsv', 'vocabulary/decks/ru-levels.tsv'], prefix: 'voc-', word: /[А-Яа-яЁё́-]/, has: /[А-Яа-яЁё]/, level: 'gr-level', vocab: 'Vocabulary' },
-    de: { decks: ['de/vocabulary/decks/de-core.tsv'], prefix: 'de-voc-', word: /[A-Za-zÄÖÜäöüß-]/, has: /[A-Za-zÄÖÜäöüß]/, level: 'de-level', vocab: 'Wortschatz · Vocabulary' },
+    en: { decks: ['en/vocabulary/decks/en-notion.tsv'], prefix: 'en-voc-', word: /[A-Za-z'-]/, has: /[A-Za-z]/, level: 'en-level', vocab: 'English vocabulary' },
+    ru: { decks: ['vocabulary/decks/ru-core.tsv', 'vocabulary/decks/ru-levels.tsv', 'vocabulary/decks/ru-notion.tsv'], prefix: 'voc-', word: /[А-Яа-яЁё́-]/, has: /[А-Яа-яЁё]/, level: 'gr-level', vocab: 'Vocabulary' },
+    de: { decks: ['de/vocabulary/decks/de-core.tsv', 'de/vocabulary/decks/de-notion.tsv'], prefix: 'de-voc-', word: /[A-Za-zÄÖÜäöüß-]/, has: /[A-Za-zÄÖÜäöüß]/, level: 'de-level', vocab: 'Wortschatz · Vocabulary' },
     tr: { decks: ['tr/vocabulary/decks/tr-core.tsv'], prefix: 'tr-voc-', word: /[A-Za-zÇçĞğİıÖöŞşÜüÂâÎîÛû’'-]/, has: /[A-Za-zÇçĞğİıÖöŞşÜüÂâÎîÛû]/, level: 'tr-level', vocab: 'Kelimeler · Vocabulary' },
     vi: { decks: ['vi/vocabulary/decks/vi-core.tsv'], prefix: 'vi-voc-', word: /[\p{L}\p{M}]/u, has: /\p{L}/u, level: 'vi-level', vocab: 'Từ vựng · Vocabulary' },
     it: { decks: ['it/vocabulary/decks/it-core.tsv'], prefix: 'it-voc-', word: /[A-Za-zÀÈÉÌÒÙàèéìíòóùú]/, has: /[A-Za-zàèéìòù]/, level: 'it-level', vocab: 'Vocabolario · Vocabulary' },
     fi: { decks: ['fi/vocabulary/decks/fi-core.tsv'], prefix: 'fi-voc-', word: /[A-Za-zÄÖÅäöåŠšŽž'’-]/, has: /[A-Za-zÄÖÅäöå]/, level: 'fi-level', vocab: 'Sanasto · Vocabulary' },
-    uk: { decks: ['uk/vocabulary/decks/uk-core.tsv'], prefix: 'uk-voc-', word: /[А-ЩЬЮЯҐЄІЇа-щьюяґєії́’'ʼ-]/, has: /[А-ЩЬЮЯҐЄІЇа-щьюяґєії]/, level: 'uk-level', vocab: 'Словник · Vocabulary' },
-    fr: { decks: ['fr/vocabulary/decks/fr-core.tsv'], prefix: 'fr-voc-', word: /[A-Za-zÀÂÆÇÉÈÊËÎÏÔŒÙÛÜŸàâæçéèêëîïôœùûüÿ-]/, has: /[A-Za-zàâçéèêëîïôœùûü]/, level: 'fr-level', vocab: 'Vocabulaire · Vocabulary' }
+    uk: { decks: ['uk/vocabulary/decks/uk-core.tsv', 'uk/vocabulary/decks/uk-notion.tsv'], prefix: 'uk-voc-', word: /[А-ЩЬЮЯҐЄІЇа-щьюяґєії́’'ʼ-]/, has: /[А-ЩЬЮЯҐЄІЇа-щьюяґєії]/, level: 'uk-level', vocab: 'Словник · Vocabulary' },
+    fr: { decks: ['fr/vocabulary/decks/fr-core.tsv', 'fr/vocabulary/decks/fr-notion.tsv'], prefix: 'fr-voc-', word: /[A-Za-zÀÂÆÇÉÈÊËÎÏÔŒÙÛÜŸàâæçéèêëîïôœùûüÿ-]/, has: /[A-Za-zàâçéèêëîïôœùûü]/, level: 'fr-level', vocab: 'Vocabulaire · Vocabulary' }
   };
   const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
