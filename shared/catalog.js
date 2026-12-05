@@ -744,13 +744,13 @@ window.CATALOG = [
   "vocab": true,
   "levels": {
    "A2": 181,
-   "B1": 83,
+   "B1": 689,
    "B2": 58,
    "A1": 88,
    "C1": 48,
    "C2": 28
   },
-  "total": 486,
+  "total": 1092,
   "type": "words"
  }
 ];

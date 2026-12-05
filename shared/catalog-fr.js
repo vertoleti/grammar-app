@@ -1355,11 +1355,11 @@ window.CATALOG = [
   "levels": {
    "A1": 249,
    "A2": 98,
-   "B1": 51,
+   "B1": 63,
    "B2": 20,
    "C1": 5
   },
-  "total": 423,
+  "total": 435,
   "type": "words"
  }
 ];
