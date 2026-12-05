@@ -25,3 +25,6 @@ window.CEFR.forEach((l, i) => { l.uk = ['Початковий', 'Елемент�
 window.CEFR.forEach((l, i) => { l.fi = ['Alkeistaso', 'Perustaso', 'Keskitaso', 'Ylempi keskitaso', 'Edistynyt', 'Taitava'][i]; l.testFi = 'Taso ' + l.code; });
 if (window.GR_LANG === 'fi') window.CEFR.forEach(l => { l.ru = l.fi; l.test = l.testFi; });
 if (window.GR_LANG === 'uk') window.CEFR.forEach(l => { l.ru = l.uk; l.test = l.testUk; });
+// Spanish: the Instituto Cervantes level names; the DELE diplomas line up with A1–C2.
+window.CEFR.forEach((l, i) => { l.es = ['Acceso', 'Plataforma', 'Umbral', 'Avanzado', 'Dominio operativo eficaz', 'Maestría'][i]; l.testEs = 'DELE ' + l.code; });
+if (window.GR_LANG === 'es') window.CEFR.forEach(l => { l.ru = l.es; l.test = l.testEs; });

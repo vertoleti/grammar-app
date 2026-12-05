@@ -26,6 +26,8 @@ VI_THEMES = {'people': 'People', 'family': 'Family', 'home': 'Home', 'food': 'Fo
 IT_THEMES = dict(VI_THEMES)
 FR_THEMES = {'basic': 'Everyday words', 'people': 'People', 'family': 'Family', 'home': 'Home', 'food': 'Food and drink', 'town': 'In town', 'travel': 'Travel', 'work': 'Work', 'school': 'Studying', 'time': 'Time', 'nature': 'Nature', 'describe': 'Describing things', 'colour': 'Colours', 'feelings': 'Feelings', 'body': 'Body and health', 'clothes': 'Clothes', 'money': 'Money', 'culture': 'Culture and free time', 'ideas': 'Ideas and opinions', 'society': 'Society'}
 
+ES_THEMES = dict(FR_THEMES, body='Body', health='Health')
+
 PAGES = [
   dict(path='vocabulary/index.html', R='../', head='', title='Flashcards', cfg=dict(decks=['decks/ru-core.tsv', 'decks/ru-levels.tsv', 'decks/ru-notion.tsv'], forms='decks/ru-forms.json', prefix='voc-', lang='ru', tts='ru-RU', name='Flashcards', home='../', themes=RU_THEMES)),
   dict(path='de/vocabulary/index.html', R='../../', head="<script>window.GR_LANG='de'</script>\n", title='Flashcards', cfg=dict(decks=['decks/de-core.tsv', 'decks/de-notion.tsv'], forms='decks/de-forms.json', prefix='de-voc-', lang='de', tts='de-DE', name='Flashcards', home='../', themes=DE_THEMES)),
@@ -34,6 +36,7 @@ PAGES = [
   dict(path='fi/vocabulary/index.html', R='../../', head="<script>window.GR_LANG='fi'</script>\n", title='Flashcards', cfg=dict(decks=['decks/fi-core.tsv'], forms='decks/fi-forms.json', prefix='fi-voc-', lang='fi', tts='fi-FI', name='Flashcards', home='../', themes=FR_THEMES)),
   dict(path='uk/vocabulary/index.html', R='../../', head="<script>window.GR_LANG='uk'</script>\n", title='Flashcards', cfg=dict(decks=['decks/uk-core.tsv', 'decks/uk-notion.tsv'], forms='decks/uk-forms.json', prefix='uk-voc-', lang='uk', tts='uk-UA', name='Flashcards', home='../', themes=FR_THEMES)),
   dict(path='fr/vocabulary/index.html', R='../../', head="<script>window.GR_LANG='fr'</script>\n", title='Flashcards', cfg=dict(decks=['decks/fr-core.tsv', 'decks/fr-notion.tsv'], forms='decks/fr-forms.json', prefix='fr-voc-', lang='fr', tts='fr-FR', name='Flashcards', home='../', themes=FR_THEMES)),
+  dict(path='es/vocabulary/index.html', R='../../', head="<script>window.GR_LANG='es'</script>\n", title='Flashcards', cfg=dict(decks=['decks/es-core.tsv'], forms='decks/es-forms.json', prefix='es-voc-', lang='es', tts='es-ES', name='Flashcards', home='../', themes=ES_THEMES)),
   dict(path='it/vocabulary/index.html', R='../../', head="<script>window.GR_LANG='it'</script>\n", title='Flashcards', cfg=dict(decks=['decks/it-core.tsv'], forms='decks/it-forms.json', prefix='it-voc-', lang='it', tts='it-IT', name='Flashcards', home='../', themes=IT_THEMES)),
 ]
 

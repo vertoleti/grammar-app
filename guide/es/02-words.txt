@@ -1,0 +1,266 @@
+# Nouns, articles and adjectives {#words}
+
+## Gender {#gender}
+
+@for es-art:gen
+
+Every noun is masculine or feminine. Most nouns in -o are masculine, most in -a feminine, but learn every noun with its article.
+
+| Usually masculine | Usually feminine |
+| -o: _el libro, el vaso_ | -a: _la casa, la mesa_ |
+| -or, -aje, -án, -ambre: _el color, el viaje, el pan, el hambre (but f)_ | -ción, -sión: _la canción, la televisión_ |
+| -ma from Greek: _el problema, el tema, el idioma, el sistema_ | -dad, -tad, -tud: _la ciudad, la libertad, la juventud_ |
+| days, months, rivers, seas, colours: _el lunes, el Ebro, el rojo_ | -umbre, -ie, -sis: _la costumbre, la serie, la crisis_ |
+
+!! Common exceptions: _el día, el mapa, el sofá, el planeta_ (masculine in -a); _la mano, la foto, la moto, la radio_ (feminine in -o).
+
+## el agua, el aula {#el-agua}
+
+@for es-art:gen
+
+Feminine nouns that begin with a stressed _a-_ or _ha-_ take _el_ and _un_ in the singular, to avoid two a sounds running together: _el agua, el aula, el águila, el hambre, un hacha_. They are still feminine: the adjective is feminine and the plural takes _las_.
+
+> El agua está muy fría. — The water is very cold.
+> Tengo mucha hambre. — I’m very hungry.
+> Las aulas son grandes. — The classrooms are big.
+
+## Plural of nouns {#plural}
+
+@for es-art:plural
+
+| Ending | Plural | Example |
+| vowel (and -á, -é, -ó) | + s | _casa → casas, café → cafés_ |
+| consonant, -í, -ú | + es | _ciudad → ciudades, árbol → árboles, rey → reyes_ |
+| -z | -ces | _lápiz → lápices, vez → veces, luz → luces_ |
+| -s, -x without final stress | no change | _el lunes → los lunes, la crisis → las crisis_ |
+
+The stress stays on the same syllable, so the written accent may come or go: _canción → canciones, inglés → ingleses, joven → jóvenes, examen → exámenes_.
+
+## Articles: el, un or nothing {#articles}
+
+@for es-art:def
+
+| | Masculine | Feminine | m plural | f plural |
+| definite (the) | el | la | los | las |
+| indefinite (a, some) | un | una | unos | unas |
+
+**el, la**: a thing both speakers know, a unique thing, and things in general, also after _gustar, encantar, preferir, odiar_. **un, una**: one of many, new in the conversation, and after _hay_. Spanish uses **no article** for a job or nationality after ser (_es médica_), for an unspecified amount (_bebo agua_), and for things people normally have one of (_no tengo coche_). Days take the article: _el lunes_ (on Monday), _los lunes_ (on Mondays).
+
+> Me encanta el chocolate. — I love chocolate.
+> Hay un bar en la esquina. — There’s a bar on the corner.
+> Mi madre es abogada. — My mother is a lawyer.
+
+!! _otro_ never takes _un_: _otro café, otra vez_. With an adjective, a job takes the article again: _es un médico excelente_.
+
+## al and del {#contractions}
+
+@for es-art:contr
+
+_a + el = al_ and _de + el = del_. Nothing else contracts: _a la, a los, de la, de los_.
+
+> Vamos al cine. — We’re going to the cinema.
+> Es el coche del vecino. — It’s the neighbour’s car.
+
+!! When El is part of a name, it isn’t contracted in writing: _viajo a El Salvador, un cuadro de El Greco_.
+
+## Demonstratives {#demonstratives}
+
+@for es-art:dem
+
+| | m | f | m pl | f pl | neuter |
+| this (near me) | este | esta | estos | estas | esto |
+| that (near you) | ese | esa | esos | esas | eso |
+| that (over there) | aquel | aquella | aquellos | aquellas | aquello |
+
+_este_ is also for the present (_esta semana_), _aquel_ for the distant past (_en aquella época_). The neuter forms point to something not yet named or to an idea: _¿qué es esto?, eso es verdad_.
+
+## lo bueno, lo que {#lo}
+
+@for es-art:lo
+
+_lo_ + masculine adjective makes an abstract idea: _lo bueno_ (the good thing), _lo importante_ (what matters), _lo mejor_. _lo que_ means “what” or “the thing that” when it stands for an idea: _no entiendo lo que dices_. With a noun that has a gender, use _el que, la que_: _¿qué camisa? — la que llevas_.
+
+> Lo importante es participar. — Taking part is what matters.
+
+## Adjective agreement {#agreement}
+
+@for es-adj:acc
+
+Adjectives agree with their noun in gender and number, and usually come after it: _un coche rojo, una casa blanca_.
+
+| Type | m | f | m pl | f pl |
+| -o | rojo | roja | rojos | rojas |
+| -e | grande | grande | grandes | grandes |
+| consonant | azul | azul | azules | azules |
+| -z | feliz | feliz | felices | felices |
+| nationality, -dor | español, trabajador | española, trabajadora | españoles, trabajadores | españolas, trabajadoras |
+
+A mixed group takes the masculine plural: _mi hermano y mi hermana son altos_.
+
+## Short forms: buen, gran, primer {#apocope}
+
+@for es-adj:apoc
+
+Before a masculine singular noun, _bueno, malo, primero, tercero, alguno, ninguno, uno_ lose their -o: _un buen libro, el primer día, algún problema, ningún amigo_. _grande_ becomes _gran_ before any singular noun and then means great: _un gran escritor, una gran idea_. After the noun or before a feminine noun, the full form stays: _la primera vez, una casa grande_.
+
+## Comparison {#comparison}
+
+@for es-adj:comp
+
+| Meaning | Form | Example |
+| more … than | más … que | _Es más alto que yo._ |
+| less … than | menos … que | _Es menos caro que el otro._ |
+| as … as | tan … como | _Es tan alta como su madre._ |
+| as much / many … as | tanto, tanta, tantos, tantas … como | _No tengo tanto tiempo como tú._ |
+
+Irregular: _bueno → mejor, malo → peor_, and for age _mayor_ (older), _menor_ (younger). Before a number, more than is _más de_: _más de cien personas_.
+
+## Superlatives and -ísimo {#superlative}
+
+@for es-adj:sup
+
+_el, la, los, las_ + (noun) + _más / menos_ + adjective + **de**: _el edificio más alto de la ciudad, la mejor película del año_. For “very, extremely”, add _-ísimo_: _caro → carísimo, fácil → facilísimo, rico → riquísimo, largo → larguísimo_. It agrees: _guapísima, carísimos_.
+
+## Possessives {#possessives}
+
+@for es-adj:poss
+
+| | before the noun | after the noun, after ser, el … |
+| my, mine | mi, mis | mío, mía, míos, mías |
+| your, yours (tú) | tu, tus | tuyo, tuya, tuyos, tuyas |
+| his, her, your (usted), their | su, sus | suyo, suya, suyos, suyas |
+| our, ours | nuestro, nuestra, nuestros, nuestras | the same |
+| your, yours (vosotros) | vuestro, vuestra, vuestros, vuestras | the same |
+
+> Tu móvil es más nuevo que el mío. — Your phone is newer than mine.
+> Un amigo mío vive en Lima. — A friend of mine lives in Lima.
+
+# Pronouns {#pronouns}
+
+## Direct and indirect object pronouns {#object-pronouns}
+
+@for es-pron:od
+
+| | direct (him, it …) | indirect (to him …) |
+| yo | me | me |
+| tú | te | te |
+| él, usted (m) | lo | le |
+| ella, usted (f) | la | le |
+| nosotros | nos | nos |
+| vosotros | os | os |
+| ellos, ustedes | los, las | les |
+
+The direct object receives the action (_lo veo, la compro_). The indirect object is to or for someone (_le doy un regalo_). Spanish usually repeats the indirect object with a pronoun, even when the person is named: _le he escrito a mi jefe_.
+
+!! In much of Spain, _le_ is also used for a man as a direct object (_le veo_). _lo veo_ is correct everywhere.
+
+## gustar and verbs like it {#gustar}
+
+@for es-pron:gustar
+
+With _gustar_, the thing liked is the subject and the person who likes is an indirect object: _me gusta el café_ (coffee pleases me). One thing or a verb: _gusta_; several things: _gustan_. To name or stress the person, add _a_: _a Ana le gusta, a mí me encanta_. The same pattern: _encantar, interesar, doler, molestar, faltar, quedar, apetecer, importar_.
+
+> Me gustan los perros. — I like dogs.
+> A mis padres les encanta viajar. — My parents love travelling.
+> Me duelen los pies. — My feet hurt.
+
+## Two pronouns: se lo {#se-lo}
+
+@for es-pron:dos
+
+With two pronouns, the indirect one comes first: _me lo, te la, nos los_. _le_ and _les_ become _se_ before _lo, la, los, las_: never _le lo_.
+
+> ¿Me das la sal? — Sí, te la doy. — Will you pass the salt? — Yes, I’ll pass it to you.
+> ¿Le has dado el libro a Ana? — Sí, se lo he dado. — Have you given Ana the book? — Yes, I’ve given it to her.
+
+## Where pronouns go {#pronoun-position}
+
+@for es-pron:pos
+
+Before a conjugated verb: _lo veo, no lo sé_. Attached to an infinitive, a gerund or a positive imperative: _quiero verlo, estoy haciéndolo, dímelo, siéntate_. With verb + infinitive or estar + gerund you can choose: _lo quiero ver = quiero verlo_. A negative imperative takes them before: _no me lo digas_. Attaching pronouns often needs an accent to keep the stress: _compra → cómpralo, dando → dándoselo_.
+
+## Pronouns after prepositions {#prep-pronouns}
+
+@for es-prep:pron
+
+After a preposition, _yo → mí_ and _tú → ti_: _para mí, sin ti, a mí me gusta_. The other persons don’t change: _para él, con nosotros_. With _con_: _conmigo, contigo_. After _entre, según, excepto, menos, incluso_: _yo, tú_ (_entre tú y yo_).
+
+## Relative pronouns {#relatives}
+
+@for es-pron:rel
+
+| Pronoun | Use | Example |
+| que | people and things; the most common | _el chico que vive aquí_ |
+| quien, quienes | people, after a preposition or between commas | _la amiga con quien viajo_ |
+| el que, la que … | after a preposition | _la empresa para la que trabajo_ |
+| donde | places | _el pueblo donde nací_ |
+| lo que | an idea, not a noun | _no sé lo que quieres_ |
+| cuyo, cuya … | whose; agrees with the thing owned | _el autor cuya novela leí_ |
+
+Spanish never leaves out _que_: _el libro que me regalaste_ (the book you gave me).
+
+# Prepositions and time {#prepositions}
+
+## en, a, de: places and transport {#places}
+
+@for es-prep:lugar
+
+_en_ = where something is (_en casa, en Madrid, en la mesa_). _a_ = where to, with verbs of movement (_voy a Madrid, llego a casa_). _de_ = where from (_soy de Lima, salgo de casa_). Transport: _en tren, en coche, en avión, en bici_, but _a pie_ and _a caballo_.
+
+> Vivo en Valencia, pero mañana voy a Sevilla en tren. — I live in Valencia, but tomorrow I’m going to Seville by train.
+
+## The personal a {#personal-a}
+
+@for es-prep:apers
+
+When the direct object is a particular person (or a pet), put _a_ before it: _veo a Pedro, llamo a mi madre, busco a mi perro, no conozco a nadie_. No _a_ before things (_veo la tele_), before people who aren’t particular (_busco un fontanero_), or after _tener_ and _hay_ (_tengo dos hermanos_).
+
+## por or para {#por-para}
+
+@for es-prep:porpara
+
+| para | por |
+| purpose: _estudio para aprender_ | cause: _gracias por todo, cerrado por obras_ |
+| recipient: _un regalo para ti_ | through, around: _paseo por el parque_ |
+| destination: _salgo para Roma_ | exchange, price: _lo compré por diez euros_ |
+| deadline: _para el lunes_ | means: _por teléfono, por correo_ |
+| opinion: _para mí, es caro_ | part of the day: _por la mañana_ |
+| comparison: _alto para su edad_ | the agent of a passive: _escrito por Cervantes_ |
+
+> Lo hago por ti. — I’m doing it for your sake.
+> Este regalo es para ti. — This present is for you.
+
+## Verbs with a fixed preposition {#verb-prep}
+
+@for es-prep:verbs
+
+| en | de | con | a |
+| pensar en | acordarse de | soñar con | empezar a |
+| confiar en | depender de | casarse con | aprender a |
+| consistir en | enamorarse de | contar con | ayudar a |
+| tardar en | dejar de, tratar de | quedar con | volver a |
+
+> Siempre pienso en ti. — I always think about you.
+> Anoche soñé contigo. — Last night I dreamt about you.
+
+## Time expressions {#time}
+
+@for es-time:dur, es-time:llevar
+
+| Meaning | Spanish | Example |
+| ago | hace + time (past tense) | _Llegué hace tres años._ |
+| since (a point) | desde | _Vivo aquí desde 2019._ |
+| for (still going) | desde hace, hace … que, llevar + gerund | _Estudio español desde hace dos años. Llevo dos años estudiando español._ |
+| for (finished) | durante, or nothing | _Viví en Roma (durante) cinco años._ |
+
+## When: days, months and the clock {#when}
+
+@for es-time:when
+
+Days take the article and no preposition: _el lunes, los lunes, el fin de semana_. Months, seasons and years take _en_: _en mayo, en verano, en 2010_. Dates: _el 5 de mayo_. The clock: _a las tres, a la una y media_; without a time, _por la mañana, por la tarde, por la noche_; after a time, _a las ocho de la mañana_.
+
+## dentro de, en, hasta, a partir de {#future-time}
+
+@for es-time:fut
+
+_dentro de_ = in (from now): _vuelvo dentro de diez minutos_. _en_ = how long something takes: _lo hice en una hora_. _hasta_ = until: _hasta las nueve, hasta mañana_. _a partir de_ = from … on: _a partir del lunes_.

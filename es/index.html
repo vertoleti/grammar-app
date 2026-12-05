@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Venn · Spanish</title>
+<meta name="description" content="Spanish grammar, vocabulary and reading practice with a coach that tracks your level.">
+<meta name="theme-color" content="#f6f6f4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Venn">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<script src="../shared/progress.js"></script>
+<script src="../shared/voice.js"></script>
+<script>window.GR_LANG='es'</script>
+<script src="../shared/lang.js"></script>
+<script src="../shared/config.js"></script>
+<script src="../shared/account.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--red:#c60b1e}</style>
+<link rel="stylesheet" href="../shared/theme.css">
+<link rel="stylesheet" href="../shared/hub.css">
+</head>
+<body>
+<header class="hh"><div class="hw">
+  <a class="brand" href="./" aria-label="Venn: Spanish home"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="vclip"><circle cx="15" cy="20" r="11"/></clipPath></defs><circle cx="15" cy="20" r="11" fill="#d4202c"/><circle cx="25" cy="20" r="11" fill="#2f6fd6"/><circle cx="25" cy="20" r="11" fill="#270e25" clip-path="url(#vclip)"/></svg><span>Venn</span></a>
+  <h1 class="vh">Spanish practice</h1>
+  <label class="langsel" title="Language: Spanish"><span class="flag" aria-hidden="true"><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg></span><span class="lcode" aria-hidden="true">ES</span><select id="langsel" aria-label="Language" data-ru="../?ru" data-de="../de/" data-tr="../tr/" data-vi="../vi/" data-it="../it/" data-fr="../fr/" data-uk="../uk/" data-fi="../fi/" data-es="./"><option value="fi">Finnish</option><option value="fr">French</option><option value="de">German</option><option value="it">Italian</option><option value="ru">Russian</option><option value="es" selected>Spanish</option><option value="tr">Turkish</option><option value="uk">Ukrainian</option><option value="vi">Vietnamese</option></select></label>
+  <button id="sbtn" class="iconbtn" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+  <a id="me" href="#progress" aria-label="Progress and daily goal"></a>
+</div></header>
+<nav class="tabs" aria-label="Sections"><a href="#today" data-tab="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Today</a><a href="#grammar" data-tab="grammar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7h6M9 10.5h4"/></svg>Grammar</a><a href="#words" data-tab="words"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="13" height="15" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/><path d="M11 12.5l2.2-6 2.3 6M11.8 10.7h2.9"/></svg>Words</a><a href="#reading" data-tab="reading"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 5.5C6 4.5 9 5 12 7c3-2 6-2.5 9.5-1.5v13c-3.5-1-6.5-.5-9.5 1.5-3-2-6-2.5-9.5-1.5z"/><path d="M12 7v13"/></svg>Reading</a><a href="#progress" data-tab="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-6M12 20V9M19 20V4"/></svg>Progress</a></nav>
+<div id="srch" class="srch" hidden role="dialog" aria-label="Search"><div class="hw"><div class="sbar"><input id="sq" type="search" placeholder="Search words, rules, texts…" autocomplete="off" aria-label="Search"><button id="sclose" class="btnplain">Close</button></div><div id="sres"></div></div></div>
+
+<main class="hw">
+<section class="tab" id="t-today" aria-label="Today">
+  <div class="syncbar" id="syncbar" hidden></div>
+  <div id="hero"></div>
+  <div class="sess" id="sess"></div>
+  <div class="goal" id="goal"></div>
+  <h3 class="sh" id="sugh">Also suggested</h3>
+  <ul class="nxl" id="sugs"></ul>
+</section>
+
+<section class="tab" id="t-grammar" aria-label="Grammar" hidden>
+  <h2>Grammar</h2>
+  <div class="lvpick"><span class="ihead">My level <button type="button" class="ibtn" data-info="lvnote" aria-controls="lvnote" aria-expanded="false" aria-label="What My level does" title="What My level does">i</button></span><div class="seg" id="lvrow" role="group" aria-label="My level"></div></div>
+  <div class="ibox" id="lvnote" hidden></div>
+  <a class="guidecard" href="grammar/"><span class="gi" aria-hidden="true">§</span><span><b>Grammar guide</b><span class="s">Every rule explained, with tables and examples</span></span><span class="go">Open →</span></a>
+  <div id="gram"></div>
+  <h3 class="sh">Whole sentences and tables</h3>
+  <div class="cards" id="skills"></div>
+</section>
+
+<section class="tab" id="t-words" aria-label="Words" hidden>
+  <h2>Words</h2>
+  <section class="wstats" id="wstats" aria-label="Your words"></section>
+  <div class="cards" id="words"></div>
+</section>
+
+<section class="tab" id="t-reading" aria-label="Reading" hidden>
+  <h2>Reading, writing, speaking</h2>
+  <div id="rnext"></div>
+  <h3 class="sh">Read, write, speak</h3>
+  <div class="cards" id="reading"></div>
+</section>
+
+<section class="tab" id="t-progress" aria-label="Progress" hidden>
+  <h2>Progress</h2>
+  <div class="panel metoday" id="me-today"></div>
+  <div class="panel treep" id="tree"></div>
+  <div class="panel" id="lvl"></div>
+  <div class="nums" id="nums"></div>
+  <h3 class="sh">Practice calendar</h3>
+  <div class="panel"><div class="mecal" id="me-cal"></div><p class="legend"><span><i style="background:var(--line)"></i>no practice</span><span><i style="background:color-mix(in srgb,var(--red) 40%,var(--bg))"></i>some</span><span><i style="background:var(--red)"></i>goal met</span></p></div>
+  <div class="mefigs">
+    <div class="panel"><h4>Last 30 days <small>answers and accuracy</small></h4><div class="mefig" id="me-act"></div></div>
+    <div class="panel"><h4>Level over time</h4><div class="mefig" id="me-lvl"></div></div>
+  </div>
+  <h3 class="sh">Check and test yourself</h3>
+  <ul class="nxl" id="plinks"></ul>
+  <details class="fold mapfold"><summary>Skill map <small>every grammar topic by level</small></summary><div class="foldin">
+    <p class="legend"><span>grey: started</span><span>orange: needs work</span><span>yellow: good</span><span>green: mastered</span></p><div class="map" id="map"></div></div></details>
+  <h3 class="sh">Settings</h3>
+  <details class="fold" id="fold-goal"><summary>Daily goal and target <small id="goalst"></small></summary><div class="foldin" id="me-form"></div></details>
+  <details class="fold" id="fold-acct"><summary>Account <small id="acst">sign in, sync</small></summary><div class="foldin" id="acct"></div></details>
+  <details class="fold" id="fold-rem"><summary>Daily reminder <small id="remst">not set</small></summary><div class="foldin">
+    <p>Add a short daily study slot to your phone’s calendar. The calendar reminds you, even when the app is closed, and the event links straight to today’s session.</p>
+    <div class="remrow"><label for="remt">Time</label><input type="time" id="remt" value="19:00"><label for="remd">Length</label><select id="remd"><option value="10">10 min</option><option value="15" selected>15 min</option><option value="20">20 min</option><option value="30">30 min</option></select></div>
+    <div class="btns"><button class="btn fill" id="remadd">Add to my calendar</button></div>
+    <p class="msg" id="remmsg"></p>
+    <div id="badgebox" hidden><h4>Badge on the app icon</h4><p>Show how many session steps are left on the home-screen icon (iPhone: the app must be on the Home Screen).</p><div class="btns"><button class="btn" id="badgeon">Turn on the badge</button></div></div>
+  </div></details>
+  <details class="fold"><summary>Appearance <small>light or dark</small></summary><div class="foldin"><div class="themepick" role="group" aria-label="Appearance"><button data-th="auto">Like my phone</button><button data-th="light">Light</button><button data-th="dark">Dark</button></div></div></details>
+  <details class="fold"><summary>Voice <small>sentences read aloud</small></summary><div class="foldin"><p>Exercises read each sentence aloud once you have answered, and every sentence has a speaker button: tap it to hear it, tap again to hear it slowly. Choose the voice, the accent and the speed here, or with the speaker button at the top of any exercise.</p><div class="btns"><button class="btn fill" type="button" data-voice-open>Voice, accent and speed</button></div></div></details>
+  <details class="fold" id="fold-data"><summary>Backup <small id="sstate">checking…</small></summary><div class="foldin">
+    <p>Download everything the app remembers as one file, and restore it on any device. Newer progress always wins.</p>
+    <div class="btns"><button class="btn fill" id="bexp">Download backup</button><label class="btn" for="bimp" tabindex="0">Restore from file</label><input type="file" id="bimp" accept="application/json,.json" hidden></div><p class="msg" id="bmsg"></p>
+    <h4>Older option: sync through a GitHub Gist</h4>
+    <div id="sync-off"><p>Signing in under Account above is simpler. If you prefer GitHub, paste a token with Gist read and write access.</p><input type="password" id="tok" placeholder="github_pat_…" autocomplete="off" aria-label="GitHub token"><div class="btns"><button class="btn" id="bcon">Connect</button></div></div>
+    <div id="sync-on" hidden><div class="btns"><button class="btn" id="bsync">Sync now</button><button class="btn" id="bdis">Disconnect</button></div></div><p class="msg" id="smsg"></p>
+  </div></details>
+  <details class="fold"><summary>Install on your phone</summary><div class="foldin"><p><b>iPhone:</b> open in Safari, tap Share, then “Add to Home Screen”. <b>Android:</b> Chrome menu → “Install app”.</p><button class="btn" id="install" hidden>Install</button></div></details>
+</section>
+</main>
+
+<script>window.HUB={"code": "es", "levelKey": "es-level", "placedKey": "es-placed", "vp": "es-voc-", "read": "es-", "last": "es-last", "exams": "es-exams", "me": "I", "mix": "Cada día", "dict": "Diccionario", "profile": "#progress", "sw": "../sw.js", "examName": "DELE", "groups": [["mixed", "Harder: mixed tasks"], ["verbs", "Verbs and tenses"], ["nouns", "Articles, nouns and prepositions"], ["adj", "Adjectives"], ["syntax", "Pronouns, sentences and connectors"], ["adv", "Subjunctive and advanced"]]}</script>
+<script src="../shared/levels.js"></script>
+<script src="../shared/catalog-es.js"></script>
+<script src="../shared/coach.js"></script>
+<script src="reading/texts.js"></script>
+<script src="reading/series.js"></script>
+<script src="../shared/me.js"></script>
+<script src="../shared/tree.js"></script>
+<script src="../shared/hub.js"></script>
+<script src="../shared/search.js"></script>
+</body>
+</html>

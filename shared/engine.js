@@ -41,6 +41,7 @@ const ONE = () => { const q = cur(); return !EX.twoStepOnly && !(q && q.two) && 
 const GP = q => q.gp !== undefined ? q.gp : !!EX.gapPrefix;
 const TTS = 'speechSynthesis' in window;
 function say(text, slow) {
+  if (window.GRVoice) { GRVoice.say(text, LG.code, { slow }); return; }   // the chosen voice, speed and accent (shared/voice.js)
   if (!TTS) return;
   const u = new SpeechSynthesisUtterance(text.replace(/\u0301/g, ''));
   u.lang = LG.tts; u.rate = slow ? 0.7 : 0.95;
@@ -247,7 +248,7 @@ ${srsLine()}<p class="links"><button id="more" type="button" data-act="more" ari
     (first && st.reviewN ? `<p class="coachline rep">↻ ${st.reviewN} of these ${st.round.length} are sentences you got wrong before. Mistakes keep coming back in your grammar reviews until you get them right.</p>` : '');
   const enLine = st.step === 3 || st.en === 'always' || st.showEn ? `<p class="en">${q.en}</p>` : `<button class="entog" type="button" data-act="en">Show translation</button>`;
   return `${up}<div class="meta"><span>${st.wasMiss ? '<b class="repbadge">↻ Missed before</b> ' : ''}${st.step === 3 ? (EX.label ? EX.label(q) : (NAMES[q.t] || TOP[q.t])) + ' · ' + q.lv : ''}</span><span>${st.i + 1} / ${st.round.length}</span></div>
-${st.mode === 'listen' && st.step < 3 && TTS ? `<div class="listen"><button class="btn go" data-act="say">${LG.listen}</button><button class="btn" data-act="slow">Slower</button><span class="note">Pick the form you hear. The sentence appears after you answer.</span></div>` : `<p class="ru" lang="${LG.code}">${mark(a)}<span class="gap ${gc}">${gap}</span>${mark(b)}</p>${enLine}${st.mode === 'listen' && TTS ? `<p><button class="btn" data-act="say">Listen again</button></p>` : ''}`}
+${st.mode === 'listen' && st.step < 3 && TTS ? `<div class="listen"><button class="btn go" data-act="say">${LG.listen}</button><button class="btn" data-act="slow">Slower</button><span class="note">Pick the form you hear. The sentence appears after you answer.</span></div>` : `<p class="ru" lang="${LG.code}">${mark(a)}<span class="gap ${gc}">${gap}</span>${mark(b)}${st.step === 3 && window.GRVoice ? GRVoice.btn(spoken(q), LG.code) : ''}</p>${enLine}${st.mode === 'listen' && TTS ? `<p><button class="btn" data-act="say">Listen again</button></p>` : ''}`}
 ${one ? '' : `<div class="step"><h2><b>1</b> ${q.s1 || EX.step1}</h2><div class="opts">${b1}</div>${quick}</div>`}${s2}${exp}`;
 }
 
@@ -330,6 +331,7 @@ function pickF(f) {
   st.pickF = f; st.step = 3; st.fx = 'f'; st.doneAt = Date.now(); try { localStorage.setItem('gr-taphint', (+localStorage.getItem('gr-taphint') || 0) + 1); } catch (e) {}
   track(q, st.res[st.i].a && st.res[st.i].f);
   render();
+  if (window.GRVoice && st.mode !== 'listen') GRVoice.auto(spoken(q), LG.code);   // hear the whole sentence once it is answered
   const nx = $('next'); if (nx) nx.focus({ preventScroll: true });
   reveal($('exp'));
 }

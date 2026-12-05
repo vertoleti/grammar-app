@@ -1399,15 +1399,15 @@ window.CATALOG = [
     "name": "Words in context"
    }
   ],
-  "total": 628,
+  "total": 656,
   "unit": "sentences",
   "levels": {
    "A1": 246,
-   "A2": 133,
-   "B1": 106,
-   "B2": 77,
-   "C1": 46,
-   "C2": 20
+   "A2": 137,
+   "B1": 110,
+   "B2": 85,
+   "C1": 54,
+   "C2": 24
   },
   "type": "words"
  },

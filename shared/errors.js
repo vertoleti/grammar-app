@@ -132,5 +132,22 @@ window.GR_ERRORS = {
     agree: { name: 'Agreement', tip: 'An adjective takes the same case and number as its noun: isossa talossa, isoja taloja.' },
     form: { name: 'Wrong form', tip: 'The rule was right, but the form wasn’t. Look at the full table after a mistake.' },
     spot: { name: 'Didn’t spot the mistake', tip: 'Check the case after the verb first, then vowel harmony and consonant gradation.' }
+  },
+  es: {
+    article: { name: 'Article', tip: 'el, la for things in general and things you know (me gusta el café); un, una for one of many and after hay; no article for a job after ser (es médico) or an amount (bebo agua).' },
+    gender: { name: 'Gender of the noun', tip: 'Learn each noun with its article: el problema, el día, el mapa, la mano, la foto. Nouns in -ción, -dad, -tud are feminine; el agua is feminine but takes el.' },
+    agree: { name: 'Agreement', tip: 'Adjectives agree with the noun (las casas blancas); gustar agrees with the thing liked (me gusta el libro, me gustan los libros).' },
+    serestar: { name: 'ser, estar or hay', tip: 'ser: who or what, job, origin, character, the time, events; estar: where a known thing is, how someone feels, a state; hay: that something exists (hay un banco).' },
+    prep: { name: 'Preposition', tip: 'en for where, a for where to, de for where from; en tren but a pie; the personal a before people (veo a Ana); pensar en, soñar con, acordarse de.' },
+    porpara: { name: 'por or para', tip: 'para: purpose, recipient, destination, deadline; por: cause, through, price and exchange, means, part of the day.' },
+    tense: { name: 'Tense', tip: 'hoy, esta semana, alguna vez: perfecto (he comido); ayer, en 2010: indefinido (comí); what had already happened: pluscuamperfecto (había comido).' },
+    aspect: { name: 'Indefinido or imperfecto', tip: 'imperfecto for habits, descriptions and the background (cuando era niño, hacía sol); indefinido for single events and interruptions (un día, de repente).' },
+    mood: { name: 'Mood (subjunctive or not)', tip: 'Subjunctive after quiero que, ojalá, para que, antes de que, no creo que, cuando + future; indicative after creo que, es verdad que, porque.' },
+    cond: { name: 'Conditional or future', tip: 'si + present → future; si + imperfect subjunctive → conditional; si + hubiera → habría. Never a future, conditional or present subjunctive after si.' },
+    pronoun: { name: 'Pronoun', tip: 'lo, la for a direct object; le, les for an indirect one (also with gustar); le lo → se lo; mí, ti after a preposition; conmigo, contigo.' },
+    order: { name: 'Word order', tip: 'Pronouns go before a conjugated verb (lo veo, no lo hagas) and are attached to an infinitive, a gerund or a positive imperative (verlo, dímelo).' },
+    neg: { name: 'Negation', tip: 'no + verb + nada, nadie, nunca, ningún (no veo a nadie); if the negative word comes first, no is dropped (nadie viene).' },
+    form: { name: 'Wrong form', tip: 'The rule was right, but the form wasn’t. Look at the full table after a mistake.' },
+    spot: { name: 'Didn’t spot the mistake', tip: 'Check ser or estar, the article and the preposition first, then the past tense, then the mood after que.' }
   }
 };

@@ -11,7 +11,7 @@
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const strip = s => String(s || '').replace(/<[^>]+>/g, '');
-  const bare = s => L === 'vi' || L === 'it' || L === 'fr' ? String(s || '').normalize('NFC') : String(s || '').normalize('NFD').replace(/́/g, '').normalize('NFC');   // in Vietnamese the acute is a tone, not a stress mark
+  const bare = s => L === 'vi' || L === 'it' || L === 'fr' || L === 'es' ? String(s || '').normalize('NFC') : String(s || '').normalize('NFD').replace(/́/g, '').normalize('NFC');   // in Vietnamese the acute is a tone, not a stress mark
   const fold = s => bare(strip(s)).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ё/g, 'е').replace(/ß/g, 'ss');
   const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   const MIN = 60000, DAY = 86400000;
@@ -240,6 +240,7 @@
 
   // ---------- audio ----------
   function say(text) {
+    if (window.GRVoice && text) { GRVoice.say(bare(strip(text)), L); return; }   // the voice, speed and accent chosen in the voice settings
     if (!('speechSynthesis' in window) || !text) return;
     const u = new SpeechSynthesisUtterance(bare(strip(text))); u.lang = VC.tts;
     const v = speechSynthesis.getVoices().find(x => x.lang && x.lang.toLowerCase().startsWith(L)); if (v) u.voice = v;

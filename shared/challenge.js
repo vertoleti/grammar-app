@@ -127,8 +127,9 @@
     const q = cur(); if (st.phase !== 'gaps') return;
     st.picks[st.gi] = f;
     if (st.gi + 1 < q.gaps.length) { st.gi++; render(true); }
-    else { finish(); render(true); }
+    else { finish(); render(true); if (window.GRVoice) GRVoice.auto(plainOf(q), LG.code); }
   }
+  const plainOf = q => q.text.replace(/\{(\d)\}/g, (m, n) => q.gaps[n - 1] ? q.gaps[n - 1].a : '…');
   function spot(word) {
     const q = cur(); if (st.phase !== 'spot') return;
     st.spotWord = word; st.spot = norm(word) === norm(q.gaps[0].d[0].f) ? 'ok' : 'bad';
@@ -193,7 +194,7 @@
     return `<div class="meta"><span>${miss.has(q.ru) && !done ? '<b class="repbadge">↻ Missed before</b> ' : ''}${done ? esc(NAMES[q.t]) + ' · ' + q.lv : esc(q.kind === 'fix' ? 'Find the mistake' : q.kind === 'transform' ? 'Rewrite' : 'Several gaps')}</span><span>${st.i + 1} / ${st.round.length}</span></div>
 <p class="cins">${esc(st.phase === 'spot' ? 'One word is wrong. Tap it.' : ins)}</p>
 ${q.src ? `<p class="csrc" lang="${LG.code}">${esc(q.src)}</p><p class="carrow" aria-hidden="true">↓</p>` : ''}
-<p class="ru cru" lang="${LG.code}">${sentenceHTML(q, r)}</p>
+<p class="ru cru" lang="${LG.code}">${sentenceHTML(q, r)}${done && window.GRVoice ? GRVoice.btn(plainOf(q), LG.code) : ''}</p>
 ${done || st.showEn ? `<p class="en">${esc(q.en || '')}</p>` : `<button class="entog" type="button" data-act="en">Show translation</button>`}
 ${optsHTML(q)}${done ? resultHTML(q, r) : ''}`;
   }

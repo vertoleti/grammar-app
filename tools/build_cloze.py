@@ -21,7 +21,7 @@ def texts(path):
 
 
 def split_sents(p):
-    return [s for s in re.split(r'(?<=[.!?…»“”])\s+(?=[«„"“–—A-ZÄÖÜÇĞİŞÈÀА-ЯЁІЇЄҐÄÖÅ])', p) if s]
+    return [s for s in re.split(r'(?<=[.!?…»“”])\s+(?=[«„"“–—¿¡A-ZÄÖÜÇĞİŞÈÀÁÉÍÓÚÑА-ЯЁІЇЄҐÄÖÅ])', p) if s]
 
 
 def build(lang, decks, forms_path, text_paths, out_path):
@@ -33,21 +33,21 @@ def build(lang, decks, forms_path, text_paths, out_path):
         if c['kind'] != 'word': continue
         fs = set(forms.get(c['id'], {}).get('all', []))
         head = c['term'].replace(STRESS, '')
-        if c['category'] == 'noun' and lang in ('de', 'it', 'fr'): head = re.sub(r"^l[’']", '', head.split(' ', 1)[-1])
+        if c['category'] == 'noun' and lang in ('de', 'it', 'fr', 'es'): head = re.sub(r"^l[’']", '', head.split(' ', 1)[-1])
         fs.add(head)
         for f in fs:
             if ' ' in f: continue
             index.setdefault(K(f), set()).add(c['id'])
     byid = {c['id']: c for c in cards}
     items, seen = [], set()
-    W = re.compile(r'\w+', re.U) if lang in ('it', 'fr') else WORD   # Italian and French: l’amico, l’ami are two words
+    W = re.compile(r'\w+', re.U) if lang in ('it', 'fr', 'es') else WORD   # Italian and French: l’amico, l’ami are two words
 
     def add(cid, sent, tok, en, src):
         key = (cid, sent)
         if key in seen: return
         seen.add(key)
         c = byid[cid]
-        s = re.sub(r'(?<!\w)' + re.escape(tok) + r'(?!\w)', '___', sent, count=1) if lang in ('it', 'fr') else sent.replace(tok, '___', 1)
+        s = re.sub(r'(?<!\w)' + re.escape(tok) + r'(?!\w)', '___', sent, count=1) if lang in ('it', 'fr', 'es') else sent.replace(tok, '___', 1)
         if '___' not in s: return
         items.append({'id': cid, 's': s, 'a': tok, 'en': en, 'src': src, 'cat': c['category'], 'lv': c['cefr'].upper()})
 
@@ -120,3 +120,4 @@ if __name__ == '__main__':
     build('fr', ['fr/vocabulary/decks/fr-core.tsv'], 'fr/vocabulary/decks/fr-forms.json', ['fr/reading/texts.js'], 'fr/vocabulary/decks/fr-cloze.json')
     build('uk', ['uk/vocabulary/decks/uk-core.tsv'], 'uk/vocabulary/decks/uk-forms.json', ['uk/reading/texts.js'], 'uk/vocabulary/decks/uk-cloze.json')
     build('fi', ['fi/vocabulary/decks/fi-core.tsv'], 'fi/vocabulary/decks/fi-forms.json', ['fi/reading/texts.js'], 'fi/vocabulary/decks/fi-cloze.json')
+    build('es', ['es/vocabulary/decks/es-core.tsv'], 'es/vocabulary/decks/es-forms.json', ['es/reading/texts.js'], 'es/vocabulary/decks/es-cloze.json')

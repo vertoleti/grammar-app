@@ -1,0 +1,237 @@
+# Verbs {#verbs}
+
+## The present tense {#present}
+
+@for es-verbs:pres
+
+Spanish verbs end in -ar, -er or -ir. Take off the ending and add the endings of the present. The subject pronoun is usually left out, because the ending shows who is doing it.
+
+| | hablar | comer | vivir |
+| yo | hablo | como | vivo |
+| tú | hablas | comes | vives |
+| él, ella, usted | habla | come | vive |
+| nosotros | hablamos | comemos | vivimos |
+| vosotros | habláis | coméis | vivís |
+| ellos, ustedes | hablan | comen | viven |
+
+> Trabajamos en una oficina y vivimos en Sevilla. — We work in an office and live in Seville.
+
+!! _usted_ and _ustedes_ (polite you) take the third-person forms: _¿Usted habla inglés?_ In Latin America _ustedes_ is the only plural you.
+
+## Stem-changing verbs {#stem-change}
+
+@for es-verbs:stem
+
+In many verbs the stem vowel changes when it is stressed, that is, in every form except _nosotros_ and _vosotros_.
+
+| Change | Example | Other verbs |
+| e → ie | quiero, quieres, quiere, queremos, queréis, quieren | pensar, empezar, cerrar, preferir, entender, sentir |
+| o → ue | puedo, puedes, puede, podemos, podéis, pueden | dormir, volver, contar, encontrar, costar, recordar |
+| e → i | pido, pides, pide, pedimos, pedís, piden | repetir, servir, seguir, vestirse, conseguir |
+| u → ue | juego, juegas, juega, jugamos, jugáis, juegan | only jugar |
+
+## Irregular verbs {#irregular}
+
+@for es-verbs:irr
+
+Some verbs are irregular only in the _yo_ form: _-go_ (tengo, hago, pongo, salgo, traigo, vengo, digo, oigo) and _-zco_ (conozco, conduzco, traduzco, parezco). _tener_ and _venir_ also change e → ie (_tienes, viene_); _decir_ e → i (_dices_).
+
+| ser | estar | ir | dar | saber | ver |
+| soy | estoy | voy | doy | sé | veo |
+| eres | estás | vas | das | sabes | ves |
+| es | está | va | da | sabe | ve |
+| somos | estamos | vamos | damos | sabemos | vemos |
+| sois | estáis | vais | dais | sabéis | veis |
+| son | están | van | dan | saben | ven |
+
+## Reflexive verbs {#reflexive}
+
+@for es-verbs:refl
+
+Reflexive verbs have a pronoun that matches the subject: _me, te, se, nos, os, se_. It goes before the verb, or is attached to an infinitive: _me levanto, te duchas, se llama, nos acostamos; voy a ducharme_.
+
+> Me levanto a las siete y me ducho enseguida. — I get up at seven and shower straight away.
+
+## ser, estar and hay {#ser-estar}
+
+@for es-ser:uso, es-ser:loc
+
+| ser | estar | hay |
+| who or what: _soy Ana, es una mesa_ | where a known thing is: _el banco está en la plaza_ | that something exists: _hay un banco cerca_ |
+| job, origin, nationality: _es médico, son de Chile_ | how someone feels now: _estoy cansado, está enferma_ | with un, una, numbers, mucho, no article |
+| character, looks: _es simpático, es alta_ | a state or result: _la tienda está cerrada_ | never with el, la, mi … |
+| the time and date: _son las tres, hoy es lunes_ | estar + gerund: _está lloviendo_ | |
+| where an event happens: _la fiesta es en mi casa_ | | |
+
+> Mi hermana es médica y ahora está en Lima. — My sister is a doctor and she’s in Lima now.
+
+## Adjectives that change meaning {#ser-estar-adj}
+
+@for es-ser:adj
+
+| | with ser | with estar |
+| listo | clever | ready |
+| aburrido | boring | bored |
+| malo | bad | ill |
+| rico | rich | tasty |
+| verde | green | unripe |
+| orgulloso | arrogant | proud |
+
+## estar + gerund {#gerund}
+
+@for es-ser:ger
+
+For something happening now or around now: _estar_ + gerund. The gerund ends in _-ando_ (-ar verbs) or _-iendo_ (-er and -ir): _hablando, comiendo, viviendo_. After a vowel: _leyendo, oyendo, construyendo_. -ir stem changes: _pidiendo, diciendo, durmiendo_. For habits, use the simple present: _normalmente leo en el tren_.
+
+> ¿Qué estás haciendo? — Estoy cocinando. — What are you doing? — I’m cooking.
+
+## The pretérito perfecto {#perfect}
+
+@for es-verbs:perf, es-past:perfind
+
+_haber_ (he, has, ha, hemos, habéis, han) + participle in _-ado_ or _-ido_: _he hablado, hemos comido_. In Spain it is used for a time that is not over (_hoy, esta mañana, esta semana, este año_), for experience (_alguna vez, nunca, ya, todavía no_) and for very recent events. With a finished time (_ayer, el año pasado, en 2010_), use the indefinido. In most of Latin America the indefinido is used for both.
+
+| Irregular participles | |
+| hacer → hecho | poner → puesto |
+| decir → dicho | volver → vuelto |
+| ver → visto | abrir → abierto |
+| escribir → escrito | romper → roto |
+| morir → muerto | descubrir → descubierto |
+
+> Hoy he trabajado mucho, pero ayer trabajé poco. — Today I’ve worked a lot, but yesterday I worked little.
+
+## The indefinido {#preterite}
+
+@for es-past:indef, es-past:indirr
+
+The simple past, for finished events at a finished time.
+
+| | hablar | comer, vivir |
+| yo | hablé | comí, viví |
+| tú | hablaste | comiste, viviste |
+| él, ella, usted | habló | comió, vivió |
+| nosotros | hablamos | comimos, vivimos |
+| vosotros | hablasteis | comisteis, vivisteis |
+| ellos, ustedes | hablaron | comieron, vivieron |
+
+Spelling in the yo form: _busqué, llegué, empecé_. Between vowels, i becomes y: _leyó, oyeron, construyó_.
+
+Irregular verbs have a new stem and unstressed endings (_-e, -iste, -o, -imos, -isteis, -ieron_): _tener → tuve, estar → estuve, poder → pude, poner → puse, saber → supe, hacer → hice (hizo), querer → quise, venir → vine, decir → dije (dijeron), traer → traje_. _ser_ and _ir_ share _fui, fuiste, fue, fuimos, fuisteis, fueron_. -ir verbs with a stem change change e → i, o → u in él and ellos: _pidió, durmió, sintieron_.
+
+## The imperfecto {#imperfect}
+
+@for es-past:imperf
+
+| | hablar | comer, vivir | ser | ir | ver |
+| yo | hablaba | comía | era | iba | veía |
+| tú | hablabas | comías | eras | ibas | veías |
+| él | hablaba | comía | era | iba | veía |
+| nosotros | hablábamos | comíamos | éramos | íbamos | veíamos |
+| vosotros | hablabais | comíais | erais | ibais | veíais |
+| ellos | hablaban | comían | eran | iban | veían |
+
+Only ser, ir and ver are irregular.
+
+## Indefinido or imperfecto {#past-choice}
+
+@for es-past:indimp
+
+| imperfecto | indefinido |
+| habits: _todos los días, siempre, de niño_ | single events: _ayer, un día, en 2010_ |
+| descriptions, age, weather, time: _hacía sol, tenía diez años, eran las tres_ | a sequence of events: _llegué, me duché y me acosté_ |
+| the background: _mientras cocinaba_ | the interruption: _sonó el teléfono_ |
+
+> Cuando era niño, vivía en el campo. Un día, mis padres vendieron la casa. — When I was a child, I lived in the country. One day my parents sold the house.
+
+## The pluscuamperfecto {#pluperfect}
+
+@for es-past:plusc
+
+For something that had already happened before another past event: _había, habías, había, habíamos, habíais, habían_ + participle.
+
+> Cuando llegué, la película ya había empezado. — When I arrived, the film had already started.
+
+## The future {#future}
+
+@for es-verbs:fut
+
+**ir a + infinitive** is the everyday way to talk about plans: _voy a llamar, vamos a comer_. **The future** adds _-é, -ás, -á, -emos, -éis, -án_ to the whole infinitive: _hablaré, comerás, vivirá_. Irregular stems: _tendr-, pondr-, saldr-, vendr-, podr-, sabr-, habr-, querr-, har-, dir-_.
+
+> Mañana voy a estudiar. El año que viene tendré más tiempo. — Tomorrow I’m going to study. Next year I’ll have more time.
+
+## The imperative {#imperative}
+
+@for es-verbs:imper
+
+| | positive | negative |
+| tú | the él form: _habla, come, escribe_ | no + subjunctive: _no hables, no comas_ |
+| usted | subjunctive: _hable, coma_ | _no hable, no coma_ |
+| vosotros | -ad, -ed, -id: _hablad, comed, vivid_ | _no habléis, no comáis_ |
+| ustedes | subjunctive: _hablen, coman_ | _no hablen, no coman_ |
+
+Irregular tú forms: _ven, ten, pon, sal, haz, di, ve, sé_. Pronouns are attached to a positive imperative (_dímelo, siéntese_) and go before a negative one (_no me lo digas_).
+
+## The conditional {#conditional}
+
+@for es-cond:cforms, es-cond:cort
+
+The conditional adds _-ía, -ías, -ía, -íamos, -íais, -ían_ to the infinitive, or to the same irregular stems as the future: _hablaría, tendría, haría, diría, podría_. It means would, and makes requests, wishes and advice polite: _¿podrías ayudarme?, me gustaría un café, deberías descansar, yo que tú iría al médico_.
+
+# The subjunctive {#subjunctive}
+
+## Present subjunctive: forms {#subjunctive-forms}
+
+@for es-subj:sforms
+
+The vowels swap: -ar verbs take _-e_, -er and -ir verbs take _-a_. The stem comes from the present _yo_ form, so irregular stems carry over: _tengo → tenga, hago → haga, conozco → conozca_.
+
+| | hablar | comer | tener | ser | ir | estar |
+| yo | hable | coma | tenga | sea | vaya | esté |
+| tú | hables | comas | tengas | seas | vayas | estés |
+| él | hable | coma | tenga | sea | vaya | esté |
+| nosotros | hablemos | comamos | tengamos | seamos | vayamos | estemos |
+| vosotros | habléis | comáis | tengáis | seáis | vayáis | estéis |
+| ellos | hablen | coman | tengan | sean | vayan | estén |
+
+Also irregular: _haber → haya, saber → sepa, dar → dé_. Spelling: _busque, llegue, empiece_.
+
+## Wishes, advice and feelings {#subjunctive-wishes}
+
+@for es-subj:deseo, es-subj:emoc
+
+When one person wants, asks, advises or feels something about what another person does, use _que_ + subjunctive: _quiero que vengas, te pido que me ayudes, es importante que llegues pronto, me alegra que estés aquí, siento que no puedas venir_. With the same subject, use the infinitive: _quiero ir, siento llegar tarde_. _ojalá_ always takes the subjunctive: _ojalá llueva_. A wish can start with _que_: _¡Que tengas buen viaje!_
+
+## Doubt and opinion {#subjunctive-doubt}
+
+@for es-subj:duda
+
+Positive opinions and facts take the indicative: _creo que tienes razón, es verdad que, sé que_. Negative opinions, doubt and possibility take the subjunctive: _no creo que tengas razón, dudo que venga, es posible que llueva, puede que llegue tarde_. After _quizás_ and _tal vez_ the subjunctive is usual.
+
+## cuando, para que, antes de que {#subjunctive-time}
+
+@for es-subj:tiempo
+
+_cuando, en cuanto, hasta que, mientras_ take the subjunctive for the future (_cuando llegues, llámame_) and the indicative for habits and the past (_cuando llego a casa, me ducho_). _para que, antes de que, sin que_ always take the subjunctive: _te lo explico para que lo entiendas_. With the same subject: _para + infinitive, antes de + infinitive_.
+
+## Relative clauses {#subjunctive-relative}
+
+@for es-subj:rel
+
+If what is described is unknown or may not exist, the relative clause takes the subjunctive: _busco un piso que tenga terraza, ¿hay alguien que hable chino?, no hay nadie que lo sepa_. If it exists and is known, the indicative: _vivo en un piso que tiene terraza_.
+
+## The imperfect subjunctive {#imperfect-subjunctive}
+
+@for es-cond:imps
+
+Take the _ellos_ form of the indefinido, drop _-ron_ and add _-ra, -ras, -ra, -ramos, -rais, -ran_: _hablaron → hablara, tuvieron → tuviera, fueron → fuera, dijeron → dijera_. The nosotros form takes an accent: _tuviéramos_. The forms in _-se_ (_tuviese_) mean the same. Use it after a main verb in the past or the conditional (_quería que vinieras, me gustaría que vinieras_), after _como si_, and in unreal conditions.
+
+## Conditions with si {#si}
+
+@for es-cond:si1, es-cond:si2, es-cond:si3
+
+| Type | si-clause | main clause | Example |
+| real | present | present, future, imperative | _Si llueve, me quedo en casa._ |
+| unreal now | imperfect subjunctive | conditional | _Si tuviera dinero, viajaría._ |
+| unreal past | pluperfect subjunctive | conditional perfect | _Si lo hubiera sabido, habría venido._ |
+
+!! Never a future, a conditional or a present subjunctive after _si_ (if): _si llueve_, not _si lloverá_; _si tuviera_, not _si tendría_.

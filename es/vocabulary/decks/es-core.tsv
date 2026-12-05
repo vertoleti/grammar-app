@@ -1,0 +1,444 @@
+#separator:tab
+#html:true
+#notetype:Vocab
+#deck:Languages::Spanish
+#guid column:24
+#tags column:25
+#columns:term	language	kind	category	article	gender	forms	grammar	meaning_en	example_target	example_en	common_mistake	register	cefr	frequency	notes	ipa	image	audio	audio_sentence	voice	headword	partner_word	id	tags
+la persona	es	word	noun	la	f	las personas		person	Es una persona muy amable.	He’s a very kind person.			A1							es_ES			es-wrd-0001	es word people a1
+el hombre	es	word	noun	el	m	los hombres		man	Ese hombre es mi tío.	That man is my uncle.			A1							es_ES			es-wrd-0002	es word people a1
+la mujer	es	word	noun	la	f	las mujeres		woman; wife	La mujer del sombrero es mi profesora.	The woman in the hat is my teacher.			A1							es_ES			es-wrd-0003	es word people a1
+el chico	es	word	noun	el	m	los chicos		boy, young man	El chico juega en el jardín.	The boy is playing in the garden.			A1							es_ES			es-wrd-0004	es word people a1
+la chica	es	word	noun	la	f	las chicas		girl, young woman	Las chicas están en la playa.	The girls are at the beach.			A1							es_ES			es-wrd-0005	es word people a1
+el niño	es	word	noun	el	m	los niños		child, boy	Los niños duermen.	The children are asleep.			A1							es_ES			es-wrd-0006	es word people a1
+la niña	es	word	noun	la	f	las niñas		girl (child)	La niña tiene cinco años.	The girl is five.			A1							es_ES			es-wrd-0007	es word people a1
+el amigo	es	word	noun	el	m	los amigos		friend (male)	Salgo con un amigo esta noche.	I’m going out with a friend tonight.			A1							es_ES			es-wrd-0008	es word people a1
+la amiga	es	word	noun	la	f	las amigas		friend (female)	Mi amiga vive en Valencia.	My friend lives in Valencia.			A1							es_ES			es-wrd-0009	es word people a1
+el vecino	es	word	noun	el	m	los vecinos		neighbour	Nuestro vecino es muy simpático.	Our neighbour is very nice.			A2							es_ES			es-wrd-0010	es word people a2
+la gente	es	word	noun	la	f			people	Hay mucha gente en la calle.	There are a lot of people in the street.			A1							es_ES			es-wrd-0011	es word people a1
+el señor	es	word	noun	el	m	los señores		gentleman; Mr	El señor García no está.	Mr García isn’t in.			A1							es_ES			es-wrd-0012	es word people a1
+la señora	es	word	noun	la	f	las señoras		lady; Mrs	Buenos días, señora.	Good morning, madam.			A1							es_ES			es-wrd-0013	es word people a1
+el compañero	es	word	noun	el	m	los compañeros		colleague, classmate	Mi compañero de piso es italiano.	My flatmate is Italian.			A2							es_ES			es-wrd-0014	es word people a2
+el novio	es	word	noun	el	m	los novios		boyfriend; groom	Su novio es de Bilbao.	Her boyfriend is from Bilbao.			A2							es_ES			es-wrd-0015	es word people a2
+la novia	es	word	noun	la	f	las novias		girlfriend; bride	La novia llevaba un vestido blanco.	The bride wore a white dress.			A2							es_ES			es-wrd-0016	es word people a2
+la familia	es	word	noun	la	f	las familias		family	Tengo una familia grande.	I have a big family.			A1							es_ES			es-wrd-0017	es word family a1
+el padre	es	word	noun	el	m	los padres		father	Mi padre es médico.	My father is a doctor.			A1							es_ES			es-wrd-0018	es word family a1
+la madre	es	word	noun	la	f	las madres		mother	Mi madre trabaja en un banco.	My mother works in a bank.			A1							es_ES			es-wrd-0019	es word family a1
+los padres	es	word	noun	los	m			parents	Mis padres viven en Sevilla.	My parents live in Seville.			A1							es_ES			es-wrd-0020	es word family a1
+el hermano	es	word	noun	el	m	los hermanos		brother	Tengo dos hermanos.	I have two brothers.			A1							es_ES			es-wrd-0021	es word family a1
+la hermana	es	word	noun	la	f	las hermanas		sister	Mi hermana es mayor que yo.	My sister is older than me.			A1							es_ES			es-wrd-0022	es word family a1
+el hijo	es	word	noun	el	m	los hijos		son	Su hijo estudia medicina.	Her son is studying medicine.			A1							es_ES			es-wrd-0023	es word family a1
+la hija	es	word	noun	la	f	las hijas		daughter	Tienen una hija de seis años.	They have a six-year-old daughter.			A1							es_ES			es-wrd-0024	es word family a1
+el abuelo	es	word	noun	el	m	los abuelos		grandfather	Mi abuelo tiene ochenta años.	My grandfather is eighty.			A1							es_ES			es-wrd-0025	es word family a1
+la abuela	es	word	noun	la	f	las abuelas		grandmother	Los domingos comemos con la abuela.	On Sundays we have lunch with grandma.			A1							es_ES			es-wrd-0026	es word family a1
+el tío	es	word	noun	el	m	los tíos		uncle	Mi tío vive en México.	My uncle lives in Mexico.			A1							es_ES			es-wrd-0027	es word family a1
+la tía	es	word	noun	la	f	las tías		aunt	Mi tía hace una paella buenísima.	My aunt makes a great paella.			A1							es_ES			es-wrd-0028	es word family a1
+el primo	es	word	noun	el	m	los primos		cousin (male)	Mi primo tiene mi edad.	My cousin is my age.			A1							es_ES			es-wrd-0029	es word family a1
+el marido	es	word	noun	el	m	los maridos		husband	Su marido es profesor.	Her husband is a teacher.			A2							es_ES			es-wrd-0030	es word family a2
+la esposa	es	word	noun	la	f	las esposas		wife	Te presento a mi esposa.	Let me introduce my wife.			A2							es_ES			es-wrd-0031	es word family a2
+la casa	es	word	noun	la	f	las casas		house; home	Vivimos en una casa con jardín.	We live in a house with a garden.			A1							es_ES			es-wrd-0032	es word home a1
+el piso	es	word	noun	el	m	los pisos		flat; floor (storey)	Mi piso está en el tercer piso.	My flat is on the third floor.			A1							es_ES			es-wrd-0033	es word home a1
+la habitación	es	word	noun	la	f	las habitaciones		room; bedroom	Mi habitación es pequeña.	My room is small.			A1							es_ES			es-wrd-0034	es word home a1
+la cocina	es	word	noun	la	f	las cocinas		kitchen; cooking	La cocina es muy luminosa.	The kitchen is very bright.			A1							es_ES			es-wrd-0035	es word home a1
+el baño	es	word	noun	el	m	los baños		bathroom	¿Dónde está el baño?	Where is the bathroom?			A1							es_ES			es-wrd-0036	es word home a1
+el salón	es	word	noun	el	m	los salones		living room	Vemos la tele en el salón.	We watch TV in the living room.			A1							es_ES			es-wrd-0037	es word home a1
+la mesa	es	word	noun	la	f	las mesas		table	Las llaves están en la mesa.	The keys are on the table.			A1							es_ES			es-wrd-0038	es word home a1
+la silla	es	word	noun	la	f	las sillas		chair	Trae otra silla, por favor.	Bring another chair, please.			A1							es_ES			es-wrd-0039	es word home a1
+la cama	es	word	noun	la	f	las camas		bed	Me voy a la cama.	I’m going to bed.			A1							es_ES			es-wrd-0040	es word home a1
+la puerta	es	word	noun	la	f	las puertas		door	Cierra la puerta, por favor.	Close the door, please.			A1							es_ES			es-wrd-0041	es word home a1
+la ventana	es	word	noun	la	f	las ventanas		window	Abre la ventana, hace calor.	Open the window, it’s hot.			A1							es_ES			es-wrd-0042	es word home a1
+la llave	es	word	noun	la	f	las llaves		key	No encuentro las llaves.	I can’t find the keys.			A1							es_ES			es-wrd-0043	es word home a1
+el jardín	es	word	noun	el	m	los jardines		garden	Los niños juegan en el jardín.	The children play in the garden.			A1							es_ES			es-wrd-0044	es word home a1
+la nevera	es	word	noun	la	f	las neveras		fridge	No hay leche en la nevera.	There’s no milk in the fridge.			A2							es_ES			es-wrd-0045	es word home a2
+el sofá	es	word	noun	el	m	los sofás		sofa	Me he dormido en el sofá.	I fell asleep on the sofa.			A2							es_ES			es-wrd-0046	es word home a2
+la ducha	es	word	noun	la	f	las duchas		shower	Me doy una ducha cada mañana.	I have a shower every morning.			A2							es_ES			es-wrd-0047	es word home a2
+el alquiler	es	word	noun	el	m	los alquileres		rent	El alquiler es muy caro.	The rent is very expensive.			B1							es_ES			es-wrd-0048	es word home b1
+la ciudad	es	word	noun	la	f	las ciudades		city, town	Madrid es una ciudad muy viva.	Madrid is a very lively city.			A1							es_ES			es-wrd-0049	es word town a1
+el pueblo	es	word	noun	el	m	los pueblos		village; people (nation)	Mis abuelos viven en un pueblo.	My grandparents live in a village.			A1							es_ES			es-wrd-0050	es word town a1
+la calle	es	word	noun	la	f	las calles		street	Vivo en esta calle.	I live on this street.			A1							es_ES			es-wrd-0051	es word town a1
+la plaza	es	word	noun	la	f	las plazas		square	Quedamos en la plaza Mayor.	Let’s meet in the Plaza Mayor.			A1							es_ES			es-wrd-0052	es word town a1
+la tienda	es	word	noun	la	f	las tiendas		shop	La tienda cierra a las ocho.	The shop closes at eight.			A1							es_ES			es-wrd-0053	es word town a1
+el mercado	es	word	noun	el	m	los mercados		market	Compro la fruta en el mercado.	I buy fruit at the market.			A1							es_ES			es-wrd-0054	es word town a1
+el banco	es	word	noun	el	m	los bancos		bank; bench	El banco está al lado de la farmacia.	The bank is next to the pharmacy.			A1							es_ES			es-wrd-0055	es word town a1
+la farmacia	es	word	noun	la	f	las farmacias		pharmacy, chemist’s	¿Hay una farmacia por aquí?	Is there a pharmacy around here?			A1							es_ES			es-wrd-0056	es word town a1
+el hospital	es	word	noun	el	m	los hospitales		hospital	Mi madre trabaja en el hospital.	My mother works at the hospital.			A1							es_ES			es-wrd-0057	es word town a1
+el restaurante	es	word	noun	el	m	los restaurantes		restaurant	Cenamos en un restaurante italiano.	We had dinner at an Italian restaurant.			A1							es_ES			es-wrd-0058	es word town a1
+el bar	es	word	noun	el	m	los bares		bar, café	Tomamos algo en el bar de la esquina.	We had a drink in the bar on the corner.			A1							es_ES			es-wrd-0059	es word town a1
+el museo	es	word	noun	el	m	los museos		museum	El museo está cerrado los lunes.	The museum is closed on Mondays.			A1							es_ES			es-wrd-0060	es word town a1
+la iglesia	es	word	noun	la	f	las iglesias		church	La iglesia es del siglo XV.	The church is from the 15th century.			A2							es_ES			es-wrd-0061	es word town a2
+el barrio	es	word	noun	el	m	los barrios		neighbourhood	Es un barrio muy tranquilo.	It’s a very quiet neighbourhood.			A2							es_ES			es-wrd-0062	es word town a2
+el ayuntamiento	es	word	noun	el	m	los ayuntamientos		town hall	El ayuntamiento está en la plaza.	The town hall is on the square.			B1							es_ES			es-wrd-0063	es word town b1
+la esquina	es	word	noun	la	f	las esquinas		corner (street)	Hay un bar en la esquina.	There’s a bar on the corner.			A2							es_ES			es-wrd-0064	es word town a2
+el tren	es	word	noun	el	m	los trenes		train	El tren sale a las cinco.	The train leaves at five.			A1							es_ES			es-wrd-0065	es word travel a1
+el coche	es	word	noun	el	m	los coches		car	Vamos en coche.	We’re going by car.			A1							es_ES			es-wrd-0066	es word travel a1
+el autobús	es	word	noun	el	m	los autobuses		bus	Espero el autobús.	I’m waiting for the bus.			A1							es_ES			es-wrd-0067	es word travel a1
+el avión	es	word	noun	el	m	los aviones		plane	El avión llega con retraso.	The plane is arriving late.			A1							es_ES			es-wrd-0068	es word travel a1
+la estación	es	word	noun	la	f	las estaciones		station; season	¿Dónde está la estación?	Where is the station?			A1							es_ES			es-wrd-0069	es word travel a1
+el aeropuerto	es	word	noun	el	m	los aeropuertos		airport	Te recojo en el aeropuerto.	I’ll pick you up at the airport.			A1							es_ES			es-wrd-0070	es word travel a1
+el billete	es	word	noun	el	m	los billetes		ticket (travel)	Un billete de ida y vuelta, por favor.	A return ticket, please.			A1							es_ES			es-wrd-0071	es word travel a1
+la maleta	es	word	noun	la	f	las maletas		suitcase	Mi maleta pesa mucho.	My suitcase is very heavy.			A2							es_ES			es-wrd-0072	es word travel a2
+el viaje	es	word	noun	el	m	los viajes		journey, trip	¡Buen viaje!	Have a good trip!			A1							es_ES			es-wrd-0073	es word travel a1
+el hotel	es	word	noun	el	m	los hoteles		hotel	El hotel está cerca de la playa.	The hotel is near the beach.			A1							es_ES			es-wrd-0074	es word travel a1
+las vacaciones	es	word	noun	las	f			holiday(s)	Este verano vamos de vacaciones a Galicia.	This summer we’re going on holiday to Galicia.			A1							es_ES			es-wrd-0075	es word travel a1
+el pasaporte	es	word	noun	el	m	los pasaportes		passport	No olvides el pasaporte.	Don’t forget your passport.			A2							es_ES			es-wrd-0076	es word travel a2
+el mapa	es	word	noun	el	m	los mapas		map	¿Tienes un mapa de la ciudad?	Do you have a map of the city?			A1							es_ES			es-wrd-0077	es word travel a1
+el país	es	word	noun	el	m	los países		country	España es un país muy diverso.	Spain is a very diverse country.			A1							es_ES			es-wrd-0078	es word travel a1
+el retraso	es	word	noun	el	m	los retrasos		delay	El vuelo tiene una hora de retraso.	The flight is an hour late.			B1							es_ES			es-wrd-0079	es word travel b1
+el vuelo	es	word	noun	el	m	los vuelos		flight	El vuelo dura dos horas.	The flight takes two hours.			A2							es_ES			es-wrd-0080	es word travel a2
+el turista	es	word	noun	el	m	los turistas		tourist	En verano hay muchos turistas.	In summer there are a lot of tourists.			A2							es_ES			es-wrd-0081	es word travel a2
+la comida	es	word	noun	la	f	las comidas		food; lunch	La comida española es muy variada.	Spanish food is very varied.			A1							es_ES			es-wrd-0082	es word food a1
+el desayuno	es	word	noun	el	m	los desayunos		breakfast	El desayuno está listo.	Breakfast is ready.			A1							es_ES			es-wrd-0083	es word food a1
+la cena	es	word	noun	la	f	las cenas		dinner	La cena es a las nueve.	Dinner is at nine.			A1							es_ES			es-wrd-0084	es word food a1
+el agua	es	word	noun	el	f	las aguas		water	¿Me das un vaso de agua?	Can you give me a glass of water?			A1							es_ES			es-wrd-0085	es word food a1
+el pan	es	word	noun	el	m	los panes		bread	Compro pan todos los días.	I buy bread every day.			A1							es_ES			es-wrd-0086	es word food a1
+la leche	es	word	noun	la	f	las leches		milk	Un café con leche, por favor.	A white coffee, please.			A1							es_ES			es-wrd-0087	es word food a1
+el café	es	word	noun	el	m	los cafés		coffee; café	Tomo un café por la mañana.	I have a coffee in the morning.			A1							es_ES			es-wrd-0088	es word food a1
+el té	es	word	noun	el	m	los tés		tea	¿Prefieres té o café?	Do you prefer tea or coffee?			A1							es_ES			es-wrd-0089	es word food a1
+el vino	es	word	noun	el	m	los vinos		wine	Una copa de vino tinto, por favor.	A glass of red wine, please.			A1							es_ES			es-wrd-0090	es word food a1
+la cerveza	es	word	noun	la	f	las cervezas		beer	Dos cervezas, por favor.	Two beers, please.			A1							es_ES			es-wrd-0091	es word food a1
+la fruta	es	word	noun	la	f	las frutas		fruit	Como mucha fruta.	I eat a lot of fruit.			A1							es_ES			es-wrd-0092	es word food a1
+la manzana	es	word	noun	la	f	las manzanas		apple	Una manzana al día.	An apple a day.			A1							es_ES			es-wrd-0093	es word food a1
+el huevo	es	word	noun	el	m	los huevos		egg	Necesito seis huevos para la tortilla.	I need six eggs for the omelette.			A1							es_ES			es-wrd-0094	es word food a1
+la carne	es	word	noun	la	f	las carnes		meat	No como carne.	I don’t eat meat.			A1							es_ES			es-wrd-0095	es word food a1
+el pescado	es	word	noun	el	m	los pescados		fish (food)	El pescado está muy fresco.	The fish is very fresh.			A1							es_ES			es-wrd-0096	es word food a1
+el pollo	es	word	noun	el	m	los pollos		chicken	Hoy hay pollo asado.	Today there’s roast chicken.			A1							es_ES			es-wrd-0097	es word food a1
+el queso	es	word	noun	el	m	los quesos		cheese	Me encanta el queso manchego.	I love Manchego cheese.			A1							es_ES			es-wrd-0098	es word food a1
+el arroz	es	word	noun	el	m	los arroces		rice	La paella se hace con arroz.	Paella is made with rice.			A1							es_ES			es-wrd-0099	es word food a1
+la verdura	es	word	noun	la	f	las verduras		vegetables	Hay que comer más verdura.	You need to eat more vegetables.			A1							es_ES			es-wrd-0100	es word food a1
+la patata	es	word	noun	la	f	las patatas		potato	La tortilla lleva patatas y huevos.	Tortilla has potatoes and eggs in it.			A1							es_ES			es-wrd-0101	es word food a1
+el aceite	es	word	noun	el	m	los aceites		oil	El aceite de oliva es muy sano.	Olive oil is very healthy.			A2							es_ES			es-wrd-0102	es word food a2
+la sal	es	word	noun	la	f			salt	¿Me pasas la sal?	Can you pass me the salt?			A1							es_ES			es-wrd-0103	es word food a1
+el azúcar	es	word	noun	el	m			sugar	Sin azúcar, gracias.	Without sugar, thanks.			A1							es_ES			es-wrd-0104	es word food a1
+el plato	es	word	noun	el	m	los platos		plate; dish	Es un plato típico de Valencia.	It’s a typical dish from Valencia.			A1							es_ES			es-wrd-0105	es word food a1
+el vaso	es	word	noun	el	m	los vasos		glass (for drinking)	Un vaso de agua, por favor.	A glass of water, please.			A1							es_ES			es-wrd-0106	es word food a1
+la cuenta	es	word	noun	la	f	las cuentas		bill; account	La cuenta, por favor.	The bill, please.			A1							es_ES			es-wrd-0107	es word food a1
+el postre	es	word	noun	el	m	los postres		dessert	¿Qué hay de postre?	What’s for dessert?			A2							es_ES			es-wrd-0108	es word food a2
+la tarta	es	word	noun	la	f	las tartas		cake	Hemos hecho una tarta de chocolate.	We’ve made a chocolate cake.			A2							es_ES			es-wrd-0109	es word food a2
+el hambre	es	word	noun	el	f			hunger	Tengo mucha hambre.	I’m very hungry.			A1							es_ES			es-wrd-0110	es word food a1
+la sed	es	word	noun	la	f			thirst	¿Tienes sed?	Are you thirsty?			A1							es_ES			es-wrd-0111	es word food a1
+el día	es	word	noun	el	m	los días		day	Hoy es un día precioso.	Today is a lovely day.			A1							es_ES			es-wrd-0112	es word time a1
+la semana	es	word	noun	la	f	las semanas		week	Trabajo cinco días a la semana.	I work five days a week.			A1							es_ES			es-wrd-0113	es word time a1
+el mes	es	word	noun	el	m	los meses		month	El mes que viene me mudo.	I’m moving next month.			A1							es_ES			es-wrd-0114	es word time a1
+el año	es	word	noun	el	m	los años		year	Tengo treinta años.	I’m thirty years old.			A1							es_ES			es-wrd-0115	es word time a1
+la hora	es	word	noun	la	f	las horas		hour; time (clock)	¿Qué hora es?	What time is it?			A1							es_ES			es-wrd-0116	es word time a1
+el minuto	es	word	noun	el	m	los minutos		minute	Espera un minuto.	Wait a minute.			A1							es_ES			es-wrd-0117	es word time a1
+la mañana	es	word	noun	la	f	las mañanas		morning	Trabajo por la mañana.	I work in the morning.			A1							es_ES			es-wrd-0118	es word time a1
+la tarde	es	word	noun	la	f	las tardes		afternoon, evening	Esta tarde voy al cine.	This afternoon I’m going to the cinema.			A1							es_ES			es-wrd-0119	es word time a1
+la noche	es	word	noun	la	f	las noches		night	Buenas noches.	Good night.			A1							es_ES			es-wrd-0120	es word time a1
+el fin de semana	es	word	noun	el	m	los fines de semana		weekend	¿Qué haces el fin de semana?	What are you doing at the weekend?			A1							es_ES			es-wrd-0121	es word time a1
+el lunes	es	word	noun	el	m	los lunes		Monday	El lunes empiezo un trabajo nuevo.	On Monday I start a new job.			A1							es_ES			es-wrd-0122	es word time a1
+el verano	es	word	noun	el	m	los veranos		summer	En verano hace mucho calor.	It’s very hot in summer.			A1							es_ES			es-wrd-0123	es word time a1
+el invierno	es	word	noun	el	m	los inviernos		winter	En invierno nieva en la sierra.	In winter it snows in the mountains.			A1							es_ES			es-wrd-0124	es word time a1
+la primavera	es	word	noun	la	f	las primaveras		spring	La primavera es mi estación favorita.	Spring is my favourite season.			A1							es_ES			es-wrd-0125	es word time a1
+el otoño	es	word	noun	el	m	los otoños		autumn	En otoño caen las hojas.	In autumn the leaves fall.			A1							es_ES			es-wrd-0126	es word time a1
+el cumpleaños	es	word	noun	el	m	los cumpleaños		birthday	¡Feliz cumpleaños!	Happy birthday!			A1							es_ES			es-wrd-0127	es word time a1
+la fecha	es	word	noun	la	f	las fechas		date	¿Cuál es la fecha de hoy?	What’s today’s date?			A2							es_ES			es-wrd-0128	es word time a2
+el siglo	es	word	noun	el	m	los siglos		century	La catedral es del siglo XIII.	The cathedral is from the 13th century.			B1							es_ES			es-wrd-0129	es word time b1
+la vez	es	word	noun	la	f	las veces		time (occasion)	Es la primera vez que vengo.	It’s the first time I’ve come.			A1							es_ES			es-wrd-0130	es word time a1
+el momento	es	word	noun	el	m	los momentos		moment	Un momento, por favor.	One moment, please.			A1							es_ES			es-wrd-0131	es word time a1
+el trabajo	es	word	noun	el	m	los trabajos		work, job	Busco trabajo.	I’m looking for work.			A1							es_ES			es-wrd-0132	es word work a1
+la oficina	es	word	noun	la	f	las oficinas		office	La oficina está en el centro.	The office is in the centre.			A1							es_ES			es-wrd-0133	es word work a1
+la empresa	es	word	noun	la	f	las empresas		company, firm	Trabajo en una empresa alemana.	I work for a German company.			A2							es_ES			es-wrd-0134	es word work a2
+el jefe	es	word	noun	el	m	los jefes		boss	Mi jefe es muy exigente.	My boss is very demanding.			A2							es_ES			es-wrd-0135	es word work a2
+el médico	es	word	noun	el	m	los médicos		doctor	Tengo que ir al médico.	I have to go to the doctor.			A1							es_ES			es-wrd-0136	es word work a1
+el profesor	es	word	noun	el	m	los profesores		teacher	La profesora explica muy bien.	The teacher explains things very well.			A1							es_ES			es-wrd-0137	es word work a1
+el camarero	es	word	noun	el	m	los camareros		waiter	El camarero nos trae la carta.	The waiter brings us the menu.			A1							es_ES			es-wrd-0138	es word work a1
+el sueldo	es	word	noun	el	m	los sueldos		salary, wages	Me han subido el sueldo.	They’ve given me a pay rise.			B1							es_ES			es-wrd-0139	es word work b1
+la reunión	es	word	noun	la	f	las reuniones		meeting	Tengo una reunión a las diez.	I have a meeting at ten.			A2							es_ES			es-wrd-0140	es word work a2
+el ordenador	es	word	noun	el	m	los ordenadores		computer	Mi ordenador es muy lento.	My computer is very slow.			A1							es_ES			es-wrd-0141	es word work a1
+el correo	es	word	noun	el	m	los correos		post; email	Te mando el informe por correo.	I’ll send you the report by email.			A2							es_ES			es-wrd-0142	es word work a2
+el dinero	es	word	noun	el	m	los dineros		money	No tengo dinero.	I don’t have any money.			A1							es_ES			es-wrd-0143	es word money a1
+el precio	es	word	noun	el	m	los precios		price	¿Cuál es el precio?	What’s the price?			A1							es_ES			es-wrd-0144	es word money a1
+la tarjeta	es	word	noun	la	f	las tarjetas		card	¿Puedo pagar con tarjeta?	Can I pay by card?			A1							es_ES			es-wrd-0145	es word money a1
+el euro	es	word	noun	el	m	los euros		euro	Cuesta diez euros.	It costs ten euros.			A1							es_ES			es-wrd-0146	es word money a1
+la escuela	es	word	noun	la	f	las escuelas		school	Mis hijos van a la escuela a pie.	My children walk to school.			A1							es_ES			es-wrd-0147	es word school a1
+la universidad	es	word	noun	la	f	las universidades		university	Estudio en la Universidad de Salamanca.	I study at the University of Salamanca.			A1							es_ES			es-wrd-0148	es word school a1
+la clase	es	word	noun	la	f	las clases		class, lesson	La clase empieza a las nueve.	The class starts at nine.			A1							es_ES			es-wrd-0149	es word school a1
+el libro	es	word	noun	el	m	los libros		book	Estoy leyendo un libro muy bueno.	I’m reading a very good book.			A1							es_ES			es-wrd-0150	es word school a1
+la palabra	es	word	noun	la	f	las palabras		word	¿Qué significa esta palabra?	What does this word mean?			A1							es_ES			es-wrd-0151	es word school a1
+la pregunta	es	word	noun	la	f	las preguntas		question	¿Puedo hacer una pregunta?	Can I ask a question?			A1							es_ES			es-wrd-0152	es word school a1
+la respuesta	es	word	noun	la	f	las respuestas		answer	No sé la respuesta.	I don’t know the answer.			A1							es_ES			es-wrd-0153	es word school a1
+el examen	es	word	noun	el	m	los exámenes		exam	Mañana tengo un examen.	I have an exam tomorrow.			A1							es_ES			es-wrd-0154	es word school a1
+el idioma	es	word	noun	el	m	los idiomas		language	Hablo tres idiomas.	I speak three languages.			A1							es_ES			es-wrd-0155	es word school a1
+el problema	es	word	noun	el	m	los problemas		problem	No hay ningún problema.	There’s no problem.			A1							es_ES			es-wrd-0156	es word ideas a1
+la idea	es	word	noun	la	f	las ideas		idea	¡Qué buena idea!	What a good idea!			A1							es_ES			es-wrd-0157	es word ideas a1
+la verdad	es	word	noun	la	f	las verdades		truth	Dime la verdad.	Tell me the truth.			A1							es_ES			es-wrd-0158	es word ideas a1
+la cosa	es	word	noun	la	f	las cosas		thing	Tengo muchas cosas que hacer.	I have a lot of things to do.			A1							es_ES			es-wrd-0159	es word ideas a1
+el tema	es	word	noun	el	m	los temas		topic, subject	Es un tema muy interesante.	It’s a very interesting topic.			A2							es_ES			es-wrd-0160	es word ideas a2
+la razón	es	word	noun	la	f	las razones		reason; right	Tienes razón.	You’re right.			A2							es_ES			es-wrd-0161	es word ideas a2
+la vida	es	word	noun	la	f	las vidas		life	La vida es bella.	Life is beautiful.			A1							es_ES			es-wrd-0162	es word ideas a1
+el mundo	es	word	noun	el	m	los mundos		world	Quiero viajar por todo el mundo.	I want to travel all over the world.			A1							es_ES			es-wrd-0163	es word ideas a1
+la historia	es	word	noun	la	f	las historias		history; story	Me encanta la historia de España.	I love Spanish history.			A2							es_ES			es-wrd-0164	es word ideas a2
+el ejemplo	es	word	noun	el	m	los ejemplos		example	Por ejemplo, ¿cuál?	For example, which one?			A2							es_ES			es-wrd-0165	es word ideas a2
+la mano	es	word	noun	la	f	las manos		hand	Lávate las manos.	Wash your hands.			A1							es_ES			es-wrd-0166	es word body a1
+la cabeza	es	word	noun	la	f	las cabezas		head	Me duele la cabeza.	I have a headache.			A1							es_ES			es-wrd-0167	es word body a1
+el pie	es	word	noun	el	m	los pies		foot	Voy a pie.	I’m walking.			A1							es_ES			es-wrd-0168	es word body a1
+el ojo	es	word	noun	el	m	los ojos		eye	Tiene los ojos verdes.	She has green eyes.			A1							es_ES			es-wrd-0169	es word body a1
+la boca	es	word	noun	la	f	las bocas		mouth	Abre la boca.	Open your mouth.			A2							es_ES			es-wrd-0170	es word body a2
+el brazo	es	word	noun	el	m	los brazos		arm	Me he roto el brazo.	I’ve broken my arm.			A2							es_ES			es-wrd-0171	es word body a2
+la pierna	es	word	noun	la	f	las piernas		leg	Me duelen las piernas.	My legs hurt.			A2							es_ES			es-wrd-0172	es word body a2
+el pelo	es	word	noun	el	m	los pelos		hair	Tiene el pelo largo.	She has long hair.			A1							es_ES			es-wrd-0173	es word body a1
+el corazón	es	word	noun	el	m	los corazones		heart	Te lo digo de corazón.	I mean it from the heart.			A2							es_ES			es-wrd-0174	es word body a2
+la espalda	es	word	noun	la	f	las espaldas		back	Me duele la espalda.	My back hurts.			A2							es_ES			es-wrd-0175	es word body a2
+la salud	es	word	noun	la	f			health	¡Salud!	Cheers! / Bless you!			A2							es_ES			es-wrd-0176	es word health a2
+la enfermedad	es	word	noun	la	f	las enfermedades		illness, disease	Es una enfermedad grave.	It’s a serious illness.			B1							es_ES			es-wrd-0177	es word health b1
+la cita	es	word	noun	la	f	las citas		appointment; date	Tengo cita con el dentista.	I have a dentist’s appointment.			A2							es_ES			es-wrd-0178	es word health a2
+la receta	es	word	noun	la	f	las recetas		prescription; recipe	Necesita una receta para este medicamento.	You need a prescription for this medicine.			B1							es_ES			es-wrd-0179	es word health b1
+el tiempo	es	word	noun	el	m	los tiempos		weather; time	¿Qué tiempo hace?	What’s the weather like?			A1							es_ES			es-wrd-0180	es word nature a1
+el sol	es	word	noun	el	m	los soles		sun	Hace sol.	It’s sunny.			A1							es_ES			es-wrd-0181	es word nature a1
+la lluvia	es	word	noun	la	f	las lluvias		rain	Me gusta el ruido de la lluvia.	I like the sound of the rain.			A2							es_ES			es-wrd-0182	es word nature a2
+el mar	es	word	noun	el	m	los mares		sea	Vivimos cerca del mar.	We live near the sea.			A1							es_ES			es-wrd-0183	es word nature a1
+la playa	es	word	noun	la	f	las playas		beach	Vamos a la playa.	Let’s go to the beach.			A1							es_ES			es-wrd-0184	es word nature a1
+la montaña	es	word	noun	la	f	las montañas		mountain	Los fines de semana vamos a la montaña.	At weekends we go to the mountains.			A1							es_ES			es-wrd-0185	es word nature a1
+el río	es	word	noun	el	m	los ríos		river	El río Tajo pasa por Toledo.	The river Tagus flows through Toledo.			A2							es_ES			es-wrd-0186	es word nature a2
+el árbol	es	word	noun	el	m	los árboles		tree	Hay un árbol enorme en el patio.	There’s a huge tree in the courtyard.			A1							es_ES			es-wrd-0187	es word nature a1
+la flor	es	word	noun	la	f	las flores		flower	Te he traído flores.	I’ve brought you flowers.			A1							es_ES			es-wrd-0188	es word nature a1
+el perro	es	word	noun	el	m	los perros		dog	Mi perro se llama Toby.	My dog is called Toby.			A1							es_ES			es-wrd-0189	es word nature a1
+el gato	es	word	noun	el	m	los gatos		cat	El gato duerme en el sofá.	The cat sleeps on the sofa.			A1							es_ES			es-wrd-0190	es word nature a1
+el campo	es	word	noun	el	m	los campos		countryside; field	Prefiero vivir en el campo.	I’d rather live in the countryside.			A2							es_ES			es-wrd-0191	es word nature a2
+la ropa	es	word	noun	la	f	las ropas		clothes	Tengo que lavar la ropa.	I have to wash the clothes.			A1							es_ES			es-wrd-0192	es word clothes a1
+la camisa	es	word	noun	la	f	las camisas		shirt	Lleva una camisa blanca.	He’s wearing a white shirt.			A1							es_ES			es-wrd-0193	es word clothes a1
+los pantalones	es	word	noun	los	m			trousers	Estos pantalones me quedan grandes.	These trousers are too big for me.			A1							es_ES			es-wrd-0194	es word clothes a1
+el vestido	es	word	noun	el	m	los vestidos		dress	¡Qué vestido tan bonito!	What a lovely dress!			A1							es_ES			es-wrd-0195	es word clothes a1
+los zapatos	es	word	noun	los	m			shoes	Necesito zapatos nuevos.	I need new shoes.			A1							es_ES			es-wrd-0196	es word clothes a1
+el abrigo	es	word	noun	el	m	los abrigos		coat	Ponte el abrigo, hace frío.	Put your coat on, it’s cold.			A2							es_ES			es-wrd-0197	es word clothes a2
+la talla	es	word	noun	la	f	las tallas		size (clothes)	¿Qué talla usa?	What size are you?			A2							es_ES			es-wrd-0198	es word clothes a2
+la música	es	word	noun	la	f	las músicas		music	Escucho música en el coche.	I listen to music in the car.			A1							es_ES			es-wrd-0199	es word culture a1
+la película	es	word	noun	la	f	las películas		film	Vamos a ver una película.	Let’s watch a film.			A1							es_ES			es-wrd-0200	es word culture a1
+el cine	es	word	noun	el	m	los cines		cinema	Los sábados vamos al cine.	On Saturdays we go to the cinema.			A1							es_ES			es-wrd-0201	es word culture a1
+la canción	es	word	noun	la	f	las canciones		song	Es mi canción favorita.	It’s my favourite song.			A1							es_ES			es-wrd-0202	es word culture a1
+el fútbol	es	word	noun	el	m	los fútboles		football	Mi hijo juega al fútbol.	My son plays football.			A1							es_ES			es-wrd-0203	es word culture a1
+la fiesta	es	word	noun	la	f	las fiestas		party; festival	¿Vienes a la fiesta?	Are you coming to the party?			A1							es_ES			es-wrd-0204	es word culture a1
+el partido	es	word	noun	el	m	los partidos		match; party (political)	¿Has visto el partido?	Did you see the match?			A2							es_ES			es-wrd-0205	es word culture a2
+el regalo	es	word	noun	el	m	los regalos		present, gift	Este regalo es para ti.	This present is for you.			A1							es_ES			es-wrd-0206	es word culture a1
+la noticia	es	word	noun	la	f	las noticias		piece of news	Tengo una buena noticia.	I have some good news.			A2							es_ES			es-wrd-0207	es word society a2
+el periódico	es	word	noun	el	m	los periódicos		newspaper	Leo el periódico cada mañana.	I read the paper every morning.			A2							es_ES			es-wrd-0208	es word society a2
+el gobierno	es	word	noun	el	m	los gobiernos		government	El gobierno ha anunciado nuevas medidas.	The government has announced new measures.			B1							es_ES			es-wrd-0209	es word society b1
+la ley	es	word	noun	la	f	las leyes		law	Es la ley.	It’s the law.			B1							es_ES			es-wrd-0210	es word society b1
+el medio ambiente	es	word	noun	el	m			environment	Hay que proteger el medio ambiente.	We must protect the environment.			B1							es_ES			es-wrd-0211	es word society b1
+la sociedad	es	word	noun	la	f	las sociedades		society	Vivimos en una sociedad muy diversa.	We live in a very diverse society.			B1							es_ES			es-wrd-0212	es word society b1
+el desarrollo	es	word	noun	el	m	los desarrollos		development	El desarrollo de la ciudad ha sido rápido.	The city’s development has been fast.			B2							es_ES			es-wrd-0213	es word society b2
+el éxito	es	word	noun	el	m	los éxitos		success	La fiesta fue un éxito.	The party was a success.			B1							es_ES			es-wrd-0214	es word feelings b1
+el miedo	es	word	noun	el	m	los miedos		fear	Tengo miedo de los perros.	I’m afraid of dogs.			A2							es_ES			es-wrd-0215	es word feelings a2
+el amor	es	word	noun	el	m	los amores		love	El amor lo puede todo.	Love conquers all.			A2							es_ES			es-wrd-0216	es word feelings a2
+la suerte	es	word	noun	la	f	las suertes		luck	¡Buena suerte!	Good luck!			A2							es_ES			es-wrd-0217	es word feelings a2
+la alegría	es	word	noun	la	f	las alegrías		joy	¡Qué alegría verte!	How lovely to see you!			B1							es_ES			es-wrd-0218	es word feelings b1
+la queja	es	word	noun	la	f	las quejas		complaint	Quiero poner una queja.	I want to make a complaint.			B2							es_ES			es-wrd-0219	es word feelings b2
+el ruido	es	word	noun	el	m	los ruidos		noise	Hay mucho ruido en esta calle.	There’s a lot of noise in this street.			A2							es_ES			es-wrd-0220	es word home a2
+el móvil	es	word	noun	el	m	los móviles		mobile phone	Me he dejado el móvil en casa.	I’ve left my phone at home.			A1							es_ES			es-wrd-0221	es word work a1
+la aplicación	es	word	noun	la	f	las aplicaciones		app; application	Descarga la aplicación del banco.	Download the bank’s app.			B1							es_ES			es-wrd-0222	es word work b1
+la contraseña	es	word	noun	la	f	las contraseñas		password	He olvidado la contraseña.	I’ve forgotten my password.			B1							es_ES			es-wrd-0223	es word work b1
+ser	es	word	verb			soy, eres, es …; fui; he sido		to be (what, who)	Soy de Argentina.	I’m from Argentina.			A1							es_ES			es-wrd-0224	es word basic a1
+estar	es	word	verb			estoy, estás, está …; estuve; he estado		to be (where, how)	Estoy muy cansada.	I’m very tired.			A1							es_ES			es-wrd-0225	es word basic a1
+tener	es	word	verb			tengo, tienes, tiene …; tuve; he tenido		to have	Tengo dos hermanos.	I have two brothers.			A1							es_ES			es-wrd-0226	es word basic a1
+haber	es	word	verb			he, has, ha …; hube; he habido		to have (auxiliary); hay = there is	Hay un bar en la esquina.	There’s a bar on the corner.			A1							es_ES			es-wrd-0227	es word basic a1
+hacer	es	word	verb			hago, haces, hace …; hice; he hecho		to do, make	¿Qué haces?	What are you doing?			A1							es_ES			es-wrd-0228	es word basic a1
+ir	es	word	verb			voy, vas, va …; fui; he ido		to go	Vamos a la playa.	We’re going to the beach.			A1							es_ES			es-wrd-0229	es word basic a1
+venir	es	word	verb			vengo, vienes, viene …; vine; he venido		to come	¿Vienes conmigo?	Are you coming with me?			A1							es_ES			es-wrd-0230	es word basic a1
+poder	es	word	verb			puedo, puedes, puede …; pude; he podido		can, be able to	¿Puedes ayudarme?	Can you help me?			A1							es_ES			es-wrd-0231	es word basic a1
+querer	es	word	verb			quiero, quieres, quiere …; quise; he querido		to want; to love	Quiero un café.	I want a coffee.			A1							es_ES			es-wrd-0232	es word basic a1
+saber	es	word	verb			sé, sabes, sabe …; supe; he sabido		to know (a fact, how to)	No sé nadar.	I can’t swim.			A1							es_ES			es-wrd-0233	es word basic a1
+conocer	es	word	verb			conozco, conoces, conoce …; conocí; he conocido		to know (a person, a place)	¿Conoces Barcelona?	Do you know Barcelona?			A1							es_ES			es-wrd-0234	es word basic a1
+decir	es	word	verb			digo, dices, dice …; dije; he dicho		to say, tell	¿Qué dices?	What are you saying?			A1							es_ES			es-wrd-0235	es word basic a1
+dar	es	word	verb			doy, das, da …; di; he dado		to give	Te doy mi número.	I’ll give you my number.			A1							es_ES			es-wrd-0236	es word basic a1
+ver	es	word	verb			veo, ves, ve …; vi; he visto		to see; to watch	¿Ves aquel edificio?	Can you see that building?			A1							es_ES			es-wrd-0237	es word basic a1
+poner	es	word	verb			pongo, pones, pone …; puse; he puesto		to put	¿Dónde pongo las maletas?	Where shall I put the suitcases?			A1							es_ES			es-wrd-0238	es word basic a1
+salir	es	word	verb			salgo, sales, sale …; salí; he salido		to go out, leave	Salgo de casa a las ocho.	I leave home at eight.			A1							es_ES			es-wrd-0239	es word basic a1
+hablar	es	word	verb			hablo, hablas, habla …; hablé; he hablado		to speak, talk	Hablo un poco de español.	I speak a little Spanish.			A1							es_ES			es-wrd-0240	es word basic a1
+trabajar	es	word	verb			trabajo, trabajas, trabaja …; trabajé; he trabajado		to work	Trabajo en una tienda.	I work in a shop.			A1							es_ES			es-wrd-0241	es word work a1
+estudiar	es	word	verb			estudio, estudias, estudia …; estudié; he estudiado		to study	Estudio Derecho.	I study law.			A1							es_ES			es-wrd-0242	es word school a1
+comer	es	word	verb			como, comes, come …; comí; he comido		to eat; to have lunch	Comemos a las dos.	We have lunch at two.			A1							es_ES			es-wrd-0243	es word food a1
+beber	es	word	verb			bebo, bebes, bebe …; bebí; he bebido		to drink	No bebo alcohol.	I don’t drink alcohol.			A1							es_ES			es-wrd-0244	es word food a1
+vivir	es	word	verb			vivo, vives, vive …; viví; he vivido		to live	Vivo en Málaga.	I live in Málaga.			A1							es_ES			es-wrd-0245	es word basic a1
+escribir	es	word	verb			escribo, escribes, escribe …; escribí; he escrito		to write	Te escribo un mensaje.	I’ll write you a message.			A1							es_ES			es-wrd-0246	es word school a1
+leer	es	word	verb			leo, lees, lee …; leí; he leído		to read	Me gusta leer en la cama.	I like reading in bed.			A1							es_ES			es-wrd-0247	es word school a1
+llamar	es	word	verb			llamo, llamas, llama …; llamé; he llamado		to call	Te llamo mañana.	I’ll call you tomorrow.			A1							es_ES			es-wrd-0248	es word basic a1
+llamarse	es	word	verb			me llamo, te llamas, se llama …; me llamé; me he llamado		to be called	¿Cómo te llamas?	What’s your name?			A1							es_ES			es-wrd-0249	es word people a1
+mirar	es	word	verb			miro, miras, mira …; miré; he mirado		to look (at)	Mira esto.	Look at this.			A1							es_ES			es-wrd-0250	es word basic a1
+escuchar	es	word	verb			escucho, escuchas, escucha …; escuché; he escuchado		to listen (to)	Escucha, es importante.	Listen, it’s important.			A1							es_ES			es-wrd-0251	es word basic a1
+comprar	es	word	verb			compro, compras, compra …; compré; he comprado		to buy	Voy a comprar pan.	I’m going to buy bread.			A1							es_ES			es-wrd-0252	es word money a1
+pagar	es	word	verb			pago, pagas, paga …; pagué; he pagado		to pay	Pago yo.	I’ll pay.			A1							es_ES			es-wrd-0253	es word money a1
+tomar	es	word	verb			tomo, tomas, toma …; tomé; he tomado		to take; to have (food, drink)	¿Qué vas a tomar?	What are you going to have?			A1							es_ES			es-wrd-0254	es word food a1
+llegar	es	word	verb			llego, llegas, llega …; llegué; he llegado		to arrive	El tren llega a las tres.	The train arrives at three.			A1							es_ES			es-wrd-0255	es word travel a1
+viajar	es	word	verb			viajo, viajas, viaja …; viajé; he viajado		to travel	Me encanta viajar.	I love travelling.			A1							es_ES			es-wrd-0256	es word travel a1
+esperar	es	word	verb			espero, esperas, espera …; esperé; he esperado		to wait; to hope	Espérame aquí.	Wait for me here.			A1							es_ES			es-wrd-0257	es word basic a1
+necesitar	es	word	verb			necesito, necesitas, necesita …; necesité; he necesitado		to need	Necesito ayuda.	I need help.			A1							es_ES			es-wrd-0258	es word basic a1
+buscar	es	word	verb			busco, buscas, busca …; busqué; he buscado		to look for	Busco las llaves.	I’m looking for the keys.			A1							es_ES			es-wrd-0259	es word basic a1
+encontrar	es	word	verb			encuentro, encuentras, encuentra …; encontré; he encontrado		to find	No encuentro mi móvil.	I can’t find my phone.			A1							es_ES			es-wrd-0260	es word basic a1
+pensar	es	word	verb			pienso, piensas, piensa …; pensé; he pensado		to think	¿Qué piensas?	What do you think?			A1							es_ES			es-wrd-0261	es word ideas a1
+empezar	es	word	verb			empiezo, empiezas, empieza …; empecé; he empezado		to begin, start	La clase empieza a las nueve.	The class starts at nine.			A1							es_ES			es-wrd-0262	es word time a1
+cerrar	es	word	verb			cierro, cierras, cierra …; cerré; he cerrado		to close	¿A qué hora cierra la tienda?	What time does the shop close?			A1							es_ES			es-wrd-0263	es word town a1
+abrir	es	word	verb			abro, abres, abre …; abrí; he abierto		to open	Abre la ventana.	Open the window.			A1							es_ES			es-wrd-0264	es word home a1
+preferir	es	word	verb			prefiero, prefieres, prefiere …; preferí; he preferido		to prefer	Prefiero el té.	I prefer tea.			A1							es_ES			es-wrd-0265	es word food a1
+entender	es	word	verb			entiendo, entiendes, entiende …; entendí; he entendido		to understand	No entiendo la pregunta.	I don’t understand the question.			A1							es_ES			es-wrd-0266	es word school a1
+dormir	es	word	verb			duermo, duermes, duerme …; dormí; he dormido		to sleep	Duermo ocho horas.	I sleep eight hours.			A1							es_ES			es-wrd-0267	es word home a1
+volver	es	word	verb			vuelvo, vuelves, vuelve …; volví; he vuelto		to come back, return	Vuelvo a las seis.	I’ll be back at six.			A1							es_ES			es-wrd-0268	es word basic a1
+costar	es	word	verb			cuesto, cuestas, cuesta …; costé; he costado		to cost	¿Cuánto cuesta?	How much does it cost?			A1							es_ES			es-wrd-0269	es word money a1
+jugar	es	word	verb			juego, juegas, juega …; jugué; he jugado		to play (a game, sport)	Juego al tenis los sábados.	I play tennis on Saturdays.			A1							es_ES			es-wrd-0270	es word culture a1
+pedir	es	word	verb			pido, pides, pide …; pedí; he pedido		to ask for; to order	Pido la cuenta.	I’ll ask for the bill.			A1							es_ES			es-wrd-0271	es word food a1
+repetir	es	word	verb			repito, repites, repite …; repetí; he repetido		to repeat	¿Puede repetir, por favor?	Could you repeat that, please?			A1							es_ES			es-wrd-0272	es word school a1
+seguir	es	word	verb			sigo, sigues, sigue …; seguí; he seguido		to follow; to carry on	Sigue todo recto.	Go straight on.			A2							es_ES			es-wrd-0273	es word travel a2
+levantarse	es	word	verb			me levanto, te levantas, se levanta …; me levanté; me he levantado		to get up	Me levanto a las siete.	I get up at seven.			A1							es_ES			es-wrd-0274	es word home a1
+acostarse	es	word	verb			me acuesto, te acuestas, se acuesta …; me acosté; me he acostado		to go to bed	Me acuesto tarde.	I go to bed late.			A1							es_ES			es-wrd-0275	es word home a1
+ducharse	es	word	verb			me ducho, te duchas, se ducha …; me duché; me he duchado		to have a shower	Me ducho por la mañana.	I shower in the morning.			A1							es_ES			es-wrd-0276	es word home a1
+vestirse	es	word	verb			me visto, te vistes, se viste …; me vestí; me he vestido		to get dressed	Me visto en cinco minutos.	I get dressed in five minutes.			A2							es_ES			es-wrd-0277	es word clothes a2
+sentirse	es	word	verb			me siento, te sientes, se siente …; me sentí; me he sentido		to feel	Me siento mucho mejor.	I feel much better.			A2							es_ES			es-wrd-0278	es word feelings a2
+gustar	es	word	verb			gusto, gustas, gusta …; gusté; he gustado		to please (me gusta = I like)	Me gusta el chocolate.	I like chocolate.			A1							es_ES			es-wrd-0279	es word feelings a1
+encantar	es	word	verb			encanto, encantas, encanta …; encanté; he encantado		to love (me encanta)	Me encanta bailar.	I love dancing.			A1							es_ES			es-wrd-0280	es word feelings a1
+doler	es	word	verb			duelo, dueles, duele …; dolí; he dolido		to hurt	Me duele la cabeza.	I have a headache.			A2							es_ES			es-wrd-0281	es word health a2
+conducir	es	word	verb			conduzco, conduces, conduce …; conduje; he conducido		to drive	No sé conducir.	I can’t drive.			A2							es_ES			es-wrd-0282	es word travel a2
+traer	es	word	verb			traigo, traes, trae …; traje; he traído		to bring	¿Qué traigo?	What shall I bring?			A2							es_ES			es-wrd-0283	es word basic a2
+oír	es	word	verb			oigo, oyes, oye …; oí; he oído		to hear	No te oigo bien.	I can’t hear you well.			A2							es_ES			es-wrd-0284	es word basic a2
+creer	es	word	verb			creo, crees, cree …; creí; he creído		to believe, think	Creo que sí.	I think so.			A2							es_ES			es-wrd-0285	es word ideas a2
+ayudar	es	word	verb			ayudo, ayudas, ayuda …; ayudé; he ayudado		to help	¿Te ayudo?	Shall I help you?			A1							es_ES			es-wrd-0286	es word basic a1
+aprender	es	word	verb			aprendo, aprendes, aprende …; aprendí; he aprendido		to learn	Aprendo español.	I’m learning Spanish.			A1							es_ES			es-wrd-0287	es word school a1
+enseñar	es	word	verb			enseño, enseñas, enseña …; enseñé; he enseñado		to teach; to show	Te enseño la casa.	I’ll show you the house.			A2							es_ES			es-wrd-0288	es word school a2
+preguntar	es	word	verb			pregunto, preguntas, pregunta …; pregunté; he preguntado		to ask (a question)	Pregunta al camarero.	Ask the waiter.			A1							es_ES			es-wrd-0289	es word school a1
+contestar	es	word	verb			contesto, contestas, contesta …; contesté; he contestado		to answer	No contesta al teléfono.	She’s not answering the phone.			A2							es_ES			es-wrd-0290	es word basic a2
+cocinar	es	word	verb			cocino, cocinas, cocina …; cociné; he cocinado		to cook	Mi padre cocina muy bien.	My father cooks very well.			A1							es_ES			es-wrd-0291	es word food a1
+limpiar	es	word	verb			limpio, limpias, limpia …; limpié; he limpiado		to clean	Hoy limpio la casa.	Today I’m cleaning the house.			A2							es_ES			es-wrd-0292	es word home a2
+lavar	es	word	verb			lavo, lavas, lava …; lavé; he lavado		to wash	Lava los platos.	Wash the dishes.			A2							es_ES			es-wrd-0293	es word home a2
+cambiar	es	word	verb			cambio, cambias, cambia …; cambié; he cambiado		to change	Quiero cambiar de trabajo.	I want to change jobs.			A2							es_ES			es-wrd-0294	es word basic a2
+dejar	es	word	verb			dejo, dejas, deja …; dejé; he dejado		to leave; to let; dejar de = stop	Deja las llaves en la mesa.	Leave the keys on the table.			A2							es_ES			es-wrd-0295	es word basic a2
+llevar	es	word	verb			llevo, llevas, lleva …; llevé; he llevado		to carry; to wear; to take	Llevo un vestido rojo.	I’m wearing a red dress.			A2							es_ES			es-wrd-0296	es word clothes a2
+quedar	es	word	verb			quedo, quedas, queda …; quedé; he quedado		to meet up; to be left; to fit	¿Quedamos a las ocho?	Shall we meet at eight?			A2							es_ES			es-wrd-0297	es word basic a2
+quedarse	es	word	verb			me quedo, te quedas, se queda …; me quedé; me he quedado		to stay	Me quedo en casa.	I’m staying at home.			A2							es_ES			es-wrd-0298	es word basic a2
+parecer	es	word	verb			parezco, pareces, parece …; parecí; he parecido		to seem	Parece fácil.	It looks easy.			A2							es_ES			es-wrd-0299	es word ideas a2
+olvidar	es	word	verb			olvido, olvidas, olvida …; olvidé; he olvidado		to forget	No olvides el paraguas.	Don’t forget the umbrella.			A2							es_ES			es-wrd-0300	es word basic a2
+recordar	es	word	verb			recuerdo, recuerdas, recuerda …; recordé; he recordado		to remember	No recuerdo su nombre.	I can’t remember his name.			A2							es_ES			es-wrd-0301	es word basic a2
+perder	es	word	verb			pierdo, pierdes, pierde …; perdí; he perdido		to lose; to miss	He perdido el tren.	I’ve missed the train.			A2							es_ES			es-wrd-0302	es word basic a2
+ganar	es	word	verb			gano, ganas, gana …; gané; he ganado		to win; to earn	Gana mucho dinero.	He earns a lot of money.			A2							es_ES			es-wrd-0303	es word money a2
+terminar	es	word	verb			termino, terminas, termina …; terminé; he terminado		to finish	¿Has terminado?	Have you finished?			A2							es_ES			es-wrd-0304	es word basic a2
+intentar	es	word	verb			intento, intentas, intenta …; intenté; he intentado		to try	Voy a intentarlo.	I’m going to try.			A2							es_ES			es-wrd-0305	es word basic a2
+decidir	es	word	verb			decido, decides, decide …; decidí; he decidido		to decide	Todavía no he decidido.	I haven’t decided yet.			B1							es_ES			es-wrd-0306	es word ideas b1
+explicar	es	word	verb			explico, explicas, explica …; expliqué; he explicado		to explain	¿Me lo explicas?	Will you explain it to me?			A2							es_ES			es-wrd-0307	es word school a2
+mandar	es	word	verb			mando, mandas, manda …; mandé; he mandado		to send; to order	Te mando una foto.	I’ll send you a photo.			A2							es_ES			es-wrd-0308	es word work a2
+usar	es	word	verb			uso, usas, usa …; usé; he usado		to use	¿Usas mucho el móvil?	Do you use your phone a lot?			A2							es_ES			es-wrd-0309	es word basic a2
+alquilar	es	word	verb			alquilo, alquilas, alquila …; alquilé; he alquilado		to rent	Alquilamos un coche.	We rented a car.			B1							es_ES			es-wrd-0310	es word travel b1
+reservar	es	word	verb			reservo, reservas, reserva …; reservé; he reservado		to book, reserve	Quiero reservar una mesa.	I want to book a table.			A2							es_ES			es-wrd-0311	es word travel a2
+casarse	es	word	verb			me caso, te casas, se casa …; me casé; me he casado		to get married	Se casaron en mayo.	They got married in May.			A2							es_ES			es-wrd-0312	es word family a2
+nacer	es	word	verb			nazco, naces, nace …; nací; he nacido		to be born	Nací en Granada.	I was born in Granada.			A2							es_ES			es-wrd-0313	es word family a2
+morir	es	word	verb			muero, mueres, muere …; morí; he muerto		to die	Mi abuelo murió en 2010.	My grandfather died in 2010.			B1							es_ES			es-wrd-0314	es word family b1
+preocuparse	es	word	verb			me preocupo, te preocupas, se preocupa …; me preocupé; me he preocupado		to worry	No te preocupes.	Don’t worry.			B1							es_ES			es-wrd-0315	es word feelings b1
+enfadarse	es	word	verb			me enfado, te enfadas, se enfada …; me enfadé; me he enfadado		to get angry	Se enfada por todo.	He gets angry about everything.			B1							es_ES			es-wrd-0316	es word feelings b1
+divertirse	es	word	verb			me divierto, te diviertes, se divierte …; me divertí; me he divertido		to have fun	¡Que os divirtáis!	Have fun!			B1							es_ES			es-wrd-0317	es word feelings b1
+aburrirse	es	word	verb			me aburro, te aburres, se aburre …; me aburrí; me he aburrido		to get bored	Me aburro en casa.	I get bored at home.			B1							es_ES			es-wrd-0318	es word feelings b1
+darse cuenta	es	word	verb			me doy cuenta, te das cuenta, se da cuenta …; me di cuenta; me he dado cuenta		to realise	No me di cuenta.	I didn’t realise.			B1							es_ES			es-wrd-0319	es word ideas b1
+conseguir	es	word	verb			consigo, consigues, consigue …; conseguí; he conseguido		to get, achieve	¡Lo he conseguido!	I’ve done it!			B1							es_ES			es-wrd-0320	es word basic b1
+mejorar	es	word	verb			mejoro, mejoras, mejora …; mejoré; he mejorado		to improve	Tu español ha mejorado mucho.	Your Spanish has improved a lot.			B1							es_ES			es-wrd-0321	es word basic b1
+desarrollar	es	word	verb			desarrollo, desarrollas, desarrolla …; desarrollé; he desarrollado		to develop	La empresa desarrolla aplicaciones.	The company develops apps.			B2							es_ES			es-wrd-0322	es word work b2
+aprovechar	es	word	verb			aprovecho, aprovechas, aprovecha …; aproveché; he aprovechado		to make the most of	Aprovecha el buen tiempo.	Make the most of the good weather.			B2							es_ES			es-wrd-0323	es word basic b2
+lograr	es	word	verb			logro, logras, logra …; logré; he logrado		to manage to, achieve	Logró terminar a tiempo.	She managed to finish on time.			B2							es_ES			es-wrd-0324	es word basic b2
+sugerir	es	word	verb			sugiero, sugieres, sugiere …; sugerí; he sugerido		to suggest	Te sugiero otro restaurante.	I suggest another restaurant.			B2							es_ES			es-wrd-0325	es word ideas b2
+exigir	es	word	verb			exijo, exiges, exige …; exigí; he exigido		to demand	Exijo una explicación.	I demand an explanation.			C1							es_ES			es-wrd-0326	es word ideas c1
+grande	es	word	adjective			grande, grandes		big, large; great	Es una casa muy grande.	It’s a very big house.			A1							es_ES			es-wrd-0327	es word describe a1
+pequeño	es	word	adjective			pequeño, pequeña, pequeños, pequeñas		small, little	Mi piso es pequeño.	My flat is small.			A1							es_ES			es-wrd-0328	es word describe a1
+bueno	es	word	adjective			bueno, buena, buenos, buenas		good	Es un buen libro.	It’s a good book.			A1							es_ES			es-wrd-0329	es word describe a1
+malo	es	word	adjective			malo, mala, malos, malas		bad	Hace mal tiempo.	The weather is bad.			A1							es_ES			es-wrd-0330	es word describe a1
+nuevo	es	word	adjective			nuevo, nueva, nuevos, nuevas		new	Tengo un coche nuevo.	I have a new car.			A1							es_ES			es-wrd-0331	es word describe a1
+viejo	es	word	adjective			viejo, vieja, viejos, viejas		old	Es un edificio muy viejo.	It’s a very old building.			A1							es_ES			es-wrd-0332	es word describe a1
+joven	es	word	adjective			joven, jóvenes		young	Es muy joven para ese trabajo.	He’s very young for that job.			A1							es_ES			es-wrd-0333	es word describe a1
+alto	es	word	adjective			alto, alta, altos, altas		tall, high	Mi hermano es muy alto.	My brother is very tall.			A1							es_ES			es-wrd-0334	es word describe a1
+bajo	es	word	adjective			bajo, baja, bajos, bajas		short, low	Mi abuela es bajita.	My grandmother is quite short.			A1							es_ES			es-wrd-0335	es word describe a1
+bonito	es	word	adjective			bonito, bonita, bonitos, bonitas		pretty, nice	¡Qué bonito!	How nice!			A1							es_ES			es-wrd-0336	es word describe a1
+guapo	es	word	adjective			guapo, guapa, guapos, guapas		good-looking	Tu novio es muy guapo.	Your boyfriend is very good-looking.			A1							es_ES			es-wrd-0337	es word describe a1
+feo	es	word	adjective			feo, fea, feos, feas		ugly	El edificio es bastante feo.	The building is rather ugly.			A1							es_ES			es-wrd-0338	es word describe a1
+caro	es	word	adjective			caro, cara, caros, caras		expensive	Este restaurante es muy caro.	This restaurant is very expensive.			A1							es_ES			es-wrd-0339	es word money a1
+barato	es	word	adjective			barato, barata, baratos, baratas		cheap	El autobús es más barato.	The bus is cheaper.			A1							es_ES			es-wrd-0340	es word money a1
+fácil	es	word	adjective			fácil, fáciles		easy	El examen fue fácil.	The exam was easy.			A1							es_ES			es-wrd-0341	es word school a1
+difícil	es	word	adjective			difícil, difíciles		difficult	El español no es difícil.	Spanish isn’t difficult.			A1							es_ES			es-wrd-0342	es word school a1
+importante	es	word	adjective			importante, importantes		important	Es muy importante.	It’s very important.			A1							es_ES			es-wrd-0343	es word ideas a1
+interesante	es	word	adjective			interesante, interesantes		interesting	Es un libro interesante.	It’s an interesting book.			A1							es_ES			es-wrd-0344	es word ideas a1
+simpático	es	word	adjective			simpático, simpática, simpáticos, simpáticas		nice, friendly	Tus amigos son muy simpáticos.	Your friends are very nice.			A1							es_ES			es-wrd-0345	es word people a1
+contento	es	word	adjective			contento, contenta, contentos, contentas		happy, pleased	Estoy muy contenta.	I’m very happy.			A1							es_ES			es-wrd-0346	es word feelings a1
+cansado	es	word	adjective			cansado, cansada, cansados, cansadas		tired	Estoy cansado.	I’m tired.			A1							es_ES			es-wrd-0347	es word feelings a1
+triste	es	word	adjective			triste, tristes		sad	¿Por qué estás triste?	Why are you sad?			A1							es_ES			es-wrd-0348	es word feelings a1
+enfermo	es	word	adjective			enfermo, enferma, enfermos, enfermas		ill	Estoy enfermo.	I’m ill.			A1							es_ES			es-wrd-0349	es word health a1
+feliz	es	word	adjective			feliz, felices		happy	¡Feliz Navidad!	Merry Christmas!			A1							es_ES			es-wrd-0350	es word feelings a1
+nervioso	es	word	adjective			nervioso, nerviosa, nerviosos, nerviosas		nervous	Estoy nervioso por el examen.	I’m nervous about the exam.			A2							es_ES			es-wrd-0351	es word feelings a2
+tranquilo	es	word	adjective			tranquilo, tranquila, tranquilos, tranquilas		calm, quiet	Es un pueblo muy tranquilo.	It’s a very quiet village.			A2							es_ES			es-wrd-0352	es word describe a2
+rápido	es	word	adjective			rápido, rápida, rápidos, rápidas		fast	El AVE es muy rápido.	The AVE is very fast.			A1							es_ES			es-wrd-0353	es word describe a1
+lento	es	word	adjective			lento, lenta, lentos, lentas		slow	Internet va muy lento.	The internet is very slow.			A2							es_ES			es-wrd-0354	es word describe a2
+caliente	es	word	adjective			caliente, calientes		hot (to the touch)	El café está muy caliente.	The coffee is very hot.			A1							es_ES			es-wrd-0355	es word food a1
+frío	es	word	adjective			frío, fría, fríos, frías		cold	La sopa está fría.	The soup is cold.			A1							es_ES			es-wrd-0356	es word food a1
+rico	es	word	adjective			rico, rica, ricos, ricas		tasty; rich	¡Qué rico está!	It’s delicious!			A1							es_ES			es-wrd-0357	es word food a1
+cerca	es	word	adverb					near, close	Vivo cerca.	I live nearby.			A1							es_ES			es-wrd-0358	es word town a1
+lejos	es	word	adverb					far	El aeropuerto está lejos.	The airport is far away.			A1							es_ES			es-wrd-0359	es word town a1
+libre	es	word	adjective			libre, libres		free (not busy)	¿Está libre esta silla?	Is this chair free?			A1							es_ES			es-wrd-0360	es word basic a1
+lleno	es	word	adjective			lleno, llena, llenos, llenas		full	El tren va lleno.	The train is full.			A2							es_ES			es-wrd-0361	es word basic a2
+vacío	es	word	adjective			vacío, vacía, vacíos, vacías		empty	La nevera está vacía.	The fridge is empty.			A2							es_ES			es-wrd-0362	es word home a2
+abierto	es	word	adjective			abierto, abierta, abiertos, abiertas		open	¿Está abierto el museo?	Is the museum open?			A1							es_ES			es-wrd-0363	es word town a1
+cerrado	es	word	adjective			cerrado, cerrada, cerrados, cerradas		closed	Está cerrado los domingos.	It’s closed on Sundays.			A1							es_ES			es-wrd-0364	es word town a1
+rojo	es	word	adjective			rojo, roja, rojos, rojas		red	Un vestido rojo.	A red dress.			A1							es_ES			es-wrd-0365	es word colour a1
+azul	es	word	adjective			azul, azules		blue	Tiene los ojos azules.	She has blue eyes.			A1							es_ES			es-wrd-0366	es word colour a1
+verde	es	word	adjective			verde, verdes		green	Las montañas están verdes.	The mountains are green.			A1							es_ES			es-wrd-0367	es word colour a1
+blanco	es	word	adjective			blanco, blanca, blancos, blancas		white	Una camisa blanca.	A white shirt.			A1							es_ES			es-wrd-0368	es word colour a1
+negro	es	word	adjective			negro, negra, negros, negras		black	Un gato negro.	A black cat.			A1							es_ES			es-wrd-0369	es word colour a1
+amarillo	es	word	adjective			amarillo, amarilla, amarillos, amarillas		yellow	El sol es amarillo.	The sun is yellow.			A1							es_ES			es-wrd-0370	es word colour a1
+español	es	word	adjective			español, española, españoles, españolas		Spanish	La comida española es muy rica.	Spanish food is delicious.			A1							es_ES			es-wrd-0371	es word people a1
+inglés	es	word	adjective			inglés, inglesa, ingleses, inglesas		English	Mi profesora es inglesa.	My teacher is English.			A1							es_ES			es-wrd-0372	es word people a1
+alemán	es	word	adjective			alemán, alemana, alemanes, alemanas		German	Conduce un coche alemán.	He drives a German car.			A1							es_ES			es-wrd-0373	es word people a1
+trabajador	es	word	adjective			trabajador, trabajadora, trabajadores, trabajadoras		hard-working	Es muy trabajadora.	She’s very hard-working.			A2							es_ES			es-wrd-0374	es word people a2
+amable	es	word	adjective			amable, amables		kind	Gracias, es usted muy amable.	Thank you, you’re very kind.			A2							es_ES			es-wrd-0375	es word people a2
+listo	es	word	adjective			listo, lista, listos, listas		clever (ser); ready (estar)	¿Estás listo?	Are you ready?			A2							es_ES			es-wrd-0376	es word people a2
+aburrido	es	word	adjective			aburrido, aburrida, aburridos, aburridas		boring (ser); bored (estar)	La película es aburrida.	The film is boring.			A2							es_ES			es-wrd-0377	es word feelings a2
+preocupado	es	word	adjective			preocupado, preocupada, preocupados, preocupadas		worried	Estoy preocupada por mi madre.	I’m worried about my mother.			B1							es_ES			es-wrd-0378	es word feelings b1
+orgulloso	es	word	adjective			orgulloso, orgullosa, orgullosos, orgullosas		proud	Estoy orgulloso de ti.	I’m proud of you.			B1							es_ES			es-wrd-0379	es word feelings b1
+seguro	es	word	adjective			seguro, segura, seguros, seguras		safe; sure	¿Estás seguro?	Are you sure?			A2							es_ES			es-wrd-0380	es word ideas a2
+peligroso	es	word	adjective			peligroso, peligrosa, peligrosos, peligrosas		dangerous	Es una carretera peligrosa.	It’s a dangerous road.			B1							es_ES			es-wrd-0381	es word describe b1
+necesario	es	word	adjective			necesario, necesaria, necesarios, necesarias		necessary	No es necesario.	It isn’t necessary.			A2							es_ES			es-wrd-0382	es word ideas a2
+posible	es	word	adjective			posible, posibles		possible	Es posible que llueva.	It may rain.			A2							es_ES			es-wrd-0383	es word ideas a2
+propio	es	word	adjective			propio, propia, propios, propias		own	Tiene su propia empresa.	She has her own company.			B1							es_ES			es-wrd-0384	es word ideas b1
+sano	es	word	adjective			sano, sana, sanos, sanas		healthy	Llevo una vida sana.	I lead a healthy life.			B1							es_ES			es-wrd-0385	es word health b1
+grave	es	word	adjective			grave, graves		serious	No es nada grave.	It’s nothing serious.			B1							es_ES			es-wrd-0386	es word health b1
+actual	es	word	adjective			actual, actuales		current, present-day	La situación actual es difícil.	The current situation is difficult.			B2							es_ES			es-wrd-0387	es word society b2
+sostenible	es	word	adjective			sostenible, sostenibles		sustainable	Es un turismo sostenible.	It’s sustainable tourism.			B2							es_ES			es-wrd-0388	es word society b2
+imprescindible	es	word	adjective			imprescindible, imprescindibles		essential	Es imprescindible llevar pasaporte.	It’s essential to bring your passport.			C1							es_ES			es-wrd-0389	es word ideas c1
+muy	es	word	adverb					very	Es muy bonito.	It’s very nice.			A1							es_ES			es-wrd-0390	es word basic a1
+mucho	es	word	adverb					a lot; much	Te quiero mucho.	I love you very much.			A1							es_ES			es-wrd-0391	es word basic a1
+poco	es	word	adverb					a little; not much	Duermo poco.	I don’t sleep much.			A1							es_ES			es-wrd-0392	es word basic a1
+bien	es	word	adverb					well; fine	Estoy bien, gracias.	I’m fine, thanks.			A1							es_ES			es-wrd-0393	es word basic a1
+mal	es	word	adverb					badly	He dormido mal.	I slept badly.			A1							es_ES			es-wrd-0394	es word basic a1
+siempre	es	word	adverb					always	Siempre llega tarde.	He’s always late.			A1							es_ES			es-wrd-0395	es word time a1
+nunca	es	word	adverb					never	Nunca bebo café.	I never drink coffee.			A1							es_ES			es-wrd-0396	es word time a1
+a veces	es	word	adverb					sometimes	A veces voy en bici.	Sometimes I go by bike.			A1							es_ES			es-wrd-0397	es word time a1
+hoy	es	word	adverb					today	Hoy hace calor.	It’s hot today.			A1							es_ES			es-wrd-0398	es word time a1
+mañana	es	word	adverb					tomorrow	Hasta mañana.	See you tomorrow.			A1							es_ES			es-wrd-0399	es word time a1
+ayer	es	word	adverb					yesterday	Ayer fui al cine.	Yesterday I went to the cinema.			A1							es_ES			es-wrd-0400	es word time a1
+ahora	es	word	adverb					now	Ahora no puedo.	I can’t now.			A1							es_ES			es-wrd-0401	es word time a1
+ya	es	word	adverb					already; now	Ya he comido.	I’ve already eaten.			A1							es_ES			es-wrd-0402	es word time a1
+todavía	es	word	adverb					still; yet	Todavía no ha llegado.	He hasn’t arrived yet.			A2							es_ES			es-wrd-0403	es word time a2
+pronto	es	word	adverb					soon; early	¡Hasta pronto!	See you soon!			A1							es_ES			es-wrd-0404	es word time a1
+tarde	es	word	adverb					late	Llego tarde.	I’m late.			A1							es_ES			es-wrd-0405	es word time a1
+temprano	es	word	adverb					early	Me levanto temprano.	I get up early.			A2							es_ES			es-wrd-0406	es word time a2
+aquí	es	word	adverb					here	Ven aquí.	Come here.			A1							es_ES			es-wrd-0407	es word basic a1
+allí	es	word	adverb					there	Allí está el museo.	The museum is over there.			A1							es_ES			es-wrd-0408	es word basic a1
+también	es	word	adverb					also, too	Yo también.	Me too.			A1							es_ES			es-wrd-0409	es word basic a1
+tampoco	es	word	adverb					neither, not either	Yo tampoco.	Me neither.			A1							es_ES			es-wrd-0410	es word basic a1
+quizás	es	word	adverb					maybe, perhaps	Quizás venga mañana.	Maybe she’ll come tomorrow.			B1							es_ES			es-wrd-0411	es word ideas b1
+casi	es	word	adverb					almost	Son casi las diez.	It’s almost ten.			A2							es_ES			es-wrd-0412	es word basic a2
+solo	es	word	adverb					only	Solo tengo diez euros.	I only have ten euros.			A2							es_ES			es-wrd-0413	es word basic a2
+demasiado	es	word	adverb					too (much)	Hablas demasiado rápido.	You speak too fast.			A2							es_ES			es-wrd-0414	es word basic a2
+enseguida	es	word	adverb					right away	Vuelvo enseguida.	I’ll be right back.			B1							es_ES			es-wrd-0415	es word time b1
+sin embargo	es	word	adverb					however	Es caro; sin embargo, merece la pena.	It’s expensive; however, it’s worth it.			B1							es_ES			es-wrd-0416	es word ideas b1
+por cierto	es	word	adverb					by the way	Por cierto, ¿has visto a Ana?	By the way, have you seen Ana?			B1							es_ES			es-wrd-0417	es word ideas b1
+a lo mejor	es	word	adverb					maybe	A lo mejor llueve.	Maybe it’ll rain.			B1							es_ES			es-wrd-0418	es word ideas b1
+hola	es	phrase	phrase					hello	¡Hola! ¿Qué tal?	Hello! How are you?			A1							es_ES			es-wrd-0419	es word basic a1
+adiós	es	phrase	phrase					goodbye	Adiós, hasta mañana.	Goodbye, see you tomorrow.			A1							es_ES			es-wrd-0420	es word basic a1
+gracias	es	phrase	phrase					thank you	Muchas gracias.	Thank you very much.			A1							es_ES			es-wrd-0421	es word basic a1
+por favor	es	phrase	phrase					please	Un café, por favor.	A coffee, please.			A1							es_ES			es-wrd-0422	es word basic a1
+de nada	es	phrase	phrase					you’re welcome	— Gracias. — De nada.	— Thank you. — You’re welcome.			A1							es_ES			es-wrd-0423	es word basic a1
+perdón	es	phrase	phrase					sorry; excuse me	Perdón, ¿dónde está la estación?	Excuse me, where is the station?			A1							es_ES			es-wrd-0424	es word basic a1
+lo siento	es	phrase	phrase					I’m sorry	Lo siento mucho.	I’m very sorry.			A1							es_ES			es-wrd-0425	es word basic a1
+¿qué tal?	es	phrase	phrase					how are you? how was it?	¿Qué tal el viaje?	How was the trip?			A1							es_ES			es-wrd-0426	es word basic a1
+vale	es	phrase	phrase					OK (Spain)	— ¿Quedamos a las ocho? — Vale.	— Shall we meet at eight? — OK.			A1							es_ES			es-wrd-0427	es word basic a1
+¡qué pena!	es	phrase	phrase					what a shame!	¿No puedes venir? ¡Qué pena!	You can’t come? What a shame!			A2							es_ES			es-wrd-0428	es word feelings a2
+tener ganas de	es	phrase	phrase					to feel like	Tengo ganas de ir a la playa.	I feel like going to the beach.			A2							es_ES			es-wrd-0429	es word feelings a2
+echar de menos	es	phrase	phrase					to miss (someone)	Te echo de menos.	I miss you.			B1							es_ES			es-wrd-0430	es word feelings b1
+merecer la pena	es	phrase	phrase					to be worth it	Merece la pena visitar Granada.	Granada is worth visiting.			B1							es_ES			es-wrd-0431	es word ideas b1
+dar igual	es	phrase	phrase					not to matter	Me da igual.	I don’t mind.			B1							es_ES			es-wrd-0432	es word ideas b1
+estar de acuerdo	es	phrase	phrase					to agree	Estoy de acuerdo contigo.	I agree with you.			A2							es_ES			es-wrd-0433	es word ideas a2
+hacer falta	es	phrase	phrase					to be needed	No hace falta.	There’s no need.			B1							es_ES			es-wrd-0434	es word basic b1
+ponerse de acuerdo	es	phrase	phrase					to come to an agreement	No nos ponemos de acuerdo.	We can’t agree.			B2							es_ES			es-wrd-0435	es word ideas b2
+tener en cuenta	es	phrase	phrase					to take into account	Hay que tener en cuenta el precio.	You have to take the price into account.			B2							es_ES			es-wrd-0436	es word ideas b2
+llevarse bien	es	phrase	phrase					to get on well	Me llevo bien con mis compañeros.	I get on well with my colleagues.			B1							es_ES			es-wrd-0437	es word people b1

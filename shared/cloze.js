@@ -54,6 +54,7 @@ ${done ? `<div class="fb"><p class="verdict ${st.ans === q.a ? 'ok' : 'bad'}">${
     const seen = LS.get(P + 'cloze-seen', []); seen.push(q.id + q.s); LS.set(P + 'cloze-seen', seen.slice(-150));
     try { localStorage.setItem('gr-taphint', (+localStorage.getItem('gr-taphint') || 0) + 1); } catch (e) {}
     render();
+    if (window.GRVoice) GRVoice.auto(q.s.replace('___', q.a), L);
   }
   function next() { st.i++; st.ans = null; render(); window.scrollTo(0, 0); }
   function end() {

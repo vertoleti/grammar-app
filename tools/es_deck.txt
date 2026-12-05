@@ -1,0 +1,443 @@
+# Spanish core deck. term|category|meaning|example|example in English|level|theme|extra
+# extra: g=m/f (needed for el agua, el aula …), pl=plural when not regular (pl=same for no change),
+#        f=feminine of an adjective, pl=m pl of an adjective when not regular,
+#        verbs: stem=ie/ue/i/u (present stem change), yo=irregular yo form, pres=six present forms,
+#        pret=six indefinido forms, pp=participle, fut=future stem, impf=six imperfect forms.
+#        tools/build_es_deck.py turns this into the deck and the forms table.
+la persona|noun|person|Es una persona muy amable.|He’s a very kind person.|A1|people|
+el hombre|noun|man|Ese hombre es mi tío.|That man is my uncle.|A1|people|
+la mujer|noun|woman; wife|La mujer del sombrero es mi profesora.|The woman in the hat is my teacher.|A1|people|
+el chico|noun|boy, young man|El chico juega en el jardín.|The boy is playing in the garden.|A1|people|
+la chica|noun|girl, young woman|Las chicas están en la playa.|The girls are at the beach.|A1|people|
+el niño|noun|child, boy|Los niños duermen.|The children are asleep.|A1|people|
+la niña|noun|girl (child)|La niña tiene cinco años.|The girl is five.|A1|people|
+el amigo|noun|friend (male)|Salgo con un amigo esta noche.|I’m going out with a friend tonight.|A1|people|
+la amiga|noun|friend (female)|Mi amiga vive en Valencia.|My friend lives in Valencia.|A1|people|
+el vecino|noun|neighbour|Nuestro vecino es muy simpático.|Our neighbour is very nice.|A2|people|
+la gente|noun|people|Hay mucha gente en la calle.|There are a lot of people in the street.|A1|people|pl=—
+el señor|noun|gentleman; Mr|El señor García no está.|Mr García isn’t in.|A1|people|
+la señora|noun|lady; Mrs|Buenos días, señora.|Good morning, madam.|A1|people|
+el compañero|noun|colleague, classmate|Mi compañero de piso es italiano.|My flatmate is Italian.|A2|people|
+el novio|noun|boyfriend; groom|Su novio es de Bilbao.|Her boyfriend is from Bilbao.|A2|people|
+la novia|noun|girlfriend; bride|La novia llevaba un vestido blanco.|The bride wore a white dress.|A2|people|
+la familia|noun|family|Tengo una familia grande.|I have a big family.|A1|family|
+el padre|noun|father|Mi padre es médico.|My father is a doctor.|A1|family|
+la madre|noun|mother|Mi madre trabaja en un banco.|My mother works in a bank.|A1|family|
+los padres|noun|parents|Mis padres viven en Sevilla.|My parents live in Seville.|A1|family|pl=—
+el hermano|noun|brother|Tengo dos hermanos.|I have two brothers.|A1|family|
+la hermana|noun|sister|Mi hermana es mayor que yo.|My sister is older than me.|A1|family|
+el hijo|noun|son|Su hijo estudia medicina.|Her son is studying medicine.|A1|family|
+la hija|noun|daughter|Tienen una hija de seis años.|They have a six-year-old daughter.|A1|family|
+el abuelo|noun|grandfather|Mi abuelo tiene ochenta años.|My grandfather is eighty.|A1|family|
+la abuela|noun|grandmother|Los domingos comemos con la abuela.|On Sundays we have lunch with grandma.|A1|family|
+el tío|noun|uncle|Mi tío vive en México.|My uncle lives in Mexico.|A1|family|
+la tía|noun|aunt|Mi tía hace una paella buenísima.|My aunt makes a great paella.|A1|family|
+el primo|noun|cousin (male)|Mi primo tiene mi edad.|My cousin is my age.|A1|family|
+el marido|noun|husband|Su marido es profesor.|Her husband is a teacher.|A2|family|
+la esposa|noun|wife|Te presento a mi esposa.|Let me introduce my wife.|A2|family|
+la casa|noun|house; home|Vivimos en una casa con jardín.|We live in a house with a garden.|A1|home|
+el piso|noun|flat; floor (storey)|Mi piso está en el tercer piso.|My flat is on the third floor.|A1|home|
+la habitación|noun|room; bedroom|Mi habitación es pequeña.|My room is small.|A1|home|
+la cocina|noun|kitchen; cooking|La cocina es muy luminosa.|The kitchen is very bright.|A1|home|
+el baño|noun|bathroom|¿Dónde está el baño?|Where is the bathroom?|A1|home|
+el salón|noun|living room|Vemos la tele en el salón.|We watch TV in the living room.|A1|home|
+la mesa|noun|table|Las llaves están en la mesa.|The keys are on the table.|A1|home|
+la silla|noun|chair|Trae otra silla, por favor.|Bring another chair, please.|A1|home|
+la cama|noun|bed|Me voy a la cama.|I’m going to bed.|A1|home|
+la puerta|noun|door|Cierra la puerta, por favor.|Close the door, please.|A1|home|
+la ventana|noun|window|Abre la ventana, hace calor.|Open the window, it’s hot.|A1|home|
+la llave|noun|key|No encuentro las llaves.|I can’t find the keys.|A1|home|
+el jardín|noun|garden|Los niños juegan en el jardín.|The children play in the garden.|A1|home|
+la nevera|noun|fridge|No hay leche en la nevera.|There’s no milk in the fridge.|A2|home|
+el sofá|noun|sofa|Me he dormido en el sofá.|I fell asleep on the sofa.|A2|home|
+la ducha|noun|shower|Me doy una ducha cada mañana.|I have a shower every morning.|A2|home|
+el alquiler|noun|rent|El alquiler es muy caro.|The rent is very expensive.|B1|home|
+la ciudad|noun|city, town|Madrid es una ciudad muy viva.|Madrid is a very lively city.|A1|town|
+el pueblo|noun|village; people (nation)|Mis abuelos viven en un pueblo.|My grandparents live in a village.|A1|town|
+la calle|noun|street|Vivo en esta calle.|I live on this street.|A1|town|
+la plaza|noun|square|Quedamos en la plaza Mayor.|Let’s meet in the Plaza Mayor.|A1|town|
+la tienda|noun|shop|La tienda cierra a las ocho.|The shop closes at eight.|A1|town|
+el mercado|noun|market|Compro la fruta en el mercado.|I buy fruit at the market.|A1|town|
+el banco|noun|bank; bench|El banco está al lado de la farmacia.|The bank is next to the pharmacy.|A1|town|
+la farmacia|noun|pharmacy, chemist’s|¿Hay una farmacia por aquí?|Is there a pharmacy around here?|A1|town|
+el hospital|noun|hospital|Mi madre trabaja en el hospital.|My mother works at the hospital.|A1|town|
+el restaurante|noun|restaurant|Cenamos en un restaurante italiano.|We had dinner at an Italian restaurant.|A1|town|
+el bar|noun|bar, café|Tomamos algo en el bar de la esquina.|We had a drink in the bar on the corner.|A1|town|
+el museo|noun|museum|El museo está cerrado los lunes.|The museum is closed on Mondays.|A1|town|
+la iglesia|noun|church|La iglesia es del siglo XV.|The church is from the 15th century.|A2|town|
+el barrio|noun|neighbourhood|Es un barrio muy tranquilo.|It’s a very quiet neighbourhood.|A2|town|
+el ayuntamiento|noun|town hall|El ayuntamiento está en la plaza.|The town hall is on the square.|B1|town|
+la esquina|noun|corner (street)|Hay un bar en la esquina.|There’s a bar on the corner.|A2|town|
+el tren|noun|train|El tren sale a las cinco.|The train leaves at five.|A1|travel|
+el coche|noun|car|Vamos en coche.|We’re going by car.|A1|travel|
+el autobús|noun|bus|Espero el autobús.|I’m waiting for the bus.|A1|travel|
+el avión|noun|plane|El avión llega con retraso.|The plane is arriving late.|A1|travel|
+la estación|noun|station; season|¿Dónde está la estación?|Where is the station?|A1|travel|
+el aeropuerto|noun|airport|Te recojo en el aeropuerto.|I’ll pick you up at the airport.|A1|travel|
+el billete|noun|ticket (travel)|Un billete de ida y vuelta, por favor.|A return ticket, please.|A1|travel|
+la maleta|noun|suitcase|Mi maleta pesa mucho.|My suitcase is very heavy.|A2|travel|
+el viaje|noun|journey, trip|¡Buen viaje!|Have a good trip!|A1|travel|
+el hotel|noun|hotel|El hotel está cerca de la playa.|The hotel is near the beach.|A1|travel|
+las vacaciones|noun|holiday(s)|Este verano vamos de vacaciones a Galicia.|This summer we’re going on holiday to Galicia.|A1|travel|pl=—
+el pasaporte|noun|passport|No olvides el pasaporte.|Don’t forget your passport.|A2|travel|
+el mapa|noun|map|¿Tienes un mapa de la ciudad?|Do you have a map of the city?|A1|travel|g=m
+el país|noun|country|España es un país muy diverso.|Spain is a very diverse country.|A1|travel|pl=los países
+el retraso|noun|delay|El vuelo tiene una hora de retraso.|The flight is an hour late.|B1|travel|
+el vuelo|noun|flight|El vuelo dura dos horas.|The flight takes two hours.|A2|travel|
+el turista|noun|tourist|En verano hay muchos turistas.|In summer there are a lot of tourists.|A2|travel|g=m
+la comida|noun|food; lunch|La comida española es muy variada.|Spanish food is very varied.|A1|food|
+el desayuno|noun|breakfast|El desayuno está listo.|Breakfast is ready.|A1|food|
+la cena|noun|dinner|La cena es a las nueve.|Dinner is at nine.|A1|food|
+el agua|noun|water|¿Me das un vaso de agua?|Can you give me a glass of water?|A1|food|g=f
+el pan|noun|bread|Compro pan todos los días.|I buy bread every day.|A1|food|
+la leche|noun|milk|Un café con leche, por favor.|A white coffee, please.|A1|food|
+el café|noun|coffee; café|Tomo un café por la mañana.|I have a coffee in the morning.|A1|food|
+el té|noun|tea|¿Prefieres té o café?|Do you prefer tea or coffee?|A1|food|
+el vino|noun|wine|Una copa de vino tinto, por favor.|A glass of red wine, please.|A1|food|
+la cerveza|noun|beer|Dos cervezas, por favor.|Two beers, please.|A1|food|
+la fruta|noun|fruit|Como mucha fruta.|I eat a lot of fruit.|A1|food|
+la manzana|noun|apple|Una manzana al día.|An apple a day.|A1|food|
+el huevo|noun|egg|Necesito seis huevos para la tortilla.|I need six eggs for the omelette.|A1|food|
+la carne|noun|meat|No como carne.|I don’t eat meat.|A1|food|
+el pescado|noun|fish (food)|El pescado está muy fresco.|The fish is very fresh.|A1|food|
+el pollo|noun|chicken|Hoy hay pollo asado.|Today there’s roast chicken.|A1|food|
+el queso|noun|cheese|Me encanta el queso manchego.|I love Manchego cheese.|A1|food|
+el arroz|noun|rice|La paella se hace con arroz.|Paella is made with rice.|A1|food|
+la verdura|noun|vegetables|Hay que comer más verdura.|You need to eat more vegetables.|A1|food|
+la patata|noun|potato|La tortilla lleva patatas y huevos.|Tortilla has potatoes and eggs in it.|A1|food|
+el aceite|noun|oil|El aceite de oliva es muy sano.|Olive oil is very healthy.|A2|food|
+la sal|noun|salt|¿Me pasas la sal?|Can you pass me the salt?|A1|food|pl=—
+el azúcar|noun|sugar|Sin azúcar, gracias.|Without sugar, thanks.|A1|food|pl=—
+el plato|noun|plate; dish|Es un plato típico de Valencia.|It’s a typical dish from Valencia.|A1|food|
+el vaso|noun|glass (for drinking)|Un vaso de agua, por favor.|A glass of water, please.|A1|food|
+la cuenta|noun|bill; account|La cuenta, por favor.|The bill, please.|A1|food|
+el postre|noun|dessert|¿Qué hay de postre?|What’s for dessert?|A2|food|
+la tarta|noun|cake|Hemos hecho una tarta de chocolate.|We’ve made a chocolate cake.|A2|food|
+el hambre|noun|hunger|Tengo mucha hambre.|I’m very hungry.|A1|food|g=f;pl=—
+la sed|noun|thirst|¿Tienes sed?|Are you thirsty?|A1|food|pl=—
+el día|noun|day|Hoy es un día precioso.|Today is a lovely day.|A1|time|g=m
+la semana|noun|week|Trabajo cinco días a la semana.|I work five days a week.|A1|time|
+el mes|noun|month|El mes que viene me mudo.|I’m moving next month.|A1|time|
+el año|noun|year|Tengo treinta años.|I’m thirty years old.|A1|time|
+la hora|noun|hour; time (clock)|¿Qué hora es?|What time is it?|A1|time|
+el minuto|noun|minute|Espera un minuto.|Wait a minute.|A1|time|
+la mañana|noun|morning|Trabajo por la mañana.|I work in the morning.|A1|time|
+la tarde|noun|afternoon, evening|Esta tarde voy al cine.|This afternoon I’m going to the cinema.|A1|time|
+la noche|noun|night|Buenas noches.|Good night.|A1|time|
+el fin de semana|noun|weekend|¿Qué haces el fin de semana?|What are you doing at the weekend?|A1|time|pl=los fines de semana
+el lunes|noun|Monday|El lunes empiezo un trabajo nuevo.|On Monday I start a new job.|A1|time|pl=same
+el verano|noun|summer|En verano hace mucho calor.|It’s very hot in summer.|A1|time|
+el invierno|noun|winter|En invierno nieva en la sierra.|In winter it snows in the mountains.|A1|time|
+la primavera|noun|spring|La primavera es mi estación favorita.|Spring is my favourite season.|A1|time|
+el otoño|noun|autumn|En otoño caen las hojas.|In autumn the leaves fall.|A1|time|
+el cumpleaños|noun|birthday|¡Feliz cumpleaños!|Happy birthday!|A1|time|pl=same
+la fecha|noun|date|¿Cuál es la fecha de hoy?|What’s today’s date?|A2|time|
+el siglo|noun|century|La catedral es del siglo XIII.|The cathedral is from the 13th century.|B1|time|
+la vez|noun|time (occasion)|Es la primera vez que vengo.|It’s the first time I’ve come.|A1|time|
+el momento|noun|moment|Un momento, por favor.|One moment, please.|A1|time|
+el trabajo|noun|work, job|Busco trabajo.|I’m looking for work.|A1|work|
+la oficina|noun|office|La oficina está en el centro.|The office is in the centre.|A1|work|
+la empresa|noun|company, firm|Trabajo en una empresa alemana.|I work for a German company.|A2|work|
+el jefe|noun|boss|Mi jefe es muy exigente.|My boss is very demanding.|A2|work|
+el médico|noun|doctor|Tengo que ir al médico.|I have to go to the doctor.|A1|work|
+el profesor|noun|teacher|La profesora explica muy bien.|The teacher explains things very well.|A1|work|
+el camarero|noun|waiter|El camarero nos trae la carta.|The waiter brings us the menu.|A1|work|
+el sueldo|noun|salary, wages|Me han subido el sueldo.|They’ve given me a pay rise.|B1|work|
+la reunión|noun|meeting|Tengo una reunión a las diez.|I have a meeting at ten.|A2|work|
+el ordenador|noun|computer|Mi ordenador es muy lento.|My computer is very slow.|A1|work|
+el correo|noun|post; email|Te mando el informe por correo.|I’ll send you the report by email.|A2|work|
+el dinero|noun|money|No tengo dinero.|I don’t have any money.|A1|money|
+el precio|noun|price|¿Cuál es el precio?|What’s the price?|A1|money|
+la tarjeta|noun|card|¿Puedo pagar con tarjeta?|Can I pay by card?|A1|money|
+el euro|noun|euro|Cuesta diez euros.|It costs ten euros.|A1|money|
+la escuela|noun|school|Mis hijos van a la escuela a pie.|My children walk to school.|A1|school|
+la universidad|noun|university|Estudio en la Universidad de Salamanca.|I study at the University of Salamanca.|A1|school|
+la clase|noun|class, lesson|La clase empieza a las nueve.|The class starts at nine.|A1|school|
+el libro|noun|book|Estoy leyendo un libro muy bueno.|I’m reading a very good book.|A1|school|
+la palabra|noun|word|¿Qué significa esta palabra?|What does this word mean?|A1|school|
+la pregunta|noun|question|¿Puedo hacer una pregunta?|Can I ask a question?|A1|school|
+la respuesta|noun|answer|No sé la respuesta.|I don’t know the answer.|A1|school|
+el examen|noun|exam|Mañana tengo un examen.|I have an exam tomorrow.|A1|school|pl=los exámenes
+el idioma|noun|language|Hablo tres idiomas.|I speak three languages.|A1|school|g=m
+el problema|noun|problem|No hay ningún problema.|There’s no problem.|A1|ideas|g=m
+la idea|noun|idea|¡Qué buena idea!|What a good idea!|A1|ideas|
+la verdad|noun|truth|Dime la verdad.|Tell me the truth.|A1|ideas|
+la cosa|noun|thing|Tengo muchas cosas que hacer.|I have a lot of things to do.|A1|ideas|
+el tema|noun|topic, subject|Es un tema muy interesante.|It’s a very interesting topic.|A2|ideas|g=m
+la razón|noun|reason; right|Tienes razón.|You’re right.|A2|ideas|
+la vida|noun|life|La vida es bella.|Life is beautiful.|A1|ideas|
+el mundo|noun|world|Quiero viajar por todo el mundo.|I want to travel all over the world.|A1|ideas|
+la historia|noun|history; story|Me encanta la historia de España.|I love Spanish history.|A2|ideas|
+el ejemplo|noun|example|Por ejemplo, ¿cuál?|For example, which one?|A2|ideas|
+la mano|noun|hand|Lávate las manos.|Wash your hands.|A1|body|g=f
+la cabeza|noun|head|Me duele la cabeza.|I have a headache.|A1|body|
+el pie|noun|foot|Voy a pie.|I’m walking.|A1|body|
+el ojo|noun|eye|Tiene los ojos verdes.|She has green eyes.|A1|body|
+la boca|noun|mouth|Abre la boca.|Open your mouth.|A2|body|
+el brazo|noun|arm|Me he roto el brazo.|I’ve broken my arm.|A2|body|
+la pierna|noun|leg|Me duelen las piernas.|My legs hurt.|A2|body|
+el pelo|noun|hair|Tiene el pelo largo.|She has long hair.|A1|body|
+el corazón|noun|heart|Te lo digo de corazón.|I mean it from the heart.|A2|body|
+la espalda|noun|back|Me duele la espalda.|My back hurts.|A2|body|
+la salud|noun|health|¡Salud!|Cheers! / Bless you!|A2|health|pl=—
+la enfermedad|noun|illness, disease|Es una enfermedad grave.|It’s a serious illness.|B1|health|
+la cita|noun|appointment; date|Tengo cita con el dentista.|I have a dentist’s appointment.|A2|health|
+la receta|noun|prescription; recipe|Necesita una receta para este medicamento.|You need a prescription for this medicine.|B1|health|
+el tiempo|noun|weather; time|¿Qué tiempo hace?|What’s the weather like?|A1|nature|
+el sol|noun|sun|Hace sol.|It’s sunny.|A1|nature|
+la lluvia|noun|rain|Me gusta el ruido de la lluvia.|I like the sound of the rain.|A2|nature|
+el mar|noun|sea|Vivimos cerca del mar.|We live near the sea.|A1|nature|
+la playa|noun|beach|Vamos a la playa.|Let’s go to the beach.|A1|nature|
+la montaña|noun|mountain|Los fines de semana vamos a la montaña.|At weekends we go to the mountains.|A1|nature|
+el río|noun|river|El río Tajo pasa por Toledo.|The river Tagus flows through Toledo.|A2|nature|
+el árbol|noun|tree|Hay un árbol enorme en el patio.|There’s a huge tree in the courtyard.|A1|nature|
+la flor|noun|flower|Te he traído flores.|I’ve brought you flowers.|A1|nature|
+el perro|noun|dog|Mi perro se llama Toby.|My dog is called Toby.|A1|nature|
+el gato|noun|cat|El gato duerme en el sofá.|The cat sleeps on the sofa.|A1|nature|
+el campo|noun|countryside; field|Prefiero vivir en el campo.|I’d rather live in the countryside.|A2|nature|
+la ropa|noun|clothes|Tengo que lavar la ropa.|I have to wash the clothes.|A1|clothes|
+la camisa|noun|shirt|Lleva una camisa blanca.|He’s wearing a white shirt.|A1|clothes|
+los pantalones|noun|trousers|Estos pantalones me quedan grandes.|These trousers are too big for me.|A1|clothes|pl=—
+el vestido|noun|dress|¡Qué vestido tan bonito!|What a lovely dress!|A1|clothes|
+los zapatos|noun|shoes|Necesito zapatos nuevos.|I need new shoes.|A1|clothes|pl=—
+el abrigo|noun|coat|Ponte el abrigo, hace frío.|Put your coat on, it’s cold.|A2|clothes|
+la talla|noun|size (clothes)|¿Qué talla usa?|What size are you?|A2|clothes|
+la música|noun|music|Escucho música en el coche.|I listen to music in the car.|A1|culture|
+la película|noun|film|Vamos a ver una película.|Let’s watch a film.|A1|culture|
+el cine|noun|cinema|Los sábados vamos al cine.|On Saturdays we go to the cinema.|A1|culture|
+la canción|noun|song|Es mi canción favorita.|It’s my favourite song.|A1|culture|
+el fútbol|noun|football|Mi hijo juega al fútbol.|My son plays football.|A1|culture|
+la fiesta|noun|party; festival|¿Vienes a la fiesta?|Are you coming to the party?|A1|culture|
+el partido|noun|match; party (political)|¿Has visto el partido?|Did you see the match?|A2|culture|
+el regalo|noun|present, gift|Este regalo es para ti.|This present is for you.|A1|culture|
+la noticia|noun|piece of news|Tengo una buena noticia.|I have some good news.|A2|society|
+el periódico|noun|newspaper|Leo el periódico cada mañana.|I read the paper every morning.|A2|society|
+el gobierno|noun|government|El gobierno ha anunciado nuevas medidas.|The government has announced new measures.|B1|society|
+la ley|noun|law|Es la ley.|It’s the law.|B1|society|
+el medio ambiente|noun|environment|Hay que proteger el medio ambiente.|We must protect the environment.|B1|society|pl=—
+la sociedad|noun|society|Vivimos en una sociedad muy diversa.|We live in a very diverse society.|B1|society|
+el desarrollo|noun|development|El desarrollo de la ciudad ha sido rápido.|The city’s development has been fast.|B2|society|
+el éxito|noun|success|La fiesta fue un éxito.|The party was a success.|B1|feelings|
+el miedo|noun|fear|Tengo miedo de los perros.|I’m afraid of dogs.|A2|feelings|
+el amor|noun|love|El amor lo puede todo.|Love conquers all.|A2|feelings|
+la suerte|noun|luck|¡Buena suerte!|Good luck!|A2|feelings|
+la alegría|noun|joy|¡Qué alegría verte!|How lovely to see you!|B1|feelings|
+la queja|noun|complaint|Quiero poner una queja.|I want to make a complaint.|B2|feelings|
+el ruido|noun|noise|Hay mucho ruido en esta calle.|There’s a lot of noise in this street.|A2|home|
+el móvil|noun|mobile phone|Me he dejado el móvil en casa.|I’ve left my phone at home.|A1|work|
+la aplicación|noun|app; application|Descarga la aplicación del banco.|Download the bank’s app.|B1|work|
+la contraseña|noun|password|He olvidado la contraseña.|I’ve forgotten my password.|B1|work|
+ser|verb|to be (what, who)|Soy de Argentina.|I’m from Argentina.|A1|basic|pres=soy,eres,es,somos,sois,son;pret=fui,fuiste,fue,fuimos,fuisteis,fueron;impf=era,eras,era,éramos,erais,eran
+estar|verb|to be (where, how)|Estoy muy cansada.|I’m very tired.|A1|basic|pres=estoy,estás,está,estamos,estáis,están;pret=estuve,estuviste,estuvo,estuvimos,estuvisteis,estuvieron
+tener|verb|to have|Tengo dos hermanos.|I have two brothers.|A1|basic|pres=tengo,tienes,tiene,tenemos,tenéis,tienen;pret=tuve,tuviste,tuvo,tuvimos,tuvisteis,tuvieron;fut=tendr
+haber|verb|to have (auxiliary); hay = there is|Hay un bar en la esquina.|There’s a bar on the corner.|A1|basic|pres=he,has,ha,hemos,habéis,han;pret=hube,hubiste,hubo,hubimos,hubisteis,hubieron;fut=habr
+hacer|verb|to do, make|¿Qué haces?|What are you doing?|A1|basic|yo=hago;pret=hice,hiciste,hizo,hicimos,hicisteis,hicieron;pp=hecho;fut=har
+ir|verb|to go|Vamos a la playa.|We’re going to the beach.|A1|basic|pres=voy,vas,va,vamos,vais,van;pret=fui,fuiste,fue,fuimos,fuisteis,fueron;impf=iba,ibas,iba,íbamos,ibais,iban
+venir|verb|to come|¿Vienes conmigo?|Are you coming with me?|A1|basic|pres=vengo,vienes,viene,venimos,venís,vienen;pret=vine,viniste,vino,vinimos,vinisteis,vinieron;fut=vendr
+poder|verb|can, be able to|¿Puedes ayudarme?|Can you help me?|A1|basic|stem=ue;pret=pude,pudiste,pudo,pudimos,pudisteis,pudieron;fut=podr
+querer|verb|to want; to love|Quiero un café.|I want a coffee.|A1|basic|stem=ie;pret=quise,quisiste,quiso,quisimos,quisisteis,quisieron;fut=querr
+saber|verb|to know (a fact, how to)|No sé nadar.|I can’t swim.|A1|basic|yo=sé;pret=supe,supiste,supo,supimos,supisteis,supieron;fut=sabr
+conocer|verb|to know (a person, a place)|¿Conoces Barcelona?|Do you know Barcelona?|A1|basic|yo=conozco
+decir|verb|to say, tell|¿Qué dices?|What are you saying?|A1|basic|pres=digo,dices,dice,decimos,decís,dicen;pret=dije,dijiste,dijo,dijimos,dijisteis,dijeron;pp=dicho;fut=dir
+dar|verb|to give|Te doy mi número.|I’ll give you my number.|A1|basic|pres=doy,das,da,damos,dais,dan;pret=di,diste,dio,dimos,disteis,dieron
+ver|verb|to see; to watch|¿Ves aquel edificio?|Can you see that building?|A1|basic|pres=veo,ves,ve,vemos,veis,ven;pret=vi,viste,vio,vimos,visteis,vieron;pp=visto;impf=veía,veías,veía,veíamos,veíais,veían
+poner|verb|to put|¿Dónde pongo las maletas?|Where shall I put the suitcases?|A1|basic|yo=pongo;pret=puse,pusiste,puso,pusimos,pusisteis,pusieron;pp=puesto;fut=pondr
+salir|verb|to go out, leave|Salgo de casa a las ocho.|I leave home at eight.|A1|basic|yo=salgo;fut=saldr
+hablar|verb|to speak, talk|Hablo un poco de español.|I speak a little Spanish.|A1|basic|
+trabajar|verb|to work|Trabajo en una tienda.|I work in a shop.|A1|work|
+estudiar|verb|to study|Estudio Derecho.|I study law.|A1|school|
+comer|verb|to eat; to have lunch|Comemos a las dos.|We have lunch at two.|A1|food|
+beber|verb|to drink|No bebo alcohol.|I don’t drink alcohol.|A1|food|
+vivir|verb|to live|Vivo en Málaga.|I live in Málaga.|A1|basic|
+escribir|verb|to write|Te escribo un mensaje.|I’ll write you a message.|A1|school|pp=escrito
+leer|verb|to read|Me gusta leer en la cama.|I like reading in bed.|A1|school|pret=leí,leíste,leyó,leímos,leísteis,leyeron;pp=leído
+llamar|verb|to call|Te llamo mañana.|I’ll call you tomorrow.|A1|basic|
+llamarse|verb|to be called|¿Cómo te llamas?|What’s your name?|A1|people|
+mirar|verb|to look (at)|Mira esto.|Look at this.|A1|basic|
+escuchar|verb|to listen (to)|Escucha, es importante.|Listen, it’s important.|A1|basic|
+comprar|verb|to buy|Voy a comprar pan.|I’m going to buy bread.|A1|money|
+pagar|verb|to pay|Pago yo.|I’ll pay.|A1|money|
+tomar|verb|to take; to have (food, drink)|¿Qué vas a tomar?|What are you going to have?|A1|food|
+llegar|verb|to arrive|El tren llega a las tres.|The train arrives at three.|A1|travel|
+viajar|verb|to travel|Me encanta viajar.|I love travelling.|A1|travel|
+esperar|verb|to wait; to hope|Espérame aquí.|Wait for me here.|A1|basic|
+necesitar|verb|to need|Necesito ayuda.|I need help.|A1|basic|
+buscar|verb|to look for|Busco las llaves.|I’m looking for the keys.|A1|basic|
+encontrar|verb|to find|No encuentro mi móvil.|I can’t find my phone.|A1|basic|stem=ue
+pensar|verb|to think|¿Qué piensas?|What do you think?|A1|ideas|stem=ie
+empezar|verb|to begin, start|La clase empieza a las nueve.|The class starts at nine.|A1|time|stem=ie
+cerrar|verb|to close|¿A qué hora cierra la tienda?|What time does the shop close?|A1|town|stem=ie
+abrir|verb|to open|Abre la ventana.|Open the window.|A1|home|pp=abierto
+preferir|verb|to prefer|Prefiero el té.|I prefer tea.|A1|food|stem=ie
+entender|verb|to understand|No entiendo la pregunta.|I don’t understand the question.|A1|school|stem=ie
+dormir|verb|to sleep|Duermo ocho horas.|I sleep eight hours.|A1|home|stem=ue
+volver|verb|to come back, return|Vuelvo a las seis.|I’ll be back at six.|A1|basic|stem=ue;pp=vuelto
+costar|verb|to cost|¿Cuánto cuesta?|How much does it cost?|A1|money|stem=ue
+jugar|verb|to play (a game, sport)|Juego al tenis los sábados.|I play tennis on Saturdays.|A1|culture|stem=u
+pedir|verb|to ask for; to order|Pido la cuenta.|I’ll ask for the bill.|A1|food|stem=i
+repetir|verb|to repeat|¿Puede repetir, por favor?|Could you repeat that, please?|A1|school|stem=i
+seguir|verb|to follow; to carry on|Sigue todo recto.|Go straight on.|A2|travel|stem=i;yo=sigo
+levantarse|verb|to get up|Me levanto a las siete.|I get up at seven.|A1|home|
+acostarse|verb|to go to bed|Me acuesto tarde.|I go to bed late.|A1|home|stem=ue
+ducharse|verb|to have a shower|Me ducho por la mañana.|I shower in the morning.|A1|home|
+vestirse|verb|to get dressed|Me visto en cinco minutos.|I get dressed in five minutes.|A2|clothes|stem=i
+sentirse|verb|to feel|Me siento mucho mejor.|I feel much better.|A2|feelings|stem=ie
+gustar|verb|to please (me gusta = I like)|Me gusta el chocolate.|I like chocolate.|A1|feelings|
+encantar|verb|to love (me encanta)|Me encanta bailar.|I love dancing.|A1|feelings|
+doler|verb|to hurt|Me duele la cabeza.|I have a headache.|A2|health|stem=ue
+conducir|verb|to drive|No sé conducir.|I can’t drive.|A2|travel|yo=conduzco;pret=conduje,condujiste,condujo,condujimos,condujisteis,condujeron
+traer|verb|to bring|¿Qué traigo?|What shall I bring?|A2|basic|yo=traigo;pret=traje,trajiste,trajo,trajimos,trajisteis,trajeron;pp=traído
+oír|verb|to hear|No te oigo bien.|I can’t hear you well.|A2|basic|pres=oigo,oyes,oye,oímos,oís,oyen;pret=oí,oíste,oyó,oímos,oísteis,oyeron;pp=oído
+creer|verb|to believe, think|Creo que sí.|I think so.|A2|ideas|pret=creí,creíste,creyó,creímos,creísteis,creyeron;pp=creído
+ayudar|verb|to help|¿Te ayudo?|Shall I help you?|A1|basic|
+aprender|verb|to learn|Aprendo español.|I’m learning Spanish.|A1|school|
+enseñar|verb|to teach; to show|Te enseño la casa.|I’ll show you the house.|A2|school|
+preguntar|verb|to ask (a question)|Pregunta al camarero.|Ask the waiter.|A1|school|
+contestar|verb|to answer|No contesta al teléfono.|She’s not answering the phone.|A2|basic|
+cocinar|verb|to cook|Mi padre cocina muy bien.|My father cooks very well.|A1|food|
+limpiar|verb|to clean|Hoy limpio la casa.|Today I’m cleaning the house.|A2|home|
+lavar|verb|to wash|Lava los platos.|Wash the dishes.|A2|home|
+cambiar|verb|to change|Quiero cambiar de trabajo.|I want to change jobs.|A2|basic|
+dejar|verb|to leave; to let; dejar de = stop|Deja las llaves en la mesa.|Leave the keys on the table.|A2|basic|
+llevar|verb|to carry; to wear; to take|Llevo un vestido rojo.|I’m wearing a red dress.|A2|clothes|
+quedar|verb|to meet up; to be left; to fit|¿Quedamos a las ocho?|Shall we meet at eight?|A2|basic|
+quedarse|verb|to stay|Me quedo en casa.|I’m staying at home.|A2|basic|
+parecer|verb|to seem|Parece fácil.|It looks easy.|A2|ideas|yo=parezco
+olvidar|verb|to forget|No olvides el paraguas.|Don’t forget the umbrella.|A2|basic|
+recordar|verb|to remember|No recuerdo su nombre.|I can’t remember his name.|A2|basic|stem=ue
+perder|verb|to lose; to miss|He perdido el tren.|I’ve missed the train.|A2|basic|stem=ie
+ganar|verb|to win; to earn|Gana mucho dinero.|He earns a lot of money.|A2|money|
+terminar|verb|to finish|¿Has terminado?|Have you finished?|A2|basic|
+intentar|verb|to try|Voy a intentarlo.|I’m going to try.|A2|basic|
+decidir|verb|to decide|Todavía no he decidido.|I haven’t decided yet.|B1|ideas|
+explicar|verb|to explain|¿Me lo explicas?|Will you explain it to me?|A2|school|
+mandar|verb|to send; to order|Te mando una foto.|I’ll send you a photo.|A2|work|
+usar|verb|to use|¿Usas mucho el móvil?|Do you use your phone a lot?|A2|basic|
+alquilar|verb|to rent|Alquilamos un coche.|We rented a car.|B1|travel|
+reservar|verb|to book, reserve|Quiero reservar una mesa.|I want to book a table.|A2|travel|
+casarse|verb|to get married|Se casaron en mayo.|They got married in May.|A2|family|
+nacer|verb|to be born|Nací en Granada.|I was born in Granada.|A2|family|yo=nazco
+morir|verb|to die|Mi abuelo murió en 2010.|My grandfather died in 2010.|B1|family|stem=ue;pp=muerto
+preocuparse|verb|to worry|No te preocupes.|Don’t worry.|B1|feelings|
+enfadarse|verb|to get angry|Se enfada por todo.|He gets angry about everything.|B1|feelings|
+divertirse|verb|to have fun|¡Que os divirtáis!|Have fun!|B1|feelings|stem=ie
+aburrirse|verb|to get bored|Me aburro en casa.|I get bored at home.|B1|feelings|
+darse cuenta|verb|to realise|No me di cuenta.|I didn’t realise.|B1|ideas|pres=doy,das,da,damos,dais,dan;pret=di,diste,dio,dimos,disteis,dieron
+conseguir|verb|to get, achieve|¡Lo he conseguido!|I’ve done it!|B1|basic|stem=i;yo=consigo
+mejorar|verb|to improve|Tu español ha mejorado mucho.|Your Spanish has improved a lot.|B1|basic|
+desarrollar|verb|to develop|La empresa desarrolla aplicaciones.|The company develops apps.|B2|work|
+aprovechar|verb|to make the most of|Aprovecha el buen tiempo.|Make the most of the good weather.|B2|basic|
+lograr|verb|to manage to, achieve|Logró terminar a tiempo.|She managed to finish on time.|B2|basic|
+sugerir|verb|to suggest|Te sugiero otro restaurante.|I suggest another restaurant.|B2|ideas|stem=ie
+exigir|verb|to demand|Exijo una explicación.|I demand an explanation.|C1|ideas|yo=exijo
+grande|adjective|big, large; great|Es una casa muy grande.|It’s a very big house.|A1|describe|
+pequeño|adjective|small, little|Mi piso es pequeño.|My flat is small.|A1|describe|
+bueno|adjective|good|Es un buen libro.|It’s a good book.|A1|describe|
+malo|adjective|bad|Hace mal tiempo.|The weather is bad.|A1|describe|
+nuevo|adjective|new|Tengo un coche nuevo.|I have a new car.|A1|describe|
+viejo|adjective|old|Es un edificio muy viejo.|It’s a very old building.|A1|describe|
+joven|adjective|young|Es muy joven para ese trabajo.|He’s very young for that job.|A1|describe|pl=jóvenes
+alto|adjective|tall, high|Mi hermano es muy alto.|My brother is very tall.|A1|describe|
+bajo|adjective|short, low|Mi abuela es bajita.|My grandmother is quite short.|A1|describe|
+bonito|adjective|pretty, nice|¡Qué bonito!|How nice!|A1|describe|
+guapo|adjective|good-looking|Tu novio es muy guapo.|Your boyfriend is very good-looking.|A1|describe|
+feo|adjective|ugly|El edificio es bastante feo.|The building is rather ugly.|A1|describe|
+caro|adjective|expensive|Este restaurante es muy caro.|This restaurant is very expensive.|A1|money|
+barato|adjective|cheap|El autobús es más barato.|The bus is cheaper.|A1|money|
+fácil|adjective|easy|El examen fue fácil.|The exam was easy.|A1|school|
+difícil|adjective|difficult|El español no es difícil.|Spanish isn’t difficult.|A1|school|
+importante|adjective|important|Es muy importante.|It’s very important.|A1|ideas|
+interesante|adjective|interesting|Es un libro interesante.|It’s an interesting book.|A1|ideas|
+simpático|adjective|nice, friendly|Tus amigos son muy simpáticos.|Your friends are very nice.|A1|people|
+contento|adjective|happy, pleased|Estoy muy contenta.|I’m very happy.|A1|feelings|
+cansado|adjective|tired|Estoy cansado.|I’m tired.|A1|feelings|
+triste|adjective|sad|¿Por qué estás triste?|Why are you sad?|A1|feelings|
+enfermo|adjective|ill|Estoy enfermo.|I’m ill.|A1|health|
+feliz|adjective|happy|¡Feliz Navidad!|Merry Christmas!|A1|feelings|
+nervioso|adjective|nervous|Estoy nervioso por el examen.|I’m nervous about the exam.|A2|feelings|
+tranquilo|adjective|calm, quiet|Es un pueblo muy tranquilo.|It’s a very quiet village.|A2|describe|
+rápido|adjective|fast|El AVE es muy rápido.|The AVE is very fast.|A1|describe|
+lento|adjective|slow|Internet va muy lento.|The internet is very slow.|A2|describe|
+caliente|adjective|hot (to the touch)|El café está muy caliente.|The coffee is very hot.|A1|food|
+frío|adjective|cold|La sopa está fría.|The soup is cold.|A1|food|
+rico|adjective|tasty; rich|¡Qué rico está!|It’s delicious!|A1|food|
+cerca|adverb|near, close|Vivo cerca.|I live nearby.|A1|town|
+lejos|adverb|far|El aeropuerto está lejos.|The airport is far away.|A1|town|
+libre|adjective|free (not busy)|¿Está libre esta silla?|Is this chair free?|A1|basic|
+lleno|adjective|full|El tren va lleno.|The train is full.|A2|basic|
+vacío|adjective|empty|La nevera está vacía.|The fridge is empty.|A2|home|
+abierto|adjective|open|¿Está abierto el museo?|Is the museum open?|A1|town|
+cerrado|adjective|closed|Está cerrado los domingos.|It’s closed on Sundays.|A1|town|
+rojo|adjective|red|Un vestido rojo.|A red dress.|A1|colour|
+azul|adjective|blue|Tiene los ojos azules.|She has blue eyes.|A1|colour|
+verde|adjective|green|Las montañas están verdes.|The mountains are green.|A1|colour|
+blanco|adjective|white|Una camisa blanca.|A white shirt.|A1|colour|
+negro|adjective|black|Un gato negro.|A black cat.|A1|colour|
+amarillo|adjective|yellow|El sol es amarillo.|The sun is yellow.|A1|colour|
+español|adjective|Spanish|La comida española es muy rica.|Spanish food is delicious.|A1|people|f=española;pl=españoles
+inglés|adjective|English|Mi profesora es inglesa.|My teacher is English.|A1|people|f=inglesa;pl=ingleses
+alemán|adjective|German|Conduce un coche alemán.|He drives a German car.|A1|people|f=alemana;pl=alemanes
+trabajador|adjective|hard-working|Es muy trabajadora.|She’s very hard-working.|A2|people|f=trabajadora
+amable|adjective|kind|Gracias, es usted muy amable.|Thank you, you’re very kind.|A2|people|
+listo|adjective|clever (ser); ready (estar)|¿Estás listo?|Are you ready?|A2|people|
+aburrido|adjective|boring (ser); bored (estar)|La película es aburrida.|The film is boring.|A2|feelings|
+preocupado|adjective|worried|Estoy preocupada por mi madre.|I’m worried about my mother.|B1|feelings|
+orgulloso|adjective|proud|Estoy orgulloso de ti.|I’m proud of you.|B1|feelings|
+seguro|adjective|safe; sure|¿Estás seguro?|Are you sure?|A2|ideas|
+peligroso|adjective|dangerous|Es una carretera peligrosa.|It’s a dangerous road.|B1|describe|
+necesario|adjective|necessary|No es necesario.|It isn’t necessary.|A2|ideas|
+posible|adjective|possible|Es posible que llueva.|It may rain.|A2|ideas|
+propio|adjective|own|Tiene su propia empresa.|She has her own company.|B1|ideas|
+sano|adjective|healthy|Llevo una vida sana.|I lead a healthy life.|B1|health|
+grave|adjective|serious|No es nada grave.|It’s nothing serious.|B1|health|
+actual|adjective|current, present-day|La situación actual es difícil.|The current situation is difficult.|B2|society|
+sostenible|adjective|sustainable|Es un turismo sostenible.|It’s sustainable tourism.|B2|society|
+imprescindible|adjective|essential|Es imprescindible llevar pasaporte.|It’s essential to bring your passport.|C1|ideas|
+muy|adverb|very|Es muy bonito.|It’s very nice.|A1|basic|
+mucho|adverb|a lot; much|Te quiero mucho.|I love you very much.|A1|basic|
+poco|adverb|a little; not much|Duermo poco.|I don’t sleep much.|A1|basic|
+bien|adverb|well; fine|Estoy bien, gracias.|I’m fine, thanks.|A1|basic|
+mal|adverb|badly|He dormido mal.|I slept badly.|A1|basic|
+siempre|adverb|always|Siempre llega tarde.|He’s always late.|A1|time|
+nunca|adverb|never|Nunca bebo café.|I never drink coffee.|A1|time|
+a veces|adverb|sometimes|A veces voy en bici.|Sometimes I go by bike.|A1|time|
+hoy|adverb|today|Hoy hace calor.|It’s hot today.|A1|time|
+mañana|adverb|tomorrow|Hasta mañana.|See you tomorrow.|A1|time|
+ayer|adverb|yesterday|Ayer fui al cine.|Yesterday I went to the cinema.|A1|time|
+ahora|adverb|now|Ahora no puedo.|I can’t now.|A1|time|
+ya|adverb|already; now|Ya he comido.|I’ve already eaten.|A1|time|
+todavía|adverb|still; yet|Todavía no ha llegado.|He hasn’t arrived yet.|A2|time|
+pronto|adverb|soon; early|¡Hasta pronto!|See you soon!|A1|time|
+tarde|adverb|late|Llego tarde.|I’m late.|A1|time|
+temprano|adverb|early|Me levanto temprano.|I get up early.|A2|time|
+aquí|adverb|here|Ven aquí.|Come here.|A1|basic|
+allí|adverb|there|Allí está el museo.|The museum is over there.|A1|basic|
+también|adverb|also, too|Yo también.|Me too.|A1|basic|
+tampoco|adverb|neither, not either|Yo tampoco.|Me neither.|A1|basic|
+quizás|adverb|maybe, perhaps|Quizás venga mañana.|Maybe she’ll come tomorrow.|B1|ideas|
+casi|adverb|almost|Son casi las diez.|It’s almost ten.|A2|basic|
+solo|adverb|only|Solo tengo diez euros.|I only have ten euros.|A2|basic|
+demasiado|adverb|too (much)|Hablas demasiado rápido.|You speak too fast.|A2|basic|
+enseguida|adverb|right away|Vuelvo enseguida.|I’ll be right back.|B1|time|
+sin embargo|adverb|however|Es caro; sin embargo, merece la pena.|It’s expensive; however, it’s worth it.|B1|ideas|
+por cierto|adverb|by the way|Por cierto, ¿has visto a Ana?|By the way, have you seen Ana?|B1|ideas|
+a lo mejor|adverb|maybe|A lo mejor llueve.|Maybe it’ll rain.|B1|ideas|
+hola|phrase|hello|¡Hola! ¿Qué tal?|Hello! How are you?|A1|basic|
+adiós|phrase|goodbye|Adiós, hasta mañana.|Goodbye, see you tomorrow.|A1|basic|
+gracias|phrase|thank you|Muchas gracias.|Thank you very much.|A1|basic|
+por favor|phrase|please|Un café, por favor.|A coffee, please.|A1|basic|
+de nada|phrase|you’re welcome|— Gracias. — De nada.|— Thank you. — You’re welcome.|A1|basic|
+perdón|phrase|sorry; excuse me|Perdón, ¿dónde está la estación?|Excuse me, where is the station?|A1|basic|
+lo siento|phrase|I’m sorry|Lo siento mucho.|I’m very sorry.|A1|basic|
+¿qué tal?|phrase|how are you? how was it?|¿Qué tal el viaje?|How was the trip?|A1|basic|
+vale|phrase|OK (Spain)|— ¿Quedamos a las ocho? — Vale.|— Shall we meet at eight? — OK.|A1|basic|
+¡qué pena!|phrase|what a shame!|¿No puedes venir? ¡Qué pena!|You can’t come? What a shame!|A2|feelings|
+tener ganas de|phrase|to feel like|Tengo ganas de ir a la playa.|I feel like going to the beach.|A2|feelings|
+echar de menos|phrase|to miss (someone)|Te echo de menos.|I miss you.|B1|feelings|
+merecer la pena|phrase|to be worth it|Merece la pena visitar Granada.|Granada is worth visiting.|B1|ideas|
+dar igual|phrase|not to matter|Me da igual.|I don’t mind.|B1|ideas|
+estar de acuerdo|phrase|to agree|Estoy de acuerdo contigo.|I agree with you.|A2|ideas|
+hacer falta|phrase|to be needed|No hace falta.|There’s no need.|B1|basic|
+ponerse de acuerdo|phrase|to come to an agreement|No nos ponemos de acuerdo.|We can’t agree.|B2|ideas|
+tener en cuenta|phrase|to take into account|Hay que tener en cuenta el precio.|You have to take the price into account.|B2|ideas|
+llevarse bien|phrase|to get on well|Me llevo bien con mis compañeros.|I get on well with my colleagues.|B1|people|

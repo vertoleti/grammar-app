@@ -1,0 +1,95 @@
+# Sentences {#sentences}
+
+## Negatives {#negation}
+
+@for es-conn:neg
+
+Put _no_ before the verb: _no hablo francés_. The words _nada_ (nothing), _nadie_ (nobody), _nunca_ (never), _ningún, ninguna_ (no, none) and _tampoco_ (not either) need _no_ before the verb when they come after it: _no quiero nada, no viene nadie, no voy nunca_. When they come first, _no_ is dropped: _nadie viene, nunca voy_. The double negative is normal Spanish.
+
+| Agreeing | Answer |
+| Me gusta. — | A mí también. |
+| No me gusta. — | A mí tampoco. |
+| Me gusta. — (you don’t) | A mí no. |
+| No me gusta. — (you do) | A mí sí. |
+
+## Question words {#questions}
+
+@for es-conn:quest
+
+| Word | Meaning | Example |
+| qué | what, which + noun | _¿Qué haces? ¿Qué libro lees?_ |
+| cuál, cuáles | which one; before ser + noun | _¿Cuál es tu número? ¿Cuál prefieres?_ |
+| quién, quiénes | who | _¿Quién es? ¿De quién es esto?_ |
+| dónde / adónde | where / where to | _¿Dónde vives? ¿Adónde vas?_ |
+| cuándo | when | _¿Cuándo llegas?_ |
+| cómo | how; what … like | _¿Cómo estás? ¿Cómo es tu ciudad?_ |
+| cuánto, cuánta, cuántos, cuántas | how much, how many | _¿Cuántos años tienes?_ |
+| por qué | why | _¿Por qué no vienes? — Porque estoy cansado._ |
+
+## Linking words {#connectors}
+
+@for es-conn:conn
+
+| Meaning | Word | Example |
+| but | pero | _Es caro, pero es bueno._ |
+| not this but that | sino (sino que + verb) | _No es rojo, sino azul._ |
+| because (after) | porque | _No voy porque estoy cansado._ |
+| as, since (first) | como | _Como estoy cansado, no voy._ |
+| so | así que, por eso | _Estoy cansado, así que no voy._ |
+| however | sin embargo, no obstante | _Es caro; sin embargo, lo compro._ |
+
+## aunque {#aunque}
+
+@for es-conn:aunque
+
+With the indicative, _aunque_ states a fact (although): _aunque llueve, voy a salir_. With the subjunctive, a possibility or a fact that doesn’t change anything (even if): _aunque llueva, saldremos_.
+
+## The passive and se {#passive}
+
+@for es-adv:pas
+
+The passive with _ser_ + participle is mostly written: _la catedral fue construida en 1250_. In speech, Spanish prefers _se_ + a verb that agrees with the thing: _se vende piso, se venden pisos, se habla inglés_. With no thing to agree with, _se_ + singular means people in general: _se vive bien aquí, ¿cómo se dice …?_ _estar_ + participle describes the result: _la puerta está cerrada_.
+
+## Reported speech {#reported}
+
+@for es-adv:indir
+
+After a reporting verb in the past (_dijo que, contó que, explicó que_), tenses move back:
+
+| Said | Reported |
+| present: «Estoy cansado.» | imperfecto: _Dijo que estaba cansado._ |
+| future: «Vendré.» | conditional: _Dijo que vendría._ |
+| indefinido or perfecto: «He perdido las llaves.» | pluscuamperfecto: _Dijo que había perdido las llaves._ |
+| imperative: «Ven.» | imperfect subjunctive: _Me dijo que fuera._ |
+| question: «¿Vienes?» «¿Dónde vives?» | si / question word: _Me preguntó si iba, dónde vivía._ |
+
+## Verb phrases {#periphrasis}
+
+@for es-adv:peri
+
+| Phrase | Meaning | Example |
+| acabar de + inf. | have just | _Acabo de llegar._ |
+| volver a + inf. | again | _No volveré a hacerlo._ |
+| dejar de + inf. | stop | _Dejó de fumar._ |
+| ponerse a + inf. | start (suddenly) | _Se puso a llorar._ |
+| estar a punto de + inf. | be about to | _El tren está a punto de salir._ |
+| seguir + gerund | still, keep on | _Sigo viviendo en Madrid._ |
+| llevar + time + gerund | have been … for | _Llevo dos años estudiando español._ |
+| ir + gerund | gradually | _Voy entendiendo el sistema._ |
+
+## Guessing with the future and conditional {#probability}
+
+@for es-adv:prob
+
+The future guesses about now: _estará en casa_ (he’s probably at home), _tendrá unos cuarenta años_. The future perfect guesses about the recent past: _habrá perdido el autobús_. The conditional guesses about the past: _serían las tres cuando llegó_.
+
+## Verbs of change {#change}
+
+@for es-adv:cambio
+
+| Verb | Change | Example |
+| ponerse + adj. | quick, temporary: mood, health, looks | _Se puso rojo. Me pongo nervioso._ |
+| volverse + adj. | deep change of character | _Se ha vuelto muy arrogante. Volverse loco._ |
+| hacerse + noun or adj. | by effort, choice or time | _Se hizo médico. Nos hacemos mayores._ |
+| quedarse + adj. | the state left after an event | _Se quedó sordo. Me quedé sorprendido._ |
+| convertirse en + noun | complete transformation | _El pueblo se convirtió en una ciudad._ |

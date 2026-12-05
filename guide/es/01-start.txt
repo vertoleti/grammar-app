@@ -1,0 +1,46 @@
+# How to use this guide {#start}
+
+## Reading the guide {#reading}
+
+Each section gives the idea first, then a table, then examples. Spanish is in the tables and example lines; English follows a dash. After a wrong answer in an exercise, **Guide** opens the section that explains it. Use the search box to find any word or ending.
+
+The guide follows the Spanish of Spain (vosotros, the pretérito perfecto for today). Where Latin American Spanish is different, a note says so; both are correct.
+
+| Term | Meaning |
+| article | el, la, un, una: the small word before a noun that shows its gender and number |
+| indefinido | the simple past: _hablé, comí, fui_ |
+| imperfecto | the past of habits and descriptions: _hablaba, comía, era_ |
+| subjuntivo | the mood used after _quiero que, ojalá, para que, no creo que_ |
+| OD, OI | direct object (lo, la) and indirect object (le, les) |
+
+# Sounds and spelling {#sounds}
+
+## Pronunciation {#pronunciation}
+
+Spanish is written the way it sounds: once you know a few rules, you can read any word aloud. Vowels are short and clear and never change: _a, e, i, o, u_ always sound the same.
+
+| Spelling | Sound | Example |
+| c before e, i / z | th as in “think” (Spain), s (Latin America) | _cena, cine, zapato_ |
+| c before a, o, u / qu | k | _casa, queso, quiero_ |
+| g before e, i / j | a rough h, from the throat | _gente, jamón_ |
+| g before a, o, u / gu before e, i | g as in “go” | _gato, guerra, guitarra_ |
+| h | always silent | _hola, hombre_ |
+| ll / y | y as in “yes” | _llamar, playa_ |
+| ñ | ny as in “canyon” | _España, mañana_ |
+| r / rr | a single tap / a rolled r | _pero / perro_ |
+| v | the same as b | _vino, bien_ |
+
+!! The r at the start of a word is always rolled: _rojo, Roma_. Between vowels, r and rr make different words: _pero_ (but), _perro_ (dog).
+
+## Stress and written accents {#accents}
+
+A word ending in a vowel, -n or -s is stressed on the second-to-last syllable: _casa, hablan, lunes_. A word ending in another consonant is stressed on the last syllable: _hablar, ciudad, español_. Every word that breaks these two rules carries a written accent on the stressed vowel: _café, canción, árbol, música_.
+
+The accent also tells apart words that are spelt the same: _tú_ (you) / _tu_ (your), _él_ (he) / _el_ (the), _sí_ (yes) / _si_ (if), _más_ (more) / _mas_ (but, rare), _sé_ (I know) / _se_. Question words always have one: _qué, cuándo, dónde, cómo, quién, cuál, cuánto_.
+
+> ¿Dónde está tu móvil? — Where’s your phone?
+> Él dice que sí. — He says yes.
+
+## Question and exclamation marks {#punctuation}
+
+Questions and exclamations open with an upside-down mark: _¿Qué hora es?_ _¡Qué bonito!_ The opening mark goes where the question starts, which isn’t always the start of the sentence: _Y tú, ¿de dónde eres?_

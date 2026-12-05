@@ -68,6 +68,14 @@ LANGS = {
              cfg=dict(code='uk', levelKey='uk-level', placedKey='uk-placed', vp='uk-voc-', read='uk-', last='uk-last', exams='uk-exams', me='I',
                       mix='Щодня', dict='Словник', profile='#progress', sw='../sw.js', examName='CEFR',
                       groups=[['mixed', 'Harder: mixed tasks'], ['verbs', 'Verbs, aspect and motion'], ['nouns', 'Cases, prepositions and numbers'], ['adj', 'Adjectives'], ['syntax', 'Pronouns and clauses'], ['adv', 'Advanced']])),
+  'es': dict(path='es/index.html', R='../', title='Spanish', mark='E', sub='Grammar, words, reading', color='#c60b1e',
+             catalog='catalog-es.js', texts='reading/texts.js',
+             cur=('./', 'es'), other=('../?ru', 'ru'),
+             head="<script>window.GR_LANG='es'</script>\n", redirect='',
+             h=dict(today='Hoy', grammar='Gramática', words='Palabras', reading='Lectura', progress='Progreso'),
+             cfg=dict(code='es', levelKey='es-level', placedKey='es-placed', vp='es-voc-', read='es-', last='es-last', exams='es-exams', me='I',
+                      mix='Cada día', dict='Diccionario', profile='#progress', sw='../sw.js', examName='DELE',
+                      groups=[['mixed', 'Harder: mixed tasks'], ['verbs', 'Verbs and tenses'], ['nouns', 'Articles, nouns and prepositions'], ['adj', 'Adjectives'], ['syntax', 'Pronouns, sentences and connectors'], ['adv', 'Subjunctive and advanced']])),
   'fr': dict(path='fr/index.html', R='../', title='French', mark='F', sub='Grammar, words, reading', color='#2f5fc4',
              catalog='catalog-fr.js', texts='reading/texts.js',
              cur=('./', 'fr'), other=('../?ru', 'ru'),
@@ -88,6 +96,7 @@ FLAGS = {
   'it': '<svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/></svg>',
   'fi': '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect x="8" width="5" height="20" fill="#003580"/><rect y="7.5" width="30" height="5" fill="#003580"/></svg>',
   'uk': '<svg viewBox="0 0 30 20"><rect width="30" height="10" fill="#0057b7"/><rect y="10" width="30" height="10" fill="#ffd700"/></svg>',
+  'es': '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg>',
   'fr': '<svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#002395"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ed2939"/></svg>',
   'vi': '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#da251d"/><polygon fill="#ff0" points="15,4 16.41,8.06 20.71,8.15 17.28,10.74 18.53,14.85 15,12.4 11.47,14.85 12.72,10.74 9.29,8.15 13.59,8.06"/></svg>',
 }
@@ -98,8 +107,8 @@ def page(L):
     ru_first = code == 'ru'
     to = lambda t: ('./?ru' if t == 'ru' else t + '/') if ru_first else ('../?ru' if t == 'ru' else ('./' if t == code else '../' + t + '/'))
     sw = (f'<label class="langsel" title="Language: {L["title"]}"><span class="flag" aria-hidden="true">{FLAGS[code]}</span><span class="lcode" aria-hidden="true">{code.upper()}</span>'
-          f'<select id="langsel" aria-label="Language" data-ru="{to("ru")}" data-de="{to("de")}" data-tr="{to("tr")}" data-vi="{to("vi")}" data-it="{to("it")}" data-fr="{to("fr")}" data-uk="{to("uk")}" data-fi="{to("fi")}">'
-          + ''.join(f'<option value="{k}"{" selected" if k == code else ""}>{n}</option>' for k, n in sorted((('ru', 'Russian'), ('de', 'German'), ('tr', 'Turkish'), ('vi', 'Vietnamese'), ('it', 'Italian'), ('fr', 'French'), ('uk', 'Ukrainian'), ('fi', 'Finnish')), key=lambda x: x[1])) + '</select></label>')
+          f'<select id="langsel" aria-label="Language" data-ru="{to("ru")}" data-de="{to("de")}" data-tr="{to("tr")}" data-vi="{to("vi")}" data-it="{to("it")}" data-fr="{to("fr")}" data-uk="{to("uk")}" data-fi="{to("fi")}" data-es="{to("es")}">'
+          + ''.join(f'<option value="{k}"{" selected" if k == code else ""}>{n}</option>' for k, n in sorted((('ru', 'Russian'), ('de', 'German'), ('tr', 'Turkish'), ('vi', 'Vietnamese'), ('it', 'Italian'), ('fr', 'French'), ('uk', 'Ukrainian'), ('fi', 'Finnish'), ('es', 'Spanish')), key=lambda x: x[1])) + '</select></label>')
     tabs = ''.join(f'<a href="#{k}" data-tab="{k}"><svg viewBox="0 0 24 24" aria-hidden="true">{ICON[k]}</svg>{n}</a>' for k, n in TABS)
     h = L['h']
     return f'''<!DOCTYPE html>
@@ -199,6 +208,7 @@ def page(L):
     <div id="badgebox" hidden><h4>Badge on the app icon</h4><p>Show how many session steps are left on the home-screen icon (iPhone: the app must be on the Home Screen).</p><div class="btns"><button class="btn" id="badgeon">Turn on the badge</button></div></div>
   </div></details>
   <details class="fold"><summary>Appearance <small>light or dark</small></summary><div class="foldin"><div class="themepick" role="group" aria-label="Appearance"><button data-th="auto">Like my phone</button><button data-th="light">Light</button><button data-th="dark">Dark</button></div></div></details>
+  <details class="fold"><summary>Voice <small>sentences read aloud</small></summary><div class="foldin"><p>Exercises read each sentence aloud once you have answered, and every sentence has a speaker button: tap it to hear it, tap again to hear it slowly. Choose the voice, the accent and the speed here, or with the speaker button at the top of any exercise.</p><div class="btns"><button class="btn fill" type="button" data-voice-open>Voice, accent and speed</button></div></div></details>
   <details class="fold" id="fold-data"><summary>Backup <small id="sstate">checking…</small></summary><div class="foldin">
     <p>Download everything the app remembers as one file, and restore it on any device. Newer progress always wins.</p>
     <div class="btns"><button class="btn fill" id="bexp">Download backup</button><label class="btn" for="bimp" tabindex="0">Restore from file</label><input type="file" id="bimp" accept="application/json,.json" hidden></div><p class="msg" id="bmsg"></p>

@@ -1,6 +1,6 @@
 # Venn
 
-Grammar and vocabulary practice for Russian, German, Turkish, Vietnamese and Italian in the browser (named after its icon: two languages overlapping, like a Venn diagram). Russian grammar and vocabulary practice in the browser, sorted by CEFR level (A1–C2). Each grammar question has two steps: pick the rule (which verb, which case, which form type), then the right form. Every answer gets a short verdict and a box with the full explanation: the rule, the signal words in the sentence, why the other options don't fit, and the full table of forms.
+Grammar and vocabulary practice for Russian, German, Turkish, Vietnamese, Italian, French, Ukrainian, Finnish and Spanish in the browser (named after its icon: two languages overlapping, like a Venn diagram). Russian grammar and vocabulary practice in the browser, sorted by CEFR level (A1–C2). Each grammar question has two steps: pick the rule (which verb, which case, which form type), then the right form. Every answer gets a short verdict and a box with the full explanation: the rule, the signal words in the sentence, why the other options don't fit, and the full table of forms.
 
 Live site: https://vertoleti.github.io/grammar-app/
 
@@ -74,6 +74,27 @@ Both lines record progress per exercise type with the coach, and wrong answers c
 ### Daily mix and placement test
 
 `mix/` is one short daily session across every grammar line: mistakes that are due again come first, then one recommended question per line, lines with the most left to learn first. `placement/` asks four questions at each level from A1 to B2; passing a level takes 3 of 4. Accepting the result sets your level one above the highest level passed and marks the topics up to it as known. Both are built from all the lines' `data.js` files by `shared/multi.js`, and `tools/build_pages.py` generates their pages.
+
+## Voice: sentences read aloud (v69)
+
+`shared/voice.js` (`window.GRVoice`) is loaded on every page that loads `progress.js`; `tools/topnav.py` adds the script tag, so run it last as usual.
+
+- **Read aloud after answering**: grammar drills, the daily mix, harder tasks, sentences and words in context read the whole sentence once you have answered (on by default). A speaker button next to every answered sentence, every grammar-guide example and every phrase plays it again; a second tap within four seconds plays it slowly.
+- **Settings**: the speaker button in the header of every exercise (and on the home page) opens voice, accent (for example Spain or Mexico for Spanish, when the device has both), speed and the on/off switch. Home → Progress → Settings → Voice opens the same panel. `gr-voice` = `{ auto, rate }` is synced with the rest of the progress; the chosen voice and accent (`vn-voice`) stay on the device, because voices differ between devices.
+- **Voices**: the browser’s own (speechSynthesis). The best installed voice is picked automatically (Premium, Enhanced, Natural, Google and Microsoft online voices first; novelty voices never). If a language has no voice, the panel says how to install one on iPhone, Android and Windows.
+- `GRSpeech.say` (reading, phrasebook, exam listening, dictionary), the drill engine, sentences and flashcards all go through `GRVoice.say`, so every page uses the same voice and speed. Long texts are read sentence by sentence (Chrome stops long utterances).
+- The on-device Whisper check now asks for the right language for every course (it used to fall back to Russian for French, Italian and the others).
+- Test: `tools/test_es.py` covers the Spanish pages; check the voice with a stubbed `speechSynthesis` in Playwright (headless browsers have no voices).
+
+## Spanish (v69)
+
+Modelled on the French section, in `es/`. Spain is the default (vosotros, the pretérito perfecto for today); notes mention Latin American usage, and the voice settings offer Latin American accents.
+
+- **Grammar lines** (hand-written `es/<line>/data.js`, pages by `tools/build_es.py`): Verbos y tiempos, Ser / estar / hay, El pasado, Artículos y sustantivos, Preposiciones (por o para, the personal a), Expresiones de tiempo, Adjetivos, Pronombres, Negación / preguntas / conectores, Subjuntivo, Condicional y si, Avanzado (B2–C1): 769 sentences in 63 topics with subtopics, A1 to C1.
+- **Practice**: harder tasks (`es/challenge/data.js`, 37), sentences (`es/sentences`: 62 translations, 43 find-the-mistake), tables (`es/tables`: present, indefinido and imperfecto, perfecto, future and conditional, present and imperfect subjunctive, imperative, articles, possessives, pronouns), el · la drill (`es/genre`, 384 nouns), daily mix, placement test, mock exam in the style of the DELE, mistakes page, weekly review.
+- **Words**: 437-word deck from `tools/es_deck.txt`; `tools/build_es_deck.py` builds the deck and the word tables (noun plurals, adjective forms, verbs in the presente, indefinido, imperfecto and futuro with the participle; stem changes from `stem=`, irregular forms from the source). Flashcards, dictionary, words in context (`build_cloze.py`, 657 sentences), 10 graded texts (A1–C1), 8 phrasebook situations, 7 writing tasks.
+- **Guide**: `guide/es/*.txt` (8 chapters, about 4,900 words); every grammar topic links to its section. Answers keep accents and ñ (habló is not hablo); ¿ and ¡ can be left out.
+- Build order: `build_es_deck.py`, `build_cloze.py`, `build_guide.py`, `build_challenge.py`, `build_flash.py`, `node build_catalog.js`, `build_es.py`, `build_extra.py`, `node build_catalog.js`, `build_search.py`, `build_hub.py`, then `topnav.py`. Test: `python3 tools/test_es.py` (needs `python3 -m http.server 8765`).
 
 ## Grammar reviews (v63)
 

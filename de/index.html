@@ -14,6 +14,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
 <script src="../shared/progress.js"></script>
+<script src="../shared/voice.js"></script>
 <script>window.GR_LANG='de'</script>
 <script src="../shared/lang.js"></script>
 <script src="../shared/config.js"></script>
@@ -29,7 +30,7 @@
 <header class="hh"><div class="hw">
   <a class="brand" href="./" aria-label="Venn: German home"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><clipPath id="vclip"><circle cx="15" cy="20" r="11"/></clipPath></defs><circle cx="15" cy="20" r="11" fill="#d4202c"/><circle cx="25" cy="20" r="11" fill="#2f6fd6"/><circle cx="25" cy="20" r="11" fill="#270e25" clip-path="url(#vclip)"/></svg><span>Venn</span></a>
   <h1 class="vh">German practice</h1>
-  <label class="langsel" title="Language: German"><span class="flag" aria-hidden="true"><svg viewBox="0 0 30 20"><rect width="30" height="6.67" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#dd0000"/><rect y="13.33" width="30" height="6.67" fill="#ffce00"/></svg></span><span class="lcode" aria-hidden="true">DE</span><select id="langsel" aria-label="Language" data-ru="../?ru" data-de="./" data-tr="../tr/" data-vi="../vi/" data-it="../it/" data-fr="../fr/" data-uk="../uk/" data-fi="../fi/"><option value="fi">Finnish</option><option value="fr">French</option><option value="de" selected>German</option><option value="it">Italian</option><option value="ru">Russian</option><option value="tr">Turkish</option><option value="uk">Ukrainian</option><option value="vi">Vietnamese</option></select></label>
+  <label class="langsel" title="Language: German"><span class="flag" aria-hidden="true"><svg viewBox="0 0 30 20"><rect width="30" height="6.67" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#dd0000"/><rect y="13.33" width="30" height="6.67" fill="#ffce00"/></svg></span><span class="lcode" aria-hidden="true">DE</span><select id="langsel" aria-label="Language" data-ru="../?ru" data-de="./" data-tr="../tr/" data-vi="../vi/" data-it="../it/" data-fr="../fr/" data-uk="../uk/" data-fi="../fi/" data-es="../es/"><option value="fi">Finnish</option><option value="fr">French</option><option value="de" selected>German</option><option value="it">Italian</option><option value="ru">Russian</option><option value="es">Spanish</option><option value="tr">Turkish</option><option value="uk">Ukrainian</option><option value="vi">Vietnamese</option></select></label>
   <button id="sbtn" class="iconbtn" aria-label="Search" title="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
   <a id="me" href="#progress" aria-label="Progress and daily goal"></a>
 </div></header>
@@ -96,6 +97,7 @@
     <div id="badgebox" hidden><h4>Badge on the app icon</h4><p>Show how many session steps are left on the home-screen icon (iPhone: the app must be on the Home Screen).</p><div class="btns"><button class="btn" id="badgeon">Turn on the badge</button></div></div>
   </div></details>
   <details class="fold"><summary>Appearance <small>light or dark</small></summary><div class="foldin"><div class="themepick" role="group" aria-label="Appearance"><button data-th="auto">Like my phone</button><button data-th="light">Light</button><button data-th="dark">Dark</button></div></div></details>
+  <details class="fold"><summary>Voice <small>sentences read aloud</small></summary><div class="foldin"><p>Exercises read each sentence aloud once you have answered, and every sentence has a speaker button: tap it to hear it, tap again to hear it slowly. Choose the voice, the accent and the speed here, or with the speaker button at the top of any exercise.</p><div class="btns"><button class="btn fill" type="button" data-voice-open>Voice, accent and speed</button></div></div></details>
   <details class="fold" id="fold-data"><summary>Backup <small id="sstate">checking…</small></summary><div class="foldin">
     <p>Download everything the app remembers as one file, and restore it on any device. Newer progress always wins.</p>
     <div class="btns"><button class="btn fill" id="bexp">Download backup</button><label class="btn" for="bimp" tabindex="0">Restore from file</label><input type="file" id="bimp" accept="application/json,.json" hidden></div><p class="msg" id="bmsg"></p>

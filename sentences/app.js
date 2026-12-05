@@ -76,7 +76,7 @@ const diffHTML = a => a.out.map(x => x.k === 'ok' ? `<span>${esc(x.u)}</span>` :
 let voice = null;
 const pickVoice = () => { if (!TTS) return; const v = speechSynthesis.getVoices().filter(x => x.lang && x.lang.toLowerCase().startsWith(LG.code)); voice = v.find(x => /google|milena|yuri|katya|anna|helena|markus/i.test(x.name)) || v[0] || null; };
 if (TTS) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
-function say(text, slow) { if (!TTS) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = LG.tts; if (voice) u.voice = voice; u.rate = slow ? 0.6 : 0.9; speechSynthesis.speak(u); }
+function say(text, slow) { if (window.GRVoice) { GRVoice.say(text, LG.code, { slow }); return; } if (!TTS) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = LG.tts; if (voice) u.voice = voice; u.rate = slow ? 0.6 : 0.9; speechSynthesis.speak(u); }
 
 // ---------- rounds ----------
 const lvPref = LS.get(LG.levelKey, 'all'), prefs = LS.get(ID + '-prefs', {});
@@ -107,12 +107,14 @@ const cur = () => Q[st.round[st.i]];
 function submit(text) {
   const q = cur(); if (!q || st.result) return;
   if (q.m === 'order') { const r = check(text, q.vars.filter(v => bag(words(v)) === bag(words(text))), false); st.result = r && r.ok ? r : { ok: false, v: q.ru, a: align(words(text), words(q.ru)) }; }
-  else st.result = check(text, q.vars, q.m === 'tr' && !DE && LG.code !== 'vi' && LG.code !== 'it' && LG.code !== 'fr');   // German, Vietnamese, Italian and French word order is grammar: only listed versions count
+  else st.result = check(text, q.vars, q.m === 'tr' && !DE && LG.code !== 'vi' && LG.code !== 'it' && LG.code !== 'fr' && LG.code !== 'es');   // German, Vietnamese, Italian, French and Spanish word order is grammar: only listed versions count
   st.typed = text; st.res[st.i] = { ok: st.result.ok, ms: Date.now() - st.t0 }; render();
+  if (window.GRVoice && q.m !== 'dict') GRVoice.auto(st.result.v || q.ru, LG.code);
 }
 function pickWord(i) {
   const q = cur(); if (!q || st.result) return;
   st.pick = i; st.result = { ok: i === q.bad }; st.res[st.i] = { ok: st.result.ok, ms: Date.now() - st.t0 }; render();
+  if (window.GRVoice) GRVoice.auto(q.ru, LG.code);
 }
 function commit() {   // the answer is recorded when you move on, so “count it as right” can still change it
   const q = cur(), r = st.res[st.i];
@@ -168,7 +170,7 @@ function qHTML() {
   } else if (q.m === 'dict') {
     body = `<div class="listen"><button class="btn go" data-act="say">${LG.listen}</button><button class="btn" data-act="slow">Slower</button></div><h2 class="ask">Write what you hear</h2>` + (r ? '' : `<form class="type" id="f"><input id="ans" lang="${LG.code}" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="${LG.t ? LG.t.write : 'Пишите…'}"><button class="btn go">Check</button></form>`);
   } else if (q.m === 'order') {
-    if (!st.bank) { const t = q.ru.replace(/[.,!?]/g, '').split(/\s+/).filter(w => w && !/^[—–-]$/.test(w)); if (LG.code === 'tr' ? !/^(Ali|Ayşe|Anna|Ahmet|Mehmet|Elif|İstanbul|Ankara|İzmir|Türk|Bodrum|Antalya)/.test(t[0]) : LG.code === 'fi' ? !/^(Matti|Liisa|Pekka|Anna|Mikko|Laura|Juha|Sanna|Ville|Helsinki|Helsingissä|Helsinkiin|Tampere|Tampereella|Turku|Turussa|Suomi|Suomessa|Suomeen|Lappi|Lapissa|Oulu|Oulussa)$/.test(t[0]) : LG.code === 'uk' ? !/^(Олена|Андрій|Тарас|Оксана|Марія|Іван|Наталія|Петро|Софія|Дмитро|Київ|Києві|Львів|Львові|Одеса|Одесі|Харків|Україна|Україні|Дніпро|Карпати|Карпатах)$/.test(t[0]) : LG.code === 'fr' ? !/^(Paul|Marie|Julie|Pierre|Sophie|Thomas|Claire|Lucas|Léa|Camille|Antoine|Nicolas|Paris|Lyon|Marseille|Nice|Bordeaux|Lille|Toulouse|France|Montréal|Bruxelles|Genève)$/.test(t[0]) : LG.code === 'it' ? !/^(Marco|Giulia|Luca|Anna|Paolo|Sara|Roma|Milano|Napoli|Firenze|Venezia|Torino|Bologna|Italia|Francesca|Giorgio|Elena)$/.test(t[0]) : LG.code === 'vi' ? !/^(Hà|Sài|Huế|Việt|Đà|Hội|Nha|Mai|Lan|Nam|Minh|Hoa|Tết|Anh|Pháp|Mỹ|Nhật|Hùng|Linh)$/.test(t[0]) : DE ? DE_LOWER.has(t[0].toLowerCase()) : !/^(Анна|Москв|Санкт|Петербург|Россия)/.test(t[0])) t[0] = LG.low ? LG.low(t[0]) : t[0].toLowerCase(); let b; do { b = shuf(t.map((w, i) => ({ w, i }))); } while (t.length > 2 && b.every((x, k) => x.i === k)); st.bank = b; }
+    if (!st.bank) { const t = q.ru.replace(/[.,!?¿¡]/g, '').split(/\s+/).filter(w => w && !/^[—–-]$/.test(w)); if (LG.code === 'tr' ? !/^(Ali|Ayşe|Anna|Ahmet|Mehmet|Elif|İstanbul|Ankara|İzmir|Türk|Bodrum|Antalya)/.test(t[0]) : LG.code === 'fi' ? !/^(Matti|Liisa|Pekka|Anna|Mikko|Laura|Juha|Sanna|Ville|Helsinki|Helsingissä|Helsinkiin|Tampere|Tampereella|Turku|Turussa|Suomi|Suomessa|Suomeen|Lappi|Lapissa|Oulu|Oulussa)$/.test(t[0]) : LG.code === 'uk' ? !/^(Олена|Андрій|Тарас|Оксана|Марія|Іван|Наталія|Петро|Софія|Дмитро|Київ|Києві|Львів|Львові|Одеса|Одесі|Харків|Україна|Україні|Дніпро|Карпати|Карпатах)$/.test(t[0]) : LG.code === 'es' ? !/^(Ana|Anna|Pedro|Lucía|Juan|Luis|Pablo|Marta|Sara|Carmen|Javier|Elena|Laura|Daniel|Madrid|Barcelona|Sevilla|Valencia|Granada|Málaga|Toledo|Bilbao|España|México|Colombia|Argentina|Chile|Perú|Lima)$/.test(t[0]) : LG.code === 'fr' ? !/^(Paul|Marie|Julie|Pierre|Sophie|Thomas|Claire|Lucas|Léa|Camille|Antoine|Nicolas|Paris|Lyon|Marseille|Nice|Bordeaux|Lille|Toulouse|France|Montréal|Bruxelles|Genève)$/.test(t[0]) : LG.code === 'it' ? !/^(Marco|Giulia|Luca|Anna|Paolo|Sara|Roma|Milano|Napoli|Firenze|Venezia|Torino|Bologna|Italia|Francesca|Giorgio|Elena)$/.test(t[0]) : LG.code === 'vi' ? !/^(Hà|Sài|Huế|Việt|Đà|Hội|Nha|Mai|Lan|Nam|Minh|Hoa|Tết|Anh|Pháp|Mỹ|Nhật|Hùng|Linh)$/.test(t[0]) : DE ? DE_LOWER.has(t[0].toLowerCase()) : !/^(Анна|Москв|Санкт|Петербург|Россия)/.test(t[0])) t[0] = LG.low ? LG.low(t[0]) : t[0].toLowerCase(); let b; do { b = shuf(t.map((w, i) => ({ w, i }))); } while (t.length > 2 && b.every((x, k) => x.i === k)); st.bank = b; }
     const used = new Set(st.ans);
     body = `<p class="en big-en">${esc(q.en)}</p><h2 class="ask">Put the words in order</h2>
 <div class="build${r ? '' : ' live'}" id="build" aria-label="Your sentence">${st.ans.length ? st.ans.map(i => `<button class="tile" data-act="out" data-i="${i}" ${r ? 'disabled' : ''}>${esc(st.bank[i].w)}</button>`).join('') : '<span class="ph">Tap the words below</span>'}</div>
@@ -178,12 +180,12 @@ ${r ? '' : `<div class="bank">${st.bank.map((x, i) => `<button class="tile" data
     body = `<h2 class="ask">Tap the word with the mistake</h2><p class="ru errline" lang="${LG.code}">${q.toks.map((t, i) => `<button class="wtok ${r ? (i === q.bad ? 'bad' : i === st.pick ? 'miss' : '') : ''}" data-act="w" data-i="${i}" ${r ? 'disabled' : ''}>${esc(t)}</button>`).join(' ')}</p>${r ? '' : `<p class="note">Exactly one word is wrong. ${q.lv === 'A1' || q.lv === 'A2' ? 'Look at agreement and case endings.' : ''}</p>`}`;
   }
   if (r) {
-    if (q.m === 'err') fb = `<p class="verdict ${r.ok ? 'ok' : 'bad'}">${r.ok ? '✓ Found it:' : '✗ The mistake was'} <s>${esc(q.wrong)}</s> → <b>${esc(q.right)}</b></p><p class="ru" lang="${LG.code}">${esc(q.ru)}</p><p class="rt">${esc(q.why)}</p>`;
+    if (q.m === 'err') fb = `<p class="verdict ${r.ok ? 'ok' : 'bad'}">${r.ok ? '✓ Found it:' : '✗ The mistake was'} <s>${esc(q.wrong)}</s> → <b>${esc(q.right)}</b></p><p class="ru" lang="${LG.code}">${esc(q.ru)}${window.GRVoice ? GRVoice.btn(q.ru, LG.code) : ''}</p><p class="rt">${esc(q.why)}</p>`;
     else {
       const how = { exact: 'Right', order: 'Right (another word order, also fine)', typo: 'Right, with a small spelling slip', self: 'Counted as right' }[r.how] || '';
       const yours = q.m === 'order' ? st.ans.map(i => st.bank[i].w).join(' ') : st.typed;
-      fb = r.ok ? `<p class="verdict ok">✓ ${how}</p>${r.how === 'typo' ? `<p class="diff" lang="${LG.code}">${diffHTML(r.a)}</p>` : ''}<p class="ru" lang="${LG.code}">${esc(r.v)}</p>${q.vars.length > 1 && q.m === 'tr' ? `<p class="note">Also right: ${q.vars.filter(v => v !== r.v).map(esc).join(' · ')}</p>` : ''}`
-        : `<p class="verdict bad">✗ Not quite</p><p class="diff" lang="${LG.code}">${diffHTML(r.a)}</p><p class="note">Crossed out: not needed · green: missing or correct form</p><p class="ru" lang="${LG.code}">${esc(r.v)}</p>${q.m === 'tr' && q.vars.length > 1 ? `<p class="note">Also right: ${q.vars.filter(v => v !== r.v).map(esc).join(' · ')}</p>` : ''}${q.m === 'tr' ? `<p><button class="btn" data-act="self">My answer was right too</button></p>` : ''}`;
+      fb = r.ok ? `<p class="verdict ok">✓ ${how}</p>${r.how === 'typo' ? `<p class="diff" lang="${LG.code}">${diffHTML(r.a)}</p>` : ''}<p class="ru" lang="${LG.code}">${esc(r.v)}${window.GRVoice ? GRVoice.btn(r.v, LG.code) : ''}</p>${q.vars.length > 1 && q.m === 'tr' ? `<p class="note">Also right: ${q.vars.filter(v => v !== r.v).map(esc).join(' · ')}</p>` : ''}`
+        : `<p class="verdict bad">✗ Not quite</p><p class="diff" lang="${LG.code}">${diffHTML(r.a)}</p><p class="note">Crossed out: not needed · green: missing or correct form</p><p class="ru" lang="${LG.code}">${esc(r.v)}${window.GRVoice ? GRVoice.btn(r.v, LG.code) : ''}</p>${q.m === 'tr' && q.vars.length > 1 ? `<p class="note">Also right: ${q.vars.filter(v => v !== r.v).map(esc).join(' · ')}</p>` : ''}${q.m === 'tr' ? `<p><button class="btn" data-act="self">My answer was right too</button></p>` : ''}`;
       if (q.m === 'dict') fb += `<p class="en">${esc(q.en)}</p>`;
     }
     fb += `${TTS && q.m !== 'dict' ? `<p><button class="btn" data-act="say">Listen</button></p>` : TTS ? `<p><button class="btn" data-act="say">Listen again</button></p>` : ''}

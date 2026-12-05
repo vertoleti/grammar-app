@@ -348,7 +348,7 @@ ${wp ? `<p class="note">Working on <b>${est.working}</b>: ${wp.solid} of ${wp.to
     if (start < now) start.setDate(start.getDate() + 1);
     const end = new Date(start.getTime() + d * 60000), f = x => `${x.getFullYear()}${String(x.getMonth() + 1).padStart(2, '0')}${String(x.getDate()).padStart(2, '0')}T${String(x.getHours()).padStart(2, '0')}${String(x.getMinutes()).padStart(2, '0')}00`;
     const url = location.href.split('#')[0].split('?')[0] + '#today', st = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-    const name = ({ de: 'German practice', tr: 'Turkish practice', vi: 'Vietnamese practice', it: 'Italian practice', fr: 'French practice', uk: 'Ukrainian practice', fi: 'Finnish practice' })[H.code] || 'Russian practice';
+    const name = ({ de: 'German practice', tr: 'Turkish practice', vi: 'Vietnamese practice', it: 'Italian practice', fr: 'French practice', uk: 'Ukrainian practice', fi: 'Finnish practice', es: 'Spanish practice' })[H.code] || 'Russian practice';
     return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Grammatika//Reminder//EN', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', `UID:grammatika-${H.code}-daily@vertoleti.github.io`, `DTSTAMP:${st}`,
       `DTSTART:${f(start)}`, `DTEND:${f(end)}`, 'RRULE:FREQ=DAILY', `SUMMARY:${name}`, `DESCRIPTION:Today’s session (${d} min): ${url}`, `URL:${url}`,
       'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${name}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n') + '\r\n';

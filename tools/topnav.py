@@ -14,7 +14,7 @@ BOOK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 
 HOME_RE = re.compile(r'<p class="home"><a href="([^"]*)">← All exercises</a> · <a href="([^"]*)">Grammar guide</a></p>')
 NAV_RE = re.compile(r'<nav class="topnav"[^>]*><a class="back" href="([^"]*)"[^>]*>.*?</a><a class="guide" href="([^"]*)"[^>]*>.*?</a></nav>', re.S)
 ACCENT_RE = re.compile(r'<style>:root\{--red:(#[0-9a-fA-F]{3,8})\}</style>')
-LANGS = {'de': 'catalog-de.js', 'tr': 'catalog-tr.js', 'vi': 'catalog-vi.js', 'it': 'catalog-it.js', 'fr': 'catalog-fr.js', 'uk': 'catalog-uk.js', 'fi': 'catalog-fi.js'}
+LANGS = {'de': 'catalog-de.js', 'tr': 'catalog-tr.js', 'vi': 'catalog-vi.js', 'it': 'catalog-it.js', 'fr': 'catalog-fr.js', 'uk': 'catalog-uk.js', 'fi': 'catalog-fi.js', 'es': 'catalog-es.js'}
 # pages that are not in a catalog: daily mix, reviews, tests and the dictionary
 EXTRA_TYPE = {'mix': 'tests', 'review': 'tests', 'placement': 'tests', 'analysis': 'tests', 'exam': 'tests', 'dictionary': 'words'}
 _cat = {}
@@ -56,7 +56,18 @@ def nav(back, guide):
             f'<a class="guide" href="{guide}" aria-label="Grammar guide" title="Grammar guide">{BOOK_SVG}<span>Guide</span></a></nav>')
 
 
+VOICE_RE = re.compile(r'(<script src="((?:\.\./)*)shared/progress\.js"></script>\n?)')
+
+
+def voice(html):
+    """Every page with progress.js also loads shared/voice.js (reading aloud, the speaker button)."""
+    if 'shared/voice.js' in html:
+        return html
+    return VOICE_RE.sub(lambda m: m.group(1) + ('' if m.group(1).endswith('\n') else '\n') + f'<script src="{m.group(2)}shared/voice.js"></script>\n', html, count=1)
+
+
 def apply(html, path=None):
+    html = voice(html)
     m = HOME_RE.search(html)
     if m and '<header class="top band">\n  <div class="wrap">' in html:
         html = HOME_RE.sub('', html, count=1)
