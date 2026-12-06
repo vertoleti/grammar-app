@@ -2,6 +2,14 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v73 · Know where you are in a unit (December 2026)
+
+- **Course bar** (`GRCourseBar` in `shared/progress.js`, saved in sessionStorage `gr-course-ctx`): every page you open from a unit or lesson shows the unit, “Step 6 of 9”, one segment per step (done, current, to do), a way back to the unit and the next step. Inside a lesson it shows which part you’re on (“Lesson 6 · part 1 of 2”) and the next exercise.
+- **Unit page:** segmented progress, numbered steps with what kind each is (grammar, words, reading …), the real title of each text, dialogue, writing task and pronunciation set, and a status tag (Mastered · 90%, Needs work, Review due, Done). The page header names the unit.
+- **Lesson page:** the header names the lesson; status tags; the rule and the practice are numbered 1 and 2; the example no longer looks like an input box.
+- **Checkpoint page** names the unit and its badge.
+- **Cleanup:** chips under Settings fade out instead of being cut off; the mock-exam plan had two numbers per part; the Me tab showed a bare dash before there was a level estimate; some A1 basics showed the next word as the gap hint (“Ich bin [Lehrer] Lehrer”), now caught by `tools/validate_de.js`; the writing page said A2 to C1.
+
 ## v72 · Reviews follow your level (December 2026)
 
 - Grammar rules and flashcards well below your level come back less often: review gaps are 1.5 times longer one level below, 2.5 times two levels below and 4 times three or more (a B2 learner sees an A2 word about 2.5 times less often). Your level is the highest of the level you chose, your placement result and the level estimated from your answers (`GRCoach.myLevel`, `GRCoach.levelBoost`). The feedback line says when a rule comes back later for this reason. Words you added yourself keep the normal schedule.

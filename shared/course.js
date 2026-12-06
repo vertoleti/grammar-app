@@ -12,28 +12,49 @@
   const ico = { lesson: '§', words: 'Aa', read: '¶', dialog: '“”', pron: '◉', write: '✎', check: '★' };
   const topicName = (ln, t, sub) => { const x = (ln.topics || []).find(y => y.k === t) || {}; const s = sub && (x.subs || []).find(y => y.k === sub); return s ? s.name : String(x.name || t).split(' · ')[0]; };
 
+  const abs = h => new URL(h, location.href).href;
+  const KIND = { lesson: 'Grammar', words: 'Words', read: 'Reading', dialog: 'Dialogue', pron: 'Pronunciation', write: 'Writing', check: 'Checkpoint' };
+  // the page header shows where you are (the course page is shared by every unit and lesson)
+  function setHead(mark, title, sub) {
+    const h = document.querySelector('.head h1'), sb = document.querySelector('.head .sub'), m = document.querySelector('.head .brand .m');
+    if (h) h.textContent = title; if (sb) sb.textContent = sub; if (m) m.textContent = mark;
+  }
+  // segmented progress: one segment per step, done ones filled, the current one outlined
+  const segs = (steps, cur) => `<ol class="useg" aria-hidden="true">${steps.map((x, k) => `<li class="${x.done ? 'did' : ''}${k === cur ? ' cur' : ''}"></li>`).join('')}</ol>`;
+  // what the course bar on other pages needs to know about this unit
+  function unitCtx(u, S) {
+    const i = K.UNITS.indexOf(u), href = s => s.kind === 'lesson' ? `#${s.id}` : '../' + K.stepHref(u, s);
+    return { unit: { id: u.id, n: i + 1, title: u.title, lv: u.lv, href: abs('#' + u.id) }, steps: S.steps.map(s => ({ t: s.kind === 'lesson' ? `Lesson ${K.NUM[s.id]}: ${s.title}` : s.title, s: s.kind === 'lesson' ? `Lesson ${K.NUM[s.id]}` : KIND[s.kind], h: abs(href(s)), done: !!s.done, kind: s.kind })), cur: 0 };
+  }
   function unitView(u) {
     const S = K.unitState(u), b = K.badges()[u.id], i = K.UNITS.indexOf(u), prev = K.UNITS[i - 1], next = K.UNITS[i + 1];
     document.title = `Unit ${i + 1}: ${u.title}`; document.body.dataset.where = `Unit ${i + 1}: ${u.title}`;
+    setHead(String(i + 1), `Unit ${i + 1}`, `${u.lv} · ${u.title}`);
     const href = s => s.kind === 'lesson' ? `#${s.id}` : '../' + K.stepHref(u, s);
     const sub = s => {
-      if (s.kind === 'lesson') return `<span lang="${L}">${esc(s.sub)}</span> · ${ST[s.state.st]}${s.state.pct != null ? ` ${s.state.pct}%` : ''}${s.state.review ? ' · <b class="rv">review due</b>' : ''}`;
-      if (s.kind === 'read') { const t = TEXTS.find(x => x.id === s.id); return t ? `<span lang="${L}">${esc(t.title)}</span> · ${t.lv}${t.culture ? ' · culture note: ' + esc(t.culture.t) : ''}` : ''; }
-      if (s.kind === 'dialog') { const d = PH.find(x => x.id === s.id); return d ? `<span lang="${L}">${esc(d.title)}</span> · ${esc(d.en)}` : esc(s.sub); }
-      if (s.kind === 'write') { const w = WR.find(x => x.id === s.id); return w ? `<span lang="${L}">${esc(w.title)}</span> · ${esc(w.en)}` : ''; }
-      if (s.kind === 'pron') { const p = PR.find(x => x.id === s.id); return p ? esc(p.title) : ''; }
+      if (s.kind === 'lesson') return `<span lang="${L}">${esc(s.sub)}</span>`;
+      if (s.kind === 'read') { const t = TEXTS.find(x => x.id === s.id); return t ? `${esc(t.en)} · ${t.lv}${t.culture ? ` · culture note: ${esc(t.culture.t)}` : ''}` : ''; }
+      if (s.kind === 'dialog') { const d = PH.find(x => x.id === s.id); return d ? `${esc(d.en)} · phrases and a role-play` : esc(s.sub); }
+      if (s.kind === 'write') { const w = WR.find(x => x.id === s.id); return w ? `${esc(w.en)} · ${w.words[0]}–${w.words[1]} words` : ''; }
+      if (s.kind === 'pron') return 'Listen, compare and speak';
+      if (s.kind === 'check') return `Questions from all ${u.lessons.length} lessons · 75% to pass`;
       return esc(s.sub);
     };
+    const state = s => s.kind === 'lesson' ? `<span class="spill st-${s.state.review ? 'rev' : s.state.st}">${s.state.review ? 'Review due' : ST[s.state.st]}${s.state.pct != null && !s.state.review ? ` · ${s.state.pct}%` : ''}</span>` : s.done ? '<span class="spill st-good">Done</span>' : '';
+    const named = s => { const t = s.kind === 'read' ? TEXTS.find(x => x.id === s.id) : s.kind === 'write' ? WR.find(x => x.id === s.id) : s.kind === 'dialog' ? PH.find(x => x.id === s.id) : s.kind === 'pron' ? PR.find(x => x.id === s.id) : null; return t && t.title; };
+    const title = s => s.kind === 'lesson' ? esc(K.LESSONS[s.id].t) : s.kind === 'words' ? esc(u.words.label) : s.kind === 'check' ? `Earn the “${esc(u.badge.name)}” badge` : named(s) ? `<span ${s.kind === 'pron' ? '' : `lang="${L}"`}>${esc(named(s))}</span>` : esc(s.title);
+    const cur = S.steps.indexOf(S.next);
     const extra = (u.extra || []).map(id => TEXTS.find(t => t.id === id)).filter(Boolean);
     $('main').innerHTML = `<section class="uhero" style="--u:var(--lv-${u.lv})">
-<p class="eyebrow">Unit ${i + 1} · ${u.lv}</p><h2>${esc(u.title)}</h2><p class="can"><b>You will be able to:</b> ${esc(u.can)}</p>
-<div class="ubar" aria-hidden="true"><i style="width:${Math.round(S.done / S.total * 100)}%"></i></div><p class="note">${S.done} of ${S.total} steps done${b ? ` · checkpoint passed with ${b.pct}%` : ''}</p>
-${S.next ? `<a class="cta" href="${href(S.next)}" data-step="${S.next.key}">${S.done ? 'Continue' : 'Start'}: ${esc(S.next.title)}</a>` : `<p class="note"><b>Unit complete.</b>${next ? ` <a href="#${next.id}">Next unit: ${esc(next.title)} →</a>` : ''}</p>`}
+<p class="eyebrow">Unit ${i + 1} of ${K.UNITS.length} · ${u.lv}</p><h2>${esc(u.title)}</h2><p class="can"><b>You will be able to:</b> ${esc(u.can)}</p>
+<div class="uprog">${segs(S.steps, cur)}<p class="note"><b>${S.done} of ${S.total}</b> steps done${b ? ` · checkpoint passed with ${b.pct}%` : ''}</p></div>
+${S.next ? `<a class="cta" href="${href(S.next)}" data-k="${cur}">${S.done ? 'Continue with' : 'Start with'} step ${cur + 1}: ${esc(S.next.kind === 'lesson' ? K.LESSONS[S.next.id].t : S.next.title)}</a>` : `<p class="note"><b>Unit complete.</b>${next ? ` <a href="#${next.id}">Next unit: ${esc(next.title)} →</a>` : ''}</p>`}
 </section>
-<ol class="usteps">${S.steps.map((s, k) => `<li class="${s.done ? 'done' : s === S.next ? 'now' : ''}"><a href="${href(s)}" data-step="${s.key}"><span class="sic" aria-hidden="true">${s.done ? '✓' : ico[s.kind]}</span><span class="stx"><b>${s.kind === 'lesson' ? `Lesson ${K.NUM[s.id]}: ` : ''}${esc(s.title)}</b><small>${sub(s)}</small></span><span class="chev" aria-hidden="true"></span></a></li>`).join('')}</ol>
+<ol class="usteps">${S.steps.map((s, k) => `<li class="${s.done ? 'is-done' : ''}${s === S.next ? ' is-now' : ''}"><a href="${href(s)}" data-k="${k}" data-step="${s.key}"><span class="sic" aria-hidden="true">${s.done ? '✓' : k + 1}</span><span class="stx"><span class="skind">${s.kind === 'lesson' ? `Lesson ${K.NUM[s.id]} · grammar` : KIND[s.kind]}</span><b>${title(s)}</b><small>${sub(s)}</small>${state(s)}</span><span class="chev" aria-hidden="true"></span></a></li>`).join('')}</ol>
 ${extra.length ? `<h3 class="sh">More reading</h3><ul class="ulinks">${extra.map(t => `<li><a href="../reading/#t=${encodeURIComponent(t.id)}"><b lang="${L}">${esc(t.title)}</b><small>${t.lv} · ${esc(t.en)}${t.series ? ` · ${esc(t.series)}, episode ${t.ep}` : ''}</small></a></li>`).join('')}</ul>` : ''}
 <div class="badgebox${b ? ' got' : ''}"><span class="bi" aria-hidden="true">${u.badge.icon}</span><span><b>${esc(u.badge.name)}</b><small>${b ? `Earned ${new Date(b.at).toLocaleDateString()}` : 'Badge for passing this unit’s checkpoint'}</small></span></div>
 <nav class="unav">${prev ? `<a href="#${prev.id}">← Unit ${i}</a>` : '<span></span>'}<a href="../#units">All units</a>${next ? `<a href="#${next.id}">Unit ${i + 2} →</a>` : '<span></span>'}</nav>`;
+    window.GRCourseBar && GRCourseBar.put(unitCtx(u, S));
   }
 
   // ---------- lesson ----------
@@ -44,24 +65,28 @@ ${extra.length ? `<h3 class="sh">More reading</h3><ul class="ulinks">${extra.map
     guideDoc = new DOMParser().parseFromString(html, 'text/html'); return guideDoc;
   }
   function lessonView(id) {
-    const G = K.LESSONS[id], s = K.lessonState(id), u = K.unitOf[id], ui = K.UNITS.indexOf(u);
+    const G = K.LESSONS[id], s = K.lessonState(id), u = K.unitOf[id], ui = K.UNITS.indexOf(u), S = K.unitState(u);
     const ids = K.UNITS.flatMap(x => x.lessons), j = ids.indexOf(id), prev = ids[j - 1], next = ids[j + 1];
+    const at = S.steps.findIndex(x => x.kind === 'lesson' && x.id === id);
     document.title = `Lesson ${K.NUM[id]}: ${G.t}`; document.body.dataset.where = `Lesson ${K.NUM[id]}: ${G.t}`;
-    const drills = G.d.map(d => { const x = K.split(d), ln = line(x.line), t = s.topics.find(y => y.d === d) || {};
-      return `<li><a href="../${ln.href || ''}#${x.topic}${x.sub ? '/' + x.sub : ''}"><span class="sic" aria-hidden="true">${t.st === 'mastered' ? '✓' : '▶'}</span><span class="stx"><b>Drill: ${esc(topicName(ln, x.topic, x.sub))}</b><small>${esc(ln.en || '')} · ${ST[t.st] || ST.new}${t.pct != null ? ` · ${t.pct}% right lately` : ''}</small></span><span class="chev" aria-hidden="true"></span></a></li>`; }).join('');
+    setHead(String(K.NUM[id]), `Lesson ${K.NUM[id]}`, `Unit ${ui + 1} · ${G.t}`);
+    const items = [];
+    G.d.forEach(d => { const x = K.split(d), ln = line(x.line), t = s.topics.find(y => y.d === d) || {};
+      items.push({ h: `../${ln.href || ''}#${x.topic}${x.sub ? '/' + x.sub : ''}`, t: `Drill: ${topicName(ln, x.topic, x.sub)}`, sub: `${ln.en || ''}`, st: t.st || 'new', pct: t.pct }); });
     const tab = G.tab ? (line('de-tables').modes || []).find(m => m.k === G.tab) : null;
-    const more = [
-      tab ? `<li><a href="../tables/#${G.tab}"><span class="sic" aria-hidden="true">▦</span><span class="stx"><b>Table: ${esc(tab.name)}</b><small>Fill in the forms</small></span><span class="chev" aria-hidden="true"></span></a></li>` : '',
-      G.genus ? `<li><a href="../genus/"><span class="sic" aria-hidden="true">Ⓐ</span><span class="stx"><b>der · die · das</b><small>A fast drill for the gender of common nouns</small></span><span class="chev" aria-hidden="true"></span></a></li>` : '',
-      `<li><a href="../sentences/"><span class="sic" aria-hidden="true">≡</span><span class="stx"><b>Whole sentences</b><small>Translate and order sentences at ${G.lv}</small></span><span class="chev" aria-hidden="true"></span></a></li>`
-    ].join('');
-    $('main').innerHTML = `<p class="crumb"><a href="#${u.id}">← Unit ${ui + 1}: ${esc(u.title)}</a></p>
-<section class="uhero lesson" style="--u:var(--lv-${G.lv})"><p class="eyebrow">Lesson ${K.NUM[id]} · ${G.lv}</p><h2>${esc(G.t)}</h2><p class="ex" lang="${L}">${esc(G.ex)}</p>
-<p class="note">${ST[s.st]}${s.pct != null ? ` · ${s.pct}% right lately` : ''}${s.due ? ` · ${s.due} rule${s.due > 1 ? 's' : ''} due for review` : ''}</p>
+    if (tab) items.push({ h: `../tables/#${G.tab}`, t: `Table: ${tab.name}`, sub: 'Fill in the forms' });
+    if (G.genus) items.push({ h: '../genus/', t: 'der · die · das', sub: 'A fast drill for the gender of common nouns' });
+    items.push({ h: '../sentences/', t: 'Whole sentences', sub: 'Translate, order and write whole sentences' });
+    const drillsDone = items.filter(x => x.st === 'good' || x.st === 'mastered').length, nDrills = G.d.length;
+    $('main').innerHTML = `<section class="uhero lesson" style="--u:var(--lv-${G.lv})"><p class="eyebrow">Lesson ${K.NUM[id]} · ${G.lv}</p><h2>${esc(G.t)}</h2><p class="lex" lang="${L}">${esc(G.ex)}</p>
+<div class="lstat"><span class="spill st-${s.review ? 'rev' : s.st}">${s.review ? 'Review due' : ST[s.st]}</span>${s.pct != null ? `<span>${s.pct}% right lately</span>` : ''}<span>${drillsDone} of ${nDrills} drill${nDrills > 1 ? 's' : ''} solid</span>${s.due ? `<span>${s.due} rule${s.due > 1 ? 's' : ''} due</span>` : ''}</div>
 ${s.review ? `<a class="cta" href="../mix/">Review now</a>` : ''}</section>
-<section class="xcard rule"><p class="eyebrow">The rule</p><div id="rule" lang="en"><p class="note">Loading the rule…</p></div><p class="more"><a href="../grammar/#${G.g}">Open in the grammar guide →</a></p></section>
-<h3 class="sh">Practise</h3><ol class="usteps">${drills}${more}</ol>
-<nav class="unav">${prev ? `<a href="#${prev}">← Lesson ${K.NUM[prev]}</a>` : '<span></span>'}<a href="../#grammar">Grammar path</a>${next ? `<a href="#${next}">Lesson ${K.NUM[next]} →</a>` : '<span></span>'}</nav>`;
+<section class="xcard rule"><p class="eyebrow">1 · The rule</p><div id="rule" lang="en"><p class="note">Loading the rule…</p></div><p class="more"><a href="../grammar/#${G.g}">Open in the grammar guide →</a></p></section>
+<h3 class="sh">2 · Practise</h3><ol class="usteps">${items.map((x, k) => `<li class="${x.st === 'mastered' ? 'is-done' : ''}"><a href="${x.h}" data-li="${k}"><span class="sic" aria-hidden="true">${x.st === 'mastered' ? '✓' : k + 1}</span><span class="stx"><b>${esc(x.t)}</b><small>${esc(x.sub)}</small>${x.st ? `<span class="spill st-${x.st}">${ST[x.st]}${x.pct != null ? ` · ${x.pct}%` : ''}</span>` : ''}</span><span class="chev" aria-hidden="true"></span></a></li>`).join('')}</ol>
+<nav class="unav">${prev ? `<a href="#${prev}">← Lesson ${K.NUM[prev]}</a>` : '<span></span>'}<a href="#${u.id}">Unit ${ui + 1}</a>${next ? `<a href="#${next}">Lesson ${K.NUM[next]} →</a>` : '<span></span>'}</nav>`;
+    const ctx = unitCtx(u, S); ctx.cur = at;
+    let nd = 0; ctx.lesson = { n: K.NUM[id], title: G.t, href: abs('#' + id), items: items.map(x => ({ t: x.t, s: /^Drill/.test(x.t) ? (G.d.length > 1 ? `Drill ${++nd}` : 'Drill') : /^Table/.test(x.t) ? 'Table' : /^Whole/.test(x.t) ? 'Sentences' : x.t, h: abs(x.h) })), cur: 0 };
+    if (window.GRCourseBar) { GRCourseBar.put(ctx); GRCourseBar.draw(Object.assign({}, ctx, { at }), $('main')); const nb = document.querySelector('.cbar .cbar-now span'); if (nb) nb.innerHTML = `<b>Now:</b> Lesson ${K.NUM[id]}`; }
     guide().then(doc => {
       const sec = doc.getElementById(G.g), box = $('rule'); if (!box) return;
       if (!sec) { box.innerHTML = '<p class="note">Open the grammar guide for this rule.</p>'; return; }
@@ -72,7 +97,7 @@ ${s.review ? `<a class="cta" href="../mix/">Review now</a>` : ''}</section>
 
   function listView() {
     document.title = 'Units';
-    $('main').innerHTML = `<ol class="usteps">${K.UNITS.map((u, i) => { const S = K.unitState(u); return `<li class="${S.passed ? 'done' : ''}"><a href="#${u.id}"><span class="sic" aria-hidden="true">${S.passed ? u.badge.icon : i + 1}</span><span class="stx"><b>${esc(u.title)}</b><small>${u.lv} · ${esc(u.can)} · ${S.done}/${S.total}</small></span><span class="chev" aria-hidden="true"></span></a></li>`; }).join('')}</ol>`;
+    $('main').innerHTML = `<ol class="usteps">${K.UNITS.map((u, i) => { const S = K.unitState(u); return `<li class="${S.passed ? 'is-done' : ''}"><a href="#${u.id}"><span class="sic" aria-hidden="true">${S.passed ? u.badge.icon : i + 1}</span><span class="stx"><b>${esc(u.title)}</b><small>${u.lv} · ${esc(u.can)} · ${S.done}/${S.total}</small></span><span class="chev" aria-hidden="true"></span></a></li>`; }).join('')}</ol>`;
   }
   function render() {
     const h = decodeURIComponent(location.hash.slice(1));
@@ -82,6 +107,8 @@ ${s.review ? `<a class="cta" href="../mix/">Review now</a>` : ''}</section>
   }
   // steps that are done by opening them (words, dialogue) are ticked when tapped
   document.addEventListener('click', e => {
+    const k = e.target.closest('a[data-k]'), li = e.target.closest('a[data-li]');
+    if ((k || li) && window.GRCourseBar) { const c = GRCourseBar.get(); if (c) { if (k) c.cur = +k.dataset.k; if (li && c.lesson) c.lesson.cur = +li.dataset.li; GRCourseBar.put(c); } }
     const a = e.target.closest('a[data-step]');
     if (!a) return;
     const u = K.UNITS.find(x => x.id === location.hash.slice(1)); if (!u) return;

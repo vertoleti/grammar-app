@@ -346,3 +346,26 @@ html::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 .srsbtn{font:inherit;font-size:13px;font-weight:600;color:var(--ink);background:var(--sunk);border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer;min-height:32px}
 .srsbtn:hover{border-color:var(--mute)}
 .srsbtn[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+
+/* course bar: your place in a unit, on every page opened from a unit or lesson (shared/progress.js GRCourseBar) */
+.cbar{background:var(--surface);border-bottom:1px solid var(--line);font:14px/1.35 Inter,system-ui,sans-serif;color:var(--ink)}
+.cbar-w{max-width:720px;margin:0 auto;padding:10px 16px 10px;display:grid;gap:7px}
+.cbar-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.cbar-unit{display:flex;align-items:baseline;gap:8px;min-width:0;color:var(--ink)!important;text-decoration:none!important}
+.cbar-unit b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.cbar-unit::before{content:"‹";font-size:20px;line-height:0;color:var(--mute);margin-right:-2px}
+.cbar-lv{flex:none;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.cbar-count{flex:none;font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+.cbar-seg{list-style:none;display:flex;gap:3px;margin:0;padding:0}
+.cbar-seg li{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.cbar-seg li.did{background:var(--ok)}
+.cbar-seg li.cur{background:var(--ink)}
+.cbar-now{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.cbar-now > span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbar-now b{color:var(--ink);font-weight:600}
+.cbar-next{flex:none;max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;color:var(--ink)!important;text-decoration:none!important;background:var(--sunk);padding:6px 10px;border-radius:999px}
+/* the settings chips scroll sideways: fade the last one instead of cutting it off under the Settings button */
+.sumchips{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 32px),transparent);padding-right:24px}
+/* mock exam plan: one number per part (the badge), not the list marker as well */
+ol.plan{list-style:none;padding:0;margin:8px 0 12px;display:grid;gap:8px}
+ol.plan li{display:flex;align-items:center;gap:10px;line-height:1.35}

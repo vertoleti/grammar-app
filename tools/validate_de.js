@@ -24,6 +24,8 @@ for (const id of ['basics', 'cases', 'adj', 'verbs', 'prep', 'conn', 'konj', 'ad
     { const [x, y] = q.ru.split('___'), f = (q.forms[q.a2] || '').trim().split(/\s+/), w = s => s.toLowerCase().replace(/[.,!?;:]/g, '');
       if (y !== undefined && w(f[f.length - 1]) && w(f[f.length - 1]) === w(y.trim().split(/\s+/)[0] || '')) p.push('word repeated after the gap');
       if (x && !x.trim().endsWith(',') && w(f[0]) && w(f[0]) === w(x.trim().split(/\s+/).pop() || '') && w(f[0]).length > 3) p.push('word repeated before the gap'); }
+    { const y = q.ru.split('___')[1], h = (q.hint || '').trim().split(/\s+/).pop(), w = s => (s || '').toLowerCase().replace(/[.,!?;:()]/g, '');
+      if (y !== undefined && h && w(h) === w(y.trim().split(/\s+/)[0])) p.push('hint repeats the word after the gap'); }
     (q.also || []).forEach(a => { if (a === q.forms[q.a2]) p.push('also-right form is the answer itself'); });
     if (p.length) { bad++; console.log(id, n, p.join(', '), '|', q.ru); }
   });

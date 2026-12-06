@@ -380,7 +380,7 @@ ${nxt ? `<a class="hbtn" href="${withS(nxt.href)}">${nDone ? 'Next step' : 'Star
     // Progress
     if (window.GRTree) GRTree.render($('tree'), sk.now, sk.best, td);
     const rI = est.reached ? ORDER.indexOf(est.reached) : -1, wI = est.working ? ORDER.indexOf(est.working) : -1, wp = est.working && est.per[est.working];
-    $('lvl').innerHTML = `<div class="lvtop"><div><span class="eyebrow ihead">Grammar level ${ib('lvinfo', 'How the level is worked out')}</span><p class="lvbig">${est.reached || '—'}</p><small>${est.reached ? lvName(est.reached) : 'Answer a few rounds to get an estimate'}</small></div>
+    $('lvl').innerHTML = `<div class="lvtop"><div><span class="eyebrow ihead">Grammar level ${ib('lvinfo', 'How the level is worked out')}</span><p class="lvbig${est.reached ? '' : ' lvnone'}">${est.reached || 'Not yet'}</p><small>${est.reached ? lvName(est.reached) : 'Answer a few rounds to get an estimate'}</small></div>
 <div class="ladder2">${ORDER.map((c, i) => `<span class="${i <= rI ? 'done' : i === wI ? 'now' : ''}">${c}</span>`).join('')}</div></div>
 ${ibox('lvinfo', '<p>A level counts as reached when 70% of its grammar topics are good or mastered. A topic is mastered at 85% right over at least 8 answers, and good at 65%.</p>')}
 ${wp ? `<p class="note">Working on <b>${est.working}</b>: ${wp.solid} of ${wp.total} topics solid.</p>` : ''}`;

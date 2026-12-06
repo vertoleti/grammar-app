@@ -75,18 +75,18 @@ buildLine({
   },
   fnote: q => `${q.hint ? q.hint + ' → ' : ''}${q.forms[q.a2]}.`,
   data: `
-art|___ Tisch ist neu.|The table is new.|Tisch|m;f;n;pl|m|Der;Die;Das|Der|art_m|Tisch|
-art|___ Lampe ist kaputt.|The lamp is broken.|Lampe|m;f;n;pl|f|Der;Die;Das|Die|art_f|Lampe|Most nouns in -e are feminine.
-art|___ Kind spielt im Garten.|The child is playing in the garden.|Kind|m;f;n;pl|n|Der;Die;Das|Das|art_n|Kind|
-art|___ Kinder spielen im Garten.|The children are playing in the garden.|Kinder|m;f;n;pl|pl|Der;Das;Die|Die|art_pl|spielen|A plural always takes die.
-art|Wie heißt ___ Mädchen?|What is the girl called?|Mädchen|m;f;n;pl|n|der;die;das|das|art_n|Mädchen|Nouns in -chen are neuter, even for people.
-art|___ Zeitung liegt auf dem Tisch.|The newspaper is on the table.|Zeitung|m;f;n;pl|f|Der;Die;Das|Die|art_f|Zeitung|All nouns in -ung are feminine.
-art|___ Montag ist mein Lieblingstag.|Monday is my favourite day.|Montag|m;f;n;pl|m|Der;Die;Das|Der|art_m|Montag|Days of the week are masculine.
-art|Das ist ___ gute Idee.|That is a good idea.|Idee|m;f;n;pl|f|eine;ein;einen|eine|art_f|Idee|
-art|Hier ist ___ Hotel.|Here is a hotel.|Hotel|m;f;n;pl|n|ein;eine;einer|ein|art_n|Hotel|
-art|___ Auto ist rot.|The car is red.|Auto|m;f;n;pl|n|Der;Die;Das|Das|art_n|Auto|Most nouns in -o are neuter.
-art|___ Bücher sind teuer.|The books are expensive.|Bücher|m;f;n;pl|pl|Das;Der;Die|Die|art_pl|sind|
-art|Das ist ___ Lehrer von Mia.|That is Mia’s teacher.|Lehrer|m;f;n;pl|m|der;die;das|der|art_m|Lehrer|Nouns in -er for people are masculine.
+art|___ Tisch ist neu.|The table is new.|der · die · das|m;f;n;pl|m|Der;Die;Das|Der|art_m|Tisch|
+art|___ Lampe ist kaputt.|The lamp is broken.|der · die · das|m;f;n;pl|f|Der;Die;Das|Die|art_f|Lampe|Most nouns in -e are feminine.
+art|___ Kind spielt im Garten.|The child is playing in the garden.|der · die · das|m;f;n;pl|n|Der;Die;Das|Das|art_n|Kind|
+art|___ Kinder spielen im Garten.|The children are playing in the garden.|der · die · das|m;f;n;pl|pl|Der;Das;Die|Die|art_pl|spielen|A plural always takes die.
+art|Wie heißt ___ Mädchen?|What is the girl called?|der · die · das|m;f;n;pl|n|der;die;das|das|art_n|Mädchen|Nouns in -chen are neuter, even for people.
+art|___ Zeitung liegt auf dem Tisch.|The newspaper is on the table.|der · die · das|m;f;n;pl|f|Der;Die;Das|Die|art_f|Zeitung|All nouns in -ung are feminine.
+art|___ Montag ist mein Lieblingstag.|Monday is my favourite day.|der · die · das|m;f;n;pl|m|Der;Die;Das|Der|art_m|Montag|Days of the week are masculine.
+art|Das ist ___ gute Idee.|That is a good idea.|ein · eine|m;f;n;pl|f|eine;ein;einen|eine|art_f|Idee|
+art|Hier ist ___ Hotel.|Here is a hotel.|ein · eine|m;f;n;pl|n|ein;eine;einer|ein|art_n|Hotel|
+art|___ Auto ist rot.|The car is red.|der · die · das|m;f;n;pl|n|Der;Die;Das|Das|art_n|Auto|Most nouns in -o are neuter.
+art|___ Bücher sind teuer.|The books are expensive.|der · die · das|m;f;n;pl|pl|Das;Der;Die|Die|art_pl|sind|
+art|Das ist ___ Lehrer von Mia.|That is Mia’s teacher.|der · die · das|m;f;n;pl|m|der;die;das|der|art_m|Lehrer|Nouns in -er for people are masculine.
 poss|Das ist Anna. ___ Bruder heißt Max.|That’s Anna. Her brother is called Max.|her brother|sein;ihr;dein|ihr|Ihr;Sein;Dein|Ihr|p_ihr|Anna|Anna is the owner, so ihr.
 poss|Das ist Paul. ___ Schwester wohnt in Wien.|That’s Paul. His sister lives in Vienna.|his sister|sein;ihr;unser|sein|Seine;Ihre;Sein|Seine|p_sein|Paul|Schwester is feminine: seine.
 poss|Wie heißt ___ Hund, Tom?|What is your dog called, Tom?|your dog (du)|mein;dein;Ihr|dein|dein;deine;Ihr|dein|p_dein|Tom|
@@ -99,18 +99,18 @@ poss|Lisa und Tom besuchen ___ Eltern.|Lisa and Tom are visiting their parents.|
 poss|Max ruft ___ Mutter an.|Max is calling his mother.|his mother|sein;ihr|sein|seine;ihre;sein|seine|p_sein|Max|
 poss|Hast du ___ Handy dabei?|Have you got your phone with you?|your phone (du)|dein;mein|dein|dein;deine;deinen|dein|p_dein|du|Handy is neuter: dein in the accusative too.
 poss|Herr Braun, wie ist ___ Name?|Mr Braun, what is your name?|your name (Sie)|Ihr;dein|Ihr|Ihr;Ihre;dein|Ihr|p_Ihr|Herr Braun|
-neg|Ich habe ___ Auto.|I don’t have a car.|ein Auto|nicht;kein|kein|kein;keine;nicht|kein|n_kein|Auto|ein Auto → kein Auto.
-neg|Das ist ___ mein Buch.|That is not my book.|mein Buch|nicht;kein|nicht|nicht;kein;keine|nicht|n_nicht_def|mein|With mein: nicht.
-neg|Ich trinke ___ Kaffee.|I don’t drink coffee.|Kaffee|nicht;kein|kein|keinen;kein;nicht|keinen|n_kein_zero|Kaffee|No article → kein; masculine object → keinen.
-neg|Er kommt heute ___.|He isn’t coming today.|kommen|nicht;kein|nicht|nicht;kein;keinen|nicht|n_nicht_verb|kommt|
-neg|Wir haben ___ Zeit.|We have no time.|Zeit|nicht;kein|kein|keine;kein;nicht|keine|n_kein_zero|Zeit|
-neg|Das Wetter ist ___ gut.|The weather isn’t good.|gut|nicht;kein|nicht|nicht;kein;keine|nicht|n_nicht_verb|gut|nicht goes before the adjective.
-neg|Sie hat ___ Kinder.|She has no children.|Kinder|nicht;kein|kein|keine;kein;nicht|keine|n_kein_zero|Kinder|
-neg|Ich verstehe das ___.|I don’t understand that.|verstehen|nicht;kein|nicht|nicht;kein;keins|nicht|n_nicht_verb|verstehe|
-neg|Ich kenne den Mann ___.|I don’t know the man.|den Mann|nicht;kein|nicht|nicht;keinen;kein|nicht|n_nicht_def|den Mann|The noun has den: nicht, at the end.
-neg|Das ist ___ Problem.|That’s no problem.|ein Problem|nicht;kein|kein|kein;keine;nicht|kein|n_kein|Problem|
-neg|Ich bin ___ Lehrer, ich bin Arzt.|I’m not a teacher, I’m a doctor.|Lehrer|nicht;kein|kein|kein;keiner;nicht|kein|n_kein_zero|Lehrer|Professions have no article: kein.
-neg|Er spricht ___ Wort Deutsch.|He doesn’t speak a word of German.|ein Wort|nicht;kein|kein|kein;keine;nicht|kein|n_kein|Wort|ein Wort → kein Wort.
+neg|Ich habe ___ Auto.|I don’t have a car.|nicht · kein|nicht;kein|kein|kein;keine;nicht|kein|n_kein|Auto|ein Auto → kein Auto.
+neg|Das ist ___ mein Buch.|That is not my book.|nicht · kein|nicht;kein|nicht|nicht;kein;keine|nicht|n_nicht_def|mein|With mein: nicht.
+neg|Ich trinke ___ Kaffee.|I don’t drink coffee.|nicht · kein|nicht;kein|kein|keinen;kein;nicht|keinen|n_kein_zero|Kaffee|No article → kein; masculine object → keinen.
+neg|Er kommt heute ___.|He isn’t coming today.|nicht · kein|nicht;kein|nicht|nicht;kein;keinen|nicht|n_nicht_verb|kommt|
+neg|Wir haben ___ Zeit.|We have no time.|nicht · kein|nicht;kein|kein|keine;kein;nicht|keine|n_kein_zero|Zeit|
+neg|Das Wetter ist ___ gut.|The weather isn’t good.|nicht · kein|nicht;kein|nicht|nicht;kein;keine|nicht|n_nicht_verb|gut|nicht goes before the adjective.
+neg|Sie hat ___ Kinder.|She has no children.|nicht · kein|nicht;kein|kein|keine;kein;nicht|keine|n_kein_zero|Kinder|
+neg|Ich verstehe das ___.|I don’t understand that.|nicht · kein|nicht;kein|nicht|nicht;kein;keins|nicht|n_nicht_verb|verstehe|
+neg|Ich kenne den Mann ___.|I don’t know the man.|nicht · kein|nicht;kein|nicht|nicht;keinen;kein|nicht|n_nicht_def|den Mann|The noun has den: nicht, at the end.
+neg|Das ist ___ Problem.|That’s no problem.|nicht · kein|nicht;kein|kein|kein;keine;nicht|kein|n_kein|Problem|
+neg|Ich bin ___ Lehrer, ich bin Arzt.|I’m not a teacher, I’m a doctor.|nicht · kein|nicht;kein|kein|kein;keiner;nicht|kein|n_kein_zero|Lehrer|Professions have no article: kein.
+neg|Er spricht ___ Wort Deutsch.|He doesn’t speak a word of German.|nicht · kein|nicht;kein|kein|kein;keine;nicht|kein|n_kein|Wort|ein Wort → kein Wort.
 wo|Heute ___ ins Kino.|Today I’m going to the cinema.|ich · gehen|v2;w;yn|v2|gehe ich;ich gehe|gehe ich|wo_v2|Heute|Heute is first, so the verb comes next, then ich.
 wo|Am Wochenende ___ meine Oma.|At the weekend we visit my gran.|wir · besuchen|v2;w;yn|v2|besuchen wir;wir besuchen|besuchen wir|wo_v2|Am Wochenende|
 wo|Wo ___?|Where do you live?|du · wohnen|v2;w;yn|w|wohnst du;du wohnst|wohnst du|wo_w|Wo|

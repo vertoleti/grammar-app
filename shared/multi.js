@@ -166,6 +166,12 @@ ${pass ? `<div class="badgebox got big"><span class="bi" aria-hidden="true">${u.
   }
   window.buildCheckpoint = function () {
     const u = cpUnit();
+    if (u) {   // the header names the unit and its badge
+      const i = window.GRCourse.UNITS.indexOf(u);
+      const head = () => { const h = document.querySelector('.head h1'), sb = document.querySelector('.head .sub'), m = document.querySelector('.head .brand .m');
+        if (h) h.textContent = `Unit ${i + 1} checkpoint`; if (sb) sb.textContent = `${u.title} · 75% earns “${u.badge.name}”`; if (m) m.textContent = u.badge.icon; document.title = `Checkpoint: ${u.title}`; };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', head); else head();
+    }
     window.EXERCISE = {
       id: PFX + 'checkpoint', multi: true, step1: 'Which rule?', step1Short: 'Rule', smartName: u ? `Checkpoint: ${u.title}` : 'Checkpoint',
       topics, levels: {}, opts, rules, items, label, pick: cpPick, keepOrder: true, lockTopic: true, end: cpEnd, doneId: u ? PFX + 'cp-' + u.id : undefined

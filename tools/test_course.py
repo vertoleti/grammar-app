@@ -59,6 +59,16 @@ async def main():
         check(all(assets), f'course page has writing, pronunciation and phrasebook data {assets}')
         missing = await pg.evaluate("GRCourse.UNITS.flatMap(u=>[u.write&&!WRITING.find(w=>w.id===u.write)?u.write:null,u.pron&&!PRON.find(p=>p.id===u.pron)?u.pron:null,u.dialog&&!PHRASES.find(p=>p.id===u.dialog)?u.dialog:null]).filter(Boolean)")
         check(not missing, f'writing, pronunciation and dialogues exist {missing}')
+        # the course bar: opening a step from the unit shows where you are
+        await pg.goto(B + 'course/#u2'); await pg.wait_for_timeout(600)
+        await pg.click('a[data-k="5"]'); await pg.wait_for_timeout(1200)
+        bar = await pg.locator('.cbar').inner_text() if await pg.locator('.cbar').count() else ''
+        check('Step 6 of' in bar and 'Family and home' in bar and 'Next' in bar, f'course bar on the unit’s reading step: {bar[:80]!r}')
+        await pg.click('a.cbar-next'); await pg.wait_for_timeout(1200)
+        bar = await pg.locator('.cbar').inner_text() if await pg.locator('.cbar').count() else ''
+        check('Step 7 of' in bar, f'Next in the bar moves to the next step: {pg.url}')
+        await pg.goto(B + '#today'); await pg.wait_for_timeout(500)
+        check(await pg.locator('.cbar').count() == 0, 'no course bar on the home page')
         # checkpoint: all right → badge
         await pg.goto(B + 'checkpoint/#u1'); await pg.wait_for_timeout(900)
         total = int((await pg.locator('#card .meta').first.inner_text()).split('/')[-1].strip())

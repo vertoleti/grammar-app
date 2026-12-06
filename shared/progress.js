@@ -269,3 +269,58 @@ window.GRSession = (function () {
   }
   return { active, offer, next };
 })();
+
+// ---------- course bar: where you are in a unit (and a lesson) while you work through its steps ----------
+// The unit and lesson pages (shared/course.js) save the unit's steps when you open one of them (sessionStorage gr-course-ctx):
+// { unit: { id, n, title, lv, href }, steps: [{ t, h, done, kind }], cur, lesson: { n, title, href, items: [{ t, h }], cur } }.
+// Every page whose address matches one of those steps shows a slim bar on top: the unit, step x of y with a segment per step,
+// a way back to the unit and the next step.
+window.GRCourseBar = (function () {
+  const KEY = 'gr-course-ctx';
+  const get = () => { try { return JSON.parse(sessionStorage.getItem(KEY) || 'null'); } catch (e) { return null; } };
+  const put = c => { try { sessionStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} };
+  const esc = x => String(x == null ? '' : x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const path = h => { try { const u = new URL(h, location.href); return u.pathname.replace(/index\.html$/, ''); } catch (e) { return ''; } };
+  const hash = h => { try { return new URL(h, location.href).hash; } catch (e) { return ''; } };
+  // which step of the saved unit this page is (the saved current step first, then an exact address, then the same page)
+  function locate(c) {
+    const here = location.pathname.replace(/index\.html$/, ''), hh = location.hash;
+    const same = (s) => path(s.h) === here;
+    if (c.steps[c.cur] && same(c.steps[c.cur]) && (!hash(c.steps[c.cur].h) || hash(c.steps[c.cur].h) === hh || c.steps[c.cur].kind !== 'lesson')) return c.cur;
+    let i = c.steps.findIndex(s => same(s) && hash(s.h) === hh); if (i >= 0) return i;
+    if (c.lesson && c.lesson.items.some(s => path(s.h) === here)) return c.steps.findIndex(s => s.kind === 'lesson' && path(s.h) === path(c.lesson.href) && hash(s.h) === hash(c.lesson.href));
+    return c.steps.findIndex(same);
+  }
+  function html(c, i) {
+    const s = c.steps[i], n = c.steps.length, nx = c.steps.slice(i + 1).find(x => !x.done) || c.steps[i + 1];
+    const inLesson = c.lesson && c.lesson.items.some(x => path(x.h) === location.pathname.replace(/index\.html$/, ''));
+    const li = inLesson ? c.lesson.items.findIndex(x => path(x.h) === location.pathname.replace(/index\.html$/, '') && (!hash(x.h) || hash(x.h) === location.hash)) : -1;
+    const lnext = inLesson && li >= 0 ? c.lesson.items[li + 1] : null;
+    const go = lnext ? { t: lnext.s || lnext.t, h: lnext.h, lesson: true } : nx ? { t: nx.s || nx.t, h: nx.h } : { t: 'Back to the unit', h: c.unit.href };
+    return `<div class="cbar-w">
+<div class="cbar-top"><a class="cbar-unit" href="${esc(c.unit.href)}"><span class="cbar-lv">Unit ${c.unit.n} · ${esc(c.unit.lv)}</span><b>${esc(c.unit.title)}</b></a><span class="cbar-count">Step ${i + 1} of ${n}</span></div>
+<ol class="cbar-seg" aria-label="Steps in this unit">${c.steps.map((x, k) => `<li class="${k === i ? 'cur' : x.done ? 'did' : ''}" title="${esc(x.t)}"></li>`).join('')}</ol>
+<div class="cbar-now"><span>${inLesson ? `<b>Lesson ${c.lesson.n}</b>${li >= 0 && c.lesson.items.length > 1 ? ` · part ${li + 1} of ${c.lesson.items.length}` : ''}` : `<b>Now:</b> ${esc(s.s || s.t)}`}</span><a class="cbar-next" href="${esc(go.h)}" data-cbar="${go.lesson ? 'l' : 's'}">${go.h === c.unit.href ? 'Back to the unit' : `Next: ${esc(go.t)}`} →</a></div></div>`;
+  }
+  function draw(c, host) {
+    if (!c || !c.steps || !c.unit) return false;
+    const i = typeof c.at === 'number' ? c.at : locate(c); if (i < 0) return false;
+    if (i !== c.cur && c.at === undefined) { c.cur = i; put(c); }
+    const old = document.querySelector('.cbar'); if (old) old.remove();
+    const el = document.createElement('nav'); el.className = 'cbar'; el.setAttribute('aria-label', 'Your place in this unit');
+    el.innerHTML = html(c, i);
+    el.addEventListener('click', e => {
+      const a = e.target.closest('a.cbar-next'); if (!a) return;
+      const cc = get() || c; if (a.dataset.cbar === 'l') { if (cc.lesson) cc.lesson.cur = (cc.lesson.cur || 0) + 1; }
+      else { const k = cc.steps.findIndex(x => x.h === a.getAttribute('href')); if (k >= 0) cc.cur = k; }
+      put(cc);
+    });
+    if (host) host.prepend(el); else document.body.prepend(el);
+    document.body.classList.add('has-cbar');
+    return true;
+  }
+  function init() { if (/\/course\/$/.test(location.pathname.replace(/index\.html$/, ''))) return; const c = get(); if (c) draw(c); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  addEventListener('hashchange', () => { const c = get(); if (c && !/\/course\/$/.test(location.pathname)) { if (!draw(c)) { const o = document.querySelector('.cbar'); if (o) o.remove(); } } });
+  return { get, put, draw, KEY };
+})();

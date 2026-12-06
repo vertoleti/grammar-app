@@ -446,3 +446,4 @@ main.hw{padding-top:16px;padding-bottom:28px}
 .bdg small{font-size:11px;line-height:1.2}
 .bdg.got{color:var(--ink)}
 .bdg.got span{filter:none;opacity:1;border:2px solid color-mix(in srgb,var(--ok) 50%,var(--line));background:color-mix(in srgb,var(--ok) 10%,var(--surface))}
+.lvbig.lvnone{font-size:22px;color:var(--mute);font-weight:600}
