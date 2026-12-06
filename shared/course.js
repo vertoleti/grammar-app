@@ -22,10 +22,7 @@
   // segmented progress: one segment per step, done ones filled, the current one outlined
   const segs = (steps, cur) => `<ol class="useg" aria-hidden="true">${steps.map((x, k) => `<li class="${x.done ? 'did' : ''}${k === cur ? ' cur' : ''}"></li>`).join('')}</ol>`;
   // what the course bar on other pages needs to know about this unit
-  function unitCtx(u, S) {
-    const i = K.UNITS.indexOf(u), href = s => s.kind === 'lesson' ? `#${s.id}` : '../' + K.stepHref(u, s);
-    return { unit: { id: u.id, n: i + 1, title: u.title, lv: u.lv, href: abs('#' + u.id) }, steps: S.steps.map(s => ({ t: s.kind === 'lesson' ? `Lesson ${K.NUM[s.id]}: ${s.title}` : s.title, s: s.kind === 'lesson' ? `Lesson ${K.NUM[s.id]}` : KIND[s.kind], h: abs(href(s)), done: !!s.done, kind: s.kind, id: s.id || '', a: s.kind === 'lesson' && K.areaOf(s.id) ? K.areaOf(s.id).short : '', x: s.kind === 'lesson' ? s.sub || '' : '' })), cur: 0 };
-  }
+  const unitCtx = u => K.unitCtx(u, new URL('../', location.href).href);
   function unitView(u) {
     const S = K.unitState(u), b = K.badges()[u.id], i = K.UNITS.indexOf(u), prev = K.UNITS[i - 1], next = K.UNITS[i + 1];
     document.title = `Unit ${i + 1}: ${u.title}`; document.body.dataset.where = `Unit ${i + 1}: ${u.title}`;
@@ -53,8 +50,8 @@ ${S.next ? `<a class="cta" href="${href(S.next)}" data-k="${cur}">${S.done ? 'Co
 <ol class="usteps">${S.steps.map((s, k) => `<li class="${s.done ? 'is-done' : ''}${s === S.next ? ' is-now' : ''}"><a href="${href(s)}" data-k="${k}" data-step="${s.key}"><span class="sic" aria-hidden="true">${s.done ? '✓' : k + 1}</span><span class="stx"><span class="skind">${s.kind === 'lesson' ? `Lesson ${K.NUM[s.id]} · grammar` : KIND[s.kind]}</span><b>${title(s)}</b><small>${sub(s)}</small>${state(s)}</span><span class="chev" aria-hidden="true"></span></a></li>`).join('')}</ol>
 ${extra.length ? `<h3 class="sh">More reading</h3><ul class="ulinks">${extra.map(t => `<li><a href="../reading/#t=${encodeURIComponent(t.id)}"><b lang="${L}">${esc(t.title)}</b><small>${t.lv} · ${esc(t.en)}${t.series ? ` · ${esc(t.series)}, episode ${t.ep}` : ''}</small></a></li>`).join('')}</ul>` : ''}
 <div class="badgebox${b ? ' got' : ''}"><span class="bi" aria-hidden="true">${u.badge.icon}</span><span><b>${esc(u.badge.name)}</b><small>${b ? `Earned ${new Date(b.at).toLocaleDateString()}` : 'Badge for passing this unit’s checkpoint'}</small></span></div>
-<nav class="unav">${prev ? `<a href="#${prev.id}">← Unit ${i}</a>` : '<span></span>'}<a href="../#units">All units</a>${next ? `<a href="#${next.id}">Unit ${i + 2} →</a>` : '<span></span>'}</nav>`;
-    window.GRCourseBar && GRCourseBar.put(unitCtx(u, S));
+<nav class="unav">${prev ? `<a href="#${prev.id}">← Unit ${i}</a>` : '<span></span>'}<a href="../#course">All units</a>${next ? `<a href="#${next.id}">Unit ${i + 2} →</a>` : '<span></span>'}</nav>`;
+    window.GRCourseBar && GRCourseBar.put(unitCtx(u));
   }
 
   // ---------- lesson ----------
@@ -77,15 +74,24 @@ ${extra.length ? `<h3 class="sh">More reading</h3><ul class="ulinks">${extra.map
     if (tab) items.push({ h: `../tables/#${G.tab}`, t: `Table: ${tab.name}`, sub: 'Fill in the forms' });
     if (G.genus) items.push({ h: '../genus/', t: 'der · die · das', sub: 'A fast drill for the gender of common nouns' });
     items.push({ h: '../sentences/', t: 'Whole sentences', sub: 'Translate, order and write whole sentences' });
-    const drillsDone = items.filter(x => x.st === 'good' || x.st === 'mastered').length, nDrills = G.d.length;
+    const parts = s.parts || {}, pdone = k => parts[k] && parts[k].best >= 70, firstOpen = items.findIndex((x, k) => !pdone(k));
+    const nOk = items.filter((x, k) => pdone(k)).length;
+    // one button that always knows the next thing to do: start, continue with the next part, or (when done) go on in the unit
+    const nxStep = S.steps.find((x, k) => k > at && !x.done) || null;
+    const go = s.done && firstOpen < 0
+      ? (nxStep ? { h: '../' + K.stepHref(u, nxStep), t: `Next: ${nxStep.kind === 'lesson' ? `Lesson ${K.NUM[nxStep.id]}` : nxStep.title}`, upn: 's' } : { h: '#' + u.id, t: `Back to Unit ${ui + 1}`, upn: '' })
+      : { h: items[Math.max(0, firstOpen)].h, t: nOk ? `Continue: part ${firstOpen + 1} of ${items.length}` : 'Start practising', lk: Math.max(0, firstOpen), upn: 'l' };
+    const goA = cls => `<a class="${cls}" href="${go.h}"${go.upn ? ` data-upn="${go.upn}"` : ''}${go.lk != null ? ` data-lk="${go.lk}"` : ''}>${esc(go.t)}${cls === 'cta' ? '' : ' →'}</a>`;
     $('main').innerHTML = `<section class="uhero lesson" style="--u:var(--lv-${G.lv})"><p class="eyebrow">Lesson ${K.NUM[id]} · ${G.lv}${K.areaOf(id) ? ` · ${esc(K.areaOf(id).name)}` : ''}</p><h2>${esc(G.t)}</h2><p class="lex" lang="${L}">${esc(G.ex)}</p>
-<div class="lstat"><span class="spill st-${s.review ? 'rev' : s.st}">${s.review ? 'Review due' : ST[s.st]}</span>${s.pct != null ? `<span>${s.pct}% right lately</span>` : ''}<span>${drillsDone} of ${nDrills} drill${nDrills > 1 ? 's' : ''} solid</span>${s.due ? `<span>${s.due} rule${s.due > 1 ? 's' : ''} due</span>` : ''}</div>
-${s.review ? `<a class="cta" href="../mix/">Review now</a>` : ''}</section>
+<div class="lstat">${s.done ? '<span class="spill st-good">Done</span>' : nOk ? '<span class="spill st-started">In progress</span>' : ''}<span>${nOk} of ${items.length} parts done</span>${s.pct != null ? `<span>${s.pct}% right lately</span>` : ''}${s.due ? `<span>${s.due} rule${s.due > 1 ? 's' : ''} due</span>` : ''}</div>
+<ol class="lparts" aria-label="Parts of this lesson"><li class="is-rule">Read the rule</li>${items.map((x, k) => `<li class="${pdone(k) ? 'did' : k === firstOpen ? 'now' : ''}">${esc(/^Drill/.test(x.t) ? 'Drill' : /^Table/.test(x.t) ? 'Table' : /^Whole/.test(x.t) ? 'Sentences' : x.t)}</li>`).join('')}</ol>
+${goA('cta')}${s.review ? ` <a class="cta2" href="../mix/">Review the rules due</a>` : ''}</section>
 <section class="xcard rule"><p class="eyebrow">1 · The rule</p><div id="rule" lang="en"><p class="note">Loading the rule…</p></div><p class="more"><a href="../grammar/#${G.g}">Open in the grammar guide →</a></p></section>
-<h3 class="sh">2 · Practise</h3><ol class="usteps">${items.map((x, k) => `<li class="${x.st === 'mastered' ? 'is-done' : ''}"><a href="${x.h}" data-li="${k}"><span class="sic" aria-hidden="true">${x.st === 'mastered' ? '✓' : k + 1}</span><span class="stx"><b>${esc(x.t)}</b><small>${esc(x.sub)}</small>${x.st ? `<span class="spill st-${x.st}">${ST[x.st]}${x.pct != null ? ` · ${x.pct}%` : ''}</span>` : ''}</span><span class="chev" aria-hidden="true"></span></a></li>`).join('')}</ol>
+<h3 class="sh">2 · Practise <small>one round of each part, 70% or more</small></h3><ol class="usteps">${items.map((x, k) => `<li class="${pdone(k) ? 'is-done' : ''}${k === firstOpen ? ' is-now' : ''}"><a href="${x.h}" data-li="${k}" data-upn="l" data-lk="${k}"><span class="sic" aria-hidden="true">${pdone(k) ? '✓' : k + 1}</span><span class="stx"><b>${esc(x.t)}</b><small>${esc(x.sub)}</small>${parts[k] ? `<span class="spill st-${pdone(k) ? 'good' : 'weak'}">${pdone(k) ? 'Done' : 'Try again'} · best ${parts[k].best}%</span>` : '<span class="spill">Not started</span>'}</span><span class="chev" aria-hidden="true"></span></a></li>`).join('')}</ol>
+<div class="lgo">${goA('btn go')}</div>
 <nav class="unav">${prev ? `<a href="#${prev}">← Lesson ${K.NUM[prev]}</a>` : '<span></span>'}<a href="#${u.id}">Unit ${ui + 1}</a>${next ? `<a href="#${next}">Lesson ${K.NUM[next]} →</a>` : '<span></span>'}</nav>`;
-    const ctx = unitCtx(u, S); ctx.cur = at;
-    let nd = 0; ctx.lesson = { n: K.NUM[id], title: G.t, href: abs('#' + id), area: K.areaOf(id) ? K.areaOf(id).short : '', items: items.map(x => ({ t: x.t, d: x.sub || '', s: /^Drill/.test(x.t) ? (G.d.length > 1 ? `Drill ${++nd}` : 'Drill') : /^Table/.test(x.t) ? 'Table' : /^Whole/.test(x.t) ? 'Sentences' : x.t, h: abs(x.h) })), cur: 0 };
+    const ctx = unitCtx(u); ctx.cur = at;
+    let nd = 0; ctx.lesson = { id, key: K.P + 'lesson-parts', n: K.NUM[id], title: G.t, href: abs('#' + id), area: K.areaOf(id) ? K.areaOf(id).short : '', items: items.map(x => ({ t: x.t, d: x.sub || '', s: /^Drill/.test(x.t) ? (G.d.length > 1 ? `Drill ${++nd}` : 'Drill') : /^Table/.test(x.t) ? 'Table' : /^Whole/.test(x.t) ? 'Sentences' : x.t, h: abs(x.h) })), cur: 0 };
     if (window.GRCourseBar) {
       GRCourseBar.put(ctx); GRCourseBar.draw(Object.assign({}, ctx, { at }), $('main')); const nb = document.querySelector('.cbar .cbar-now span'); if (nb) nb.innerHTML = `<b>Now:</b> Lesson ${K.NUM[id]}`;
       const c2 = Object.assign({}, ctx, { at }); GRCourseBar.put(c2); const card = GRCourseBar.upNext({ afterLesson: true }); GRCourseBar.put(ctx);
@@ -116,7 +122,7 @@ ${s.review ? `<a class="cta" href="../mix/">Review now</a>` : ''}</section>
     const a = e.target.closest('a[data-step]');
     if (!a) return;
     const u = K.UNITS.find(x => x.id === location.hash.slice(1)); if (!u) return;
-    if (a.dataset.step === 'words' || a.dataset.step === 'dialog') K.markStep(u.id, a.dataset.step);
+    if (a.dataset.step === 'dialog') K.markStep(u.id, a.dataset.step);
   });
   addEventListener('hashchange', render);
   addEventListener('pageshow', e => { if (e.persisted) render(); });

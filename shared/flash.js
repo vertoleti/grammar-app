@@ -282,7 +282,7 @@ ${opts.bare ? '' : `<nav class="fc-app" aria-label="Sections">${APP.map(([k, n, 
     const deckRow = (scope, name, sub) => {
       const list = cards.filter(c => inScope(c, scope)); if (!list.length) return '';
       const qq = queue(scope), learned = list.filter(c => ['young', 'mature'].includes(status(c))).length, pct = Math.round(learned / list.length * 100);
-      return `<li><a class="fc-deck" href="#study=${scope}"><span class="fc-dl">${esc(scope === 'mine' ? '★' : scope === 'miss' ? '↻' : scope)}</span><span class="fc-dt"><b>${esc(name)}</b><small>${sub ? esc(sub) + ' · ' : ''}${list.length} cards · ${pct}% learned</small><i class="fc-bar"><i style="width:${pct}%"></i></i></span>
+      return `<li><a class="fc-deck" href="#study=${scope}"><span class="fc-dl">${esc(scope === 'mine' ? '★' : scope === 'miss' ? '↻' : scope)}</span><span class="fc-dt"><b>${esc(name)}</b><small>${sub ? esc(sub) + ' · ' : ''}${learned} of ${list.length} learned</small><i class="fc-bar"><i style="width:${pct}%"></i></i></span>
 <span class="fc-dc"><em class="n">${qq.counts.n}</em><em class="l">${qq.counts.l}</em><em class="r">${qq.counts.r}</em></span></a></li>`;
     };
     const mine = cards.filter(isMine).length;
@@ -328,8 +328,22 @@ ${actions ? `<span class="fc-tr"><button class="fc-ret" data-act="retire" title=
     if (!S.cur) {
       const q = queue(S.scope);
       if (!S.scope && C) LS.set(LGX.P + 'done-cards', C.dkey());
-      frame('study', '', `<div class="fc-empty"><p class="fc-big">${S.done ? 'Well done!' : 'Nothing due'}</p><p class="fc-sub">${S.done ? `You studied ${S.done} card${S.done > 1 ? 's' : ''}.` : ''} ${isFinite(q.nextDue) ? `The next card is due in ${fmt(q.nextDue - Date.now())}.` : ''}</p>
-<div class="fc-row"><a class="fc-btn" href="#decks">Back to decks</a><button class="fc-btn" data-act="more">Learn 10 more</button></div></div>`, { bare: true, head: studyHead(q, '', false) });
+      const sc = S.scope || '', isTheme = sc.startsWith('theme:'), dname = isTheme ? String(THEMES[sc.slice(6)] || sc.slice(6)).split(' · ').pop() : sc === 'mine' ? 'My cards' : sc === 'miss' ? 'Forgotten cards' : sc ? sc : '';
+      const list = sc ? cards.filter(c => inScope(c, sc) && !isRet(c)) : [], learned = list.filter(c => ['young', 'mature'].includes(status(c))).length;
+      // a themed deck opened from a unit: finishing today's cards completes the unit's Words step
+      let upn = '';
+      if (isTheme && window.GRCourseBar) {
+        const cx = GRCourseBar.get(), w = GRCourseBar.where();
+        if (cx && w && cx.steps[w.i] && cx.steps[w.i].kind === 'words') {
+          const us = LS.get((LGX.P || 'gr-') + 'unit-steps', {}); (us[cx.unit.id] = us[cx.unit.id] || {}).words = Date.now(); LS.set((LGX.P || 'gr-') + 'unit-steps', us);
+          if (!cx.steps[w.i].done) { cx.steps[w.i].done = true; GRCourseBar.put(cx); }
+          upn = GRCourseBar.upNext({ again: '' });
+        }
+      }
+      frame('study', '', `<div class="fc-empty"><p class="fc-big">${S.done ? 'Done for today' : 'Nothing due right now'}</p>
+<p class="fc-sub">${S.done ? `You went through ${S.done} card${S.done > 1 ? 's' : ''}${dname ? ` in ${esc(dname)}` : ''}.` : ''} ${isFinite(q.nextDue) ? `The next one is due in ${fmt(q.nextDue - Date.now())}.` : ''}</p>
+${list.length ? `<div class="fc-learnbar"><div><b>${learned} of ${list.length}</b> learned</div><i class="fc-bar"><i style="width:${Math.round(learned / list.length * 100)}%"></i></i><p>A word counts as learned once you’ve remembered it again a day or more later. The ones you saw today come back in the next days.</p></div>` : ''}
+${upn || `<div class="fc-row"><a class="fc-btn" href="#decks">Back to decks</a><button class="fc-btn" data-act="more">Learn 10 more${dname ? ` in ${esc(dname)}` : ''}</button></div>`}</div>`, { bare: true, head: studyHead(q, '', false) });
       if (window.GRSession) GRSession.offer(document.querySelector('.fc-empty'));
       return;
     }
@@ -341,10 +355,11 @@ ${actions ? `<span class="fc-tr"><button class="fc-ret" data-act="retire" title=
     const back = !S.shown ? '' : `<div class="fc-back-side">
 ${d === 'r' ? `<p class="fc-mean">${esc(c.meaning)}</p>` : `<p class="fc-term" lang="${L}">${esc(c.term)}</p>${TTS ? `<button class="fc-say" data-act="say" aria-label="Listen">▶</button>` : ''}`}
 ${formTable(c)}
-${c.grammar ? `<div class="fc-sec"><h4>Grammar</h4><p>${esc(c.grammar)}</p></div>` : ''}
 ${c.ex ? `<div class="fc-sec fc-ex"><h4>Example${TTS ? ` <button class="fc-say sm" data-act="sayex" aria-label="Listen to the example">▶</button>` : ''}</h4><p lang="${L}">${esc(strip(c.ex))}</p>${c.exEn ? `<p class="fc-en">${esc(strip(c.exEn))}</p>` : ''}</div>` : ''}
+${c.grammar || c.mistake || c.notes ? `<details class="fc-more"${LS.get(K('more-open'), false) ? ' open' : ''}><summary>${[c.grammar && 'Grammar', c.mistake && 'Watch out', c.notes && (/culture/i.test(c.notes) ? 'Culture note' : 'Note')].filter(Boolean).join(' · ')}</summary>
+${c.grammar ? `<div class="fc-sec"><h4>Grammar</h4><p>${esc(c.grammar)}</p></div>` : ''}
 ${c.mistake ? `<div class="fc-sec"><h4>Watch out</h4><p>${esc(strip(c.mistake))}</p></div>` : ''}
-${c.notes ? `<div class="fc-sec"><h4>Note</h4><p>${esc(strip(c.notes))}</p></div>` : ''}</div>`;
+${c.notes ? `<div class="fc-sec fc-notes"><p>${String(c.notes).split(/<br\s*\/?>/i).map(x => esc(strip(x))).join('</p><p>')}</p></div>` : ''}</details>` : ''}</div>`;
     const sug = S.typed !== undefined && S.typed !== null && S.shown ? S.typedOk : 0;
     const btn = (r, cls, label) => `<button class="fc-rate ${cls}${sug === r ? ' sug' : ''}" data-act="rate" data-r="${r}"><b>${label}</b><small>${fmt(next(s, r, now, d, boostOf(c)).due - now)}</small></button>`;
     const hint = (+localStorage.getItem('gr-vtaps') || 0) < 6;
@@ -617,6 +632,7 @@ ${ret ? `<p class="fc-note">Retired ${dueDate(Math.max(...['r', 'p'].map(d => (s
     else viewDecks();
   }
   addEventListener('hashchange', route);
+  document.addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('fc-more')) LS.set(K('more-open'), e.target.open); }, true);
   document.addEventListener('click', e => {
     if (document.body.dataset.view === 'study' && S.cur) {
       if (e.target.closest('#fcard') && !e.target.closest('button, a, summary, details, input, form')) {
@@ -637,7 +653,7 @@ ${ret ? `<p class="fc-note">Retired ${dueDate(Math.max(...['r', 'p'].map(d => (s
     else if (a === 'say' && c) say(c.term);
     else if (a === 'sayex' && c) say(c.ex);
     else if (a === 'saycard') { const m = location.hash.match(/card=(.+)/); if (m) say(byId[decodeURIComponent(m[1])].term); }
-    else if (a === 'more') { const d = dayInfo(); d.extra = (d.extra || 0) + 10; LS.set(K('day'), d); location.hash = '#study'; route(); }
+    else if (a === 'more') { const d = dayInfo(); d.extra = (d.extra || 0) + 10; LS.set(K('day'), d); const sc = S && S.scope ? S.scope : ''; location.hash = sc ? '#study=' + sc : '#study'; route(); }
     else if (a === 'learnnow') { const k = b.dataset.id + '|r'; if (!srs[k]) srs[k] = { q: 'learn', s: 0, ease: 2.5, ivl: 0, lap: 0, reps: 0, due: Date.now(), m: Date.now(), pin: true }; else { srs[k].due = Date.now(); srs[k].pin = true; srs[k].m = Date.now(); } LS.set(K('srs'), srs); b.textContent = 'In today’s queue ✓'; }
     else if (a === 'reset' && confirm('Reset the progress of this card? It becomes new again.')) { forget(['r', 'p'].map(d => b.dataset.id + '|' + d)); route(); }
     else if (a === 'retire1') { retire([b.dataset.id]); route(); }

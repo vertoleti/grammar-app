@@ -70,20 +70,20 @@ def build(lang):
     # unit and lesson page
     write(f'{lang}/course/index.html', HEAD.format(
         title='Course', desc='Units and grammar lessons', lang=lang, color='#1b1b1f', css='<link rel="stylesheet" href="../../shared/guide.css">\n',
-        back='../#units', num='§', h1='Course', sub='units and lessons',
+        back='../#course', num='§', h1='Course', sub='units and lessons',
         scripts='\n'.join(f'<script src="{s}"></script>' for s in [R + 'levels.js', R + cat, R + 'coach.js', '../curriculum.js', '../reading/texts.js', '../reading/series.js',
                                                                       '../reading/course.js', '../phrases/data.js', '../writing/tasks.js', '../pronunciation/data.js', R + 'curric.js', R + 'course.js', R + 'lookup.js'])))
     # pronunciation sets
     write(f'{lang}/pronunciation/index.html', HEAD.format(
         title='Pronunciation', desc='Sounds, stress and speaking practice', lang=lang, color='#8d5b2d', css='',
-        back='../#units', num='◉', h1='Pronunciation', sub='listen, compare, speak',
+        back='../#course', num='◉', h1='Pronunciation', sub='listen, compare, speak',
         scripts='\n'.join(f'<script src="{s}"></script>' for s in [R + 'levels.js', R + 'coach.js', R + 'speech.js', 'data.js', R + 'pron.js'])))
     # checkpoint: the daily mix page with the checkpoint builder, without level, topic and size controls
     mix = open(f'{lang}/mix/index.html', encoding='utf-8').read()
     h = mix.replace('<title>Daily mix</title>', '<title>Checkpoint</title>')
     h = re.sub(r'<h1>[^<]*</h1><p class="sub">[^<]*', '<h1>Checkpoint</h1><p class="sub">pass with 75% to earn the unit’s badge', h, count=1)
-    h = re.sub(r'(<a class="back" href=")[^"]*"', r'\1../#units"', h, count=1)
-    h = h.replace('<p class="home"><a href="../">', '<p class="home"><a href="../#units">', 1)   # before tools/topnav.py turns it into the back button
+    h = re.sub(r'(<a class="back" href=")[^"]*"', r'\1../#course"', h, count=1)
+    h = h.replace('<p class="home"><a href="../">', '<p class="home"><a href="../#course">', 1)   # before tools/topnav.py turns it into the back button
     h = h.replace('<script src="../../shared/lines.js"></script>', f'<script src="../../shared/lines.js"></script>\n<script src="../curriculum.js"></script>\n<script src="{R}curric.js"></script>', 1)
     h = h.replace('<script>buildMix()</script>', '<script>buildCheckpoint()</script>')
     h = h.replace('</style>', '</style>\n<style>#lvls,#topics,#sizes{display:none}.grp:has(#lvls),.grp:has(#topics),.grp:has(#sizes){display:none}</style>\n<link rel="stylesheet" href="../../shared/course.css">', 1)

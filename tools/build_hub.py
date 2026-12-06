@@ -9,10 +9,11 @@ ICON = {
   'reading': '<path d="M2.5 5.5C6 4.5 9 5 12 7c3-2 6-2.5 9.5-1.5v13c-3.5-1-6.5-.5-9.5 1.5-3-2-6-2.5-9.5-1.5z"/><path d="M12 7v13"/>',
   'progress': '<path d="M5 20v-6M12 20V9M19 20V4"/>',
   'units': '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M17 13.5v7M13.5 17h7"/>',
+  'course': '<path d="M3.5 20.5h5v-5h5v-5h5v-6.5"/><path d="M15.5 6l3-3 3 3"/>',
   'review': '<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7"/><path d="M20 4v4.7h-4.7"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.3"/><path d="M4 20v-4.7h4.7"/>',
   'me': '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/>',
 }
-TABS_COURSE = [('today', 'Today'), ('units', 'Units'), ('grammar', 'Grammar'), ('review', 'Review'), ('me', 'Me')]
+TABS_COURSE = [('today', 'Today'), ('course', 'Course'), ('review', 'Review'), ('me', 'Me')]
 TABS = [('today', 'Today'), ('grammar', 'Grammar'), ('words', 'Words'), ('reading', 'Reading'), ('progress', 'Progress')]
 
 LANGS = {
@@ -240,8 +241,8 @@ def page(L):
 
 
 def course(html, L):
-    """Course languages (with a curriculum.js): five tabs, Today · Units · Grammar · Review · Me.
-    Units is the course (can-do units and a library), Grammar the lesson path, Review one queue of everything due,
+    """Course languages (with a curriculum.js): four tabs, Today · Course · Review · Me.
+    Course is the units in order with their lessons and other steps inside, then a library (guide, texts, free drills); Review one queue of everything due,
     and Me holds progress, badges, tests and settings."""
     import re
     tabs = ''.join(f'<a href="#{k}" data-tab="{k}"><svg viewBox="0 0 24 24" aria-hidden="true">{ICON[k]}</svg>{n}</a>' for k, n in TABS_COURSE)
@@ -249,6 +250,8 @@ def course(html, L):
     html = html.replace('<a id="me" href="#progress" aria-label="Progress and daily goal"></a>', '<a id="me" href="#me" aria-label="Me: progress, badges and settings"></a>')
     main = re.search(r'<main class="hw">(.*?)</main>', html, re.S).group(1)
     grammar = re.search(r'(<section class="tab" id="t-grammar".*?</section>)', main, re.S).group(1)
+    lvpick = '\n'.join(l for l in grammar.splitlines() if 'class="lvpick"' in l or 'id="lvnote"' in l)
+    assert 'lvrow' in lvpick and 'lvnote' in lvpick
     prog = re.search(r'<section class="tab" id="t-progress" aria-label="Progress" hidden>\n  <h2>Progress</h2>\n(.*?)</section>\n$', main, re.S).group(1)
     prog = prog.replace('<h3 class="sh">Check and test yourself</h3>', '<h3 class="sh">Check yourself</h3>')
     # the daily reminder moves out of Settings, up to just below this week's summary
@@ -268,14 +271,17 @@ def course(html, L):
   <div class="goal" id="goal"></div>
 </section>
 
-<section class="tab" id="t-units" aria-label="Units" hidden>
-  <h2>Units</h2>
+<section class="tab" id="t-course" aria-label="Course" hidden>
+  <h2>Course</h2>
+{lvpick}
   <div id="units"></div>
   <h3 class="sh">Library</h3>
+  <a class="guidecard" href="grammar/"><span class="gi" aria-hidden="true">§</span><span><b>Grammar guide</b><span class="s">Every rule explained, with tables and examples</span></span><span class="go">Open →</span></a>
   <ul class="nxl" id="library"></ul>
+  <div id="gram"></div>
+  <h3 class="sh">Whole sentences and tables</h3>
+  <div class="cards" id="skills"></div>
 </section>
-
-{grammar}
 
 <section class="tab" id="t-review" aria-label="Review" hidden>
   <h2>Review</h2>

@@ -288,10 +288,12 @@ window.GRCourseBar = (function () {
   function locate(c) {
     const here = herePath(), hh = location.hash;
     const same = (s) => path(s.h) === here;
-    if (c.steps[c.cur] && same(c.steps[c.cur]) && (!hash(c.steps[c.cur].h) || hash(c.steps[c.cur].h) === hh || c.steps[c.cur].kind !== 'lesson')) return c.cur;
-    let i = c.steps.findIndex(s => same(s) && hash(s.h) === hh); if (i >= 0) return i;
+    // a step counts only on its own address: the flashcards page opened for your daily review is not the unit's Words step
+    const match = s => same(s) && (!hash(s.h) || hash(s.h) === hh);
+    if (c.steps[c.cur] && match(c.steps[c.cur])) return c.cur;
+    let i = c.steps.findIndex(match); if (i >= 0) return i;
     if (c.lesson && c.lesson.items.some(s => path(s.h) === here && (!hash(s.h) || hash(s.h) === hh))) return c.steps.findIndex(s => s.kind === 'lesson' && path(s.h) === path(c.lesson.href) && hash(s.h) === hash(c.lesson.href));
-    return c.steps.findIndex(same);
+    return -1;
   }
   // where this page sits: step i of the unit and, inside a lesson, part li of the lesson
   function where(c) {
@@ -326,14 +328,29 @@ window.GRCourseBar = (function () {
     const now = cur ? { t: cur.kind === 'lesson' && c.lesson ? `Lesson ${c.lesson.n} · ${c.lesson.title}` : cur.t, part: w.inLesson && w.li >= 0 && n > 1 ? `part ${w.li + 1} of ${n}` : '', area: lessonArea } : null;
     return { now, next: out[0], then: out[1] || null };
   }
+  // a round of one lesson part has ended: keep the best score per part (<P>lesson-parts = { g06: { 0: { best, at } } }).
+  // With 70% or more the part counts as done; when every part is done, the lesson is done and its unit step is ticked.
+  function partDone(pct) {
+    const c = get(), w = where(c); if (!w || !w.inLesson || w.li < 0 || !c.lesson.id || !c.lesson.key) return null;
+    let all = {}; try { all = JSON.parse(localStorage.getItem(c.lesson.key) || '{}'); } catch (e) {}
+    const L = all[c.lesson.id] = all[c.lesson.id] || {}, p = L[w.li] = L[w.li] || { best: 0 };
+    p.best = Math.max(p.best || 0, pct); p.at = Date.now();
+    try { localStorage.setItem(c.lesson.key, JSON.stringify(all)); } catch (e) {}
+    const n = c.lesson.items.length, ok = c.lesson.items.filter((x, k) => L[k] && L[k].best >= 70).length;
+    const lessonDone = ok >= n;
+    if (lessonDone && c.steps[w.i] && !c.steps[w.i].done) { c.steps[w.i].done = true; put(c); }
+    return { pct, passed: pct >= 70, ok, n, lessonDone, last: w.li === n - 1 };
+  }
   // the "Up next" card for the end of a round (engine) or the bottom of a lesson page.
   // o = { again: '<button…>' (a button for another round), weak: true when the topic still needs work, pct }
   function upNext(o) {
     o = o || {}; const c = get(), w = where(c); if (!w) return '';
     const p = plan(c, w, o.afterLesson); if (!p.next) return '';
     const link = (x, main) => `<a class="upn-item${main ? ' main' : ''}" href="${esc(x.h)}" data-upn="${x.kind === 'part' ? 'l' : 's'}"${x.lk != null ? ` data-lk="${x.lk}"` : ''}><span class="upn-tag${x.same ? '' : ' new'}">${esc(x.tag)}</span><b>${esc(x.t)}</b>${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</a>`;
-    const nowLine = p.now ? `<p class="upn-now"><span>You’re in</span> <b>${esc(p.now.t)}</b>${p.now.part ? ` · ${esc(p.now.part)}` : ''}${p.now.area ? ` <span class="upn-area">${esc(p.now.area)}</span>` : ''}</p>` : '';
-    const advice = o.weak ? `<p class="upn-advice">${o.pct != null ? `${o.pct}% right so far. ` : ''}One more round is a good idea before you move on, but you can go on whenever you like.</p>` : '';
+    const res = o.result, ld = res && res.lessonDone && (res.last || res.ok >= res.n);
+    const nowLine = ld ? `<p class="upn-done"><span aria-hidden="true">✓</span> <b>${esc(p.now ? p.now.t : 'Lesson')}</b> done</p>`
+      : p.now ? `<p class="upn-now"><span>You’re in</span> <b>${esc(p.now.t)}</b>${p.now.part ? ` · ${esc(p.now.part)}` : ''}${p.now.area ? ` <span class="upn-area">${esc(p.now.area)}</span>` : ''}</p>` : '';
+    const advice = o.weak ? `<p class="upn-advice">${o.pct != null ? `${o.pct}% this round. ` : ''}You need 70% to finish this part, so one more round is a good idea. You can also go on and come back later.</p>` : '';
     const btns = o.weak && o.again ? `${o.again}<a class="btn" href="${esc(p.next.h)}" data-upn="${p.next.kind === 'part' ? 'l' : 's'}"${p.next.lk != null ? ` data-lk="${p.next.lk}"` : ''}>Go on anyway</a>`
       : `<a class="btn go" href="${esc(p.next.h)}" data-upn="${p.next.kind === 'part' ? 'l' : 's'}"${p.next.lk != null ? ` data-lk="${p.next.lk}"` : ''}>Continue →</a>${o.again || ''}`;
     if (o.afterLesson) return `<section class="upnext quiet" aria-label="After this lesson"><p class="upn-h">After this lesson</p>${link(p.next, true)}${p.then ? `<p class="upn-h small">Then</p>${link(p.then, false)}` : ''}</section>`;
@@ -353,7 +370,7 @@ window.GRCourseBar = (function () {
     const a = e.target.closest('a[data-upn]'); if (!a) return;
     const cc = get(); if (!cc) return;
     if (a.dataset.upn === 'l') { if (cc.lesson) cc.lesson.cur = +a.dataset.lk || 0; const k = cc.steps.findIndex(x => x.kind === 'lesson' && cc.lesson && x.h === cc.lesson.href); if (k >= 0) cc.cur = k; }
-    else { const k = cc.steps.findIndex(x => x.h === a.getAttribute('href')); if (k >= 0) cc.cur = k; }
+    else { const href = new URL(a.getAttribute('href'), location.href).href, k = cc.steps.findIndex(x => x.h === href); if (k >= 0) cc.cur = k; }
     put(cc);
   });
   // a drill opened from a lesson is titled by the lesson, and its back arrow leads to the lesson, not the list of exercises
@@ -389,7 +406,7 @@ window.GRCourseBar = (function () {
   function init() { if (isCourse()) return; const c = get(); if (c) draw(c); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   addEventListener('hashchange', () => { const c = get(); if (c && !isCourse()) { if (!draw(c)) { const o = document.querySelector('.cbar'); if (o) o.remove(); restore(); } } });
-  return { get, put, draw, upNext, where: () => where(get()), KEY };
+  return { get, put, draw, upNext, partDone, where: () => where(get()), KEY };
 })();
 
 // ---------- report a question: one tap after any answer; reports are kept and sent from Me as a GitHub issue ----------

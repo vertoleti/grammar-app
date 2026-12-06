@@ -202,6 +202,13 @@
       }).join('')}</ol></section>`;
     }).join('')}</div>`;
   }
+  document.addEventListener('toggle', e => { const d = e.target; if (!d.id || !d.id.startsWith('cu-')) return; d.open ? OPEN.add(d.id) : OPEN.delete(d.id); LS.set('hub-open-lines', [...OPEN]); }, true);
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-cu]'); if (!a || !K || !window.GRCourseBar) return;
+    const u = K.UNITS.find(x => x.id === a.dataset.cu); if (!u) return;
+    const c = K.unitCtx(u, new URL('./', location.href).href); c.cur = +a.dataset.ck; GRCourseBar.put(c);
+    const st = K.unitSteps(u)[+a.dataset.ck]; if (st && st.kind === 'dialog') K.markStep(u.id, st.kind);
+  });
   document.addEventListener('toggle', e => { const d = e.target; if (d.id !== 'allx') return; d.open ? OPEN.add('allx') : OPEN.delete('allx'); LS.set('hub-open-lines', [...OPEN]); }, true);
 
   // ---------- course languages: Today · Units · Grammar · Review · Me ----------
@@ -245,13 +252,34 @@
 ${first ? `<a class="hbtn" href="${withS(first.href)}">${nDone ? 'Next step' : 'Start'}</a>` : '<p class="sdone">All done for today. Well done!</p>'}
 ${u ? `<a class="unow" href="course/#${u.id}" style="--u:${LVC[u.lv]}"><span class="ueb">Your unit · ${u.lv}</span><b>Unit ${unitNo(u)}: ${esc(u.title)}</b><span class="ubar" aria-hidden="true"><i style="width:${Math.round(S.done / S.total * 100)}%"></i></span><small>${S.done} of ${S.total} steps · ${esc(u.can)}</small></a>` : ''}`;
   }
+  // the Course tab: levels → units (the current one open) → every step of the unit in order, lessons with their topic area
+  const STEPICO = { words: 'Aa', read: '¶', dialog: '“”', pron: '◉', write: '✎' };
+  const STEPKIND = { words: 'Words', read: 'Reading', dialog: 'Dialogue', pron: 'Pronunciation', write: 'Writing' };
   function unitsTab(lvl) {
-    const cur = K.currentUnit(lvl);
-    const lv = [...new Set(K.UNITS.map(u => u.lv))];
-    put('units', lv.map(l => `<h3 class="sh">${l} · ${esc(lvName(l))}</h3><div class="ulist">${K.UNITS.filter(u => u.lv === l).map(u => {
-      const S = K.unitState(u), b = K.badges()[u.id], now = u === cur;
-      return `<a class="ucard${b ? ' passed' : ''}${now ? ' now' : ''}" href="course/#${u.id}" style="--u:${LVC[u.lv]}"><span class="un">${b ? u.badge.icon : unitNo(u)}</span><span class="ut"><span class="ueb">Unit ${unitNo(u)}${now ? ' · continue here' : b ? ' · badge earned' : ''}</span><b>${esc(u.title)}</b><small>${esc(u.can)}</small><span class="ubar" aria-hidden="true"><i style="width:${Math.round(S.done / S.total * 100)}%"></i></span></span><span class="chev" aria-hidden="true"></span></a>`;
-    }).join('')}</div>`).join(''));
+    const cur = K.currentUnit(lvl), b = K.badges();
+    const groups = []; K.UNITS.forEach(u => { const g = u.lv === 'C2' ? 'C1' : u.lv; let G = groups.find(x => x.lv === g); if (!G) groups.push(G = { lv: g, units: [] }); G.units.push(u); });
+    const stepRow = (u, S, x, k) => {
+      const now = u === cur && x === S.next, href = K.stepHref(u, x), data = `data-cu="${u.id}" data-ck="${k}"`;
+      if (x.kind === 'lesson') {
+        const st = x.state, a = K.areaOf(x.id);
+        const pill = now ? '<span class="gst now">Next</span>' : st.review ? '<span class="gst rev">Review</span>' : x.done ? '<span class="gst st-good">Done</span>' : st.partsOk ? `<span class="gst">${st.partsOk} of ${st.nParts}</span>` : '';
+        return `<li><a class="grow s-${x.done ? 'good' : 'new'}${now ? ' now' : ''}" href="${href}" ${data}><span class="gn" aria-hidden="true">${x.done ? '✓' : K.NUM[x.id]}</span><span class="gt"><b>${esc(x.title)}</b><small>Lesson ${K.NUM[x.id]}${a ? ` · ${esc(a.short)}` : ''}</small></span>${pill}</a></li>`;
+      }
+      if (x.kind === 'check') return `<li><a class="grow chk${b[u.id] ? ' s-mastered' : ''}${now ? ' now' : ''}" href="${href}" ${data}><span class="gn" aria-hidden="true">${b[u.id] ? u.badge.icon : '★'}</span><span class="gt"><b>Checkpoint</b><small>${b[u.id] ? `Passed · ${b[u.id].pct}% · ${esc(u.badge.name)}` : `Earn the “${esc(u.badge.name)}” badge`}</small></span>${now ? '<span class="gst now">Next</span>' : ''}</a></li>`;
+      const t = x.kind === 'read' ? TEXTS.find(y => y.id === x.id) : null;
+      return `<li><a class="grow side s-${x.done ? 'good' : 'new'}${now ? ' now' : ''}" href="${href}" ${data}><span class="gn" aria-hidden="true">${x.done ? '✓' : STEPICO[x.kind] || '•'}</span><span class="gt"><b ${t ? `lang="${H.code}"` : ''}>${esc(t ? t.title : x.kind === 'words' ? u.words.label : x.title)}</b><small>${STEPKIND[x.kind] || ''}${t && t.culture ? ' · with a culture note' : ''}</small></span>${now ? '<span class="gst now">Next</span>' : x.done ? '<span class="gst st-good">Done</span>' : ''}</a></li>`;
+    };
+    put('units', `<div class="gpath">${groups.map(G => {
+      const passed = G.units.filter(u => b[u.id]).length;
+      return `<section class="glv" style="--u:${LVC[G.lv]}" aria-label="${G.lv}">
+<header class="glvh"><span class="glvb">${G.lv === 'C1' ? 'C1+' : G.lv}</span><span><b>${esc(lvName(G.lv))}</b><small>Units ${unitNo(G.units[0])}–${unitNo(G.units[G.units.length - 1])} · ${passed} of ${G.units.length} passed</small></span></header>
+${G.units.map(u => {
+        const S = K.unitState(u), now = u === cur, open = now || OPEN.has('cu-' + u.id);
+        return `<details class="gunit cu${now ? ' is-cur' : ''}${b[u.id] ? ' is-passed' : ''}" id="cu-${u.id}"${open ? ' open' : ''}><summary class="cuh"><span class="cun" aria-hidden="true">${b[u.id] ? u.badge.icon : unitNo(u)}</span><span class="cut"><span class="ueb">Unit ${unitNo(u)}${now ? ' · continue here' : b[u.id] ? ' · passed' : ''}</span><b>${esc(u.title)}</b><small>${esc(u.can)}</small><span class="ubar" aria-hidden="true"><i style="width:${Math.round(S.done / S.total * 100)}%"></i></span></span><span class="cuc">${S.done}/${S.total}</span></summary>
+<ol class="glist">${S.steps.map((x, k) => stepRow(u, S, x, k)).join('')}</ol>
+<a class="cuopen" href="course/#${u.id}">Unit page →</a></details>`;
+      }).join('')}</section>`;
+    }).join('')}</div>`);
     const lib = [
       [READ && READ.href, 'All texts', `${TEXTS.length} graded texts with questions, and your own`],
       [PB && PB.href, 'Phrasebook', 'Everyday situations: phrases and dialogues'],
@@ -264,28 +292,6 @@ ${u ? `<a class="unow" href="course/#${u.id}" style="--u:${LVC[u.lv]}"><span cla
       ['grammar/', 'Grammar guide', 'Every rule explained']
     ].filter(x => x[0]);
     put('library', lib.map(([h, t, w]) => `<li><a class="nx" href="${h}"><span class="nt"><b>${esc(t)}</b><small>${esc(w)}</small></span><span class="chev" aria-hidden="true"></span></a></li>`).join(''));
-  }
-  // the grammar path: lessons in teaching order, grouped by level, then by unit; each unit ends with its checkpoint.
-  // Every lesson names its topic area, because teaching order moves between areas (verbs, cases, prepositions …).
-  function coursePath(est, lvl) {
-    const nx = K.nextLesson(lvl), b = K.badges();
-    const STN = { new: '', started: 'Started', weak: 'Needs work', good: 'Good', mastered: 'Mastered' };
-    const groups = []; K.UNITS.forEach(u => { const g = u.lv === 'C2' ? 'C1' : u.lv; let G = groups.find(x => x.lv === g); if (!G) groups.push(G = { lv: g, units: [] }); G.units.push(u); });
-    const row = id => {
-      const x = K.lessonState(id), g = K.LESSONS[id], a = K.areaOf(id), now = nx && nx.id === id;
-      const st = x.review ? 'rev' : x.st, pill = now ? '<span class="gst now">Next</span>' : x.review ? '<span class="gst rev">Review</span>' : STN[x.st] ? `<span class="gst st-${x.st}">${STN[x.st]}${x.pct != null && x.st !== 'mastered' ? ` · ${x.pct}%` : ''}</span>` : '';
-      return `<li><a class="grow s-${st}${now ? ' now' : ''}" href="course/#${id}"><span class="gn" aria-hidden="true">${x.st === 'mastered' && !x.review ? '✓' : x.review ? '↻' : x.num}</span><span class="gt"><b>${esc(g.t)}</b><small>Lesson ${x.num}${a ? ` · ${esc(a.short)}` : ''}</small></span>${pill}</a></li>`;
-    };
-    return `<div class="gpath">${groups.map(G => {
-      const ls = G.units.flatMap(u => u.lessons).map(K.lessonState), m = ls.filter(x => K.solid(x.st)).length;
-      return `<section class="glv" style="--u:${LVC[G.lv]}" aria-label="${G.lv}">
-<header class="glvh"><span class="glvb">${G.lv === 'C1' ? 'C1+' : G.lv}</span><span><b>${esc(lvName(G.lv))}</b><small>Lessons ${ls[0].num}–${ls[ls.length - 1].num} · ${m} of ${ls.length} done</small></span></header>
-${G.units.map(u => {
-        const us = u.lessons.map(K.lessonState), done = us.filter(x => K.solid(x.st)).length;
-        return `<div class="gunit"><a class="guh" href="course/#${u.id}"><span>Unit ${unitNo(u)}</span><b>${esc(u.title)}</b><small>${done}/${us.length}</small></a>
-<ol class="glist">${u.lessons.map(row).join('')}<li><a class="grow chk${b[u.id] ? ' s-mastered' : ''}" href="checkpoint/#${u.id}"><span class="gn" aria-hidden="true">${b[u.id] ? u.badge.icon : '★'}</span><span class="gt"><b>Checkpoint</b><small>${b[u.id] ? `Passed · ${b[u.id].pct}% · ${esc(u.badge.name)}` : `Earn the “${esc(u.badge.name)}” badge`}</small></span></a></li></ol></div>`;
-      }).join('')}</section>`;
-    }).join('')}</div>`;
   }
   function reviewTab(v) {
     const q = reviewQueue(v), dueN = q.reduce((a, x) => a + x.n, 0), lr = lessonsToReview();
@@ -367,8 +373,8 @@ ${lr.length ? `<h3 class="sh">Lessons to refresh</h3><ul class="nxl">${lr.slice(
   });
 
   // ---------- tabs ----------
-  const TABS = K ? ['today', 'units', 'grammar', 'review', 'me'] : ['today', 'grammar', 'words', 'reading', 'progress'];
-  const ALIAS = K ? { progress: 'me', words: 'review', reading: 'units' } : {};
+  const TABS = K ? ['today', 'course', 'review', 'me'] : ['today', 'grammar', 'words', 'reading', 'progress'];
+  const ALIAS = K ? { progress: 'me', words: 'review', reading: 'course', units: 'course', grammar: 'course' } : {};
   function show(t, scroll) {
     const sub = { account: 'fold-acct', goal: 'fold-goal', settings: 'fold-data', 'progress-settings': 'fold-data', reminder: 'fold-rem' }[t];
     if (ALIAS[t]) t = ALIAS[t];
@@ -417,7 +423,7 @@ ${nxt ? `<a class="hbtn" href="${withS(nxt.href)}">${nDone ? 'Next step' : 'Star
     const order = H.groups.map(g => g[0]);
     const byType = H.groups.map(([k, name]) => { const ls = GRAM.filter(L => L.group === k); return ls.length ? `<h3 class="sh">${esc(name)}</h3><div class="cards">${ls.map(lineCard).join('')}</div>` : ''; }).join('') +
       (GRAM.some(L => !order.includes(L.group)) ? `<div class="cards">${GRAM.filter(L => !order.includes(L.group)).map(lineCard).join('')}</div>` : '');
-    put('gram', (K ? coursePath(est, lvl) : path(est, lvl)) + `<details class="fold allx" id="allx"${OPEN.has('allx') ? ' open' : ''}><summary>All exercises by type <small>every topic and subtopic</small></summary><div class="foldin">${byType}</div></details>`);
+    put('gram', (K ? '' : path(est, lvl)) + `<details class="fold allx" id="allx"${OPEN.has('allx') ? ' open' : ''}><summary>All exercises by type <small>every topic and subtopic</small></summary><div class="foldin">${byType}</div></details>`);
     put('skills', SKILLS.map(L => pracCard(L)).join(''));
 
     // Words: what is done and what is left

@@ -68,8 +68,8 @@ body[data-view=study] .fc-main{padding-top:0;min-height:100vh;min-height:100dvh;
 .fc-meta{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);font-weight:500}
 .fc-front{text-align:center;padding:36px 0 20px;display:flex;flex-direction:column;align-items:center}
 .fc-card:not(.shown) .fc-front{min-height:44vh;justify-content:center}
-.fc-term{font-size:clamp(30px,9vw,46px);font-weight:700;line-height:1.12;margin:0;letter-spacing:-.02em;overflow-wrap:anywhere;hyphens:auto}
-.fc-mean{font-size:clamp(22px,6vw,30px);font-weight:600;line-height:1.25;margin:0;letter-spacing:-.01em}
+.fc-term{font-size:clamp(24px,6.5vw,34px);font-weight:700;line-height:1.12;margin:0;letter-spacing:-.02em;overflow-wrap:anywhere;hyphens:auto}
+.fc-mean{font-size:clamp(19px,5vw,24px);font-weight:600;line-height:1.25;margin:0;letter-spacing:-.01em}
 .fc-mean.sm{font-size:19px;margin-top:14px;color:var(--ink)}
 .fc-info{color:var(--mute);margin:8px 0 0;font-size:15px}
 .fc-say{margin-top:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:15px;cursor:pointer;display:grid;place-items:center}
@@ -231,3 +231,21 @@ code{font-size:13px;background:var(--sunk);padding:1px 5px;border-radius:5px}
 .fc-hsub.fc-left em{min-width:0;font-weight:700}
 @media(max-width:385px){.fc-shead .fc-tile{display:none}}
 body[data-view=study] .fc-main{padding-top:14px}
+/* the back of a card: meaning and example first; grammar, mistakes and notes fold away under one line */
+.fc-sec p{font-size:15px;line-height:1.45}
+.fc-ex p[lang]{font-size:16px}
+.fc-more{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.fc-more > summary{cursor:pointer;list-style:none;font-size:13px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:6px}
+.fc-more > summary::-webkit-details-marker{display:none}
+.fc-more > summary::before{content:"+";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--sunk);font-size:13px;line-height:1}
+.fc-more[open] > summary::before{content:"–"}
+.fc-more .fc-sec{margin-top:10px}
+.fc-notes p{font-size:14px;color:var(--ink)}
+.fc-notes p + p{margin-top:6px}
+/* finished screen: how much of this deck is really learned, and why that differs from "done for today" */
+.fc-learnbar{margin:18px auto 6px;max-width:360px;text-align:left;padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.fc-learnbar > div{font-size:14px;color:var(--mute)}
+.fc-learnbar b{font-size:18px;color:var(--ink);margin-right:4px}
+.fc-learnbar .fc-bar{margin:8px 0 10px}
+.fc-learnbar p{margin:0;font-size:13px;line-height:1.45;color:var(--mute)}
+.fc-empty .upnext{max-width:420px;margin:18px auto 0;text-align:left}

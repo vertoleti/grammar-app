@@ -91,6 +91,7 @@ function enterQ() {
 }
 function newRound() {
   let pick;
+  st.partSaved = false; st.partRes = null;
   st.frontier = null; st.note = '';
   if (st.topic === 'smart' && EX.pick) {
     const r = EX.pick(st.size || 15, seen, st.level); pick = r.picks || r; st.frontier = r.frontier || null; st.note = r.note || '';
@@ -287,8 +288,12 @@ function report(inCourse) {
 }
 // inside a unit or lesson: say plainly what comes next (the next part of the lesson, the next lesson and its topic area, or the next unit step)
 function courseNext() {
+  const n = st.round.length, one = ONE(), tot = one ? st.res.filter(r => r.a && r.f).length : st.res.reduce((x, r) => x + (r.a ? 1 : 0) + (r.f ? 1 : 0), 0);
+  st.roundPct = Math.round(tot / Math.max(1, one ? n : n * 2) * 100);
+  if (!st.partSaved) { st.partRes = GRCourseBar.partDone(st.roundPct); st.partSaved = true; }
+  st.weak = st.roundPct < 70 ? { pct: st.roundPct } : null;
   const again = `<button class="btn${st.weak ? ' go' : ''}" data-act="new" id="again">${st.weak ? 'One more round' : 'Another round'}</button>`;
-  const card = GRCourseBar.upNext({ again, weak: !!st.weak, pct: st.weak ? st.weak.pct : null });
+  const card = GRCourseBar.upNext({ again, weak: !!st.weak, pct: st.roundPct, result: st.partRes });
   return card || `<div class="btns" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">${again.replace('class="btn"', 'class="btn go"')}</div>`;
 }
 function nextButtons() {

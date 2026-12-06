@@ -29,8 +29,13 @@
     const due = reviewsDue(id), last = Math.max(0, ...ts.map(t => t.last || 0));
     // spaced repetition made visible: a solid lesson with rules due, or one not practised for a month, asks for a review
     const review = (st === 'good' || st === 'mastered') && (due > 0 || (last && Date.now() - last > 30 * DAY));
-    return { id, n, pct, st, due, review, last, topics: ts, num: NUM[id] };
+    // a lesson is done when every part (drills, table, der·die·das, whole sentences) has had one round with 70% or more, or its drills are solid
+    const pr = (LS.get(P + 'lesson-parts', {})[id]) || {}, nParts = partsOf(id), partsOk = Object.values(pr).filter(x => x && x.best >= 70).length;
+    const done = solid(st) || partsOk >= nParts;
+    return { id, n, pct, st, due, review, last, topics: ts, num: NUM[id], parts: pr, nParts, partsOk, done };
   }
+  // the parts of a lesson, in the order the lesson page lists them
+  const partsOf = id => { const L = LESSONS[id]; return L.d.length + (L.tab ? 1 : 0) + (L.genus ? 1 : 0) + 1; };
   function reviewsDue(id) {
     const L = LESSONS[id]; if (!L || !C.srs) return 0;
     const due = C.srs.due('L:');
@@ -49,7 +54,7 @@
   function unitSteps(u) {
     const sd = stepsDone()[u.id] || {}, readDone = LS.get(P + 'read-done', {}), wr = LS.get(P + 'writing', {}), pr = LS.get(P + 'pron', {});
     const steps = [];
-    u.lessons.forEach(id => { const s = lessonState(id); steps.push({ key: 'g:' + id, kind: 'lesson', id, title: LESSONS[id].t, sub: LESSONS[id].ex, done: solid(s.st), state: s }); });
+    u.lessons.forEach(id => { const s = lessonState(id); steps.push({ key: 'g:' + id, kind: 'lesson', id, title: LESSONS[id].t, sub: LESSONS[id].ex, done: s.done, state: s }); });
     if (u.words) steps.push({ key: 'words', kind: 'words', title: `Words: ${u.words.label}`, sub: 'Flashcards for this unit’s theme', done: !!sd.words });
     if (u.read) steps.push({ key: 'read', kind: 'read', id: u.read, title: 'Read', sub: '', done: readDone[u.read] !== undefined });
     if (u.dialog) steps.push({ key: 'dialog', kind: 'dialog', id: u.dialog, title: 'Dialogue', sub: 'Phrases and a role-play', done: !!sd.dialog });
@@ -71,15 +76,21 @@
   function nextLesson(level) {
     const from = level && level !== 'all' ? ORDER.indexOf(level) : 0;
     const ids = UNITS.flatMap(u => u.lessons);
-    return ids.map(lessonState).find(s => ORDER.indexOf(LESSONS[s.id].lv) >= from && !solid(s.st)) || ids.map(lessonState).find(s => !solid(s.st)) || null;
+    return ids.map(lessonState).find(s => ORDER.indexOf(LESSONS[s.id].lv) >= from && !s.done) || ids.map(lessonState).find(s => !s.done) || null;
   }
   // where a unit step leads (paths from the language folder, e.g. de/)
   function stepHref(u, s) {
     return s.kind === 'lesson' ? `course/#${s.id}` : s.kind === 'words' ? `vocabulary/#study=theme:${u.words.theme}` : s.kind === 'read' ? `reading/#t=${encodeURIComponent(s.id)}`
       : s.kind === 'dialog' ? `phrases/#s=${s.id}` : s.kind === 'pron' ? `pronunciation/#${s.id}` : s.kind === 'write' ? `writing/#w=${s.id}` : `checkpoint/#${u.id}`;
   }
+  // what the course bar on other pages needs to know about a unit; root = the language folder (e.g. https://…/de/)
+  const KIND = { lesson: 'Grammar', words: 'Words', read: 'Reading', dialog: 'Dialogue', pron: 'Pronunciation', write: 'Writing', check: 'Checkpoint' };
+  function unitCtx(u, root) {
+    const S = unitState(u), i = UNITS.indexOf(u), abs = h => new URL(h, root).href;
+    return { unit: { id: u.id, n: i + 1, title: u.title, lv: u.lv, href: abs('course/#' + u.id) }, steps: S.steps.map(s => ({ t: s.kind === 'lesson' ? `Lesson ${NUM[s.id]}: ${s.title}` : s.kind === 'read' && (window.TEXTS || []).find(x => x.id === s.id) ? `Read: ${(window.TEXTS || []).find(x => x.id === s.id).title}` : s.title, s: s.kind === 'lesson' ? `Lesson ${NUM[s.id]}` : KIND[s.kind], h: abs(stepHref(u, s)), done: !!s.done, kind: s.kind, id: s.id || '', a: s.kind === 'lesson' && areaOf(s.id) ? areaOf(s.id).short : '', x: s.kind === 'lesson' ? s.sub || '' : '' })), cur: Math.max(0, S.steps.indexOf(S.next)) };
+  }
   // checkpoint: the drill topics of a unit
   const checkTopics = u => [...new Set(u.lessons.flatMap(id => LESSONS[id].d.map(d => d.split('/')[0])))].map(split);
 
-  window.GRCourse = { areaOf, CU, LESSONS, UNITS, NUM, unitOf, split, lessonState, reviewsDue, unitSteps, unitState, currentUnit, nextLesson, stepHref, badges, award, markStep, checkTopics, solid, P };
+  window.GRCourse = { areaOf, unitCtx, partsOf, KIND, CU, LESSONS, UNITS, NUM, unitOf, split, lessonState, reviewsDue, unitSteps, unitState, currentUnit, nextLesson, stepHref, badges, award, markStep, checkTopics, solid, P };
 })();

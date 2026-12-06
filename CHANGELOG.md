@@ -2,6 +2,14 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v78 · One Course tab; lessons as one flow; clearer flashcards (December 2026)
+
+- **Four tabs:** Today · Course · Review · Me. Course shows the units by level, the current one open, with every step inside (lessons with their topic area, words, reading, dialogue, pronunciation, writing, checkpoint), then the Library (grammar guide, texts, free drills). Old #units and #grammar links open Course.
+- **A lesson is one flow:** the lesson page shows the full rule, the parts as a small track, and one button (also stuck to the bottom of the screen): Start practising → Continue: part 2 of 2 → Next: Lesson 7. At the end of each part, Continue goes straight to the next part; after the last part it says “Lesson 6 · Plural nouns done” and goes on to the next unit step.
+- **Done = one round of each part at 70% or more** (`<P>lesson-parts`, `GRCourseBar.partDone`). Below 70% the round ends with “One more round” first. Lessons with solid drills still count as done.
+- **Flashcards:** smaller type; grammar, mistakes and notes fold under one line (“+ Culture note”), remembered open or closed. The finished screen says “Done for today”, shows how many words of the deck are learned and why that differs, and, inside a unit, what comes next. “Learn 10 more” stays in the same deck (it used to switch to all decks). A unit’s Words step is ticked when its cards are finished, not when it is opened. The course bar only claims a page that matches the step’s exact address.
+- Shared `GRCourse.unitCtx` builds the course bar’s context for the course pages and the Course tab.
+
 ## v77 · Drag the words; decoys; a calmer checkpoint result (December 2026)
 
 - **Word order: drag and drop.** Words can be dragged into the sentence at any place, moved around inside it, or dragged back. Tapping works as before. Pointer events, so it works with a finger and a mouse.
