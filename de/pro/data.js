@@ -182,13 +182,13 @@ korr|Ich zweifle nicht ___, dass er recht hat.|I don’t doubt that he’s right
 korr|Es kommt ___ an, wie man es sagt.|It depends on how you say it.||dar;es|dar|darauf;daran;dafür;darum||korr_dar|kommt|
 korr|In dem Gespräch geht es ___, eine Lösung zu finden.|The conversation is about finding a solution.||dar;es|dar|darum;darauf;dafür;daran||korr_dar|geht es|
 korr|Er bestand ___, selbst zu fahren.|He insisted on driving himself.||dar;es|dar|darauf;daran;dafür;es||korr_dar|bestand|
-korr|___ ist wichtig, dass alle pünktlich sind.|It’s important that everyone is on time.||dar;es|es|Es;Das;Darauf;Dies||korr_es|ist wichtig|
+korr|___ ist wichtig, dass alle pünktlich sind.|It’s important that everyone is on time.||dar;es|es|Es;Das;Darauf;Dies||korr_es|ist wichtig|The neutral correlate is es; “Das ist wichtig, dass …” is just as common in speech.||Das
 korr|Er hat ___ abgelehnt, mit uns zu sprechen.|He refused to talk to us.||dar;es|es|es;darauf;dafür;dies||korr_es|abgelehnt|
 korr|___ ärgert mich, dass er gelogen hat.|It annoys me that he lied.||dar;es|es|Es;Darüber;Daran;Dies||korr_es|ärgert mich|
 konn|Je mehr ich übe, ___ besser spreche ich.|The more I practise, the better I speak.||jedesto;sodass;alsob|jedesto|desto;als;so;wie||k_je|Je mehr|umso is also right: je mehr …, umso besser.
 konn|___ mehr Leute kommen, desto besser.|The more people come, the better.||jedesto;sodass;alsob|jedesto|Je;Umso;Desto;Als||k_je|desto besser|
 konn|Er tut so, ___ er nichts wüsste.|He acts as if he knew nothing.||alsob;jedesto;sodass|alsob|als ob;ob;wie;dass||k_alsob|wüsste|
-konn|Sie redet, als ___ sie die Chefin.|She talks as if she were the boss.||alsob;jedesto;sodass|alsob|wäre;ist;sei;würde||k_alsob|als|als without ob: the verb comes straight after it.
+konn|Sie redet, als ___ sie die Chefin.|She talks as if she were the boss.||alsob;jedesto;sodass|alsob|wäre;ist;sei;würde||k_alsob|als|als without ob: the verb comes straight after it. Konjunktiv II (wäre) is usual; Konjunktiv I (sei) is also correct.||sei
 konn|Er war so müde, ___ er sofort einschlief.|He was so tired that he fell asleep at once.||sodass;alsob;jedesto|sodass|dass;sodass;als;damit||k_sodass|so müde|so is already in the main clause: just dass.
 konn|Er ging, ohne sich ___ verabschieden.|He left without saying goodbye.||ohne;statt;sodass|ohne|zu;dass;um;so||k_ohne|ohne sich|
 konn|Er verließ den Raum, ___ ihn jemand bemerkte.|He left the room without anyone noticing him.||ohne;statt;sodass|ohne|ohne dass;ohne;damit;sodass||k_ohne|bemerkte|A different subject (jemand): ohne dass + clause.

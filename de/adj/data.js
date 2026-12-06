@@ -100,7 +100,7 @@ quant|Wir sprachen über alle ___ Fragen.|We talked about all the open questions
 quant|Sie hat etwas ___ gekocht.|She cooked something delicious.|lecker||strong|Leckere;Leckeren;Leckeres;Leckerem;lecker|Leckeres|adj_nom|etwas|After etwas, nichts, viel the adjective becomes a noun: etwas Leckeres.
 quant|Es gibt nichts ___.|There's nothing new.|neu||strong|Neue;Neuen;Neues;neues;Neuem|Neues|adj_nom|nichts|
 quant|Wir haben viel ___ erlebt.|We experienced a lot of interesting things.|interessant||strong|Interessante;Interessanten;Interessantes;interessantes;Interessantem|Interessantes|adj_nom|viel|
-quant|Manche ___ Leute verstehen das nicht.|Some older people don't understand that.|alt||weak|alte;alten;alter;altes;altem|alten|adj_quant|Manche|Manche, alle, beide, solche: weak ending -en.
+quant|Manche ___ Leute verstehen das nicht.|Some old people don't understand that.|alt||weak|alte;alten;alter;altes;altem|alten|adj_quant|Manche|After manche the weak ending -en is more common; the strong ending (manche alte Leute) is also correct.||alte
 quant|Das sind zwei ___ Beispiele.|These are two good examples.|gut||strong|gute;guten;guter;gutes;gutem|gute|adj_quant|zwei|Numbers have no ending, so the adjective is strong: -e.
 quant|Die Wohnung hat drei ___ Zimmer.|The flat has three bright rooms.|hell||strong|helle;hellen;heller;helles;hellem|helle|adj_quant|drei|
 quant|Mit wenigen ___ Worten erklärte er alles.|He explained everything in a few simple words.|einfach||strong|einfache;einfachen;einfacher;einfaches;einfachem|einfachen|adj_quant|wenigen|
@@ -129,6 +129,6 @@ quant|Einige ___ Studenten fehlen heute.|Some new students are missing today.|ne
 quant|Alle ___ Plätze sind besetzt.|All the free seats are taken.|frei||weak|freie;freien;freier;freies;freiem|freien|adj_quant|Alle|After alle: -en, as after die.
 quant|Ich habe mit vielen ___ Leuten gesprochen.|I talked to lots of interesting people.|interessant||strong|interessante;interessanten;interessanter;interessantes;interessantem|interessanten|adj_quant|vielen|
 quant|Wir haben ein paar ___ Fotos gemacht.|We took a few nice photos.|schön||strong|schöne;schönen;schöner;schönes;schönem|schöne|adj_quant|ein paar|
-quant|Beide ___ Kinder spielen Klavier.|Both younger children play the piano.|jung||weak|junge;jungen;junger;junges;jungem|jungen|adj_quant|Beide|After beide: -en.
+quant|Beide ___ Kinder spielen Klavier.|Both young children play the piano.|jung||weak|junge;jungen;junger;junges;jungem|jungen|adj_quant|Beide|After beide: -en.
 `
 });

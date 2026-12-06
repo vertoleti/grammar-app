@@ -85,7 +85,7 @@ pas|Die Briefe ___ gestern verschickt.|The letters were sent yesterday.|werden|p
 pas|Hier darf nicht geraucht ___.|Smoking isn't allowed here.|werden|pp;ppt;pmod;zust|pmod|werden;worden;wird;sein|werden|pass_modal|darf|
 pas|Das Museum ___ 1990 eröffnet worden.|The museum was opened in 1990.|sein|pp;ppt;pperf;zust|pperf|ist;hat;wird;wurde|ist|pass_perf|worden|The passive perfect is formed with sein.|B2
 pas|Das Problem kann leicht gelöst ___.|The problem can be solved easily.|werden|pp;ppt;pmod;zust|pmod|werden;worden;wird;sein|werden|pass_modal|kann||B2
-pas|Der Brief ___ von meiner Oma geschrieben.|The letter was written by my grandma.|werden|pp;ppt;pperf;zust|ppt|wurde;wird;war;ist|wurde|pass|von meiner Oma|The doer comes with von + dative.
+pas|Der Brief ___ gestern von meiner Oma geschrieben.|The letter was written by my grandma yesterday.|werden|pp;ppt;pperf;zust|ppt|wurde;wird;war;ist|wurde|pass|von meiner Oma|The doer comes with von + dative.
 k2p|Wenn ich das gewusst ___, wäre ich gekommen.|If I'd known that, I would have come.|haben|k2hs;k2w;k2m;ind|k2hs|hätte;hatte;habe;wäre|hätte|k2_past|gewusst|
 k2p|Wenn du früher losgefahren ___, hättest du den Zug erreicht.|If you'd left earlier, you'd have caught the train.|sein|k2hs;k2w;k2m;ind|k2hs|wärst;hättest;warst;bist|wärst|k2_past|losgefahren|Losfahren takes sein in the Perfekt, so: wärst.
 k2p|Ich ___ fast den Bus verpasst.|I almost missed the bus.|haben|k2hs;k2w;k2m;ind|k2hs|hätte;hatte;habe;wäre|hätte|k2_fast|fast||C1
@@ -108,10 +108,10 @@ pas|Das Geschäft ist heute ___.|The shop is closed today.|schließen|pp;ppt;ppe
 pas|Der Brief muss noch ___ werden.|The letter still has to be written.|schreiben|pp;ppt;pperf;pmod|pmod|geschrieben;schreiben;schrieb;geschreibt|geschrieben|pass_modal|muss noch|
 pas|Das Auto ist schon ___ worden.|The car has already been repaired.|reparieren|pp;ppt;pperf;zust|pperf|repariert;gerepariert;reparieren;reparierte|repariert|pass_perf|worden|
 pas|In diesem Raum darf nicht geraucht ___.|Smoking is not allowed in this room.|werden|pp;ppt;pperf;pmod|pmod|werden;wird;worden;geworden|werden|pass_modal|darf|With a modal, werden stays in the infinitive at the end.
-pas|Die Stadt ___ im Krieg zerstört.|The city was destroyed in the war.|werden|pp;ppt;pperf;zust|ppt|wurde;wird;ist;war|wurde|pass|im Krieg|
+pas|Die Stadt ___ 1944 bei einem Angriff zerstört.|The city was destroyed in an air raid in 1944.|werden|pp;ppt;pperf;zust|ppt|wurde;wird;ist;war|wurde|pass|1944|
 pas|Die Tür ___ den ganzen Tag geöffnet. Wir können jederzeit reingehen.|The door is open all day. We can go in any time.|sein|pp;ppt;pperf;zust|zust|ist;wird;wurde;worden|ist|pass_state|den ganzen Tag|A state that lasts all day: Zustandspassiv with sein.
 pas|Die Gäste sind schon ___ worden.|The guests have already been informed.|informieren|pp;ppt;pperf;zust|pperf|informiert;geinformiert;informieren;informierte|informiert|pass_perf|worden|
-pas|Von wem ___ das Bild gemalt?|Who was the picture painted by?|werden|pp;ppt;pperf;zust|ppt|wurde;wird;war;ist|wurde|pass|Von wem|The person who does it: von + dative.
+pas|Von wem ___ das Bild im Jahr 1910 gemalt?|Who was the picture painted by in 1910?|werden|pp;ppt;pperf;zust|ppt|wurde;wird;war;ist|wurde|pass|Von wem|The person who does it: von + dative.
 k2p|Wenn du angerufen ___, hätte ich dich abgeholt.|If you'd called, I'd have picked you up.|haben|k2hs;k2w;k2m;ind|k2hs|hättest;hattest;wärst;hast|hättest|k2_past|angerufen|
 k2p|Ich ___ gern mitgekommen, aber ich war krank.|I'd have liked to come along, but I was ill.|sein|k2hs;k2w;k2m;ind|k2hs|wäre;hätte;war;würde|wäre|k2_past|mitgekommen|Mitkommen takes sein: wäre mitgekommen.
 k2p|Das ___ ich nie gedacht!|I'd never have thought that!|haben|k2hs;k2w;k2m;ind|k2hs|hätte;hatte;habe;wäre|hätte|k2_past|gedacht|
@@ -149,7 +149,7 @@ pas|Das Museum ist letztes Jahr renoviert ___.|The museum was renovated last yea
 pas|Die Rechnung ___ seit Wochen bezahlt, du musst nichts mehr tun.|The bill has been paid for weeks; you don't need to do anything.|sein|pp;ppt;pperf;zust|zust|ist;wird;wurde;worden|ist|pass_state|seit Wochen|seit + now: the bill is in the paid state. Zustandspassiv with sein.|B2
 pas|Die Aufgabe muss bis Freitag erledigt ___.|The task must be done by Friday.|werden|pp;ppt;pmod;zust|pmod|werden;worden;wird;sein|werden|pass_modal|muss|
 pas|Hier darf nicht geparkt ___.|Parking is not allowed here.|werden|pp;ppt;pmod;zust|pmod|werden;worden;wird;sein|werden|pass_modal|darf|
-pas|Der Vertrag ___ von beiden Seiten unterschrieben.|The contract was signed by both sides.|werden|pp;ppt;pperf;zust|ppt|wurde;wird;ist;war|wurde|pass|von beiden Seiten|The agent comes with von + dative.|B2
+pas|Der Vertrag ___ gestern von beiden Seiten unterschrieben.|The contract was signed by both sides yesterday.|werden|pp;ppt;pperf;zust|ppt|wurde;wird;ist;war|wurde|pass|von beiden Seiten|The agent comes with von + dative.|B2
 pas|Das Restaurant ___ seit Montag geschlossen.|The restaurant has been closed since Monday.|sein|pp;ppt;pperf;zust|zust|ist;wird;wurde;worden|ist|pass_state|seit Montag|A state that lasts: Zustandspassiv.|B2
 k2|Wenn ich reich ___, würde ich um die Welt reisen.|If I were rich, I’d travel around the world.|sein|k2hs;k2w;k2m;ind|k2hs|wäre;war;bin;würde|wäre|k2_unreal|würde|
 k2|Ich ___ gern einen Kaffee.|I’d like a coffee.|haben|k2hs;k2w;k2m;ind|k2hs|hätte;habe;hatte;würde|hätte|k2_polite|gern|

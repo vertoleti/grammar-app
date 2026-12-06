@@ -48,7 +48,7 @@ akk|Kennst du ___?|Do you know the new colleague?|der neue Kollege||akk|der neue
 akk|Ich trinke ___.|I'm drinking a coffee.|ein Kaffee||akk|ein Kaffee;einen Kaffee;einem Kaffee;eines Kaffees||akk_obj|trinke|
 akk|Wir besuchen am Wochenende ___.|We're visiting our grandfather at the weekend.|unser Großvater||akk|unser Großvater;unseren Großvater;unserem Großvater;unseres Großvaters||akk_obj|besuchen|
 akk|Den Film kennt ___ schon.|My father already knows the film.|mein Vater||nom|mein Vater;meinen Vater;meinem Vater;meines Vaters||nom_subj|kennt|Den Film comes first, but it is the object (den). The subject is after the verb.|A2
-akk|Mein Bruder wird ___.|My brother is becoming a doctor.|ein Arzt||nom|ein Arzt;einen Arzt;einem Arzt;eines Arztes||nom_pred|wird|
+akk|Mein Bruder ist ___.|My brother is a very nice person.|ein sehr netter Mensch||nom|ein sehr netter Mensch;einen sehr netten Menschen;einem sehr netten Menschen;eines sehr netten Menschen||nom_pred|ist|
 dat|Ich helfe ___.|I'm helping my neighbour.|mein Nachbar||dat|mein Nachbar;meinen Nachbarn;meinem Nachbarn;meines Nachbarn||dat_verb|helfe|Nachbar is an n-noun: meinem Nachbarn.
 dat|Sie gibt ___ das Buch.|She gives the child the book.|das Kind||dat|das Kind;das Kind;dem Kind;des Kindes||dat_io|gibt|
 dat|Der Pullover gefällt ___.|My sister likes the sweater.|meine Schwester||dat|meine Schwester;meine Schwester;meiner Schwester;meiner Schwester||dat_verb|gefällt|With gefallen, the thing liked is the subject and the person is dative.
@@ -127,6 +127,6 @@ dat|Sie erklärt ___ die Aufgabe.|She explains the task to the children.|die Kin
 pron|Gefällt ___ die Stadt?|Do you like the city?|du|nom;akk;dat|dat|du;dich;dir||pron_dat|Gefällt|
 pron|Wir gehen mit ___ ins Kino.|We’re going to the cinema with her.|sie (she)|nom;akk;dat|dat|sie;sie;ihr|2|pron_dat|mit|
 gen|Während ___ war es sehr laut.|During the concert it was very loud.|das Konzert||gen|das Konzert;das Konzert;dem Konzert;des Konzerts||gen_prep|Während|
-gen|Statt ___ trinke ich lieber Tee.|Instead of coffee I’d rather drink tea.|der Kaffee||gen|der Kaffee;den Kaffee;dem Kaffee;des Kaffees||gen_prep|Statt|
+gen|Statt ___ trinke ich heute lieber Tee.|Instead of the usual coffee I’d rather have tea today.|der übliche Kaffee||gen|der übliche Kaffee;den üblichen Kaffee;dem üblichen Kaffee;des üblichen Kaffees||gen_prep|Statt|
 `
 });

@@ -78,7 +78,7 @@ datp|Gegenüber ___ ist eine Apotheke.|Opposite the station there's a pharmacy.|
 datp|Ich gehe mit ___ ins Kino.|I'm going to the cinema with my colleague.|meine Kollegin|akk;dat;gen|dat|meine Kollegin;meiner Kollegin;meiner Kollegin|meiner Kollegin|dat_prep|mit|
 datp|Das Buch ist aus ___.|The book is from the library.|die Bibliothek|akk;dat;gen|dat|die Bibliothek;der Bibliothek;der Bibliothek|der Bibliothek|dat_prep|aus|
 datp|Wir haben nach ___ gesucht.|We searched for a solution.|eine Lösung|akk;dat;gen|dat|eine Lösung;einer Lösung;einer Lösung|einer Lösung|dat_prep|nach|
-datp|Ab ___ habe ich Urlaub.|I'm on holiday from Monday.|der Montag|akk;dat;gen|dat|den Montag;dem Montag;des Montags|dem Montag|dat_prep|Ab|
+datp|Nach ___ gehe ich noch einkaufen.|After work I’m going shopping.|die Arbeit|akk;dat;gen|dat|die Arbeit;der Arbeit|der Arbeit|dat_prep|Nach|
 wech|Ich hänge das Bild an ___.|I'm hanging the picture on the wall.|die Wand|akk;dat|akk|die Wand;der Wand|die Wand|wechsel_akk|hänge|Movement to a place (wohin?): accusative.
 wech|Wir gehen heute in ___.|We're going to the theatre today.|das Theater|akk;dat|akk|das Theater;dem Theater|das Theater|wechsel_akk|gehen|
 wech|Die Katze schläft unter ___.|The cat is sleeping under the bed.|das Bett|akk;dat|dat|das Bett;dem Bett|dem Bett|wechsel_dat|schläft|
@@ -86,7 +86,7 @@ wech|Stell die Flaschen neben ___.|Put the bottles next to the fridge.|der Kühl
 wech|Er setzt sich vor ___.|He sits down in front of the computer.|der Computer|akk;dat|akk|den Computer;dem Computer|den Computer|wechsel_akk|setzt sich|Sich setzen is a movement: accusative.
 wech|Er sitzt den ganzen Tag vor ___.|He sits in front of the computer all day.|der Computer|akk;dat|dat|den Computer;dem Computer|dem Computer|wechsel_dat|sitzt|
 genp|Während ___ war ich in Spanien.|During the holidays I was in Spain.|die Ferien|akk;dat;gen|gen|die Ferien;den Ferien;der Ferien|der Ferien|gen_prep|Während|
-genp|Statt ___ haben wir Tee getrunken.|Instead of coffee we drank tea.|der Kaffee|akk;dat;gen|gen|den Kaffee;dem Kaffee;des Kaffees|des Kaffees|gen_prep|Statt|
+genp|Statt ___ haben wir Tee getrunken.|Instead of the coffee we drank tea.|der Kaffee|akk;dat;gen|gen|den Kaffee;dem Kaffee;des Kaffees|des Kaffees|gen_prep|Statt|
 genp|Innerhalb ___ müssen Sie zahlen.|You have to pay within a month.|ein Monat|akk;dat;gen|gen|einen Monat;einem Monat;eines Monats|eines Monats|gen_prep|Innerhalb|
 genp|Wegen ___ kam er zu spät.|He was late because of the traffic jam.|der Stau|akk;dat;gen|gen|den Stau;dem Stau;des Staus|des Staus|gen_prep|Wegen|
 genp|Trotz ___ ist das Restaurant immer voll.|Despite the high prices the restaurant is always full.|die hohen Preise|akk;dat;gen|gen|die hohen Preise;den hohen Preisen;der hohen Preise|der hohen Preise|gen_prep|Trotz|

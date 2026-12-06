@@ -130,7 +130,7 @@ gf|Ungeachtet ___ wurde das Gesetz beschlossen.|Notwithstanding the protests, th
 gf|Seitens ___ gab es keine Einwände.|There were no objections on the part of the management.|die Geschäftsleitung|akk;dat;gen|gen|der Geschäftsleitung;die Geschäftsleitung;den Geschäftsleitungen|der Geschäftsleitung|formal_gen|Seitens|
 gf|Inmitten ___ steht ein altes Haus.|In the middle of the forest stands an old house.|der Wald|akk;dat;gen|gen|des Waldes;dem Wald;den Wald|des Waldes|formal_gen|Inmitten|
 k1|Sie meint, das Essen ___ zu salzig.|She thinks the food is too salty.|sein|k1;k2e;ind|k1|sei;wäre;ist;war|sei|konj1|meint|
-k1|Der Arzt sagte, ich ___ mehr Sport treiben.|The doctor said I should do more sport.|sollen|k1;k2e;ind|k1|solle;sollte;soll;sollen|solle|konj1|sagte|
+k1|Der Arzt sagte, ich ___ mehr Sport treiben.|The doctor said I should do more sport.|sollen|k1;k2e;ind|k1|solle;sollte;soll;sollen|solle|konj1|sagte|In formal reported speech Konjunktiv I: ich solle. In everyday German “ich sollte” is just as common.||sollte
 k1|Er behauptet, er ___ den Brief nie bekommen.|He claims he never received the letter.|haben|k1;k2e;ind|k1|habe;hätte;hat;hatte|habe|konj1|behauptet|
 k1|Die Experten warnen, die Preise ___ weiter steigen.|The experts warn that prices will keep rising.|werden|k1;k2e;ind|k2e|würden;werden;wurden;werde|würden|konj1_ersatz|warnen|Konjunktiv I would be "werden", the same as the indicative: so würden.
 k1|Die Nachbarin erzählte, sie ___ im Urlaub gewesen.|The neighbour said she had been on holiday.|sein|k1;k2e;ind|k1|sei;wäre;ist;war|sei|konj1|erzählte|
@@ -179,7 +179,7 @@ gf|Infolge ___ wurde die Straße gesperrt.|As a result of the accident, the road
 gf|Anstelle ___ kam sein Stellvertreter.|His deputy came instead of the boss.|der Chef|akk;dat;gen|gen|des Chefs;dem Chef;den Chef|des Chefs|formal_gen|Anstelle|
 gf|Außerhalb ___ ist es ruhiger.|It's quieter outside the city.|die Stadt|akk;dat;gen|gen|der Stadt;die Stadt;dem Stadt|der Stadt|formal_gen|Außerhalb|
 gf|Mithilfe ___ fanden wir das Hotel.|With the help of a map, we found the hotel.|eine Karte|akk;dat;gen|gen|einer Karte;eine Karte;einem Karte|einer Karte|formal_gen|Mithilfe|
-gf|Laut ___ wird es morgen regnen.|According to the weather report, it will rain tomorrow.|der Wetterbericht|akk;dat;gen|dat|dem Wetterbericht;des Wetterberichts;den Wetterbericht|dem Wetterbericht|formal_dat|Laut|Laut usually takes the dative with an article: laut dem Wetterbericht.|C1
+gf|Laut ___ wird es morgen regnen.|According to the weather report, it will rain tomorrow.|der Wetterbericht|akk;dat;gen|dat|dem Wetterbericht;des Wetterberichts;den Wetterbericht|dem Wetterbericht|formal_dat|Laut|laut takes the dative or the genitive: laut dem Wetterbericht and laut des Wetterberichts are both correct.|C1|des Wetterberichts
 k1|Sie behauptet, sie ___ nie in Berlin gewesen.|She claims she has never been to Berlin.|sein|k1;k2e;ind|k1|sei;wäre;ist;war|sei|konj1|behauptet|
 k1|In der Zeitung steht, der Preis ___ bald steigen.|The paper says the price will rise soon.|werden|k1;k2e;ind|k1|werde;würde;wird;wurde|werde|konj1|steht|
 k1|Er fragte, ob wir morgen Zeit ___.|He asked whether we had time tomorrow.|haben|k1;k2e;ind|k2e|hätten;haben;hatten;habe|hätten|konj1_ersatz|fragte|Konjunktiv I (wir haben) looks like the indicative, so the Konjunktiv II replaces it: hätten.|C1

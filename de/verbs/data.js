@@ -123,7 +123,7 @@ praes|Er ___ jeden Tag bis acht Uhr.|He sleeps until eight every day.|schlafen|r
 praes|Wir ___ in einer kleinen Wohnung.|We live in a small flat.|wohnen|reg;stem;irr|reg|wohnen;wohnt;wohnst;wohne|wohnen|praes_reg|Wir|
 praes|___ du mir bitte das Salz?|Will you pass me the salt, please?|geben|reg;stem;irr|stem|Gibst;Gebst;Gibt;Geben|Gibst|praes_stem|du|
 praes|Mein Bruder ___ in Hamburg.|My brother works in Hamburg.|arbeiten|reg;stem;irr|reg|arbeitet;arbeit;arbeitest;arbeiten|arbeitet|praes_reg|Mein Bruder|Stems ending in -t add an -e-: er arbeitet.
-praes|Das Kind ___ schon sehr gut.|The child already knows a lot.|wissen|reg;stem;irr|irr|weiß;wisst;wissen;weißt|weiß|praes_irr|Das Kind|
+praes|Das Kind ___ schon sehr viel.|The child already knows a lot.|wissen|reg;stem;irr|irr|weiß;wisst;wissen;weißt|weiß|praes_irr|Das Kind|
 praes|Du ___ wirklich müde aus.|You really look tired.|aussehen|reg;stem;irr|stem|siehst;sehst;sieht;seht|siehst|praes_stem|Du|The prefix aus goes to the end: du siehst … aus.
 praes|___ ihr am Wochenende Zeit?|Do you have time at the weekend?|haben|reg;stem;irr|irr|Habt;Hat;Habst;Haben|Habt|praes_irr|ihr|
 modal|Ich ___ morgen früh aufstehen, mein Zug fährt um sechs.|I have to get up early tomorrow; my train leaves at six.||koennen;muessen;duerfen;wollen;sollen|muessen|kann;muss;darf;will;soll|muss|modal|mein Zug fährt um sechs|
@@ -154,7 +154,7 @@ part|Wir haben im Urlaub viel ___.|We travelled a lot on holiday.|reisen|weak;st
 part|Wer hat das Fenster ___?|Who broke the window?|zerbrechen|weak;strong;mixed;noge;sep|noge|zerbrochen;gezerbrochen;zerbricht;zerbrecht|zerbrochen|part_noge|hat|Zer- takes no ge-, and brechen is strong: zerbrochen.
 praet|Gestern ___ es den ganzen Tag.|It rained all day yesterday.|regnen|weak;strong;mixed;aux|weak|regnete;regnet;regnte;rann|regnete|praet_weak|Gestern|Stems ending in -n after a consonant add -e-: regnete.
 praet|Als ich klein war, ___ ich jeden Tag Milch.|When I was little, I drank milk every day.|trinken|weak;strong;mixed;aux|strong|trank;trinkte;trunk;tranken|trank|praet_strong|Als|
-praet|Der Zug ___ pünktlich um neun.|The train left punctually at nine.|abfahren|weak;strong;mixed;aux|strong|fuhr ab;fahrte ab;abfuhr;fuhren ab|fuhr ab|praet_strong|Der Zug|In a main clause the prefix goes to the end: fuhr … ab.
+praet|Der Zug ___ pünktlich um neun ab.|The train left punctually at nine.|abfahren|weak;strong;mixed;aux|strong|fuhr;fahrte;fuhren;fährt|fuhr|praet_strong|Der Zug|In a main clause the prefix goes to the end: fuhr … ab.
 praet|Wir ___ nicht, wo der Bahnhof war.|We didn't know where the station was.|wissen|weak;strong;mixed;aux|mixed|wussten;wissten;wusstet;wissen|wussten|praet_mixed|Wir|
 praet|Früher ___ hier eine Bäckerei.|There used to be a bakery here.|sein|weak;strong;mixed;aux|aux|war;ist;wäre;wurde|war|praet_aux|Früher|
 praet|Sie ___ lange auf ihre Freundin.|She waited a long time for her friend.|warten|weak;strong;mixed;aux|weak|wartete;wartet;wartte;wort|wartete|praet_weak|Sie|

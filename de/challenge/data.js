@@ -254,7 +254,7 @@ window.CHALLENGE = {
 = profi | C1 | gaps
 > Gestern hat {1} geholfen, und ich habe {2} gleich zurückgegeben.
 ~ Yesterday the neighbour lent me his drill, and I gave it back to him straight away.
-1 | mir der Nachbar mit seiner Bohrmaschine | pro:pronoun before the noun subject | A pronoun comes before nouns in the Mittelfeld, even before a noun subject. | der Nachbar mich mit seiner Bohrmaschine = case:helfen + dative ; mich der Nachbar mit seiner Bohrmaschine = case:helfen + dative ; der Nachbar mit seiner Bohrmaschine mir = order:pronoun after the noun
+1 | mir der Nachbar mit seiner Bohrmaschine | pro:pronoun before the noun subject | A short pronoun usually comes before nouns in the Mittelfeld, even before a noun subject. | der Nachbar mich mit seiner Bohrmaschine = case:helfen + dative ; mich der Nachbar mit seiner Bohrmaschine = case:helfen + dative ; der Nachbar mit seiner Bohrmaschine mir = order:pronoun after the noun
 2 | sie ihm | pro:two pronouns: accusative first | Two pronouns: accusative before dative. | ihm sie = order:dative before accusative ; sie ihn = case:accusative for the receiver ; ihr ihm = case:dative for the thing
 
 = profi | C1 | gaps
@@ -354,7 +354,7 @@ window.CHALLENGE = {
 = profi | C1 | fix
 > Er tut so, als ob er alles {1}.
 ~ He acts as if he knew everything.
-1 | wüsste | pro:als ob + Konjunktiv II | als ob takes the Konjunktiv II. | weiß = k2:indicative ; wusste = k2:Präteritum ; wisse = k2:Konjunktiv I
+1 | wüsste | pro:als ob + Konjunktiv II | als ob takes the Konjunktiv II (in writing Konjunktiv I, wisse, is also possible). | weiß = k2:indicative ; wusste = k2:Präteritum ; gewusst = form:participle without a helper
 
 = profi | C1 | fix
 > Er ist sich {1} durchaus bewusst.

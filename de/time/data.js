@@ -73,16 +73,16 @@ dauer|Sie hat vor ___ geheiratet.|She got married two years ago.|zwei Jahre||dat
 dauer|In ___ bin ich zurück.|I’ll be back in an hour.|eine Stunde||dat|einer Stunde;eine Stunde;einen Stunde|einer Stunde|d_in|In|
 dauer|Ich fahre für ___ nach Wien.|I’m going to Vienna for a week.|eine Woche||akk|eine Woche;einer Woche;einen Woche|eine Woche|d_fuer|für|
 dauer|Wir bleiben über ___ bei Oma.|We’re staying at Grandma’s over the weekend.|das Wochenende||akk|das Wochenende;dem Wochenende;des Wochenendes||d_ueber|über|
-dauer|Ab ___ habe ich Urlaub.|I’m on holiday from next Monday.|nächster Montag||dat|nächsten Montag;nächstem Montag;nächsten Montags||d_ab|Ab|
+dauer|Ab ___ habe ich Urlaub.|I’m on holiday from next Monday.|nächster Montag||dat|nächsten Montag;nächstem Montag;nächsten Montags||d_ab|Ab|With a time, ab takes the dative (ab nächstem Montag) or the accusative (ab nächsten Montag); both are correct.||nächsten Montag
 dauer|Bis ___ muss der Bericht fertig sein.|The report has to be ready by next Friday.|nächster Freitag||akk|nächsten Freitag;nächstem Freitag;nächsten Freitags||d_bis|Bis|Bis without an article: the accusative.
-dauer|Bis zu ___ muss alles fertig sein.|Everything has to be ready by Friday.|der Freitag||dat|den Freitag;dem Freitag;des Freitags||d_bis|Bis zu|bis zu dem = bis zum.
+dauer|Bis zu ___ Termin muss alles fertig sein.|Everything has to be ready by that appointment.|dieser||dat|diesen;diesem;dieses||d_bis|Bis zu|bis zu + dative: bis zu diesem Termin, bis zum (= zu dem) Freitag.
 vornach|Nach ___ gehe ich ins Bett.|After dinner I go to bed.|das Essen||dat|das Essen;dem Essen;des Essens||v_nach|Nach|
 vornach|Nach ___ hat er eine Stelle gefunden.|After his degree he found a job.|das Studium||dat|das Studium;dem Studium;des Studiums||v_nach|Nach|
 vornach|Nach ___ kam er zurück.|He came back after a month.|ein Monat||dat|einen Monat;einem Monat;eines Monats||v_nach|Nach|
 vornach|Vor ___ war ich sehr nervös.|I was very nervous before the exam.|die Prüfung||dat|der Prüfung;die Prüfung;den Prüfung|der Prüfung|v_vor|Vor|
 vornach|Vor ___ wäscht man sich die Hände.|You wash your hands before every meal.|jede Mahlzeit||dat|jeder Mahlzeit;jede Mahlzeit;jedes Mahlzeit|jeder Mahlzeit|v_vor|Vor|
-vornach|Bei ___ spricht man nicht.|You don’t talk while eating.|das Essen||dat|das Essen;dem Essen;des Essens||v_bei|Bei|
-vornach|Gegen ___ wird es kühler.|Towards evening it gets cooler.|der Abend||akk|den Abend;dem Abend;des Abends||v_gegen|Gegen|
+vornach|Bei ___ essen wir draußen.|In nice weather we eat outside.|schönes Wetter||dat|schönes Wetter;schönem Wetter;schönen Wetters||v_bei|Bei|
+vornach|Gegen ___ des Monats wird das Gehalt überwiesen.|The salary is paid towards the end of the month.|das Ende||akk|das Ende;dem Ende;des Endes||v_gegen|Gegen|
 vornach|Während ___ darf man nicht telefonieren.|You mustn’t make calls during the film.|der Film||gen|den Film;dem Film;des Films||v_waehrend|Während|
 vornach|Während ___ arbeite ich im Büro.|During the week I work in the office.|die Woche||gen|der Woche;die Woche;den Woche|der Woche|v_waehrend|Während|
 vornach|Innerhalb ___ müssen Sie bezahlen.|You have to pay within a week.|eine Woche||gen|einer Woche;eine Woche;einen Woche|einer Woche|v_innerhalb|Innerhalb||B2
