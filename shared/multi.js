@@ -155,21 +155,19 @@
     const first = pass && K.award(u.id, pct);
     const per = {}; qs.forEach((q, i) => { const k = q.ex + ':' + q.ot; (per[k] = per[k] || { name: String(q.tname).split(' · ').pop(), n: 0, ok: 0 }); per[k].n++; if (res[i] && res[i].a && res[i].f) per[k].ok++; });
     const lessonOf = k => u.lessons.find(id => K.LESSONS[id].d.some(d => d.split('/')[0] === k));
-    const rows = Object.entries(per).map(([k, p]) => `<li><span>${p.name}</span><span class="mstate" data-st="${p.ok === p.n ? 'mastered' : p.ok ? 'weak' : 'new'}"><b>${p.ok} of ${p.n}</b>${p.ok < p.n && lessonOf(k) ? ` · <a href="../course/#${lessonOf(k)}">practise</a>` : ''}</span></li>`).join('');
+    const rows = Object.entries(per).map(([k, p]) => `<li><span>${p.name}${p.ok < p.n && lessonOf(k) ? `<a class="cplink" href="../course/#${lessonOf(k)}">Practise this lesson →</a>` : ''}</span><span class="mstate" data-st="${p.ok === p.n ? 'mastered' : p.ok ? 'weak' : 'new'}"><b>${p.ok} of ${p.n}</b></span></li>`).join('');
     const i = K.UNITS.indexOf(u), next = K.UNITS[i + 1];
     try { dispatchEvent(new Event('gr-task-done')); } catch (e) {}
-    return `<p class="meta"><span>Checkpoint · Unit ${i + 1}</span></p>
-<p class="big">${pct}%</p>
-${pass ? `<div class="badgebox got big"><span class="bi" aria-hidden="true">${u.badge.icon}</span><span><b>${first ? 'New badge: ' : ''}${u.badge.name}</b><small>${first ? 'You passed the checkpoint for “' + u.title + '”.' : 'Checkpoint passed again.'}</small></span></div>` : `<p>You need 75% to pass. Practise the topics below, then try again.</p>`}
-<ul class="mlist">${rows}</ul>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">${pass && next ? `<a class="btn go" href="../course/#${next.id}">Next unit: ${next.title}</a>` : `<a class="btn go" href="#${u.id}" onclick="location.reload()">Try again</a>`}<a class="btn" href="../course/#${u.id}">Back to the unit</a></div>`;
+    return `<div class="cpres ${pass ? 'pass' : 'fail'}"><span class="cpi" aria-hidden="true">${pass ? u.badge.icon : '★'}</span><div><p class="cpe">${pass ? 'Passed' : 'Not passed yet'}</p><b>${pass ? `${first ? 'New badge: ' : ''}${u.badge.name}` : `${pct}%: you need 75%`}</b><small>${pass ? `${pct}% · ${ok} of ${qs.length} right${first ? '' : ' · passed again'}` : `${ok} of ${qs.length} right. Practise the topics marked below, then try again.`}</small></div></div>
+<h3 class="rh">By topic</h3><ul class="mlist">${rows}</ul>
+<div class="cpbtns">${pass && next ? `<a class="btn go" href="../course/#${next.id}">Next: Unit ${i + 2} · ${next.title} →</a>` : pass ? '' : `<a class="btn go" href="#${u.id}" onclick="location.reload()">Try again</a>`}<a class="btn" href="../course/#${u.id}">Back to Unit ${i + 1}</a></div>`;
   }
   window.buildCheckpoint = function () {
     const u = cpUnit();
     if (u) {   // the header names the unit and its badge
       const i = window.GRCourse.UNITS.indexOf(u);
       const head = () => { const h = document.querySelector('.head h1'), sb = document.querySelector('.head .sub'), m = document.querySelector('.head .brand .m');
-        if (h) h.textContent = `Unit ${i + 1} checkpoint`; if (sb) sb.textContent = `${u.title} · 75% earns “${u.badge.name}”`; if (m) m.textContent = u.badge.icon; document.title = `Checkpoint: ${u.title}`; };
+        if (h) h.textContent = `Unit ${i + 1} checkpoint`; if (sb) sb.textContent = u.title; document.body.classList.add('in-lesson'); if (m) m.textContent = u.badge.icon; document.title = `Checkpoint: ${u.title}`; };
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', head); else head();
     }
     window.EXERCISE = {

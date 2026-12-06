@@ -37,6 +37,29 @@ const MSTATS = Object.keys(MODES);
 // German nouns are capitalised anywhere, so only words that are never nouns lose their capital as the first tile.
 const DE_LOWER = new Set('ich du er sie es wir ihr man der die das den dem des ein eine einen einem einer mein meine dein deine sein seine unser unsere euer eure ihre dieser diese dieses jeder jede jedes kein keine wo wann warum wie was wer wen wem welche welcher welches woher wohin heute gestern morgen jetzt hier dort da dann deshalb darum trotzdem obwohl weil wenn als ob dass damit nachdem bevor während seit falls je kannst kann können könnten könnte hast hat haben habe bist ist sind war waren hatte hatten wird werden würde würden darf muss musst soll sollte möchte möchten will gibt gab im am in an auf aus bei mit nach von zu zum zur für ohne gegen um durch letztes letzte nächste nächsten nächstes leider vielleicht natürlich bitte sag gib komm geh nimm mach schreib ruf hör entschuldigung so sehr immer nie oft manchmal zuerst erst noch schon nicht auch nur alle viele einige ohne trotz wegen statt'.split(' '));
 
+// ---------- word order: decoy tiles ----------
+// A few wrong words go into the bank with the right ones, so the learner has to decide what belongs, not only where.
+// German: near misses from the same family (den/dem, ist/sind, mich/mir, weil/denn …); other languages and leftovers: words from other sentences.
+const DE_SETS = [
+  'der die das den dem des', 'ein eine einen einem einer eines', 'kein keine keinen keinem keiner', 'dieser diese dieses diesen diesem',
+  'mein meine meinen meinem meiner', 'dein deine deinen deinem deiner', 'sein seine seinen seinem seiner', 'ihr ihre ihren ihrem ihrer', 'unser unsere unseren unserem',
+  'ich mich mir', 'du dich dir', 'er ihn ihm', 'sie ihnen', 'wir uns', 'euch ihr',
+  'bin bist ist sind seid', 'habe hast hat haben habt', 'war warst waren', 'hatte hattest hatten', 'werde wirst wird werden', 'wurde wurden', 'würde würden',
+  'kann kannst können konnte', 'muss musst müssen musste', 'will willst wollen wollte', 'darf darfst dürfen', 'soll sollst sollen', 'möchte möchtest möchten',
+  'weil denn deshalb', 'dass ob wenn als', 'in im ins', 'an am ans', 'zu zum zur', 'von vom', 'bei beim', 'nicht kein', 'wo wohin woher'
+].map(x => x.split(' '));
+const POOL = {};
+function decoys(t, q) {
+  const have = new Set(t.map(w => w.toLowerCase())), want = t.length <= 5 ? 2 : 3, out = [];
+  const add = w => { if (w && !have.has(w.toLowerCase()) && !out.some(x => x.toLowerCase() === w.toLowerCase())) out.push(w); };
+  if (DE) shuf(t).forEach(w => { if (out.length >= want) return; const set = DE_SETS.find(s => s.includes(w.toLowerCase())); if (set) add(shuf(set.filter(x => x !== w.toLowerCase()))[0]); });
+  if (out.length < want) {
+    const lv = q.lv, pool = POOL[lv] || (POOL[lv] = [...new Set(D.S.filter(x => x[0] === lv).flatMap(x => x[2].replace(/[.,!?¿¡„“"»«]/g, '').split(/\s+/)).filter(w => w.length > 1 && !/^[—–-]$/.test(w)))]);
+    for (const w of shuf(pool)) { if (out.length >= want) break; add(w); }
+  }
+  return out.slice(0, want);
+}
+
 // ---------- matching ----------
 const lev = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; };
 const typo = (a, b) => a !== b && Math.min(a.length, b.length) >= 5 && lev(a, b) === 1;
@@ -100,7 +123,7 @@ function newRound() {
   if (COACH) MSTATS.forEach(m => { st.before[m] = COACH.state(ID, m, s).pct; });
   fresh(); render(true);
 }
-function fresh() { st.t0 = Date.now(); st.ans = []; st.bank = null; st.typed = ''; st.result = null; st.pick = null; }
+function fresh() { st.t0 = Date.now(); st.ans = []; st.bank = null; st.need = 0; st.typed = ''; st.result = null; st.pick = null; }
 const cur = () => Q[st.round[st.i]];
 
 // ---------- answering ----------
@@ -170,12 +193,12 @@ function qHTML() {
   } else if (q.m === 'dict') {
     body = `<div class="listen"><button class="btn go" data-act="say">${LG.listen}</button><button class="btn" data-act="slow">Slower</button></div><h2 class="ask">Write what you hear</h2>` + (r ? '' : `<form class="type" id="f"><input id="ans" lang="${LG.code}" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="${LG.t ? LG.t.write : 'Пишите…'}"><button class="btn go">Check</button></form>`);
   } else if (q.m === 'order') {
-    if (!st.bank) { const t = q.ru.replace(/[.,!?¿¡]/g, '').split(/\s+/).filter(w => w && !/^[—–-]$/.test(w)); if (LG.code === 'tr' ? !/^(Ali|Ayşe|Anna|Ahmet|Mehmet|Elif|İstanbul|Ankara|İzmir|Türk|Bodrum|Antalya)/.test(t[0]) : LG.code === 'fi' ? !/^(Matti|Liisa|Pekka|Anna|Mikko|Laura|Juha|Sanna|Ville|Helsinki|Helsingissä|Helsinkiin|Tampere|Tampereella|Turku|Turussa|Suomi|Suomessa|Suomeen|Lappi|Lapissa|Oulu|Oulussa)$/.test(t[0]) : LG.code === 'uk' ? !/^(Олена|Андрій|Тарас|Оксана|Марія|Іван|Наталія|Петро|Софія|Дмитро|Київ|Києві|Львів|Львові|Одеса|Одесі|Харків|Україна|Україні|Дніпро|Карпати|Карпатах)$/.test(t[0]) : LG.code === 'es' ? !/^(Ana|Anna|Pedro|Lucía|Juan|Luis|Pablo|Marta|Sara|Carmen|Javier|Elena|Laura|Daniel|Madrid|Barcelona|Sevilla|Valencia|Granada|Málaga|Toledo|Bilbao|España|México|Colombia|Argentina|Chile|Perú|Lima)$/.test(t[0]) : LG.code === 'fr' ? !/^(Paul|Marie|Julie|Pierre|Sophie|Thomas|Claire|Lucas|Léa|Camille|Antoine|Nicolas|Paris|Lyon|Marseille|Nice|Bordeaux|Lille|Toulouse|France|Montréal|Bruxelles|Genève)$/.test(t[0]) : LG.code === 'it' ? !/^(Marco|Giulia|Luca|Anna|Paolo|Sara|Roma|Milano|Napoli|Firenze|Venezia|Torino|Bologna|Italia|Francesca|Giorgio|Elena)$/.test(t[0]) : LG.code === 'vi' ? !/^(Hà|Sài|Huế|Việt|Đà|Hội|Nha|Mai|Lan|Nam|Minh|Hoa|Tết|Anh|Pháp|Mỹ|Nhật|Hùng|Linh)$/.test(t[0]) : DE ? DE_LOWER.has(t[0].toLowerCase()) : !/^(Анна|Москв|Санкт|Петербург|Россия)/.test(t[0])) t[0] = LG.low ? LG.low(t[0]) : t[0].toLowerCase(); let b; do { b = shuf(t.map((w, i) => ({ w, i }))); } while (t.length > 2 && b.every((x, k) => x.i === k)); st.bank = b; }
+    if (!st.bank) { const t = q.ru.replace(/[.,!?¿¡]/g, '').split(/\s+/).filter(w => w && !/^[—–-]$/.test(w)); if (LG.code === 'tr' ? !/^(Ali|Ayşe|Anna|Ahmet|Mehmet|Elif|İstanbul|Ankara|İzmir|Türk|Bodrum|Antalya)/.test(t[0]) : LG.code === 'fi' ? !/^(Matti|Liisa|Pekka|Anna|Mikko|Laura|Juha|Sanna|Ville|Helsinki|Helsingissä|Helsinkiin|Tampere|Tampereella|Turku|Turussa|Suomi|Suomessa|Suomeen|Lappi|Lapissa|Oulu|Oulussa)$/.test(t[0]) : LG.code === 'uk' ? !/^(Олена|Андрій|Тарас|Оксана|Марія|Іван|Наталія|Петро|Софія|Дмитро|Київ|Києві|Львів|Львові|Одеса|Одесі|Харків|Україна|Україні|Дніпро|Карпати|Карпатах)$/.test(t[0]) : LG.code === 'es' ? !/^(Ana|Anna|Pedro|Lucía|Juan|Luis|Pablo|Marta|Sara|Carmen|Javier|Elena|Laura|Daniel|Madrid|Barcelona|Sevilla|Valencia|Granada|Málaga|Toledo|Bilbao|España|México|Colombia|Argentina|Chile|Perú|Lima)$/.test(t[0]) : LG.code === 'fr' ? !/^(Paul|Marie|Julie|Pierre|Sophie|Thomas|Claire|Lucas|Léa|Camille|Antoine|Nicolas|Paris|Lyon|Marseille|Nice|Bordeaux|Lille|Toulouse|France|Montréal|Bruxelles|Genève)$/.test(t[0]) : LG.code === 'it' ? !/^(Marco|Giulia|Luca|Anna|Paolo|Sara|Roma|Milano|Napoli|Firenze|Venezia|Torino|Bologna|Italia|Francesca|Giorgio|Elena)$/.test(t[0]) : LG.code === 'vi' ? !/^(Hà|Sài|Huế|Việt|Đà|Hội|Nha|Mai|Lan|Nam|Minh|Hoa|Tết|Anh|Pháp|Mỹ|Nhật|Hùng|Linh)$/.test(t[0]) : DE ? DE_LOWER.has(t[0].toLowerCase()) : !/^(Анна|Москв|Санкт|Петербург|Россия)/.test(t[0])) t[0] = LG.low ? LG.low(t[0]) : t[0].toLowerCase(); let b; do { b = shuf(t.map((w, i) => ({ w, i }))); } while (t.length > 2 && b.every((x, k) => x.i === k)); st.need = t.length; st.bank = shuf([...b, ...decoys(t, q).map(w => ({ w, i: -1, x: true }))]); }
     const used = new Set(st.ans);
-    body = `<p class="en big-en">${esc(q.en)}</p><h2 class="ask">Put the words in order</h2>
-<div class="build${r ? '' : ' live'}" id="build" aria-label="Your sentence">${st.ans.length ? st.ans.map(i => `<button class="tile" data-act="out" data-i="${i}" ${r ? 'disabled' : ''}>${esc(st.bank[i].w)}</button>`).join('') : '<span class="ph">Tap the words below</span>'}</div>
+    body = `<p class="en big-en">${esc(q.en)}</p><h2 class="ask">Put the words in order</h2>${r ? '' : '<p class="note ordhint">Not every word belongs in the sentence.</p>'}
+<div class="build${r ? '' : ' live'}" id="build" aria-label="Your sentence">${st.ans.length ? st.ans.map(i => `<button class="tile" data-act="out" data-i="${i}" ${r ? 'disabled' : ''}>${esc(st.bank[i].w)}</button>`).join('') : '<span class="ph">Tap or drag the words here</span>'}</div>
 ${r ? '' : `<div class="bank">${st.bank.map((x, i) => `<button class="tile" data-act="in" data-i="${i}" ${used.has(i) ? 'disabled aria-hidden="true"' : ''}>${esc(x.w)}</button>`).join('')}</div>
-<div class="row"><button class="btn" data-act="clear">Clear</button><button class="btn go" data-act="check" ${st.ans.length === st.bank.length ? '' : 'disabled'}>Check</button></div>`}`;
+<div class="row"><button class="btn" data-act="clear">Clear</button><button class="btn go" data-act="check" ${st.ans.length === (st.need || st.bank.length) ? '' : 'disabled'}>Check</button></div>`}`;
   } else {
     body = `<h2 class="ask">Tap the word with the mistake</h2><p class="ru errline" lang="${LG.code}">${q.toks.map((t, i) => `<button class="wtok ${r ? (i === q.bad ? 'bad' : i === st.pick ? 'miss' : '') : ''}" data-act="w" data-i="${i}" ${r ? 'disabled' : ''}>${esc(t)}</button>`).join(' ')}</p>${r ? '' : `<p class="note">Exactly one word is wrong. ${q.lv === 'A1' || q.lv === 'A2' ? 'Look at agreement and case endings.' : ''}</p>`}`;
   }
@@ -210,7 +233,7 @@ document.addEventListener('submit', e => { if (e.target.id === 'f') { e.preventD
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b || !$('card').contains(b)) return;
   const a = b.dataset.act, q = cur();
-  if (a === 'in') { st.ans.push(+b.dataset.i); render(); }
+  if (a === 'in') { if (st.need && st.ans.length >= st.need) { const bd = $('build'); if (bd) { bd.classList.remove('full'); void bd.offsetWidth; bd.classList.add('full'); } return; } st.ans.push(+b.dataset.i); render(); }
   else if (a === 'out') { st.ans = st.ans.filter(i => i !== +b.dataset.i); render(); }
   else if (a === 'clear') { st.ans = []; render(); }
   else if (a === 'check') submit(st.ans.map(i => st.bank[i].w).join(' '));
@@ -225,11 +248,65 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && st.result && !st.done && e.target.tagName !== 'BUTTON') { e.preventDefault(); next(); }
-  else if (e.key === 'Enter' && cur() && cur().m === 'order' && !st.result && st.bank && st.ans.length === st.bank.length) submit(st.ans.map(i => st.bank[i].w).join(' '));
+  else if (e.key === 'Enter' && cur() && cur().m === 'order' && !st.result && st.bank && st.ans.length === (st.need || st.bank.length)) submit(st.ans.map(i => st.bank[i].w).join(' '));
 });
 $('topics').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; st.topic = b.dataset.t; LS.set(ID + '-prefs', { topic: st.topic === 'due' ? 'smart' : st.topic }); history.replaceState(null, '', '#' + st.topic); newRound(); });
 $('lvls').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.level = b.dataset.l; LS.set(LG.levelKey, st.level); newRound(); });
 $('sizes').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.size = +b.dataset.n; LS.set('gr-size', st.size); newRound(); });
+// ---------- word order: drag and drop (pointer events, so it works with a finger and a mouse; a tap still works as before) ----------
+// Drag a word from the bank into the sentence at any place, move words around inside the sentence, or drag one back to the bank.
+(function () {
+  let d = null, suppress = false;
+  const card = $('card');
+  const live = () => { const q = cur(); return q && q.m === 'order' && !st.result && st.bank; };
+  function slotAt(build, x, y, skip) {
+    const tiles = [...build.querySelectorAll('.tile')].filter(t => t !== skip);
+    for (let k = 0; k < tiles.length; k++) { const r = tiles[k].getBoundingClientRect(); if (y < r.top - 4) return k; if (y <= r.bottom + 4 && x < r.left + r.width / 2) return k; }
+    return tiles.length;
+  }
+  function mark(build, k, skip) {
+    let m = build.querySelector('.dropmark'); if (!m) { m = document.createElement('span'); m.className = 'dropmark'; }
+    const tiles = [...build.querySelectorAll('.tile')].filter(t => t !== skip), ph = build.querySelector('.ph'); if (ph) ph.hidden = true;
+    if (k < tiles.length) build.insertBefore(m, tiles[k]); else build.appendChild(m);
+  }
+  function unmark() { document.querySelectorAll('.dropmark').forEach(x => x.remove()); const ph = document.querySelector('#build .ph'); if (ph) ph.hidden = false; }
+  card.addEventListener('pointerdown', e => {
+    const t = e.target.closest('.tile'); if (!t || t.disabled || !live() || e.button > 0) return;
+    d = { t, from: t.dataset.act, i: +t.dataset.i, x: e.clientX, y: e.clientY, on: false, id: e.pointerId };
+  });
+  addEventListener('pointermove', e => {
+    if (!d || e.pointerId !== d.id) return;
+    if (!d.on) {
+      if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 7) return;
+      d.on = true; const r = d.t.getBoundingClientRect();
+      d.g = d.t.cloneNode(true); d.g.className = 'tile ghost'; d.g.style.width = r.width + 'px'; d.ox = d.x - r.left; d.oy = d.y - r.top;
+      document.body.appendChild(d.g); d.t.classList.add('lifted'); document.body.classList.add('dragging-tile');
+      try { d.t.releasePointerCapture && d.t.releasePointerCapture(e.pointerId); } catch (er) {}
+    }
+    e.preventDefault();
+    d.g.style.transform = `translate(${e.clientX - d.ox}px,${e.clientY - d.oy}px)`;
+    const build = $('build'), bank = card.querySelector('.bank'); if (!build) return;
+    const rb = build.getBoundingClientRect(), over = e.clientY > rb.top - 24 && e.clientY < rb.bottom + 18;
+    build.classList.toggle('over', over); if (bank) bank.classList.toggle('over', !over && d.from === 'out');
+    if (over) { d.k = slotAt(build, e.clientX, e.clientY, d.from === 'out' ? d.t : null); mark(build, d.k, d.from === 'out' ? d.t : null); } else { d.k = null; unmark(); }
+  }, { passive: false });
+  function end(e) {
+    if (!d || (e && e.pointerId !== d.id)) return;
+    const was = d; d = null;
+    if (!was.on) return;   // a plain tap: the click handler does the rest
+    suppress = true; setTimeout(() => { suppress = false; }, 50);
+    was.g.remove(); document.body.classList.remove('dragging-tile');
+    if (e && e.type === 'pointercancel') { render(); return; }
+    if (was.k != null) {
+      if (was.from === 'in' && st.need && st.ans.length >= st.need) { render(); return; }
+      const rest = st.ans.filter(x => x !== was.i); rest.splice(Math.min(was.k, rest.length), 0, was.i); st.ans = rest;
+    } else if (was.from === 'out') st.ans = st.ans.filter(x => x !== was.i);
+    render();
+  }
+  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  // the click that follows a drag must not also move the word
+  card.addEventListener('click', e => { if (suppress && e.target.closest('.tile')) { e.stopPropagation(); e.preventDefault(); } }, true);
+})();
 window.addEventListener('gr-progress-merged', () => render());
 $('count').textContent = D.S.length + D.M.length;
 window.__gr = { answer: () => { const q = cur(); return q.m === 'err' ? q.bad : q.ru; }, mode: () => cur() && cur().m };   // used by the automated tests

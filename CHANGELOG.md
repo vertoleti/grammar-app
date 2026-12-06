@@ -2,6 +2,12 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v77 · Drag the words; decoys; a calmer checkpoint result (December 2026)
+
+- **Word order: drag and drop.** Words can be dragged into the sentence at any place, moved around inside it, or dragged back. Tapping works as before. Pointer events, so it works with a finger and a mouse.
+- **Word order: decoys.** Two or three wrong words sit among the tiles (German: near misses from the same family, such as den/dem, ist/sind, mich/mir or weil/denn; otherwise words from other sentences at the same level). Check unlocks once the sentence has the right number of words.
+- **Checkpoint result** redesigned: one card with the badge (or the score you still need), the topics with a “Practise this lesson” link under any that went wrong, then Next unit and Back to the unit. The badge box no longer inherits the giant score font, and the settings chips are hidden on the checkpoint.
+
 ## v76 · Always know what comes next (December 2026)
 
 - **Up next** at the end of every round inside a unit (drills and whole sentences): where you are (lesson, part, topic area), what comes next and what comes after that, each labelled “Same lesson · part 2 of 2”, “Next lesson · same topic: Nouns and cases”, “Next lesson · new topic: Verbs” or “Unit 2 · Words for this unit”. If the topic still needs work, “One more round” comes first and “Go on anyway” second. Lesson pages end with “After this lesson”.
