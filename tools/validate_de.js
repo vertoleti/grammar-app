@@ -2,7 +2,7 @@
 const fs = require('fs');
 const LINESJS = fs.readFileSync('shared/lines.js', 'utf8');
 let bad = 0, total = 0;
-for (const id of ['cases', 'adj', 'verbs', 'prep', 'conn', 'konj', 'adv', 'rel', 'time', 'pro', 'pverb', 'trenn', 'indef']) {
+for (const id of ['basics', 'cases', 'adj', 'verbs', 'prep', 'conn', 'konj', 'adv', 'rel', 'time', 'pro', 'pverb', 'trenn', 'indef']) {
   const W = {}, warn = []; const con = { warn: (...a) => warn.push(a.join(' ')) };
   new Function('window', 'console', LINESJS)(W, con);
   new Function('window', 'buildLine', fs.readFileSync(`de/${id}/data.js`, 'utf8'))(W, W.buildLine);
@@ -24,8 +24,8 @@ for (const id of ['cases', 'adj', 'verbs', 'prep', 'conn', 'konj', 'adv', 'rel',
   });
   console.log(id, E.items.length, 'items');
 }
-const S = {}; new Function('window', fs.readFileSync('de/saetze/data.js', 'utf8'))(S);
+const S = {}; new Function('window', fs.readFileSync('de/sentences/data.js', 'utf8'))(S);
 S.SENTENCES.M.forEach(m => { const n = (m[1].match(/\{/g) || []).length, [w, r] = m[1].match(/\{([^}]*)\}/)[1].split('|'); if (n !== 1 || w === r) { bad++; console.log('M', m[1]); } });
-const T = {}; new Function('window', fs.readFileSync('de/tabellen/data.js', 'utf8'))(T);
+const T = {}; new Function('window', fs.readFileSync('de/tables/data.js', 'utf8'))(T);
 T.TABLES.T.forEach(t => t.rows.forEach(r => { if (r.cells.length !== t.cols.length - 1) { bad++; console.log('table', t.key, r.h); } }));
 console.log('total', total, 'sentences', S.SENTENCES.S.length, 'mistakes', S.SENTENCES.M.length, 'tables', T.TABLES.T.length, 'problems', bad);

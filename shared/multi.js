@@ -141,6 +141,36 @@
     } catch (e) {}
     location.href = '../';
   };
+  // ---------- unit checkpoint (course languages): questions from every drill topic of the unit; 75 % earns the badge ----------
+  function cpUnit() { const K = window.GRCourse, id = location.hash.slice(1); return K && K.UNITS.find(u => u.id === id); }
+  function cpPick() {
+    const u = cpUnit(); if (!u) return { picks: [] };
+    const tps = window.GRCourse.checkTopics(u), per = Math.max(2, Math.min(4, Math.ceil(12 / tps.length))), out = [];
+    tps.forEach(t => { out.push(...shuf(items.map((q, k) => k).filter(k => items[k].ex === t.line && items[k].ot === t.topic)).slice(0, per)); });
+    return { picks: shuf(out).slice(0, 16) };
+  }
+  function cpEnd(qs, res) {
+    const K = window.GRCourse, u = cpUnit(); if (!u) return '';
+    const ok = qs.filter((q, i) => res[i] && res[i].a && res[i].f).length, pct = Math.round(ok / Math.max(1, qs.length) * 100), pass = pct >= 75;
+    const first = pass && K.award(u.id, pct);
+    const per = {}; qs.forEach((q, i) => { const k = q.ex + ':' + q.ot; (per[k] = per[k] || { name: String(q.tname).split(' · ').pop(), n: 0, ok: 0 }); per[k].n++; if (res[i] && res[i].a && res[i].f) per[k].ok++; });
+    const lessonOf = k => u.lessons.find(id => K.LESSONS[id].d.some(d => d.split('/')[0] === k));
+    const rows = Object.entries(per).map(([k, p]) => `<li><span>${p.name}</span><span class="mstate" data-st="${p.ok === p.n ? 'mastered' : p.ok ? 'weak' : 'new'}"><b>${p.ok} of ${p.n}</b>${p.ok < p.n && lessonOf(k) ? ` · <a href="../course/#${lessonOf(k)}">practise</a>` : ''}</span></li>`).join('');
+    const i = K.UNITS.indexOf(u), next = K.UNITS[i + 1];
+    try { dispatchEvent(new Event('gr-task-done')); } catch (e) {}
+    return `<p class="meta"><span>Checkpoint · Unit ${i + 1}</span></p>
+<p class="big">${pct}%</p>
+${pass ? `<div class="badgebox got big"><span class="bi" aria-hidden="true">${u.badge.icon}</span><span><b>${first ? 'New badge: ' : ''}${u.badge.name}</b><small>${first ? 'You passed the checkpoint for “' + u.title + '”.' : 'Checkpoint passed again.'}</small></span></div>` : `<p>You need 75% to pass. Practise the topics below, then try again.</p>`}
+<ul class="mlist">${rows}</ul>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">${pass && next ? `<a class="btn go" href="../course/#${next.id}">Next unit: ${next.title}</a>` : `<a class="btn go" href="#${u.id}" onclick="location.reload()">Try again</a>`}<a class="btn" href="../course/#${u.id}">Back to the unit</a></div>`;
+  }
+  window.buildCheckpoint = function () {
+    const u = cpUnit();
+    window.EXERCISE = {
+      id: PFX + 'checkpoint', multi: true, step1: 'Which rule?', step1Short: 'Rule', smartName: u ? `Checkpoint: ${u.title}` : 'Checkpoint',
+      topics, levels: {}, opts, rules, items, label, pick: cpPick, keepOrder: true, lockTopic: true, end: cpEnd, doneId: u ? PFX + 'cp-' + u.id : undefined
+    };
+  };
   window.buildPlacement = function () {
     window.EXERCISE = {
       id: PFX + 'placement', multi: true, step1: 'Which rule?', step1Short: 'Rule', smartName: LG.place,

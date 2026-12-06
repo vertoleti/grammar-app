@@ -15,7 +15,7 @@
   function list() {
     const d = all();
     $('main').innerHTML = `<section class="xcard"><h2>${LG.t.writing} · Writing <small>a task, then a model answer to compare</small></h2>
-<ul class="tl">${W.map(t => { const x = d[t.id]; return `<li><a href="#w=${t.id}"><b lang="${L}">${esc(t.title)}</b><span>${t.lv} · ${esc(t.en)} · ${t.words[0]}–${t.words[1]} words</span></a>${x && x.done ? `<span class="up">✓ ${x.score}/${t.points.length}</span>` : x && x.text ? '<span class="note">draft</span>' : ''}</li>`; }).join('')}</ul></section>`;
+<ul class="tl">${W.slice().sort((a, b) => ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].indexOf(a.lv) - ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'].indexOf(b.lv)).map(t => { const x = d[t.id]; return `<li><a href="#w=${t.id}"><b lang="${L}">${esc(t.title)}</b><span>${t.lv} · ${esc(t.en)} · ${t.words[0]}–${t.words[1]} words</span></a>${x && x.done ? `<span class="up">✓ ${x.score}/${t.points.length}</span>` : x && x.text ? '<span class="note">draft</span>' : ''}</li>`; }).join('')}</ul></section>`;
   }
 
   function task(t) {

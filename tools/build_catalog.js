@@ -111,6 +111,7 @@ console.log('lines', out.length, 'grammar topics', g.reduce((a, x) => a + x.topi
 
 // ---------- German: shared/catalog-de.js ----------
 const DE = [
+  { id: 'de-basics', href: 'basics/', n: 24, c: '#2e7d5b', ru: 'Grundlagen', en: 'The basics', d: 'Articles, possessives, nicht or kein, word order, plurals, separable verbs, imperative', group: 'basics', src: 'de/basics' },
   { id: 'de-verbs', href: 'verbs/', n: 1, c: '#0a68b0', ru: 'Verben & Zeiten', en: 'Verbs and tenses', d: 'Present, modals, Perfekt, participles, Präteritum', group: 'verbs', src: 'de/verbs' },
   { id: 'de-cases', href: 'cases/', n: 2, c: '#1f8a3b', ru: 'Fälle & Artikel', en: 'Cases and articles', d: 'Nominative, accusative, dative, genitive', group: 'nouns', src: 'de/cases' },
   { id: 'de-prep', href: 'prep/', n: 3, c: '#8d5b2d', ru: 'Präpositionen', en: 'Prepositions', d: 'Which case after which preposition', group: 'nouns', src: 'de/prep' },
@@ -125,8 +126,8 @@ const DE = [
   { id: 'de-indef', href: 'indef/', n: 23, c: '#6a4c93', ru: 'einige, welche, einer', en: 'Some, any and one', d: 'welche or einige, einer and eins, ein paar, mehrere, irgendein, etwas', group: 'nouns', src: 'de/indef' },
   { id: 'de-pro', href: 'pro/', n: 20, c: '#5e35b1', ru: 'Feinheiten', en: 'Fine points', d: 'C1–C2: Funktionsverbgefüge, Ersatzinfinitiv, Modalpartikeln, Nominalstil and more', group: 'adv', src: 'de/pro' },
   { id: 'de-chal', href: 'challenge/', n: 18, c: '#b23a48', ru: 'Schwierigere Aufgaben', en: 'Harder tasks', d: 'Several rules in one sentence, rewriting, finding the mistake', group: 'mixed', challenge: 'de/challenge/data.js' },
-  { id: 'de-sent', href: 'saetze/', n: 8, c: '#3949ab', ru: 'Sätze', en: 'Sentences', d: 'Translate, word order, dictation, find the mistake', group: 'practice', practice: 'sentences', dir: 'de/saetze' },
-  { id: 'de-tables', href: 'tabellen/', n: 9, c: '#5d7a00', ru: 'Tabellen', en: 'Tables', d: 'Fill in conjugation and declension tables', group: 'practice', practice: 'tables', dir: 'de/tabellen' },
+  { id: 'de-sent', href: 'sentences/', n: 8, c: '#3949ab', ru: 'Sätze', en: 'Sentences', d: 'Translate, word order, dictation, find the mistake', group: 'practice', practice: 'sentences', dir: 'de/sentences' },
+  { id: 'de-tables', href: 'tables/', n: 9, c: '#5d7a00', ru: 'Tabellen', en: 'Tables', d: 'Fill in conjugation and declension tables', group: 'practice', practice: 'tables', dir: 'de/tables' },
   { id: 'de-read', href: 'reading/', n: 12, c: '#00796b', ru: 'Lesen', en: 'Reading', d: 'Graded texts with questions, your own texts, speaking', group: 'practice', practice: 'reading', dir: 'de/reading' },
   { id: 'de-phrases', href: 'phrases/', n: 13, c: '#5c6bc0', ru: 'Redemittel', en: 'Phrasebook', d: 'Everyday situations: key phrases, a dialogue to role-play, a drill', group: 'practice', practice: 'phrases', dir: 'de/phrases' },
   { id: 'de-exam', href: 'exam/', n: 14, c: '#37474f', ru: 'Prüfung', en: 'Mock exam', d: 'Timed practice exam in the style of the Goethe-Zertifikat, A1 to C1', group: 'practice', practice: 'exam', dir: 'de/exam' },

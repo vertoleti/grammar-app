@@ -175,7 +175,7 @@
     return { target, next, why, shares, levels: LV.slice(0, ti + 1).concat(next ? [next] : []) };
   }
   const lvOk = c => following() ? ((MEAS || (MEAS = measure())).levels.includes(c.level) || started(c)) : cfg.levels.includes(c.level);
-  const inScope = (c, scope) => !scope ? ((lvOk(c) && (cfg.theme === 'all' || c.theme === cfg.theme)) || pinned(c) || isMissed(c) || isMine(c)) : scope === 'mine' ? isMine(c) : scope === 'miss' ? isMissed(c) : c.level === scope;
+  const inScope = (c, scope) => !scope ? ((lvOk(c) && (cfg.theme === 'all' || c.theme === cfg.theme)) || pinned(c) || isMissed(c) || isMine(c)) : scope === 'mine' ? isMine(c) : scope === 'miss' ? isMissed(c) : scope.startsWith('theme:') ? c.theme === scope.slice(6) : c.level === scope;
   function queue(scope, now = Date.now()) {
     if (scope === 'miss') {
       // Practise forgotten cards now, whether or not they are due. Cards not yet due keep their schedule unless you press Again.

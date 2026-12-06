@@ -16,7 +16,7 @@ NAV_RE = re.compile(r'<nav class="topnav"[^>]*><a class="back" href="([^"]*)"[^>
 ACCENT_RE = re.compile(r'<style>:root\{--red:(#[0-9a-fA-F]{3,8})\}</style>')
 LANGS = {'de': 'catalog-de.js', 'tr': 'catalog-tr.js', 'vi': 'catalog-vi.js', 'it': 'catalog-it.js', 'fr': 'catalog-fr.js', 'uk': 'catalog-uk.js', 'fi': 'catalog-fi.js', 'es': 'catalog-es.js'}
 # pages that are not in a catalog: daily mix, reviews, tests and the dictionary
-EXTRA_TYPE = {'mix': 'tests', 'review': 'tests', 'placement': 'tests', 'analysis': 'tests', 'exam': 'tests', 'dictionary': 'words'}
+EXTRA_TYPE = {'mix': 'tests', 'review': 'tests', 'placement': 'tests', 'analysis': 'tests', 'exam': 'tests', 'dictionary': 'words', 'checkpoint': 'tests', 'pronunciation': 'skills'}
 _cat = {}
 
 

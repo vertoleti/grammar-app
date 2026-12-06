@@ -2,7 +2,7 @@
 
 ## The verb in second place {#v2}
 
-@for de-sent, de-conn
+@for de-sent, de-conn, de-basics:wo
 
 In a German main clause the conjugated verb is always the **second element**. Anything can stand in position 1 (the subject, a time, an object, a whole clause); if it isn't the subject, the subject moves to just after the verb.
 
@@ -44,6 +44,8 @@ Between the verb and the end, a few tendencies decide the order:
 W-words: _wer, wen, wem, wessen, was, wo, wohin, woher, wann, warum, wie, wie viel(e), welcher, was für ein_.
 
 ## Negation: nicht and kein {#negation}
+
+@for de-basics:neg
 
 | Use | When | Example |
 | kein | negates a noun with ein or no article | Ich habe keine Zeit. Das ist kein Problem. |

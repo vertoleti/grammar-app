@@ -1,7 +1,7 @@
 import asyncio, json
 from playwright.async_api import async_playwright
 B="http://localhost:8765/"
-LINES=['verbs','cases','prep','adj','conn','konj','adv','rel','time','pro','pverb','trenn','indef']
+LINES=['basics','verbs','cases','prep','adj','conn','konj','adv','rel','time','pro','pverb','trenn','indef']
 async def answer_round(pg, n, tag):
     for i in range(n):
         if not await pg.locator('#card button[data-act="f"]').count():
@@ -71,7 +71,7 @@ async def main():
                     await pg.click('#next'); await pg.wait_for_timeout(150)
                 print("mix lines:",sorted(lines))
             # Sätze
-            await pg.goto("about:blank"); await pg.goto(B+"de/saetze/#tr"); await pg.wait_for_timeout(400)
+            await pg.goto("about:blank"); await pg.goto(B+"de/sentences/#tr"); await pg.wait_for_timeout(400)
             ans=await pg.evaluate("window.__gr.answer()")
             await pg.fill("#ans",ans); await pg.press("#ans","Enter"); await pg.wait_for_timeout(120)
             v1=await pg.locator(".verdict").inner_text(); await pg.click("#next"); await pg.wait_for_timeout(200)
@@ -79,7 +79,7 @@ async def main():
             await pg.fill("#ans"," ".join(w)); await pg.press("#ans","Enter"); await pg.wait_for_timeout(120)
             v2=await pg.locator(".verdict").inner_text()
             print(tag,"translate exact:",v1,"| wrong order:",v2)
-            await pg.goto("about:blank"); await pg.goto(B+"de/saetze/#order"); await pg.wait_for_timeout(400)
+            await pg.goto("about:blank"); await pg.goto(B+"de/sentences/#order"); await pg.wait_for_timeout(400)
             ans=await pg.evaluate("window.__gr.answer()")
             target=[x for x in ans.replace('.','').replace(',','').replace('?','').replace('!','').split(' ') if x not in ('—','–','-')]
             for wd in target:
@@ -90,11 +90,11 @@ async def main():
             await pg.click('[data-act="check"]'); await pg.wait_for_timeout(120)
             print(tag,"word order:",await pg.locator(".verdict").inner_text(),"| first tile:",first,"| sentence:",ans)
             if mob: await pg.screenshot(path="/tmp/de-order.png")
-            await pg.goto("about:blank"); await pg.goto(B+"de/saetze/#err"); await pg.wait_for_timeout(400)
+            await pg.goto("about:blank"); await pg.goto(B+"de/sentences/#err"); await pg.wait_for_timeout(400)
             bad=await pg.evaluate("window.__gr.answer()"); await pg.locator(".wtok").nth(bad).click(); await pg.wait_for_timeout(120)
             print(tag,"find the mistake:",(await pg.locator(".verdict").inner_text())[:60])
             # Tabellen
-            await pg.goto("about:blank"); await pg.goto(B+"de/tabellen/#art"); await pg.wait_for_timeout(400)
+            await pg.goto("about:blank"); await pg.goto(B+"de/tables/#art"); await pg.wait_for_timeout(400)
             t=await pg.evaluate("window.__gr.table()"); bl=await pg.evaluate("window.__gr.blanks()")
             for c in bl:
                 r,k=map(int,c.split(':')); await pg.fill(f'input[data-c="{c}"]',t["rows"][r]["cells"][k].split('/')[0])

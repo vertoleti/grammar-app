@@ -70,7 +70,8 @@ ${st.speak ? `<p class="note" lang="en">${S.mode() === 'check' ? 'Tap 🎤 after
 ${st.dict ? dictView(paras) : `<div class="rtext">${body}</div>`}
 <p class="note" lang="en">Tap a word to look it up, or select several words to save a phrase.</p>
 <div class="rdone" lang="en">${d[t.id] !== undefined ? `<p><b>✓ Completed</b>${typeof d[t.id] === 'number' ? ` · ${d[t.id]}% of the questions right` : ''}</p><button class="btn" data-act="unread">Mark as not read</button>` : `<button class="btn go" data-act="markread">✓ Mark as read</button>`}${nextIn(t) ? `<a class="btn" href="#t=${encodeURIComponent(nextIn(t).id)}">Next: ${esc(nextIn(t).title)} →</a>` : ''}</div></article>
-${q.length && !st.dict ? `<section class="xcard" lang="en"><h2>${LG.t.questions}${typeof d[t.id] === 'number' ? ` <small>last time ${d[t.id]}%</small>` : ''}</h2><ol class="qs">${q.map((x, i) => `<li><p lang="${L}">${esc(x.q)}</p><div class="opts">${x.o.map((o, k) => `<button class="opt" data-act="ans" data-q="${i}" data-k="${k}" lang="${L}">${esc(o)}</button>`).join('')}</div></li>`).join('')}</ol><p id="qres" class="note"></p></section>` : ''}`;
+${q.length && !st.dict ? `<section class="xcard" lang="en"><h2>${LG.t.questions}${typeof d[t.id] === 'number' ? ` <small>last time ${d[t.id]}%</small>` : ''}</h2><ol class="qs">${q.map((x, i) => `<li><p lang="${L}">${esc(x.q)}</p><div class="opts">${x.o.map((o, k) => `<button class="opt" data-act="ans" data-q="${i}" data-k="${k}" lang="${L}">${esc(o)}</button>`).join('')}</div></li>`).join('')}</ol><p id="qres" class="note"></p></section>` : ''}
+${t.culture && !st.dict ? `<section class="xcard culture" lang="en"><p class="eyebrow">Culture note</p><h2>${esc(t.culture.t)}</h2>${(t.culture.p || []).map(x => `<p>${esc(x)}</p>`).join('')}</section>` : ''}`;
     st.answers = {};
   }
   function answer(t, i, k) {

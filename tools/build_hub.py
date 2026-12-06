@@ -8,7 +8,11 @@ ICON = {
   'words': '<rect x="7" y="3" width="13" height="15" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/><path d="M11 12.5l2.2-6 2.3 6M11.8 10.7h2.9"/>',
   'reading': '<path d="M2.5 5.5C6 4.5 9 5 12 7c3-2 6-2.5 9.5-1.5v13c-3.5-1-6.5-.5-9.5 1.5-3-2-6-2.5-9.5-1.5z"/><path d="M12 7v13"/>',
   'progress': '<path d="M5 20v-6M12 20V9M19 20V4"/>',
+  'units': '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M17 13.5v7M13.5 17h7"/>',
+  'review': '<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7"/><path d="M20 4v4.7h-4.7"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.3"/><path d="M4 20v-4.7h4.7"/>',
+  'me': '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/>',
 }
+TABS_COURSE = [('today', 'Today'), ('units', 'Units'), ('grammar', 'Grammar'), ('review', 'Review'), ('me', 'Me')]
 TABS = [('today', 'Today'), ('grammar', 'Grammar'), ('words', 'Words'), ('reading', 'Reading'), ('progress', 'Progress')]
 
 LANGS = {
@@ -25,9 +29,9 @@ LANGS = {
              cur=('./', 'de'), other=('../?ru', 'ru'),
              head="<script>window.GR_LANG='de'</script>\n", redirect='',
              h=dict(today='Heute', grammar='Grammatik', words='Wörter', reading='Lesen', progress='Fortschritt'),
-             cfg=dict(code='de', levelKey='de-level', placedKey='de-placed', vp='de-voc-', read='de-', last='de-last', exams='de-exams', me='I',
-                      mix='Täglich', dict='Wörterbuch', profile='#progress', sw='../sw.js', examName='Goethe',
-                      groups=[['mixed', 'Harder: mixed tasks'], ['verbs', 'Verbs'], ['nouns', 'Nouns and prepositions'], ['adj', 'Adjectives'], ['syntax', 'Sentence structure'], ['adv', 'Advanced']])),
+             course=True, cfg=dict(code='de', levelKey='de-level', placedKey='de-placed', vp='de-voc-', read='de-', last='de-last', exams='de-exams', me='I', course=True,
+                      mix='Täglich', dict='Wörterbuch', profile='#me', sw='../sw.js', examName='Goethe',
+                      groups=[['basics', 'The basics'], ['mixed', 'Harder: mixed tasks'], ['verbs', 'Verbs'], ['nouns', 'Nouns and prepositions'], ['adj', 'Adjectives'], ['syntax', 'Sentence structure'], ['adv', 'Advanced']])),
   'tr': dict(path='tr/index.html', R='../', title='Turkish', mark='T', sub='Grammar, words, reading', color='#b4232a',
              catalog='catalog-tr.js', texts='reading/texts.js',
              cur=('./', 'tr'), other=('../?ru', 'ru'),
@@ -235,7 +239,55 @@ def page(L):
 '''
 
 
+def course(html, L):
+    """Course languages (with a curriculum.js): five tabs, Today · Units · Grammar · Review · Me.
+    Units is the course (can-do units and a library), Grammar the lesson path, Review one queue of everything due,
+    and Me holds progress, badges, tests and settings."""
+    import re
+    tabs = ''.join(f'<a href="#{k}" data-tab="{k}"><svg viewBox="0 0 24 24" aria-hidden="true">{ICON[k]}</svg>{n}</a>' for k, n in TABS_COURSE)
+    html = re.sub(r'<nav class="tabs" aria-label="Sections">.*?</nav>', f'<nav class="tabs" aria-label="Sections">{tabs}</nav>', html, flags=re.S)
+    html = html.replace('<a id="me" href="#progress" aria-label="Progress and daily goal"></a>', '<a id="me" href="#me" aria-label="Me: progress, badges and settings"></a>')
+    main = re.search(r'<main class="hw">(.*?)</main>', html, re.S).group(1)
+    grammar = re.search(r'(<section class="tab" id="t-grammar".*?</section>)', main, re.S).group(1)
+    prog = re.search(r'<section class="tab" id="t-progress" aria-label="Progress" hidden>\n  <h2>Progress</h2>\n(.*?)</section>\n$', main, re.S).group(1)
+    prog = prog.replace('<h3 class="sh">Check and test yourself</h3>', '<h3 class="sh">Check yourself</h3>')
+    prog = prog.replace('<h3 class="sh">Settings</h3>', '<h3 class="sh ihead">Your words</h3>\n  <section class="wstats" id="wstats" aria-label="Your words"></section>\n  <h3 class="sh">Settings</h3>')
+    new = f"""
+<section class="tab" id="t-today" aria-label="Today">
+  <div class="syncbar" id="syncbar" hidden></div>
+  <div id="hero"></div>
+  <div class="sess" id="sess"></div>
+  <div class="goal" id="goal"></div>
+</section>
+
+<section class="tab" id="t-units" aria-label="Units" hidden>
+  <h2>Units</h2>
+  <div id="units"></div>
+  <h3 class="sh">Library</h3>
+  <ul class="nxl" id="library"></ul>
+</section>
+
+{grammar}
+
+<section class="tab" id="t-review" aria-label="Review" hidden>
+  <h2>Review</h2>
+  <div id="rev"></div>
+</section>
+
+<section class="tab" id="t-me" aria-label="Me" hidden>
+  <h2>Me</h2>
+  <div class="panel" id="badges"></div>
+{prog}</section>
+"""
+    html = html.replace(main, new)
+    html = html.replace('<script src="reading/series.js"></script>\n', '<script src="reading/series.js"></script>\n<script src="reading/course.js"></script>\n<script src="curriculum.js"></script>\n')
+    html = html.replace(f'<script src="{L["R"]}shared/hub.js"></script>', f'<script src="{L["R"]}shared/curric.js"></script>\n<script src="{L["R"]}shared/hub.js"></script>')
+    return html
+
+
 if __name__ == '__main__':
     for k, L in LANGS.items():
-        open(L['path'], 'w', encoding='utf-8').write(page(L))
+        h = page(L)
+        if L.get('course'): h = course(h, L)
+        open(L['path'], 'w', encoding='utf-8').write(h)
         print('built', L['path'])

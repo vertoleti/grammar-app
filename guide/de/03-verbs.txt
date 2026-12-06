@@ -78,7 +78,7 @@ In the Perfekt, a modal with an infinitive uses the infinitive instead of the pa
 
 ## Separable and inseparable verbs {#prefixes}
 
-@for de-trenn, de-trenn:fest, de-trenn:satz
+@for de-trenn, de-trenn:fest, de-trenn:satz, de-basics:sep
 
 | Type | Prefixes | Present | Participle |
 | separable (stressed prefix) | ab-, an-, auf-, aus-, bei-, ein-, mit-, nach-, vor-, weg-, zu-, zurück-, zusammen-, fern-, los-, statt- | Ich rufe dich an. Der Zug fährt um acht ab. | angerufen, abgefahren |
@@ -145,6 +145,8 @@ Reflexive verbs come with _sich_, which changes with the subject (see [reflexive
 All reflexive verbs form the Perfekt with _haben_.
 
 ## The imperative {#imperative}
+
+@for de-basics:imp
 
 | Form | Formation | machen | fahren | sprechen | sein |
 | du | stem (no -st), stem-change e → i kept, a → ä dropped | mach! | fahr! | sprich! | sei! |

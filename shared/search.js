@@ -39,7 +39,7 @@
   const GROUPS = [['words', 'Words'], ['rules', 'Grammar rules'], ['lines', 'Exercises'], ['texts', 'Texts'], ['phrases', 'Phrases'], ['writing', 'Writing tasks']];
   function run(q) {
     const terms = fold(q).split(/\s+/).filter(Boolean);
-    if (!terms.length) { $('sres').innerHTML = `<p class="note">Search words, grammar rules, texts, phrases and exercises.<br>Try: ${(({ de: ['Dativ', 'Bahnhof', 'weil'], tr: ['harmony', 'istasyon', 'gibi'] })[L] || ['genitive', 'вокзал', 'aspect']).map(x => `<button class="slink" data-q="${x}">${x}</button>`).join(' ')}</p>`; return; }
+    if (!terms.length) { $('sres').innerHTML = `<p class="note">Search words, grammar rules, texts, phrases and exercises.<br>Try: ${(({ de: ['Dativ', 'Bahnhof', 'weil'], tr: ['harmony', 'istasyon', 'gibi'] })[L] || ['genitive', 'вокзал', 'aspect']).map(x => `<button class="slink" data-q="${x}">${x}</button>`).join(' ')}</p><ul class="nxl"><li><a class="nx" href="dictionary/"><span class="nt"><b>Dictionary</b><small>Every word in the app, with forms, examples and audio</small></span><span class="chev" aria-hidden="true"></span></a></li></ul>`; return; }
     if (!data) { $('sres').innerHTML = '<p class="note">Loading…</p>'; load().then(() => run($('sq').value)); return; }
     const score = x => { if (!terms.every(t => x.k.includes(t))) return -1; const kt = x.kt || fold(x.t); return 1 + (kt.startsWith(terms[0]) ? 3 : 0) + (terms.every(t => kt.includes(t)) ? 2 : 0) - Math.min(0.9, kt.length / 200); };
     let any = false;

@@ -38,6 +38,8 @@ Each chapter gives the idea first, then the forms in tables, then examples. Germ
 
 ## Gender {#gender}
 
+@for de-basics:art
+
 Every noun is masculine (_der_), feminine (_die_) or neuter (_das_). Always learn the article with the noun. Some endings are reliable guides:
 
 | Gender | Typical endings and groups | Examples |
@@ -50,6 +52,8 @@ Every noun is masculine (_der_), feminine (_die_) or neuter (_das_). Always lear
 Words for people usually follow the person's sex (_der Mann, die Frau_), with the famous exception _das Mädchen_ (girl), which is neuter because of _-chen_.
 
 ## The plural {#plural}
+
+@for de-basics:plural
 
 German has five main plural patterns. The article in the plural is always _die_.
 
@@ -239,6 +243,8 @@ _Du_ (one person) and _ihr_ (several) are informal: family, friends, children, a
 > Kommst du mit mir? — Are you coming with me?
 
 ## Possessives {#possessive}
+
+@for de-basics:poss
 
 Possessives are ein-words: the stem shows the owner, the ending agrees with the thing owned.
 
