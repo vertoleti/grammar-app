@@ -251,6 +251,11 @@ def course(html, L):
     grammar = re.search(r'(<section class="tab" id="t-grammar".*?</section>)', main, re.S).group(1)
     prog = re.search(r'<section class="tab" id="t-progress" aria-label="Progress" hidden>\n  <h2>Progress</h2>\n(.*?)</section>\n$', main, re.S).group(1)
     prog = prog.replace('<h3 class="sh">Check and test yourself</h3>', '<h3 class="sh">Check yourself</h3>')
+    # the daily reminder moves out of Settings, up to just below this week's summary
+    rem = re.search(r'  <details class="fold" id="fold-rem">.*?</div></details>\n', prog, re.S).group(0)
+    prog = prog.replace(rem, '')
+    prog = re.sub(r'(<div class="panel metoday".*?</div>\n)', lambda m: m.group(1) + '  <section class="panel week" id="week" aria-label="This week"></section>\n' + rem, prog, count=1, flags=re.S)
+    assert 'id="week"' in prog and 'fold-rem' in prog
     # badges below today's goal, level and numbers, above the calendar
     prog = prog.replace('  <h3 class="sh">Practice calendar</h3>', '  <h3 class="sh">Badges</h3>\n  <div class="panel" id="badges"></div>\n  <h3 class="sh">Practice calendar</h3>', 1)
     assert 'id="badges"' in prog

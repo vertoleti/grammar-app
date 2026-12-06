@@ -70,6 +70,14 @@
 <section class="tab" id="t-me" aria-label="Me" hidden>
   <h2>Me</h2>
   <div class="panel metoday" id="me-today"></div>
+  <section class="panel week" id="week" aria-label="This week"></section>
+  <details class="fold" id="fold-rem"><summary>Daily reminder <small id="remst">not set</small></summary><div class="foldin">
+    <p>Add a short daily study slot to your phone’s calendar. The calendar reminds you, even when the app is closed, and the event links straight to today’s session.</p>
+    <div class="remrow"><label for="remt">Time</label><input type="time" id="remt" value="19:00"><label for="remd">Length</label><select id="remd"><option value="10">10 min</option><option value="15" selected>15 min</option><option value="20">20 min</option><option value="30">30 min</option></select></div>
+    <div class="btns"><button class="btn fill" id="remadd">Add to my calendar</button></div>
+    <p class="msg" id="remmsg"></p>
+    <div id="badgebox" hidden><h4>Badge on the app icon</h4><p>Show how many session steps are left on the home-screen icon (iPhone: the app must be on the Home Screen).</p><div class="btns"><button class="btn" id="badgeon">Turn on the badge</button></div></div>
+  </div></details>
   <div class="panel treep" id="tree"></div>
   <div class="panel" id="lvl"></div>
   <div class="nums" id="nums"></div>
@@ -90,13 +98,6 @@
   <h3 class="sh">Settings</h3>
   <details class="fold" id="fold-goal"><summary>Daily goal and target <small id="goalst"></small></summary><div class="foldin" id="me-form"></div></details>
   <details class="fold" id="fold-acct"><summary>Account <small id="acst">sign in, sync</small></summary><div class="foldin" id="acct"></div></details>
-  <details class="fold" id="fold-rem"><summary>Daily reminder <small id="remst">not set</small></summary><div class="foldin">
-    <p>Add a short daily study slot to your phone’s calendar. The calendar reminds you, even when the app is closed, and the event links straight to today’s session.</p>
-    <div class="remrow"><label for="remt">Time</label><input type="time" id="remt" value="19:00"><label for="remd">Length</label><select id="remd"><option value="10">10 min</option><option value="15" selected>15 min</option><option value="20">20 min</option><option value="30">30 min</option></select></div>
-    <div class="btns"><button class="btn fill" id="remadd">Add to my calendar</button></div>
-    <p class="msg" id="remmsg"></p>
-    <div id="badgebox" hidden><h4>Badge on the app icon</h4><p>Show how many session steps are left on the home-screen icon (iPhone: the app must be on the Home Screen).</p><div class="btns"><button class="btn" id="badgeon">Turn on the badge</button></div></div>
-  </div></details>
   <details class="fold"><summary>Appearance <small>light or dark</small></summary><div class="foldin"><div class="themepick" role="group" aria-label="Appearance"><button data-th="auto">Like my phone</button><button data-th="light">Light</button><button data-th="dark">Dark</button></div></div></details>
   <details class="fold"><summary>Voice <small>sentences read aloud</small></summary><div class="foldin"><p>Exercises read each sentence aloud once you have answered, and every sentence has a speaker button: tap it to hear it, tap again to hear it slowly. Choose the voice, the accent and the speed here, or with the speaker button at the top of any exercise.</p><div class="btns"><button class="btn fill" type="button" data-voice-open>Voice, accent and speed</button></div></div></details>
   <details class="fold" id="fold-data"><summary>Backup <small id="sstate">checking…</small></summary><div class="foldin">

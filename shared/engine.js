@@ -240,7 +240,7 @@ ${ok ? `<p class="verdict ok">✓ Correct: <b lang="${LG.code}">${rightShown}</b
   : `<p class="verdict bad">✗ Not correct</p>
 <dl class="cmp"><dt>You answered</dt><dd class="yours" lang="${LG.code}">${yourShown || '—'}${one && yourKind ? ` <span class="kind">${yourKind}</span>` : ''}</dd><dt>Correct</dt><dd class="right" lang="${LG.code}">${rightShown}${one && rightKind ? ` <span class="kind">${rightKind}</span>` : ''}</dd></dl>
 <p class="why"><b>The mistake:</b> ${mistake}</p>`}
-${alsoLine}${srsLine()}<p class="links"><button id="more" type="button" data-act="more" aria-expanded="${open}" aria-controls="panel"><span>${open ? 'Hide' : (ok ? 'Explain' : 'Why?')}</span></button><a href="${guideHref(q)}" target="_blank" rel="noopener">Guide: ${esc(guideTitle(q))} →</a></p></div>
+${alsoLine}${srsLine()}<p class="links"><button id="more" type="button" data-act="more" aria-expanded="${open}" aria-controls="panel"><span>${open ? 'Hide' : (ok ? 'Explain' : 'Why?')}</span></button><a href="${guideHref(q)}" target="_blank" rel="noopener">Guide: ${esc(guideTitle(q))} →</a>${window.GRReport ? '<button type="button" class="repbtn" data-act="report">Report</button>' : ''}</p></div>
 <div class="panel ${open ? 'open' : ''}" id="panel" ${open ? '' : 'inert'}><div><div class="exp">
 <section><h3>In this sentence</h3><p>${reason}</p><p class="idn">${q.en}</p></section>
 <section><h3>The rule: ${R[0]}</h3><p>${R[1]}</p><p class="idn">Example: <span lang="${LG.code}">${R[2]}</span></p></section>
@@ -387,6 +387,10 @@ $('card').addEventListener('click', e => {
   else if (a === 'new') newRound();
   else if (a === 'topic') setTopic(b.dataset.k);
   else if (a === 'more') toggleMore();
+  else if (a === 'report' && window.GRReport) {
+    const q = cur(), r = st.res[st.i] || {};
+    GRReport.open({ line: q.ex || EX.id, topic: q.ot || q.t, sentence: q.ru, en: q.en, answer: full(q), forms: [...new Set(q.forms)], picked: st.pickF || '', guess: r.f === false ? 'also' : 'sentence' });
+  }
   else if (a === 'easy' && st.srsR) { const r = COACH.srs.tooEasy(st.srsR.key); if (r) { st.srsEasy = r.prev; st.srsR = r; } st.fx = ''; render(); }
   else if (a === 'easyundo' && st.srsR) { COACH.srs.restore(st.srsR.key, st.srsEasy); st.srsR = { card: COACH.srs.card(st.srsR.key), key: st.srsR.key }; st.srsEasy = null; st.fx = ''; render(); }
   else if (a === 'en') { st.showEn = true; render(); }

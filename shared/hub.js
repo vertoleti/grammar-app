@@ -293,11 +293,76 @@ ${lr.length ? `<h3 class="sh">Lessons to refresh</h3><ul class="nxl">${lr.slice(
     put('badges', `<h4>${n ? `${n} of ${K.UNITS.length} earned` : 'Pass a unit’s checkpoint to earn its badge'}</h4><div class="bgrid">${K.UNITS.map(u => `<a class="bdg${b[u.id] ? ' got' : ''}" href="${b[u.id] ? 'course/#' + u.id : 'checkpoint/#' + u.id}" title="${esc(u.badge.name)}"><span aria-hidden="true">${u.badge.icon}</span><small>${esc(u.badge.name)}</small></a>`).join('')}</div>`);
   }
 
+  // ---------- this week: days, answers, words and lessons, against last week ----------
+  // Words and lessons have no learned-on date, so the totals are snapshotted at the first visit of each week (<P>week);
+  // when a new week starts, the old week's final numbers are kept as "last week".
+  function monday(d) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
+  function weekStats(v) {
+    const now = new Date(), mon = monday(now), wk = C.dkey(mon), log = LS.get('gr-log', {});
+    const solidN = K ? K.UNITS.flatMap(u => u.lessons).filter(id => K.solid(K.lessonState(id).st)).length : 0;
+    const totals = { words: v.learned, lessons: solidN, badges: K ? Object.keys(K.badges()).length : 0 };
+    const sumLog = (from, days) => { let a = 0, d = 0; const x = new Date(from); for (let i = 0; i < days; i++) { const e = log[C.dkey(x)]; const n = e ? (e.a || 0) + (e.c || 0) : 0; a += n; if (n) d++; x.setDate(x.getDate() + 1); } return { a, d }; };
+    let W = LS.get(H.read + 'week', null);
+    if (!W || W.wk !== wk) {   // a new week: close the old one and start counting
+      const last = W ? { wk: W.wk, words: Math.max(0, totals.words - W.start.words), lessons: Math.max(0, totals.lessons - W.start.lessons), badges: Math.max(0, totals.badges - W.start.badges) } : null;
+      W = { wk, start: totals, last }; LS.set(H.read + 'week', W);
+    }
+    const days = Math.floor((now - mon) / 86400000) + 1, cur = sumLog(mon, days), prevMon = new Date(mon); prevMon.setDate(prevMon.getDate() - 7);
+    const prev = sumLog(prevMon, 7);
+    return { wk, days, answers: cur.a, practised: cur.d, words: Math.max(0, totals.words - W.start.words), lessons: Math.max(0, totals.lessons - W.start.lessons), badges: Math.max(0, totals.badges - W.start.badges),
+      last: Object.assign({ answers: prev.a, practised: prev.d }, W.last || {}), first: !W.last && W.start === totals };
+  }
+  function weekPanel(v) {
+    const box = $('week'); if (!box) return;
+    const w = weekStats(v), mon = monday(new Date()), sun = new Date(mon); sun.setDate(sun.getDate() + 6);
+    const fmt = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+    const diff = (a, b) => b == null ? '' : a > b ? `<i class="up">▲ ${a - b}</i>` : a < b ? `<i class="dn">▼ ${b - a}</i>` : '<i>same</i>';
+    const cell = (n, label, cmp) => `<div><b>${n}</b><span>${label}</span>${cmp || ''}</div>`;
+    box.innerHTML = `<div class="wkhead"><h4>This week</h4><small>${fmt(mon)} – ${fmt(sun)}</small></div>
+<div class="wkgrid">${cell(`${w.practised}<small>/7</small>`, 'days practised', diff(w.practised, w.last.practised))}${cell(w.answers, 'answers', diff(w.answers, w.last.answers))}${cell(w.words, 'words learned', w.last.words != null ? diff(w.words, w.last.words) : '')}${K ? cell(w.lessons, 'lessons solid', w.last.lessons != null ? diff(w.lessons, w.last.lessons) : '') : ''}</div>
+<p class="note">${w.badges ? `${plural(w.badges, 'badge')} earned this week. ` : ''}Last week: ${w.last.practised} days, ${w.last.answers} answers${w.last.words != null ? `, ${w.last.words} words` : ''}${K && w.last.lessons != null ? `, ${plural(w.last.lessons, 'lesson')}` : ''}. <a href="review/">Full weekly review →</a></p>`;
+    return w;
+  }
+  // once at the start of a week, Today shows how last week went
+  function lastWeekCard(w) {
+    if (!w || !w.last || w.last.answers == null || LS.get(H.read + 'week-seen', '') === w.wk || (!w.last.answers && !w.last.words)) return '';
+    return `<div class="lastwk" id="lastwk"><div><b>Last week</b><small>${w.last.practised} day${w.last.practised === 1 ? '' : 's'} · ${w.last.answers} answers${w.last.words ? ` · ${w.last.words} words learned` : ''}${K && w.last.lessons ? ` · ${plural(w.last.lessons, 'lesson')} solid` : ''}</small></div><button type="button" class="lwx" aria-label="Dismiss" data-wk="${w.wk}">✕</button></div>`;
+  }
+  function remCard() {
+    if (LS.get('gr-reminder', null) || LS.get(H.read + 'rem-no', false)) return '';
+    const days = Object.keys(LS.get('gr-log', {})).length; if (days < 2) return '';
+    return `<div class="lastwk remc"><div><b>Practise at the same time every day?</b><small>Add a daily reminder to your phone’s calendar</small></div><a class="hbtn sm" href="#reminder">Set it</a><button type="button" class="lwx" aria-label="Not now" data-remno="1">✕</button></div>`;
+  }
+
+  // ---------- reported questions (GRReport in progress.js): list them and send them as one GitHub issue ----------
+  function reportsPanel() {
+    if (!window.GRReport) return;
+    let box = $('reports');
+    if (!box) {   // placed just above Settings on the Me / Progress tab
+      const tab = $('t-me') || $('t-progress'); if (!tab) return;
+      const anchor = [...tab.querySelectorAll('h3.sh')].find(h => /^Settings/.test(h.textContent)); if (!anchor) return;
+      box = document.createElement('section'); box.id = 'reports'; box.className = 'reports'; anchor.before(box);
+    }
+    const list = GRReport.get(), lab = Object.fromEntries(GRReport.REASONS);
+    box.hidden = !list.length; if (!list.length) { box.innerHTML = ''; return; }
+    box.innerHTML = `<h3 class="sh">Reported questions</h3><div class="panel"><p>${plural(list.length, 'question')} you flagged while practising. Send them and they get checked and fixed.</p>
+<ul class="replist">${list.slice(-5).reverse().map(r => `<li><b lang="${H.code}">${esc(r.sentence)}</b><small>${esc(lab[r.reason] || r.reason)}${r.note ? ' · ' + esc(r.note) : ''}</small></li>`).join('')}</ul>${list.length > 5 ? `<p class="note">and ${list.length - 5} more</p>` : ''}
+<div class="repbtns"><button type="button" class="btn" id="repclear">Clear</button><a class="btn go" id="repsend" href="${GRReport.issueUrl(list)}" target="_blank" rel="noopener">Send ${list.length > 1 ? 'all ' + list.length : 'it'}</a></div>
+<p class="note">Opens a new issue on GitHub with the questions filled in. Clear them here once it’s sent.</p></div>`;
+    $('repclear').onclick = () => { if (confirm('Clear the reported questions on this device?')) { GRReport.set([]); reportsPanel(); } };
+  }
+
+  document.addEventListener('click', e => {
+    const x = e.target.closest('.lwx'); if (!x) return;
+    if (x.dataset.wk) LS.set(H.read + 'week-seen', x.dataset.wk); if (x.dataset.remno) LS.set(H.read + 'rem-no', true);
+    const c = x.closest('.lastwk'); if (c) c.remove();
+  });
+
   // ---------- tabs ----------
   const TABS = K ? ['today', 'units', 'grammar', 'review', 'me'] : ['today', 'grammar', 'words', 'reading', 'progress'];
   const ALIAS = K ? { progress: 'me', words: 'review', reading: 'units' } : {};
   function show(t, scroll) {
-    const sub = { account: 'fold-acct', goal: 'fold-goal', settings: 'fold-data', 'progress-settings': 'fold-data' }[t];
+    const sub = { account: 'fold-acct', goal: 'fold-goal', settings: 'fold-data', 'progress-settings': 'fold-data', reminder: 'fold-rem' }[t];
     if (ALIAS[t]) t = ALIAS[t];
     if (sub) { t = K ? 'me' : 'progress'; const f = $(sub); if (f) { f.open = true; setTimeout(() => f.scrollIntoView({ block: 'start' }), 50); } }
     if (!TABS.includes(t)) t = 'today';
@@ -400,6 +465,9 @@ ${wp ? `<p class="note">Working on <b>${est.working}</b>: ${wp.solid} of ${wp.to
     $('map').innerHTML = ORDER.filter(c => GRAM.some(L => L.topics.some(t => t.lv === c))).map(c => `<div class="mrow"><b>${c}</b><div class="chips">${GRAM.flatMap(L => { const s = C.stats(L.id); return L.topics.filter(t => t.lv === c).map(t => { const m = C.state(L.id, t.k, s); return `<a class="chip ${m.st === 'new' ? '' : m.st}" href="${L.href}#${t.k}" data-level="${c}">${esc(short(t.name))}</a>`; }); }).join('')}</div></div>`).join('');
     if (window.GRMe) window.GRMe.draw();
     if (K) { unitsTab(lvl); reviewTab(v); badgesPanel(); }
+    reportsPanel();
+    const wkS = weekPanel(v);
+    if (K && $('sess')) { const extra = lastWeekCard(wkS || weekStats(v)) + remCard(); if (extra) $('sess').insertAdjacentHTML('afterbegin', extra); }
   }
 
   // ---------- events ----------

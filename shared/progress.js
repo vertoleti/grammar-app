@@ -324,3 +324,42 @@ window.GRCourseBar = (function () {
   addEventListener('hashchange', () => { const c = get(); if (c && !/\/course\/$/.test(location.pathname)) { if (!draw(c)) { const o = document.querySelector('.cbar'); if (o) o.remove(); } } });
   return { get, put, draw, KEY };
 })();
+
+// ---------- report a question: one tap after any answer; reports are kept and sent from Me as a GitHub issue ----------
+// Stored in <P>reports (synced like all progress): [{ at, lang, page, line, topic, sentence, en, answer, forms, picked, reason, note }].
+window.GRReport = (function () {
+  const REPO = 'vertoleti/grammar-app';
+  const L = () => window.GR_L || { code: 'ru', P: 'gr-' };
+  const key = () => (L().P || 'gr-') + 'reports';
+  const get = () => { try { return JSON.parse(localStorage.getItem(key()) || '[]'); } catch (e) { return []; } };
+  const set = a => { try { localStorage.setItem(key(), JSON.stringify(a)); } catch (e) {} };
+  const esc = x => String(x == null ? '' : x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const REASONS = [['also', 'Another option is also right'], ['wrong', 'The marked answer is wrong'], ['sentence', 'The sentence or translation has a mistake'], ['explain', 'The explanation is wrong or unclear'], ['level', 'The level is wrong'], ['other', 'Something else']];
+  function toast(msg) { const t = document.createElement('div'); t.className = 'reptoast'; t.setAttribute('role', 'status'); t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 3200); }
+  function open(item) {
+    const old = document.getElementById('repdlg'); if (old) old.remove();
+    const d = document.createElement('div'); d.id = 'repdlg'; d.className = 'repwrap';
+    d.innerHTML = `<form class="repsheet" role="dialog" aria-modal="true" aria-labelledby="reph"><h3 id="reph">Report this question</h3>
+<p class="repq" lang="${esc(L().code)}">${esc(item.sentence)}</p>${item.answer ? `<p class="repa">Marked right: <b lang="${esc(L().code)}">${esc(item.answer)}</b>${item.picked && item.picked !== item.answer ? ` · you chose <b lang="${esc(L().code)}">${esc(item.picked)}</b>` : ''}</p>` : ''}
+<fieldset><legend>What’s wrong?</legend>${REASONS.map(([k, t], i) => `<label><input type="radio" name="why" value="${k}"${(item.guess || 'also') === k ? ' checked' : ''}> ${t}</label>`).join('')}</fieldset>
+<label class="repnote">Details (optional)<textarea name="note" rows="2" placeholder="e.g. “der Nachbar mir” is also correct"></textarea></label>
+<div class="repbtns"><button type="button" class="btn" data-x>Cancel</button><button type="submit" class="btn go">Save report</button></div></form>`;
+    document.body.appendChild(d);
+    const f = d.querySelector('form'), close = () => d.remove();
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-x]')) close(); });
+    f.addEventListener('submit', e => {
+      e.preventDefault();
+      const a = get(); a.push(Object.assign({}, item, { guess: undefined, at: Date.now(), lang: L().code, page: location.pathname.replace(/.*grammar-app/, ''), reason: f.why.value, note: f.note.value.trim() })); set(a);
+      close(); toast('Saved. Send your reports from Me → Reported questions.');
+    });
+    setTimeout(() => { const r = f.querySelector('input:checked'); if (r) r.focus(); }, 30);
+  }
+  // the reports as a GitHub issue (the app's owner reads and fixes them)
+  function issueUrl(list) {
+    const lab = Object.fromEntries(REASONS);
+    const body = list.map((r, i) => `### ${i + 1}. ${lab[r.reason] || r.reason}\n- Sentence: ${r.sentence}${r.en ? `\n- English: ${r.en}` : ''}\n- Marked right: ${r.answer || '–'}${r.picked ? `\n- Chosen: ${r.picked}` : ''}${r.forms ? `\n- Options: ${r.forms.join(' / ')}` : ''}\n- Where: ${r.line || ''}${r.topic ? ':' + r.topic : ''} (${r.page})${r.note ? `\n- Note: ${r.note}` : ''}`).join('\n\n');
+    const title = `Reported questions (${(list[0] && list[0].lang) || L().code}, ${list.length})`;
+    return `https://github.com/${REPO}/issues/new?title=${encodeURIComponent(title)}&labels=report&body=${encodeURIComponent(body + '\n\n_Sent from the app._')}`;
+  }
+  return { open, get, set, issueUrl, REASONS, toast };
+})();
