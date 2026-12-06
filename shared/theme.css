@@ -223,7 +223,7 @@ html::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area
 /* "next step" of today's session, shown where a step ends */
 .sessnext{background:var(--okbg);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent);border-radius:14px;padding:14px;margin:0 0 14px;display:grid;gap:10px;text-align:left}
 .sessnext p{margin:0;font-size:14px;color:var(--ink)}.sessnext p b{color:var(--ok)}
-.sessgo{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:12px;background:var(--ink);color:var(--surface)!important;font:600 16px Inter,sans-serif;text-decoration:none}
+.sessgo,.sessnext .sessgo{display:flex;align-items:center;justify-content:center;min-height:50px;padding:12px 18px;box-sizing:border-box;border-radius:12px;background:var(--ink);color:var(--surface)!important;font:600 15px/1.35 Inter,sans-serif!important;text-align:center;text-decoration:none!important;text-wrap:balance}
 .sesshome{text-align:center;font-size:14px;color:var(--mute)!important}
 /* Answer feedback: what you answered next to what is right */
 .fb .cmp{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0 0;font-size:16px;align-items:baseline}

@@ -181,11 +181,28 @@
     chal: (id, t, lv) => `C:${id}:${t}:${lv}`,
     sent: (id, k) => `S:${id}:${k}`
   };
-  function srsAnswer(key, ok, speed) {
+  // ---------- your level: material well below it comes back less often ----------
+  // The highest of: the level you chose, the placement test result, and the level estimated from your answers.
+  function myLevel() {
+    const L = window.GR_L || {}, out = [];
+    const pref = get(L.levelKey || 'gr-level', 'all'); if (ORDER.includes(pref)) out.push(pref);
+    const pl = get(L.placedKey || 'gr-placed', null); if (pl && ORDER.includes(pl.level)) out.push(pl.level);
+    const H = get(L.levelsKey || 'gr-levels', {}), ks = Object.keys(H).sort(); for (let i = ks.length - 1; i >= 0; i--) if (H[ks[i]]) { out.push(H[ks[i]]); break; }
+    return out.length ? out.reduce((a, b) => ORDER.indexOf(b) > ORDER.indexOf(a) ? b : a) : null;
+  }
+  // how much longer the review intervals are for an item at level lv: 1 at or above your level, 1.5 one level below,
+  // 2.5 two levels below, 4 three or more (a B2 learner sees an A2 word about 2.5 times less often)
+  function levelBoost(lv, me) {
+    me = me || myLevel(); if (!me || !lv || !ORDER.includes(lv)) return 1;
+    const gap = ORDER.indexOf(me) - ORDER.indexOf(lv);
+    return gap <= 0 ? 1 : gap === 1 ? 1.5 : gap === 2 ? 2.5 : 4;
+  }
+  function srsAnswer(key, ok, speed, lv) {
     const S = srsAll(), now = Date.now(), had = S[key];
     const c = had ? Object.assign({}, had) : { ease: 2.5, reps: 0, lap: 0, ivl: 0, due: 0 };
     if (had && ok && c.due > endToday()) return { card: c, key, ahead: true };   // practised ahead of time
     if (had && !ok && c.ok === 0 && c.t >= dayStart(now)) return { card: c, key, again: true };   // already missed today: no second lapse
+    delete c.lvb;
     if (!ok) { c.lap++; c.ease = Math.max(1.3, c.ease - 0.2); c.ivl = 1; c.due = dayStart(now, 1); }
     else {
       let d;
@@ -194,6 +211,7 @@
         const base = c.ivl + Math.max(0, (now - c.due) / DAY) / 2;   // a late review that is still right counts for a bit more
         d = speed === 'easy' ? base * c.ease * 1.3 : speed === 'hard' ? Math.max(c.ivl + 1, base * 1.2) : Math.max(c.ivl + 1, base * c.ease);
       }
+      const boost = levelBoost(lv); if (boost > 1 && speed !== 'hard') { d *= boost; c.lvb = boost; }   // well below your level: longer gaps
       if (speed === 'easy') c.ease = Math.min(3, c.ease + 0.1);
       if (speed === 'hard') c.ease = Math.max(1.3, c.ease - 0.1);
       c.ivl = Math.min(3650, Math.max(1, Math.round(fuzz(d))));
@@ -253,7 +271,7 @@
   const srsSeeded = lineId => !!srsAll()['_seed:' + lineId];
   // how fast was it: 'easy' under `fast` ms, 'hard' over `slow` ms
   const srsSpeed = (ms, fast, slow) => !ms || ms < 0 ? 'good' : ms < fast ? 'easy' : ms > slow ? 'hard' : 'good';
-  const srs = { keys: srsKeys, answer: srsAnswer, tooEasy: srsTooEasy, restore: srsRestore, due: srsDue, card: srsCard, when: srsWhen, seed: srsSeed, seeded: srsSeeded, speed: srsSpeed, all: srsAll };
+  const srs = { levelBoost, myLevel, keys: srsKeys, answer: srsAnswer, tooEasy: srsTooEasy, restore: srsRestore, due: srsDue, card: srsCard, when: srsWhen, seed: srsSeed, seeded: srsSeeded, speed: srsSpeed, all: srsAll };
 
-  window.GRCoach = { ORDER, LABEL, stats, record, logErr, errors, state, solid, topicsOf, frontier, smartPick, nextStep, estimate, logCard, profile, today, streak, dueReviews, logLevel, dkey, weekKey, snapshot, srs };
+  window.GRCoach = { myLevel, levelBoost, ORDER, LABEL, stats, record, logErr, errors, state, solid, topicsOf, frontier, smartPick, nextStep, estimate, logCard, profile, today, streak, dueReviews, logLevel, dkey, weekKey, snapshot, srs };
 })();

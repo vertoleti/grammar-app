@@ -2,6 +2,12 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v72 · Reviews follow your level (December 2026)
+
+- Grammar rules and flashcards well below your level come back less often: review gaps are 1.5 times longer one level below, 2.5 times two levels below and 4 times three or more (a B2 learner sees an A2 word about 2.5 times less often). Your level is the highest of the level you chose, your placement result and the level estimated from your answers (`GRCoach.myLevel`, `GRCoach.levelBoost`). The feedback line says when a rule comes back later for this reason. Words you added yourself keep the normal schedule.
+- Me tab: badges moved below today’s goal, level and numbers.
+- The “Step done · Next” box after a session step has proper padding.
+
 ## v71 · More than one right answer (December 2026)
 
 - Grammar items can list forms that are also correct (13th field in `data.js`, see `shared/lines.js`). They count as right, and the feedback names the other correct form. Used where German really allows both: *mir der Nachbar* or *der Nachbar mir*, Konjunktiv I or II after *als ob*, *sowohl … als auch* or *wie auch*, the order of two definite objects.

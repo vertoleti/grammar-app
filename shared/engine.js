@@ -316,7 +316,7 @@ function srsKey(q) {
 }
 function track(q, ok) {
   if (COACH) COACH.record(q.ex || EX.id, q.ot || q.t, ok, q.ru);
-  if (COACH && COACH.srs) { const typed = st.mode === 'type', k = ONE() ? 1 : 1.5; st.srsR = COACH.srs.answer(srsKey(q), ok, COACH.srs.speed(Date.now() - (st.t0 || 0), (typed ? 12000 : 8000) * k, (typed ? 40000 : 25000) * k)); }
+  if (COACH && COACH.srs) { const typed = st.mode === 'type', k = ONE() ? 1 : 1.5; st.srsR = COACH.srs.answer(srsKey(q), ok, COACH.srs.speed(Date.now() - (st.t0 || 0), (typed ? 12000 : 8000) * k, (typed ? 40000 : 25000) * k), q.lv || (EX.levels || {})[q.ot || q.t]); }
   if (COACH && COACH.logErr && !ok) { const d = diagnose(q); if (d) COACH.logErr(Object.assign({ l: q.ex || EX.id, t: q.ot || q.t, lv: q.lv, ru: q.ru, r: q.rule || '' }, d)); }
   seen.add(q.ru); LS.set(EX.id + '-seen', [...seen]);
   if (ok) miss.delete(q.ru); else miss.add(q.ru);
@@ -347,7 +347,8 @@ function srsLine() {
   const when = COACH.srs.when(R.card), ok = R.card.ok;
   if (st.srsEasy) return `<p class="srsline">↻ Too easy: this rule comes back ${when}. <button type="button" class="srsbtn" data-act="easyundo">Undo</button></p>`;
   if (!ok) return `<p class="srsline bad">↻ This rule comes back ${when === 'today' ? 'later today' : when} in your reviews.</p>`;
-  return `<p class="srsline">↻ Next review of this rule: ${when}. <button type="button" class="srsbtn" data-act="easy" title="Push this rule at least two months away">Too easy</button></p>`;
+  const below = R.card.lvb > 1 && !R.ahead ? ` (later than usual: it’s below your level, ${COACH.myLevel ? COACH.myLevel() : ''})` : '';
+  return `<p class="srsline">↻ Next review of this rule: ${when}${below}. <button type="button" class="srsbtn" data-act="easy" title="Push this rule at least two months away">Too easy</button></p>`;
 }
 function next() {
   if (st.busy) return; st.busy = true;

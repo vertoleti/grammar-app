@@ -251,6 +251,9 @@ def course(html, L):
     grammar = re.search(r'(<section class="tab" id="t-grammar".*?</section>)', main, re.S).group(1)
     prog = re.search(r'<section class="tab" id="t-progress" aria-label="Progress" hidden>\n  <h2>Progress</h2>\n(.*?)</section>\n$', main, re.S).group(1)
     prog = prog.replace('<h3 class="sh">Check and test yourself</h3>', '<h3 class="sh">Check yourself</h3>')
+    # badges below today's goal, level and numbers, above the calendar
+    prog = prog.replace('  <h3 class="sh">Practice calendar</h3>', '  <h3 class="sh">Badges</h3>\n  <div class="panel" id="badges"></div>\n  <h3 class="sh">Practice calendar</h3>', 1)
+    assert 'id="badges"' in prog
     prog = prog.replace('<h3 class="sh">Settings</h3>', '<h3 class="sh ihead">Your words</h3>\n  <section class="wstats" id="wstats" aria-label="Your words"></section>\n  <h3 class="sh">Settings</h3>')
     new = f"""
 <section class="tab" id="t-today" aria-label="Today">
@@ -276,7 +279,6 @@ def course(html, L):
 
 <section class="tab" id="t-me" aria-label="Me" hidden>
   <h2>Me</h2>
-  <div class="panel" id="badges"></div>
 {prog}</section>
 """
     html = html.replace(main, new)

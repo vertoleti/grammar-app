@@ -100,10 +100,12 @@
     });
     saveSrs();
   }
+  const boostOf = c => (c && C && C.levelBoost && c.src !== 'import' ? C.levelBoost(c.level) : 1);
   const dueDate = t => { const d = new Date(t); return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: d.getFullYear() !== new Date().getFullYear() ? 'numeric' : undefined }); };
 
   // ---------- scheduling ----------
-  function next(state, rating, now, dir = 'r') {
+  // boost: longer review intervals for words well below your level (GRCoach.levelBoost: 1, 1.5, 2.5 or 4)
+  function next(state, rating, now, dir = 'r', boost = 1) {
     const P = DIR[dir] || DIR.r;
     const s = state ? Object.assign({}, state) : { q: 'learn', s: 0, ease: P.ease, ivl: 0, lap: 0, reps: 0 };
     if (s.q === 'learn' || s.q === 'relearn') {
@@ -112,13 +114,14 @@
       if (rating === 1) { s.s = 0; s.due = now + steps[0] * MIN; }
       else if (rating === 2) { s.due = now + (s.s === 0 && steps[1] ? (steps[0] + steps[1]) / 2 : steps[s.s] * 1.5) * MIN; }
       else if (rating === 3 && s.s + 1 < steps.length) { s.s++; s.due = now + steps[s.s] * MIN; }
-      else { const wasLearn = s.q === 'learn'; s.ivl = rating === 4 ? (wasLearn ? P.easy : Math.max(1, s.ivl) + 1) : (wasLearn ? 1 : Math.max(1, s.ivl)); s.q = 'review'; s.s = 0; s.due = now + s.ivl * DAY; }
+      else { const wasLearn = s.q === 'learn'; s.ivl = rating === 4 ? (wasLearn ? P.easy : Math.max(1, s.ivl) + 1) : (wasLearn ? 1 : Math.max(1, s.ivl)); if (wasLearn && boost > 1) s.ivl = Math.round(s.ivl * boost); s.q = 'review'; s.s = 0; s.due = now + s.ivl * DAY; }
     } else {
       if (rating === 1) { s.lap++; s.ease = Math.max(1.3, s.ease - 0.2); s.ivl = 1; s.q = 'relearn'; s.s = 0; s.due = now + P.relearn[0] * MIN; }
       else {
         if (rating === 2) { s.ivl = Math.max(s.ivl + 1, Math.round(s.ivl * 1.2)); s.ease = Math.max(1.3, s.ease - 0.15); }
         if (rating === 3) s.ivl = Math.max(s.ivl + 1, Math.round(s.ivl * s.ease * P.mult));
         if (rating === 4) { s.ivl = Math.max(s.ivl + 1, Math.round(s.ivl * s.ease * 1.3 * P.mult)); s.ease += 0.15; }
+        if (rating >= 3 && boost > 1) s.ivl = Math.round(s.ivl * boost);
         s.due = now + s.ivl * DAY;
       }
     }
@@ -343,7 +346,7 @@ ${c.ex ? `<div class="fc-sec fc-ex"><h4>Example${TTS ? ` <button class="fc-say s
 ${c.mistake ? `<div class="fc-sec"><h4>Watch out</h4><p>${esc(strip(c.mistake))}</p></div>` : ''}
 ${c.notes ? `<div class="fc-sec"><h4>Note</h4><p>${esc(strip(c.notes))}</p></div>` : ''}</div>`;
     const sug = S.typed !== undefined && S.typed !== null && S.shown ? S.typedOk : 0;
-    const btn = (r, cls, label) => `<button class="fc-rate ${cls}${sug === r ? ' sug' : ''}" data-act="rate" data-r="${r}"><b>${label}</b><small>${fmt(next(s, r, now, d).due - now)}</small></button>`;
+    const btn = (r, cls, label) => `<button class="fc-rate ${cls}${sug === r ? ' sug' : ''}" data-act="rate" data-r="${r}"><b>${label}</b><small>${fmt(next(s, r, now, d, boostOf(c)).due - now)}</small></button>`;
     const hint = (+localStorage.getItem('gr-vtaps') || 0) < 6;
     frame('study', '', `<article class="fc-card${S.shown ? ' shown' : ''}" id="fcard"><div class="fc-meta"><span>${c.level}${c.theme && THEMES[c.theme] ? ' · ' + esc(String(THEMES[c.theme]).split(' · ').pop()) : ''}</span><span>${d === 'r' ? `${TL} → EN · recognise` : `EN → ${TL} · recall`}</span></div>
 <div class="fc-front">${front}</div>${back}<span class="fc-flash" aria-hidden="true"></span></article>
@@ -372,7 +375,7 @@ ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe 
     }
     S.undo.push({ k: S.cur, prev: srs[S.cur] ? Object.assign({}, srs[S.cur]) : null, wasNew, dir: S.cur.split('|')[1] });
     const dir = S.cur.split('|')[1];
-    srs[S.cur] = next(srs[S.cur], r, now, dir); LS.set(K('srs'), srs);
+    srs[S.cur] = next(srs[S.cur], r, now, dir, boostOf(byId[S.cur.split('|')[0]])); LS.set(K('srs'), srs);
     if (wasNew) { const d = dayInfo(); if (dir === 'p' && cfg.dir !== 'p') d.np = (d.np || 0) + 1; else d.n++; LS.set(K('day'), d); }
     logReview(r, wasNew); if (C) C.logCard();
     S.done++; pickNext(); viewStudy();

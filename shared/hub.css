@@ -438,8 +438,8 @@ main.hw{padding-top:16px;padding-bottom:28px}
 .revtop p{margin:0}
 .revtop .hbtn{border:0;cursor:pointer;font:inherit;font-weight:600;margin-top:6px}
 #badges{margin-bottom:12px}
-#badges h4{margin:0 0 10px;font-size:15px}
-#badges h4 small{font-weight:400;color:var(--mute);margin-left:6px}
+#badges h4{margin:0 0 12px;font-size:14px;font-weight:500;color:var(--mute)}
+
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:10px}
 .bdg{display:grid;justify-items:center;gap:4px;text-decoration:none;color:var(--mute);text-align:center}
 .bdg span{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:var(--sunk);border:2px dashed var(--line);filter:grayscale(1);opacity:.45}

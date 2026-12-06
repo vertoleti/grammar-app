@@ -290,7 +290,7 @@ ${lr.length ? `<h3 class="sh">Lessons to refresh</h3><ul class="nxl">${lr.slice(
   }
   function badgesPanel() {
     const b = K.badges(), n = Object.keys(b).length;
-    put('badges', `<h4>Badges <small>${n} of ${K.UNITS.length}</small></h4><div class="bgrid">${K.UNITS.map(u => `<a class="bdg${b[u.id] ? ' got' : ''}" href="${b[u.id] ? 'course/#' + u.id : 'checkpoint/#' + u.id}" title="${esc(u.badge.name)}"><span aria-hidden="true">${u.badge.icon}</span><small>${esc(u.badge.name)}</small></a>`).join('')}</div>`);
+    put('badges', `<h4>${n ? `${n} of ${K.UNITS.length} earned` : 'Pass a unit’s checkpoint to earn its badge'}</h4><div class="bgrid">${K.UNITS.map(u => `<a class="bdg${b[u.id] ? ' got' : ''}" href="${b[u.id] ? 'course/#' + u.id : 'checkpoint/#' + u.id}" title="${esc(u.badge.name)}"><span aria-hidden="true">${u.badge.icon}</span><small>${esc(u.badge.name)}</small></a>`).join('')}</div>`);
   }
 
   // ---------- tabs ----------
