@@ -17,7 +17,7 @@ STEPS = [
     ('Exercise pages', ['build_pages.py', 'build_vom.py', 'build_de.py', 'build_tr.py', 'build_vi.py', 'build_it.py', 'build_fr.py', 'build_uk.py', 'build_fi.py', 'build_es.py']),
     ('Reading, phrasebook, writing, exam, dictionary, reviews', ['build_extra.py']),
     ('Catalogs (second pass), search index', ['build_catalog.js', 'build_search.py']),
-    ('Home pages and course pages', ['build_hub.py', 'build_course.py']),
+    ('Home pages, course pages and the reader', ['build_hub.py', 'build_course.py', 'build_reader.py']),
     ('Page headers and voice (always last)', ['topnav.py']),
 ]
 

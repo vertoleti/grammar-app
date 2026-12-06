@@ -12,8 +12,9 @@ ICON = {
   'course': '<path d="M3.5 20.5h5v-5h5v-5h5v-6.5"/><path d="M15.5 6l3-3 3 3"/>',
   'review': '<path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.7"/><path d="M20 4v4.7h-4.7"/><path d="M20 12a8 8 0 0 1-13.7 5.6L4 15.3"/><path d="M4 20v-4.7h4.7"/>',
   'me': '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/>',
+  'read': '<path d="M3 6.5C5.5 5.6 8.3 5.8 11 7.3v12c-2.7-1.5-5.5-1.7-8-.8z"/><path d="M11 7.3c1.5-.8 3-1.2 4.5-1.3"/><path d="M15.2 12.5a3 3 0 0 1 6 0v4.2"/><rect x="14.2" y="15" width="2.4" height="4.2" rx="1"/><rect x="19.8" y="15" width="2.4" height="4.2" rx="1"/>',
 }
-TABS_COURSE = [('today', 'Today'), ('course', 'Course'), ('review', 'Review'), ('me', 'Me')]
+TABS_COURSE = [('today', 'Today'), ('course', 'Course'), ('read', 'Read'), ('review', 'Review'), ('me', 'Me')]
 TABS = [('today', 'Today'), ('grammar', 'Grammar'), ('words', 'Words'), ('reading', 'Reading'), ('progress', 'Progress')]
 
 LANGS = {
@@ -141,6 +142,7 @@ def page(L):
 <style>:root{{--red:{L['color']}}}</style>
 <link rel="stylesheet" href="{R}shared/theme.css">
 <link rel="stylesheet" href="{R}shared/hub.css">
+<link rel="stylesheet" href="{R}shared/reader.css">
 </head>
 <body>
 <header class="hh"><div class="hw">
@@ -231,6 +233,7 @@ def page(L):
 <script src="{R}shared/coach.js"></script>
 <script src="{L['texts']}"></script>
 <script src="reading/series.js"></script>
+<script src="{R}shared/lr.js"></script>
 <script src="{R}shared/me.js"></script>
 <script src="{R}shared/tree.js"></script>
 <script src="{R}shared/hub.js"></script>
@@ -241,7 +244,8 @@ def page(L):
 
 
 def course(html, L):
-    """Course languages (with a curriculum.js): four tabs, Today · Course · Review · Me.
+    """Course languages (with a curriculum.js): five tabs, Today · Course · Read · Review · Me.
+    Read is the Read & listen library (shared/lr.js); the reader itself is <lang>/reader/ (tools/build_reader.py).
     Course is the units in order with their lessons and other steps inside, then a library (guide, texts, free drills); Review one queue of everything due,
     and Me holds progress, badges, tests and settings."""
     import re
@@ -281,6 +285,13 @@ def course(html, L):
   <div id="gram"></div>
   <h3 class="sh">Whole sentences and tables</h3>
   <div class="cards" id="skills"></div>
+</section>
+
+<section class="tab" id="t-read" aria-label="Read and listen" hidden>
+  <h2>Read &amp; listen</h2>
+  <div id="lrlib"></div>
+  <h3 class="sh">More with texts</h3>
+  <ul class="nxl" id="lrmore"></ul>
 </section>
 
 <section class="tab" id="t-review" aria-label="Review" hidden>

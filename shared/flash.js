@@ -190,7 +190,8 @@
       return { learn, review, newCards: [], ahead, locked: 0, counts: { n: 0, l: learn.length + ahead.length, r: review.length }, nextDue: Infinity };
     }
     const end = endOfDay(), day = dayInfo();
-    const newLeft = Math.max(0, cfg.perDay + (day.extra || 0) - day.n);                       // new words (recognition)
+    // new words (recognition); a unit's theme deck has no daily limit, so its Words step can always be finished
+    const newLeft = scope && scope.startsWith('theme:') ? Infinity : Math.max(0, cfg.perDay + (day.extra || 0) - day.n);
     const prodLeft = Math.max(0, cfg.perDay + (day.extra || 0) - (day.np || 0));              // newly unlocked production cards
     const learn = [], review = [], fresh = [], freshP = [], ahead = []; let learnToday = 0, locked = 0;
     const touchedToday = id => ['r', 'p'].some(d => { const s = srs[id + '|' + d]; return s && s.m && new Date(s.m).toDateString() === new Date(now).toDateString(); });
@@ -330,21 +331,31 @@ ${actions ? `<span class="fc-tr"><button class="fc-ret" data-act="retire" title=
       if (!S.scope && C) LS.set(LGX.P + 'done-cards', C.dkey());
       const sc = S.scope || '', isTheme = sc.startsWith('theme:'), dname = isTheme ? String(THEMES[sc.slice(6)] || sc.slice(6)).split(' · ').pop() : sc === 'mine' ? 'My cards' : sc === 'miss' ? 'Forgotten cards' : sc ? sc : '';
       const list = sc ? cards.filter(c => inScope(c, sc) && !isRet(c)) : [], learned = list.filter(c => ['young', 'mature'].includes(status(c))).length;
-      // a themed deck opened from a unit: finishing today's cards completes the unit's Words step
+      // a theme deck: once every word in it has been seen and nothing is ready now, the theme is done (<P>theme-done), which
+      // completes the Words step of any unit with this theme, however you got here
+      const PX = LGX.P || 'gr-', seenAll = isTheme && list.length && list.every(c => status(c) !== 'new');
+      if (seenAll) {
+        const td = LS.get(PX + 'theme-done', {}), th = sc.slice(6);
+        if (!td[th]) { td[th] = Date.now(); LS.set(PX + 'theme-done', td); if (C) LS.set(PX + 'course-day', C.dkey()); }
+      }
       let upn = '';
       if (isTheme && window.GRCourseBar) {
         const cx = GRCourseBar.get(), w = GRCourseBar.where();
-        if (cx && w && cx.steps[w.i] && cx.steps[w.i].kind === 'words') {
-          const us = LS.get((LGX.P || 'gr-') + 'unit-steps', {}); (us[cx.unit.id] = us[cx.unit.id] || {}).words = Date.now(); LS.set((LGX.P || 'gr-') + 'unit-steps', us);
+        if (cx && w && cx.steps[w.i] && cx.steps[w.i].kind === 'words' && seenAll) {
+          const us = LS.get(PX + 'unit-steps', {}); (us[cx.unit.id] = us[cx.unit.id] || {}).words = Date.now(); LS.set(PX + 'unit-steps', us);
           if (!cx.steps[w.i].done) { cx.steps[w.i].done = true; GRCourseBar.put(cx); }
           upn = GRCourseBar.upNext({ again: '' });
         }
       }
-      frame('study', '', `<div class="fc-empty"><p class="fc-big">${S.done ? 'Done for today' : 'Nothing due right now'}</p>
-<p class="fc-sub">${S.done ? `You went through ${S.done} card${S.done > 1 ? 's' : ''}${dname ? ` in ${esc(dname)}` : ''}.` : ''} ${isFinite(q.nextDue) ? `The next one is due in ${fmt(q.nextDue - Date.now())}.` : ''}</p>
+      // what happens next with the cards: learning cards come back later today, the rest on later days
+      const later = q.counts.l, nextIn = isFinite(q.nextDue) ? fmt(q.nextDue - Date.now()) : '';
+      const why = later ? `${later} card${later > 1 ? 's are' : ' is'} still being learned and come${later > 1 ? '' : 's'} back later today${nextIn ? ` (the first in ${nextIn})` : ''}. They’ll show up under Review on Today.`
+        : nextIn ? `The next card is due in ${nextIn}.` : '';
+      frame('study', '', `<div class="fc-empty"><p class="fc-big">${S.done ? 'Done for now' : 'Nothing to study right now'}</p>
+<p class="fc-sub">${S.done ? `You went through ${S.done} card${S.done > 1 ? 's' : ''}${dname ? ` in ${esc(dname)}` : ''}. ` : ''}${why}</p>
 ${list.length ? `<div class="fc-learnbar"><div><b>${learned} of ${list.length}</b> learned</div><i class="fc-bar"><i style="width:${Math.round(learned / list.length * 100)}%"></i></i><p>A word counts as learned once you’ve remembered it again a day or more later. The ones you saw today come back in the next days.</p></div>` : ''}
-${upn || `<div class="fc-row"><a class="fc-btn" href="#decks">Back to decks</a><button class="fc-btn" data-act="more">Learn 10 more${dname ? ` in ${esc(dname)}` : ''}</button></div>`}</div>`, { bare: true, head: studyHead(q, '', false) });
-      if (window.GRSession) GRSession.offer(document.querySelector('.fc-empty'));
+${upn}<div class="fc-row fc-quiet"><a class="fc-btn" href="#decks">All decks</a>${isTheme && seenAll ? '' : `<button class="fc-btn" data-act="more">Learn 10 more${dname ? ` in ${esc(dname)}` : ''}</button>`}</div></div>`, { bare: true, head: studyHead(q, '', false) });
+      if (window.GRSession) GRSession.offer(document.querySelector('.fc-empty'), document.querySelector('.fc-empty .fc-quiet'));
       return;
     }
     const [id, d] = S.cur.split('|'), c = byId[id], s = srs[S.cur], now = Date.now(), q = S.q;

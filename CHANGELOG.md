@@ -2,6 +2,16 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v79 · Today that adds up; Read & listen (December 2026)
+
+- **Today agrees with the pages it opens.** Review counts only what is due now, each kind counted the way its page counts it: grammar rules due, open grammar mistakes from the lines in the daily mix (sentences that were since rewritten are dropped once a day, and harder-task mistakes stay with the harder tasks), flashcards due now (forgotten cards are among them), harder tasks and sentences due. Words you forgot before and nouns to repeat moved to “Mistakes to practise any time” on Review. Before, Today could say “8 due” while the mistakes page said “No open mistakes” and the flashcards “Nothing due”.
+- **Your unit on Today** is done for the day once you finish any unit step or lesson part (`GRCourse.movedToday`, `<P>course-snap`, `<P>course-day`); it keeps showing the unit’s next step, so you can carry on. The text to read is fixed for the day and never your unit’s own text, so one text can’t tick two rows.
+- **One “Next” at a time.** Inside a unit, the unit’s Up next card is the only next step (no second session box). Coming from Today, the box says “Done ✓ · Next on Today: …” and never counts steps or claims the day is complete; only Today says that.
+- **Unit words can always be finished.** A unit’s theme deck has no daily limit on new cards, and the Words step is done once every word in the theme has been seen (`<P>theme-done`), whichever way you got there. The finished screen explains cards still being learned (“11 cards come back later today, the first in 58 min”).
+- **Read & listen** (new Read tab; `shared/lr.js`, `shared/reader.js`, `shared/reader.css`, `<lang>/reader/` built by `tools/build_reader.py` for every language with texts): every word is coloured by how well you know it, LingQ-style (blue new, yellow learning 1–4, known, ignored); tap a word for meanings from your decks and the web, set its status, or add it to your flashcards with the sentence as the example. Finishing a page makes its remaining blue words known. ▶ reads the text sentence by sentence with the sentence lit up, with ⏮ ⏭, repeat, speed and a listen-first mode that hides the text. Questions at the end, then the text counts as read (Today, the unit’s Read step). Words you already know from your flashcards start as known. The Read tab shows known words, words read and minutes listened this week, Continue, every text with how much of it you know, and import. The older Reading tab of the other languages links to it.
+- Fixed: the home page loaded `lines.js` from the wrong folder, so seeding grammar reviews from your history never ran on the German home page.
+- Tests: `tools/test_reader.py`.
+
 ## v78 · One Course tab; lessons as one flow; clearer flashcards (December 2026)
 
 - **Four tabs:** Today · Course · Review · Me. Course shows the units by level, the current one open, with every step inside (lessons with their topic area, words, reading, dialogue, pronunciation, writing, checkpoint), then the Library (grammar guide, texts, free drills). Old #units and #grammar links open Course.

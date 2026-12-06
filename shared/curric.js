@@ -55,7 +55,7 @@
     const sd = stepsDone()[u.id] || {}, readDone = LS.get(P + 'read-done', {}), wr = LS.get(P + 'writing', {}), pr = LS.get(P + 'pron', {});
     const steps = [];
     u.lessons.forEach(id => { const s = lessonState(id); steps.push({ key: 'g:' + id, kind: 'lesson', id, title: LESSONS[id].t, sub: LESSONS[id].ex, done: s.done, state: s }); });
-    if (u.words) steps.push({ key: 'words', kind: 'words', title: `Words: ${u.words.label}`, sub: 'Flashcards for this unit’s theme', done: !!sd.words });
+    if (u.words) steps.push({ key: 'words', kind: 'words', title: `Words: ${u.words.label}`, sub: 'Flashcards for this unit’s theme', done: !!sd.words || !!LS.get(P + 'theme-done', {})[u.words.theme] });
     if (u.read) steps.push({ key: 'read', kind: 'read', id: u.read, title: 'Read', sub: '', done: readDone[u.read] !== undefined });
     if (u.dialog) steps.push({ key: 'dialog', kind: 'dialog', id: u.dialog, title: 'Dialogue', sub: 'Phrases and a role-play', done: !!sd.dialog });
     if (u.pron) steps.push({ key: 'pron', kind: 'pron', id: u.pron, title: 'Pronunciation', sub: '', done: !!(pr[u.pron] && pr[u.pron].done) });
@@ -80,7 +80,7 @@
   }
   // where a unit step leads (paths from the language folder, e.g. de/)
   function stepHref(u, s) {
-    return s.kind === 'lesson' ? `course/#${s.id}` : s.kind === 'words' ? `vocabulary/#study=theme:${u.words.theme}` : s.kind === 'read' ? `reading/#t=${encodeURIComponent(s.id)}`
+    return s.kind === 'lesson' ? `course/#${s.id}` : s.kind === 'words' ? `vocabulary/#study=theme:${u.words.theme}` : s.kind === 'read' ? `reader/#t=${encodeURIComponent(s.id)}`
       : s.kind === 'dialog' ? `phrases/#s=${s.id}` : s.kind === 'pron' ? `pronunciation/#${s.id}` : s.kind === 'write' ? `writing/#w=${s.id}` : `checkpoint/#${u.id}`;
   }
   // what the course bar on other pages needs to know about a unit; root = the language folder (e.g. https://…/de/)
@@ -89,8 +89,27 @@
     const S = unitState(u), i = UNITS.indexOf(u), abs = h => new URL(h, root).href;
     return { unit: { id: u.id, n: i + 1, title: u.title, lv: u.lv, href: abs('course/#' + u.id) }, steps: S.steps.map(s => ({ t: s.kind === 'lesson' ? `Lesson ${NUM[s.id]}: ${s.title}` : s.kind === 'read' && (window.TEXTS || []).find(x => x.id === s.id) ? `Read: ${(window.TEXTS || []).find(x => x.id === s.id).title}` : s.title, s: s.kind === 'lesson' ? `Lesson ${NUM[s.id]}` : KIND[s.kind], h: abs(stepHref(u, s)), done: !!s.done, kind: s.kind, id: s.id || '', a: s.kind === 'lesson' && areaOf(s.id) ? areaOf(s.id).short : '', x: s.kind === 'lesson' ? s.sub || '' : '' })), cur: Math.max(0, S.steps.indexOf(S.next)) };
   }
+  // ---------- moving on today: Today's unit row is done once you've finished something in the course today ----------
+  // Progress = unit steps done + lesson parts passed (70%+). The first count of the day is kept (<P>course-snap); any count above it
+  // means you moved on, which is remembered for the day (<P>course-day, also written by the lesson parts and the unit flashcards).
+  const dkey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  function progressN() {
+    const steps = UNITS.reduce((a, u) => a + unitSteps(u).filter(s => s.done).length, 0);
+    const parts = Object.values(LS.get(P + 'lesson-parts', {})).reduce((a, L) => a + Object.values(L || {}).filter(x => x && x.best >= 70).length, 0);
+    return steps + parts;
+  }
+  function movedToday() {
+    const t = dkey(); if (LS.get(P + 'course-day', '') === t) return true;
+    const snap = LS.get(P + 'course-snap', null), n = progressN();
+    if (!snap || snap.day !== t) { LS.set(P + 'course-snap', { day: t, n }); return false; }
+    if (n > snap.n) { LS.set(P + 'course-day', t); return true; }
+    if (n < snap.n) LS.set(P + 'course-snap', { day: t, n });
+    return false;
+  }
+  try { movedToday(); } catch (e) {}
+
   // checkpoint: the drill topics of a unit
   const checkTopics = u => [...new Set(u.lessons.flatMap(id => LESSONS[id].d.map(d => d.split('/')[0])))].map(split);
 
-  window.GRCourse = { areaOf, unitCtx, partsOf, KIND, CU, LESSONS, UNITS, NUM, unitOf, split, lessonState, reviewsDue, unitSteps, unitState, currentUnit, nextLesson, stepHref, badges, award, markStep, checkTopics, solid, P };
+  window.GRCourse = { areaOf, unitCtx, partsOf, KIND, CU, LESSONS, UNITS, NUM, unitOf, split, lessonState, reviewsDue, unitSteps, unitState, currentUnit, nextLesson, stepHref, badges, award, markStep, checkTopics, solid, P, movedToday };
 })();

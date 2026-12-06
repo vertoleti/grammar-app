@@ -240,8 +240,10 @@ window.GRSetTheme = function (t) { try { if (t === 'light' || t === 'dark') { lo
   } catch (e) {}
 })();
 
-/* Today's session, step to step: the home page stores the plan; a page that finishes a step calls
-   GRSession.offer(element) to show "Next: …" right there. Only active when you came from the session. */
+/* Today, step to step: the home page stores the plan (the rows of Today that are left, review split into its parts);
+   a page that finishes a step calls GRSession.offer(element) to show one "Next" button right there. Only active when you came from Today.
+   Inside a unit the unit's own "Up next" card is the one next step, so no second box is added. The box never counts steps or
+   says the day is complete: only Today knows that, and says it there. */
 window.GRSession = (function () {
   const get = (k, d) => { try { const v = sessionStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   const lget = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
@@ -256,16 +258,17 @@ window.GRSession = (function () {
     const left = order.filter(s => !isDone(s) && !here(s.h));
     return { step: left[0] || null, home: p.home, left: left.length, total: p.steps.length };
   }
-  function offer(el) {
+  function offer(el, before) {
     if (!el || !active()) return;
+    if (document.querySelector('.upnext:not(.quiet)')) return;   // a unit's Up next is already on the page
     const n = next(); if (!n) return;
     const old = el.querySelector('.sessnext'); if (old) old.remove();
     const d = document.createElement('div'); d.className = 'sessnext';
     const esc = x => String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     d.innerHTML = n.step
-      ? `<p><b>Step done ✓</b> ${n.total - n.left} of ${n.total} in today’s session</p><a class="sessgo" href="${esc(n.step.h)}">Next: ${esc(n.step.t)} →</a><a class="sesshome" href="${esc(n.home)}">Back to Today</a>`
-      : `<p><b>Today’s session is complete ✓</b> Well done!</p><a class="sessgo" href="${esc(n.home)}">Back to Today</a>`;
-    el.insertBefore(d, el.firstChild);
+      ? `<p><b>Done ✓</b> Next on Today:</p><a class="sessgo" href="${esc(n.step.h)}">${esc(n.step.t)} →</a><a class="sesshome" href="${esc(n.home)}">Back to Today</a>`
+      : `<p><b>Done ✓</b></p><a class="sessgo" href="${esc(n.home)}">Back to Today</a>`;
+    el.insertBefore(d, before || el.firstChild);
   }
   return { active, offer, next };
 })();
@@ -336,6 +339,7 @@ window.GRCourseBar = (function () {
     const L = all[c.lesson.id] = all[c.lesson.id] || {}, p = L[w.li] = L[w.li] || { best: 0 };
     p.best = Math.max(p.best || 0, pct); p.at = Date.now();
     try { localStorage.setItem(c.lesson.key, JSON.stringify(all)); } catch (e) {}
+    if (pct >= 70) try { const d = new Date(); localStorage.setItem(c.lesson.key.replace(/lesson-parts$/, 'course-day'), JSON.stringify(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`)); } catch (e) {}   // Today: you moved on in the course
     const n = c.lesson.items.length, ok = c.lesson.items.filter((x, k) => L[k] && L[k].best >= 70).length;
     const lessonDone = ok >= n;
     if (lessonDone && c.steps[w.i] && !c.steps[w.i].done) { c.steps[w.i].done = true; put(c); }

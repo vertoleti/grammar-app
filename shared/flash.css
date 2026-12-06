@@ -104,7 +104,7 @@ p.fc-x{font-size:13px;color:var(--mute);margin:6px 0 0;width:auto;height:auto;ba
 .fc-rate b{font-size:15px;font-weight:600}.fc-rate small{font-size:12px;color:var(--mute)}
 .fc-rate.again b{color:var(--bad)}.fc-rate.good{border-color:var(--ok);background:var(--okbg)}.fc-rate.good b{color:var(--ok)}.fc-rate.easy b{color:var(--blue)}
 .fc-rate:active,.fc-show:active,.fc-go:active{transform:scale(.97)}
-.fc-empty{text-align:center;padding:18vh 0 0}.fc-empty .fc-row{justify-content:center;margin-top:20px}
+.fc-empty{text-align:center;padding:12vh 0 0}.fc-empty .fc-row{justify-content:center;margin-top:20px}
 
 /* browse */
 .fc-search input{width:100%;font:17px Inter,sans-serif;min-height:46px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
@@ -249,3 +249,5 @@ body[data-view=study] .fc-main{padding-top:14px}
 .fc-learnbar .fc-bar{margin:8px 0 10px}
 .fc-learnbar p{margin:0;font-size:13px;line-height:1.45;color:var(--mute)}
 .fc-empty .upnext{max-width:420px;margin:18px auto 0;text-align:left}
+.fc-empty .upnext,.fc-empty .sessnext{text-align:left;margin:22px 0 0}
+.fc-empty .fc-quiet{margin-top:14px}.fc-empty .fc-quiet .fc-btn{font-size:14px;min-height:40px}

@@ -12,10 +12,10 @@ Every language has a home page with five tabs. German has a written course; the 
 
 | Tab | German (course) | Job |
 |---|---|---|
-| Today | review · next course step · a text | one short list of what to do now |
-| Units | 16 units, A1 to C1, and a library | the course: each unit has a can-do goal and ends with a checkpoint badge |
-| Grammar | 65 lessons in teaching order | the grammar path; each unit's checkpoint closes its group |
-| Review | everything due, as one queue | spaced repetition for rules, words, mistakes, harder tasks and sentences |
+| Today | review · your unit's next step · a text | one short list of what to do now; each row is done by a rule you can see (nothing due · a unit step finished today · the text read) |
+| Course | 16 units, A1 to C1, with every step inside, then a library | the course: each unit has a can-do goal and ends with a checkpoint badge |
+| Read | Read & listen: every text with how much of it you know, and your own | reading and listening input, LingQ-style (`reader/`) |
+| Review | everything due now, as one queue, then mistakes to practise any time | spaced repetition for rules, words, mistakes, harder tasks and sentences |
 | Me | badges, level, charts, tests, settings | progress and the placement test, check-up and mock exam |
 
 A unit (`de/course/#u3`) lists its steps in order: grammar lessons, words for its theme, a graded text with a culture note, a phrasebook dialogue, pronunciation, a writing task, then the checkpoint. A lesson (`de/course/#g09`) shows the rule (the matching section of the grammar guide), then its drills, table practice and whole sentences.
@@ -53,6 +53,7 @@ The German practice folders use the same names as Russian and Spanish (`sentence
 | `course.js`, `course.css` | unit and lesson pages |
 | `hub.js`, `hub.css` | the home pages (`H.course` switches on the course layout) |
 | `pron.js` | pronunciation sets |
+| `lr.js`, `reader.js`, `reader.css` | Read & listen: word statuses (new, learning 1–4, known), the library, and the reader with tap-a-word and sentence-by-sentence audio (`<lang>/reader/`, built by `tools/build_reader.py`) |
 | `reading.js`, `phrases.js`, `writing.js`, `exam.js`, `cloze.js`, `flash.js`, `dictionary.js`, `review.js`, `analysis.js` | the other practice pages |
 | `speech.js`, `voice.js` | reading aloud and the speaking check (speech recognition, or Whisper on the phone) |
 | `catalog*.js`, `search*.js`, `guide-map.js` | generated: line lists, the search index, exercise → guide section |

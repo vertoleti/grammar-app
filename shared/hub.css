@@ -535,3 +535,6 @@ main.hw{padding-top:16px;padding-bottom:28px}
 .grow.side .gn{font-size:12px;border-style:solid;background:var(--sunk);border-color:transparent}
 .grow.side.s-good .gn{background:var(--u);color:#fff}
 .cuopen{display:block;padding:10px 14px 12px;border-top:1px solid var(--line);font-size:13.5px;font-weight:600;color:var(--ink)!important;text-decoration:none!important;text-align:right}
+/* Today: the unit row stays readable once you've moved on today (it shows what comes next, not something finished) */
+.step.done.keep .nt b{color:inherit;text-decoration:none}
+.sdone a{color:inherit;font-weight:600}

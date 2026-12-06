@@ -7,6 +7,7 @@
    Config: window.HUB (keys and names for this language). Data: CATALOG, GRCoach, TEXTS. */
 (function () {
   const H = window.HUB, $ = id => document.getElementById(id);
+  const SHARED = new URL('./', (document.currentScript && document.currentScript.src) || location.href).href;   // this folder (shared/), for loading lines.js
   const put = (id, html) => { const e = $(id); if (e) e.innerHTML = html; return e; };
   const K = H.course && window.GRCourse;
   const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
@@ -43,10 +44,9 @@
     if (!SRS) return;
     const todo = GRAM.filter(L => !SRS.seeded(L.id) && Object.values(C.stats(L.id)).some(t => t && t.n && !t.placed));
     if (!todo.length) return;
-    const root = (window.GR_L && window.GR_L.root) || '../';
     const load = src => new Promise(ok => { const sc = document.createElement('script'); sc.src = src; sc.onload = () => ok(true); sc.onerror = () => ok(false); document.head.appendChild(sc); });
     (async () => {
-      if (!window.buildLine) await load(root + 'shared/lines.js');
+      if (!window.buildLine) await load(SHARED + 'lines.js');
       let n = 0;
       for (const L of todo) {
         window.EXERCISE = null;
@@ -54,6 +54,28 @@
       }
       window.EXERCISE = null;
       if (n) draw();
+    })();
+  }
+
+  function checkMistakes() {
+    const stamp = H.code + ':' + C.dkey();
+    if (!rawMisses().size || LS.get('hub-miss-checked', {})[H.code] === stamp) return;
+    const load = src => new Promise(ok => { const sc = document.createElement('script'); sc.src = src; sc.onload = () => ok(true); sc.onerror = () => ok(false); document.head.appendChild(sc); });
+    (async () => {
+      if (!window.buildLine) await load(SHARED + 'lines.js');
+      const all = new Set(); let ok = true;
+      for (const L of MIXL) {
+        window.EXERCISE = null;
+        const got = await load(L.href + 'data.js'), E = window.EXERCISE;
+        if (!got || !E || !E.items) { ok = false; continue; }
+        const have = new Set(E.items.map(q => q.ru)); have.forEach(x => all.add(x));
+        const m = LS.get(L.id + '-miss', []), keep = m.filter(x => have.has(x)); if (keep.length !== m.length) LS.set(L.id + '-miss', keep);
+      }
+      window.EXERCISE = null;
+      if (!ok) return;
+      const mm = LS.get(MIXKEY, []), keep = mm.filter(x => all.has(x)); if (keep.length !== mm.length) LS.set(MIXKEY, keep);
+      const st = LS.get('hub-miss-checked', {}); st[H.code] = stamp; LS.set('hub-miss-checked', st);
+      draw();
     })();
   }
 
@@ -65,11 +87,11 @@
     return { due, learned: learned.size, started: started.size };
   }
   const readDone = () => LS.get(H.read + 'read-done', {});
-  function nextText() {
+  function nextText(skip) {
     const lv = level(), d = readDone(), want = lv === 'all' ? null : lv;
     const ser = TEXTS.filter(t => t.series).sort((a, b) => a.ep - b.ep), nextEp = ser.find(t => d[t.id] === undefined);
-    if (nextEp && ser.some(t => d[t.id] !== undefined)) return nextEp;
-    const pool = TEXTS.filter(t => d[t.id] === undefined && (!t.series || t.ep === 1));
+    if (nextEp && nextEp.id !== skip && ser.some(t => d[t.id] !== undefined)) return nextEp;
+    const pool = TEXTS.filter(t => d[t.id] === undefined && t.id !== skip && (!t.series || t.ep === 1));
     return pool.find(t => t.lv === want) || pool.find(t => !want || ORDER.indexOf(t.lv) >= ORDER.indexOf(want)) || pool[0] || null;
   }
   function lineState(L) {
@@ -85,7 +107,7 @@
   // ---------- "continue" and suggestions ----------
   // colours by exercise type, as in the catalog (tests: mixed practice; words: vocabulary)
   const TYPEC = {}; CAT.forEach(x => { if (x.type) TYPEC[x.type] = x.c; });
-  const EXTRA = { mix: { ru: 'Daily mix', en: 'Grammar from every line', c: TYPEC.tests || '#37474f', n: '★' }, dictionary: { ru: 'Dictionary', en: 'Every word in the app', c: TYPEC.words || '#8a6d00', n: 'Aa' } };
+  const EXTRA = { reader: { ru: 'Read & listen', en: 'Tap any word, hear the text', c: TYPEC.reading || '#8d5b2d', n: '¶' }, mix: { ru: 'Daily mix', en: 'Grammar from every line', c: TYPEC.tests || '#37474f', n: '★' }, dictionary: { ru: 'Dictionary', en: 'Every word in the app', c: TYPEC.words || '#8a6d00', n: 'Aa' } };
   function lastPlace() {
     const l = LS.get(H.last, null); if (!l || l.fin || Date.now() - l.at > 60 * 86400000) return null;   // finished: nothing to continue
     if (K && ['course', 'checkpoint', 'pronunciation'].includes(l.p)) {
@@ -122,11 +144,14 @@
   }
   // ---------- mistakes: grammar sentences, forgotten flashcards, nouns / endings got wrong ----------
   const MKEY = H.read + 'done-' + (H.code === 'ru' ? '' : H.code + '-') + 'mistakes';
+  // The mistakes page (mix/#mistakes) shows the sentences of the lines in the daily mix that you got wrong, so only those count here.
+  // Lists can hold sentences that were since rewritten: checkMistakes() loads the lines once a day and drops them.
+  const MIXL = GRAM.filter(L => L.group !== 'mixed'), MIXKEY = (H.code === 'ru' ? '' : H.code + '-') + 'mix-miss';
+  function rawMisses() { const gm = new Set(LS.get(MIXKEY, [])); MIXL.forEach(L => LS.get(L.id + '-miss', []).forEach(x => gm.add(x))); return gm; }
   function mistakes() {
-    const mixKey = (H.code === 'ru' ? '' : H.code + '-') + 'mix-miss', gm = new Set(LS.get(mixKey, []));
-    GRAM.forEach(L => LS.get(L.id + '-miss', []).forEach(x => gm.add(x)));
+    const gm = rawMisses();
     const gdue = GRAM.reduce((a, L) => a + C.dueReviews(L.id).length, 0);
-    const srs = LS.get(H.vp + 'srs', {}), fm = new Set(Object.entries(srs).filter(([k, s]) => s.q === 'relearn' || (s.lap || 0) > 0).map(([k]) => k.split('|')[0]));
+    const srs = LS.get(H.vp + 'srs', {}), fm = new Set(Object.entries(srs).filter(([k, s]) => (s.lap || 0) > 0).map(([k]) => k.split('|')[0]));
     const bx = GENUS ? LS.get(H.read + (GENUS.practice === 'harmony' ? 'uyum' : 'genus') + '-box', {}) : {}, gr = Object.values(bx).filter(b => b === 0).length;
     return { g: gm.size, gdue, f: fm.size, n: gr };
   }
@@ -146,7 +171,7 @@
     if (SENT && (rv.S || rvDone(SENT.id))) steps.push({ title: rv.S ? `Review ${plural(rv.S, 'sentence')}` : 'Sentences reviewed', why: 'Sentences due again today', href: SENT.href + '#due', done: !rv.S, keys: [H.read + 'done-' + SENT.id] });
     if (CLOZE) steps.push({ title: 'Words in context', why: '10 sentences with your words', href: CLOZE.href, done: done(CLOZE.id), keys: [H.read + 'done-' + CLOZE.id] });
     const nt = nextText();
-    if (READ) steps.push({ title: nt ? `Read: ${nt.title}` : 'Read a text', why: nt ? `${nt.lv} · questions, or try the dictation` : 'Any text you like', href: nt ? `${READ.href}#t=${nt.id}` : READ.href, done: done('read') || done('dict'), keys: [H.read + 'done-read', H.read + 'done-dict'], lang: nt ? H.code : '' });
+    if (READ) steps.push({ title: nt ? `Read: ${nt.title}` : 'Read a text', why: nt ? `${nt.lv} · tap any word, listen sentence by sentence` : 'Any text you like', href: nt ? `reader/#t=${encodeURIComponent(nt.id)}` : 'reader/', done: done('read') || done('dict'), keys: [H.read + 'done-read', H.read + 'done-dict'], lang: nt ? H.code : '' });
     // last: go over the mistakes, including the ones from the steps above
     const m = mistakes();
     steps.push({ title: m.g ? 'Review your mistakes' : 'Mistakes', why: m.g ? `${plural(m.g, 'grammar sentence')} you got wrong${m.gdue ? ` · ${m.gdue} due today` : ''}` : 'No open grammar mistakes', href: 'mix/#mistakes', done: !m.g || LS.get(MKEY, '') === today, keys: [MKEY], m });
@@ -215,41 +240,66 @@
   const LVC = { A1: '#2e9d5b', A2: '#1f86c4', B1: '#7356c9', B2: '#d0662a', C1: '#c23a5a', C2: '#3d4a57' };
   const unitNo = u => K.UNITS.indexOf(u) + 1;
   // everything due for review, as one queue (the Review tab, and the Review step on Today)
+  // Everything that is due now, as one queue (the Review tab, and the Review row on Today). Each kind is counted the way the page it
+  // opens counts it, so a number here is always what you find there. Forgotten flashcards are already among the cards due
+  // (they come back as relearning cards); old mistakes you can practise any time are listed separately (reviewExtras).
   function reviewQueue(v) {
-    const rv = reviews(), m = mistakes(), out = [];
-    const gdue = rv.L, gm = m.g;
-    if (gdue) out.push({ k: 'gram', n: gdue, title: `${plural(gdue, 'grammar rule')} due`, why: 'Spaced repetition: one fresh sentence per rule', href: 'mix/', keys: [H.read + 'done-' + H.code + '-mix'] });
-    if (gm) out.push({ k: 'mis', n: gm, title: `${plural(gm, 'grammar mistake')} to put right`, why: 'Sentences you got wrong, until you get them right', href: 'mix/#mistakes', keys: [MKEY] });
-    if (v.due) out.push({ k: 'cards', n: v.due, title: `${plural(v.due, 'flashcard')} due`, why: 'Words that are due today', href: VOC.href + '#study', keys: [H.read + 'done-cards'] });
-    if (m.f) out.push({ k: 'miss', n: m.f, title: `${plural(m.f, 'forgotten word')}`, why: 'Flashcards you got wrong lately', href: VOC.href + '#study=miss', keys: [] });
-    if (CHAL && rv.C) out.push({ k: 'chal', n: rv.C, title: `${plural(rv.C, 'harder task')} due`, why: 'Kinds of task that come back today', href: CHAL.href + '#due', keys: [H.read + 'done-' + CHAL.id] });
-    if (SENT && rv.S) out.push({ k: 'sent', n: rv.S, title: `${plural(rv.S, 'sentence')} due`, why: 'Whole sentences that come back today', href: SENT.href + '#due', keys: [H.read + 'done-' + SENT.id] });
-    if (m.n && GENUS) out.push({ k: 'genus', n: m.n, title: `${m.n} noun${m.n === 1 ? '' : 's'} to repeat`, why: 'der · die · das you got wrong', href: GENUS.href + '#repeat', keys: [] });
+    const rv = reviews(), m = mistakes(), today = C.dkey(), out = [];
+    const mixDone = H.read + 'done-' + (H.code === 'ru' ? 'mix' : H.code + '-mix');
+    if (rv.L) out.push({ k: 'gram', n: rv.L, short: plural(rv.L, 'grammar rule'), title: `${plural(rv.L, 'grammar rule')} due`, why: 'Spaced repetition: one fresh sentence per rule', href: 'mix/', keys: [mixDone] });
+    if (m.g && LS.get(MKEY, '') !== today) out.push({ k: 'mis', n: m.g, short: plural(m.g, 'mistake'), title: `${plural(m.g, 'grammar mistake')} to put right`, why: 'Sentences you got wrong, until you get them right', href: 'mix/#mistakes', keys: [MKEY] });
+    if (v.due) out.push({ k: 'cards', n: v.due, short: plural(v.due, 'flashcard'), title: `${plural(v.due, 'flashcard')} due`, why: 'Words that are due now, including any you forgot', href: VOC.href + '#study', keys: [H.read + 'done-cards'] });
+    if (CHAL && rv.C) out.push({ k: 'chal', n: rv.C, short: plural(rv.C, 'harder task'), title: `${plural(rv.C, 'harder task')} due`, why: 'Kinds of task that come back today', href: CHAL.href + '#due', keys: [H.read + 'done-' + CHAL.id] });
+    if (SENT && rv.S) out.push({ k: 'sent', n: rv.S, short: plural(rv.S, 'sentence'), title: `${plural(rv.S, 'sentence')} due`, why: 'Whole sentences that come back today', href: SENT.href + '#due', keys: [H.read + 'done-' + SENT.id] });
+    return out;
+  }
+  // mistakes you can go over whenever you like: not due, so not counted on Today
+  function reviewExtras() {
+    const m = mistakes(), out = [];
+    if (m.g && LS.get(MKEY, '') === C.dkey()) out.push({ n: m.g, title: `${plural(m.g, 'grammar mistake')} still open`, why: 'You went over them today; they stay until you get them right', href: 'mix/#mistakes' });
+    if (m.f) out.push({ n: m.f, title: `${plural(m.f, 'word')} you forgot before`, why: 'Extra practice; their schedule doesn’t change', href: VOC.href + '#study=miss' });
+    if (m.n && GENUS) out.push({ n: m.n, title: GENUS.practice === 'harmony' ? `${plural(m.n, 'ending')} to repeat` : `${m.n} noun${m.n === 1 ? '' : 's'} to repeat`, why: GENUS.practice === 'harmony' ? 'Endings you got wrong' : 'der · die · das you got wrong', href: GENUS.href + '#repeat' });
     return out;
   }
   const lessonsToReview = () => K.UNITS.flatMap(u => u.lessons).map(K.lessonState).filter(x => x.review);
   function savePlan(steps, home) {
     try { sessionStorage.setItem('gr-session-plan', JSON.stringify({ home: new URL(home, location.href).href, steps: steps.map(x => ({ t: x.title, h: new URL(withS(x.href), location.href).href, k: x.keys || [] })) })); } catch (e) {}
   }
+  // Today for course languages: three rows, each done by a rule you can see.
+  //   Review: done when nothing is due now (the counts are those of the pages it opens).
+  //   Your unit: done for today once you've finished any unit step or lesson part today (GRCourse.movedToday); it always shows the unit's next step.
+  //   Read: done when today's text is read.
+  // The saved plan (savePlan) lists the same things in the same order, review split into its parts, so the "Next" box
+  // at the end of a step (GRSession.offer) leads through exactly what Today shows.
   function courseToday(est, v) {
     const lvl = level(), placed = LS.get(H.placedKey, null), anyBadge = Object.keys(K.badges()).length;
     const fresh = !placed && est.answers < 40 && !anyBadge;
     const u = K.currentUnit(lvl), S = u && K.unitState(u), nx = S && S.next;
-    const q = reviewQueue(v), dueN = q.reduce((a, x) => a + x.n, 0);
+    const q = reviewQueue(v);
     const today = C.dkey(), done = k => LS.get(k, '') === today;
-    const steps = [];
-    if (dueN) steps.push({ title: `Review · ${dueN} due`, why: q.slice(0, 3).map(x => x.title).join(' · '), href: q[0].href, done: false, keys: q[0].keys, review: true });
-    else steps.push({ title: 'Review', why: 'Nothing due right now: all caught up', href: '#review', done: true, keys: [] });
-    if (fresh) steps.push({ title: 'Find your level', why: 'Placement test: 16 questions, so the course starts at the right unit', href: 'placement/', done: false, keys: [] });
-    if (u && nx) steps.push({ title: `Unit ${unitNo(u)} · ${nx.kind === 'lesson' ? `Lesson ${K.NUM[nx.id]}: ` : ''}${nx.title}`, why: nx.kind === 'lesson' ? nx.sub : u.title, href: K.stepHref(u, nx), done: false, keys: [], lang: nx.kind === 'lesson' ? H.code : '' });
-    const t = u && u.read && TEXTS.find(x => x.id === u.read) && !(nx && nx.kind === 'read') ? TEXTS.find(x => x.id === u.read) : nextText();
-    if (READ && t) steps.push({ title: `Read: ${t.title}`, why: `${t.lv} · ${t.en}${t.culture ? ' · with a culture note' : ''}`, href: `${READ.href}#t=${t.id}`, done: readDone()[t.id] !== undefined || done(H.read + 'done-read'), keys: [H.read + 'done-read'], lang: H.code });
-    const nDone = steps.filter(x => x.done).length, first = steps.find(x => !x.done);
-    savePlan(steps.filter(x => !x.done && !x.href.startsWith('#')), '#today');
-    if (window.GR_BADGE) window.GR_BADGE(steps.length - nDone);
-    $('sess').innerHTML = `<div class="shead"><b>Today</b><span>${nDone} of ${steps.length} done</span></div>
-<ol class="steps">${steps.map((x, i) => `<li><a class="step${x.done ? ' done' : ''}${x === first ? ' now' : ''}" href="${x.href.startsWith('#') ? x.href : withS(x.href)}"><span class="ck">${x.done ? '✓' : i + 1}</span><span class="nt"><b ${x.lang ? `lang="${x.lang}"` : ''}>${esc(x.title)}</b><small>${esc(x.why)}</small></span><span class="chev" aria-hidden="true"></span></a></li>`).join('')}</ol>
-${first ? `<a class="hbtn" href="${withS(first.href)}">${nDone ? 'Next step' : 'Start'}</a>` : '<p class="sdone">All done for today. Well done!</p>'}
+    const rows = [], plan = [];
+    if (q.length) { rows.push({ title: 'Review', why: q.map(x => x.short).join(' · '), href: q[0].href, done: false }); q.forEach(x => plan.push({ title: x.title, href: x.href, keys: x.keys })); }
+    else rows.push({ title: 'Review', why: 'Nothing due right now', href: '#review', done: true });
+    if (fresh) { rows.push({ title: 'Find your level', why: 'Placement test: 16 questions, so the course starts at the right unit', href: 'placement/', done: false }); plan.push({ title: 'Find your level', href: 'placement/', keys: [] }); }
+    if (u && nx) {
+      const moved = K.movedToday(), nxT = `${nx.kind === 'lesson' ? `Lesson ${K.NUM[nx.id]}: ` : ''}${nx.kind === 'words' ? `Words: ${u.words.label}` : nx.kind === 'read' && TEXTS.find(x => x.id === nx.id) ? `Read: ${TEXTS.find(x => x.id === nx.id).title}` : nx.title}`;
+      rows.push({ title: `Unit ${unitNo(u)} · ${nxT}`, why: moved ? `You moved on today ✓ · ${S.done} of ${S.total} steps · carry on if you like` : `${u.title} · ${S.done} of ${S.total} steps`, href: K.stepHref(u, nx), done: moved, keep: true, unit: u, k: S.steps.indexOf(nx), lang: nx.kind === 'lesson' || nx.kind === 'read' ? H.code : '' });
+      if (!moved) plan.push({ title: `Unit ${unitNo(u)} · ${nxT}`, href: K.stepHref(u, nx), keys: [K.P + 'course-day'] });
+    }
+    // today's text: read today (it stays ticked), or the next one that isn't your unit's own text (that one is a unit step)
+    const readToday = LS.get(H.read + 'read-today', null), tt = readToday && readToday.day === today && TEXTS.find(x => x.id === readToday.id) || nextText(u && u.read);
+    if (READ && tt) {
+      const rd = readDone()[tt.id] !== undefined;
+      if (!rd) LS.set(H.read + 'read-today', { day: today, id: tt.id });
+      rows.push({ title: `Read: ${tt.title}`, why: `${tt.lv} · ${tt.en}${tt.culture ? ' · with a culture note' : ''}`, href: `reader/#t=${encodeURIComponent(tt.id)}`, done: rd, lang: H.code });
+      if (!rd) plan.push({ title: `Read: ${tt.title}`, href: `reader/#t=${encodeURIComponent(tt.id)}`, keys: [H.read + 'done-read'] });
+    }
+    const nDone = rows.filter(x => x.done).length, first = rows.find(x => !x.done);
+    savePlan(plan, '#today');
+    if (window.GR_BADGE) window.GR_BADGE(rows.length - nDone);
+    $('sess').innerHTML = `<div class="shead"><b>Today</b><span>${nDone === rows.length ? 'All done ✓' : `${nDone} of ${rows.length} done`}</span></div>
+<ol class="steps">${rows.map((x, i) => `<li><a class="step${x.done ? ' done' : ''}${x.keep ? ' keep' : ''}${x === first ? ' now' : ''}" href="${x.href.startsWith('#') ? x.href : withS(x.href)}"${x.unit ? ` data-cu="${x.unit.id}" data-ck="${x.k}"` : ''}><span class="ck">${x.done ? '✓' : i + 1}</span><span class="nt"><b ${x.lang ? `lang="${x.lang}"` : ''}>${esc(x.title)}</b><small>${esc(x.why)}</small></span><span class="chev" aria-hidden="true"></span></a></li>`).join('')}</ol>
+${first ? `<a class="hbtn" href="${withS(first.href)}"${first.unit ? ` data-cu="${first.unit.id}" data-ck="${first.k}"` : ''}>${nDone ? 'Next step' : 'Start'}</a>` : `<p class="sdone">That’s today done. ${u && nx ? `<a href="${withS(K.stepHref(u, nx))}" data-cu="${u.id}" data-ck="${S.steps.indexOf(nx)}">Keep going with Unit ${unitNo(u)}</a>` : 'Well done!'}</p>`}
 ${u ? `<a class="unow" href="course/#${u.id}" style="--u:${LVC[u.lv]}"><span class="ueb">Your unit · ${u.lv}</span><b>Unit ${unitNo(u)}: ${esc(u.title)}</b><span class="ubar" aria-hidden="true"><i style="width:${Math.round(S.done / S.total * 100)}%"></i></span><small>${S.done} of ${S.total} steps · ${esc(u.can)}</small></a>` : ''}`;
   }
   // the Course tab: levels → units (the current one open) → every step of the unit in order, lessons with their topic area
@@ -281,7 +331,7 @@ ${G.units.map(u => {
       }).join('')}</section>`;
     }).join('')}</div>`);
     const lib = [
-      [READ && READ.href, 'All texts', `${TEXTS.length} graded texts with questions, and your own`],
+      ['reader/', 'Read & listen', `${TEXTS.length} graded texts and your own: tap any word, hear every sentence`],
       [PB && PB.href, 'Phrasebook', 'Everyday situations: phrases and dialogues'],
       [WRITE && WRITE.href, 'Writing tasks', 'Messages, emails and essays with model answers'],
       ['pronunciation/', 'Pronunciation', 'Sounds, stress and speaking'],
@@ -296,11 +346,19 @@ ${G.units.map(u => {
   function reviewTab(v) {
     const q = reviewQueue(v), dueN = q.reduce((a, x) => a + x.n, 0), lr = lessonsToReview();
     const row = x => `<li><a class="nx" href="${x.href}"><span class="nd">${x.n}</span><span class="nt"><b>${esc(x.title)}</b><small>${esc(x.why)}</small></span><span class="chev" aria-hidden="true"></span></a></li>`;
-    put('rev', `<div class="panel revtop"><p class="lvbig">${dueN}</p><p>${dueN ? 'things to review today. Spaced repetition brings each rule, word and mistake back just before you forget it.' : 'Nothing due right now. New reviews appear as rules and words come due.'}</p>${dueN ? '<button class="hbtn" id="revgo" type="button">Start the review</button>' : ''}</div>
+    put('rev', `<div class="panel revtop"><p class="lvbig">${dueN}</p><p>${dueN ? `${dueN === 1 ? 'thing' : 'things'} to review now: ${esc(q.map(x => x.short).join(', '))}. Spaced repetition brings each rule, word and mistake back just before you forget it.` : 'Nothing due right now. New reviews appear as rules and words come due.'}</p>${dueN ? '<button class="hbtn" id="revgo" type="button">Start the review</button>' : ''}</div>
 ${q.length ? `<ul class="nxl">${q.map(row).join('')}</ul>` : ''}
+${(() => { const ex = reviewExtras(); return ex.length ? `<h3 class="sh">Mistakes to practise any time</h3><ul class="nxl">${ex.map(row).join('')}</ul>` : ''; })()}
 ${lr.length ? `<h3 class="sh">Lessons to refresh</h3><ul class="nxl">${lr.slice(0, 6).map(x => `<li><a class="nx" href="course/#${x.id}"><span class="nd">↻</span><span class="nt"><b>Lesson ${x.num}: ${esc(K.LESSONS[x.id].t)}</b><small>${x.due ? `${plural(x.due, 'rule')} due` : 'Not practised for a month'}</small></span><span class="chev" aria-hidden="true"></span></a></li>`).join('')}</ul>` : ''}
 <h3 class="sh">Practise any time</h3><ul class="nxl">${[['mix/', 'Daily mix', 'Your weakest grammar, about 10 minutes'], CLOZE && [CLOZE.href, 'Words in context', 'Your words in sentences'], [VOC.href, 'Flashcards', 'All decks'], ['analysis/', 'Mistake notebook', 'What goes wrong, and why']].filter(Boolean).map(([h, t, w]) => `<li><a class="nx" href="${h}"><span class="nt"><b>${t}</b><small>${w}</small></span><span class="chev" aria-hidden="true"></span></a></li>`).join('')}</ul>`);
     const go = $('revgo'); if (go) go.onclick = () => { savePlan(q, '#review'); location.href = withS(q[0].href); };
+  }
+  // the Read tab: the Read & listen library (shared/lr.js), then the other things to do with texts
+  function readTab() {
+    if (!window.GRLR || !$('lrlib')) return;
+    put('lrlib', GRLR.libraryHTML({ base: 'reader/', level: GRLR.level() }));
+    put('lrmore', [[READ && READ.href, 'Dictation and speaking', 'Write what you hear, or read a text aloud and get it checked'], [PB && PB.href, 'Phrasebook', 'Everyday situations: phrases and dialogues'], [WRITE && WRITE.href, 'Writing tasks', 'Messages, emails and essays with model answers'], ['pronunciation/', 'Pronunciation', 'Sounds, stress and speaking']]
+      .filter(x => x[0]).map(([h, t, w]) => `<li><a class="nx" href="${h}"><span class="nt"><b>${esc(t)}</b><small>${esc(w)}</small></span><span class="chev" aria-hidden="true"></span></a></li>`).join(''));
   }
   function badgesPanel() {
     const b = K.badges(), n = Object.keys(b).length;
@@ -373,8 +431,8 @@ ${lr.length ? `<h3 class="sh">Lessons to refresh</h3><ul class="nxl">${lr.slice(
   });
 
   // ---------- tabs ----------
-  const TABS = K ? ['today', 'course', 'review', 'me'] : ['today', 'grammar', 'words', 'reading', 'progress'];
-  const ALIAS = K ? { progress: 'me', words: 'review', reading: 'course', units: 'course', grammar: 'course' } : {};
+  const TABS = K ? ['today', 'course', 'read', 'review', 'me'] : ['today', 'grammar', 'words', 'reading', 'progress'];
+  const ALIAS = K ? { progress: 'me', words: 'review', reading: 'read', units: 'course', grammar: 'course' } : { read: 'reading' };
   function show(t, scroll) {
     const sub = { account: 'fold-acct', goal: 'fold-goal', settings: 'fold-data', 'progress-settings': 'fold-data', reminder: 'fold-rem' }[t];
     if (ALIAS[t]) t = ALIAS[t];
@@ -454,7 +512,7 @@ ${nxt ? `<a class="hbtn" href="${withS(nxt.href)}">${nDone ? 'Next step' : 'Star
     // Reading
     const nt = nextText(), d = readDone(), my = LS.get(H.read + 'texts', []).length;
     if ($('rnext')) $('rnext').innerHTML = nt ? `<a class="hero slim" href="${READ.href}#t=${nt.id}" style="--c:${READ.c}"><span class="ht"><span class="eyebrow">Next text for you · ${nt.lv}</span><b lang="${H.code}">${esc(nt.title)}</b><small>${esc(nt.en)}</small></span><span class="hbtn" aria-hidden="true"><span>Read</span></span></a>` : '';
-    if ($('reading')) $('reading').innerHTML = pracCard(READ, `${Object.keys(d).filter(k => TEXTS.some(t => t.id === k)).length} of ${TEXTS.length} texts done${my ? ` · ${my} of your own` : ''} · import your own`) + (WRITE ? pracCard(WRITE, `${Object.values(LS.get(H.read + 'writing', {})).filter(x => x.done).length} of ${WRITE.total} tasks done · model answers`) : '') + (PB ? pracCard(PB, `${PB.total} situations · phrases, dialogues, speaking`) : '');
+    if ($('reading')) $('reading').innerHTML = (window.GRLR ? simpleCard('reader/', READ.c, '¶', 'Read & listen', 'Tap any word for its meaning, hear every sentence', (() => { const c = GRLR.counts(); return c.known ? `${c.known} words known · ${c.learning} learning` : 'Like LingQ: words you know, words you’re learning'; })()) : '') + pracCard(READ, `${Object.keys(d).filter(k => TEXTS.some(t => t.id === k)).length} of ${TEXTS.length} texts done${my ? ` · ${my} of your own` : ''} · import your own`) + (WRITE ? pracCard(WRITE, `${Object.values(LS.get(H.read + 'writing', {})).filter(x => x.done).length} of ${WRITE.total} tasks done · model answers`) : '') + (PB ? pracCard(PB, `${PB.total} situations · phrases, dialogues, speaking`) : '');
 
     // Progress
     if (window.GRTree) GRTree.render($('tree'), sk.now, sk.best, td);
@@ -478,7 +536,7 @@ ${wp ? `<p class="note">Working on <b>${est.working}</b>: ${wp.solid} of ${wp.to
     ].map(([h, t, s]) => `<li><a class="nx" href="${h}"><span class="nt"><b>${t}</b><small>${s}</small></span><span class="chev" aria-hidden="true"></span></a></li>`).join('');
     $('map').innerHTML = ORDER.filter(c => GRAM.some(L => L.topics.some(t => t.lv === c))).map(c => `<div class="mrow"><b>${c}</b><div class="chips">${GRAM.flatMap(L => { const s = C.stats(L.id); return L.topics.filter(t => t.lv === c).map(t => { const m = C.state(L.id, t.k, s); return `<a class="chip ${m.st === 'new' ? '' : m.st}" href="${L.href}#${t.k}" data-level="${c}">${esc(short(t.name))}</a>`; }); }).join('')}</div></div>`).join('');
     if (window.GRMe) window.GRMe.draw();
-    if (K) { unitsTab(lvl); reviewTab(v); badgesPanel(); }
+    if (K) { unitsTab(lvl); reviewTab(v); badgesPanel(); readTab(); }
     reportsPanel();
     const wkS = weekPanel(v);
     if (K && $('sess')) { const extra = lastWeekCard(wkS || weekStats(v)) + remCard(); if (extra) $('sess').insertAdjacentHTML('afterbegin', extra); }
@@ -559,5 +617,6 @@ ${wp ? `<p class="note">Working on <b>${est.working}</b>: ${wp.solid} of ${wp.to
   if (window.GRMe) window.GRMe.init(draw);
   draw();
   seedReviews();
+  checkMistakes();
   show(location.hash.slice(1));
 })();

@@ -1,5 +1,5 @@
 /* Voice: reads sentences aloud in every exercise, with one voice, speed and accent per language.
-   - GRVoice.say(text, lang, { slow, onend, btn })  speak now (cancels what is playing)
+   - GRVoice.say(text, lang, { slow, rate, onend, btn })  speak now (cancels what is playing); rate multiplies the chosen speed
    - GRVoice.auto(text, lang)                        speak if “Read sentences aloud” is on (after an answer)
    - GRVoice.btn(text, lang)                         HTML for a small speaker button; a second tap within a few seconds repeats it slowly
    - GRVoice.open()                                  the voice settings (also the speaker button in the page header)
@@ -74,7 +74,7 @@ window.GRVoice = (function () {
     if (!TTS) return false;
     const s = clean(text, lang); if (!s) return false;
     stop();
-    const v = pick(lang), set = opts(), rate = Math.max(0.5, Math.min(1.5, (+set.rate || 1) * (o.slow ? 0.7 : 1) * (lang === 'ru' || lang === 'uk' ? 0.95 : 1)));
+    const v = pick(lang), set = opts(), rate = Math.max(0.5, Math.min(1.5, (+set.rate || 1) * (+o.rate || 1) * (o.slow ? 0.7 : 1) * (lang === 'ru' || lang === 'uk' ? 0.95 : 1)));
     const parts = chunks(s), me = { btn: o.btn || null };
     playing = me; mark(me.btn, true);
     parts.forEach((p, i) => {
