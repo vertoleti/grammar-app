@@ -100,7 +100,7 @@ genp|Unterhalb ___ fließt ein Bach.|A stream flows below the castle.|die Burg|a
 genp|Infolge ___ fiel der Strom aus.|As a result of the storm the power went out.|das Unwetter|akk;dat;gen|gen|das Unwetter;dem Unwetter;des Unwetters|des Unwetters|gen_prep|Infolge|
 wech|Er hängt das Bild an ___.|He's hanging the picture on the wall.|die Wand|akk;dat|akk|die Wand;der Wand|die Wand|wechsel_akk|hängt|
 wech|Stell die Flaschen in ___!|Put the bottles in the fridge!|der Kühlschrank|akk;dat|akk|den Kühlschrank;dem Kühlschrank|den Kühlschrank|wechsel_akk|Stell|
-wech|Das Flugzeug fliegt über ___.|The plane is flying over the city.|die Stadt|akk;dat|akk|die Stadt;der Stadt|die Stadt|wechsel_akk|fliegt|Movement across: accusative.|B2
+wech|Das Flugzeug fliegt über ___ hinweg.|The plane flies over the city and on.|die Stadt|akk;dat|akk|die Stadt;der Stadt|die Stadt|wechsel_akk|hinweg|Movement across, from one side to the other: accusative. (Circling above the city would be über der Stadt.)|B2
 genp|Während ___ darf man nicht telefonieren.|You mustn't phone during the film.|der Film|akk;dat;gen|gen|den Film;dem Film;des Films|des Films|gen_prep|Während|
 genp|Statt ___ hat er mir Blumen geschenkt.|Instead of a card he gave me flowers.|eine Karte|akk;dat;gen|gen|eine Karte;einer Karte;eines Karte|einer Karte|gen_prep|Statt|
 genp|Trotz ___ sind wir spazieren gegangen.|We went for a walk despite the rain.|der Regen|akk;dat;gen|gen|den Regen;dem Regen;des Regens|des Regens|gen_prep|Trotz|

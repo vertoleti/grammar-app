@@ -20,6 +20,11 @@ for (const id of ['basics', 'cases', 'adj', 'verbs', 'prep', 'conn', 'konj', 'ad
     if (q.cue && !q.ru.includes(q.cue)) p.push('cue "' + q.cue + '"');
     const lv = q.lv || E.levels[q.t]; if (!/^[ABC][12]$/.test(lv)) p.push('level ' + lv);
     if (new Set(q.forms).size < 2) p.push('only one distinct form');
+    // the answer must not repeat the word next to the gap (An ___ Abend + "diesem Abend" reads "An diesem Abend Abend")
+    { const [x, y] = q.ru.split('___'), f = (q.forms[q.a2] || '').trim().split(/\s+/), w = s => s.toLowerCase().replace(/[.,!?;:]/g, '');
+      if (y !== undefined && w(f[f.length - 1]) && w(f[f.length - 1]) === w(y.trim().split(/\s+/)[0] || '')) p.push('word repeated after the gap');
+      if (x && !x.trim().endsWith(',') && w(f[0]) && w(f[0]) === w(x.trim().split(/\s+/).pop() || '') && w(f[0]).length > 3) p.push('word repeated before the gap'); }
+    (q.also || []).forEach(a => { if (a === q.forms[q.a2]) p.push('also-right form is the answer itself'); });
     if (p.length) { bad++; console.log(id, n, p.join(', '), '|', q.ru); }
   });
   console.log(id, E.items.length, 'items');

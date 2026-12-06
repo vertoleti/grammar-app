@@ -55,9 +55,9 @@ wann|___ war ich krank.|Last week I was ill.|letzte Woche||akk|Letzte Woche;Letz
 wann|Ich gehe ___ joggen.|I go jogging every morning.|jeder Morgen||akk|jeden Morgen;jedem Morgen;jedes Morgens||w_akk|joggen|
 wann|Wir kommen ___ wieder.|We’ll come again next year.|nächstes Jahr||akk|nächstes Jahr;nächstem Jahr;nächsten Jahres||w_akk|kommen|
 wann|Ich habe ___ keine Zeit.|I don’t have time this weekend.|dieses Wochenende||akk|dieses Wochenende;diesem Wochenende;dieses Wochenendes||w_akk|keine Zeit|
-wann|An ___ Abend hat es geregnet.|It rained that evening.|dieser Abend||dat|diesen Abend;diesem Abend;dieses Abends||w_an|An|
-wann|An ___ Tag habe ich ihn kennengelernt.|I met him on that day.|dieser Tag||dat|diesen Tag;diesem Tag;dieses Tages||w_an|An|
-wann|Wir fahren in ___ Ferien nach Spanien.|We’re going to Spain in the holidays.|die Ferien||dat|die Ferien;den Ferien;der Ferien||w_in|in|
+wann|An ___ hat es geregnet.|It rained that evening.|dieser Abend||dat|diesen Abend;diesem Abend;dieses Abends||w_an|An|
+wann|An ___ habe ich ihn kennengelernt.|I met him on that day.|dieser Tag||dat|diesen Tag;diesem Tag;dieses Tages||w_an|An|
+wann|Wir fahren in ___ nach Spanien.|We’re going to Spain in the holidays.|die Ferien||dat|die Ferien;den Ferien;der Ferien||w_in|in|
 wann|In ___ habe ich frei.|I’m free next week.|die nächste Woche||dat|der nächsten Woche;die nächste Woche;der nächste Woche|der nächsten Woche|w_in|In|
 wann|___ stand er plötzlich vor der Tür.|One day he was suddenly at the door.|ein Tag||gen|Einen Tag;Einem Tag;Eines Tages||w_gen|stand er plötzlich|
 wann|Anfang ___ ist sie nach Berlin gezogen.|At the beginning of the year she moved to Berlin.|das Jahr||gen|das Jahr;dem Jahr;des Jahres||w_anfang|Anfang|

@@ -52,6 +52,9 @@ function say(text, slow) {
 if (TTS) speechSynthesis.getVoices();
 const spoken = q => q.ru.replace('___', full(q));
 const full = q => (GP(q) ? optLabel(q.o1[q.a1]) + ' ' : '') + q.forms[q.a2];
+// forms that are also correct in this sentence (data field "also right"), as shown in one-step or two-step mode
+const alsoOK = (q, one) => (q.also || []).map(x => (one && GP(q) ? optLabel(q.o1[q.a1]) + ' ' : '') + x);
+const isAlso = (q, f, one) => alsoOK(q, one).some(x => norm(x) === norm(f));
 const opt = o => EX.opts[o.kind] || { name: o.kind, use: '' };
 const optLabel = o => o.label || opt(o).name;
 const optHTML = o => { const t = optLabel(o); const i = t.indexOf(' · '); return i < 0 ? t : `<span lang="${LG.code}">${t.slice(0, i)}</span><small class="en2">${t.slice(i + 3)}</small>`; };
@@ -188,7 +191,8 @@ function qHTML() {
   const [a, b] = q.ru.split('___');
   const one = ONE(), ans = one ? full(q) : q.forms[q.a2], right1 = q.o1[q.a1];
   let gap = q.hint ? `<span class="hint">${q.hint}</span>` : '?', gc = '';
-  if (st.step === 3) { gap = full(q); gc = (r.f ? 'ok' : 'bad') + (fx === 'f' ? ' pop' : ''); }
+  const alsoPicked = st.step === 3 && r.f && st.pickF && isAlso(q, st.pickF, one);
+  if (st.step === 3) { gap = alsoPicked ? (one ? st.pickF : (GP(q) ? optLabel(right1) + ' ' : '') + st.pickF) : full(q); gc = (r.f ? 'ok' : 'bad') + (fx === 'f' ? ' pop' : ''); }
   const fxc = ok => ok ? ' pop' : ' shake';
   const b1 = st.o1.map((k, n) => {
     const o = q.o1[k]; let c = '';
@@ -201,7 +205,7 @@ function qHTML() {
   if (st.step >= 2) {
     let body;
     if (st.mode !== 'type') {
-      body = `<div class="opts">${st.fo.map((f, k) => { let c = ''; if (st.step === 3) { if (f === ans) c = 'ok'; else if (f === st.pickF) c = 'bad'; } if (fx === 'f' && f === st.pickF) c += fxc(r.f); return `<button class="opt ${c}" data-act="f" data-k="${esc(f)}" ${st.step === 3 ? 'aria-disabled="true"' : ''}><kbd>${k + 1}</kbd>${f}</button>`; }).join('')}</div>`;
+      body = `<div class="opts">${st.fo.map((f, k) => { let c = ''; if (st.step === 3) { if (f === ans || isAlso(q, f, one)) c = 'ok'; else if (f === st.pickF) c = 'bad'; } if (fx === 'f' && f === st.pickF) c += fxc(r.f); return `<button class="opt ${c}" data-act="f" data-k="${esc(f)}" ${st.step === 3 ? 'aria-disabled="true"' : ''}><kbd>${k + 1}</kbd>${f}</button>`; }).join('')}</div>`;
     } else if (st.step === 2) {
       body = `<form class="type" id="tf"><input id="ans" lang="${LG.code}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="${LG.typeHint}" aria-label="Your answer"><button class="btn go" type="submit">Check</button></form><p class="note">${LG.typeNote}</p>`;
     } else body = `<p class="quick ${r.f ? 'ok' : 'bad'}">${r.f ? 'Right: ' : `You wrote “${esc(st.pickF)}”. Correct: `}${ans}.</p>`;
@@ -228,13 +232,15 @@ function qHTML() {
     }
     const reason = (q.cue ? `Look at <mark>${q.cue}</mark>. ` : '') + (q.note ? firstSent(q.note) : firstSent(R[1]) || R[0] + '.');
     const yourShown = one ? esc(yourForm || '') : `${yourKind}${yourForm ? ' → ' + esc(yourForm) : ''}`;
-    const rightShown = one ? ans : `${rk} → ${q.forms[q.a2]}`;
+    const rightShown = alsoPicked ? (one ? st.pickF : `${rk} → ${st.pickF}`) : one ? ans : `${rk} → ${q.forms[q.a2]}`;
+    const others = [ans, ...alsoOK(q, one)].filter(x => !alsoPicked || norm(x) !== norm(st.pickF));
+    const alsoLine = (q.also || []).length ? `<p class="also">${ok ? 'Also right here' : 'Also correct'}: <b lang="${LG.code}">${others.filter(x => ok || norm(x) !== norm(ans)).join('</b>, <b lang="' + LG.code + '">')}</b>.${q.alsoNote ? ' ' + q.alsoNote : ''}</p>` : '';
     exp = `<div class="fb ${fx === 'f' ? 'in' : ''}" id="exp">
 ${ok ? `<p class="verdict ok">✓ Correct: <b lang="${LG.code}">${rightShown}</b>${one && rightKind ? ` <span class="kind">${rightKind}</span>` : ''}</p>`
   : `<p class="verdict bad">✗ Not correct</p>
 <dl class="cmp"><dt>You answered</dt><dd class="yours" lang="${LG.code}">${yourShown || '—'}${one && yourKind ? ` <span class="kind">${yourKind}</span>` : ''}</dd><dt>Correct</dt><dd class="right" lang="${LG.code}">${rightShown}${one && rightKind ? ` <span class="kind">${rightKind}</span>` : ''}</dd></dl>
 <p class="why"><b>The mistake:</b> ${mistake}</p>`}
-${srsLine()}<p class="links"><button id="more" type="button" data-act="more" aria-expanded="${open}" aria-controls="panel"><span>${open ? 'Hide' : (ok ? 'Explain' : 'Why?')}</span></button><a href="${guideHref(q)}" target="_blank" rel="noopener">Guide: ${esc(guideTitle(q))} →</a></p></div>
+${alsoLine}${srsLine()}<p class="links"><button id="more" type="button" data-act="more" aria-expanded="${open}" aria-controls="panel"><span>${open ? 'Hide' : (ok ? 'Explain' : 'Why?')}</span></button><a href="${guideHref(q)}" target="_blank" rel="noopener">Guide: ${esc(guideTitle(q))} →</a></p></div>
 <div class="panel ${open ? 'open' : ''}" id="panel" ${open ? '' : 'inert'}><div><div class="exp">
 <section><h3>In this sentence</h3><p>${reason}</p><p class="idn">${q.en}</p></section>
 <section><h3>The rule: ${R[0]}</h3><p>${R[1]}</p><p class="idn">Example: <span lang="${LG.code}">${R[2]}</span></p></section>
@@ -325,9 +331,9 @@ function pickA(k) {
 function pickF(f) {
   const q = cur();
   if (ONE()) {
-    const ok = norm(f) === norm(full(q)) || (GP(q) && st.mode === 'type' && norm(f) === norm(q.forms[q.a2]));
+    const ok = norm(f) === norm(full(q)) || (GP(q) && st.mode === 'type' && norm(f) === norm(q.forms[q.a2])) || isAlso(q, f, true) || (st.mode === 'type' && isAlso(q, f, false));
     st.p1 = q.a1; st.res[st.i] = { a: ok, f: ok };
-  } else st.res[st.i].f = norm(f) === norm(q.forms[q.a2]);
+  } else st.res[st.i].f = norm(f) === norm(q.forms[q.a2]) || isAlso(q, f, false);
   st.pickF = f; st.step = 3; st.fx = 'f'; st.doneAt = Date.now(); try { localStorage.setItem('gr-taphint', (+localStorage.getItem('gr-taphint') || 0) + 1); } catch (e) {}
   track(q, st.res[st.i].a && st.res[st.i].f);
   render();

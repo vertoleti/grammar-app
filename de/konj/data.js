@@ -67,9 +67,9 @@ k2|Ich ___ gern ein Glas Wasser.|I'd like a glass of water.|haben|k2hs;k2w;k2m;i
 k2|An deiner Stelle ___ ich zum Arzt gehen.|If I were you I'd go to the doctor.|werden|k2hs;k2w;k2m;ind|k2w|würde;wurde;werde;wird|würde|k2_advice|An deiner Stelle|
 k2|Du ___ mehr schlafen.|You should sleep more.|sollen|k2hs;k2w;k2m;ind|k2m|solltest;sollst;sollest;solltet|solltest|k2_advice|mehr|
 k2|Ich wünschte, ich ___ mehr Geld.|I wish I had more money.|haben|k2hs;k2w;k2m;ind|k2hs|hätte;hatte;habe;hätten|hätte|k2_wish|wünschte|
-k2|Es ___ schön, wenn du mitkommst.|It would be nice if you came along.|sein|k2hs;k2w;k2m;ind|k2hs|wäre;war;ist;sei|wäre|k2_unreal|schön|
+k2|Es ___ so schön, wenn du jetzt hier wärst.|It would be so nice if you were here now.|sein|k2hs;k2w;k2m;ind|k2hs|wäre;war;ist;sei|wäre|k2_unreal|wärst|
 k2|Wenn ich reich wäre, ___ ich um die Welt reisen.|If I were rich, I'd travel around the world.|werden|k2hs;k2w;k2m;ind|k2w|würde;wurde;werde;wäre|würde|k2_unreal|wäre|
-k2|Er tut so, als ob er alles ___.|He acts as if he knew everything.|wissen|k2hs;k2w;k2m;ind|k2m|wüsste;wusste;weiß;wisse|wüsste|k2_als_ob|als ob||B2
+k2|Er tut so, als ob er alles ___.|He acts as if he knew everything.|wissen|k2hs;k2w;k2m;ind|k2m|wüsste;wusste;weiß;wisse|wüsste|k2_als_ob|als ob|After als ob, Konjunktiv II is usual; Konjunktiv I (wisse) is also correct, mostly in writing.|B2|wisse
 k2|Wenn ich morgen Zeit ___, komme ich vorbei.|If I have time tomorrow, I'll drop by.|haben|k2hs;k2w;k2m;ind|ind|habe;hätte;hatte;würde|habe|k2_real|komme|A real possibility, and the main clause is indicative too (komme).
 k2|Als ich jung ___, hatte ich lange Haare.|When I was young, I had long hair.|sein|k2hs;k2w;k2m;ind|ind|war;wäre;bin;sei|war|k2_real|Als|
 k2|Wenn er mehr üben ___, könnte er besser spielen.|If he practised more, he could play better.|werden|k2hs;k2w;k2m;ind|k2w|würde;wurde;wird;werde|würde|k2_unreal|könnte||B2
@@ -78,7 +78,7 @@ pas|Das Haus ___ gerade renoviert.|The house is being renovated right now.|werde
 pas|Die Brücke ___ 1890 gebaut.|The bridge was built in 1890.|werden|pp;ppt;pperf;zust|ppt|wird;wurde;ist;war|wurde|pass|1890|
 pas|Der Dieb ist gestern verhaftet ___.|The thief was arrested yesterday.|werden|pp;ppt;pperf;zust|pperf|geworden;worden;wurde;gewesen|worden|pass_perf|verhaftet||B2
 pas|In Österreich ___ Deutsch gesprochen.|German is spoken in Austria.|werden|pp;ppt;pperf;zust|pp|wird;wurde;ist;werden|wird|pass|gesprochen|
-pas|Die Tür ___ schon geöffnet. Wir können hineingehen.|The door is already open. We can go in.|sein|pp;ppt;pperf;zust|zust|ist;wird;wurde;war|ist|pass_state|schon|The state now, not the action: Zustandspassiv.|B2
+pas|Die Tür ___ schon seit acht Uhr geöffnet. Wir können hineingehen.|The door has been open since eight. We can go in.|sein|pp;ppt;pperf;zust|zust|ist;wird;wurde;war|ist|pass_state|seit acht Uhr|seit + now: a state that lasts, Zustandspassiv with sein.|B2
 pas|Die Tür ___ um acht geöffnet. Bis dahin ist sie zu.|The door is opened at eight. Until then it's closed.|werden|pp;ppt;pperf;zust|pp|ist;wird;wurde;war|wird|pass_state|um acht|The action at a time: Vorgangspassiv with werden.|B2
 pas|Das Auto muss repariert ___.|The car must be repaired.|werden|pp;ppt;pmod;zust|pmod|werden;worden;wird;sein|werden|pass_modal|muss|
 pas|Die Briefe ___ gestern verschickt.|The letters were sent yesterday.|werden|pp;ppt;pperf;zust|ppt|wurden;wurde;werden;sind|wurden|pass|gestern|
@@ -109,7 +109,7 @@ pas|Der Brief muss noch ___ werden.|The letter still has to be written.|schreibe
 pas|Das Auto ist schon ___ worden.|The car has already been repaired.|reparieren|pp;ppt;pperf;zust|pperf|repariert;gerepariert;reparieren;reparierte|repariert|pass_perf|worden|
 pas|In diesem Raum darf nicht geraucht ___.|Smoking is not allowed in this room.|werden|pp;ppt;pperf;pmod|pmod|werden;wird;worden;geworden|werden|pass_modal|darf|With a modal, werden stays in the infinitive at the end.
 pas|Die Stadt ___ im Krieg zerstört.|The city was destroyed in the war.|werden|pp;ppt;pperf;zust|ppt|wurde;wird;ist;war|wurde|pass|im Krieg|
-pas|Die Tür ___ geöffnet. Wir können reingehen.|The door is open. We can go in.|sein|pp;ppt;pperf;zust|zust|ist;wird;wurde;worden|ist|pass_state|Wir können reingehen|The door is (already) open: Zustandspassiv with sein.
+pas|Die Tür ___ den ganzen Tag geöffnet. Wir können jederzeit reingehen.|The door is open all day. We can go in any time.|sein|pp;ppt;pperf;zust|zust|ist;wird;wurde;worden|ist|pass_state|den ganzen Tag|A state that lasts all day: Zustandspassiv with sein.
 pas|Die Gäste sind schon ___ worden.|The guests have already been informed.|informieren|pp;ppt;pperf;zust|pperf|informiert;geinformiert;informieren;informierte|informiert|pass_perf|worden|
 pas|Von wem ___ das Bild gemalt?|Who was the picture painted by?|werden|pp;ppt;pperf;zust|ppt|wurde;wird;war;ist|wurde|pass|Von wem|The person who does it: von + dative.
 k2p|Wenn du angerufen ___, hätte ich dich abgeholt.|If you'd called, I'd have picked you up.|haben|k2hs;k2w;k2m;ind|k2hs|hättest;hattest;wärst;hast|hättest|k2_past|angerufen|
@@ -119,7 +119,7 @@ k2p|Wenn es nicht geregnet ___, wären wir gewandert.|If it hadn't rained, we'd 
 k2p|Du ___ mich fragen sollen.|You should have asked me.|haben|k2hs;k2w;k2m;ind|k2hs|hättest;hattest;wärst;solltest|hättest|k2_modal_past|sollen|Modal in the past: hätte + infinitive + modal infinitive: hättest fragen sollen.
 k2p|Wenn ich früher aufgestanden ___, hätte ich den Bus bekommen.|If I'd got up earlier, I'd have caught the bus.|sein|k2hs;k2w;k2m;ind|k2hs|wäre;hätte;war;würde|wäre|k2_past|aufgestanden|Aufstehen takes sein.
 k2p|Fast ___ ich den Termin vergessen.|I almost forgot the appointment.|haben|k2hs;k2w;k2m;ind|k2hs|hätte;hatte;habe;wäre|hätte|k2_fast|Fast||C1
-k2p|Er sah aus, als ob er die ganze Nacht nicht geschlafen ___.|He looked as if he hadn't slept all night.|haben|k2hs;k2w;k2m;ind|k2hs|hätte;hatte;habe;wäre|hätte|k2_als_ob|als ob|
+k2p|Er sah aus, als ob er die ganze Nacht nicht geschlafen ___.|He looked as if he hadn't slept all night.|haben|k2hs;k2w;k2m;ind|k2hs|hätte;hatte;habe;wäre|hätte|k2_als_ob|als ob|After als ob, Konjunktiv II is usual; Konjunktiv I (habe) is also correct, mostly in writing.||habe
 k2p|Ohne deine Hilfe ___ ich das nicht geschafft.|Without your help I wouldn't have managed it.|haben|k2hs;k2w;k2m;ind|k2hs|hätte;hatte;habe;wäre|hätte|k2_past|Ohne deine Hilfe|
 k2p|Wir ___ früher losfahren müssen.|We should have left earlier.|haben|k2hs;k2w;k2m;ind|k2hs|hätten;hatten;wären;mussten|hätten|k2_modal_past|müssen|
 k2p|Wenn sie mehr gelernt ___, hätte sie die Prüfung bestanden.|If she had studied more, she would have passed the exam.|haben|k2hs;k2w;k2m;ind|k2hs|hätte;hatte;wäre;hat|hätte|k2_past|gelernt|
@@ -135,18 +135,18 @@ k2|Wenn ich die Antwort ___, würde ich es dir sagen.|If I knew the answer, I'd 
 k2|Wenn ich Zeit habe, ___ ich dich morgen.|If I have time, I'll visit you tomorrow.|besuchen|k2hs;k2w;k2m;ind|ind|besuche;würde besuchen;besuchte;hätte besucht|besuche|k2_real|habe|A real possibility: indicative in both parts.
 k2|___ du mir kurz dein Handy leihen?|Could you lend me your phone for a moment?|können|k2hs;k2w;k2m;ind|k2m|Könntest;Konntest;Kannst;Würdest|Könntest|k2_polite|kurz|
 k2|Ich wünschte, du ___ hier.|I wish you were here.|sein|k2hs;k2w;k2m;ind|k2hs|wärst;warst;bist;würdest|wärst|k2_wish|wünschte|
-k2|Er spricht, als ob er der Chef ___.|He talks as if he were the boss.|sein|k2hs;k2w;k2m;ind|k2hs|wäre;war;ist;sei|wäre|k2_als_ob|als ob||B2
+k2|Er spricht, als ob er der Chef ___.|He talks as if he were the boss.|sein|k2hs;k2w;k2m;ind|k2hs|wäre;war;ist;sei|wäre|k2_als_ob|als ob|After als ob, Konjunktiv II is usual; Konjunktiv I (sei) is also correct, mostly in writing.|B2|sei
 k2|Es ___ schön, wenn du mitkommen könntest.|It would be nice if you could come along.|sein|k2hs;k2w;k2m;ind|k2hs|wäre;war;ist;würde|wäre|k2_unreal|könntest|
 k2|Wenn er jetzt ___, käme er noch rechtzeitig.|If he left now, he would still arrive on time.|losfahren|k2hs;k2w;k2m;ind|k2m|losführe;losfuhr;losfährt;losfahre|losführe|k2_unreal|käme|Strong verbs have old Konjunktiv II forms (führe, käme); in speech: wenn er jetzt losfahren würde.|C1
 k2p|Wenn ich früher aufgestanden ___, hätte ich den Bus nicht verpasst.|If I had got up earlier, I wouldn't have missed the bus.|sein|k2hs;k2w;k2m;ind|k2hs|wäre;hätte;war;bin|wäre|k2_past|aufgestanden|Aufstehen takes sein in the Perfekt, so: wäre.
 k2p|Wir ___ fast den Zug verpasst.|We almost missed the train.|haben|k2hs;k2w;k2m;ind|k2hs|hätten;haben;hatten;wären|hätten|k2_fast|fast|Fast and beinahe: something that almost happened takes Konjunktiv II past.
 k2p|Du hättest mich anrufen ___.|You should have called me.|sollen|k2hs;k2w;k2m;ind|k2m|sollen;gesollt;sollten;sollst|sollen|k2_modal_past|hättest|With a modal in the past unreal: hätte + infinitive + modal infinitive (double infinitive).
 k2p|Wenn sie das gewusst hätte, ___ sie nicht gekommen.|If she had known that, she wouldn't have come.|sein|k2hs;k2w;k2m;ind|k2hs|wäre;hätte;war;würde|wäre|k2_past|gekommen|Kommen takes sein: wäre gekommen.
-k2p|Ich hätte das Buch gern gelesen, aber ich ___ keine Zeit.|I'd have liked to read the book, but I didn't have time.|haben|k2hs;k2w;k2m;ind|ind|hatte;hätte;habe;wäre|hatte|k2_real|aber|After aber comes a real fact: indicative past.|B2
+k2p|Ich hätte das Buch gern gelesen, aber ich ___ keine Zeit.|I'd have liked to read the book, but I didn't have time.|haben|k2hs;k2w;k2m;ind|ind|hatte;hätte;habe;wäre|hatte|k2_real|aber|The wish is unreal (hätte … gelesen), but not having time really happened: indicative past, hatte. “ich hätte keine Zeit” would mean “I wouldn’t have time”.|B2
 k2p|Er hätte das nicht sagen ___.|He shouldn't have said that.|dürfen|k2hs;k2w;k2m;ind|k2m|dürfen;gedurft;durfte;dürfte|dürfen|k2_modal_past|hätte|
 pas|In Deutschland ___ viel Brot gegessen.|A lot of bread is eaten in Germany.|werden|pp;ppt;pperf;zust|pp|wird;wurde;ist;werden|wird|pass|In Deutschland|
 pas|Das Museum ist letztes Jahr renoviert ___.|The museum was renovated last year.|werden|pp;ppt;pperf;zust|pperf|worden;geworden;wurde;gewesen|worden|pass_perf|ist|In the passive Perfekt the participle of werden is worden, not geworden.|B2
-pas|Die Rechnung ___ schon bezahlt, du musst nichts mehr tun.|The bill is already paid; you don't need to do anything.|sein|pp;ppt;pperf;zust|zust|ist;wird;wurde;worden|ist|pass_state|schon|The state now, not the action: Zustandspassiv.|B2
+pas|Die Rechnung ___ seit Wochen bezahlt, du musst nichts mehr tun.|The bill has been paid for weeks; you don't need to do anything.|sein|pp;ppt;pperf;zust|zust|ist;wird;wurde;worden|ist|pass_state|seit Wochen|seit + now: the bill is in the paid state. Zustandspassiv with sein.|B2
 pas|Die Aufgabe muss bis Freitag erledigt ___.|The task must be done by Friday.|werden|pp;ppt;pmod;zust|pmod|werden;worden;wird;sein|werden|pass_modal|muss|
 pas|Hier darf nicht geparkt ___.|Parking is not allowed here.|werden|pp;ppt;pmod;zust|pmod|werden;worden;wird;sein|werden|pass_modal|darf|
 pas|Der Vertrag ___ von beiden Seiten unterschrieben.|The contract was signed by both sides.|werden|pp;ppt;pperf;zust|ppt|wurde;wird;ist;war|wurde|pass|von beiden Seiten|The agent comes with von + dative.|B2
@@ -156,7 +156,7 @@ k2|Ich ___ gern einen Kaffee.|I’d like a coffee.|haben|k2hs;k2w;k2m;ind|k2hs|h
 k2|Wenn es morgen regnet, ___ wir zu Hause.|If it rains tomorrow, we’ll stay at home.|bleiben|k2hs;k2w;k2m;ind|ind|bleiben;würden bleiben;blieben;wären|bleiben|k2_real|morgen|A real possibility: indicative.
 pas|Hier ___ ein neues Kino gebaut.|A new cinema is being built here.|werden|pp;ppt;pperf;zust|pp|wird;wurde;ist;worden|wird|pass|Hier|
 pas|Das Paket ___ gestern geschickt.|The parcel was sent yesterday.|werden|pp;ppt;pperf;zust|ppt|wurde;wird;ist;worden|wurde|pass|gestern|
-pas|Die Tür ___ schon geöffnet. Wir können rein.|The door is already open. We can go in.|sein|pp;ppt;pperf;zust|zust|ist;wird;wurde;worden|ist|pass_state|schon|The result, not the process: sein + participle.
+pas|Die Tür ___ noch geöffnet. Wir können rein.|The door is still open. We can go in.|sein|pp;ppt;pperf;zust|zust|ist;wird;wurde;worden|ist|pass_state|noch|noch (still) describes a state: sein + participle.
 pas|Das Problem muss sofort gelöst ___.|The problem must be solved immediately.|werden|pp;ppt;pperf;pmod|pmod|werden;worden;wird;sein|werden|pass_modal|muss|
 pas|Die Fenster sind gestern geputzt ___.|The windows were cleaned yesterday.|werden|pp;ppt;pperf;zust|pperf|worden;geworden;wurden;gewesen|worden|pass_perf|geputzt||B2
 k2p|Wenn du früher gekommen ___, hättest du ihn gesehen.|If you’d come earlier, you’d have seen him.|sein|k2hs;k2w;k2m;ind|k2hs|wärst;hättest;warst;bist|wärst|k2_past|gekommen|kommen takes sein: wärst gekommen.

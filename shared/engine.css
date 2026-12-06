@@ -143,3 +143,5 @@ button{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .home a{color:#fff;opacity:.9}
 a.m{text-decoration:none}
 .casetbl td:first-child{width:7.5em}
+/* forms that are also correct in this sentence */
+.fb .also{margin:8px 0 0;color:var(--ok);font-size:15px}

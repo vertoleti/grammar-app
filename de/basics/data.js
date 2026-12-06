@@ -110,7 +110,7 @@ neg|Ich verstehe das ___.|I don’t understand that.|verstehen|nicht;kein|nicht|
 neg|Ich kenne den Mann ___.|I don’t know the man.|den Mann|nicht;kein|nicht|nicht;keinen;kein|nicht|n_nicht_def|den Mann|The noun has den: nicht, at the end.
 neg|Das ist ___ Problem.|That’s no problem.|ein Problem|nicht;kein|kein|kein;keine;nicht|kein|n_kein|Problem|
 neg|Ich bin ___ Lehrer, ich bin Arzt.|I’m not a teacher, I’m a doctor.|Lehrer|nicht;kein|kein|kein;keiner;nicht|kein|n_kein_zero|Lehrer|Professions have no article: kein.
-neg|Er spricht ___ Deutsch.|He doesn’t speak German.|Deutsch|nicht;kein|kein|kein;keine;nicht|kein|n_kein_zero|Deutsch|
+neg|Er spricht ___ Wort Deutsch.|He doesn’t speak a word of German.|ein Wort|nicht;kein|kein|kein;keine;nicht|kein|n_kein|Wort|ein Wort → kein Wort.
 wo|Heute ___ ins Kino.|Today I’m going to the cinema.|ich · gehen|v2;w;yn|v2|gehe ich;ich gehe|gehe ich|wo_v2|Heute|Heute is first, so the verb comes next, then ich.
 wo|Am Wochenende ___ meine Oma.|At the weekend we visit my gran.|wir · besuchen|v2;w;yn|v2|besuchen wir;wir besuchen|besuchen wir|wo_v2|Am Wochenende|
 wo|Wo ___?|Where do you live?|du · wohnen|v2;w;yn|w|wohnst du;du wohnst|wohnst du|wo_w|Wo|

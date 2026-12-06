@@ -188,8 +188,8 @@ imp|Quand nous sommes arrivés à la gare, le train ___.|When we got to the stat
 imp|Il ___ et les rues étaient vides.|It was raining and the streets were empty.|pleuvoir|imp;pc;pqp|imp|pleuvait;a plu;avait plu;pleut||imp_desc|les rues étaient vides|
 imp|Hier soir, nous ___ un très bon film.|Last night we watched a very good film.|regarder|imp;pc;pqp|pc|avons regardé;regardions;avions regardé;regardons||pc_event|Hier soir|
 fut|Ce soir, je ___ un film.|Tonight I’m going to watch a film.|regarder (futur proche)|proche;simple;present|proche|vais regarder;vais regardé;va regarder;regarderai||fut_proche|Ce soir|
-fut|Attention, tu ___ tomber !|Careful, you’re going to fall!|tomber (futur proche)|proche;simple;present|proche|vas tomber;va tomber;vas tombé;tomberas||fut_proche|Attention|
-fut|Nous ___ manger au restaurant samedi.|We’re going to eat at a restaurant on Saturday.|manger (futur proche)|proche;simple;present|proche|allons manger;allons mangé;vont manger;mangerons||fut_proche|samedi|
+fut|Attention, tu ___ !|Careful, you’re going to fall!|tomber (futur proche)|proche;simple;present|proche|vas tomber;va tomber;vas tombé;tomberas||fut_proche|Attention|
+fut|Nous ___ au restaurant samedi.|We’re going to eat at a restaurant on Saturday.|manger (futur proche)|proche;simple;present|proche|allons manger;allons mangé;vont manger;mangerons||fut_proche|samedi|
 fut|Ils ___ se marier en juin.|They’re going to get married in June.|se marier (futur proche)|proche;simple;present|proche|vont;allent;va;iront||fut_proche|en juin|
 fut|Je t’___ demain.|I’ll call you tomorrow.|appeler|proche;simple;present|simple|appellerai;appelerai;appelai;appellerais||fut_simple|demain|
 fut|Vous ___ vos résultats la semaine prochaine.|You’ll get your results next week.|recevoir|proche;simple;present|simple|recevrez;receverez;reçevrez;recevriez||fut_simple|la semaine prochaine|B1

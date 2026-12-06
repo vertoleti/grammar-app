@@ -2,6 +2,12 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v71 · More than one right answer (December 2026)
+
+- Grammar items can list forms that are also correct (13th field in `data.js`, see `shared/lines.js`). They count as right, and the feedback names the other correct form. Used where German really allows both: *mir der Nachbar* or *der Nachbar mir*, Konjunktiv I or II after *als ob*, *sowohl … als auch* or *wie auch*, the order of two definite objects.
+- Sentences where a second option was also correct were rewritten so that only one fits (Zustandspassiv items now use *seit*, *noch*, *den ganzen Tag*; *Es wäre so schön, wenn du jetzt hier wärst*; *Er spricht kein Wort Deutsch*; *fliegt über die Stadt hinweg*).
+- Fixed sentences that showed a word twice (*An diesem Abend Abend*, *in den Ferien Ferien*, French *tu vas tomber tomber*). `tools/validate_de.js` now catches this.
+
 ## v70 · German course (December 2026)
 
 German is the first language with a written course; the other languages keep the old home page until they get one.

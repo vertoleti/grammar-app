@@ -68,7 +68,7 @@ purpose|___ zu arbeiten, schläft er den ganzen Tag.|Instead of working, he slee
 purpose|Sprich bitte langsam, ___ alle dich verstehen.|Please speak slowly so that everyone understands you.|||sub|damit;um;dass|damit|conn_damit|verstehen|The subjects differ (du / alle), so um … zu is impossible.|B2
 purpose|___ du Hilfe brauchst, ruf mich an.|In case you need help, call me.|||sub|Falls;Ob;Damit|Falls|conn_sub|brauchst|Falls = in case, if.|B2
 purpose|Entweder kommst du mit, ___ du bleibst hier.|Either you come along or you stay here.|||coord|oder;aber;sondern|oder|conn_two|Entweder||B1
-purpose|Sie spricht sowohl Deutsch ___ Englisch.|She speaks both German and English.|||coord|als auch;und auch;wie auch|als auch|conn_two|sowohl||B2
+purpose|Sie spricht sowohl Deutsch ___ Englisch.|She speaks both German and English.|||coord|als auch;und auch;wie auch|als auch|conn_two|sowohl|sowohl … als auch is the usual pair; sowohl … wie auch is correct too.|B2|wie auch
 purpose|Je mehr ich lerne, ___ besser verstehe ich.|The more I learn, the better I understand.|||adv|desto;als;wie|desto|conn_two|Je|Umso is also correct here.|C1
 cause|Wir nehmen ein Taxi, ___ es regnet.|We're taking a taxi because it's raining.|||sub|weil;denn;deshalb|weil|conn_sub|regnet|The verb goes to the end: es regnet.
 cause|Es regnet, ___ nehmen wir ein Taxi.|It's raining, so we're taking a taxi.|||adv|weil;denn;deshalb|deshalb|conn_adv|nehmen wir|
