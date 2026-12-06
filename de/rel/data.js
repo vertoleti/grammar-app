@@ -137,5 +137,46 @@ indq|Sie hat erzählt, ___.|She told us that she had moved.|Sie ist umgezogen.|o
 indq|Wir wissen noch nicht, ___.|We don’t know yet whether the party is happening.|Findet die Party statt?|ob;w;dass|ob|ob die Party stattfindet;ob die Party findet statt;ob findet die Party statt;wann die Party stattfindet|0|indq_ob_sep|noch nicht|
 indq|Erklär mir bitte, ___.|Please explain to me how this machine works.|Wie funktioniert diese Maschine?|ob;w;dass|w|wie diese Maschine funktioniert;wie funktioniert diese Maschine;ob diese Maschine funktioniert;dass diese Maschine wie funktioniert|0|indq_w|Erklär mir|
 indq|Kannst du mir sagen, ___?|Can you tell me whether the shop is open on Sundays?|Hat der Laden sonntags offen?|ob;w;dass|ob|ob der Laden sonntags offen hat;ob hat der Laden sonntags offen;dass der Laden sonntags offen hat;wann der Laden offen hat|0|indq_ob|sagen|
+rel|Der Film, ___ wir gestern gesehen haben, war langweilig.|The film we saw yesterday was boring.|der Film|nom;akk;dat;gen|akk|der;den;dem;dessen||rel_case|gesehen|The subject is wir; the film is the object.
+rel|Der Kollege, ___ ich die Datei geschickt habe, antwortet nicht.|The colleague I sent the file to isn’t answering.|der Kollege|nom;akk;dat;gen|dat|der;den;dem;dessen||rel_case|geschickt|die Datei is the accusative object, so the receiver is dative.
+rel|Das ist die Frau, ___ Sohn in meiner Klasse ist.|That’s the woman whose son is in my class.|die Frau|nom;akk;dat;gen|gen|die;die;der;deren||rel_gen|Sohn|whose + feminine: deren.
+rel|Die Freunde, ___ wir geholfen haben, haben uns zum Essen eingeladen.|The friends we helped invited us to dinner.|die Freunde|nom;akk;dat;gen|dat|die;die;denen;deren||rel_case|geholfen|Plural dative: denen.
+rel|Der Mann, ___ Auto vor dem Haus steht, ist mein Nachbar.|The man whose car is parked in front of the house is my neighbour.|der Mann|nom;akk;dat;gen|gen|der;den;dem;dessen||rel_gen|Auto|
+rel|Kennst du den Jungen, ___ dort Fußball spielt?|Do you know the boy who’s playing football over there?|der Junge|nom;akk;dat;gen|nom|der;den;dem;dessen||rel_case|spielt|The boy is the subject of spielt, even though den Jungen is accusative in the main clause.
+rel|Das Kind, ___ ich das Eis gegeben habe, lacht.|The child I gave the ice cream to is laughing.|das Kind|nom;akk;dat;gen|dat|das;das;dem;dessen||rel_case|gegeben|
+rel|Der Lehrer, ___ alle Schüler mögen, geht in Rente.|The teacher whom all the students like is retiring.|der Lehrer|nom;akk;dat;gen|akk|der;den;dem;dessen||rel_case|mögen|mögen is plural, so alle Schüler is the subject and the teacher is the object.
+refl|Ich freue ___ auf das Wochenende.|I’m looking forward to the weekend.|ich|akk;dat|akk|mich;mir||refl_akk|freue|
+refl|Du musst ___ warm anziehen.|You must dress warmly.|du|akk;dat|akk|dich;dir||refl_akk|anziehen|No other object: accusative.
+refl|Zieh ___ die Jacke an!|Put your jacket on!|du|akk;dat|dat|dich;dir||refl_dat|die Jacke|die Jacke is the accusative object.
+dawo|Der Urlaub? Ich freue mich sehr ___.|The holiday? I’m really looking forward to it.|auf + der Urlaub|da;pp;wo;pq|da|darauf;auf ihn;worauf;auf wen||dawo_da|Der Urlaub|A thing: da(r) + preposition.
+dawo|Meine Oma? Ich denke oft ___.|My grandma? I often think of her.|an + meine Oma|da;pp;wo;pq|pp|daran;an sie;woran;an wen||dawo_pp|Meine Oma|A person: preposition + pronoun.
+dawo|___ denkst du? – An die Prüfung.|What are you thinking about? – The exam.|an + what|da;pp;wo;pq|wo|Daran;An sie;Woran;An wen||dawo_wo|An die Prüfung|
+dawo|___ sprichst du? – Mit meinem Chef.|Who are you talking to? – My boss.|mit + who|da;pp;wo;pq|pq|Damit;Mit ihm;Womit;Mit wem||dawo_pq|Mit meinem Chef|Asking about a person: preposition + wen/wem.
+dawo|Das neue Handy? Ich bin sehr zufrieden ___.|The new phone? I’m very happy with it.|mit + das Handy|da;pp;wo;pq|da|damit;mit ihm;womit;mit wem||dawo_da|Das neue Handy|
+dawo|Der neue Kollege? Ich habe gestern lange ___ gesprochen.|The new colleague? I talked to him for a long time yesterday.|mit + der Kollege|da;pp;wo;pq|pp|damit;mit ihm;womit;mit wem||dawo_pp|Der neue Kollege|
+dawo|___ interessierst du dich? – Für Musik.|What are you interested in? – Music.|für + what|da;pp;wo;pq|wo|Dafür;Für sie;Wofür;Für wen||dawo_wo|Für Musik|
+dawo|___ wartest du? – Auf meine Freundin.|Who are you waiting for? – My girlfriend.|auf + who|da;pp;wo;pq|pq|Darauf;Auf sie;Worauf;Auf wen||dawo_pq|Auf meine Freundin|
+zu|Es ist schwer, früh ___.|It’s hard to get up early.|aufstehen|zu;bare|zu|aufzustehen;aufstehen;zu aufstehen|0|zu_sep|schwer|With a separable verb, zu goes in the middle.
+zu|Wir wollen heute Abend ___.|We want to go out tonight.|ausgehen|zu;bare|bare|auszugehen;ausgehen;zu ausgehen|1|zu_modal|wollen|
+zu|Ich habe vergessen, die Tür ___.|I forgot to lock the door.|abschließen|zu;bare|zu|abzuschließen;abschließen;zu abschließen|0|zu_sep|vergessen|
+zu|Es macht Spaß, Deutsch ___.|It’s fun to learn German.|lernen|zu;bare|zu|zu lernen;lernen||zu_inf|Spaß|
+zu|Kannst du mich morgen ___?|Can you visit me tomorrow?|besuchen|zu;bare|bare|zu besuchen;besuchen||zu_modal|Kannst|
+zu|Ich versuche, jeden Tag ___.|I try to go jogging every day.|joggen|zu;bare|zu|zu joggen;joggen||zu_inf|versuche|
+zu|Ich gehe heute Nachmittag ___.|I’m going swimming this afternoon.|schwimmen|zu;bare|bare|zu schwimmen;schwimmen||zu_bare|gehe|gehen + infinitive: no zu.
+indq|Der Arzt fragt mich, ___.|The doctor asks me whether I have a temperature.|Haben Sie Fieber?|ob;w;dass|ob|ob ich Fieber habe;ob habe ich Fieber;ob Sie Fieber haben;dass ich Fieber habe|0|indq_ob|fragt|Sie in the question becomes ich, because I am reporting it.
+indq|Ich weiß noch nicht, ___.|I don’t know yet whether I’ll have time tomorrow.|Habe ich morgen Zeit?|ob;w;dass|ob|ob ich morgen Zeit habe;ob habe ich morgen Zeit;wenn ich morgen Zeit habe;dass ich morgen Zeit habe|0|indq_ob|weiß noch nicht|
+indq|Können Sie mir sagen, ___?|Can you tell me when the next bus leaves?|Wann fährt der nächste Bus?|ob;w;dass|w|wann der nächste Bus fährt;wann fährt der nächste Bus;ob der nächste Bus fährt;dass der nächste Bus wann fährt|0|indq_w|sagen|
+indq|Ich verstehe nicht, ___.|I don’t understand why he is so angry.|Warum ist er so wütend?|ob;w;dass|w|warum er so wütend ist;warum ist er so wütend;ob er so wütend ist;dass er warum so wütend ist|0|indq_w|verstehe nicht|
+refl|Wasch ___ bitte die Hände!|Please wash your hands!|du|akk;dat|dat|dich;dir||refl_dat|die Hände|die Hände is the accusative object.
+refl|Setz ___ doch!|Do sit down!|du|akk;dat|akk|dich;dir||refl_akk|Setz|
+refl|Ich wünsche ___ ein Fahrrad zum Geburtstag.|I’d like a bike for my birthday.|ich|akk;dat|dat|mich;mir||refl_dat|ein Fahrrad|
+refl|Ich habe ___ in der Altstadt verlaufen.|I got lost in the old town.|ich|akk;dat|akk|mich;mir||refl_akk|verlaufen|
+zu|Ich habe vor, im Sommer nach Spanien ___.|I’m planning to go to Spain in summer.|fahren|zu;bare|zu|zu fahren;fahren||zu_inf|habe vor|
+indq|Weißt du, ___?|Do you know whether Anna is coming tomorrow?|Kommt Anna morgen?|ob;w;dass|ob|ob Anna morgen kommt;ob kommt Anna morgen;dass Anna morgen kommt;wann Anna morgen kommt|0|indq_ob|Weißt du|
+indq|Kannst du mir sagen, ___?|Can you tell me what time it is?|Wie spät ist es?|ob;w;dass|w|wie spät es ist;wie spät ist es;ob es spät ist;dass es wie spät ist|0|indq_w|sagen|
+indq|Ich frage mich, ___.|I wonder where my keys are.|Wo sind meine Schlüssel?|ob;w;dass|w|wo meine Schlüssel sind;wo sind meine Schlüssel;ob meine Schlüssel da sind;dass meine Schlüssel wo sind|0|indq_w|frage mich|
+indq|Weißt du, ___?|Do you know who wrote this book?|Wer hat dieses Buch geschrieben?|ob;w;dass|w|wer dieses Buch geschrieben hat;wer hat dieses Buch geschrieben;wer dieses Buch hat geschrieben;ob dieses Buch geschrieben hat|0|indq_w|Weißt du|
+indq|Er hat gefragt, ___.|He asked whether we had already eaten.|Habt ihr schon gegessen?|ob;w;dass|ob|ob wir schon gegessen haben;ob wir haben schon gegessen;ob ihr schon gegessen habt;dass wir schon gegessen haben|0|indq_ob|gefragt|ihr becomes wir, because we are the ones asked.
+refl|Warte kurz, ich ziehe ___ noch schnell um.|Wait a moment, I’m just getting changed.|ich|akk;dat|akk|mich;mir||refl_akk|ziehe|No other object: accusative.
 `
 });

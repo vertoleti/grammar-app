@@ -188,5 +188,9 @@ praet|Gestern ___ ich keine Zeit.|Yesterday I had no time.|haben|weak;strong;mix
 praet|Sie ___ die Antwort nicht.|She didn’t know the answer.|wissen|weak;strong;mixed;aux|mixed|wusste;wisste;weiß;wusst|wusste|praet_mixed|nicht|
 praet|Der Hund ___ die ganze Nacht.|The dog barked all night.|bellen|weak;strong;mixed;aux|weak|bellte;ball;bellt;bellten|bellte|praet_weak|die ganze Nacht|
 praet|Es ___ einmal ein König.|Once upon a time there was a king.|sein|weak;strong;mixed;aux|aux|war;wurde;ist;seite|war|praet_aux|einmal|
+modal|___ ich das Fenster aufmachen?|Shall I open the window?||koennen;muessen;duerfen;wollen;sollen|sollen|Kann;Muss;Darf;Will;Soll|Soll|modal|Fenster|Soll ich …? offers to do something for someone.
+modal|Mein Sohn ___ später Pilot werden.|My son wants to become a pilot later.||koennen;muessen;duerfen;wollen;sollen|wollen|kann;muss;darf;will;soll|will|modal|Pilot werden|
+modal|Ihr ___ hier nicht parken, das ist verboten.|You’re not allowed to park here; it’s forbidden.||koennen;muessen;duerfen;wollen;sollen|duerfen|könnt;müsst;dürft;wollt;sollt|dürft|modal|verboten|
+modal|___ du Gitarre spielen?|Can you play the guitar?||koennen;muessen;duerfen;wollen;sollen|koennen|Kannst;Musst;Darfst;Willst;Sollst|Kannst|modal|Gitarre|
 `
 });

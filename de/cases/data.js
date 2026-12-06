@@ -128,5 +128,14 @@ pron|Gefällt ___ die Stadt?|Do you like the city?|du|nom;akk;dat|dat|du;dich;di
 pron|Wir gehen mit ___ ins Kino.|We’re going to the cinema with her.|sie (she)|nom;akk;dat|dat|sie;sie;ihr|2|pron_dat|mit|
 gen|Während ___ war es sehr laut.|During the concert it was very loud.|das Konzert||gen|das Konzert;das Konzert;dem Konzert;des Konzerts||gen_prep|Während|
 gen|Statt ___ trinke ich heute lieber Tee.|Instead of the usual coffee I’d rather have tea today.|der übliche Kaffee||gen|der übliche Kaffee;den üblichen Kaffee;dem üblichen Kaffee;des üblichen Kaffees||gen_prep|Statt|
+akk|___ kommt heute später.|The new colleague is coming later today.|der neue Kollege||nom|Der neue Kollege;Den neuen Kollegen;Dem neuen Kollegen;Des neuen Kollegen||nom_subj|kommt|Kollege is an n-noun, but the nominative has no -n.
+dat|Ich danke ___ für die Hilfe.|I thank my teacher for the help.|meine Lehrerin||dat|meine Lehrerin;meine Lehrerin;meiner Lehrerin;meiner Lehrerin||dat_verb|danke|danken takes the dative.
+dat|Wir schenken ___ ein Fahrrad.|We’re giving our son a bike.|unser Sohn||dat|unser Sohn;unseren Sohn;unserem Sohn;unseres Sohnes||dat_io|schenken|The receiver is dative; the thing given (ein Fahrrad) is accusative.
+pron|Ich kenne ___ nicht.|I don’t know him.|er|nom;akk;dat|akk|er;ihn;ihm||pron_akk|kenne|
+pron|Die Wohnung gefällt ___ sehr.|They like the flat a lot.|sie (they)|nom;akk;dat|dat|sie;sie;ihnen||pron_dat|gefällt|
+pron|Ich schreibe ___ eine E-Mail.|I’m writing him an email.|er|nom;akk;dat|dat|er;ihn;ihm||pron_dat|schreibe|
+akk|Kennst du ___?|Do you know the new teacher?|der neue Lehrer||akk|der neue Lehrer;den neuen Lehrer;dem neuen Lehrer;des neuen Lehrers||akk_obj|Kennst|
+pron|Ich rufe ___ morgen an.|I’ll call you tomorrow (to a friend).|du|nom;akk;dat|akk|du;dich;dir||pron_akk|rufe|anrufen takes the accusative.
+pron|Wie geht es ___?|How are you? (to a friend)|du|nom;akk;dat|dat|du;dich;dir||pron_dat|geht es|
 `
 });

@@ -14,46 +14,46 @@ window.CATALOG = [
     "k": "art",
     "name": "Articles and gender",
     "lv": "A1",
-    "count": 12
+    "count": 24
    },
    {
     "k": "poss",
     "name": "Possessives",
     "lv": "A1",
-    "count": 12
+    "count": 24
    },
    {
     "k": "neg",
     "name": "Saying no",
     "lv": "A1",
-    "count": 12
+    "count": 24
    },
    {
     "k": "wo",
     "name": "Verb second and questions",
     "lv": "A1",
-    "count": 12
+    "count": 24
    },
    {
     "k": "plural",
     "name": "Plural nouns",
     "lv": "A1",
-    "count": 14
+    "count": 24
    },
    {
     "k": "sep",
     "name": "Trennbare Verben · ich stehe auf",
     "lv": "A1",
-    "count": 12
+    "count": 24
    },
    {
     "k": "imp",
     "name": "Komm! Kommen Sie!",
     "lv": "A1",
-    "count": 12
+    "count": 24
    }
   ],
-  "total": 86,
+  "total": 168,
   "type": "basics"
  },
  {
@@ -96,13 +96,13 @@ window.CATALOG = [
     "k": "modal",
     "name": "Modal verbs",
     "lv": "A2",
-    "count": 20,
+    "count": 24,
     "subs": [
      {
       "k": "which",
       "name": "Which modal verb",
       "r": "modal",
-      "count": 14
+      "count": 18
      },
      {
       "k": "neg",
@@ -177,7 +177,7 @@ window.CATALOG = [
     ]
    }
   ],
-  "total": 130,
+  "total": 134,
   "type": "verbs"
  },
  {
@@ -194,13 +194,13 @@ window.CATALOG = [
     "k": "akk",
     "name": "Subject or object",
     "lv": "A1",
-    "count": 22,
+    "count": 24,
     "subs": [
      {
       "k": "so",
       "name": "Subject or object",
       "r": "nom_subj akk_obj",
-      "count": 16
+      "count": 18
      },
      {
       "k": "special",
@@ -214,19 +214,19 @@ window.CATALOG = [
     "k": "dat",
     "name": "Dative",
     "lv": "A2",
-    "count": 22,
+    "count": 24,
     "subs": [
      {
       "k": "verbs",
       "name": "helfen, gefallen + dative",
       "r": "dat_verb dat_es",
-      "count": 14
+      "count": 15
      },
      {
       "k": "io",
       "name": "The receiver: indirect object",
       "r": "dat_io",
-      "count": 8
+      "count": 9
      }
     ]
    },
@@ -234,7 +234,7 @@ window.CATALOG = [
     "k": "pron",
     "name": "Pronouns",
     "lv": "A2",
-    "count": 20
+    "count": 25
    },
    {
     "k": "gen",
@@ -257,7 +257,7 @@ window.CATALOG = [
     ]
    }
   ],
-  "total": 92,
+  "total": 101,
   "type": "nouns"
  },
  {
@@ -274,13 +274,13 @@ window.CATALOG = [
     "k": "akkp",
     "name": "Mit Akkusativ · durch, für, gegen, ohne, um",
     "lv": "A2",
-    "count": 19
+    "count": 24
    },
    {
     "k": "datp",
     "name": "Mit Dativ · aus, bei, mit, nach, seit, von, zu",
     "lv": "A2",
-    "count": 20
+    "count": 24
    },
    {
     "k": "wech",
@@ -295,7 +295,7 @@ window.CATALOG = [
     "count": 31
    }
   ],
-  "total": 99,
+  "total": 108,
   "type": "nouns"
  },
  {
@@ -312,7 +312,7 @@ window.CATALOG = [
     "k": "weak",
     "name": "After the definite article",
     "lv": "A2",
-    "count": 23
+    "count": 24
    },
    {
     "k": "mixed",
@@ -347,7 +347,7 @@ window.CATALOG = [
     ]
    }
   ],
-  "total": 103,
+  "total": 104,
   "type": "adj"
  },
  {
@@ -534,19 +534,19 @@ window.CATALOG = [
     "k": "k2zeit",
     "name": "Still possible or too late",
     "lv": "B1",
-    "count": 21,
+    "count": 24,
     "subs": [
      {
       "k": "now",
       "name": "Still possible: würde / wäre / hätte",
       "r": "k2_now k2_real",
-      "count": 7
+      "count": 8
      },
      {
       "k": "gone",
       "name": "Too late: hätte / wäre + participle",
       "r": "k2_gone",
-      "count": 5
+      "count": 7
      },
      {
       "k": "hw",
@@ -589,7 +589,7 @@ window.CATALOG = [
     ]
    }
   ],
-  "total": 143,
+  "total": 146,
   "type": "adv"
  },
  {
@@ -678,19 +678,19 @@ window.CATALOG = [
     "k": "rel",
     "name": "Relative pronouns",
     "lv": "B1",
-    "count": 16,
+    "count": 24,
     "subs": [
      {
       "k": "case",
       "name": "der, den, dem: the case",
       "r": "rel_case",
-      "count": 9
+      "count": 15
      },
      {
       "k": "prep",
       "name": "mit dem, dessen, deren",
       "r": "rel_prep rel_gen",
-      "count": 7
+      "count": 9
      }
     ]
    },
@@ -698,25 +698,25 @@ window.CATALOG = [
     "k": "refl",
     "name": "Reflexivpronomen · mich or mir",
     "lv": "A2",
-    "count": 16
+    "count": 24
    },
    {
     "k": "dawo",
     "name": "da- und wo-Wörter · darauf, worauf, auf ihn",
     "lv": "B1",
-    "count": 16,
+    "count": 24,
     "subs": [
      {
       "k": "da",
       "name": "darauf or auf ihn",
       "r": "dawo_da dawo_pp dawo_dass",
-      "count": 9
+      "count": 13
      },
      {
       "k": "wo",
       "name": "worauf or auf wen",
       "r": "dawo_wo dawo_pq",
-      "count": 7
+      "count": 11
      }
     ]
    },
@@ -724,19 +724,19 @@ window.CATALOG = [
     "k": "zu",
     "name": "Infinitiv mit zu · zu or no zu",
     "lv": "B1",
-    "count": 16,
+    "count": 24,
     "subs": [
      {
       "k": "zu",
       "name": "zu + infinitive",
       "r": "zu_inf zu_sep zu_umzu zu_brauchen",
-      "count": 11
+      "count": 16
      },
      {
       "k": "bare",
       "name": "No zu: modals, lassen, sehen",
       "r": "zu_modal zu_bare",
-      "count": 5
+      "count": 8
      }
     ]
    },
@@ -744,24 +744,24 @@ window.CATALOG = [
     "k": "indq",
     "name": "Indirekte Fragen · ob, wann, dass",
     "lv": "B1",
-    "count": 15,
+    "count": 24,
     "subs": [
      {
       "k": "ob",
       "name": "ob: yes/no questions",
       "r": "indq_ob indq_ob_sep",
-      "count": 6
+      "count": 10
      },
      {
       "k": "w",
       "name": "wann, wo, warum",
       "r": "indq_w",
-      "count": 6
+      "count": 11
      }
     ]
    }
   ],
-  "total": 79,
+  "total": 120,
   "type": "syntax"
  },
  {
@@ -778,19 +778,19 @@ window.CATALOG = [
     "k": "wann",
     "name": "When: am, im, letzte Woche, eines Tages",
     "lv": "A2",
-    "count": 14,
+    "count": 25,
     "subs": [
      {
       "k": "noprep",
       "name": "letzte Woche, eines Tages",
       "r": "w_akk w_gen",
-      "count": 6
+      "count": 10
      },
      {
       "k": "amim",
       "name": "am, im, Anfang des Monats",
       "r": "w_an w_in w_anfang",
-      "count": 8
+      "count": 15
      }
     ]
    },
@@ -798,19 +798,19 @@ window.CATALOG = [
     "k": "dauer",
     "name": "How long: seit, vor, in, für, den ganzen Tag",
     "lv": "A2",
-    "count": 12,
+    "count": 24,
     "subs": [
      {
       "k": "seit",
       "name": "seit, vor, in, ab",
       "r": "d_seit d_vor d_in d_ab",
-      "count": 5
+      "count": 11
      },
      {
       "k": "long",
       "name": "den ganzen Tag, für, bis",
       "r": "d_akk d_fuer d_ueber d_bis",
-      "count": 7
+      "count": 13
      }
     ]
    },
@@ -818,19 +818,19 @@ window.CATALOG = [
     "k": "vornach",
     "name": "Before, after, during",
     "lv": "B1",
-    "count": 12,
+    "count": 24,
     "subs": [
      {
       "k": "nach",
       "name": "nach, vor, bei, seit, gegen",
       "r": "v_nach v_vor v_bei v_seit v_gegen",
-      "count": 8
+      "count": 16
      },
      {
       "k": "gen",
       "name": "während, innerhalb, außerhalb",
       "r": "v_waehrend v_innerhalb",
-      "count": 4
+      "count": 8
      }
     ]
    },
@@ -838,10 +838,10 @@ window.CATALOG = [
     "k": "datum",
     "name": "Dates",
     "lv": "B1",
-    "count": 9
+    "count": 24
    }
   ],
-  "total": 47,
+  "total": 97,
   "type": "nouns"
  },
  {
@@ -858,19 +858,19 @@ window.CATALOG = [
     "k": "an",
     "name": "an · denken an, teilnehmen an",
     "lv": "B1",
-    "count": 15,
+    "count": 24,
     "subs": [
      {
       "k": "akk",
       "name": "an + Akk: denken, erinnern, glauben",
       "r": "an_a",
-      "count": 7
+      "count": 12
      },
      {
       "k": "dat",
       "name": "an + Dat: teilnehmen, arbeiten, zweifeln",
       "r": "an_d",
-      "count": 8
+      "count": 12
      }
     ]
    },
@@ -878,19 +878,19 @@ window.CATALOG = [
     "k": "auf",
     "name": "auf · warten auf, stoßen auf",
     "lv": "B1",
-    "count": 17,
+    "count": 24,
     "subs": [
      {
       "k": "akk",
       "name": "auf + Akk: warten, stoßen, achten",
       "r": "auf_a",
-      "count": 15
+      "count": 21
      },
      {
       "k": "dat",
       "name": "auf + Dat: bestehen, beruhen",
       "r": "auf_d",
-      "count": 2
+      "count": 3
      }
     ]
    },
@@ -898,19 +898,19 @@ window.CATALOG = [
     "k": "ueber",
     "name": "über · nachdenken über, sich ärgern über",
     "lv": "B1",
-    "count": 13
+    "count": 24
    },
    {
     "k": "akk",
     "name": "für, um, gegen, in · sich kümmern um",
     "lv": "B1",
-    "count": 13
+    "count": 24
    },
    {
     "k": "dat",
     "name": "mit, von, vor, zu, nach, aus, bei",
     "lv": "A2",
-    "count": 17
+    "count": 24
    },
    {
     "k": "bed",
@@ -936,24 +936,24 @@ window.CATALOG = [
     "k": "dawo",
     "name": "darüber, daran, worauf · da- and wo-words",
     "lv": "B1",
-    "count": 15,
+    "count": 24,
     "subs": [
      {
       "k": "da",
       "name": "darüber, daran, auf ihn",
       "r": "dawo_da dawo_pp dawo_dass",
-      "count": 10
+      "count": 16
      },
      {
       "k": "wo",
       "name": "worüber or über wen",
       "r": "dawo_wo dawo_pq",
-      "count": 5
+      "count": 8
      }
     ]
    }
   ],
-  "total": 107,
+  "total": 161,
   "type": "verbs"
  },
  {
@@ -970,31 +970,31 @@ window.CATALOG = [
     "k": "fest",
     "name": "Feste Präfixe · verstanden or angerufen",
     "lv": "A2",
-    "count": 20
+    "count": 25
    },
    {
     "k": "satz",
     "name": "Wo steht das Präfix? · rufe … an, dass ich anrufe, anzurufen",
     "lv": "B1",
-    "count": 18,
+    "count": 24,
     "subs": [
      {
       "k": "main",
       "name": "Main clause: prefix at the end",
       "r": "s_main",
-      "count": 5
+      "count": 7
      },
      {
       "k": "end",
       "name": "weil … aufstehe, kannst … abholen",
       "r": "s_sub s_modal",
-      "count": 7
+      "count": 10
      },
      {
       "k": "zu",
       "name": "anzurufen or zu verstehen",
       "r": "s_zu",
-      "count": 6
+      "count": 7
      }
     ]
    },
@@ -1019,7 +1019,7 @@ window.CATALOG = [
     ]
    }
   ],
-  "total": 66,
+  "total": 77,
   "type": "verbs"
  },
  {
@@ -1036,19 +1036,19 @@ window.CATALOG = [
     "k": "welche",
     "name": "Ja, ich habe welche",
     "lv": "B1",
-    "count": 15,
+    "count": 24,
     "subs": [
      {
       "k": "welche",
       "name": "Ja, ich habe welche",
       "r": "w_welche w_pron",
-      "count": 9
+      "count": 15
      },
      {
       "k": "einige",
       "name": "Einige Studenten …",
       "r": "w_einige",
-      "count": 5
+      "count": 7
      }
     ]
    },
@@ -1056,22 +1056,22 @@ window.CATALOG = [
     "k": "einer",
     "name": "Hast du einen?",
     "lv": "A2",
-    "count": 12
+    "count": 24
    },
    {
     "k": "menge",
     "name": "ein paar, mehrere, manche, einige",
     "lv": "B1",
-    "count": 11
+    "count": 24
    },
    {
     "k": "irgend",
     "name": "irgendein, irgendwelche, etwas, jemand",
     "lv": "B1",
-    "count": 11
+    "count": 24
    }
   ],
-  "total": 49,
+  "total": 96,
   "type": "nouns"
  },
  {
@@ -1088,25 +1088,25 @@ window.CATALOG = [
     "k": "fvg",
     "name": "Funktionsverbgefüge · zur Verfügung stellen",
     "lv": "C1",
-    "count": 10
+    "count": 16
    },
    {
     "k": "ersatz",
     "name": "Ersatzinfinitiv · hat kommen können",
     "lv": "C1",
-    "count": 11,
+    "count": 17,
     "subs": [
      {
       "k": "inf",
       "name": "hat kommen können or hat gekonnt",
       "r": "ersatz part",
-      "count": 7
+      "count": 11
      },
      {
       "k": "order",
       "name": "dass er hat kommen können",
       "r": "ersatz_order",
-      "count": 4
+      "count": 6
      }
     ]
    },
@@ -1114,25 +1114,25 @@ window.CATALOG = [
     "k": "fut2",
     "name": "Futur II und Vermutung · wird … gewesen sein",
     "lv": "B2",
-    "count": 9
+    "count": 16
    },
    {
     "k": "passers",
     "name": "Passiversatz · ist zu tun, lässt sich tun, -bar",
     "lv": "C1",
-    "count": 10,
+    "count": 17,
     "subs": [
      {
       "k": "zu",
       "name": "ist zu tun, bekommt … zugestellt",
       "r": "p_zu p_bek",
-      "count": 5
+      "count": 8
      },
      {
       "k": "lassen",
       "name": "lässt sich tun, -bar",
       "r": "p_lassen p_bar",
-      "count": 5
+      "count": 9
      }
     ]
    },
@@ -1140,19 +1140,19 @@ window.CATALOG = [
     "k": "mp",
     "name": "Modalpartikeln · doch, ja, mal, eben, wohl",
     "lv": "B2",
-    "count": 11,
+    "count": 17,
     "subs": [
      {
       "k": "ask",
       "name": "Requests and questions: mal, denn, etwa",
       "r": "mp_mal mp_denn mp_etwa",
-      "count": 4
+      "count": 7
      },
      {
       "k": "state",
       "name": "Statements: ja, doch, eben, wohl, schon",
       "r": "mp_ja mp_doch mp_eben mp_wohl mp_schon mp_eig",
-      "count": 7
+      "count": 10
      }
     ]
    },
@@ -1160,25 +1160,25 @@ window.CATALOG = [
     "k": "korr",
     "name": "Korrelate · darauf, dass …; es ist wichtig, dass …",
     "lv": "C1",
-    "count": 10
+    "count": 17
    },
    {
     "k": "konn",
     "name": "Seltene Konnektoren · je … desto, als ob, ohne dass, zumal",
     "lv": "C1",
-    "count": 13,
+    "count": 17,
     "subs": [
      {
       "k": "comp",
       "name": "je … desto, als ob, so … dass",
       "r": "k_je k_alsob k_sodass",
-      "count": 5
+      "count": 7
      },
      {
       "k": "ohne",
       "name": "ohne / statt (dass, zu)",
       "r": "k_ohne k_statt",
-      "count": 4
+      "count": 6
      },
      {
       "k": "cond",
@@ -1192,36 +1192,36 @@ window.CATALOG = [
     "k": "nom",
     "name": "Nominalstil · nach der Ankunft des Zuges",
     "lv": "C2",
-    "count": 10
+    "count": 17
    },
    {
     "k": "adjrek",
     "name": "Adjektive mit Kasus · sich einer Sache bewusst",
     "lv": "C1",
-    "count": 12
+    "count": 17
    },
    {
     "k": "mf",
     "name": "Mittelfeld · gibt es ihm, zeigt ihm die Wohnung",
     "lv": "B2",
-    "count": 12,
+    "count": 17,
     "subs": [
      {
       "k": "obj",
       "name": "es dir, meiner Schwester ein Buch",
       "r": "mf_pron mf_noun mf_mix",
-      "count": 8
+      "count": 12
      },
      {
       "k": "adv",
       "name": "TeKaMoLo and nicht",
       "r": "mf_tkml mf_nicht",
-      "count": 4
+      "count": 5
      }
     ]
    }
   ],
-  "total": 108,
+  "total": 168,
   "type": "adv"
  },
  {

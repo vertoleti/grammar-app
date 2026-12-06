@@ -232,5 +232,65 @@ mf|Er fährt ___ nach Berlin.|He’s going to Berlin by train tomorrow for the c
 mf|Sie fährt ___ in die Stadt.|She’s cycling into town today because of the appointment.|heute, wegen des Termins, mit dem Rad|tkml;nicht;pron|tkml|heute wegen des Termins mit dem Rad;mit dem Rad heute wegen des Termins;wegen des Termins mit dem Rad heute;mit dem Rad wegen des Termins heute||mf_tkml|in die Stadt|
 mf|Ich habe ___ gesehen.|I didn’t see him yesterday.|ihn, gestern, nicht|tkml;nicht;pron|nicht|ihn gestern nicht;gestern ihn nicht;nicht ihn gestern;gestern nicht ihn||mf_nicht|Ich habe|
 mf|Sie hat ___ zurückgegeben.|She didn’t give the book back to him.|ihm, das Buch, nicht|tkml;nicht;pron|nicht|ihm das Buch nicht;nicht ihm das Buch;das Buch nicht ihm;nicht das Buch ihm||mf_nicht|zurückgegeben|
+fvg|Der Lehrer ___ den Schülern viele Fragen.|The teacher asks the pupils a lot of questions.|ask|stellen;machen;geben;setzen|stellen|stellt;macht;gibt;setzt||fvg|Fragen|eine Frage stellen = ask a question.
+fvg|Kannst du mir einen Rat ___?|Can you give me some advice?|advise|geben;machen;stellen;nehmen|geben|geben;machen;stellen;nehmen||fvg|Rat|
+fvg|Er hat Abschied von seiner Familie ___.|He said goodbye to his family.|say goodbye|nehmen;machen;geben;treffen|nehmen|genommen;gemacht;gegeben;getroffen||fvg|Abschied|Abschied nehmen = say goodbye (formal).
+fvg|Die Sache ___ jetzt zur Diskussion.|The matter is now up for discussion.|be under discussion|stehen;stellen;liegen;bringen|stehen|steht;stellt;liegt;bringt||fvg|zur Diskussion|zur Diskussion stehen = be under discussion; etwas zur Diskussion stellen = put it up for discussion.
+fvg|Am Ende ___ wir zu einer Einigung.|In the end we reached an agreement.|reach agreement|kommen;bringen;setzen;geben|kommen|kamen;brachten;setzten;gaben||fvg|zu einer Einigung|
+fvg|Ich ___ dir mein Wort.|I give you my word.|promise|geben;machen;halten;stellen|geben|gebe;mache;halte;stelle||fvg|mein Wort|sein Wort geben = promise; sein Wort halten = keep your word.
+ersatz|Wir haben gestern nicht ins Kino gehen ___.|We weren’t allowed to go to the cinema yesterday.|dürfen|inf;part|inf|dürfen;gedurft;durften;darf||ersatz|gehen|
+ersatz|Das hat er nicht ___.|He wasn’t allowed to.|dürfen|inf;part|part|gedurft;dürfen;durfte;gedürft||part|nicht|No second infinitive: the normal participle.
+ersatz|Ich habe den Arzt kommen ___.|I sent for the doctor.|lassen|inf;part|inf|lassen;gelassen;ließ;lässt||ersatz|kommen|
+ersatz|Die Kinder haben unbedingt ans Meer ___.|The children really wanted to go to the seaside.|wollen|inf;part|part|gewollt;wollen;wollten;gewillt||part|ans Meer|No infinitive in the sentence: the normal participle.
+ersatz|Sie erzählt, dass sie die ganze Nacht nicht ___.|She says she couldn’t sleep all night.|schlafen, können|inf;order|order|hat schlafen können;schlafen können hat;schlafen gekonnt hat;hat schlafen gekonnt||ersatz_order|dass sie|
+ersatz|Ich glaube, dass wir früher ___.|I think we should have set off earlier.|losfahren, sollen|inf;order|order|hätten losfahren sollen;losfahren sollen hätten;hätten losfahren gesollt;losgefahren hätten sollen||ersatz_order|dass wir|
+fut2|Sie geht nicht ans Telefon. Sie ___ wohl schon schlafen.|She isn’t answering the phone. She’s probably asleep already.|werden|fut1;fut2|fut1|wird;würde;hat;ist||fut1|schlafen|A guess about now: werden + infinitive.
+fut2|Das Paket ist noch nicht da. Die Post ___ es wohl verloren haben.|The parcel isn’t here yet. The post office must have lost it.|werden|fut1;fut2|fut2|wird;würde;hat;ist||fut2|verloren haben|
+fut2|Bis Ende des Jahres werden wir das Haus ___.|By the end of the year we’ll have sold the house.|verkaufen|fut1;fut2|fut2|verkauft haben;verkaufen;verkauft sein;verkauft werden||fut2|Bis Ende des Jahres|
+fut2|Er sieht müde aus. Er ___ wohl zu lange gearbeitet haben.|He looks tired. He must have worked too long.|werden|fut1;fut2|fut2|wird;würde;hat;ist||fut2|gearbeitet haben|
+fut2|Wo ist Lisa? – Sie wird wohl noch im Büro ___.|Where’s Lisa? – She’ll still be at the office.|sein|fut1;fut2|fut1|sein;gewesen sein;gewesen haben;ist||fut1|noch im Büro|A guess about now: werden + infinitive.
+fut2|Bis du kommst, ___ wir schon gegessen haben.|By the time you arrive we’ll have eaten.|werden|fut1;fut2|fut2|werden;würden;haben;sind||fut2|gegessen haben|
+fut2|Morgen um diese Zeit werde ich schon in Rom ___.|This time tomorrow I’ll already have arrived in Rome.|ankommen|fut1;fut2|fut2|angekommen sein;ankommen;angekommen haben;angekommen werden||fut2|Morgen um diese Zeit|ankommen takes sein, so Futur II ends in angekommen sein.
+passers|Die Medikamente ___ kühl zu lagern.|The medicines must be stored in a cool place.|lagern|seinzu;lassen;bar;bekommen|seinzu|sind;lassen sich;werden;haben||p_zu|zu lagern|
+passers|Dieser Fleck ___ leider nicht entfernen.|Unfortunately this stain can’t be removed.|entfernen|seinzu;lassen;bar;bekommen|lassen|lässt sich;ist;wird;hat sich||p_lassen|nicht entfernen|
+passers|Seine Schrift ist kaum ___.|His handwriting is barely legible.|lesen|seinzu;lassen;bar;bekommen|bar|lesbar;lesend;gelesen;leslich||p_bar|kaum|
+passers|Sie ___ für ihre Arbeit einen Preis verliehen.|She was awarded a prize for her work.|verleihen|seinzu;lassen;bar;bekommen|bekommen|bekam;wurde;ließ;war||p_bek|verliehen|With wurde the receiver would have to be dative: Ihr wurde ein Preis verliehen.
+passers|Das Formular ___ bis Montag auszufüllen.|The form must be filled in by Monday.|ausfüllen|seinzu;lassen;bar;bekommen|seinzu|ist;lässt sich;wird;hat||p_zu|auszufüllen|
+passers|Der Text ___ gut übersetzen.|The text can be translated easily.|übersetzen|seinzu;lassen;bar;bekommen|lassen|lässt sich;ist;wird;hat sich||p_lassen|gut übersetzen|
+passers|Der Fehler war leicht ___.|The mistake was easily avoidable.|vermeiden|seinzu;lassen;bar;bekommen|bar|vermeidbar;vermeidend;vermieden;vermeidlich||p_bar|leicht|
+mp|Gib mir ___ das Salz!|Pass me the salt, would you!||soften;known;surprise;guess|soften|mal;ja;denn;wohl||mp_mal|das Salz|
+mp|Was ist ___ hier passiert?|What on earth happened here?||surprise;insist;soften;known|surprise|denn;doch;mal;ja||mp_denn|Was ist|
+mp|Das habe ich dir ___ gesagt!|I told you so!||known;surprise;soften;etwa|known|ja;denn;mal;etwa||mp_ja|gesagt|Das habe ich dir doch gesagt! is just as common.
+mp|Hast du ___ das ganze Eis gegessen?|You haven’t eaten all the ice cream, have you?||etwa;soften;known;resign|etwa|etwa;mal;ja;eben||mp_etwa|das ganze Eis|
+mp|Mach dir keine Sorgen, du findest ___ eine Wohnung.|Don’t worry, you’ll find a flat.||calm;surprise;etwa;soften|calm|schon;denn;etwa;mal||mp_schon|keine Sorgen|
+mp|Der Bus kommt nicht? Dann gehen wir ___ zu Fuß.|The bus isn’t coming? Then we’ll just have to walk.||resign;surprise;known;etwa|resign|eben;denn;ja;etwa||mp_eben|zu Fuß|halt means the same in the south.
+korr|Ich habe gar nicht ___ gedacht, dir zu schreiben.|It didn’t occur to me to write to you.||dar;es|dar|daran;darauf;darüber;es||korr_dar|gedacht|denken an → daran.
+korr|Er hat sich ___ gewöhnt, früh aufzustehen.|He has got used to getting up early.||dar;es|dar|daran;darauf;darüber;es||korr_dar|gewöhnt|
+korr|Wir freuen uns ___, dass ihr gekommen seid.|We’re glad that you came.||dar;es|dar|darüber;darauf;daran;es||korr_dar|freuen uns|It has already happened: sich freuen über → darüber.
+korr|___ freut mich, dass es dir besser geht.|I’m glad you’re feeling better.||dar;es|es|Es;Darüber;Daran;Das||korr_es|freut mich|“Das freut mich, dass …” is also common in speech.||Das
+korr|Ich finde ___ schade, dass du nicht kommst.|I think it’s a pity that you’re not coming.||dar;es|es|es;das;darauf;daran||korr_es|schade|“das” is also common in speech.||das
+korr|Es hängt ___ ab, ob wir genug Geld haben.|It depends on whether we have enough money.||dar;es|dar|davon;darauf;daran;es||korr_dar|hängt|
+korr|Ich bitte Sie ___, leise zu sein.|I ask you to be quiet.||dar;es|dar|darum;dafür;darauf;es||korr_dar|bitte Sie|bitten um → darum.
+konn|Je früher wir losfahren, ___ weniger Verkehr gibt es.|The earlier we set off, the less traffic there is.||jedesto;sodass;alsob|jedesto|desto;als;so;wie||k_je|Je früher|umso is also right: umso weniger.
+konn|Er sah aus, ___ er nicht geschlafen hätte.|He looked as if he hadn’t slept.||alsob;jedesto;sodass|alsob|als ob;ob;wie;dass||k_alsob|hätte|als wenn is also right.
+konn|Sie hat mir geholfen, ___ ich darum bitten musste.|She helped me without my having to ask.||ohne;statt;sodass|ohne|ohne dass;ohne;damit;sodass||k_ohne|bitten musste|A different subject (ich): ohne dass + clause.
+konn|___ selbst zu kochen, bestellen wir heute Pizza.|Instead of cooking ourselves, we’re ordering pizza today.||statt;ohne;sodass|statt|Statt;Ohne;Um;Damit||k_statt|selbst zu kochen|Anstatt is also right.
+nom|___ der Prüfung habe ich kaum geschlafen.|I hardly slept before the exam.|bevor ich die Prüfung schrieb|vor;nach;bei;trotz|vor|Vor;Nach;Bei;Trotz||nom|kaum geschlafen|
+nom|___ des Umzugs mussten wir viel renovieren.|After we moved, we had to do a lot of renovating.|nachdem wir umgezogen waren|nach;vor;bei;wegen|nach|Nach;Vor;Bei;Wegen||nom|renovieren|
+nom|___ der Verspätung des Zuges kamen wir zu spät.|We were late because the train was delayed.|weil der Zug Verspätung hatte|wegen;trotz;nach;bei|wegen|Wegen;Trotz;Nach;Bei||nom|kamen wir zu spät|
+nom|___ des Vertrags sollte man ihn genau lesen.|Before signing the contract you should read it carefully.|bevor man den Vertrag unterschreibt|vor;nach;bei;wegen|vor|Vor der Unterzeichnung;Nach der Unterzeichnung;Bei der Unterzeichnung;Wegen der Unterzeichnung||nom|genau lesen|
+nom|___ war ich überraschend ruhig.|I was surprisingly calm while I was having the interview.|als ich das Vorstellungsgespräch hatte|bei;nach;vor;wegen|bei|Beim Vorstellungsgespräch;Nach dem Vorstellungsgespräch;Vor dem Vorstellungsgespräch;Wegen des Vorstellungsgesprächs||nom|ruhig|
+nom|___ hat sie viel Geld gespart.|She saved a lot of money by cooking at home.|indem sie zu Hause kochte|durch;bei;trotz;wegen|durch|Durch das Kochen zu Hause;Beim Kochen zu Hause;Trotz des Kochens zu Hause;Wegen des Kochens zu Hause||nom|gespart|
+nom|___ Anmeldung ist die Teilnahme nicht möglich.|You can’t take part without registering.|wenn man sich nicht anmeldet|ohnep;bei;nach;trotz|ohnep|Ohne;Bei;Nach;Trotz||nom|nicht möglich|
+adjrek|Der Hund ist ___ sehr treu.|The dog is very loyal to its owner.|sein Besitzer|dat;gen;prep_akk;prep_dat|dat|seinem Besitzer;seinen Besitzer;seines Besitzers;für seinen Besitzer||adj_case|treu|
+adjrek|Er ist sich ___ ganz sicher.|He’s quite sure of his success.|sein Erfolg|dat;gen;prep_akk;prep_dat|gen|seines Erfolgs;seinen Erfolg;seinem Erfolg;über seinen Erfolg||adj_case|sicher|sich einer Sache sicher sein takes the genitive.
+adjrek|Er ist ___ verheiratet.|He’s married to a German woman.|eine Deutsche|dat;gen;prep_akk;prep_dat|prep_dat|mit einer Deutschen;mit eine Deutsche;an eine Deutsche;einer Deutschen||adj_prep|verheiratet|
+adjrek|Sie ist ___ verliebt.|She’s in love with her colleague.|ihr Kollege|dat;gen;prep_akk;prep_dat|prep_akk|in ihren Kollegen;in ihrem Kollegen;an ihren Kollegen;ihrem Kollegen||adj_prep|verliebt|
+adjrek|Ich bin ___ allergisch.|I’m allergic to nuts.|Nüsse|dat;gen;prep_akk;prep_dat|prep_akk|gegen Nüsse;gegen Nüssen;für Nüsse;Nüssen||adj_prep|allergisch|In the south you’ll also hear allergisch auf.
+mf|Kannst du mir den Schlüssel geben? — Ja, ich gebe ___ gleich.|Can you give me the key? — Yes, I’ll give it to you right away.|ihn, dir|pron;noun;mix|pron|ihn dir;dir ihn;ihn zu dir;dir den||mf_pron|ich gebe|Two pronouns: accusative first.
+mf|Ich schicke ___ heute Abend.|I’ll send it to her this evening.|es, ihr|pron;noun;mix|pron|es ihr;ihr es;es zu ihr;ihr das||mf_pron|Ich schicke|
+mf|Wir haben ___ gekauft.|We bought our son a bike.|unser Sohn, ein Fahrrad|pron;noun;mix|noun|unserem Sohn ein Fahrrad;ein Fahrrad unserem Sohn;unseren Sohn ein Fahrrad;ein Fahrrad zu unserem Sohn||mf_noun|gekauft|Two nouns: dative before accusative, especially when the accusative has ein.
+mf|Ich habe ___ erzählt.|I told them the story.|sie (they), die Geschichte|pron;noun;mix|mix|ihnen die Geschichte;die Geschichte ihnen;sie die Geschichte;die Geschichte zu ihnen||mf_mix|erzählt|A pronoun comes before a noun.
+mf|Ich habe ___ angerufen.|I didn’t call her today.|sie, heute, nicht|tkml;nicht;pron|nicht|sie heute nicht;heute sie nicht;nicht sie heute;heute nicht sie||mf_nicht|angerufen|
 `
 });

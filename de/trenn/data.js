@@ -96,5 +96,16 @@ doppel|Ich habe meinen Aufsatz komplett ___.|I completely rewrote my essay.|umsc
 doppel|Er hat das Gesetz ___.|He broke the law.|übertreten · break (a rule)||untrenn|übertreten;übergetreten;geübertreten;übertrat|übertreten|d_un|Gesetz||C1
 doppel|Sie ist zum Islam ___.|She converted to Islam.|übertreten · convert, change sides||trenn|übergetreten;übertreten;geübertreten;übertritt|übergetreten|d_tr|zum Islam||C2
 doppel|Die Firma hat jahrelang Steuern ___.|The company evaded taxes for years.|hinterziehen · evade (tax)||untrenn|hinterzogen;hintergezogen;gehinterzogen;hinterziehen|hinterzogen|d_un|Steuern||C1
+fest|Wir sind gestern spät ___.|We arrived late yesterday.|ankommen||trenn|angekommen;geankommen;ankommen;angekommt|angekommen|f_tr|sind|
+fest|Hast du das Buch schon ___?|Have you given the book back yet?|zurückgeben||trenn|zurückgegeben;gezurückgegeben;zurückgeben;zurückgegebt|zurückgegeben|f_tr|schon|
+fest|Ich habe meinen Schlüssel ___.|I’ve lost my key.|verlieren||untrenn|verloren;geverloren;vergeloren;verliert|verloren|f_un|habe|
+fest|Die Lehrerin hat uns die Regel ___.|The teacher explained the rule to us.|erklären||untrenn|erklärt;geerklärt;ergeklärt;erklären|erklärt|f_un|hat|
+fest|Wir haben am Samstag die Wohnung ___.|We tidied the flat on Saturday.|aufräumen||trenn|aufgeräumt;geaufräumt;aufräumt;aufgeräumen|aufgeräumt|f_tr|haben|
+satz|Ich ___ dich heute Abend an.|I’ll call you tonight.|anrufen||trenn|rufe;anrufe;rufe an;rufen|rufe|s_main|an|
+satz|Ruf mich an, sobald du zu Hause ___!|Call me as soon as you get home!|ankommen||trenn|ankommst;kommst an;an kommst;ankommen|ankommst|s_sub|sobald|
+satz|Wann ___ du morgen auf?|When are you getting up tomorrow?|aufstehen||trenn|stehst;aufstehst;stehst auf;stehen|stehst|s_main|auf|
+satz|Ich möchte heute Abend ___.|I’d like to go out tonight.|ausgehen||trenn|ausgehen;gehen aus;auszugehen;ausgegangen|ausgehen|s_modal|möchte|
+satz|Es ist wichtig, pünktlich ___.|It’s important to arrive on time.|ankommen||trenn|anzukommen;zu ankommen;ankommen;angekommen|anzukommen|s_zu|wichtig|
+satz|Ich glaube, dass der Laden um neun ___.|I think the shop opens at nine.|aufmachen||trenn|aufmacht;macht auf;auf macht;aufmachen|aufmacht|s_sub|dass|
 `
 });

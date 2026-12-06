@@ -122,5 +122,14 @@ genp|Innerhalb ___ müssen Sie bezahlen.|You must pay within a week.|eine Woche|
 genp|Außerhalb ___ gibt es keine Läden.|There are no shops outside the village.|der Ort|akk;dat;gen|gen|den Ort;dem Ort;des Ortes|des Ortes|gen_prep|Außerhalb|
 genp|Statt ___ nehme ich das Fahrrad.|Instead of the car I’ll take the bike.|das Auto|akk;dat;gen|gen|das Auto;dem Auto;des Autos|des Autos|gen_prep|Statt|
 genp|Trotz ___ war er pünktlich.|Despite the traffic jam he was on time.|der Stau|akk;dat;gen|gen|den Stau;dem Stau;des Staus|des Staus|gen_prep|Trotz|
+akkp|Wir laufen um ___.|We’re walking round the lake.|der See|akk;dat;gen|akk|den See;dem See;des Sees|den See|akk_prep|um|
+akkp|Er ist gegen ___.|He is against the plan.|der Plan|akk;dat;gen|akk|den Plan;dem Plan;des Plans|den Plan|akk_prep|gegen|
+akkp|Ich habe ein Geschenk für ___.|I have a present for my sister.|meine Schwester|akk;dat;gen|akk|meine Schwester;meiner Schwester;meiner Schwester|meine Schwester|akk_prep|für|
+akkp|Sie geht ohne ___ aus dem Haus.|She leaves the house without her umbrella.|ihr Regenschirm|akk;dat;gen|akk|ihren Regenschirm;ihrem Regenschirm;ihres Regenschirms|ihren Regenschirm|akk_prep|ohne|
+akkp|Das Auto fährt durch ___.|The car drives through the tunnel.|der Tunnel|akk;dat;gen|akk|den Tunnel;dem Tunnel;des Tunnels|den Tunnel|akk_prep|durch|
+datp|Nach ___ gehen wir ins Kino.|After dinner we’re going to the cinema.|das Abendessen|akk;dat;gen|dat|das Abendessen;dem Abendessen;des Abendessens|dem Abendessen|dat_prep|Nach|
+datp|Die Karte ist von ___.|The card is from my uncle.|mein Onkel|akk;dat;gen|dat|meinen Onkel;meinem Onkel;meines Onkels|meinem Onkel|dat_prep|von|
+datp|Ich gehe heute zu ___.|I’m going to the doctor today.|der Arzt|akk;dat;gen|dat|den Arzt;dem Arzt;des Arztes|dem Arzt|dat_prep|zu|
+datp|Seit ___ wohne ich in Köln.|I’ve been living in Cologne for a month.|ein Monat|akk;dat;gen|dat|einen Monat;einem Monat;eines Monats|einem Monat|dat_prep|Seit|
 `
 });

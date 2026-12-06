@@ -2,6 +2,13 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v75 · Checked sentences, reports, weekly summary, 370 more items (December 2026)
+
+- **Sentence review:** every German drill item was read through. About 20 were rewritten because a second option was also correct (passive with an agent, ab/bis/bei/gegen with times, word order with abfahren …), and items where German allows both now accept both (manche alte/alten, laut + genitive/dative, ab nächsten/nächstem Montag, ich solle/sollte, als sei/wäre). Whole-sentence practice accepts more correct translations; four irgend- items no longer mark ein as wrong.
+- **Report a question:** a Report button on every drill item saves what looked wrong (another answer is right, the marked answer is wrong, a typo, the explanation, the level). Me lists your reports and sends them all as one GitHub issue.
+- **Weekly summary** on Me (days practised, answers, words learned, lessons solid, compared with last week) and a last-week card on Today on Mondays. **Daily reminder** moved up front on Me.
+- **About 370 new German items** (1,381 → 1,752): every A1–B1 topic now has at least 24 and every B2–C2 topic at least 16. `tools/validate_de.js` checks them all.
+
 ## v73 · Know where you are in a unit (December 2026)
 
 - **Course bar** (`GRCourseBar` in `shared/progress.js`, saved in sessionStorage `gr-course-ctx`): every page you open from a unit or lesson shows the unit, “Step 6 of 9”, one segment per step (done, current, to do), a way back to the unit and the next step. Inside a lesson it shows which part you’re on (“Lesson 6 · part 1 of 2”) and the next exercise.

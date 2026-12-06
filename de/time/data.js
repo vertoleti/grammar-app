@@ -97,5 +97,55 @@ datum|Berlin, ___|Berlin, 5th March (letter heading)|der 5. März|nom;akk;dat|ak
 datum|Heute haben wir ___.|Today is the first of April.|der 1. April|nom;akk;dat|akk|der erste April;den ersten April;am ersten April||dt_akk|haben wir|
 datum|Ab ___ gelten neue Preise.|New prices apply from the first of January.|der erste Januar|nom;akk;dat|dat|der erste Januar;den ersten Januar;dem ersten Januar||dt_ab|Ab|
 datum|Bis ___ müssen Sie sich anmelden.|You have to register by the fifteenth of March.|der 15. März|nom;akk;dat|dat|der fünfzehnte März;den fünfzehnten März;zum fünfzehnten März||dt_ab|Bis|
+wann|___ fahren wir ans Meer.|This summer we’re going to the seaside.|dieser Sommer||akk|Diesen Sommer;Diesem Sommer;Dieses Sommers||w_akk|fahren wir|
+wann|Ich besuche meine Eltern ___.|I visit my parents every Sunday.|jeder Sonntag||akk|jeden Sonntag;jedem Sonntag;jedes Sonntags||w_akk|besuche|
+wann|An ___ war das Wetter schön.|The weather was nice on that Sunday.|dieser Sonntag||dat|diesen Sonntag;diesem Sonntag;dieses Sonntags||w_an|An|
+wann|In ___ ist es hier sehr heiß.|In the summer months it’s very hot here.|die Sommermonate||dat|die Sommermonate;den Sommermonaten;der Sommermonate||w_in|In|A plural dative adds -n: den Sommermonaten.
+wann|Ich bin ___ umgezogen.|I moved last month.|letzter Monat||akk|letzten Monat;letztem Monat;letzten Monats||w_akk|umgezogen|
+wann|___ klingelte plötzlich das Telefon.|One evening the phone suddenly rang.|ein Abend||gen|Einen Abend;Einem Abend;Eines Abends||w_gen|klingelte|
+wann|Anfang ___ ist die Bibliothek immer voll.|At the beginning of the semester the library is always full.|das Semester||gen|das Semester;dem Semester;des Semesters||w_anfang|Anfang|
+wann|Ende ___ ziehen wir um.|We’re moving at the end of the year.|das Jahr||gen|das Jahr;dem Jahr;des Jahres||w_anfang|Ende|
+wann|In ___ hatten wir viel Schnee.|Last winter we had a lot of snow.|der letzte Winter||dat|den letzten Winter;dem letzten Winter;des letzten Winters||w_in|In|
+wann|In ___ ist das Museum geschlossen.|The museum is closed during the Christmas holidays.|die Weihnachtsferien||dat|die Weihnachtsferien;den Weihnachtsferien;der Weihnachtsferien||w_in|In|
+wann|Mitte ___ bekomme ich mein Gehalt.|I get my salary in the middle of the month.|der Monat||gen|den Monat;dem Monat;des Monats||w_anfang|Mitte|
+dauer|Wir waren ___ in Italien.|We were in Italy for a month.|ein Monat||akk|einen Monat;einem Monat;eines Monats||d_akk|waren|
+dauer|Ich habe ___ geschlafen.|I slept all night.|die ganze Nacht||akk|die ganze Nacht;der ganzen Nacht;den ganzen Nacht|die ganze Nacht|d_akk|geschlafen|
+dauer|Seit ___ wohnen wir hier.|We’ve lived here for three years.|drei Jahre||dat|drei Jahre;drei Jahren;dreier Jahre||d_seit|Seit|A plural dative adds -n: Jahren.
+dauer|Er ist vor ___ nach Berlin gezogen.|He moved to Berlin a month ago.|ein Monat||dat|einen Monat;einem Monat;eines Monats||d_vor|vor|
+dauer|In ___ bin ich mit dem Studium fertig.|I’ll finish my degree in a year.|ein Jahr||dat|ein Jahr;einem Jahr;eines Jahres||d_in|In|
+dauer|Sie fährt für ___ nach London.|She’s going to London for a month.|ein Monat||akk|einen Monat;einem Monat;eines Monats||d_fuer|für|
+dauer|Wir fahren über ___ zu meinen Eltern.|We’re going to my parents’ over the long weekend.|das lange Wochenende||akk|das lange Wochenende;dem langen Wochenende;des langen Wochenendes||d_ueber|über|
+dauer|Ab ___ gilt der neue Fahrplan.|The new timetable applies from the coming Monday.|der kommende Montag||dat|den kommenden Montag;dem kommenden Montag;des kommenden Montags||d_ab|Ab|With an article, ab always takes the dative.
+dauer|Bis ___ bin ich im Urlaub.|I’m on holiday until next Wednesday.|nächster Mittwoch||akk|nächsten Mittwoch;nächstem Mittwoch;nächsten Mittwochs||d_bis|Bis|bis without an article: the accusative.
+dauer|Wir haben ___ über Politik diskutiert.|We discussed politics the whole evening.|der ganze Abend||akk|den ganzen Abend;dem ganzen Abend;des ganzen Abends||d_akk|diskutiert|
+dauer|Seit ___ spielt sie Klavier.|She has been playing the piano for two months.|zwei Monate||dat|zwei Monate;zwei Monaten;zweier Monate||d_seit|Seit|
+dauer|Vor ___ war hier noch ein Park.|Twenty years ago there was still a park here.|zwanzig Jahre||dat|zwanzig Jahre;zwanzig Jahren;zwanzig Jahres||d_vor|Vor|A plural dative adds -n: vor zwanzig Jahren.
+vornach|Nach ___ trinken wir einen Kaffee.|After the lesson we’ll have a coffee.|der Unterricht||dat|den Unterricht;dem Unterricht;des Unterrichts||v_nach|Nach|
+vornach|Vor ___ wasche ich mir die Hände.|I wash my hands before eating.|das Essen||dat|das Essen;dem Essen;des Essens||v_vor|Vor|
+vornach|Bei ___ war ich sehr aufgeregt.|I was very nervous at the job interview.|das Vorstellungsgespräch||dat|das Vorstellungsgespräch;dem Vorstellungsgespräch;des Vorstellungsgesprächs||v_bei|Bei|
+vornach|Während ___ war das Stadion voll.|During the match the stadium was full.|das Spiel||gen|das Spiel;dem Spiel;des Spiels||v_waehrend|Während|
+vornach|Innerhalb ___ bekommen Sie eine Antwort.|You’ll get an answer within a month.|ein Monat||gen|einen Monat;einem Monat;eines Monats||v_innerhalb|Innerhalb||B2
+vornach|Außerhalb ___ erreichen Sie uns per E-Mail.|Outside office hours you can reach us by email.|die Bürozeiten||gen|die Bürozeiten;den Bürozeiten;der Bürozeiten||v_innerhalb|Außerhalb||B2
+vornach|Gegen ___ wurde das Wetter besser.|Towards the weekend the weather got better.|das Wochenende||akk|das Wochenende;dem Wochenende;des Wochenendes||v_gegen|Gegen|
+vornach|Seit ___ fühle ich mich hier wohl.|Since the move I’ve felt at home here.|der Umzug||dat|den Umzug;dem Umzug;des Umzugs||v_seit|Seit|
+vornach|Nach ___ fahren wir nach Hause.|After the concert we’ll drive home.|das Konzert||dat|das Konzert;dem Konzert;des Konzerts||v_nach|Nach|
+vornach|Vor ___ muss ich noch packen.|I still have to pack before the trip.|die Reise||dat|der Reise;die Reise;den Reise|der Reise|v_vor|Vor|
+vornach|Während ___ habe ich viel gelesen.|I read a lot during the holiday.|der Urlaub||gen|den Urlaub;dem Urlaub;des Urlaubs||v_waehrend|Während|
+vornach|Nach ___ war er sehr müde.|After the long journey he was very tired.|die lange Reise||dat|der langen Reise;die lange Reise;den langen Reise|der langen Reise|v_nach|Nach|
+datum|Heute ist ___.|Today is the first of June.|der 1. Juni|nom;akk;dat|nom|der erste Juni;den ersten Juni;am ersten Juni||dt_nom|Heute ist|
+datum|Morgen ist ___.|Tomorrow is the twelfth of March.|der 12. März|nom;akk;dat|nom|der zwölfte März;den zwölften März;am zwölften März||dt_nom|Morgen ist|
+datum|Wir heiraten ___.|We’re getting married on the seventh of July.|der 7. Juli|nom;akk;dat|dat|der siebte Juli;den siebten Juli;am siebten Juli||dt_am|heiraten|
+datum|Das Konzert findet ___ statt.|The concert takes place on the second of September.|der 2. September|nom;akk;dat|dat|der zweite September;den zweiten September;am zweiten September||dt_am|findet|
+datum|Ich bin ___ geboren.|I was born on the thirtieth of January.|der 30. Januar|nom;akk;dat|dat|der dreißigste Januar;den dreißigsten Januar;am dreißigsten Januar||dt_am|geboren|
+datum|Hamburg, ___|Hamburg, 12th April (letter heading)|der 12. April|nom;akk;dat|akk|der zwölfte April;den zwölften April;am zwölften April||dt_akk|Hamburg|
+datum|Heute haben wir ___.|Today is the third of October.|der 3. Oktober|nom;akk;dat|akk|der dritte Oktober;den dritten Oktober;am dritten Oktober||dt_akk|haben wir|After haben the date is the object: accusative.
+datum|Ab ___ bin ich im Urlaub.|I’m on holiday from the twentieth of August.|der 20. August|nom;akk;dat|dat|der zwanzigste August;den zwanzigsten August;dem zwanzigsten August||dt_ab|Ab|
+datum|Bis ___ ist die Bibliothek geschlossen.|The library is closed until the fifth of January.|der 5. Januar|nom;akk;dat|dat|der fünfte Januar;den fünften Januar;zum fünften Januar||dt_ab|Bis|bis zum = bis zu dem: dative.
+datum|Der Wievielte ist morgen? – Morgen ist ___.|What’s the date tomorrow? – It’s the eleventh.|der 11.|nom;akk;dat|nom|der elfte;den elften;am elften||dt_nom|Morgen ist|
+datum|Den Wievielten haben wir heute? – Wir haben ___.|What’s the date today? – It’s the ninth.|der 9.|nom;akk;dat|akk|der neunte;den neunten;am neunten||dt_akk|Wir haben|
+datum|Der Brief kam ___ an.|The letter arrived on the fourth of February.|der 4. Februar|nom;akk;dat|dat|der vierte Februar;den vierten Februar;am vierten Februar||dt_am|kam|
+datum|Die Ferien beginnen ___.|The holidays start on the sixteenth of July.|der 16. Juli|nom;akk;dat|dat|der sechzehnte Juli;den sechzehnten Juli;am sechzehnten Juli||dt_am|beginnen|
+datum|Ab ___ gibt es einen neuen Chef.|There’s a new boss from the first of March.|der 1. März|nom;akk;dat|dat|der erste März;den ersten März;dem ersten März||dt_ab|Ab|
+datum|München, ___|Munich, 21st November (letter heading)|der 21. November|nom;akk;dat|akk|der einundzwanzigste November;den einundzwanzigsten November;am einundzwanzigsten November||dt_akk|München|
 `
 });

@@ -161,5 +161,87 @@ imp|___ bitte hier, Herr Lang!|Please wait here, Mr Lang!|warten · Sie|idu;iihr
 imp|___ ruhig, Tom!|Stay calm, Tom!|bleiben · du|idu;iihr;isie|idu|Bleib;Bleibst;Bleiben Sie|Bleib|i_du|Tom|
 imp|___ euch die Hände, Kinder!|Wash your hands, kids!|waschen · ihr|idu;iihr;isie|iihr|Wascht;Wasch;Waschen Sie|Wascht|i_ihr|Kinder|
 imp|___ vorsichtig, Lena!|Drive carefully, Lena!|fahren · du|idu;iihr;isie|idu|Fahr;Fähr;Fährst|Fahr|i_du|Lena|No umlaut in the imperative: Fahr!
+art|___ Fenster ist offen.|The window is open.|der · die · das|m;f;n;pl|n|Der;Die;Das|Das|art_n|Fenster|
+art|___ Wohnung ist sehr hell.|The flat is very bright.|der · die · das|m;f;n;pl|f|Der;Die;Das|Die|art_f|Wohnung|All nouns in -ung are feminine.
+art|___ Kaffee ist heiß.|The coffee is hot.|der · die · das|m;f;n;pl|m|Der;Die;Das|Der|art_m|Kaffee|
+art|___ Hunde bellen laut.|The dogs are barking loudly.|der · die · das|m;f;n;pl|pl|Der;Das;Die|Die|art_pl|bellen|A plural always takes die.
+art|Wo ist ___ Toilette, bitte?|Where is the toilet, please?|der · die · das|m;f;n;pl|f|der;die;das|die|art_f|Toilette|Most nouns in -e are feminine.
+art|___ Brötchen ist noch warm.|The bread roll is still warm.|der · die · das|m;f;n;pl|n|Der;Die;Das|Das|art_n|Brötchen|Nouns in -chen are neuter.
+art|___ Winter in Berlin ist lang.|Winter in Berlin is long.|der · die · das|m;f;n;pl|m|Der;Die;Das|Der|art_m|Winter|Seasons are masculine.
+art|Da vorne ist ___ Apotheke.|There’s a pharmacy over there.|ein · eine|m;f;n;pl|f|eine;ein;einer|eine|art_f|Apotheke|
+art|Das ist ___ Fahrrad von Tom.|That is Tom’s bike.|der · die · das|m;f;n;pl|n|der;die;das|das|art_n|Fahrrad|
+art|Ich habe ___ Bruder und eine Schwester.|I have a brother and a sister.|ein · eine|m;f;n;pl|m|einen;ein;eine|einen|art_m|Bruder|After haben: einen for a masculine noun.
+art|___ Information ist wichtig.|The information is important.|der · die · das|m;f;n;pl|f|Der;Die;Das|Die|art_f|Information|All nouns in -ion are feminine.
+art|___ Eltern von Lisa wohnen in Wien.|Lisa’s parents live in Vienna.|der · die · das|m;f;n;pl|pl|Der;Das;Die|Die|art_pl|wohnen|Eltern only exists in the plural: die Eltern.
+poss|Das ist meine Schwester. ___ Mann heißt Paul.|That’s my sister. Her husband is called Paul.|her husband|sein;ihr;dein|ihr|Ihr;Sein;Ihre|Ihr|p_ihr|Schwester|The owner is my sister: ihr. Mann is masculine: Ihr Mann.
+poss|Das ist mein Bruder. ___ Frau kommt aus Spanien.|That’s my brother. His wife comes from Spain.|his wife|sein;ihr;unser|sein|Seine;Ihre;Sein|Seine|p_sein|Bruder|
+poss|Ist das ___ Kaffee, Tom?|Is that your coffee, Tom?|your coffee (du)|mein;dein;Ihr|dein|dein;deine;Ihr|dein|p_dein|Tom|
+poss|Wir besuchen heute ___ Großeltern.|We’re visiting our grandparents today.|our grandparents|unser;euer;ihr|unser|unsere;unser;eure|unsere|p_unser|Wir|
+poss|Herr Schmidt, ist das ___ Auto?|Mr Schmidt, is that your car?|your car (Sie)|dein;Ihr;sein|Ihr|Ihr;Ihre;dein|Ihr|p_Ihr|Herr Schmidt|
+poss|Ihr seid hier neu. Wo ist ___ Wohnung?|You’re new here. Where is your flat?|your flat (ihr)|dein;euer;Ihr|euer|eure;euer;deine|eure|p_euer|Ihr|euer + -e → eure.
+poss|Ich habe ___ Tasche vergessen.|I’ve forgotten my bag.|my bag|mein;dein;sein|mein|meine;mein;meinen|meine|p_mein|Ich|Tasche is feminine: meine.
+poss|Er sucht ___ Handy.|He’s looking for his phone.|his phone|sein;ihr|sein|sein;seine;seinen|sein|p_sein|Er|Handy is neuter: sein, in the accusative too.
+poss|Die Kinder spielen mit ___ Hund.|The children are playing with their dog.|their dog|sein;ihr;unser|ihr|ihrem;seinem;ihren|ihrem|p_ihr_pl|Die Kinder|ihr = their; mit + dative, masculine: ihrem.
+poss|Anna liebt ___ Katze.|Anna loves her cat.|her cat|sein;ihr|ihr|ihre;seine;ihr|ihre|p_ihr|Anna|
+poss|Wo ist ___ Ausweis, Frau Lang?|Where is your ID card, Mrs Lang?|your ID (Sie)|dein;Ihr;ihr|Ihr|Ihr;Ihre;dein|Ihr|p_Ihr|Frau Lang|
+poss|Ich rufe ___ Vater an.|I’m calling my father.|my father|mein;dein;sein|mein|meinen;mein;meinem|meinen|p_akk|rufe|Vater is masculine and the object: meinen.
+neg|Ich habe ___ Hunger.|I’m not hungry.|nicht · kein|nicht;kein|kein|keinen;kein;nicht|keinen|n_kein_zero|Hunger|Hunger has no article and is masculine: keinen.
+neg|Er wohnt ___ in Berlin.|He doesn’t live in Berlin.|nicht · kein|nicht;kein|nicht|nicht;kein;keine|nicht|n_nicht_verb|wohnt|
+neg|Das ist ___ Katze, das ist ein Hund!|That’s not a cat, that’s a dog!|nicht · kein|nicht;kein|kein|keine;kein;nicht|keine|n_kein|Katze|eine Katze → keine Katze.
+neg|Wir haben heute ___ Unterricht.|We have no lessons today.|nicht · kein|nicht;kein|kein|keinen;kein;nicht|keinen|n_kein_zero|Unterricht|
+neg|Ich finde den Film ___ gut.|I don’t think the film is good.|nicht · kein|nicht;kein|nicht|nicht;kein;keinen|nicht|n_nicht_verb|gut|
+neg|Sie trinkt ___ Alkohol.|She doesn’t drink alcohol.|nicht · kein|nicht;kein|kein|keinen;kein;nicht|keinen|n_kein_zero|Alkohol|
+neg|Das ist ___ meine Tasche.|That isn’t my bag.|nicht · kein|nicht;kein|nicht|nicht;keine;kein|nicht|n_nicht_def|meine|With meine: nicht.
+neg|Hier gibt es ___ Supermarkt.|There’s no supermarket here.|nicht · kein|nicht;kein|kein|keinen;kein;nicht|keinen|n_kein|Supermarkt|es gibt + accusative: keinen Supermarkt.
+neg|Ich kann heute ___ kommen.|I can’t come today.|nicht · kein|nicht;kein|nicht|nicht;kein;keine|nicht|n_nicht_verb|kommen|
+neg|Wir haben ___ Kinder.|We don’t have any children.|nicht · kein|nicht;kein|kein|keine;kein;nicht|keine|n_kein_zero|Kinder|
+neg|Ich mag die Suppe ___.|I don’t like the soup.|nicht · kein|nicht;kein|nicht|nicht;keine;kein|nicht|n_nicht_def|die Suppe|The noun has die: nicht, at the end.
+neg|Sie ist ___ Ärztin, sie ist Lehrerin.|She isn’t a doctor, she’s a teacher.|nicht · kein|nicht;kein|kein|keine;kein;nicht|keine|n_kein_zero|Ärztin|Professions have no article: keine Ärztin.
+wo|Jetzt ___ keine Zeit.|I have no time now.|ich · haben|v2;w;yn|v2|habe ich;ich habe|habe ich|wo_v2|Jetzt|
+wo|Wie ___?|What is your name?|du · heißen|v2;w;yn|w|heißt du;du heißt|heißt du|wo_w|Wie|
+wo|___ Kaffee?|Would you like a coffee?|du · möchten|v2;w;yn|yn|Möchtest du;Du möchtest|Möchtest du|wo_yn|?|
+wo|Am Sonntag ___ lange.|On Sunday we sleep in.|wir · schlafen|v2;w;yn|v2|schlafen wir;wir schlafen|schlafen wir|wo_v2|Am Sonntag|
+wo|Wo ___?|Where do you work?|Sie · arbeiten|v2;w;yn|w|arbeiten Sie;Sie arbeiten|arbeiten Sie|wo_w|Wo|
+wo|___ heute Abend Zeit?|Have you got time this evening?|ihr · haben|v2;w;yn|yn|Habt ihr;Ihr habt|Habt ihr|wo_yn|?|
+wo|Im Sommer ___ nach Italien.|In summer they’re travelling to Italy.|sie · fahren|v2;w;yn|v2|fahren sie;sie fahren|fahren sie|wo_v2|Im Sommer|
+wo|Was ___ morgen?|What is he doing tomorrow?|er · machen|v2;w;yn|w|macht er;er macht|macht er|wo_w|Was|
+wo|___ Englisch?|Does she speak English?|sie · sprechen|v2;w;yn|yn|Spricht sie;Sie spricht|Spricht sie|wo_yn|?|
+wo|Leider ___ krank.|Unfortunately I’m ill.|ich · sein|v2;w;yn|v2|bin ich;ich bin|bin ich|wo_v2|Leider|
+wo|Wann ___ die Schule?|When does school start?|beginnen|v2;w;yn|w|beginnt;die Schule beginnt|beginnt|wo_w|Wann|The verb comes straight after the question word.
+wo|Nach dem Essen ___ einen Kaffee.|After the meal we drink a coffee.|wir · trinken|v2;w;yn|v2|trinken wir;wir trinken|trinken wir|wo_v2|Nach dem Essen|A whole phrase can fill the first place: the verb still comes second.
+plural|Wir kaufen zwei ___.|We’re buying two bread rolls.|das Brötchen|e;en;er;s;null|null|Brötchen;Brötchens;Brötchen|Brötchen|pl_null|zwei|Nouns in -chen add nothing.
+plural|Ich habe drei ___.|I have three sisters.|die Schwester|e;en;er;s;null|en|Schwestern;Schwestere;Schwesters|Schwestern|pl_en|drei|Feminine: add -n.
+plural|Im Park spielen viele ___.|Lots of children are playing in the park.|das Kind|e;en;er;s;null|er|Kinder;Kinden;Kinds|Kinder|pl_er|viele|
+plural|Wir wohnen hier seit zwei ___.|We’ve lived here for two years.|das Jahr|e;en;er;s;null|e|Jahre;Jahren;Jahrs|Jahre|pl_e|seit|Plural Jahre (after seit the dative adds -n: seit zwei Jahren). Here: plural form only.
+plural|Ich trinke zwei ___ am Tag.|I drink two coffees a day.|der Kaffee|e;en;er;s;null|s|Kaffees;Kaffeen;Kaffee|Kaffees|pl_s|zwei|
+plural|Die ___ sind sehr groß.|The houses are very big.|das Haus|e;en;er;s;null|er|Häuser;Hause;Hausen|Häuser|pl_er|sind|Umlaut: Häuser.
+plural|Ich habe zwei ___.|I have two questions.|die Frage|e;en;er;s;null|en|Fragen;Frages;Frage|Fragen|pl_en|zwei|
+plural|In der Stadt gibt es viele ___.|There are lots of hotels in the town.|das Hotel|e;en;er;s;null|s|Hotels;Hotele;Hoteln|Hotels|pl_s|viele|
+plural|Die ___ sind noch klein.|The rooms are still small.|der Raum|e;en;er;s;null|e|Räume;Raume;Räumen|Räume|pl_e|sind|Umlaut: Räume.
+plural|Wir brauchen vier ___.|We need four glasses.|das Glas|e;en;er;s;null|er|Gläser;Glase;Glasen|Gläser|pl_er|vier|
+sep|Ich ___.|I’m bringing my sister along.|mitbringen · meine Schwester|sep;insep|sep|bringe meine Schwester mit;mitbringe meine Schwester;bringe mit meine Schwester|bringe meine Schwester mit|s_sep||
+sep|Wir ___.|We’re getting off here.|aussteigen · hier|sep;insep|sep|steigen hier aus;aussteigen hier;steigen aus hier|steigen hier aus|s_sep||
+sep|Sie ___.|She forgets her keys.|vergessen · ihre Schlüssel|sep;insep|insep|vergisst ihre Schlüssel;gisst ihre Schlüssel ver;vergessen ihre Schlüssel|vergisst ihre Schlüssel|s_insep||ver- never splits off.
+sep|Der Unterricht ___.|The lesson starts at nine.|anfangen · um neun|sep;insep|sep|fängt um neun an;anfängt um neun;fängt an um neun|fängt um neun an|s_sep||
+sep|___?|Are you switching off the light?|ausmachen · du · das Licht|sep;insep|sep|Machst du das Licht aus;Ausmachst du das Licht;Machst du aus das Licht|Machst du das Licht aus|s_sep||
+sep|Er ___.|He gets a letter.|bekommen · einen Brief|sep;insep|insep|bekommt einen Brief;kommt einen Brief be;bekommen einen Brief|bekommt einen Brief|s_insep||be- never splits off.
+sep|Ich ___.|I’m calling my mother.|anrufen · meine Mutter|sep;insep|sep|rufe meine Mutter an;anrufe meine Mutter;rufe an meine Mutter|rufe meine Mutter an|s_sep||
+sep|Wir ___.|We’re watching TV tonight.|fernsehen · heute Abend|sep;insep|sep|sehen heute Abend fern;fernsehen heute Abend;sehen fern heute Abend|sehen heute Abend fern|s_sep||
+sep|Er ___.|He explains the rule.|erklären · die Regel|sep;insep|insep|erklärt die Regel;klärt die Regel er;erklären die Regel|erklärt die Regel|s_insep||er- never splits off.
+sep|Wann ___?|When does the bus leave?|abfahren · der Bus|sep;insep|sep|fährt der Bus ab;abfährt der Bus;fährt ab der Bus|fährt der Bus ab|s_sep||
+sep|Ich ___.|I’m picking you up at the station.|abholen · dich am Bahnhof|sep;insep|sep|hole dich am Bahnhof ab;abhole dich am Bahnhof;hole ab dich am Bahnhof|hole dich am Bahnhof ab|s_sep||
+sep|Das Kind ___.|The child is falling asleep.|einschlafen|sep;insep|sep|schläft ein;einschläft;ein schläft|schläft ein|s_sep||
+imp|___ bitte leise, Max!|Please be quiet, Max!|sein · du|idu;iihr;isie|idu|Sei;Seid;Seien Sie|Sei|i_du|Max|sein: Sei! Seid! Seien Sie!
+imp|___ bitte Platz!|Please take a seat! (formal)|nehmen · Sie|idu;iihr;isie|isie|Nehmen Sie;Nimm;Nehmt|Nehmen Sie|i_sie|bitte|
+imp|___ mir bitte, Kinder!|Help me, please, kids!|helfen · ihr|idu;iihr;isie|iihr|Helft;Hilf;Helfen Sie|Helft|i_ihr|Kinder|
+imp|___ nicht so laut, Paul!|Don’t talk so loudly, Paul!|sprechen · du|idu;iihr;isie|idu|Sprich;Sprech;Sprichst|Sprich|i_du|Paul|e → i stays: Sprich!
+imp|___ bitte die Tür zu!|Please close the door! (formal)|zumachen · Sie|idu;iihr;isie|isie|Machen Sie;Mach;Macht|Machen Sie|i_sie|bitte|
+imp|___ das Fenster auf, Lisa!|Open the window, Lisa!|aufmachen · du|idu;iihr;isie|idu|Mach;Machst;Macht|Mach|i_du|Lisa|
+imp|___ morgen pünktlich, ihr zwei!|Be on time tomorrow, you two!|kommen · ihr|idu;iihr;isie|iihr|Kommt;Komm;Kommen Sie|Kommt|i_ihr|ihr zwei|
+imp|___ mich morgen an, Anna!|Call me tomorrow, Anna!|anrufen · du|idu;iihr;isie|idu|Ruf;Rufst;Ruft|Ruf|i_du|Anna|
+imp|___ mir bitte Ihren Pass!|Please give me your passport!|geben · Sie|idu;iihr;isie|isie|Geben Sie;Gib;Gebt|Geben Sie|i_sie|Ihren|
+imp|___ das Gemüse, Kinder!|Eat your vegetables, kids!|essen · ihr|idu;iihr;isie|iihr|Esst;Iss;Essen Sie|Esst|i_ihr|Kinder|
+imp|___ mal, da ist Tom!|Look, there’s Tom! (to a friend)|sehen · du|idu;iihr;isie|idu|Sieh;Seh;Siehst|Sieh|i_du|da|e → ie stays: Sieh mal!
+imp|___ bitte langsam, Herr Ott!|Please drive slowly, Mr Ott!|fahren · Sie|idu;iihr;isie|isie|Fahren Sie;Fahr;Fahrt|Fahren Sie|i_sie|Herr Ott|
 `
 });

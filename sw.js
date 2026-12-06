@@ -1,5 +1,5 @@
 // Offline support for Venn. Bump VERSION whenever files change.
-const VERSION = 'grammar-v74';
+const VERSION = 'grammar-v75';
 const SHELL = [
   'vocabulary/decks/ru-notion.tsv', 'de/vocabulary/decks/de-notion.tsv', 'fr/vocabulary/decks/fr-notion.tsv', 'uk/vocabulary/decks/uk-notion.tsv', 'en/vocabulary/decks/en-notion.tsv', 'en/vocabulary/', 'en/vocabulary/decks/en-forms.json',
   './', 'index.html', 'manifest.webmanifest',

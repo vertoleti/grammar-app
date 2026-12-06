@@ -130,5 +130,6 @@ quant|Alle ___ Plätze sind besetzt.|All the free seats are taken.|frei||weak|fr
 quant|Ich habe mit vielen ___ Leuten gesprochen.|I talked to lots of interesting people.|interessant||strong|interessante;interessanten;interessanter;interessantes;interessantem|interessanten|adj_quant|vielen|
 quant|Wir haben ein paar ___ Fotos gemacht.|We took a few nice photos.|schön||strong|schöne;schönen;schöner;schönes;schönem|schöne|adj_quant|ein paar|
 quant|Beide ___ Kinder spielen Klavier.|Both young children play the piano.|jung||weak|junge;jungen;junger;junges;jungem|jungen|adj_quant|Beide|After beide: -en.
+weak|Wo ist die ___ Zeitung?|Where is today’s newspaper?|heutig||weak|heutige;heutigen;heutiger;heutiges;heutigem|heutige|adj_weak|die|Feminine nominative after die: -e.
 `
 });

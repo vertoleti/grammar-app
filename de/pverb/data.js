@@ -176,5 +176,59 @@ dawo|Ich habe nicht ___ gerechnet, dass so viele Leute kommen.|I didn’t expect
 dawo|___ interessierst du dich eigentlich? – Für alte Musik.|So what are you interested in? – Early music.|für + what|da;pp;wo;pq|wo|Dafür;Für es;Wofür;Für wen||dawo_wo|Für alte Musik|
 dawo|Das Problem? Wir haben gestern lange ___ gesprochen.|The problem? We talked about it for a long time yesterday.|über + das Problem|da;pp;wo;pq|da|darüber;über es;worüber;über wen||dawo_da|Das Problem|
 dawo|Denk bitte ___, den Herd auszumachen!|Please remember to turn off the cooker!|an + the zu-clause|da;pp;wo;pq|da|daran;an es;woran;an wen||dawo_dass|Denk bitte|
+an|Ich nehme morgen ___ teil.|I’m taking part in the course tomorrow.|der Kurs|an_a;an_d;auf_a;bei|an_d|an den Kurs;am Kurs;auf den Kurs;beim Kurs||an_d|teil|teilnehmen an + dative: am (= an dem) Kurs.
+an|Ich kann mich nicht ___ erinnern.|I can’t remember his name.|sein Name|an_a;an_d;von;ueber|an_a|an seinen Namen;an seinem Namen;von seinem Namen;über seinen Namen||an_a|erinnern|Name is an n-noun: seinen Namen.
+an|Wir arbeiten gerade ___.|We’re currently working on a new project.|ein neues Projekt|an_a;an_d;mit;ueber|an_d|an ein neues Projekt;an einem neuen Projekt;mit einem neuen Projekt;über ein neues Projekt||an_d|arbeiten|
+an|Hast du ___ gedacht?|Did you remember the milk?|die Milch|an_a;an_d;auf_a;ueber|an_a|an die Milch;an der Milch;auf die Milch;über die Milch||an_a|gedacht|denken an = not forget, have in mind.|A2
+an|Sie ist ___ erkrankt.|She has fallen ill with the flu.|die Grippe|an_a;an_d;mit;von|an_d|an die Grippe;an der Grippe;mit der Grippe;von der Grippe||an_d|erkrankt|Illnesses: an + dative (erkranken an, leiden an, sterben an).|B2
+an|Glaubst du ___?|Do you believe in ghosts?|Geister|an_a;an_d;auf_a;in_a|an_a|an Geister;an Geistern;auf Geister;in Geister||an_a|Glaubst|glauben an + accusative, not in.
+an|Mit seinen Fragen hat er sich ___ gewandt.|He took his questions to his teacher.|seine Lehrerin|an_a;an_d;zu;bei|an_a|an seine Lehrerin;an seiner Lehrerin;zu seiner Lehrerin;bei seiner Lehrerin||an_a|gewandt|sich wenden an + accusative = turn to someone for help.|B2
+an|Ich habe ___ gezweifelt.|I doubted his story.|seine Geschichte|an_a;an_d;ueber;von|an_d|an seine Geschichte;an seiner Geschichte;über seine Geschichte;von seiner Geschichte||an_d|gezweifelt||B2
+an|Erinnere mich bitte ___!|Please remind me about the appointment!|der Termin|an_a;an_d;auf_a;von|an_a|an den Termin;an dem Termin;auf den Termin;von dem Termin||an_a|Erinnere mich|
+auf|Wir warten noch ___.|We’re still waiting for the answer.|die Antwort|auf_a;auf_d;fuer;an_a|auf_a|auf die Antwort;auf der Antwort;für die Antwort;an die Antwort||auf_a|warten||A2
+auf|Ich freue mich schon ___.|I’m already looking forward to the holidays.|die Ferien|auf_a;auf_d;fuer;an_a|auf_a|auf die Ferien;auf den Ferien;für die Ferien;an die Ferien||auf_a|freue mich|sich freuen auf = look forward to something still to come.|A2
+auf|Pass gut ___ auf!|Look after your little brother!|dein kleiner Bruder|auf_a;auf_d;fuer;an_a|auf_a|auf deinen kleinen Bruder;auf deinem kleinen Bruder;für deinen kleinen Bruder;an deinen kleinen Bruder||auf_a|Pass|
+auf|Sie hat sich ___ spezialisiert.|She has specialised in paediatrics.|die Kinderheilkunde|auf_a;auf_d;in_a;in_d|auf_a|auf die Kinderheilkunde;auf der Kinderheilkunde;in die Kinderheilkunde;in der Kinderheilkunde||auf_a|spezialisiert|sich spezialisieren auf + accusative, not in.|B2
+auf|Ich verlasse mich ___.|I’m relying on your help.|deine Hilfe|auf_a;auf_d;an_a;mit|auf_a|auf deine Hilfe;auf deiner Hilfe;an deine Hilfe;mit deiner Hilfe||auf_a|verlasse mich|
+auf|Er ist neidisch ___.|He is jealous of his brother.|sein Bruder|auf_a;auf_d;von;ueber|auf_a|auf seinen Bruder;auf seinem Bruder;von seinem Bruder;über seinen Bruder||auf_a|neidisch|
+auf|Die Firma beharrt ___.|The company insists on payment.|die Zahlung|auf_a;auf_d;an_d;ueber|auf_d|auf die Zahlung;auf der Zahlung;an der Zahlung;über die Zahlung||auf_d|beharrt|beharren auf + dative, like bestehen auf.|C1
+ueber|Wir haben ___ gestritten.|We argued about money.|das Geld|ueber;ueber_d;von;mit|ueber|über das Geld;über dem Geld;von dem Geld;mit dem Geld||ueber_a|gestritten|
+ueber|Er beschwert sich ständig ___.|He keeps complaining about the food.|das Essen|ueber;ueber_d;von;bei|ueber|über das Essen;über dem Essen;vom Essen;beim Essen||ueber_a|beschwert sich|
+ueber|Sie lacht nie ___.|She never laughs at my jokes.|meine Witze|ueber;ueber_d;an_a;von|ueber|über meine Witze;über meinen Witzen;an meine Witze;von meinen Witzen||ueber_a|lacht|
+ueber|Hast du dich schon ___ informiert?|Have you found out about the train times yet?|die Zugzeiten|ueber;ueber_d;nach;von|ueber|über die Zugzeiten;über den Zugzeiten;nach den Zugzeiten;von den Zugzeiten||ueber_a|informiert|
+ueber|Wir müssen ___ reden.|We need to talk about the holiday.|der Urlaub|ueber;ueber_d;mit;an_a|ueber|über den Urlaub;über dem Urlaub;mit dem Urlaub;an den Urlaub||ueber_a|reden||A2
+ueber|Ich habe mich ___ gewundert.|I was surprised by his answer.|seine Antwort|ueber;ueber_d;von;auf_a|ueber|über seine Antwort;über seiner Antwort;von seiner Antwort;auf seine Antwort||ueber_a|gewundert||B2
+ueber|Sie spricht nicht gern ___.|She doesn’t like talking about her past.|ihre Vergangenheit|ueber;ueber_d;mit;an_a|ueber|über ihre Vergangenheit;über ihrer Vergangenheit;mit ihrer Vergangenheit;an ihre Vergangenheit||ueber_a|spricht|
+ueber|Wir haben uns ___ unterhalten.|We chatted about the weather.|das Wetter|ueber;ueber_d;von;mit|ueber|über das Wetter;über dem Wetter;vom Wetter;mit dem Wetter||ueber_a|unterhalten|
+ueber|Der Chef hat sich ___ aufgeregt.|The boss got worked up about the mistake.|der Fehler|ueber;ueber_d;von;an_a|ueber|über den Fehler;über dem Fehler;vom Fehler;an den Fehler||ueber_a|aufgeregt|
+ueber|Sie hat sich ___ lustig gemacht.|She made fun of my accent.|mein Akzent|ueber;ueber_d;an_a;von|ueber|über meinen Akzent;über meinem Akzent;an meinen Akzent;von meinem Akzent||ueber_a|lustig gemacht||B2
+ueber|Wir haben gestern ___ abgestimmt.|We voted on the proposal yesterday.|der Vorschlag|ueber;ueber_d;fuer;von|ueber|über den Vorschlag;über dem Vorschlag;für den Vorschlag;von dem Vorschlag||ueber_a|abgestimmt|abstimmen über = vote on; für = vote in favour.|B2
+akk|Ich bedanke mich ___.|Thank you for the invitation.|die Einladung|fuer;bei;zu;an_a|fuer|für die Einladung;bei der Einladung;zu der Einladung;an die Einladung||akk_prep|bedanke mich|The thing you thank for: für. The person: bei.
+akk|In dem Gespräch ging es ___.|The conversation was about my salary.|mein Gehalt|um;ueber;von;fuer|um|um mein Gehalt;über mein Gehalt;von meinem Gehalt;für mein Gehalt||akk_prep|ging es|es geht um = it is about.
+akk|Ich habe mich ___ verliebt.|I fell in love with my neighbour.|mein Nachbar|in_a;in_d;an_a;mit|in_a|in meinen Nachbarn;in meinem Nachbarn;an meinen Nachbarn;mit meinem Nachbarn||akk_prep|verliebt|sich verlieben in + accusative. Nachbar is an n-noun.
+akk|Er hat sich ___ gewehrt.|He fought back against the accusations.|die Vorwürfe|gegen;fuer;um;von|gegen|gegen die Vorwürfe;für die Vorwürfe;um die Vorwürfe;von den Vorwürfen||akk_prep|gewehrt||B2
+akk|Danke ___!|Thanks for the flowers!|die Blumen|fuer;zu;um;von|fuer|für die Blumen;zu den Blumen;um die Blumen;von den Blumen||akk_prep|Danke||A2
+akk|Kümmerst du dich ___?|Will you look after the plants?|die Pflanzen|um;fuer;auf_a;mit|um|um die Pflanzen;für die Pflanzen;auf die Pflanzen;mit den Pflanzen||akk_prep|Kümmerst du dich|
+akk|Wir bitten ___.|We ask for your understanding.|Ihr Verständnis|um;fuer;nach;von|um|um Ihr Verständnis;für Ihr Verständnis;nach Ihrem Verständnis;von Ihrem Verständnis||akk_prep|bitten|bitten um = ask for. (danken für = thank for.)
+akk|Sie interessiert sich nicht ___.|She isn’t interested in football.|der Fußball|fuer;an_a;an_d;ueber|fuer|für den Fußball;an den Fußball;am Fußball;über den Fußball||akk_prep|interessiert sich||A2
+akk|Wir haben uns ___ entschieden.|We decided against the trip.|die Reise|gegen;fuer;um;ueber|gegen|gegen die Reise;für die Reise;um die Reise;über die Reise||akk_prep|entschieden|
+akk|Die Eltern sorgen ___.|The parents take care of the children.|die Kinder|fuer;um;auf_a;mit|fuer|für die Kinder;um die Kinder;auf die Kinder;mit den Kindern||akk_prep|sorgen|sorgen für = take care of. (sich sorgen um = worry about.)
+akk|Er ist ___ geraten.|He got into a difficult situation.|eine schwierige Lage|in_a;in_d;an_a;auf_a|in_a|in eine schwierige Lage;in einer schwierigen Lage;an eine schwierige Lage;auf eine schwierige Lage||akk_prep|geraten|geraten in + accusative: you get into it.|B2
+dat|Das Buch handelt ___.|The book is about a young doctor.|ein junger Arzt|von;ueber;um;mit|von|von einem jungen Arzt;über einen jungen Arzt;um einen jungen Arzt;mit einem jungen Arzt||dat_prep|handelt|handeln von = be about (a book, a film). Or: In dem Buch geht es um …
+dat|Ich habe ___ aufgehört.|I’ve stopped smoking.|das Rauchen|mit;von;an_d;zu|mit|mit dem Rauchen;von dem Rauchen;am Rauchen;zum Rauchen||dat_prep|aufgehört|
+dat|Er gehört ___.|He is one of the best players.|die besten Spieler|zu;von;bei;unter|zu|zu den besten Spielern;von den besten Spielern;bei den besten Spielern;unter die besten Spieler||dat_prep|gehört|gehören zu = be one of. A plural dative adds -n.
+dat|Ich habe ___ gefragt.|I asked about the price.|der Preis|nach;von;ueber;um|nach|nach dem Preis;von dem Preis;über den Preis;um den Preis||dat_prep|gefragt|
+dat|Sie fürchtet sich ___.|She’s afraid of the dark.|die Dunkelheit|vor;von;an_d;fuer|vor|vor der Dunkelheit;von der Dunkelheit;an der Dunkelheit;für die Dunkelheit||dat_prep|fürchtet sich|
+dat|Ich gratuliere dir ___.|Congratulations on your new job.|die neue Stelle|zu;fuer;an_d;auf_a|zu|zur neuen Stelle;für die neue Stelle;an der neuen Stelle;auf die neue Stelle||dat_prep|gratuliere|
+dat|Der Salat besteht ___.|The salad consists of tomatoes and cheese.|Tomaten und Käse|aus;von;in_d;mit|aus|aus Tomaten und Käse;von Tomaten und Käse;in Tomaten und Käse;mit Tomaten und Käse||dat_prep|besteht|
+dawo|Der Termin? Ich habe gar nicht mehr ___ gedacht.|The appointment? I completely forgot about it.|an + der Termin|da;pp;wo;pq|da|daran;an ihn;woran;an wen||dawo_da|Der Termin|A thing: daran, not an ihn.
+dawo|Meine Kollegin? Ich ärgere mich oft ___.|My colleague? I often get annoyed with her.|über + meine Kollegin|da;pp;wo;pq|pp|darüber;über sie;worüber;über wen||dawo_pp|Meine Kollegin|
+dawo|___ hast du Angst? – Vor Spinnen.|What are you afraid of? – Spiders.|vor + what|da;pp;wo;pq|wo|Davor;Vor ihnen;Wovor;Vor wem||dawo_wo|Vor Spinnen|
+dawo|___ hast du gestern telefoniert? – Mit meiner Mutter.|Who did you phone yesterday? – My mother.|mit + who|da;pp;wo;pq|pq|Damit;Mit ihr;Womit;Mit wem||dawo_pq|Mit meiner Mutter|
+dawo|Ich habe heute keine Lust ___, zu kochen.|I don’t feel like cooking today.|auf + the zu-clause|da;pp;wo;pq|da|darauf;auf es;worauf;auf wen||dawo_dass|keine Lust|darauf points ahead to the zu-clause.
+dawo|Die Prüfung? Ich bereite mich gerade ___ vor.|The exam? I’m preparing for it right now.|auf + die Prüfung|da;pp;wo;pq|da|darauf;auf sie;worauf;auf wen||dawo_da|Die Prüfung|
+dawo|Dein Bruder? Ich habe lange nichts ___ gehört.|Your brother? I haven’t heard from him for ages.|von + dein Bruder|da;pp;wo;pq|pp|davon;von ihm;wovon;von wem||dawo_pp|Dein Bruder|
+dawo|___ träumst du? – Von einem eigenen Haus.|What do you dream of? – A house of my own.|von + what|da;pp;wo;pq|wo|Davon;Von ihm;Wovon;Von wem||dawo_wo|Von einem eigenen Haus|
+dawo|Er hat sich ___ beschwert, dass das Essen kalt war.|He complained that the food was cold.|über + the dass-clause|da;pp;wo;pq|da|darüber;über es;worüber;über wen||dawo_dass|beschwert|darüber points ahead to the dass-clause.
 `
 });
