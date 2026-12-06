@@ -204,7 +204,7 @@ ${optsHTML(q)}${done ? resultHTML(q, r) : ''}`;
     const er = Object.entries(errs).sort((a, b) => b[1] - a[1]);
     const tops = [...new Set(st.round.map(k => items[k].t))];
     const rows = COACH ? tops.map(t => { const a = COACH.state(CH.id, t), b = st.before ? st.before[t] : null; return `<li><span>${esc(NAMES[t])}</span><span class="mstate" data-st="${a.st}">${b === null || b === undefined ? '' : b + '% → '}<b>${a.pct}%</b> · ${COACH.LABEL[a.st]}</span></li>`; }).join('') : '';
-    return `<p class="meta"><span>End of the line</span></p><p class="big">${right}/${n}</p><p>${right === n ? 'Every task fully right.' : `${right} of ${n} tasks fully right.`}</p>
+    return `<p class="meta"><span>Round complete</span></p><p class="big">${right}/${n}</p><p>${right === n ? 'Every task fully right.' : `${right} of ${n} tasks fully right.`}</p>
 ${er.length ? `<h3 class="rh">Your mistakes in this round</h3><ul class="mlist">${er.map(([k, v]) => `<li><span>${esc(k)}</span><span class="mstate" data-st="weak"><b>${v}×</b></span></li>`).join('')}</ul>` : ''}
 ${rows ? `<h3 class="rh">${esc(LG.how || 'How you’re doing')}</h3><ul class="mlist">${rows}</ul>` : ''}
 <div class="btns" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px"><button class="btn go" data-act="new" id="again">${st.topic === 'smart' ? 'Next recommended round' : 'New round'}</button><a class="btn" href="${LG.root}${LG.code === 'ru' ? '' : LG.code + '/'}analysis/">Where you need help →</a></div>`;

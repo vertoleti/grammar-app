@@ -265,18 +265,26 @@ ${u ? `<a class="unow" href="course/#${u.id}" style="--u:${LVC[u.lv]}"><span cla
     ].filter(x => x[0]);
     put('library', lib.map(([h, t, w]) => `<li><a class="nx" href="${h}"><span class="nt"><b>${esc(t)}</b><small>${esc(w)}</small></span><span class="chev" aria-hidden="true"></span></a></li>`).join(''));
   }
-  // the grammar path: lessons in teaching order, unit by unit, each unit closed by its checkpoint
+  // the grammar path: lessons in teaching order, grouped by level, then by unit; each unit ends with its checkpoint.
+  // Every lesson names its topic area, because teaching order moves between areas (verbs, cases, prepositions …).
   function coursePath(est, lvl) {
-    const nx = K.nextLesson(lvl), b = K.badges(); let z = 0;
+    const nx = K.nextLesson(lvl), b = K.badges();
+    const STN = { new: '', started: 'Started', weak: 'Needs work', good: 'Good', mastered: 'Mastered' };
     const groups = []; K.UNITS.forEach(u => { const g = u.lv === 'C2' ? 'C1' : u.lv; let G = groups.find(x => x.lv === g); if (!G) groups.push(G = { lv: g, units: [] }); G.units.push(u); });
-    return `<div class="path">${groups.map(G => {
-      const ls = G.units.flatMap(u => u.lessons).map(K.lessonState), m = ls.filter(x => x.st === 'mastered').length, rv = ls.filter(x => x.review).length;
-      return `<section class="unit" style="--u:${LVC[G.lv]}" aria-label="${G.lv}">
-<header class="uhead"><div><span class="ueb">${G.lv === 'C1' ? 'C1 and above' : G.lv} · ${esc(lvName(G.lv))}</span><b>Lessons ${ls[0].num}–${ls[ls.length - 1].num}</b><small>${m} of ${ls.length} mastered${rv ? ` · ${rv} to review` : ''}</small></div><a class="uguide" href="grammar/" aria-label="Grammar guide">Guide</a></header>
-<ol class="nodes">${G.units.map(u => u.lessons.map(id => {
-        const x = K.lessonState(id), g = K.LESSONS[id], off = ZIG[z++ % ZIG.length], now = nx && nx.id === id, cls = now ? 'now' : x.review ? 'rev' : x.st === 'new' ? '' : x.st;
-        return `<li class="node ${cls}" style="--x:${off};--c:${LVC[G.lv]}"><a href="course/#${id}">${now ? '<span class="start">Start</span>' : ''}<span class="nb" aria-hidden="true">${x.review ? '↻' : x.st === 'mastered' ? '✓' : x.num}</span><span class="nl"><b>${esc(g.t)}</b><small>Lesson ${x.num}${x.review ? ' · review due' : x.n && x.pct != null ? ` · ${x.pct}%` : ''}</small></span></a></li>`;
-      }).join('') + `<li class="node chk${b[u.id] ? ' mastered' : ''}" style="--x:${ZIG[z++ % ZIG.length]};--c:${LVC[G.lv]}"><a href="checkpoint/#${u.id}"><span class="nb" aria-hidden="true">${b[u.id] ? u.badge.icon : '★'}</span><span class="nl"><b>Checkpoint · Unit ${unitNo(u)}</b><small>${b[u.id] ? `Passed · ${b[u.id].pct}%` : `Badge: ${esc(u.badge.name)}`}</small></span></a></li>`).join('')}</ol></section>`;
+    const row = id => {
+      const x = K.lessonState(id), g = K.LESSONS[id], a = K.areaOf(id), now = nx && nx.id === id;
+      const st = x.review ? 'rev' : x.st, pill = now ? '<span class="gst now">Next</span>' : x.review ? '<span class="gst rev">Review</span>' : STN[x.st] ? `<span class="gst st-${x.st}">${STN[x.st]}${x.pct != null && x.st !== 'mastered' ? ` · ${x.pct}%` : ''}</span>` : '';
+      return `<li><a class="grow s-${st}${now ? ' now' : ''}" href="course/#${id}"><span class="gn" aria-hidden="true">${x.st === 'mastered' && !x.review ? '✓' : x.review ? '↻' : x.num}</span><span class="gt"><b>${esc(g.t)}</b><small>Lesson ${x.num}${a ? ` · ${esc(a.short)}` : ''}</small></span>${pill}</a></li>`;
+    };
+    return `<div class="gpath">${groups.map(G => {
+      const ls = G.units.flatMap(u => u.lessons).map(K.lessonState), m = ls.filter(x => K.solid(x.st)).length;
+      return `<section class="glv" style="--u:${LVC[G.lv]}" aria-label="${G.lv}">
+<header class="glvh"><span class="glvb">${G.lv === 'C1' ? 'C1+' : G.lv}</span><span><b>${esc(lvName(G.lv))}</b><small>Lessons ${ls[0].num}–${ls[ls.length - 1].num} · ${m} of ${ls.length} done</small></span></header>
+${G.units.map(u => {
+        const us = u.lessons.map(K.lessonState), done = us.filter(x => K.solid(x.st)).length;
+        return `<div class="gunit"><a class="guh" href="course/#${u.id}"><span>Unit ${unitNo(u)}</span><b>${esc(u.title)}</b><small>${done}/${us.length}</small></a>
+<ol class="glist">${u.lessons.map(row).join('')}<li><a class="grow chk${b[u.id] ? ' s-mastered' : ''}" href="checkpoint/#${u.id}"><span class="gn" aria-hidden="true">${b[u.id] ? u.badge.icon : '★'}</span><span class="gt"><b>Checkpoint</b><small>${b[u.id] ? `Passed · ${b[u.id].pct}% · ${esc(u.badge.name)}` : `Earn the “${esc(u.badge.name)}” badge`}</small></span></a></li></ol></div>`;
+      }).join('')}</section>`;
     }).join('')}</div>`;
   }
   function reviewTab(v) {
@@ -316,11 +324,11 @@ ${lr.length ? `<h3 class="sh">Lessons to refresh</h3><ul class="nxl">${lr.slice(
     const box = $('week'); if (!box) return;
     const w = weekStats(v), mon = monday(new Date()), sun = new Date(mon); sun.setDate(sun.getDate() + 6);
     const fmt = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-    const diff = (a, b) => b == null ? '' : a > b ? `<i class="up">▲ ${a - b}</i>` : a < b ? `<i class="dn">▼ ${b - a}</i>` : '<i>same</i>';
+    const diff = (a, b) => b == null ? '' : a > b ? `<i class="up">▲ ${a - b}</i>` : a < b ? `<i class="dn">▼ ${b - a}</i>` : a ? '<i>same as last week</i>' : '';
     const cell = (n, label, cmp) => `<div><b>${n}</b><span>${label}</span>${cmp || ''}</div>`;
     box.innerHTML = `<div class="wkhead"><h4>This week</h4><small>${fmt(mon)} – ${fmt(sun)}</small></div>
 <div class="wkgrid">${cell(`${w.practised}<small>/7</small>`, 'days practised', diff(w.practised, w.last.practised))}${cell(w.answers, 'answers', diff(w.answers, w.last.answers))}${cell(w.words, 'words learned', w.last.words != null ? diff(w.words, w.last.words) : '')}${K ? cell(w.lessons, 'lessons solid', w.last.lessons != null ? diff(w.lessons, w.last.lessons) : '') : ''}</div>
-<p class="note">${w.badges ? `${plural(w.badges, 'badge')} earned this week. ` : ''}Last week: ${w.last.practised} days, ${w.last.answers} answers${w.last.words != null ? `, ${w.last.words} words` : ''}${K && w.last.lessons != null ? `, ${plural(w.last.lessons, 'lesson')}` : ''}. <a href="review/">Full weekly review →</a></p>`;
+<p class="note">${w.badges ? `${plural(w.badges, 'badge')} earned this week. ` : ''}${w.last.answers || w.last.practised ? `Last week: ${w.last.practised} days, ${w.last.answers} answers${w.last.words != null ? `, ${w.last.words} words` : ''}${K && w.last.lessons != null ? `, ${plural(w.last.lessons, 'lesson')}` : ''}. ` : 'Nothing logged last week. '}<a href="review/">Weekly review →</a></p>`;
     return w;
   }
   // once at the start of a week, Today shows how last week went

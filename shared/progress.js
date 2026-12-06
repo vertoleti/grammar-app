@@ -282,47 +282,114 @@ window.GRCourseBar = (function () {
   const esc = x => String(x == null ? '' : x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const path = h => { try { const u = new URL(h, location.href); return u.pathname.replace(/index\.html$/, ''); } catch (e) { return ''; } };
   const hash = h => { try { return new URL(h, location.href).hash; } catch (e) { return ''; } };
+  const herePath = () => location.pathname.replace(/index\.html$/, '');
+  const isCourse = () => /\/course\/$/.test(herePath());
   // which step of the saved unit this page is (the saved current step first, then an exact address, then the same page)
   function locate(c) {
-    const here = location.pathname.replace(/index\.html$/, ''), hh = location.hash;
+    const here = herePath(), hh = location.hash;
     const same = (s) => path(s.h) === here;
     if (c.steps[c.cur] && same(c.steps[c.cur]) && (!hash(c.steps[c.cur].h) || hash(c.steps[c.cur].h) === hh || c.steps[c.cur].kind !== 'lesson')) return c.cur;
     let i = c.steps.findIndex(s => same(s) && hash(s.h) === hh); if (i >= 0) return i;
-    if (c.lesson && c.lesson.items.some(s => path(s.h) === here)) return c.steps.findIndex(s => s.kind === 'lesson' && path(s.h) === path(c.lesson.href) && hash(s.h) === hash(c.lesson.href));
+    if (c.lesson && c.lesson.items.some(s => path(s.h) === here && (!hash(s.h) || hash(s.h) === hh))) return c.steps.findIndex(s => s.kind === 'lesson' && path(s.h) === path(c.lesson.href) && hash(s.h) === hash(c.lesson.href));
     return c.steps.findIndex(same);
   }
-  function html(c, i) {
-    const s = c.steps[i], n = c.steps.length, nx = c.steps.slice(i + 1).find(x => !x.done) || c.steps[i + 1];
-    const inLesson = c.lesson && c.lesson.items.some(x => path(x.h) === location.pathname.replace(/index\.html$/, ''));
-    const li = inLesson ? c.lesson.items.findIndex(x => path(x.h) === location.pathname.replace(/index\.html$/, '') && (!hash(x.h) || hash(x.h) === location.hash)) : -1;
-    const lnext = inLesson && li >= 0 ? c.lesson.items[li + 1] : null;
-    const go = lnext ? { t: lnext.s || lnext.t, h: lnext.h, lesson: true } : nx ? { t: nx.s || nx.t, h: nx.h } : { t: 'Back to the unit', h: c.unit.href };
+  // where this page sits: step i of the unit and, inside a lesson, part li of the lesson
+  function where(c) {
+    if (!c || !c.steps || !c.unit) return null;
+    const i = typeof c.at === 'number' ? c.at : locate(c); if (i < 0) return null;
+    const inLesson = !isCourse() && c.lesson && c.steps[i] && c.steps[i].kind === 'lesson' && path(c.steps[i].h) === path(c.lesson.href) && hash(c.steps[i].h) === hash(c.lesson.href) && c.lesson.items.some(x => path(x.h) === herePath());
+    let li = -1;
+    if (inLesson) li = c.lesson.items.findIndex(x => path(x.h) === herePath() && (!hash(x.h) || hash(x.h) === location.hash));
+    if (inLesson && li < 0) return null;   // the same exercise page, but another topic: not part of this lesson
+    return { i, li, inLesson, onLessonPage: isCourse() && c.steps[i] && c.steps[i].kind === 'lesson' };
+  }
+  const KINDTAG = { words: 'Words for this unit', read: 'Reading', dialog: 'Dialogue', pron: 'Pronunciation', write: 'Writing', check: 'Unit checkpoint' };
+  // what comes next, and after that: { now, next, then }, each { tag, t, sub, h, kind, same }
+  function plan(c, w, skipParts) {
+    const st = c.steps, cur = st[w.i], n = c.lesson && c.lesson.items.length;
+    const lessonArea = cur && cur.kind === 'lesson' ? (cur.a || (c.lesson && c.lesson.area) || '') : '';
+    const stepItem = (x, k) => {
+      if (!x) return null;
+      if (x.kind === 'lesson') {
+        const same = lessonArea && x.a === lessonArea;
+        return { tag: `Next lesson · ${same ? 'same topic: ' + x.a : x.a ? 'new topic: ' + x.a : 'grammar'}`, t: x.t, sub: x.x || '', h: x.h, kind: 'lesson', same: !!same, k };
+      }
+      return { tag: `Unit ${c.unit.n} · ${KINDTAG[x.kind] || x.s || ''}`, t: x.kind === 'check' ? 'Checkpoint' : x.t, sub: '', h: x.h, kind: x.kind, k };
+    };
+    const after = from => { for (let k = from; k < st.length; k++) if (!st[k].done) return stepItem(st[k], k); return null; };
+    const out = [];
+    if (w.inLesson && w.li >= 0) for (let k = w.li + 1; k < n; k++) { const x = c.lesson.items[k]; out.push({ tag: `Same lesson · part ${k + 1} of ${n}`, t: x.t, sub: x.d || '', h: x.h, kind: 'part', same: true, lk: k }); }
+    else if (w.onLessonPage && n && !skipParts) out.push({ tag: `This lesson · part 1 of ${n}`, t: c.lesson.items[0].t, sub: c.lesson.items[0].d || '', h: c.lesson.items[0].h, kind: 'part', same: true, lk: 0 });
+    const a = after(w.i + 1); if (a) out.push(a);
+    if (a) { const b = after(a.k + 1); if (b) out.push(b); }
+    if (!a) out.push({ tag: `Unit ${c.unit.n}`, t: 'Back to the unit', sub: 'See what’s left and the checkpoint', h: c.unit.href, kind: 'unit' });
+    const now = cur ? { t: cur.kind === 'lesson' && c.lesson ? `Lesson ${c.lesson.n} · ${c.lesson.title}` : cur.t, part: w.inLesson && w.li >= 0 && n > 1 ? `part ${w.li + 1} of ${n}` : '', area: lessonArea } : null;
+    return { now, next: out[0], then: out[1] || null };
+  }
+  // the "Up next" card for the end of a round (engine) or the bottom of a lesson page.
+  // o = { again: '<button…>' (a button for another round), weak: true when the topic still needs work, pct }
+  function upNext(o) {
+    o = o || {}; const c = get(), w = where(c); if (!w) return '';
+    const p = plan(c, w, o.afterLesson); if (!p.next) return '';
+    const link = (x, main) => `<a class="upn-item${main ? ' main' : ''}" href="${esc(x.h)}" data-upn="${x.kind === 'part' ? 'l' : 's'}"${x.lk != null ? ` data-lk="${x.lk}"` : ''}><span class="upn-tag${x.same ? '' : ' new'}">${esc(x.tag)}</span><b>${esc(x.t)}</b>${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</a>`;
+    const nowLine = p.now ? `<p class="upn-now"><span>You’re in</span> <b>${esc(p.now.t)}</b>${p.now.part ? ` · ${esc(p.now.part)}` : ''}${p.now.area ? ` <span class="upn-area">${esc(p.now.area)}</span>` : ''}</p>` : '';
+    const advice = o.weak ? `<p class="upn-advice">${o.pct != null ? `${o.pct}% right so far. ` : ''}One more round is a good idea before you move on, but you can go on whenever you like.</p>` : '';
+    const btns = o.weak && o.again ? `${o.again}<a class="btn" href="${esc(p.next.h)}" data-upn="${p.next.kind === 'part' ? 'l' : 's'}"${p.next.lk != null ? ` data-lk="${p.next.lk}"` : ''}>Go on anyway</a>`
+      : `<a class="btn go" href="${esc(p.next.h)}" data-upn="${p.next.kind === 'part' ? 'l' : 's'}"${p.next.lk != null ? ` data-lk="${p.next.lk}"` : ''}>Continue →</a>${o.again || ''}`;
+    if (o.afterLesson) return `<section class="upnext quiet" aria-label="After this lesson"><p class="upn-h">After this lesson</p>${link(p.next, true)}${p.then ? `<p class="upn-h small">Then</p>${link(p.then, false)}` : ''}</section>`;
+    return `<section class="upnext" aria-label="Up next">${nowLine}<p class="upn-h">Up next</p>${link(p.next, true)}${p.then ? `<p class="upn-h small">After that</p>${link(p.then, false)}` : ''}${advice}<div class="upn-btns">${btns}</div></section>`;
+  }
+  function html(c, w) {
+    const i = w.i, n = c.steps.length, p = plan(c, w), nx = p.next;
+    const label = !nx ? 'Back to the unit' : nx.kind === 'part' ? `Next: part ${nx.lk + 1} · ${(c.lesson.items[nx.lk].s || nx.t)}` : nx.kind === 'unit' ? 'Back to the unit' : `Next: ${(c.steps[nx.k] && c.steps[nx.k].s) || nx.t}`;
+    const nowTxt = w.inLesson ? (w.li >= 0 && c.lesson.items[w.li] ? esc(c.lesson.items[w.li].s || c.lesson.items[w.li].t) : '') : `<b>Now:</b> ${esc(c.steps[i].s || c.steps[i].t)}`;
     return `<div class="cbar-w">
 <div class="cbar-top"><a class="cbar-unit" href="${esc(c.unit.href)}"><span class="cbar-lv">Unit ${c.unit.n} · ${esc(c.unit.lv)}</span><b>${esc(c.unit.title)}</b></a><span class="cbar-count">Step ${i + 1} of ${n}</span></div>
 <ol class="cbar-seg" aria-label="Steps in this unit">${c.steps.map((x, k) => `<li class="${k === i ? 'cur' : x.done ? 'did' : ''}" title="${esc(x.t)}"></li>`).join('')}</ol>
-<div class="cbar-now"><span>${inLesson ? `<b>Lesson ${c.lesson.n}</b>${li >= 0 && c.lesson.items.length > 1 ? ` · part ${li + 1} of ${c.lesson.items.length}` : ''}` : `<b>Now:</b> ${esc(s.s || s.t)}`}</span><a class="cbar-next" href="${esc(go.h)}" data-cbar="${go.lesson ? 'l' : 's'}">${go.h === c.unit.href ? 'Back to the unit' : `Next: ${esc(go.t)}`} →</a></div></div>`;
+<div class="cbar-now"><span>${nowTxt}</span>${nx ? `<a class="cbar-next" href="${esc(nx.h)}" data-upn="${nx.kind === 'part' ? 'l' : 's'}"${nx.lk != null ? ` data-lk="${nx.lk}"` : ''}>${esc(label)} →</a>` : ''}</div></div>`;
+  }
+  // following a "next" link moves the saved position along, so the next page knows where it is
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-upn]'); if (!a) return;
+    const cc = get(); if (!cc) return;
+    if (a.dataset.upn === 'l') { if (cc.lesson) cc.lesson.cur = +a.dataset.lk || 0; const k = cc.steps.findIndex(x => x.kind === 'lesson' && cc.lesson && x.h === cc.lesson.href); if (k >= 0) cc.cur = k; }
+    else { const k = cc.steps.findIndex(x => x.h === a.getAttribute('href')); if (k >= 0) cc.cur = k; }
+    put(cc);
+  });
+  // a drill opened from a lesson is titled by the lesson, and its back arrow leads to the lesson, not the list of exercises
+  let orig = null;
+  function restore() {
+    if (!orig) return; const [m, h, sb, back] = orig.els;
+    if (m) { m.textContent = orig.m; m.setAttribute('href', orig.mh); } if (h) h.textContent = orig.h; if (sb) sb.innerHTML = orig.sb; if (back) back.setAttribute('href', orig.bh);
+    document.body.classList.remove('in-lesson');
+  }
+  function retitle(c, w) {
+    if (!w.inLesson) { restore(); return; }
+    if (!orig) { const els = ['.head .brand .m', '.head h1', '.head .sub', '.topnav .back'].map(q => document.querySelector(q)); orig = { els, m: els[0] && els[0].textContent, mh: els[0] && els[0].getAttribute('href'), h: els[1] && els[1].textContent, sb: els[2] && els[2].innerHTML, bh: els[3] && els[3].getAttribute('href') }; }
+    const m = document.querySelector('.head .brand .m'), h = document.querySelector('.head h1'), sb = document.querySelector('.head .sub'), back = document.querySelector('.topnav .back');
+    const part = w.li >= 0 ? c.lesson.items[w.li] : null, n = c.lesson.items.length;
+    if (m) { m.textContent = c.lesson.n; m.setAttribute('href', c.lesson.href); m.setAttribute('aria-label', 'Back to the lesson'); m.title = 'Back to the lesson'; }
+    if (h) h.textContent = c.lesson.title;
+    if (sb) { const cnt = sb.querySelector('#count'); sb.textContent = `Lesson ${c.lesson.n}${part && n > 1 ? ` · part ${w.li + 1} of ${n}` : ''}`; if (cnt) sb.appendChild(cnt); }
+    if (back) { back.setAttribute('href', c.lesson.href); back.setAttribute('aria-label', 'Back to the lesson'); back.title = 'Back to the lesson'; }
+    document.body.classList.add('in-lesson');
   }
   function draw(c, host) {
-    if (!c || !c.steps || !c.unit) return false;
-    const i = typeof c.at === 'number' ? c.at : locate(c); if (i < 0) return false;
-    if (i !== c.cur && c.at === undefined) { c.cur = i; put(c); }
+    const w = where(c); if (!w) return false;
+    if (w.i !== c.cur && c.at === undefined) { c.cur = w.i; put(c); }
     const old = document.querySelector('.cbar'); if (old) old.remove();
     const el = document.createElement('nav'); el.className = 'cbar'; el.setAttribute('aria-label', 'Your place in this unit');
-    el.innerHTML = html(c, i);
-    el.addEventListener('click', e => {
-      const a = e.target.closest('a.cbar-next'); if (!a) return;
-      const cc = get() || c; if (a.dataset.cbar === 'l') { if (cc.lesson) cc.lesson.cur = (cc.lesson.cur || 0) + 1; }
-      else { const k = cc.steps.findIndex(x => x.h === a.getAttribute('href')); if (k >= 0) cc.cur = k; }
-      put(cc);
-    });
-    if (host) host.prepend(el); else document.body.prepend(el);
+    el.innerHTML = html(c, w);
+    const top = document.querySelector('header.top');
+    if (host) host.prepend(el); else if (top) top.after(el); else document.body.prepend(el);
+    retitle(c, w);
     document.body.classList.add('has-cbar');
     return true;
   }
-  function init() { if (/\/course\/$/.test(location.pathname.replace(/index\.html$/, ''))) return; const c = get(); if (c) draw(c); }
+  function init() { if (isCourse()) return; const c = get(); if (c) draw(c); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  addEventListener('hashchange', () => { const c = get(); if (c && !/\/course\/$/.test(location.pathname)) { if (!draw(c)) { const o = document.querySelector('.cbar'); if (o) o.remove(); } } });
-  return { get, put, draw, KEY };
+  addEventListener('hashchange', () => { const c = get(); if (c && !isCourse()) { if (!draw(c)) { const o = document.querySelector('.cbar'); if (o) o.remove(); restore(); } } });
+  return { get, put, draw, upNext, where: () => where(get()), KEY };
 })();
 
 // ---------- report a question: one tap after any answer; reports are kept and sent from Me as a GitHub issue ----------

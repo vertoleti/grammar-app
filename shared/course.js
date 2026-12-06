@@ -24,7 +24,7 @@
   // what the course bar on other pages needs to know about this unit
   function unitCtx(u, S) {
     const i = K.UNITS.indexOf(u), href = s => s.kind === 'lesson' ? `#${s.id}` : '../' + K.stepHref(u, s);
-    return { unit: { id: u.id, n: i + 1, title: u.title, lv: u.lv, href: abs('#' + u.id) }, steps: S.steps.map(s => ({ t: s.kind === 'lesson' ? `Lesson ${K.NUM[s.id]}: ${s.title}` : s.title, s: s.kind === 'lesson' ? `Lesson ${K.NUM[s.id]}` : KIND[s.kind], h: abs(href(s)), done: !!s.done, kind: s.kind })), cur: 0 };
+    return { unit: { id: u.id, n: i + 1, title: u.title, lv: u.lv, href: abs('#' + u.id) }, steps: S.steps.map(s => ({ t: s.kind === 'lesson' ? `Lesson ${K.NUM[s.id]}: ${s.title}` : s.title, s: s.kind === 'lesson' ? `Lesson ${K.NUM[s.id]}` : KIND[s.kind], h: abs(href(s)), done: !!s.done, kind: s.kind, id: s.id || '', a: s.kind === 'lesson' && K.areaOf(s.id) ? K.areaOf(s.id).short : '', x: s.kind === 'lesson' ? s.sub || '' : '' })), cur: 0 };
   }
   function unitView(u) {
     const S = K.unitState(u), b = K.badges()[u.id], i = K.UNITS.indexOf(u), prev = K.UNITS[i - 1], next = K.UNITS[i + 1];
@@ -78,15 +78,19 @@ ${extra.length ? `<h3 class="sh">More reading</h3><ul class="ulinks">${extra.map
     if (G.genus) items.push({ h: '../genus/', t: 'der · die · das', sub: 'A fast drill for the gender of common nouns' });
     items.push({ h: '../sentences/', t: 'Whole sentences', sub: 'Translate, order and write whole sentences' });
     const drillsDone = items.filter(x => x.st === 'good' || x.st === 'mastered').length, nDrills = G.d.length;
-    $('main').innerHTML = `<section class="uhero lesson" style="--u:var(--lv-${G.lv})"><p class="eyebrow">Lesson ${K.NUM[id]} · ${G.lv}</p><h2>${esc(G.t)}</h2><p class="lex" lang="${L}">${esc(G.ex)}</p>
+    $('main').innerHTML = `<section class="uhero lesson" style="--u:var(--lv-${G.lv})"><p class="eyebrow">Lesson ${K.NUM[id]} · ${G.lv}${K.areaOf(id) ? ` · ${esc(K.areaOf(id).name)}` : ''}</p><h2>${esc(G.t)}</h2><p class="lex" lang="${L}">${esc(G.ex)}</p>
 <div class="lstat"><span class="spill st-${s.review ? 'rev' : s.st}">${s.review ? 'Review due' : ST[s.st]}</span>${s.pct != null ? `<span>${s.pct}% right lately</span>` : ''}<span>${drillsDone} of ${nDrills} drill${nDrills > 1 ? 's' : ''} solid</span>${s.due ? `<span>${s.due} rule${s.due > 1 ? 's' : ''} due</span>` : ''}</div>
 ${s.review ? `<a class="cta" href="../mix/">Review now</a>` : ''}</section>
 <section class="xcard rule"><p class="eyebrow">1 · The rule</p><div id="rule" lang="en"><p class="note">Loading the rule…</p></div><p class="more"><a href="../grammar/#${G.g}">Open in the grammar guide →</a></p></section>
 <h3 class="sh">2 · Practise</h3><ol class="usteps">${items.map((x, k) => `<li class="${x.st === 'mastered' ? 'is-done' : ''}"><a href="${x.h}" data-li="${k}"><span class="sic" aria-hidden="true">${x.st === 'mastered' ? '✓' : k + 1}</span><span class="stx"><b>${esc(x.t)}</b><small>${esc(x.sub)}</small>${x.st ? `<span class="spill st-${x.st}">${ST[x.st]}${x.pct != null ? ` · ${x.pct}%` : ''}</span>` : ''}</span><span class="chev" aria-hidden="true"></span></a></li>`).join('')}</ol>
 <nav class="unav">${prev ? `<a href="#${prev}">← Lesson ${K.NUM[prev]}</a>` : '<span></span>'}<a href="#${u.id}">Unit ${ui + 1}</a>${next ? `<a href="#${next}">Lesson ${K.NUM[next]} →</a>` : '<span></span>'}</nav>`;
     const ctx = unitCtx(u, S); ctx.cur = at;
-    let nd = 0; ctx.lesson = { n: K.NUM[id], title: G.t, href: abs('#' + id), items: items.map(x => ({ t: x.t, s: /^Drill/.test(x.t) ? (G.d.length > 1 ? `Drill ${++nd}` : 'Drill') : /^Table/.test(x.t) ? 'Table' : /^Whole/.test(x.t) ? 'Sentences' : x.t, h: abs(x.h) })), cur: 0 };
-    if (window.GRCourseBar) { GRCourseBar.put(ctx); GRCourseBar.draw(Object.assign({}, ctx, { at }), $('main')); const nb = document.querySelector('.cbar .cbar-now span'); if (nb) nb.innerHTML = `<b>Now:</b> Lesson ${K.NUM[id]}`; }
+    let nd = 0; ctx.lesson = { n: K.NUM[id], title: G.t, href: abs('#' + id), area: K.areaOf(id) ? K.areaOf(id).short : '', items: items.map(x => ({ t: x.t, d: x.sub || '', s: /^Drill/.test(x.t) ? (G.d.length > 1 ? `Drill ${++nd}` : 'Drill') : /^Table/.test(x.t) ? 'Table' : /^Whole/.test(x.t) ? 'Sentences' : x.t, h: abs(x.h) })), cur: 0 };
+    if (window.GRCourseBar) {
+      GRCourseBar.put(ctx); GRCourseBar.draw(Object.assign({}, ctx, { at }), $('main')); const nb = document.querySelector('.cbar .cbar-now span'); if (nb) nb.innerHTML = `<b>Now:</b> Lesson ${K.NUM[id]}`;
+      const c2 = Object.assign({}, ctx, { at }); GRCourseBar.put(c2); const card = GRCourseBar.upNext({ afterLesson: true }); GRCourseBar.put(ctx);
+      const nav = document.querySelector('#main .unav'); if (card && nav) nav.insertAdjacentHTML('beforebegin', card);
+    }
     guide().then(doc => {
       const sec = doc.getElementById(G.g), box = $('rule'); if (!box) return;
       if (!sec) { box.innerHTML = '<p class="note">Open the grammar guide for this rule.</p>'; return; }

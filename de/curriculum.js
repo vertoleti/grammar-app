@@ -78,6 +78,17 @@ window.CURRICULUM = {
     g64: { t: 'Adjectives with a case', ex: 'sich einer Sache bewusst sein', lv: 'C1', g: 'adjective-objects', d: ['de-pro:adjrek'] },
     g65: { t: 'Nominal style', ex: 'nach der Ankunft des Zuges', lv: 'C2', g: 'nominal-style', d: ['de-pro:nom'] }
   },
+  // topic areas: lessons in teaching order jump between areas, so every lesson names its area (shown on the Grammar tab and in “Up next”)
+  areas: {
+    verbs: { name: 'Verbs and tenses', short: 'Verbs', lessons: 'g01 g02 g09 g10 g12 g14 g15 g16 g17 g28 g36 g50 g53 g60' },
+    nouns: { name: 'Nouns, articles and cases', short: 'Nouns and cases', lessons: 'g04 g05 g06 g07 g11 g19 g23 g24 g43 g44 g48' },
+    adj: { name: 'Adjectives', short: 'Adjectives', lessons: 'g27 g37 g52 g57 g64' },
+    prep: { name: 'Prepositions', short: 'Prepositions', lessons: 'g20 g21 g22 g25 g40 g41 g47 g49 g51 g58' },
+    time: { name: 'Saying when and how long', short: 'Time', lessons: 'g13 g18 g30 g31' },
+    sent: { name: 'Sentences and connectors', short: 'Sentences', lessons: 'g03 g08 g26 g29 g33 g34 g35 g38 g39 g55 g62 g63' },
+    mood: { name: 'Konjunktiv and passive', short: 'Konjunktiv and passive', lessons: 'g32 g42 g45 g46 g56 g61' },
+    style: { name: 'Advanced style', short: 'Style', lessons: 'g54 g59 g65' }
+  },
   units: [
     { id: 'u1', lv: 'A1', title: 'Hello, I’m new here', can: 'Say who you are, where you’re from and where you live',
       lessons: ['g01', 'g02', 'g03', 'g04'], words: { theme: 'people', label: 'People' }, read: 'de-a1-hallo', extra: ['de-s1'],

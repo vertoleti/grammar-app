@@ -2,6 +2,14 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v76 · Always know what comes next (December 2026)
+
+- **Up next** at the end of every round inside a unit (drills and whole sentences): where you are (lesson, part, topic area), what comes next and what comes after that, each labelled “Same lesson · part 2 of 2”, “Next lesson · same topic: Nouns and cases”, “Next lesson · new topic: Verbs” or “Unit 2 · Words for this unit”. If the topic still needs work, “One more round” comes first and “Go on anyway” second. Lesson pages end with “After this lesson”.
+- **Topic areas** (`areas` in `de/curriculum.js`, `GRCourse.areaOf`): every lesson belongs to one of eight areas (Verbs, Nouns and cases, Adjectives, Prepositions, Time, Sentences, Konjunktiv and passive, Style), shown on the Grammar tab, the lesson page and in Up next.
+- **Grammar tab** regrouped: level, then unit, then its lessons as a plain list with area and status, then the unit’s checkpoint. The zigzag path is gone.
+- **Drills inside a lesson** are titled by the lesson (“Plural nouns · Lesson 6 · part 1 of 2”), the back arrow goes to the lesson, the level/topic chips are hidden and the course bar sits under the header. A drill page opened for another topic no longer borrows the lesson’s title.
+- **Cleanup:** three answer options stack in one column; “End of the line” and “Station 3 of 10” are now “Round complete” and “3 of 10”; This week on Me is a 2×2 grid with no “same” when there’s nothing to compare; a young streak tree is drawn close up instead of in a big empty box; lesson and unit navigation are pills instead of underlined links.
+
 ## v75 · Checked sentences, reports, weekly summary, 370 more items (December 2026)
 
 - **Sentence review:** every German drill item was read through. About 20 were rewritten because a second option was also correct (passive with an agent, ab/bis/bei/gegen with times, word order with abfahren …), and items where German allows both now accept both (manche alte/alten, laut + genitive/dative, ab nächsten/nächstem Montag, ich solle/sollte, als sei/wäre). Whole-sentence practice accepts more correct translations; four irgend- items no longer mark ein as wrong.

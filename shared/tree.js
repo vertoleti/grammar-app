@@ -73,7 +73,8 @@
     let birds = '';
     if (n >= 60) { const bn = Math.min(3, 1 + Math.floor((n - 60) / 100)); for (let i = 0; i < bn; i++) { const x = 40 + i * 52 + gr() * 20, y = 18 + gr() * 18; birds += `<path class="bd" d="M${x.toFixed(1)} ${y.toFixed(1)}q3 -3 6 0q3 -3 6 0"/>`; } }
     const from = seen < 0 ? .35 : seen < n ? Math.min(.86, Math.max(.5, Math.sqrt(G(seen) / G(n)))) : 1;   // the size it had when you last looked
-    return `<svg class="tree" viewBox="0 0 200 200" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${stage(n)[1]}, ${n} day streak">
+    const vb = n < 3 ? '40 120 120 80' : n < 7 ? '20 60 160 140' : '0 0 200 200';   // a young tree is shown close up, so the box isn’t mostly empty
+    return `<svg class="tree" viewBox="${vb}" preserveAspectRatio="xMidYMax meet" role="img" aria-label="${stage(n)[1]}, ${n} day streak">
 <ellipse class="gd" cx="100" cy="188" rx="${(40 + Math.min(40, n / 2)).toFixed(0)}" ry="7"/>${gd}${birds}
 <g class="crown" style="--from:${from.toFixed(2)}"><g transform="translate(100 186) scale(${sc.toFixed(3)}) translate(-100 -186)">${br}${lv}</g></g></svg>`;
   }
@@ -88,7 +89,7 @@
       ? `Your streak ended, so a new tree starts. Your record is ${best} day${best === 1 ? '' : 's'}.`
       : today.met ? 'Grown today. Come back tomorrow to make it bigger.'
       : `Answer ${left} more today to grow it${n ? ' and keep your streak' : ''}.`;
-    el.innerHTML = `<div class="treebox">${svg(n, seen)}</div>
+    el.innerHTML = `<div class="treebox${n < 3 ? ' young' : n < 7 ? ' mid' : ''}">${svg(n, seen)}</div>
 <div class="treetxt"><div class="trow"><p class="tbig">${n}<span> day${n === 1 ? '' : 's'}</span></p><div><span class="eyebrow">Your streak tree</span><b>${st[1]}</b>
 <small>${nx ? `${nx[0] - n} more day${nx[0] - n === 1 ? '' : 's'} to ${nx[1].toLowerCase()}` : 'Fully grown'}${best > n ? ` · record ${best}` : ''}</small></div></div>
 <p class="tmsg${today.met ? ' ok' : ''}">${msg}</p></div>`;

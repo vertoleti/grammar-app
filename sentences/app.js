@@ -163,7 +163,7 @@ function render(anim) {
 }
 function qHTML() {
   const q = cur(), r = st.result;
-  const meta = `<div class="meta"><span>${q.lv}${r ? ' · ' + MODES[q.m].split(' · ')[1] : ''}</span><span>Station ${st.i + 1} of ${st.round.length}</span></div>`;
+  const meta = `<div class="meta"><span>${q.lv}${r ? ' · ' + MODES[q.m].split(' · ')[1] : ''}</span><span>${st.i + 1} / ${st.round.length}</span></div>`;
   let body = '', fb = '';
   if (q.m === 'tr') {
     body = `<p class="en big-en">${esc(q.en)}</p><h2 class="ask">Translate into ${LG.en || 'Russian'}</h2>` + (r ? '' : `<form class="type" id="f"><input id="ans" lang="${LG.code}" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="${LG.t ? LG.t.translateTo : 'Напишите по-русски…'}" value="${esc(st.typed)}"><button class="btn go">Check</button></form>`);
@@ -198,10 +198,11 @@ function endHTML() {
   const used = [...new Set(st.round.map(k => Q[k].m))];
   const rows = COACH ? used.map(m => { const a = COACH.state(ID, m, s), b = st.before[m]; const d = b === null || b === undefined || a.pct === null ? '' : a.pct > b ? ` <span class="up">▲ ${a.pct - b}</span>` : a.pct < b ? ` <span class="down">▼ ${b - a.pct}</span>` : ''; return `<li><span>${MODES[m]}</span><span class="mstate" data-st="${a.st}"><b>${a.pct === null ? '—' : a.pct + '%'}</b>${d} · ${COACH.LABEL[a.st]}</span></li>`; }).join('') : '';
   const miss = st.round.map((k, j) => ({ q: Q[k], r: st.res[j] })).filter(o => !o.r || !o.r.ok);
-  return `<p class="meta"><span>End of the line</span></p><p class="big">${ok}/${n}</p><p>${ok === n ? 'A clean run.' : `${n - ok} to look at again. Mistakes come back in later rounds.`}</p>
+  const upn = window.GRCourseBar && GRCourseBar.where() ? GRCourseBar.upNext({ again: '<button class="btn" data-act="new">Another round</button>' }) : '';
+  return `<p class="meta"><span>Round complete</span></p><p class="big">${ok}/${n}</p><p>${ok === n ? 'A clean run.' : `${n - ok} to look at again. Mistakes come back in later rounds.`}</p>
 ${rows ? `<h3 class="rh">${LG.how}</h3><ul class="mlist">${rows}</ul>` : ''}
 ${miss.length ? `<h3 class="rh">Worth another look</h3><ul class="misses">${miss.map(o => `<li><span lang="${LG.code}">${esc(o.q.ru)}</span>${o.q.en ? `<br><span class="note">${esc(o.q.en)}</span>` : `<br><span class="note">${esc(o.q.why)}</span>`}</li>`).join('')}</ul>` : ''}
-<div class="row" style="margin-top:16px"><button class="btn go" data-act="new">New round</button><a class="btn" href="../">All exercises</a></div>`;
+${upn || `<div class="row" style="margin-top:16px"><button class="btn go" data-act="new">New round</button><a class="btn" href="../">All exercises</a></div>`}`;
 }
 
 // ---------- events ----------

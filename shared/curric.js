@@ -12,6 +12,9 @@
   // lesson number in teaching order (the order lessons appear across the units)
   const NUM = {}; let n = 0; UNITS.forEach(u => u.lessons.forEach(id => { if (!NUM[id]) NUM[id] = ++n; }));
   const unitOf = {}; UNITS.forEach(u => u.lessons.forEach(id => { unitOf[id] = u; }));
+  // topic area of a lesson (CURRICULUM.areas), e.g. { k: 'verbs', name: 'Verbs and tenses', short: 'Verbs', i: 3, n: 14 } (the 3rd of 14 verb lessons)
+  const AREA = {}; Object.entries(CU.areas || {}).forEach(([k, a]) => { const ids = a.lessons.split(' ').sort((x, y) => (NUM[x] || 0) - (NUM[y] || 0)); ids.forEach((id, i) => { AREA[id] = { k, name: a.name, short: a.short || a.name, i: i + 1, n: ids.length }; }); });
+  const areaOf = id => AREA[id] || null;
   const split = d => { const [line, rest] = d.split(':'); const [topic, sub] = rest.split('/'); return { line, topic, sub }; };
 
   // ---------- lessons ----------
@@ -78,5 +81,5 @@
   // checkpoint: the drill topics of a unit
   const checkTopics = u => [...new Set(u.lessons.flatMap(id => LESSONS[id].d.map(d => d.split('/')[0])))].map(split);
 
-  window.GRCourse = { CU, LESSONS, UNITS, NUM, unitOf, split, lessonState, reviewsDue, unitSteps, unitState, currentUnit, nextLesson, stepHref, badges, award, markStep, checkTopics, solid, P };
+  window.GRCourse = { areaOf, CU, LESSONS, UNITS, NUM, unitOf, split, lessonState, reviewsDue, unitSteps, unitState, currentUnit, nextLesson, stepHref, badges, award, markStep, checkTopics, solid, P };
 })();

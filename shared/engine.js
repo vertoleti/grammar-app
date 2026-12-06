@@ -155,7 +155,7 @@ function render() {
     tr.innerHTML = `<div class="rail"><i style="width:${pct}%"></i></div><div class="stops">${st.round.map((_, k) => { const r = st.res[k]; const c = k === st.i && st.i < n ? 'now' : r && r.f !== undefined ? (r.a && r.f ? 'ok' : 'bad') : ''; return `<span class="st ${c}"></span>`; }).join('')}</div>`;
   } else {
     tr.className = 'track long';
-    tr.innerHTML = `<div class="rail"><i style="width:${pct}%"></i></div><span class="cnt">Station ${Math.min(st.i + 1, n)} of ${n}</span>`;
+    tr.innerHTML = `<div class="rail"><i style="width:${pct}%"></i></div><span class="cnt">${Math.min(st.i + 1, n)} of ${n}</span>`;
   }
   const card = $('card');
   card.innerHTML = !n ? emptyHTML() : st.i >= n ? endHTML() : qHTML();
@@ -264,13 +264,14 @@ function endHTML() {
   const one = ONE(), right = st.res.filter(r => r.a && r.f).length;
   const tot = one ? right : st.res.reduce((s, r) => s + (r.a ? 1 : 0) + (r.f ? 1 : 0), 0), max = one ? n : n * 2;
   const ms = st.round.map((k, j) => ({ q: Q[k], r: st.res[j] })).filter(o => !(o.r.a && o.r.f));
-  return `<p class="meta"><span>End of the line</span></p><p class="big">${tot}/${max}</p>
-<p>${tot === max ? 'A perfect ride: every answer right.' : one ? `You got ${right} of ${n} right.` : `You got ${st.res.filter(r => r.a).length} of ${n} choices and ${st.res.filter(r => r.f).length} of ${n} forms right.`}</p>
+  const inCourse = !!(window.GRCourseBar && GRCourseBar.where() && !EX.multi);
+  return `<p class="meta"><span>Round complete</span></p><p class="big">${tot}/${max}</p>
+<p>${tot === max ? 'Perfect: every answer right.' : one ? `You got ${right} of ${n} right.` : `You got ${st.res.filter(r => r.a).length} of ${n} choices and ${st.res.filter(r => r.f).length} of ${n} forms right.`}</p>
 ${ms.length ? `<h3 style="font:700 17px 'PT Sans',sans-serif;margin:20px 0 0">Worth another look (saved to My mistakes)</h3><ul class="misses">${ms.map(o => `<li><span lang="${LG.code}">${o.q.ru.replace('___', '<b>' + full(o.q) + '</b>')}</span><br><span class="note">${o.q.en} Rule: ${EX.rules[o.q.rule][0]}.</span></li>`).join('')}</ul>` : ''}
-${report()}
-<div class="btns" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px"><button class="btn go" data-act="new" id="again">${st.topic === 'smart' ? 'Next recommended round' : 'New round'}</button>${nextButtons()}</div>`;
+${report(inCourse)}
+${inCourse ? courseNext() : `<div class="btns" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px"><button class="btn go" data-act="new" id="again">${st.topic === 'smart' ? 'Next recommended round' : 'New round'}</button>${nextButtons()}</div>`}`;
 }
-function report() {
+function report(inCourse) {
   if (!COACH) return '';
   const keys = [...new Set(st.round.map(k => { const q = Q[k]; return (q.ex || EX.id) + ':' + (q.ot || q.t); }))];
   const nameOf = key => { const q = Q[st.round.find(k => ((Q[k].ex || EX.id) + ':' + (Q[k].ot || Q[k].t)) === key)]; return EX.label ? EX.label(q) : NAMES[q.t]; };
@@ -281,7 +282,14 @@ function report() {
   }).join('');
   const nx = EX.multi ? null : COACH.nextStep(EX.id, Q, NAMES, st.level);
   st.next = nx;
-  return `<h3 class="rh">${LG.how}</h3><ul class="mlist">${rows}</ul>${nx ? `<p class="coachline">${nx.text}</p>` : ''}${EX.after ? EX.after() : ''}`;
+  st.weak = keys.map(key => COACH.state(...key.split(':'))).find(a => a.st === 'weak') || null;
+  return `<h3 class="rh">${LG.how}</h3><ul class="mlist">${rows}</ul>${nx && !inCourse ? `<p class="coachline">${nx.text}</p>` : ''}${EX.after ? EX.after() : ''}`;
+}
+// inside a unit or lesson: say plainly what comes next (the next part of the lesson, the next lesson and its topic area, or the next unit step)
+function courseNext() {
+  const again = `<button class="btn${st.weak ? ' go' : ''}" data-act="new" id="again">${st.weak ? 'One more round' : 'Another round'}</button>`;
+  const card = GRCourseBar.upNext({ again, weak: !!st.weak, pct: st.weak ? st.weak.pct : null });
+  return card || `<div class="btns" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px">${again.replace('class="btn"', 'class="btn go"')}</div>`;
 }
 function nextButtons() {
   const nx = st.next; if (!nx) return '';

@@ -460,7 +460,8 @@ main.hw{padding-top:16px;padding-bottom:28px}
 .wkhead{display:flex;justify-content:space-between;align-items:baseline}
 .wkhead h4{margin:0;font-size:15px}
 .wkhead small{color:var(--mute);font-size:13px}
-.wkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px}
+.wkgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0}
+@media(min-width:560px){.wkgrid{grid-template-columns:repeat(4,1fr)}}
 .wkgrid div{display:grid;gap:1px;padding:10px;border-radius:12px;background:var(--sunk)}
 .wkgrid b{font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
 .wkgrid b small{font-size:13px;color:var(--mute);font-weight:500}
@@ -474,3 +475,42 @@ main.hw{padding-top:16px;padding-bottom:28px}
 .lastwk .hbtn.sm{flex:none;margin:0;padding:8px 14px;min-height:0;font-size:14px}
 .lwx{flex:none;width:32px;height:32px;border:0;border-radius:50%;background:var(--sunk);color:var(--mute);cursor:pointer;font-size:13px}
 #fold-rem{margin-top:12px}
+/* Grammar tab (course languages): levels → units → lessons, each lesson with its topic area */
+.gpath{display:grid;gap:22px;margin:6px 0 18px}
+.glv{display:grid;gap:12px}
+.glvh{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:var(--radius);background:color-mix(in srgb,var(--u) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--u) 25%,var(--line))}
+.glvb{flex:none;display:grid;place-items:center;min-width:44px;height:44px;padding:0 6px;border-radius:12px;background:var(--u);color:#fff;font:700 15px Inter,system-ui,sans-serif}
+.glvh > span:last-child{display:grid;gap:2px}
+.glvh b{font:700 17px Inter,system-ui,sans-serif}
+.glvh small{color:var(--mute);font-size:13px}
+.gunit{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.guh{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:8px;padding:12px 14px 10px;border-bottom:1px solid var(--line);color:var(--ink)!important;text-decoration:none!important}
+.guh span{font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--u)}
+.guh b{font-weight:600;font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.guh small{color:var(--mute);font-size:12.5px;font-variant-numeric:tabular-nums}
+.glist{list-style:none;margin:0;padding:0}
+.glist li + li{border-top:1px solid var(--line)}
+.grow{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:12px;padding:11px 14px;color:var(--ink)!important;text-decoration:none!important;min-height:56px}
+.grow:active{background:var(--sunk)}
+.gn{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);font:600 13px Inter,system-ui,sans-serif;color:var(--mute);background:var(--surface)}
+.grow.s-mastered .gn,.grow.s-good .gn{background:var(--u);border-color:var(--u);color:#fff}
+.grow.s-good .gn{background:color-mix(in srgb,var(--u) 70%,var(--surface))}
+.grow.s-rev .gn{border-color:var(--weak,#c98a1b);color:var(--weak,#c98a1b)}
+.grow.now{background:color-mix(in srgb,var(--u) 7%,var(--surface))}
+.grow.now .gn{border-color:var(--ink);color:var(--ink);border-width:2px}
+.grow.chk .gn{border-style:dashed;font-size:15px}
+.grow.chk.s-mastered .gn{border-style:solid;background:color-mix(in srgb,var(--u) 14%,var(--surface));border-color:transparent}
+.gt{display:grid;gap:2px;min-width:0}
+.gt b{font-weight:600;font-size:15px;line-height:1.3}
+.gt small{color:var(--mute);font-size:12.5px}
+.gst{font-size:11.5px;font-weight:600;padding:4px 8px;border-radius:999px;background:var(--sunk);color:var(--mute);white-space:nowrap}
+.gst.now{background:var(--ink);color:var(--surface)}
+.gst.rev{background:color-mix(in srgb,var(--weak,#c98a1b) 14%,var(--surface));color:var(--weak,#c98a1b)}
+.gst.st-weak{color:var(--bad)}
+.gst.st-good,.gst.st-mastered{color:var(--ok)}
+.treebox.young{height:min(34vw,140px)}
+.treebox.mid{height:min(48vw,190px)}
+/* this week: four even tiles, number on top, label below, the change against last week last */
+.wkgrid > div{display:flex;flex-direction:column;justify-content:flex-start;gap:2px;min-width:0}
+.wkgrid > div > span{font-size:12.5px;line-height:1.25;color:var(--mute)}
+.wkgrid > div > i{font-style:normal;font-size:11.5px;font-weight:600;color:var(--mute);margin-top:auto;padding-top:4px}

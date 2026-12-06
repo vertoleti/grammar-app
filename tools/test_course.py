@@ -35,8 +35,8 @@ async def main():
         await pg.goto(B + '#units'); await pg.wait_for_timeout(500)
         check(await pg.locator('.ucard').count() == 16, 'Units tab lists 16 units')
         await pg.goto(B + '#grammar'); await pg.wait_for_timeout(500)
-        n_less = await pg.locator('#gram .path .node:not(.chk)').count(); n_chk = await pg.locator('#gram .path .node.chk').count()
-        check(n_less == 65 and n_chk == 16, f'Grammar path: {n_less} lessons, {n_chk} checkpoints')
+        n_less = await pg.locator('#gram .gpath .grow:not(.chk)').count(); n_chk = await pg.locator('#gram .gpath .grow.chk').count(); n_area = await pg.locator('#gram .gpath .grow:not(.chk) .gt small').filter(has_text='·').count()
+        check(n_less == 65 and n_chk == 16 and n_area == 65, f'Grammar path: {n_less} lessons, {n_chk} checkpoints, {n_area} with a topic area')
         for old, new in (('#progress', 'me'), ('#words', 'review'), ('#reading', 'units')):
             await pg.goto(B + old); await pg.wait_for_timeout(300)
             vis = await pg.evaluate("[...document.querySelectorAll('.tab')].filter(t=>!t.hidden).map(t=>t.id)")

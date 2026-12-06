@@ -386,3 +386,28 @@ ol.plan li{display:flex;align-items:center;gap:10px;line-height:1.35}
 .repbtns .btn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
 .repbtns .btn.go{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .reptoast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:1001;background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:12px;font:500 14px Inter,sans-serif;max-width:90vw;box-shadow:0 6px 24px rgba(0,0,0,.2)}
+/* "Up next": the end of a round inside a unit, and the bottom of a lesson page. Says what comes next and whether it is the same topic. */
+.upnext{margin-top:22px;padding:16px;border:1px solid var(--line);border-radius:var(--radius);background:var(--sunk);display:grid;gap:8px;font-family:Inter,system-ui,sans-serif}
+.upnext.quiet{background:var(--surface);margin:22px 0 4px}
+.upn-now{margin:0 0 4px;font-size:14px;color:var(--mute);line-height:1.4}
+.upn-now > span:first-child{display:block;font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+.upn-now b{color:var(--ink);font-weight:600}
+.upn-area{display:inline-block;margin-left:4px;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--mute)}
+.upn-h{margin:6px 0 0;font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.upn-h.small{margin-top:4px}
+.upn-item{display:grid;gap:3px;padding:12px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);color:var(--ink)!important;text-decoration:none!important}
+.upn-item.main{border-color:var(--ink);box-shadow:0 1px 0 var(--line)}
+.upn-item:not(.main){opacity:.85}
+.upn-item b{font-weight:600;font-size:15.5px;line-height:1.3}
+.upn-item small{color:var(--mute);font-size:13px;line-height:1.35}
+.upn-tag{justify-self:start;font-size:12px;font-weight:600;color:var(--ok)}
+.upn-tag.new{color:var(--blue)}
+.upn-advice{margin:4px 0 0;font-size:14px;line-height:1.45;color:var(--ink)}
+.upn-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.upn-btns .btn{flex:1 1 140px;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;font-size:15px;padding:0 14px;color:var(--ink);font-weight:600}
+.upn-btns .btn.go{color:var(--surface)!important}
+/* three answer options: one under the other, so a third doesn't sit alone on a second row */
+.opts:has(> :nth-child(3):last-child){grid-template-columns:1fr}
+/* inside a lesson the topic is fixed: no level/topic chips, just the settings button */
+body.in-lesson .setbar .sumchips{display:none}
+body.in-lesson .setbar{justify-content:flex-end}
