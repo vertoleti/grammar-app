@@ -270,7 +270,7 @@ ${ok ? `<p class="verdict ok">✓ Correct: <b lang="${LG.code}">${rightShown}</b
 <p class="why"><b>The mistake:</b> ${mistake}</p>`}
 ${alsoLine}${srsLine()}<p class="links"><button id="more" type="button" data-act="more" aria-expanded="${open}" aria-controls="panel"><span>${open ? 'Hide' : (ok ? 'Explain' : 'Why?')}</span></button><a href="${guideHref(q)}" target="_blank" rel="noopener">Guide: ${esc(guideTitle(q))} →</a>${window.GRReport ? '<button type="button" class="repbtn" data-act="report">Report</button>' : ''}</p></div>
 <div class="panel ${open ? 'open' : ''}" id="panel" ${open ? '' : 'inert'}><div><div class="exp">
-<section><h3>In this sentence</h3>${reason ? `<p>${reason}</p>` : ''}<p class="idn">${q.en}</p></section>
+<section><h3>In this sentence</h3>${reason ? `<p>${reason}</p>` : ''}<p class="idn">${q.en}</p>${q.tr ? `<p class="idn tr">${q.tr}</p>` : ''}</section>
 ${R[0] ? `<section><h3>The rule: ${R[0]}</h3><p>${R[1]}</p>${R[2] ? `<p class="idn">Example: <span lang="${LG.code}">${R[2]}</span></p>` : ''}</section>` : ''}
 ${q.o1.length > 1 ? `<section><h3>The choices</h3><ul class="nots">${q.o1.map((o, k) => `<li>${k === q.a1 ? '✓ ' : k === st.p1 ? '✗ ' : ''}<b>${optLabel(o)}</b>${o.label && opt(o).name !== o.label ? ` (${opt(o).name})` : ''}${useOf(o) ? ': ' + useOf(o) : ''}</li>`).join('')}</ul></section>` : ''}
 <section class="formgrid"><div><h3>The form</h3><p>${q.fnote || ''}</p></div>${table}</section></div></div></div>
@@ -280,7 +280,7 @@ ${q.o1.length > 1 ? `<section><h3>The choices</h3><ul class="nots">${q.o1.map((o
   const first = st.i === 0 && st.step === (one ? 2 : 1);
   const up = (first && st.note ? `<p class="coachline rep">${st.note}</p>` : '') + (first && st.topic === 'smart' && st.frontier && st.frontier.up ? `<p class="coachline">${st.frontier.base} is solid here, so this round adds ${st.frontier.up} sentences.</p>` : '') +
     (first && st.reviewN ? `<p class="coachline rep">↻ ${st.reviewN} of these ${st.round.length} are sentences you got wrong before. Mistakes keep coming back in your grammar reviews until you get them right.</p>` : '');
-  const enLine = st.step === 3 || st.en === 'always' || st.showEn ? `<p class="en">${q.en}</p>` : `<button class="entog" type="button" data-act="en">Show translation</button>`;
+  const enLine = st.step === 3 || st.en === 'always' || st.showEn ? `<p class="en">${q.en}</p>${q.tr && st.step === 3 ? `<p class="en tr">${q.tr}</p>` : ''}` : `<button class="entog" type="button" data-act="en">Show translation</button>`;
   return `${up}<div class="meta"><span>${st.wasMiss ? '<b class="repbadge">↻ Missed before</b> ' : ''}${st.step === 3 ? (EX.label ? EX.label(q) : (NAMES[q.t] || TOP[q.t])) + ' · ' + q.lv : ''}</span><span>${st.i + 1} / ${st.round.length}</span></div>
 ${st.mode === 'listen' && st.step < 3 && TTS ? `<div class="listen"><button class="btn go" data-act="say">${LG.listen}</button><button class="btn" data-act="slow">Slower</button><span class="note">Pick the form you hear. The sentence appears after you answer.</span></div>` : `<p class="ru" lang="${LG.code}">${mark(a)}<span class="gap ${gc}">${gap}</span>${mark(b)}${st.step === 3 && window.GRVoice ? GRVoice.btn(spoken(q), LG.code) : ''}</p>${enLine}${st.mode === 'listen' && TTS ? `<p><button class="btn" data-act="say">Listen again</button></p>` : ''}`}
 ${one ? '' : `<div class="step"><h2><b>1</b> ${q.s1 || EX.step1}</h2><div class="opts">${b1}</div>${quick}</div>`}${s2}${exp}`;

@@ -1,0 +1,494 @@
+# Arabic (Modern Standard) core words, by theme. Built into ar/vocabulary/decks/ar-core.tsv and ar-forms.json by tools/build_ar_deck.py.
+# @theme <name> starts a theme. Each line: category | term | meaning | options | level | example | example in English
+# Terms and examples are fully vowelled; the app fades the marks by level.
+# options: nouns: m or f, pl=plural (no pl: no plural in use);  adjectives: f=fem,masc pl,fem pl
+#          verbs: f=form (I–X), root=x-y-z, past=I,he,she,they, pres=I,he,she,they, vn=verbal noun
+#          phrases: none
+
+@theme people
+noun|رَجُل|man|m pl=رِجَال|A1|هٰذَا الرَّجُلُ جَارِي.|This man is my neighbour.
+noun|امْرَأَة|woman|f pl=نِسَاء|A1|المَرْأَةُ طَبِيبَةٌ.|The woman is a doctor.
+noun|وَلَد|boy, child|m pl=أَوْلَاد|A1|الوَلَدُ يَلْعَبُ فِي الحَدِيقَةِ.|The boy is playing in the garden.
+noun|بِنْت|girl, daughter|f pl=بَنَات|A1|البِنْتُ تَقْرَأُ كِتَابًا.|The girl is reading a book.
+noun|طِفْل|child|m pl=أَطْفَال|A1|عِنْدَهُمْ ثَلَاثَةُ أَطْفَالٍ.|They have three children.
+noun|صَدِيق|friend|m pl=أَصْدِقَاء|A1|هُوَ صَدِيقِي مِنَ المَدْرَسَةِ.|He’s my friend from school.
+noun|اسْم|name|m pl=أَسْمَاء|A1|مَا اسْمُكَ؟|What’s your name?
+noun|جَار|neighbour|m pl=جِيرَان|A1|جِيرَانُنَا لُطَفَاءُ.|Our neighbours are kind.
+noun|طَالِب|student|m pl=طُلَّاب|A1|أَنَا طَالِبٌ فِي الجَامِعَةِ.|I’m a student at the university.
+noun|مُعَلِّم|teacher|m pl=مُعَلِّمُون|A1|المُعَلِّمُ فِي الصَّفِّ.|The teacher is in the classroom.
+noun|بَلَد|country|m pl=بِلَاد|A1|مِنْ أَيِّ بَلَدٍ أَنْتَ؟|Which country are you from?
+noun|لُغَة|language|f pl=لُغَات|A1|أَتَكَلَّمُ ثَلَاثَ لُغَاتٍ.|I speak three languages.
+noun|العَرَبِيَّة|Arabic (language)|f|A1|أَدْرُسُ العَرَبِيَّةَ.|I study Arabic.
+noun|شَخْص|person|m pl=أَشْخَاص|A2|كَانَ هُنَاكَ عَشَرَةُ أَشْخَاصٍ.|There were ten people.
+noun|نَاس|people|m|A2|النَّاسُ هُنَا لُطَفَاءُ.|People here are nice.
+noun|عُمْر|age|m pl=أَعْمَار|A1|كَمْ عُمْرُكَ؟|How old are you?
+adj|لَطِيف|kind, nice|f=لَطِيفَة,لُطَفَاء,لَطِيفَات|A1|المُعَلِّمَةُ لَطِيفَةٌ جِدًّا.|The teacher is very kind.
+adj|طَوِيل|tall, long|f=طَوِيلَة,طِوَال,طَوِيلَات|A1|أَخِي طَوِيلٌ.|My brother is tall.
+adj|قَصِير|short|f=قَصِيرَة,قِصَار,قَصِيرَات|A1|الطَّرِيقُ قَصِيرٌ.|The road is short.
+adj|شَابّ|young (man)|f=شَابَّة,شَبَاب,شَابَّات|A2|هُوَ رَجُلٌ شَابٌّ.|He’s a young man.
+verb|سَكَنَ|to live (somewhere)|f=I root=س-ك-ن past=سَكَنْتُ,سَكَنَ,سَكَنَتْ,سَكَنُوا pres=أَسْكُنُ,يَسْكُنُ,تَسْكُنُ,يَسْكُنُونَ vn=سَكَن|A1|أَسْكُنُ فِي القَاهِرَةِ.|I live in Cairo.
+verb|تَكَلَّمَ|to speak|f=V root=ك-ل-م past=تَكَلَّمْتُ,تَكَلَّمَ,تَكَلَّمَتْ,تَكَلَّمُوا pres=أَتَكَلَّمُ,يَتَكَلَّمُ,تَتَكَلَّمُ,يَتَكَلَّمُونَ vn=تَكَلُّم|A1|هَلْ تَتَكَلَّمُ العَرَبِيَّةَ؟|Do you speak Arabic?
+verb|عَرَفَ|to know|f=I root=ع-ر-ف past=عَرَفْتُ,عَرَفَ,عَرَفَتْ,عَرَفُوا pres=أَعْرِفُ,يَعْرِفُ,تَعْرِفُ,يَعْرِفُونَ vn=مَعْرِفَة|A1|لَا أَعْرِفُ.|I don’t know.
+verb|تَعَرَّفَ عَلَى|to get to know, meet|f=V root=ع-ر-ف past=تَعَرَّفْتُ,تَعَرَّفَ,تَعَرَّفَتْ,تَعَرَّفُوا pres=أَتَعَرَّفُ,يَتَعَرَّفُ,تَتَعَرَّفُ,يَتَعَرَّفُونَ vn=تَعَرُّف|A2|تَعَرَّفْتُ عَلَيْهِ فِي العَمَلِ.|I met him at work.
+phrase|السَّلَامُ عَلَيْكُمْ|hello (peace be upon you)||A1|السَّلَامُ عَلَيْكُمْ! — وَعَلَيْكُمُ السَّلَامُ.|Hello! — Hello to you too.
+phrase|مَرْحَبًا|hello||A1|مَرْحَبًا، كَيْفَ حَالُكَ؟|Hello, how are you?
+phrase|كَيْفَ حَالُكَ؟|how are you?||A1|كَيْفَ حَالُكِ يَا سَلْمَى؟|How are you, Salma?
+phrase|الحَمْدُ لِلّٰهِ|fine, thank God||A1|أَنَا بِخَيْرٍ، الحَمْدُ لِلّٰهِ.|I’m fine, thank God.
+phrase|تَشَرَّفْنَا|nice to meet you||A1|أَنَا سَمِيرٌ. — تَشَرَّفْنَا!|I’m Samir. — Nice to meet you!
+phrase|شُكْرًا|thank you||A1|شُكْرًا جَزِيلًا!|Thank you very much!
+phrase|عَفْوًا|you’re welcome; excuse me||A1|شُكْرًا! — عَفْوًا.|Thanks! — You’re welcome.
+phrase|مِنْ فَضْلِكَ|please||A1|قَهْوَةً، مِنْ فَضْلِكَ.|A coffee, please.
+phrase|مَعَ السَّلَامَةِ|goodbye||A1|إِلَى اللِّقَاءِ، مَعَ السَّلَامَةِ!|See you, goodbye!
+phrase|إِنْ شَاءَ اللّٰهُ|hopefully, God willing||A1|نَلْتَقِي غَدًا إِنْ شَاءَ اللّٰهُ.|We’ll meet tomorrow, hopefully.
+
+@theme family
+noun|أُسْرَة|family|f pl=أُسَر|A1|أُسْرَتِي كَبِيرَةٌ.|My family is big.
+noun|عَائِلَة|family|f pl=عَائِلَات|A1|أَزُورُ عَائِلَتِي كُلَّ أُسْبُوعٍ.|I visit my family every week.
+noun|أَب|father|m pl=آبَاء|A1|أَبِي مُهَنْدِسٌ.|My father is an engineer.
+noun|أُمّ|mother|f pl=أُمَّهَات|A1|أُمِّي فِي المَطْبَخِ.|My mother is in the kitchen.
+noun|أَخ|brother|m pl=إِخْوَة|A1|عِنْدِي أَخٌ وَاحِدٌ.|I have one brother.
+noun|أُخْت|sister|f pl=أَخَوَات|A1|أُخْتِي الكُبْرَى طَالِبَةٌ.|My older sister is a student.
+noun|ابْن|son|m pl=أَبْنَاء|A1|ابْنُهُ فِي المَدْرَسَةِ.|His son is at school.
+noun|زَوْج|husband|m pl=أَزْوَاج|A1|زَوْجِي يَعْمَلُ فِي بَنْكٍ.|My husband works in a bank.
+noun|زَوْجَة|wife|f pl=زَوْجَات|A1|زَوْجَتُهُ مُعَلِّمَةٌ.|His wife is a teacher.
+noun|جَدّ|grandfather|m pl=أَجْدَاد|A1|جَدِّي عُمْرُهُ ثَمَانُونَ سَنَةً.|My grandfather is eighty.
+noun|جَدَّة|grandmother|f pl=جَدَّات|A1|جَدَّتِي تَطْبُخُ جَيِّدًا.|My grandmother cooks well.
+noun|عَمّ|uncle (father’s brother)|m pl=أَعْمَام|A2|عَمِّي يَسْكُنُ فِي دُبَيّ.|My uncle lives in Dubai.
+noun|خَال|uncle (mother’s brother)|m pl=أَخْوَال|A2|خَالِي طَبِيبٌ.|My uncle is a doctor.
+noun|وَالِدَان|parents|m|A2|وَالِدَايَ فِي البَيْتِ.|My parents are at home.
+noun|زَوَاج|marriage|m|B1|الزَّوَاجُ فِي الصَّيْفِ.|The wedding is in the summer.
+adj|مُتَزَوِّج|married|f=مُتَزَوِّجَة,مُتَزَوِّجُون,مُتَزَوِّجَات|A1|هَلْ أَنْتَ مُتَزَوِّجٌ؟|Are you married?
+adj|كَبِير|big; old (person)|f=كَبِيرَة,كِبَار,كَبِيرَات|A1|البَيْتُ كَبِيرٌ.|The house is big.
+adj|صَغِير|small; young|f=صَغِيرَة,صِغَار,صَغِيرَات|A1|أَخِي الصَّغِيرُ فِي المَدْرَسَةِ.|My little brother is at school.
+verb|تَزَوَّجَ|to get married|f=V root=ز-و-ج past=تَزَوَّجْتُ,تَزَوَّجَ,تَزَوَّجَتْ,تَزَوَّجُوا pres=أَتَزَوَّجُ,يَتَزَوَّجُ,تَتَزَوَّجُ,يَتَزَوَّجُونَ vn=زَوَاج|A2|تَزَوَّجَا قَبْلَ سَنَتَيْنِ.|They got married two years ago.
+verb|وُلِدَ|to be born|f=I root=و-ل-د past=وُلِدْتُ,وُلِدَ,وُلِدَتْ,وُلِدُوا pres=أُولَدُ,يُولَدُ,تُولَدُ,يُولَدُونَ vn=وِلَادَة|A2|وُلِدْتُ فِي بَيْرُوتَ.|I was born in Beirut.
+verb|زَارَ|to visit|f=I root=ز-و-ر past=زُرْتُ,زَارَ,زَارَتْ,زَارُوا pres=أَزُورُ,يَزُورُ,تَزُورُ,يَزُورُونَ vn=زِيَارَة|A1|زُرْتُ جَدَّتِي أَمْسِ.|I visited my grandmother yesterday.
+verb|أَحَبَّ|to love, like|f=IV root=ح-ب-ب past=أَحْبَبْتُ,أَحَبَّ,أَحَبَّتْ,أَحَبُّوا pres=أُحِبُّ,يُحِبُّ,تُحِبُّ,يُحِبُّونَ vn=حُبّ|A1|أُحِبُّ عَائِلَتِي.|I love my family.
+
+@theme home
+noun|بَيْت|house, home|m pl=بُيُوت|A1|بَيْتُنَا قَرِيبٌ مِنَ البَحْرِ.|Our house is near the sea.
+noun|شَقَّة|flat, apartment|f pl=شُقَق|A1|أَسْكُنُ فِي شَقَّةٍ صَغِيرَةٍ.|I live in a small flat.
+noun|غُرْفَة|room|f pl=غُرَف|A1|فِي الشَّقَّةِ ثَلَاثُ غُرَفٍ.|The flat has three rooms.
+noun|مَطْبَخ|kitchen|m pl=مَطَابِخ|A1|المَطْبَخُ نَظِيفٌ.|The kitchen is clean.
+noun|حَمَّام|bathroom|m pl=حَمَّامَات|A1|أَيْنَ الحَمَّامُ؟|Where is the bathroom?
+noun|بَاب|door|m pl=أَبْوَاب|A1|افْتَحِ البَابَ، مِنْ فَضْلِكَ.|Open the door, please.
+noun|نَافِذَة|window|f pl=نَوَافِذ|A1|النَّافِذَةُ مَفْتُوحَةٌ.|The window is open.
+noun|طَاوِلَة|table|f pl=طَاوِلَات|A1|الكِتَابُ عَلَى الطَّاوِلَةِ.|The book is on the table.
+noun|كُرْسِيّ|chair|m pl=كَرَاسِيّ|A1|اجْلِسْ عَلَى الكُرْسِيِّ.|Sit on the chair.
+noun|سَرِير|bed|m pl=أَسِرَّة|A1|السَّرِيرُ مُرِيحٌ.|The bed is comfortable.
+noun|مِفْتَاح|key|m pl=مَفَاتِيح|A1|أَيْنَ مِفْتَاحُ السَّيَّارَةِ؟|Where’s the car key?
+noun|حَدِيقَة|garden, park|f pl=حَدَائِق|A1|نَجْلِسُ فِي الحَدِيقَةِ.|We sit in the garden.
+noun|طَابِق|floor, storey|m pl=طَوَابِق|A2|أَسْكُنُ فِي الطَّابِقِ الثَّالِثِ.|I live on the third floor.
+noun|إِيجَار|rent|m|A2|الإِيجَارُ غَالٍ هُنَا.|The rent is expensive here.
+noun|ثَلَّاجَة|fridge|f pl=ثَلَّاجَات|A2|الحَلِيبُ فِي الثَّلَّاجَةِ.|The milk is in the fridge.
+adj|نَظِيف|clean|f=نَظِيفَة,نُظَفَاء,نَظِيفَات|A1|الغُرْفَةُ نَظِيفَةٌ.|The room is clean.
+adj|مُرِيح|comfortable|f=مُرِيحَة,مُرِيحُون,مُرِيحَات|A2|الكُرْسِيُّ مُرِيحٌ.|The chair is comfortable.
+adj|مَفْتُوح|open|f=مَفْتُوحَة,مَفْتُوحُون,مَفْتُوحَات|A1|المَحَلُّ مَفْتُوحٌ.|The shop is open.
+adj|مُغْلَق|closed|f=مُغْلَقَة,مُغْلَقُون,مُغْلَقَات|A2|المَكْتَبُ مُغْلَقٌ اليَوْمَ.|The office is closed today.
+verb|فَتَحَ|to open|f=I root=ف-ت-ح past=فَتَحْتُ,فَتَحَ,فَتَحَتْ,فَتَحُوا pres=أَفْتَحُ,يَفْتَحُ,تَفْتَحُ,يَفْتَحُونَ vn=فَتْح|A1|فَتَحَتِ النَّافِذَةَ.|She opened the window.
+verb|أَغْلَقَ|to close|f=IV root=غ-ل-ق past=أَغْلَقْتُ,أَغْلَقَ,أَغْلَقَتْ,أَغْلَقُوا pres=أُغْلِقُ,يُغْلِقُ,تُغْلِقُ,يُغْلِقُونَ vn=إِغْلَاق|A2|أَغْلِقِ البَابَ، مِنْ فَضْلِكَ.|Close the door, please.
+verb|نَامَ|to sleep|f=I root=ن-و-م past=نِمْتُ,نَامَ,نَامَتْ,نَامُوا pres=أَنَامُ,يَنَامُ,تَنَامُ,يَنَامُونَ vn=نَوْم|A1|أَنَامُ فِي السَّاعَةِ الحَادِيَةَ عَشْرَةَ.|I go to sleep at eleven.
+verb|جَلَسَ|to sit|f=I root=ج-ل-س past=جَلَسْتُ,جَلَسَ,جَلَسَتْ,جَلَسُوا pres=أَجْلِسُ,يَجْلِسُ,تَجْلِسُ,يَجْلِسُونَ vn=جُلُوس|A1|جَلَسْنَا فِي المَقْهَى.|We sat in the café.
+verb|نَظَّفَ|to clean|f=II root=ن-ظ-ف past=نَظَّفْتُ,نَظَّفَ,نَظَّفَتْ,نَظَّفُوا pres=أُنَظِّفُ,يُنَظِّفُ,تُنَظِّفُ,يُنَظِّفُونَ vn=تَنْظِيف|A2|أُنَظِّفُ البَيْتَ يَوْمَ السَّبْتِ.|I clean the house on Saturday.
+verb|اسْتَيْقَظَ|to wake up|f=X root=ي-ق-ظ past=اسْتَيْقَظْتُ,اسْتَيْقَظَ,اسْتَيْقَظَتْ,اسْتَيْقَظُوا pres=أَسْتَيْقِظُ,يَسْتَيْقِظُ,تَسْتَيْقِظُ,يَسْتَيْقِظُونَ vn=اسْتِيقَاظ|A2|أَسْتَيْقِظُ فِي السَّاعَةِ السَّابِعَةِ.|I wake up at seven.
+
+@theme food
+noun|طَعَام|food|m pl=أَطْعِمَة|A1|الطَّعَامُ لَذِيذٌ.|The food is delicious.
+noun|مَاء|water|m pl=مِيَاه|A1|أُرِيدُ كَأْسَ مَاءٍ.|I’d like a glass of water.
+noun|خُبْز|bread|m|A1|اشْتَرَيْتُ خُبْزًا طَازَجًا.|I bought fresh bread.
+noun|قَهْوَة|coffee|f|A1|أَشْرَبُ القَهْوَةَ بِدُونِ سُكَّرٍ.|I drink coffee without sugar.
+noun|شَاي|tea|m|A1|تُرِيدُ شَايًا؟|Would you like tea?
+noun|حَلِيب|milk|m|A1|الحَلِيبُ فِي الثَّلَّاجَةِ.|The milk is in the fridge.
+noun|لَحْم|meat|m pl=لُحُوم|A1|لَا آكُلُ اللَّحْمَ.|I don’t eat meat.
+noun|دَجَاج|chicken|m|A1|نَطْبُخُ الدَّجَاجَ مَعَ الأَرُزِّ.|We cook the chicken with rice.
+noun|سَمَك|fish|m pl=أَسْمَاك|A1|السَّمَكُ طَازَجٌ اليَوْمَ.|The fish is fresh today.
+noun|أَرُزّ|rice|m|A1|الأَرُزُّ جَاهِزٌ.|The rice is ready.
+noun|خُضَار|vegetables|m|A1|أُحِبُّ الخُضَارَ.|I like vegetables.
+noun|فَاكِهَة|fruit|f pl=فَوَاكِه|A1|الفَاكِهَةُ رَخِيصَةٌ فِي الصَّيْفِ.|Fruit is cheap in summer.
+noun|تُفَّاحَة|apple|f pl=تُفَّاح|A1|أَكَلْتُ تُفَّاحَةً.|I ate an apple.
+noun|بَيْض|eggs|m|A1|عِنْدَنَا بَيْضٌ لِلْفُطُورِ.|We have eggs for breakfast.
+noun|سُكَّر|sugar|m|A1|قَلِيلٌ مِنَ السُّكَّرِ، مِنْ فَضْلِكَ.|A little sugar, please.
+noun|فُطُور|breakfast|m|A1|الفُطُورُ فِي السَّاعَةِ الثَّامِنَةِ.|Breakfast is at eight.
+noun|غَدَاء|lunch|m|A1|مَاذَا عَلَى الغَدَاءِ؟|What’s for lunch?
+noun|عَشَاء|dinner|m|A1|نَتَعَشَّى فِي المَطْعَمِ.|We’re having dinner at the restaurant.
+noun|مَطْعَم|restaurant|m pl=مَطَاعِم|A1|هٰذَا المَطْعَمُ مَشْهُورٌ.|This restaurant is famous.
+noun|قَائِمَة|menu; list|f pl=قَوَائِم|A2|القَائِمَةُ، مِنْ فَضْلِكَ.|The menu, please.
+noun|حِسَاب|bill; account|m pl=حِسَابَات|A2|الحِسَابُ، مِنْ فَضْلِكَ.|The bill, please.
+adj|لَذِيذ|delicious|f=لَذِيذَة,لَذِيذُون,لَذِيذَات|A1|الكُنَافَةُ لَذِيذَةٌ!|The kunafa is delicious!
+adj|طَازَج|fresh|f=طَازَجَة,طَازَجُون,طَازَجَات|A2|الخُبْزُ طَازَجٌ.|The bread is fresh.
+adj|جَائِع|hungry|f=جَائِعَة,جِيَاع,جَائِعَات|A1|أَنَا جَائِعٌ جِدًّا.|I’m very hungry.
+adj|عَطْشَان|thirsty|f=عَطْشَانَة,عِطَاش,عَطْشَانَات|A1|هَلْ أَنْتَ عَطْشَانُ؟|Are you thirsty?
+verb|أَكَلَ|to eat|f=I root=أ-ك-ل past=أَكَلْتُ,أَكَلَ,أَكَلَتْ,أَكَلُوا pres=آكُلُ,يَأْكُلُ,تَأْكُلُ,يَأْكُلُونَ vn=أَكْل|A1|مَاذَا أَكَلْتَ؟|What did you eat?
+verb|شَرِبَ|to drink|f=I root=ش-ر-ب past=شَرِبْتُ,شَرِبَ,شَرِبَتْ,شَرِبُوا pres=أَشْرَبُ,يَشْرَبُ,تَشْرَبُ,يَشْرَبُونَ vn=شُرْب|A1|أَشْرَبُ الشَّايَ كُلَّ صَبَاحٍ.|I drink tea every morning.
+verb|طَبَخَ|to cook|f=I root=ط-ب-خ past=طَبَخْتُ,طَبَخَ,طَبَخَتْ,طَبَخُوا pres=أَطْبُخُ,يَطْبُخُ,تَطْبُخُ,يَطْبُخُونَ vn=طَبْخ|A1|مَنْ طَبَخَ هٰذَا الطَّعَامَ؟|Who cooked this food?
+verb|طَلَبَ|to order, ask for|f=I root=ط-ل-ب past=طَلَبْتُ,طَلَبَ,طَلَبَتْ,طَلَبُوا pres=أَطْلُبُ,يَطْلُبُ,تَطْلُبُ,يَطْلُبُونَ vn=طَلَب|A2|طَلَبْنَا سَمَكًا وَسَلَطَةً.|We ordered fish and salad.
+verb|اشْتَرَى|to buy|f=VIII root=ش-ر-ي past=اشْتَرَيْتُ,اشْتَرَى,اشْتَرَتْ,اشْتَرَوْا pres=أَشْتَرِي,يَشْتَرِي,تَشْتَرِي,يَشْتَرُونَ vn=شِرَاء|A1|اشْتَرَيْتُ فَاكِهَةً مِنَ السُّوقِ.|I bought fruit at the market.
+phrase|بِالهَنَاءِ وَالشِّفَاءِ|enjoy your meal||A2|تَفَضَّلْ، بِالهَنَاءِ وَالشِّفَاءِ!|Here you go, enjoy your meal!
+phrase|تَفَضَّلْ|please (go ahead, help yourself)||A1|تَفَضَّلْ، اجْلِسْ.|Please, have a seat.
+
+@theme time
+noun|يَوْم|day|m pl=أَيَّام|A1|كُلَّ يَوْمٍ أَذْهَبُ إِلَى العَمَلِ.|I go to work every day.
+noun|أُسْبُوع|week|m pl=أَسَابِيع|A1|سَأُسَافِرُ الأُسْبُوعَ القَادِمَ.|I’ll travel next week.
+noun|شَهْر|month|m pl=أَشْهُر|A1|بَقِيتُ هُنَاكَ شَهْرًا.|I stayed there a month.
+noun|سَنَة|year|f pl=سَنَوَات|A1|أَدْرُسُ العَرَبِيَّةَ مُنْذُ سَنَةٍ.|I’ve been studying Arabic for a year.
+noun|سَاعَة|hour; clock, watch|f pl=سَاعَات|A1|كَمِ السَّاعَةُ؟|What time is it?
+noun|دَقِيقَة|minute|f pl=دَقَائِق|A1|انْتَظِرْ دَقِيقَةً.|Wait a minute.
+noun|وَقْت|time|m pl=أَوْقَات|A1|لَيْسَ عِنْدِي وَقْتٌ.|I don’t have time.
+noun|صَبَاح|morning|m|A1|صَبَاحَ الخَيْرِ!|Good morning!
+noun|مَسَاء|evening|m|A1|مَسَاءَ الخَيْرِ!|Good evening!
+noun|لَيْل|night|m|A1|نَامَ الأَطْفَالُ فِي اللَّيْلِ.|The children slept at night.
+noun|اليَوْم|today|m|A1|اليَوْمَ يَوْمُ الجُمُعَةِ.|Today is Friday.
+noun|غَد|tomorrow|m|A1|أَرَاكَ غَدًا.|See you tomorrow.
+noun|أَمْس|yesterday|m|A1|وَصَلْتُ أَمْسِ.|I arrived yesterday.
+noun|الأَحَد|Sunday|m|A1|يَبْدَأُ الأُسْبُوعُ يَوْمَ الأَحَدِ.|The week starts on Sunday.
+noun|الاثْنَيْن|Monday|m|A1|عِنْدِي امْتِحَانٌ يَوْمَ الاثْنَيْنِ.|I have an exam on Monday.
+noun|الجُمُعَة|Friday|f|A1|يَوْمُ الجُمُعَةِ عُطْلَةٌ.|Friday is a holiday.
+noun|السَّبْت|Saturday|m|A1|نَذْهَبُ إِلَى البَحْرِ يَوْمَ السَّبْتِ.|We go to the sea on Saturday.
+noun|عُطْلَة|holiday, day off|f pl=عُطَل|A1|العُطْلَةُ طَوِيلَةٌ هٰذِهِ السَّنَةَ.|The holiday is long this year.
+noun|مَوْعِد|appointment|m pl=مَوَاعِيد|A2|عِنْدِي مَوْعِدٌ مَعَ الطَّبِيبِ.|I have a doctor’s appointment.
+noun|قَرْن|century|m pl=قُرُون|B1|بُنِيَ المَسْجِدُ فِي القَرْنِ العَاشِرِ.|The mosque was built in the tenth century.
+adj|قَادِم|next, coming|f=قَادِمَة,قَادِمُون,قَادِمَات|A2|الشَّهْرَ القَادِمَ.|Next month.
+adj|مَاضٍ|last, past|f=مَاضِيَة,مَاضُون,مَاضِيَات|A2|زُرْتُهُ الأُسْبُوعَ المَاضِيَ.|I visited him last week.
+verb|بَدَأَ|to begin|f=I root=ب-د-أ past=بَدَأْتُ,بَدَأَ,بَدَأَتْ,بَدَؤُوا pres=أَبْدَأُ,يَبْدَأُ,تَبْدَأُ,يَبْدَؤُونَ vn=بِدَايَة|A1|يَبْدَأُ الدَّرْسُ فِي التَّاسِعَةِ.|The lesson begins at nine.
+verb|انْتَهَى|to end, finish|f=VIII root=ن-ه-ي past=انْتَهَيْتُ,انْتَهَى,انْتَهَتْ,انْتَهَوْا pres=أَنْتَهِي,يَنْتَهِي,تَنْتَهِي,يَنْتَهُونَ vn=انْتِهَاء|A2|انْتَهَى الفِيلْمُ مُتَأَخِّرًا.|The film ended late.
+verb|انْتَظَرَ|to wait (for)|f=VIII root=ن-ظ-ر past=انْتَظَرْتُ,انْتَظَرَ,انْتَظَرَتْ,انْتَظَرُوا pres=أَنْتَظِرُ,يَنْتَظِرُ,تَنْتَظِرُ,يَنْتَظِرُونَ vn=انْتِظَار|A1|أَنْتَظِرُكَ أَمَامَ المَحَطَّةِ.|I’ll wait for you in front of the station.
+phrase|مَتَى؟|when?||A1|مَتَى تَصِلُ؟|When do you arrive?
+phrase|كَمِ السَّاعَةُ؟|what time is it?||A1|كَمِ السَّاعَةُ الآنَ؟|What time is it now?
+phrase|الآنَ|now||A1|أَنَا مَشْغُولٌ الآنَ.|I’m busy now.
+phrase|دَائِمًا|always||A1|هُوَ دَائِمًا مُتَأَخِّرٌ.|He’s always late.
+phrase|أَحْيَانًا|sometimes||A1|أَحْيَانًا أَمْشِي إِلَى العَمَلِ.|Sometimes I walk to work.
+
+@theme city
+noun|مَدِينَة|city|f pl=مُدُن|A1|عَمَّانُ مَدِينَةٌ جَمِيلَةٌ.|Amman is a beautiful city.
+noun|شَارِع|street|m pl=شَوَارِع|A1|أَسْكُنُ فِي هٰذَا الشَّارِعِ.|I live on this street.
+noun|سُوق|market|f pl=أَسْوَاق|A1|السُّوقُ مُزْدَحِمَةٌ.|The market is crowded.
+noun|مَحَلّ|shop|m pl=مَحَلَّات|A1|المَحَلُّ مَفْتُوحٌ حَتَّى العَاشِرَةِ.|The shop is open until ten.
+noun|مَسْجِد|mosque|m pl=مَسَاجِد|A1|المَسْجِدُ قَدِيمٌ جِدًّا.|The mosque is very old.
+noun|كَنِيسَة|church|f pl=كَنَائِس|A2|الكَنِيسَةُ بِجَانِبِ المَسْجِدِ.|The church is next to the mosque.
+noun|مُسْتَشْفَى|hospital|m pl=مُسْتَشْفَيَات|A1|أَيْنَ المُسْتَشْفَى؟|Where is the hospital?
+noun|بَنْك|bank|m pl=بُنُوك|A1|البَنْكُ مُغْلَقٌ يَوْمَ الجُمُعَةِ.|The bank is closed on Friday.
+noun|صَيْدَلِيَّة|pharmacy|f pl=صَيْدَلِيَّات|A1|هَلْ هُنَاكَ صَيْدَلِيَّةٌ قَرِيبَةٌ؟|Is there a pharmacy nearby?
+noun|مَقْهًى|café|m pl=مَقَاهٍ|A1|نَلْتَقِي فِي المَقْهَى.|We’ll meet at the café.
+noun|مَكْتَبَة|library; bookshop|f pl=مَكْتَبَات|A1|أَدْرُسُ فِي المَكْتَبَةِ.|I study in the library.
+noun|مَتْحَف|museum|m pl=مَتَاحِف|A2|زُرْنَا المَتْحَفَ الوَطَنِيَّ.|We visited the national museum.
+noun|مَيْدَان|square|m pl=مَيَادِين|A2|المَيْدَانُ فِي وَسَطِ المَدِينَةِ.|The square is in the city centre.
+noun|وَسَط|centre, middle|m|A2|الفُنْدُقُ فِي وَسَطِ البَلَدِ.|The hotel is downtown.
+noun|حَيّ|neighbourhood|m pl=أَحْيَاء|A2|هٰذَا الحَيُّ هَادِئٌ.|This neighbourhood is quiet.
+noun|مَبْنًى|building|m pl=مَبَانٍ|A2|المَبْنَى عَالٍ جِدًّا.|The building is very tall.
+noun|جِسْر|bridge|m pl=جُسُور|A2|عَبَرْنَا الجِسْرَ.|We crossed the bridge.
+noun|يَمِين|right|m|A1|اذْهَبْ إِلَى اليَمِينِ.|Go right.
+noun|يَسَار|left|m|A1|المَحَطَّةُ عَلَى اليَسَارِ.|The station is on the left.
+adj|قَرِيب|near, close|f=قَرِيبَة,أَقْرِبَاء,قَرِيبَات|A1|البَنْكُ قَرِيبٌ مِنْ هُنَا.|The bank is close to here.
+adj|بَعِيد|far|f=بَعِيدَة,بُعَدَاء,بَعِيدَات|A1|المَطَارُ بَعِيدٌ.|The airport is far.
+adj|مُزْدَحِم|crowded|f=مُزْدَحِمَة,مُزْدَحِمُون,مُزْدَحِمَات|A2|الشَّوَارِعُ مُزْدَحِمَةٌ.|The streets are crowded.
+adj|هَادِئ|quiet, calm|f=هَادِئَة,هَادِئُون,هَادِئَات|A2|القَرْيَةُ هَادِئَةٌ.|The village is quiet.
+verb|ذَهَبَ|to go|f=I root=ذ-ه-ب past=ذَهَبْتُ,ذَهَبَ,ذَهَبَتْ,ذَهَبُوا pres=أَذْهَبُ,يَذْهَبُ,تَذْهَبُ,يَذْهَبُونَ vn=ذَهَاب|A1|ذَهَبْتُ إِلَى السُّوقِ.|I went to the market.
+verb|مَشَى|to walk|f=I root=م-ش-ي past=مَشَيْتُ,مَشَى,مَشَتْ,مَشَوْا pres=أَمْشِي,يَمْشِي,تَمْشِي,يَمْشُونَ vn=مَشْي|A1|نَمْشِي إِلَى المَدْرَسَةِ.|We walk to school.
+verb|بَحَثَ عَنْ|to look for|f=I root=ب-ح-ث past=بَحَثْتُ,بَحَثَ,بَحَثَتْ,بَحَثُوا pres=أَبْحَثُ,يَبْحَثُ,تَبْحَثُ,يَبْحَثُونَ vn=بَحْث|A2|أَبْحَثُ عَنْ صَيْدَلِيَّةٍ.|I’m looking for a pharmacy.
+verb|وَجَدَ|to find|f=I root=و-ج-د past=وَجَدْتُ,وَجَدَ,وَجَدَتْ,وَجَدُوا pres=أَجِدُ,يَجِدُ,تَجِدُ,يَجِدُونَ vn=وُجُود|A2|وَجَدْتُ المِفْتَاحَ.|I found the key.
+phrase|أَيْنَ …؟|where is …?||A1|أَيْنَ المَحَطَّةُ، مِنْ فَضْلِكَ؟|Where’s the station, please?
+phrase|عَلَى طُولٍ|straight on||A2|امْشِ عَلَى طُولٍ ثُمَّ إِلَى اليَمِينِ.|Walk straight on, then right.
+phrase|هُنَا|here||A1|أَنَا هُنَا!|I’m here!
+phrase|هُنَاكَ|there; there is||A1|هُنَاكَ مَقْهًى جَمِيلٌ.|There’s a nice café.
+
+@theme travel
+noun|سَفَر|travel|m|A1|أُحِبُّ السَّفَرَ.|I love travelling.
+noun|مَطَار|airport|m pl=مَطَارَات|A1|وَصَلْنَا إِلَى المَطَارِ مُبَكِّرًا.|We got to the airport early.
+noun|طَائِرَة|plane|f pl=طَائِرَات|A1|سَافَرْنَا بِالطَّائِرَةِ.|We travelled by plane.
+noun|قِطَار|train|m pl=قِطَارَات|A1|القِطَارُ مُتَأَخِّرٌ.|The train is late.
+noun|حَافِلَة|bus|f pl=حَافِلَات|A1|أَرْكَبُ الحَافِلَةَ كُلَّ يَوْمٍ.|I take the bus every day.
+noun|سَيَّارَة|car|f pl=سَيَّارَات|A1|سَيَّارَتُهُ جَدِيدَةٌ.|His car is new.
+noun|تَاكْسِي|taxi|m|A1|أَخَذْنَا تَاكْسِي إِلَى الفُنْدُقِ.|We took a taxi to the hotel.
+noun|مَحَطَّة|station|f pl=مَحَطَّات|A1|المَحَطَّةُ بَعِيدَةٌ.|The station is far.
+noun|تَذْكِرَة|ticket|f pl=تَذَاكِر|A1|تَذْكِرَةٌ إِلَى الإِسْكَنْدَرِيَّةِ، مِنْ فَضْلِكَ.|A ticket to Alexandria, please.
+noun|جَوَاز سَفَر|passport|m pl=جَوَازَات سَفَر|A1|هٰذَا جَوَازُ سَفَرِي.|This is my passport.
+noun|فُنْدُق|hotel|m pl=فَنَادِق|A1|الفُنْدُقُ قَرِيبٌ مِنَ البَحْرِ.|The hotel is near the sea.
+noun|حَقِيبَة|bag, suitcase|f pl=حَقَائِب|A1|حَقِيبَتِي ثَقِيلَةٌ.|My suitcase is heavy.
+noun|رِحْلَة|trip; flight|f pl=رِحْلَات|A1|كَانَتِ الرِّحْلَةُ مُمْتِعَةً.|The trip was fun.
+noun|خَرِيطَة|map|f pl=خَرَائِط|A2|هَلْ عِنْدَكَ خَرِيطَةٌ؟|Do you have a map?
+noun|سَائِح|tourist|m pl=سُيَّاح|A2|يَأْتِي سُيَّاحٌ كَثِيرُونَ فِي الشِّتَاءِ.|Many tourists come in winter.
+noun|حُدُود|border|m|B1|انْتَظَرْنَا سَاعَتَيْنِ عَلَى الحُدُودِ.|We waited two hours at the border.
+noun|حَجْز|booking|m pl=حُجُوزَات|A2|عِنْدِي حَجْزٌ بِاسْمِ سَمِيرٍ.|I have a booking in Samir’s name.
+adj|مُتَأَخِّر|late|f=مُتَأَخِّرَة,مُتَأَخِّرُون,مُتَأَخِّرَات|A1|آسِفٌ، أَنَا مُتَأَخِّرٌ.|Sorry, I’m late.
+adj|ثَقِيل|heavy|f=ثَقِيلَة,ثِقَال,ثَقِيلَات|A2|الحَقِيبَةُ ثَقِيلَةٌ.|The bag is heavy.
+verb|سَافَرَ|to travel|f=III root=س-ف-ر past=سَافَرْتُ,سَافَرَ,سَافَرَتْ,سَافَرُوا pres=أُسَافِرُ,يُسَافِرُ,تُسَافِرُ,يُسَافِرُونَ vn=سَفَر|A1|سَافَرْتُ إِلَى المَغْرِبِ.|I travelled to Morocco.
+verb|وَصَلَ|to arrive|f=I root=و-ص-ل past=وَصَلْتُ,وَصَلَ,وَصَلَتْ,وَصَلُوا pres=أَصِلُ,يَصِلُ,تَصِلُ,يَصِلُونَ vn=وُصُول|A1|مَتَى يَصِلُ القِطَارُ؟|When does the train arrive?
+verb|رَكِبَ|to ride, get on|f=I root=ر-ك-ب past=رَكِبْتُ,رَكِبَ,رَكِبَتْ,رَكِبُوا pres=أَرْكَبُ,يَرْكَبُ,تَرْكَبُ,يَرْكَبُونَ vn=رُكُوب|A2|رَكِبْنَا الجَمَلَ فِي الصَّحْرَاءِ.|We rode a camel in the desert.
+verb|رَجَعَ|to return|f=I root=ر-ج-ع past=رَجَعْتُ,رَجَعَ,رَجَعَتْ,رَجَعُوا pres=أَرْجِعُ,يَرْجِعُ,تَرْجِعُ,يَرْجِعُونَ vn=رُجُوع|A1|رَجَعْنَا إِلَى البَيْتِ مُتَأَخِّرِينَ.|We got home late.
+verb|غَادَرَ|to leave, depart|f=III root=غ-د-ر past=غَادَرْتُ,غَادَرَ,غَادَرَتْ,غَادَرُوا pres=أُغَادِرُ,يُغَادِرُ,تُغَادِرُ,يُغَادِرُونَ vn=مُغَادَرَة|B1|غَادَرَتِ الطَّائِرَةُ فِي المَوْعِدِ.|The plane left on time.
+verb|حَجَزَ|to book|f=I root=ح-ج-ز past=حَجَزْتُ,حَجَزَ,حَجَزَتْ,حَجَزُوا pres=أَحْجِزُ,يَحْجِزُ,تَحْجِزُ,يَحْجِزُونَ vn=حَجْز|A2|حَجَزْتُ غُرْفَةً لِلَيْلَتَيْنِ.|I booked a room for two nights.
+phrase|رِحْلَة سَعِيدَة|have a good trip||A1|رِحْلَةً سَعِيدَةً!|Have a good trip!
+phrase|كَمْ ثَمَنُ …؟|how much is …?||A1|كَمْ ثَمَنُ التَّذْكِرَةِ؟|How much is the ticket?
+
+@theme leisure
+noun|رِيَاضَة|sport|f|A1|أُمَارِسُ الرِّيَاضَةَ كُلَّ يَوْمٍ.|I do sport every day.
+noun|كُرَة القَدَم|football|f|A1|نَلْعَبُ كُرَةَ القَدَمِ يَوْمَ الجُمُعَةِ.|We play football on Friday.
+noun|فِيلْم|film|m pl=أَفْلَام|A1|شَاهَدْنَا فِيلْمًا مِصْرِيًّا.|We watched an Egyptian film.
+noun|مُوسِيقَى|music|f|A1|أُحِبُّ المُوسِيقَى العَرَبِيَّةَ.|I love Arabic music.
+noun|أُغْنِيَة|song|f pl=أَغَانٍ|A2|هٰذِهِ الأُغْنِيَةُ مَشْهُورَةٌ.|This song is famous.
+noun|كِتَاب|book|m pl=كُتُب|A1|قَرَأْتُ كِتَابًا جَمِيلًا.|I read a beautiful book.
+noun|هِوَايَة|hobby|f pl=هِوَايَات|A2|مَا هِوَايَتُكَ؟|What’s your hobby?
+noun|بَحْر|sea|m pl=بِحَار|A1|نَسْبَحُ فِي البَحْرِ.|We swim in the sea.
+noun|حَفْلَة|party; concert|f pl=حَفَلَات|A2|ذَهَبْنَا إِلَى حَفْلَةٍ مُوسِيقِيَّةٍ.|We went to a concert.
+noun|صُورَة|picture, photo|f pl=صُوَر|A1|التَقَطْتُ صُوَرًا كَثِيرَةً.|I took lots of photos.
+noun|لُعْبَة|game; toy|f pl=أَلْعَاب|A2|هٰذِهِ لُعْبَةٌ جَدِيدَةٌ.|This is a new game.
+noun|فَرِيق|team|m pl=فِرَق|A2|أَيُّ فَرِيقٍ تُشَجِّعُ؟|Which team do you support?
+adj|مُمْتِع|fun, enjoyable|f=مُمْتِعَة,مُمْتِعُون,مُمْتِعَات|A1|كَانَ الفِيلْمُ مُمْتِعًا.|The film was fun.
+adj|مَشْهُور|famous|f=مَشْهُورَة,مَشْهُورُون,مَشْهُورَات|A2|هُوَ مُغَنٍّ مَشْهُورٌ.|He’s a famous singer.
+adj|مُمِلّ|boring|f=مُمِلَّة,مُمِلُّون,مُمِلَّات|A2|الكِتَابُ مُمِلٌّ.|The book is boring.
+verb|لَعِبَ|to play|f=I root=ل-ع-ب past=لَعِبْتُ,لَعِبَ,لَعِبَتْ,لَعِبُوا pres=أَلْعَبُ,يَلْعَبُ,تَلْعَبُ,يَلْعَبُونَ vn=لَعِب|A1|الأَطْفَالُ يَلْعَبُونَ فِي الحَدِيقَةِ.|The children are playing in the park.
+verb|قَرَأَ|to read|f=I root=ق-ر-أ past=قَرَأْتُ,قَرَأَ,قَرَأَتْ,قَرَؤُوا pres=أَقْرَأُ,يَقْرَأُ,تَقْرَأُ,يَقْرَؤُونَ vn=قِرَاءَة|A1|أَقْرَأُ الجَرِيدَةَ كُلَّ صَبَاحٍ.|I read the paper every morning.
+verb|شَاهَدَ|to watch|f=III root=ش-ه-د past=شَاهَدْتُ,شَاهَدَ,شَاهَدَتْ,شَاهَدُوا pres=أُشَاهِدُ,يُشَاهِدُ,تُشَاهِدُ,يُشَاهِدُونَ vn=مُشَاهَدَة|A1|نُشَاهِدُ التِّلْفَازَ فِي المَسَاءِ.|We watch TV in the evening.
+verb|سَمِعَ|to hear, listen|f=I root=س-م-ع past=سَمِعْتُ,سَمِعَ,سَمِعَتْ,سَمِعُوا pres=أَسْمَعُ,يَسْمَعُ,تَسْمَعُ,يَسْمَعُونَ vn=سَمَاع|A1|هَلْ سَمِعْتَ هٰذِهِ الأُغْنِيَةَ؟|Have you heard this song?
+verb|سَبَحَ|to swim|f=I root=س-ب-ح past=سَبَحْتُ,سَبَحَ,سَبَحَتْ,سَبَحُوا pres=أَسْبَحُ,يَسْبَحُ,تَسْبَحُ,يَسْبَحُونَ vn=سِبَاحَة|A2|سَبَحْنَا فِي البَحْرِ الأَحْمَرِ.|We swam in the Red Sea.
+verb|غَنَّى|to sing|f=II root=غ-ن-ي past=غَنَّيْتُ,غَنَّى,غَنَّتْ,غَنَّوْا pres=أُغَنِّي,يُغَنِّي,تُغَنِّي,يُغَنُّونَ vn=غِنَاء|A2|غَنَّتْ أُغْنِيَةً قَدِيمَةً.|She sang an old song.
+verb|مَارَسَ|to practise, do (a sport)|f=III root=م-ر-س past=مَارَسْتُ,مَارَسَ,مَارَسَتْ,مَارَسُوا pres=أُمَارِسُ,يُمَارِسُ,تُمَارِسُ,يُمَارِسُونَ vn=مُمَارَسَة|A2|يُمَارِسُ السِّبَاحَةَ.|He goes swimming.
+
+@theme health
+noun|جِسْم|body|m pl=أَجْسَام|A2|الرِّيَاضَةُ مُفِيدَةٌ لِلْجِسْمِ.|Sport is good for the body.
+noun|رَأْس|head|m pl=رُؤُوس|A1|رَأْسِي يُؤْلِمُنِي.|My head hurts.
+noun|يَد|hand|f pl=أَيْدٍ|A1|اغْسِلْ يَدَيْكَ.|Wash your hands.
+noun|عَيْن|eye|f pl=عُيُون|A1|عُيُونُهَا خَضْرَاءُ.|Her eyes are green.
+noun|قَلْب|heart|m pl=قُلُوب|A2|عِنْدَهُ مُشْكِلَةٌ فِي القَلْبِ.|He has a heart problem.
+noun|بَطْن|stomach, belly|m|A2|عِنْدِي أَلَمٌ فِي البَطْنِ.|I have a stomach ache.
+noun|طَبِيب|doctor|m pl=أَطِبَّاء|A1|يَجِبُ أَنْ تَذْهَبَ إِلَى الطَّبِيبِ.|You should go to the doctor.
+noun|مَرِيض|patient|m pl=مَرْضَى|A2|المَرِيضُ فِي الغُرْفَةِ رَقْمِ خَمْسَةٍ.|The patient is in room five.
+noun|دَوَاء|medicine|m pl=أَدْوِيَة|A1|خُذْ هٰذَا الدَّوَاءَ بَعْدَ الأَكْلِ.|Take this medicine after eating.
+noun|أَلَم|pain|m pl=آلَام|A2|عِنْدِي أَلَمٌ فِي ظَهْرِي.|I have back pain.
+noun|صِحَّة|health|f|A2|الصِّحَّةُ أَهَمُّ شَيْءٍ.|Health is the most important thing.
+noun|حَرَارَة|temperature, fever; heat|f|A2|عِنْدَهُ حَرَارَةٌ.|He has a temperature.
+noun|زُكَام|cold (illness)|m|A2|عِنْدِي زُكَامٌ.|I have a cold.
+noun|إِسْعَاف|ambulance; first aid|m|B1|اتَّصِلْ بِالإِسْعَافِ!|Call an ambulance!
+adj|مَرِيض|ill, sick|f=مَرِيضَة,مَرْضَى,مَرِيضَات|A1|أَنَا مَرِيضٌ اليَوْمَ.|I’m ill today.
+adj|مُتْعَب|tired|f=مُتْعَبَة,مُتْعَبُون,مُتْعَبَات|A1|أَنَا مُتْعَبٌ جِدًّا.|I’m very tired.
+adj|صِحِّيّ|healthy (food etc.)|f=صِحِّيَّة,صِحِّيُّون,صِحِّيَّات|A2|هٰذَا الطَّعَامُ صِحِّيٌّ.|This food is healthy.
+adj|خَطِير|dangerous; serious|f=خَطِيرَة,خَطِيرُون,خَطِيرَات|B1|المَرَضُ لَيْسَ خَطِيرًا.|The illness isn’t serious.
+verb|شَعَرَ بِـ|to feel|f=I root=ش-ع-ر past=شَعَرْتُ,شَعَرَ,شَعَرَتْ,شَعَرُوا pres=أَشْعُرُ,يَشْعُرُ,تَشْعُرُ,يَشْعُرُونَ vn=شُعُور|A2|أَشْعُرُ بِالبَرْدِ.|I feel cold.
+verb|أَخَذَ|to take|f=I root=أ-خ-ذ past=أَخَذْتُ,أَخَذَ,أَخَذَتْ,أَخَذُوا pres=آخُذُ,يَأْخُذُ,تَأْخُذُ,يَأْخُذُونَ vn=أَخْذ|A1|أَخَذْتُ الدَّوَاءَ.|I took the medicine.
+verb|اسْتَرَاحَ|to rest|f=X root=ر-و-ح past=اسْتَرَحْتُ,اسْتَرَاحَ,اسْتَرَاحَتْ,اسْتَرَاحُوا pres=أَسْتَرِيحُ,يَسْتَرِيحُ,تَسْتَرِيحُ,يَسْتَرِيحُونَ vn=اسْتِرَاحَة|B1|يَجِبُ أَنْ تَسْتَرِيحَ قَلِيلًا.|You need to rest a little.
+verb|غَسَلَ|to wash|f=I root=غ-س-ل past=غَسَلْتُ,غَسَلَ,غَسَلَتْ,غَسَلُوا pres=أَغْسِلُ,يَغْسِلُ,تَغْسِلُ,يَغْسِلُونَ vn=غَسْل|A2|غَسَلْتُ المَلَابِسَ.|I washed the clothes.
+phrase|سَلَامَتُكَ|get well soon||A2|أَنْتَ مَرِيضٌ؟ سَلَامَتُكَ!|You’re ill? Get well soon!
+phrase|يُؤْلِمُنِي …|my … hurts||A2|ظَهْرِي يُؤْلِمُنِي.|My back hurts.
+
+@theme work
+noun|عَمَل|work, job|m pl=أَعْمَال|A1|أَذْهَبُ إِلَى العَمَلِ بِالحَافِلَةِ.|I go to work by bus.
+noun|وَظِيفَة|job, post|f pl=وَظَائِف|A2|وَجَدَتْ وَظِيفَةً جَدِيدَةً.|She found a new job.
+noun|مَكْتَب|office; desk|m pl=مَكَاتِب|A1|المُدِيرُ فِي مَكْتَبِهِ.|The manager is in his office.
+noun|شَرِكَة|company|f pl=شَرِكَات|A1|يَعْمَلُ فِي شَرِكَةٍ كَبِيرَةٍ.|He works at a big company.
+noun|مُدِير|manager, director|m pl=مُدَرَاء|A1|المُدِيرُ مَشْغُولٌ.|The manager is busy.
+noun|زَمِيل|colleague|m pl=زُمَلَاء|A2|زُمَلَائِي لُطَفَاءُ.|My colleagues are nice.
+noun|مُهَنْدِس|engineer|m pl=مُهَنْدِسُون|A1|أَبِي مُهَنْدِسٌ.|My father is an engineer.
+noun|رَاتِب|salary|m pl=رَوَاتِب|A2|الرَّاتِبُ جَيِّدٌ.|The salary is good.
+noun|اجْتِمَاع|meeting|m pl=اجْتِمَاعَات|A2|عِنْدِي اجْتِمَاعٌ فِي العَاشِرَةِ.|I have a meeting at ten.
+noun|مَشْرُوع|project|m pl=مَشَارِيع|B1|المَشْرُوعُ جَاهِزٌ تَقْرِيبًا.|The project is almost ready.
+noun|خِبْرَة|experience|f pl=خِبْرَات|B1|عِنْدَهَا خِبْرَةٌ طَوِيلَةٌ.|She has long experience.
+noun|سِيرَة ذَاتِيَّة|CV|f|B1|أَرْسَلْتُ سِيرَتِي الذَّاتِيَّةَ.|I sent my CV.
+noun|مُقَابَلَة|interview|f pl=مُقَابَلَات|B1|عِنْدِي مُقَابَلَةُ عَمَلٍ غَدًا.|I have a job interview tomorrow.
+noun|بَرِيد إِلِكْتُرُونِيّ|email|m|A2|أَرْسِلْ لِي بَرِيدًا إِلِكْتُرُونِيًّا.|Send me an email.
+adj|مَشْغُول|busy|f=مَشْغُولَة,مَشْغُولُون,مَشْغُولَات|A1|أَنَا مَشْغُولٌ اليَوْمَ.|I’m busy today.
+adj|مُهِمّ|important|f=مُهِمَّة,مُهِمُّون,مُهِمَّات|A1|هٰذَا مُهِمٌّ جِدًّا.|This is very important.
+adj|صَعْب|difficult|f=صَعْبَة,صِعَاب,صَعْبَات|A1|العَمَلُ صَعْبٌ.|The work is hard.
+adj|سَهْل|easy|f=سَهْلَة,سَهْلُون,سَهْلَات|A1|السُّؤَالُ سَهْلٌ.|The question is easy.
+verb|عَمِلَ|to work|f=I root=ع-م-ل past=عَمِلْتُ,عَمِلَ,عَمِلَتْ,عَمِلُوا pres=أَعْمَلُ,يَعْمَلُ,تَعْمَلُ,يَعْمَلُونَ vn=عَمَل|A1|أَعْمَلُ فِي مُسْتَشْفًى.|I work in a hospital.
+verb|كَتَبَ|to write|f=I root=ك-ت-ب past=كَتَبْتُ,كَتَبَ,كَتَبَتْ,كَتَبُوا pres=أَكْتُبُ,يَكْتُبُ,تَكْتُبُ,يَكْتُبُونَ vn=كِتَابَة|A1|كَتَبْتُ رِسَالَةً إِلَى المُدِيرِ.|I wrote a letter to the manager.
+verb|أَرْسَلَ|to send|f=IV root=ر-س-ل past=أَرْسَلْتُ,أَرْسَلَ,أَرْسَلَتْ,أَرْسَلُوا pres=أُرْسِلُ,يُرْسِلُ,تُرْسِلُ,يُرْسِلُونَ vn=إِرْسَال|A2|أَرْسَلْتُ لَكَ المِلَفَّ.|I sent you the file.
+verb|سَاعَدَ|to help|f=III root=س-ع-د past=سَاعَدْتُ,سَاعَدَ,سَاعَدَتْ,سَاعَدُوا pres=أُسَاعِدُ,يُسَاعِدُ,تُسَاعِدُ,يُسَاعِدُونَ vn=مُسَاعَدَة|A1|هَلْ يُمْكِنُ أَنْ تُسَاعِدَنِي؟|Can you help me?
+verb|اسْتَخْدَمَ|to use|f=X root=خ-د-م past=اسْتَخْدَمْتُ,اسْتَخْدَمَ,اسْتَخْدَمَتْ,اسْتَخْدَمُوا pres=أَسْتَخْدِمُ,يَسْتَخْدِمُ,تَسْتَخْدِمُ,يَسْتَخْدِمُونَ vn=اسْتِخْدَام|B1|نَسْتَخْدِمُ هٰذَا البَرْنَامَجَ.|We use this program.
+verb|اتَّصَلَ بِـ|to call, contact|f=VIII root=و-ص-ل past=اتَّصَلْتُ,اتَّصَلَ,اتَّصَلَتْ,اتَّصَلُوا pres=أَتَّصِلُ,يَتَّصِلُ,تَتَّصِلُ,يَتَّصِلُونَ vn=اتِّصَال|A2|اتَّصِلْ بِي غَدًا.|Call me tomorrow.
+verb|حَصَلَ عَلَى|to get, obtain|f=I root=ح-ص-ل past=حَصَلْتُ,حَصَلَ,حَصَلَتْ,حَصَلُوا pres=أَحْصُلُ,يَحْصُلُ,تَحْصُلُ,يَحْصُلُونَ vn=حُصُول|B1|حَصَلَتْ عَلَى وَظِيفَةٍ جَيِّدَةٍ.|She got a good job.
+verb|اجْتَمَعَ|to meet (in a group)|f=VIII root=ج-م-ع past=اجْتَمَعْتُ,اجْتَمَعَ,اجْتَمَعَتْ,اجْتَمَعُوا pres=أَجْتَمِعُ,يَجْتَمِعُ,تَجْتَمِعُ,يَجْتَمِعُونَ vn=اجْتِمَاع|B1|اجْتَمَعَ الفَرِيقُ صَبَاحًا.|The team met in the morning.
+
+@theme study
+noun|مَدْرَسَة|school|f pl=مَدَارِس|A1|المَدْرَسَةُ قَرِيبَةٌ مِنْ بَيْتِنَا.|The school is near our house.
+noun|جَامِعَة|university|f pl=جَامِعَات|A1|أَدْرُسُ فِي جَامِعَةِ القَاهِرَةِ.|I study at Cairo University.
+noun|صَفّ|class, classroom|m pl=صُفُوف|A1|فِي الصَّفِّ عِشْرُونَ طَالِبًا.|There are twenty students in the class.
+noun|دَرْس|lesson|m pl=دُرُوس|A1|الدَّرْسُ الأَوَّلُ سَهْلٌ.|The first lesson is easy.
+noun|سُؤَال|question|m pl=أَسْئِلَة|A1|عِنْدِي سُؤَالٌ.|I have a question.
+noun|جَوَاب|answer|m pl=أَجْوِبَة|A1|الجَوَابُ صَحِيحٌ.|The answer is correct.
+noun|امْتِحَان|exam|m pl=امْتِحَانَات|A1|نَجَحْتُ فِي الامْتِحَانِ.|I passed the exam.
+noun|قَلَم|pen|m pl=أَقْلَام|A1|هَلْ عِنْدَكَ قَلَمٌ؟|Do you have a pen?
+noun|دَفْتَر|notebook|m pl=دَفَاتِر|A1|اكْتُبْ فِي الدَّفْتَرِ.|Write in the notebook.
+noun|كَلِمَة|word|f pl=كَلِمَات|A1|مَا مَعْنَى هٰذِهِ الكَلِمَةِ؟|What does this word mean?
+noun|جُمْلَة|sentence|f pl=جُمَل|A2|اكْتُبْ جُمْلَةً قَصِيرَةً.|Write a short sentence.
+noun|مَعْنًى|meaning|m pl=مَعَانٍ|A2|لَا أَعْرِفُ مَعْنَاهَا.|I don’t know its meaning.
+noun|قَامُوس|dictionary|m pl=قَوَامِيس|A2|ابْحَثْ فِي القَامُوسِ.|Look it up in the dictionary.
+noun|عِلْم|science; knowledge|m pl=عُلُوم|B1|يَدْرُسُ العُلُومَ.|He studies science.
+noun|شَهَادَة|certificate, degree|f pl=شَهَادَات|B1|حَصَلَ عَلَى شَهَادَةٍ فِي الهَنْدَسَةِ.|He got a degree in engineering.
+adj|صَحِيح|correct, right|f=صَحِيحَة,صَحِيحُون,صَحِيحَات|A1|هٰذَا صَحِيحٌ.|That’s right.
+adj|خَطَأ|wrong (as noun: mistake)|f=خَاطِئَة,خَاطِئُون,خَاطِئَات|A2|الجَوَابُ خَطَأٌ.|The answer is wrong.
+adj|ذَكِيّ|clever|f=ذَكِيَّة,أَذْكِيَاء,ذَكِيَّات|A1|هِيَ طَالِبَةٌ ذَكِيَّةٌ.|She’s a clever student.
+verb|دَرَسَ|to study|f=I root=د-ر-س past=دَرَسْتُ,دَرَسَ,دَرَسَتْ,دَرَسُوا pres=أَدْرُسُ,يَدْرُسُ,تَدْرُسُ,يَدْرُسُونَ vn=دِرَاسَة|A1|أَدْرُسُ العَرَبِيَّةَ فِي المَسَاءِ.|I study Arabic in the evening.
+verb|تَعَلَّمَ|to learn|f=V root=ع-ل-م past=تَعَلَّمْتُ,تَعَلَّمَ,تَعَلَّمَتْ,تَعَلَّمُوا pres=أَتَعَلَّمُ,يَتَعَلَّمُ,تَتَعَلَّمُ,يَتَعَلَّمُونَ vn=تَعَلُّم|A1|تَعَلَّمْتُ كَلِمَاتٍ جَدِيدَةً.|I learnt new words.
+verb|عَلَّمَ|to teach|f=II root=ع-ل-م past=عَلَّمْتُ,عَلَّمَ,عَلَّمَتْ,عَلَّمُوا pres=أُعَلِّمُ,يُعَلِّمُ,تُعَلِّمُ,يُعَلِّمُونَ vn=تَعْلِيم|A2|تُعَلِّمُ الأَطْفَالَ القِرَاءَةَ.|She teaches children to read.
+verb|فَهِمَ|to understand|f=I root=ف-ه-م past=فَهِمْتُ,فَهِمَ,فَهِمَتْ,فَهِمُوا pres=أَفْهَمُ,يَفْهَمُ,تَفْهَمُ,يَفْهَمُونَ vn=فَهْم|A1|لَمْ أَفْهَمِ السُّؤَالَ.|I didn’t understand the question.
+verb|سَأَلَ|to ask|f=I root=س-أ-ل past=سَأَلْتُ,سَأَلَ,سَأَلَتْ,سَأَلُوا pres=أَسْأَلُ,يَسْأَلُ,تَسْأَلُ,يَسْأَلُونَ vn=سُؤَال|A1|سَأَلْتُ المُعَلِّمَ.|I asked the teacher.
+verb|أَجَابَ|to answer|f=IV root=ج-و-ب past=أَجَبْتُ,أَجَابَ,أَجَابَتْ,أَجَابُوا pres=أُجِيبُ,يُجِيبُ,تُجِيبُ,يُجِيبُونَ vn=إِجَابَة|A2|أَجِبْ عَنِ السُّؤَالِ.|Answer the question.
+verb|نَجَحَ|to succeed, pass|f=I root=ن-ج-ح past=نَجَحْتُ,نَجَحَ,نَجَحَتْ,نَجَحُوا pres=أَنْجَحُ,يَنْجَحُ,تَنْجَحُ,يَنْجَحُونَ vn=نَجَاح|A2|نَجَحَ كُلُّ الطُّلَّابِ.|All the students passed.
+verb|نَسِيَ|to forget|f=I root=ن-س-ي past=نَسِيتُ,نَسِيَ,نَسِيَتْ,نَسُوا pres=أَنْسَى,يَنْسَى,تَنْسَى,يَنْسَوْنَ vn=نِسْيَان|A2|نَسِيتُ دَفْتَرِي فِي البَيْتِ.|I forgot my notebook at home.
+verb|تَذَكَّرَ|to remember|f=V root=ذ-ك-ر past=تَذَكَّرْتُ,تَذَكَّرَ,تَذَكَّرَتْ,تَذَكَّرُوا pres=أَتَذَكَّرُ,يَتَذَكَّرُ,تَتَذَكَّرُ,يَتَذَكَّرُونَ vn=تَذَكُّر|B1|لَا أَتَذَكَّرُ اسْمَهُ.|I don’t remember his name.
+verb|تَرْجَمَ|to translate|f=Q root=ت-ر-ج-م past=تَرْجَمْتُ,تَرْجَمَ,تَرْجَمَتْ,تَرْجَمُوا pres=أُتَرْجِمُ,يُتَرْجِمُ,تُتَرْجِمُ,يُتَرْجِمُونَ vn=تَرْجَمَة|B1|تَرْجَمَ الكِتَابَ إِلَى الإِنْجِلِيزِيَّةِ.|He translated the book into English.
+
+@theme nature
+noun|طَقْس|weather|m|A1|الطَّقْسُ جَمِيلٌ اليَوْمَ.|The weather is nice today.
+noun|شَمْس|sun|f|A1|الشَّمْسُ حَارَّةٌ.|The sun is hot.
+noun|مَطَر|rain|m pl=أَمْطَار|A1|المَطَرُ يَنْزِلُ.|It’s raining.
+noun|رِيح|wind|f pl=رِيَاح|A2|الرِّيحُ قَوِيَّةٌ.|The wind is strong.
+noun|ثَلْج|snow; ice|m pl=ثُلُوج|A2|نَزَلَ الثَّلْجُ عَلَى الجِبَالِ.|Snow fell on the mountains.
+noun|صَيْف|summer|m|A1|الصَّيْفُ حَارٌّ هُنَا.|Summer is hot here.
+noun|شِتَاء|winter|m|A1|الشِّتَاءُ قَصِيرٌ.|Winter is short.
+noun|رَبِيع|spring|m|A2|الرَّبِيعُ أَجْمَلُ فَصْلٍ.|Spring is the most beautiful season.
+noun|خَرِيف|autumn|m|A2|نُسَافِرُ فِي الخَرِيفِ.|We travel in the autumn.
+noun|جَبَل|mountain|m pl=جِبَال|A1|صَعِدْنَا الجَبَلَ.|We climbed the mountain.
+noun|صَحْرَاء|desert|f pl=صَحَارَى|A2|نَامُوا فِي الصَّحْرَاءِ.|They slept in the desert.
+noun|نَهْر|river|m pl=أَنْهَار|A2|النِّيلُ أَطْوَلُ نَهْرٍ.|The Nile is the longest river.
+noun|شَجَرَة|tree|f pl=أَشْجَار|A1|جَلَسْنَا تَحْتَ الشَّجَرَةِ.|We sat under the tree.
+noun|حَيَوَان|animal|m pl=حَيَوَانَات|A2|الجَمَلُ حَيَوَانٌ صَبُورٌ.|The camel is a patient animal.
+noun|بِيئَة|environment|f|B1|يَجِبُ أَنْ نَحْمِيَ البِيئَةَ.|We must protect the environment.
+adj|حَارّ|hot|f=حَارَّة,حَارُّون,حَارَّات|A1|الجَوُّ حَارٌّ.|It’s hot.
+adj|بَارِد|cold|f=بَارِدَة,بَارِدُون,بَارِدَات|A1|المَاءُ بَارِدٌ.|The water is cold.
+adj|مُشْمِس|sunny|f=مُشْمِسَة,مُشْمِسُون,مُشْمِسَات|A2|اليَوْمُ مُشْمِسٌ.|Today is sunny.
+adj|أَخْضَر|green|f=خَضْرَاء,خُضْر,خُضْر|A1|الحَدِيقَةُ خَضْرَاءُ.|The garden is green.
+adj|أَزْرَق|blue|f=زَرْقَاء,زُرْق,زُرْق|A1|البَحْرُ أَزْرَقُ.|The sea is blue.
+verb|نَزَلَ|to come down, fall; get off|f=I root=ن-ز-ل past=نَزَلْتُ,نَزَلَ,نَزَلَتْ,نَزَلُوا pres=أَنْزِلُ,يَنْزِلُ,تَنْزِلُ,يَنْزِلُونَ vn=نُزُول|A2|نَزَلَ المَطَرُ طُولَ اللَّيْلِ.|It rained all night.
+verb|صَعِدَ|to go up, climb|f=I root=ص-ع-د past=صَعِدْتُ,صَعِدَ,صَعِدَتْ,صَعِدُوا pres=أَصْعَدُ,يَصْعَدُ,تَصْعَدُ,يَصْعَدُونَ vn=صُعُود|B1|صَعِدْنَا إِلَى قِمَّةِ الجَبَلِ.|We climbed to the top of the mountain.
+verb|حَمَى|to protect|f=I root=ح-م-ي past=حَمَيْتُ,حَمَى,حَمَتْ,حَمَوْا pres=أَحْمِي,يَحْمِي,تَحْمِي,يَحْمُونَ vn=حِمَايَة|B1|الأَشْجَارُ تَحْمِي التُّرْبَةَ.|Trees protect the soil.
+
+@theme describe
+adj|جَمِيل|beautiful|f=جَمِيلَة,جَمِيلُون,جَمِيلَات|A1|المَدِينَةُ جَمِيلَةٌ.|The city is beautiful.
+adj|جَدِيد|new|f=جَدِيدَة,جُدُد,جَدِيدَات|A1|هٰذَا هَاتِفٌ جَدِيدٌ.|This is a new phone.
+adj|قَدِيم|old|f=قَدِيمَة,قُدَمَاء,قَدِيمَات|A1|البَيْتُ قَدِيمٌ.|The house is old.
+adj|جَيِّد|good|f=جَيِّدَة,جَيِّدُون,جَيِّدَات|A1|هٰذَا فُنْدُقٌ جَيِّدٌ.|This is a good hotel.
+adj|سَيِّئ|bad|f=سَيِّئَة,سَيِّئُون,سَيِّئَات|A1|الطَّقْسُ سَيِّئٌ.|The weather is bad.
+adj|غَالٍ|expensive|f=غَالِيَة,غَالُون,غَالِيَات|A1|المَطْعَمُ غَالٍ.|The restaurant is expensive.
+adj|رَخِيص|cheap|f=رَخِيصَة,رُخَصَاء,رَخِيصَات|A1|الخُضَارُ رَخِيصَةٌ.|Vegetables are cheap.
+adj|سَرِيع|fast|f=سَرِيعَة,سِرَاع,سَرِيعَات|A1|القِطَارُ سَرِيعٌ.|The train is fast.
+adj|بَطِيء|slow|f=بَطِيئَة,بِطَاء,بَطِيئَات|A2|الإِنْتَرْنِتُ بَطِيءٌ.|The internet is slow.
+adj|كَثِير|a lot of, many|f=كَثِيرَة,كَثِيرُون,كَثِيرَات|A1|عِنْدِي عَمَلٌ كَثِيرٌ.|I have a lot of work.
+adj|قَلِيل|little, few|f=قَلِيلَة,قَلِيلُون,قَلِيلَات|A1|عِنْدِي وَقْتٌ قَلِيلٌ.|I have little time.
+adj|أَبْيَض|white|f=بَيْضَاء,بِيض,بِيض|A1|القَمِيصُ أَبْيَضُ.|The shirt is white.
+adj|أَسْوَد|black|f=سَوْدَاء,سُود,سُود|A1|السَّيَّارَةُ سَوْدَاءُ.|The car is black.
+adj|أَحْمَر|red|f=حَمْرَاء,حُمْر,حُمْر|A1|الوَرْدَةُ حَمْرَاءُ.|The rose is red.
+adj|وَاسِع|wide, spacious|f=وَاسِعَة,وَاسِعُون,وَاسِعَات|A2|الغُرْفَةُ وَاسِعَةٌ.|The room is spacious.
+adj|ضَيِّق|narrow, tight|f=ضَيِّقَة,ضَيِّقُون,ضَيِّقَات|A2|الشَّارِعُ ضَيِّقٌ.|The street is narrow.
+adj|مُخْتَلِف|different|f=مُخْتَلِفَة,مُخْتَلِفُون,مُخْتَلِفَات|B1|الثَّقَافَتَانِ مُخْتَلِفَتَانِ.|The two cultures are different.
+adj|مُشَابِه|similar|f=مُشَابِهَة,مُشَابِهُون,مُشَابِهَات|B1|اللُّغَتَانِ مُتَشَابِهَتَانِ قَلِيلًا.|The two languages are a bit similar.
+adj|كَامِل|complete, whole|f=كَامِلَة,كَامِلُون,كَامِلَات|B1|قَرَأْتُ الكِتَابَ كَامِلًا.|I read the whole book.
+noun|لَوْن|colour|m pl=أَلْوَان|A1|مَا لَوْنُ سَيَّارَتِكَ؟|What colour is your car?
+noun|شَكْل|shape, form|m pl=أَشْكَال|A2|شَكْلُهُ غَرِيبٌ.|It looks strange.
+noun|حَجْم|size|m pl=أَحْجَام|B1|مَا حَجْمُ الغُرْفَةِ؟|What size is the room?
+
+@theme feelings
+noun|حُبّ|love|m|A2|الحُبُّ أَعْمَى.|Love is blind.
+noun|سَعَادَة|happiness|f|B1|المَالُ لَا يَشْتَرِي السَّعَادَةَ.|Money doesn’t buy happiness.
+noun|خَوْف|fear|m|B1|لَا خَوْفَ عَلَيْكَ.|You have nothing to fear.
+noun|غَضَب|anger|m|B1|تَكَلَّمَ بِغَضَبٍ.|He spoke angrily.
+noun|أَمَل|hope|m pl=آمَال|B1|عِنْدِي أَمَلٌ كَبِيرٌ.|I have great hope.
+noun|شُعُور|feeling|m pl=مَشَاعِر|B1|مَشَاعِرُهُ صَادِقَةٌ.|His feelings are sincere.
+adj|سَعِيد|happy|f=سَعِيدَة,سُعَدَاء,سَعِيدَات|A1|أَنَا سَعِيدٌ جِدًّا.|I’m very happy.
+adj|حَزِين|sad|f=حَزِينَة,حَزَانَى,حَزِينَات|A1|لِمَاذَا أَنْتَ حَزِينٌ؟|Why are you sad?
+adj|غَاضِب|angry|f=غَاضِبَة,غَاضِبُون,غَاضِبَات|A2|المُدِيرُ غَاضِبٌ.|The manager is angry.
+adj|قَلِق|worried|f=قَلِقَة,قَلِقُون,قَلِقَات|A2|أُمِّي قَلِقَةٌ عَلَيَّ.|My mother is worried about me.
+adj|خَائِف|afraid|f=خَائِفَة,خَائِفُون,خَائِفَات|A2|الطِّفْلُ خَائِفٌ مِنَ الكَلْبِ.|The child is afraid of the dog.
+adj|مَسْرُور|pleased, glad|f=مَسْرُورَة,مَسْرُورُون,مَسْرُورَات|A2|أَنَا مَسْرُورٌ بِلِقَائِكَ.|I’m glad to meet you.
+adj|مُتَحَمِّس|excited, keen|f=مُتَحَمِّسَة,مُتَحَمِّسُون,مُتَحَمِّسَات|B1|الطُّلَّابُ مُتَحَمِّسُونَ لِلرِّحْلَةِ.|The students are excited about the trip.
+adj|وَحِيد|alone, lonely; only|f=وَحِيدَة,وَحِيدُون,وَحِيدَات|B1|يَشْعُرُ بِأَنَّهُ وَحِيدٌ.|He feels lonely.
+verb|ضَحِكَ|to laugh|f=I root=ض-ح-ك past=ضَحِكْتُ,ضَحِكَ,ضَحِكَتْ,ضَحِكُوا pres=أَضْحَكُ,يَضْحَكُ,تَضْحَكُ,يَضْحَكُونَ vn=ضَحِك|A2|ضَحِكْنَا كَثِيرًا.|We laughed a lot.
+verb|بَكَى|to cry|f=I root=ب-ك-ي past=بَكَيْتُ,بَكَى,بَكَتْ,بَكَوْا pres=أَبْكِي,يَبْكِي,تَبْكِي,يَبْكُونَ vn=بُكَاء|A2|بَكَتِ الطِّفْلَةُ.|The little girl cried.
+verb|خَافَ مِنْ|to be afraid of|f=I root=خ-و-ف past=خِفْتُ,خَافَ,خَافَتْ,خَافُوا pres=أَخَافُ,يَخَافُ,تَخَافُ,يَخَافُونَ vn=خَوْف|A2|أَخَافُ مِنَ الطَّائِرَاتِ.|I’m afraid of planes.
+verb|غَضِبَ|to get angry|f=I root=غ-ض-ب past=غَضِبْتُ,غَضِبَ,غَضِبَتْ,غَضِبُوا pres=أَغْضَبُ,يَغْضَبُ,تَغْضَبُ,يَغْضَبُونَ vn=غَضَب|B1|لَا تَغْضَبْ!|Don’t get angry!
+verb|شَكَرَ|to thank|f=I root=ش-ك-ر past=شَكَرْتُ,شَكَرَ,شَكَرَتْ,شَكَرُوا pres=أَشْكُرُ,يَشْكُرُ,تَشْكُرُ,يَشْكُرُونَ vn=شُكْر|A2|أَشْكُرُكَ عَلَى المُسَاعَدَةِ.|Thank you for the help.
+verb|اعْتَذَرَ|to apologise|f=VIII root=ع-ذ-ر past=اعْتَذَرْتُ,اعْتَذَرَ,اعْتَذَرَتْ,اعْتَذَرُوا pres=أَعْتَذِرُ,يَعْتَذِرُ,تَعْتَذِرُ,يَعْتَذِرُونَ vn=اعْتِذَار|B1|أَعْتَذِرُ عَنِ التَّأْخِيرِ.|I apologise for the delay.
+phrase|آسِف|sorry||A1|آسِفٌ، لَمْ أَفْهَمْ.|Sorry, I didn’t understand.
+phrase|مَا شَاءَ اللّٰهُ|how wonderful (praise)||A2|بَيْتُكَ جَمِيلٌ، مَا شَاءَ اللّٰهُ!|Your house is lovely, how wonderful!
+phrase|لَا بَأْسَ|it’s alright, no problem||A2|تَأَخَّرْتُ. — لَا بَأْسَ.|I’m late. — That’s alright.
+
+@theme society
+noun|دَوْلَة|state, country|f pl=دُوَل|A2|الأُرْدُنُّ دَوْلَةٌ صَغِيرَةٌ.|Jordan is a small country.
+noun|حُكُومَة|government|f pl=حُكُومَات|B1|أَعْلَنَتِ الحُكُومَةُ قَرَارًا جَدِيدًا.|The government announced a new decision.
+noun|شَعْب|people, nation|m pl=شُعُوب|B1|الشَّعْبُ يُرِيدُ السَّلَامَ.|The people want peace.
+noun|مُجْتَمَع|society|m pl=مُجْتَمَعَات|B1|تَغَيَّرَ المُجْتَمَعُ كَثِيرًا.|Society has changed a lot.
+noun|قَانُون|law|m pl=قَوَانِين|B1|القَانُونُ وَاضِحٌ.|The law is clear.
+noun|حَقّ|right; truth|m pl=حُقُوق|B1|التَّعْلِيمُ حَقٌّ لِكُلِّ طِفْلٍ.|Education is every child’s right.
+noun|ثَقَافَة|culture|f pl=ثَقَافَات|B1|أَهْتَمُّ بِالثَّقَافَةِ العَرَبِيَّةِ.|I’m interested in Arab culture.
+noun|دِين|religion|m pl=أَدْيَان|B1|يَحْتَرِمُ كُلَّ الأَدْيَانِ.|He respects all religions.
+noun|سَلَام|peace|m|A2|نُرِيدُ السَّلَامَ.|We want peace.
+noun|حَرْب|war|f pl=حُرُوب|B1|انْتَهَتِ الحَرْبُ سَنَةَ ١٩٤٥.|The war ended in 1945.
+noun|اقْتِصَاد|economy|m|B1|الاقْتِصَادُ يَنْمُو بِبُطْءٍ.|The economy is growing slowly.
+noun|مُشْكِلَة|problem|f pl=مَشَاكِل|A1|لَا مُشْكِلَةَ.|No problem.
+noun|حَلّ|solution|m pl=حُلُول|B1|يَجِبُ أَنْ نَجِدَ حَلًّا.|We must find a solution.
+noun|انْتِخَابَات|elections|f|B2|جَرَتِ الانْتِخَابَاتُ فِي نُوفَمْبِر.|The elections were held in November.
+noun|مُوَاطِن|citizen|m pl=مُوَاطِنُون|B1|لِكُلِّ مُوَاطِنٍ حُقُوقٌ.|Every citizen has rights.
+noun|فَقْر|poverty|m|B2|يُعَانِي كَثِيرُونَ مِنَ الفَقْرِ.|Many suffer from poverty.
+adj|سِيَاسِيّ|political|f=سِيَاسِيَّة,سِيَاسِيُّون,سِيَاسِيَّات|B1|هٰذِهِ مُشْكِلَةٌ سِيَاسِيَّةٌ.|This is a political problem.
+adj|اجْتِمَاعِيّ|social|f=اجْتِمَاعِيَّة,اجْتِمَاعِيُّون,اجْتِمَاعِيَّات|B1|هُوَ شَخْصٌ اجْتِمَاعِيٌّ.|He’s a sociable person.
+adj|دَوْلِيّ|international|f=دَوْلِيَّة,دَوْلِيُّون,دَوْلِيَّات|B1|مَطَارٌ دَوْلِيٌّ.|An international airport.
+adj|فَقِير|poor|f=فَقِيرَة,فُقَرَاء,فَقِيرَات|A2|سَاعَدُوا العَائِلَاتِ الفَقِيرَةَ.|They helped the poor families.
+adj|غَنِيّ|rich|f=غَنِيَّة,أَغْنِيَاء,غَنِيَّات|A2|البَلَدُ غَنِيٌّ بِالنِّفْطِ.|The country is rich in oil.
+verb|تَغَيَّرَ|to change (intr.)|f=V root=غ-ي-ر past=تَغَيَّرْتُ,تَغَيَّرَ,تَغَيَّرَتْ,تَغَيَّرُوا pres=أَتَغَيَّرُ,يَتَغَيَّرُ,تَتَغَيَّرُ,يَتَغَيَّرُونَ vn=تَغَيُّر|B1|تَغَيَّرَتِ المَدِينَةُ كَثِيرًا.|The city has changed a lot.
+verb|احْتَرَمَ|to respect|f=VIII root=ح-ر-م past=احْتَرَمْتُ,احْتَرَمَ,احْتَرَمَتْ,احْتَرَمُوا pres=أَحْتَرِمُ,يَحْتَرِمُ,تَحْتَرِمُ,يَحْتَرِمُونَ vn=احْتِرَام|B1|يَجِبُ أَنْ نَحْتَرِمَ القَانُونَ.|We must respect the law.
+verb|عَانَى مِنْ|to suffer from|f=III root=ع-ن-ي past=عَانَيْتُ,عَانَى,عَانَتْ,عَانَوْا pres=أُعَانِي,يُعَانِي,تُعَانِي,يُعَانُونَ vn=مُعَانَاة|B2|تُعَانِي المِنْطَقَةُ مِنَ الجَفَافِ.|The region suffers from drought.
+verb|شَارَكَ فِي|to take part in|f=III root=ش-ر-ك past=شَارَكْتُ,شَارَكَ,شَارَكَتْ,شَارَكُوا pres=أُشَارِكُ,يُشَارِكُ,تُشَارِكُ,يُشَارِكُونَ vn=مُشَارَكَة|B1|شَارَكَ آلَافُ النَّاسِ فِي المَسِيرَةِ.|Thousands of people took part in the march.
+verb|انْتَخَبَ|to elect|f=VIII root=ن-خ-ب past=انْتَخَبْتُ,انْتَخَبَ,انْتَخَبَتْ,انْتَخَبُوا pres=أَنْتَخِبُ,يَنْتَخِبُ,تَنْتَخِبُ,يَنْتَخِبُونَ vn=انْتِخَاب|B2|انْتَخَبَ الشَّعْبُ رَئِيسًا جَدِيدًا.|The people elected a new president.
+
+@theme media
+noun|خَبَر|piece of news|m pl=أَخْبَار|A2|هَلْ سَمِعْتَ الخَبَرَ؟|Have you heard the news?
+noun|جَرِيدَة|newspaper|f pl=جَرَائِد|A2|قَرَأْتُ ذٰلِكَ فِي الجَرِيدَةِ.|I read that in the paper.
+noun|صَحَفِيّ|journalist|m pl=صَحَفِيُّون|B1|الصَّحَفِيُّ سَأَلَ الوَزِيرَ.|The journalist questioned the minister.
+noun|مَقَالَة|article|f pl=مَقَالَات|B1|كَتَبَتْ مَقَالَةً عَنِ البِيئَةِ.|She wrote an article about the environment.
+noun|تِلْفَاز|television|m|A1|التِّلْفَازُ فِي غُرْفَةِ الجُلُوسِ.|The TV is in the living room.
+noun|إِذَاعَة|radio (station)|f pl=إِذَاعَات|B1|أَسْمَعُ الإِذَاعَةَ فِي السَّيَّارَةِ.|I listen to the radio in the car.
+noun|هَاتِف|telephone|m pl=هَوَاتِف|A1|رَقْمُ هَاتِفِكَ، مِنْ فَضْلِكَ.|Your phone number, please.
+noun|رِسَالَة|letter, message|f pl=رَسَائِل|A1|أَرْسَلْتُ لَهُ رِسَالَةً.|I sent him a message.
+noun|إِنْتَرْنِت|internet|m|A1|هَلْ هُنَاكَ إِنْتَرْنِت فِي الفُنْدُقِ؟|Is there internet at the hotel?
+noun|مَوْقِع|website; site, position|m pl=مَوَاقِع|B1|زُرْ مَوْقِعَنَا.|Visit our website.
+noun|وَسَائِل التَّوَاصُل الاجْتِمَاعِيّ|social media|f|B1|يَقْضِي سَاعَاتٍ عَلَى وَسَائِلِ التَّوَاصُلِ الاجْتِمَاعِيِّ.|He spends hours on social media.
+noun|مَصْدَر|source|m pl=مَصَادِر|B2|قَالَ مَصْدَرٌ رَسْمِيٌّ إِنَّ …|An official source said that …
+noun|تَقْرِير|report|m pl=تَقَارِير|B1|نَشَرَتِ الوِزَارَةُ تَقْرِيرًا.|The ministry published a report.
+noun|مُؤْتَمَر|conference|m pl=مُؤْتَمَرَات|B2|عُقِدَ المُؤْتَمَرُ فِي الرِّيَاضِ.|The conference was held in Riyadh.
+noun|وَزِير|minister|m pl=وُزَرَاء|B1|صَرَّحَ الوَزِيرُ بِأَنَّ …|The minister stated that …
+adj|رَسْمِيّ|official, formal|f=رَسْمِيَّة,رَسْمِيُّون,رَسْمِيَّات|B1|اللُّغَةُ الرَّسْمِيَّةُ هِيَ العَرَبِيَّةُ.|The official language is Arabic.
+adj|عَاجِل|urgent; breaking (news)|f=عَاجِلَة,عَاجِلُون,عَاجِلَات|B1|خَبَرٌ عَاجِلٌ!|Breaking news!
+verb|نَشَرَ|to publish|f=I root=ن-ش-ر past=نَشَرْتُ,نَشَرَ,نَشَرَتْ,نَشَرُوا pres=أَنْشُرُ,يَنْشُرُ,تَنْشُرُ,يَنْشُرُونَ vn=نَشْر|B1|نَشَرَتِ الجَرِيدَةُ الخَبَرَ.|The paper published the news.
+verb|أَعْلَنَ|to announce|f=IV root=ع-ل-ن past=أَعْلَنْتُ,أَعْلَنَ,أَعْلَنَتْ,أَعْلَنُوا pres=أُعْلِنُ,يُعْلِنُ,تُعْلِنُ,يُعْلِنُونَ vn=إِعْلَان|B1|أَعْلَنَتِ الشَّرِكَةُ عَنْ مُنْتَجٍ جَدِيدٍ.|The company announced a new product.
+verb|صَرَّحَ|to state, declare|f=II root=ص-ر-ح past=صَرَّحْتُ,صَرَّحَ,صَرَّحَتْ,صَرَّحُوا pres=أُصَرِّحُ,يُصَرِّحُ,تُصَرِّحُ,يُصَرِّحُونَ vn=تَصْرِيح|B2|صَرَّحَ المُتَحَدِّثُ بِأَنَّ المُفَاوَضَاتِ مُسْتَمِرَّةٌ.|The spokesman stated that talks are continuing.
+verb|أَكَّدَ|to confirm, stress|f=II root=أ-ك-د past=أَكَّدْتُ,أَكَّدَ,أَكَّدَتْ,أَكَّدُوا pres=أُؤَكِّدُ,يُؤَكِّدُ,تُؤَكِّدُ,يُؤَكِّدُونَ vn=تَأْكِيد|B2|أَكَّدَ الوَزِيرُ الخَبَرَ.|The minister confirmed the news.
+verb|حَدَثَ|to happen|f=I root=ح-د-ث past=حَدَثْتُ,حَدَثَ,حَدَثَتْ,حَدَثُوا pres=أَحْدُثُ,يَحْدُثُ,تَحْدُثُ,يَحْدُثُونَ vn=حُدُوث|A2|مَاذَا حَدَثَ؟|What happened?
+verb|قَالَ|to say|f=I root=ق-و-ل past=قُلْتُ,قَالَ,قَالَتْ,قَالُوا pres=أَقُولُ,يَقُولُ,تَقُولُ,يَقُولُونَ vn=قَوْل|A1|مَاذَا قَالَ؟|What did he say?
+
+@theme ideas
+noun|رَأْي|opinion|m pl=آرَاء|A2|مَا رَأْيُكَ؟|What do you think?
+noun|فِكْرَة|idea|f pl=أَفْكَار|A2|فِكْرَةٌ مُمْتَازَةٌ!|Great idea!
+noun|سَبَب|reason|m pl=أَسْبَاب|A2|مَا السَّبَبُ؟|What’s the reason?
+noun|نَتِيجَة|result|f pl=نَتَائِج|B1|النَّتِيجَةُ مُمْتَازَةٌ.|The result is excellent.
+noun|مَوْضُوع|topic, subject|m pl=مَوَاضِيع|B1|هٰذَا مَوْضُوعٌ مُهِمٌّ.|This is an important topic.
+noun|قَرَار|decision|m pl=قَرَارَات|B1|اتَّخَذْتُ قَرَارًا صَعْبًا.|I took a difficult decision.
+noun|حَقِيقَة|truth, fact|f pl=حَقَائِق|B1|فِي الحَقِيقَةِ، لَا أَعْرِفُ.|In fact, I don’t know.
+noun|مُسْتَقْبَل|future|m|B1|المُسْتَقْبَلُ لِلشَّبَابِ.|The future belongs to the young.
+noun|مَاضٍ|past|m|B1|نَسِيتُ المَاضِيَ.|I’ve forgotten the past.
+noun|فَرْق|difference|m pl=فُرُوق|B1|مَا الفَرْقُ بَيْنَهُمَا؟|What’s the difference between them?
+noun|هَدَف|goal, aim|m pl=أَهْدَاف|B1|مَا هَدَفُكَ؟|What’s your goal?
+noun|تَجْرِبَة|experience; experiment|f pl=تَجَارِب|B2|كَانَتْ تَجْرِبَةً مُفِيدَةً.|It was a useful experience.
+noun|مَوْقِف|position, stance; situation|m pl=مَوَاقِف|B2|مَا مَوْقِفُكَ مِنْ هٰذَا القَرَارِ؟|What’s your position on this decision?
+noun|ظَاهِرَة|phenomenon|f pl=ظَوَاهِر|C1|هٰذِهِ ظَاهِرَةٌ جَدِيدَةٌ نِسْبِيًّا.|This is a relatively new phenomenon.
+adj|مُمْكِن|possible|f=مُمْكِنَة,مُمْكِنُون,مُمْكِنَات|A2|هٰذَا غَيْرُ مُمْكِنٍ.|That’s impossible.
+adj|ضَرُورِيّ|necessary|f=ضَرُورِيَّة,ضَرُورِيُّون,ضَرُورِيَّات|B1|مِنَ الضَّرُورِيِّ أَنْ نَتَكَلَّمَ.|It’s necessary that we talk.
+adj|مُفِيد|useful|f=مُفِيدَة,مُفِيدُون,مُفِيدَات|A2|هٰذَا الكِتَابُ مُفِيدٌ.|This book is useful.
+adj|وَاضِح|clear|f=وَاضِحَة,وَاضِحُون,وَاضِحَات|A2|الشَّرْحُ وَاضِحٌ.|The explanation is clear.
+adj|مُمْتَاز|excellent|f=مُمْتَازَة,مُمْتَازُون,مُمْتَازَات|A1|عَمَلٌ مُمْتَازٌ!|Excellent work!
+adj|عَامّ|general, public|f=عَامَّة,عَامُّون,عَامَّات|B1|بِشَكْلٍ عَامٍّ، أُوَافِقُ.|In general, I agree.
+verb|فَكَّرَ فِي|to think about|f=II root=ف-ك-ر past=فَكَّرْتُ,فَكَّرَ,فَكَّرَتْ,فَكَّرُوا pres=أُفَكِّرُ,يُفَكِّرُ,تُفَكِّرُ,يُفَكِّرُونَ vn=تَفْكِير|A2|أُفَكِّرُ فِي المُسْتَقْبَلِ.|I’m thinking about the future.
+verb|اعْتَقَدَ|to believe, think|f=VIII root=ع-ق-د past=اعْتَقَدْتُ,اعْتَقَدَ,اعْتَقَدَتْ,اعْتَقَدُوا pres=أَعْتَقِدُ,يَعْتَقِدُ,تَعْتَقِدُ,يَعْتَقِدُونَ vn=اعْتِقَاد|B1|أَعْتَقِدُ أَنَّكَ عَلَى حَقٍّ.|I think you’re right.
+verb|وَافَقَ عَلَى|to agree to|f=III root=و-ف-ق past=وَافَقْتُ,وَافَقَ,وَافَقَتْ,وَافَقُوا pres=أُوَافِقُ,يُوَافِقُ,تُوَافِقُ,يُوَافِقُونَ vn=مُوَافَقَة|B1|وَافَقَ المُدِيرُ عَلَى الفِكْرَةِ.|The manager agreed to the idea.
+verb|قَرَّرَ|to decide|f=II root=ق-ر-ر past=قَرَّرْتُ,قَرَّرَ,قَرَّرَتْ,قَرَّرُوا pres=أُقَرِّرُ,يُقَرِّرُ,تُقَرِّرُ,يُقَرِّرُونَ vn=تَقْرِير|B1|قَرَّرْتُ أَنْ أَدْرُسَ الطِّبَّ.|I decided to study medicine.
+verb|ظَنَّ|to think, suppose|f=I root=ظ-ن-ن past=ظَنَنْتُ,ظَنَّ,ظَنَّتْ,ظَنُّوا pres=أَظُنُّ,يَظُنُّ,تَظُنُّ,يَظُنُّونَ vn=ظَنّ|B1|أَظُنُّ أَنَّهُ مُسَافِرٌ.|I think he’s away.
+verb|نَاقَشَ|to discuss|f=III root=ن-ق-ش past=نَاقَشْتُ,نَاقَشَ,نَاقَشَتْ,نَاقَشُوا pres=أُنَاقِشُ,يُنَاقِشُ,تُنَاقِشُ,يُنَاقِشُونَ vn=مُنَاقَشَة|B1|نَاقَشْنَا المَوْضُوعَ طَوِيلًا.|We discussed the topic at length.
+verb|اقْتَرَحَ|to suggest|f=VIII root=ق-ر-ح past=اقْتَرَحْتُ,اقْتَرَحَ,اقْتَرَحَتْ,اقْتَرَحُوا pres=أَقْتَرِحُ,يَقْتَرِحُ,تَقْتَرِحُ,يَقْتَرِحُونَ vn=اقْتِرَاح|B1|أَقْتَرِحُ أَنْ نَبْدَأَ غَدًا.|I suggest we start tomorrow.
+verb|اعْتَبَرَ|to consider, regard|f=VIII root=ع-ب-ر past=اعْتَبَرْتُ,اعْتَبَرَ,اعْتَبَرَتْ,اعْتَبَرُوا pres=أَعْتَبِرُ,يَعْتَبِرُ,تَعْتَبِرُ,يَعْتَبِرُونَ vn=اعْتِبَار|B2|يُعْتَبَرُ هٰذَا الكِتَابُ مِنْ أَهَمِّ الكُتُبِ.|This book is considered one of the most important.
+verb|أَثَّرَ فِي|to affect, influence|f=II root=أ-ث-ر past=أَثَّرْتُ,أَثَّرَ,أَثَّرَتْ,أَثَّرُوا pres=أُؤَثِّرُ,يُؤَثِّرُ,تُؤَثِّرُ,يُؤَثِّرُونَ vn=تَأْثِير|B2|يُؤَثِّرُ المُنَاخُ فِي الزِّرَاعَةِ.|The climate affects farming.
+verb|اسْتَنْتَجَ|to conclude|f=X root=ن-ت-ج past=اسْتَنْتَجْتُ,اسْتَنْتَجَ,اسْتَنْتَجَتْ,اسْتَنْتَجُوا pres=أَسْتَنْتِجُ,يَسْتَنْتِجُ,تَسْتَنْتِجُ,يَسْتَنْتِجُونَ vn=اسْتِنْتَاج|C1|نَسْتَنْتِجُ مِنْ ذٰلِكَ أَنَّ …|We conclude from this that …
+verb|انْعَكَسَ عَلَى|to be reflected in|f=VII root=ع-ك-س past=انْعَكَسْتُ,انْعَكَسَ,انْعَكَسَتْ,انْعَكَسُوا pres=أَنْعَكِسُ,يَنْعَكِسُ,تَنْعَكِسُ,يَنْعَكِسُونَ vn=انْعِكَاس|C1|انْعَكَسَتِ الأَزْمَةُ عَلَى الأَسْعَارِ.|The crisis was reflected in prices.
+phrase|فِي رَأْيِي|in my opinion||A2|فِي رَأْيِي، هٰذَا أَفْضَلُ.|In my opinion, this is better.
+phrase|مِنْ جِهَةٍ أُخْرَى|on the other hand||B1|مِنْ جِهَةٍ أُخْرَى، السِّعْرُ غَالٍ.|On the other hand, the price is high.
+phrase|بِالإِضَافَةِ إِلَى|in addition to||B1|بِالإِضَافَةِ إِلَى ذٰلِكَ، …|In addition to that, …
+phrase|عَلَى الرَّغْمِ مِنْ|despite||B1|عَلَى الرَّغْمِ مِنَ المَطَرِ، خَرَجْنَا.|Despite the rain, we went out.
+phrase|بِاخْتِصَارٍ|in short||B2|بِاخْتِصَارٍ، كَانَتْ تَجْرِبَةً رَائِعَةً.|In short, it was a wonderful experience.

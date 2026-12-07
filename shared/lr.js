@@ -4,7 +4,7 @@
      <P>lr-words = { word: 1–4 learning | 5 known | 0 ignored }   a word that isn't there is new (blue in the reader)
      <P>lr-pos   = { textId: { pg, at, done } }                  where you are in each text
      <P>lr-log   = { 'YYYY-MM-DD': { w: words read, s: seconds listened, k: words marked known } }
-   Words are keyed in lower case, without stress marks (Russian) or vowel points (Hebrew), so every spelling of a word shares one status. */
+   Words are keyed in lower case, without stress marks (Russian) or vowel points (Hebrew, Arabic), so every spelling of a word shares one status. */
 window.GRLR = (function () {
   const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   const L = () => window.GR_L || { code: 'ru', P: 'gr-' };
@@ -18,6 +18,7 @@ window.GRLR = (function () {
     s = s.toLowerCase().replace(/[’ʼ]/g, "'");
     if (L().code === 'ru' || L().code === 'uk') s = s.normalize('NFD').replace(/́/g, '').normalize('NFC').replace(/ё/g, 'е');
     if (L().code === 'he') s = s.replace(/[֑-ׇ]/g, '').replace(/״/g, '"');
+    if (L().code === 'ar') s = GR_AR.bare(s).replace(/[أإآ]/g, 'ا');
     return s;
   }
   const tokens = text => { const out = [], re = new RegExp(WORD.source, 'gu'); let m; while ((m = re.exec(text))) out.push({ w: m[0], a: m.index, b: m.index + m[0].length }); return out; };

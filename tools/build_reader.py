@@ -3,7 +3,7 @@ Behaviour: shared/lr.js (words, library) and shared/reader.js (the reader); styl
 Run: python3 tools/build_reader.py"""
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
-LANGS = {'ru': '#c8102e', 'de': '#1f2937', 'tr': '#b4232a', 'vi': '#c8102e', 'it': '#c8102e', 'fr': '#2f5fc4', 'uk': '#0057b7', 'fi': '#003580', 'es': '#c60b1e', 'he': '#0038b8'}
+LANGS = {'ru': '#c8102e', 'de': '#1f2937', 'tr': '#b4232a', 'vi': '#c8102e', 'it': '#c8102e', 'fr': '#2f5fc4', 'uk': '#0057b7', 'fi': '#003580', 'es': '#c60b1e', 'he': '#0038b8', 'ar': '#007a3d'}
 
 def page(code):
     d = ROOT if code == 'ru' else ROOT / code

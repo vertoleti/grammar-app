@@ -1,0 +1,104 @@
+# How to use this guide {#start}
+
+## Reading the guide {#reading}
+
+Each section gives the idea first, then a table, then examples. Arabic is in the tables and example lines; English follows a dash. After a wrong answer in an exercise, **Rule** opens the section that explains it.
+
+This course teaches Modern Standard Arabic (الفُصْحَى), the Arabic of books, newspapers, signs, news broadcasts and formal speech, understood across the Arab world. Everyday conversation uses local dialects, which differ from it and from each other; the phrasebook notes a few common spoken forms.
+
+Arabic is written from right to left. In the exercises, A1 and A2 sentences carry all their vowel marks, B1 keeps the marks that are hard to guess (shadda, tanwin, damma and kasra), B2 keeps only shadda, and from C1 on the text is plain, as in real life. The words you are asked about always keep their marks. A1 sentences and words also show a transliteration in Latin letters.
+
+| Term | Meaning |
+| root (جَذْر) | the three consonants that carry a word’s core meaning: ك-ت-ب (writing) in كَتَبَ, كِتَاب, مَكْتَب, كَاتِب |
+| pattern (وَزْن) | the vowels and extra letters that turn a root into a word: فَاعِل (doer) → كَاتِب (writer) |
+| iḍāfa (إِضَافَة) | two nouns joined as “the … of …”: كِتَابُ الطَّالِبِ (the student’s book) |
+| case (إِعْرَاب) | the ending that shows a noun’s role: ـُ subject, ـَ object, ـِ after a preposition |
+| harakat (حَرَكَات) | the short-vowel marks above and below the letters |
+
+# Letters and sounds {#sounds}
+
+## The alphabet {#alphabet}
+
+Arabic has 28 letters, all consonants; three of them (ا و ي) also write the long vowels. Most letters join to the next one and change shape slightly by position; six (ا د ذ ر ز و) never join to the left.
+
+| Letter | Name | Sound | Example |
+| ا | alif | long ā; carries hamza | _بَاب_ (bāb, door) |
+| ب | bāʾ | b | _بَيْت_ (house) |
+| ت | tāʾ | t | _تُفَّاح_ (apples) |
+| ث | thāʾ | th as in “think” | _ثَلَاثَة_ (three) |
+| ج | jīm | j (in Egypt g) | _جَمِيل_ (beautiful) |
+| ح | ḥāʾ | a breathy h from the throat | _حُبّ_ (love) |
+| خ | khāʾ | ch as in “loch” | _خُبْز_ (bread) |
+| د | dāl | d | _دَرْس_ (lesson) |
+| ذ | dhāl | th as in “this” | _ذَهَب_ (gold) |
+| ر | rāʾ | rolled r | _رَجُل_ (man) |
+| ز | zāy | z | _زَيْت_ (oil) |
+| س | sīn | s | _سَلَام_ (peace) |
+| ش | shīn | sh | _شَمْس_ (sun) |
+| ص | ṣād | a heavy, deep s | _صَبَاح_ (morning) |
+| ض | ḍād | a heavy, deep d | _ضَيْف_ (guest) |
+| ط | ṭāʾ | a heavy, deep t | _طَالِب_ (student) |
+| ظ | ẓāʾ | a heavy th as in “this” | _ظُهْر_ (noon) |
+| ع | ʿayn | a tight sound from the throat | _عَيْن_ (eye) |
+| غ | ghayn | a gargled r, like French r | _غَدًا_ (tomorrow) |
+| ف | fāʾ | f | _فِيلْم_ (film) |
+| ق | qāf | k from deep in the throat | _قَلَم_ (pen) |
+| ك | kāf | k | _كِتَاب_ (book) |
+| ل | lām | l | _لَيْل_ (night) |
+| م | mīm | m | _مَاء_ (water) |
+| ن | nūn | n | _نُور_ (light) |
+| ه | hāʾ | h, always pronounced | _هُوَ_ (he) |
+| و | wāw | w, or long ū | _وَلَد, نُور_ |
+| ي | yāʾ | y, or long ī | _يَوْم, كَبِير_ |
+
+!! The heavy (emphatic) letters ص ض ط ظ, and also ق and خ, darken the vowels around them: compare _سَيْف_ (sword) and _صَيْف_ (summer).
+
+## Letter shapes {#shapes}
+
+Most letters have four shapes: alone, at the start of a word, in the middle and at the end. The core of the letter stays the same; joining strokes are added.
+
+| Letter | Alone | Start | Middle | End |
+| ب | ب | بـ | ـبـ | ـب |
+| ع | ع | عـ | ـعـ | ـع |
+| ه | ه | هـ | ـهـ | ـه |
+| ي | ي | يـ | ـيـ | ـي |
+| ك | ك | كـ | ـكـ | ـك |
+
+The letters ا د ذ ر ز و only join to the right, so the letter after them takes its start shape: _دَرْس_, _وَرْد_. ل + ا is written as one sign: لا.
+
+## Short vowels and other marks {#harakat}
+
+Short vowels are small marks above or below a letter. Most texts leave them out; you read the word from its shape and the context.
+
+| Mark | Name | Sound | Example |
+| ـَ | fatḥa | a | _كَتَبَ_ (kataba) |
+| ـِ | kasra | i | _بِنْت_ (bint) |
+| ـُ | ḍamma | u | _كُتُب_ (kutub) |
+| ـْ | sukūn | no vowel | _بَيْت_ (bayt) |
+| ـّ | shadda | the consonant is doubled | _مُدَرِّس_ (mudarris) |
+| ـً ـٍ ـٌ | tanwīn | -an, -in, -un at the end of an indefinite noun | _كِتَابٌ_ (kitābun) |
+
+Long vowels are written with letters: ا (ā), و (ū), ي (ī): _كَبِير_ (kabīr), _نُور_ (nūr), _بَاب_ (bāb).
+
+## The article and sun letters {#sun-moon}
+
+“The” is ال, joined to its word: _الكِتَابُ_ (al-kitāb). Before half the letters, the sun letters, the l is not said; the next letter is doubled instead, and has a shadda.
+
+| Sun letters (l not said) | Moon letters (l said) |
+| ت ث د ذ ر ز س ش ص ض ط ظ ل ن | ا ب ج ح خ ع غ ف ق ك م ه و ي |
+| _الشَّمْسُ_ ash-shams (the sun) | _القَمَرُ_ al-qamar (the moon) |
+| _الرَّجُلُ_ ar-rajul | _البَيْتُ_ al-bayt |
+
+The a of ال is dropped after a vowel: _فِي البَيْتِ_ is said fi l-bayt.
+
+## Tāʾ marbūṭa and alif maqṣūra {#ta-marbuta}
+
+The ending ة (tāʾ marbūṭa) marks most feminine nouns and adjectives. It is said a at the end of a phrase, and t when another word or ending follows: _مَدِينَة_ (madīna), _مَدِينَةُ دِمَشْقَ_ (madīnatu dimashq), _سَيَّارَتِي_ (sayyāratī).
+
+ى (alif maqṣūra) looks like ي without dots and is said ā: _مُسْتَشْفَى_ (hospital), _عَلَى_ (on).
+
+## Hamza {#hamza}
+
+Hamza (ء) is a glottal stop, the catch in “uh-oh”. It sits on a seat that depends on the vowels around it: on ا with a or u (_أَكَلَ_, _أُمّ_), under ا with i (_إِلَى_), on و after u (_سُؤَال_), on ي (without dots) next to i (_سُئِلَ_, _تَقْرَئِينَ_), or on the line (_مَاء_). آ is hamza + long ā: _آكُلُ_.
+
+An alif at the start of some words (the article, imperatives, forms VII–X) is a “joining” alif: it is only said at the beginning of a sentence. _اِسْمِي_ is ismī, but _مَا اسْمُكَ؟_ is mā smuka.

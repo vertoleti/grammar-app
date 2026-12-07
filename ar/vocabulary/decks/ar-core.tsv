@@ -1,0 +1,461 @@
+#separator:tab
+#html:true
+#notetype:Vocab
+#deck:Languages::Arabic
+#guid column:24
+#tags column:25
+#columns:term	language	kind	category	article	gender	forms	grammar	meaning_en	example_target	example_en	common_mistake	register	cefr	frequency	notes	ipa	image	audio	audio_sentence	voice	headword	partner_word	id	tags
+رَجُل	ar	word	noun		masculine	رِجَال		man	هٰذَا الرَّجُلُ جَارِي.	This man is my neighbour.			A1							ar_SA			ar-wrd-0001	ar word people a1
+امْرَأَة	ar	word	noun		feminine	نِسَاء		woman	المَرْأَةُ طَبِيبَةٌ.	The woman is a doctor.			A1							ar_SA			ar-wrd-0002	ar word people a1
+وَلَد	ar	word	noun		masculine	أَوْلَاد		boy, child	الوَلَدُ يَلْعَبُ فِي الحَدِيقَةِ.	The boy is playing in the garden.			A1							ar_SA			ar-wrd-0003	ar word people a1
+بِنْت	ar	word	noun		feminine	بَنَات		girl, daughter	البِنْتُ تَقْرَأُ كِتَابًا.	The girl is reading a book.			A1							ar_SA			ar-wrd-0004	ar word people a1
+طِفْل	ar	word	noun		masculine	أَطْفَال		child	عِنْدَهُمْ ثَلَاثَةُ أَطْفَالٍ.	They have three children.			A1							ar_SA			ar-wrd-0005	ar word people a1
+صَدِيق	ar	word	noun		masculine	أَصْدِقَاء		friend	هُوَ صَدِيقِي مِنَ المَدْرَسَةِ.	He’s my friend from school.			A1							ar_SA			ar-wrd-0006	ar word people a1
+اسْم	ar	word	noun		masculine	أَسْمَاء		name	مَا اسْمُكَ؟	What’s your name?			A1							ar_SA			ar-wrd-0007	ar word people a1
+جَار	ar	word	noun		masculine	جِيرَان		neighbour	جِيرَانُنَا لُطَفَاءُ.	Our neighbours are kind.			A1							ar_SA			ar-wrd-0008	ar word people a1
+طَالِب	ar	word	noun		masculine	طُلَّاب		student	أَنَا طَالِبٌ فِي الجَامِعَةِ.	I’m a student at the university.			A1							ar_SA			ar-wrd-0009	ar word people a1
+مُعَلِّم	ar	word	noun		masculine	مُعَلِّمُون		teacher	المُعَلِّمُ فِي الصَّفِّ.	The teacher is in the classroom.			A1							ar_SA			ar-wrd-0010	ar word people a1
+بَلَد	ar	word	noun		masculine	بِلَاد		country	مِنْ أَيِّ بَلَدٍ أَنْتَ؟	Which country are you from?			A1							ar_SA			ar-wrd-0011	ar word people a1
+لُغَة	ar	word	noun		feminine	لُغَات		language	أَتَكَلَّمُ ثَلَاثَ لُغَاتٍ.	I speak three languages.			A1							ar_SA			ar-wrd-0012	ar word people a1
+العَرَبِيَّة	ar	word	noun		feminine			Arabic (language)	أَدْرُسُ العَرَبِيَّةَ.	I study Arabic.			A1							ar_SA			ar-wrd-0013	ar word people a1
+شَخْص	ar	word	noun		masculine	أَشْخَاص		person	كَانَ هُنَاكَ عَشَرَةُ أَشْخَاصٍ.	There were ten people.			A2							ar_SA			ar-wrd-0014	ar word people a2
+نَاس	ar	word	noun		masculine			people	النَّاسُ هُنَا لُطَفَاءُ.	People here are nice.			A2							ar_SA			ar-wrd-0015	ar word people a2
+عُمْر	ar	word	noun		masculine	أَعْمَار		age	كَمْ عُمْرُكَ؟	How old are you?			A1							ar_SA			ar-wrd-0016	ar word people a1
+لَطِيف	ar	word	adjective			لَطِيفَة, لُطَفَاء, لَطِيفَات		kind, nice	المُعَلِّمَةُ لَطِيفَةٌ جِدًّا.	The teacher is very kind.			A1							ar_SA			ar-wrd-0017	ar word people a1
+طَوِيل	ar	word	adjective			طَوِيلَة, طِوَال, طَوِيلَات		tall, long	أَخِي طَوِيلٌ.	My brother is tall.			A1							ar_SA			ar-wrd-0018	ar word people a1
+قَصِير	ar	word	adjective			قَصِيرَة, قِصَار, قَصِيرَات		short	الطَّرِيقُ قَصِيرٌ.	The road is short.			A1							ar_SA			ar-wrd-0019	ar word people a1
+شَابّ	ar	word	adjective			شَابَّة, شَبَاب, شَابَّات		young (man)	هُوَ رَجُلٌ شَابٌّ.	He’s a young man.			A2							ar_SA			ar-wrd-0020	ar word people a2
+سَكَنَ	ar	word	verb			يَسْكُنُ; سَكَن	form I	to live (somewhere)	أَسْكُنُ فِي القَاهِرَةِ.	I live in Cairo.			A1							ar_SA			ar-wrd-0021	ar word people a1
+تَكَلَّمَ	ar	word	verb			يَتَكَلَّمُ; تَكَلُّم	form V	to speak	هَلْ تَتَكَلَّمُ العَرَبِيَّةَ؟	Do you speak Arabic?			A1							ar_SA			ar-wrd-0022	ar word people a1
+عَرَفَ	ar	word	verb			يَعْرِفُ; مَعْرِفَة	form I	to know	لَا أَعْرِفُ.	I don’t know.			A1							ar_SA			ar-wrd-0023	ar word people a1
+تَعَرَّفَ عَلَى	ar	word	verb			يَتَعَرَّفُ; تَعَرُّف	form V	to get to know, meet	تَعَرَّفْتُ عَلَيْهِ فِي العَمَلِ.	I met him at work.			A2							ar_SA			ar-wrd-0024	ar word people a2
+السَّلَامُ عَلَيْكُمْ	ar	phrase	phrase					hello (peace be upon you)	السَّلَامُ عَلَيْكُمْ! — وَعَلَيْكُمُ السَّلَامُ.	Hello! — Hello to you too.			A1							ar_SA			ar-wrd-0025	ar phrase people a1
+مَرْحَبًا	ar	phrase	phrase					hello	مَرْحَبًا، كَيْفَ حَالُكَ؟	Hello, how are you?			A1							ar_SA			ar-wrd-0026	ar phrase people a1
+كَيْفَ حَالُكَ؟	ar	phrase	phrase					how are you?	كَيْفَ حَالُكِ يَا سَلْمَى؟	How are you, Salma?			A1							ar_SA			ar-wrd-0027	ar phrase people a1
+الحَمْدُ لِلّٰهِ	ar	phrase	phrase					fine, thank God	أَنَا بِخَيْرٍ، الحَمْدُ لِلّٰهِ.	I’m fine, thank God.			A1							ar_SA			ar-wrd-0028	ar phrase people a1
+تَشَرَّفْنَا	ar	phrase	phrase					nice to meet you	أَنَا سَمِيرٌ. — تَشَرَّفْنَا!	I’m Samir. — Nice to meet you!			A1							ar_SA			ar-wrd-0029	ar phrase people a1
+شُكْرًا	ar	phrase	phrase					thank you	شُكْرًا جَزِيلًا!	Thank you very much!			A1							ar_SA			ar-wrd-0030	ar phrase people a1
+عَفْوًا	ar	phrase	phrase					you’re welcome; excuse me	شُكْرًا! — عَفْوًا.	Thanks! — You’re welcome.			A1							ar_SA			ar-wrd-0031	ar phrase people a1
+مِنْ فَضْلِكَ	ar	phrase	phrase					please	قَهْوَةً، مِنْ فَضْلِكَ.	A coffee, please.			A1							ar_SA			ar-wrd-0032	ar phrase people a1
+مَعَ السَّلَامَةِ	ar	phrase	phrase					goodbye	إِلَى اللِّقَاءِ، مَعَ السَّلَامَةِ!	See you, goodbye!			A1							ar_SA			ar-wrd-0033	ar phrase people a1
+إِنْ شَاءَ اللّٰهُ	ar	phrase	phrase					hopefully, God willing	نَلْتَقِي غَدًا إِنْ شَاءَ اللّٰهُ.	We’ll meet tomorrow, hopefully.			A1							ar_SA			ar-wrd-0034	ar phrase people a1
+أُسْرَة	ar	word	noun		feminine	أُسَر		family	أُسْرَتِي كَبِيرَةٌ.	My family is big.			A1							ar_SA			ar-wrd-0035	ar word family a1
+عَائِلَة	ar	word	noun		feminine	عَائِلَات		family	أَزُورُ عَائِلَتِي كُلَّ أُسْبُوعٍ.	I visit my family every week.			A1							ar_SA			ar-wrd-0036	ar word family a1
+أَب	ar	word	noun		masculine	آبَاء		father	أَبِي مُهَنْدِسٌ.	My father is an engineer.			A1							ar_SA			ar-wrd-0037	ar word family a1
+أُمّ	ar	word	noun		feminine	أُمَّهَات		mother	أُمِّي فِي المَطْبَخِ.	My mother is in the kitchen.			A1							ar_SA			ar-wrd-0038	ar word family a1
+أَخ	ar	word	noun		masculine	إِخْوَة		brother	عِنْدِي أَخٌ وَاحِدٌ.	I have one brother.			A1							ar_SA			ar-wrd-0039	ar word family a1
+أُخْت	ar	word	noun		feminine	أَخَوَات		sister	أُخْتِي الكُبْرَى طَالِبَةٌ.	My older sister is a student.			A1							ar_SA			ar-wrd-0040	ar word family a1
+ابْن	ar	word	noun		masculine	أَبْنَاء		son	ابْنُهُ فِي المَدْرَسَةِ.	His son is at school.			A1							ar_SA			ar-wrd-0041	ar word family a1
+زَوْج	ar	word	noun		masculine	أَزْوَاج		husband	زَوْجِي يَعْمَلُ فِي بَنْكٍ.	My husband works in a bank.			A1							ar_SA			ar-wrd-0042	ar word family a1
+زَوْجَة	ar	word	noun		feminine	زَوْجَات		wife	زَوْجَتُهُ مُعَلِّمَةٌ.	His wife is a teacher.			A1							ar_SA			ar-wrd-0043	ar word family a1
+جَدّ	ar	word	noun		masculine	أَجْدَاد		grandfather	جَدِّي عُمْرُهُ ثَمَانُونَ سَنَةً.	My grandfather is eighty.			A1							ar_SA			ar-wrd-0044	ar word family a1
+جَدَّة	ar	word	noun		feminine	جَدَّات		grandmother	جَدَّتِي تَطْبُخُ جَيِّدًا.	My grandmother cooks well.			A1							ar_SA			ar-wrd-0045	ar word family a1
+عَمّ	ar	word	noun		masculine	أَعْمَام		uncle (father’s brother)	عَمِّي يَسْكُنُ فِي دُبَيّ.	My uncle lives in Dubai.			A2							ar_SA			ar-wrd-0046	ar word family a2
+خَال	ar	word	noun		masculine	أَخْوَال		uncle (mother’s brother)	خَالِي طَبِيبٌ.	My uncle is a doctor.			A2							ar_SA			ar-wrd-0047	ar word family a2
+وَالِدَان	ar	word	noun		masculine			parents	وَالِدَايَ فِي البَيْتِ.	My parents are at home.			A2							ar_SA			ar-wrd-0048	ar word family a2
+زَوَاج	ar	word	noun		masculine			marriage	الزَّوَاجُ فِي الصَّيْفِ.	The wedding is in the summer.			B1							ar_SA			ar-wrd-0049	ar word family b1
+مُتَزَوِّج	ar	word	adjective			مُتَزَوِّجَة, مُتَزَوِّجُون, مُتَزَوِّجَات		married	هَلْ أَنْتَ مُتَزَوِّجٌ؟	Are you married?			A1							ar_SA			ar-wrd-0050	ar word family a1
+كَبِير	ar	word	adjective			كَبِيرَة, كِبَار, كَبِيرَات		big; old (person)	البَيْتُ كَبِيرٌ.	The house is big.			A1							ar_SA			ar-wrd-0051	ar word family a1
+صَغِير	ar	word	adjective			صَغِيرَة, صِغَار, صَغِيرَات		small; young	أَخِي الصَّغِيرُ فِي المَدْرَسَةِ.	My little brother is at school.			A1							ar_SA			ar-wrd-0052	ar word family a1
+تَزَوَّجَ	ar	word	verb			يَتَزَوَّجُ; زَوَاج	form V	to get married	تَزَوَّجَا قَبْلَ سَنَتَيْنِ.	They got married two years ago.			A2							ar_SA			ar-wrd-0053	ar word family a2
+وُلِدَ	ar	word	verb			يُولَدُ; وِلَادَة	form I	to be born	وُلِدْتُ فِي بَيْرُوتَ.	I was born in Beirut.			A2							ar_SA			ar-wrd-0054	ar word family a2
+زَارَ	ar	word	verb			يَزُورُ; زِيَارَة	form I	to visit	زُرْتُ جَدَّتِي أَمْسِ.	I visited my grandmother yesterday.			A1							ar_SA			ar-wrd-0055	ar word family a1
+أَحَبَّ	ar	word	verb			يُحِبُّ; حُبّ	form IV	to love, like	أُحِبُّ عَائِلَتِي.	I love my family.			A1							ar_SA			ar-wrd-0056	ar word family a1
+بَيْت	ar	word	noun		masculine	بُيُوت		house, home	بَيْتُنَا قَرِيبٌ مِنَ البَحْرِ.	Our house is near the sea.			A1							ar_SA			ar-wrd-0057	ar word home a1
+شَقَّة	ar	word	noun		feminine	شُقَق		flat, apartment	أَسْكُنُ فِي شَقَّةٍ صَغِيرَةٍ.	I live in a small flat.			A1							ar_SA			ar-wrd-0058	ar word home a1
+غُرْفَة	ar	word	noun		feminine	غُرَف		room	فِي الشَّقَّةِ ثَلَاثُ غُرَفٍ.	The flat has three rooms.			A1							ar_SA			ar-wrd-0059	ar word home a1
+مَطْبَخ	ar	word	noun		masculine	مَطَابِخ		kitchen	المَطْبَخُ نَظِيفٌ.	The kitchen is clean.			A1							ar_SA			ar-wrd-0060	ar word home a1
+حَمَّام	ar	word	noun		masculine	حَمَّامَات		bathroom	أَيْنَ الحَمَّامُ؟	Where is the bathroom?			A1							ar_SA			ar-wrd-0061	ar word home a1
+بَاب	ar	word	noun		masculine	أَبْوَاب		door	افْتَحِ البَابَ، مِنْ فَضْلِكَ.	Open the door, please.			A1							ar_SA			ar-wrd-0062	ar word home a1
+نَافِذَة	ar	word	noun		feminine	نَوَافِذ		window	النَّافِذَةُ مَفْتُوحَةٌ.	The window is open.			A1							ar_SA			ar-wrd-0063	ar word home a1
+طَاوِلَة	ar	word	noun		feminine	طَاوِلَات		table	الكِتَابُ عَلَى الطَّاوِلَةِ.	The book is on the table.			A1							ar_SA			ar-wrd-0064	ar word home a1
+كُرْسِيّ	ar	word	noun		masculine	كَرَاسِيّ		chair	اجْلِسْ عَلَى الكُرْسِيِّ.	Sit on the chair.			A1							ar_SA			ar-wrd-0065	ar word home a1
+سَرِير	ar	word	noun		masculine	أَسِرَّة		bed	السَّرِيرُ مُرِيحٌ.	The bed is comfortable.			A1							ar_SA			ar-wrd-0066	ar word home a1
+مِفْتَاح	ar	word	noun		masculine	مَفَاتِيح		key	أَيْنَ مِفْتَاحُ السَّيَّارَةِ؟	Where’s the car key?			A1							ar_SA			ar-wrd-0067	ar word home a1
+حَدِيقَة	ar	word	noun		feminine	حَدَائِق		garden, park	نَجْلِسُ فِي الحَدِيقَةِ.	We sit in the garden.			A1							ar_SA			ar-wrd-0068	ar word home a1
+طَابِق	ar	word	noun		masculine	طَوَابِق		floor, storey	أَسْكُنُ فِي الطَّابِقِ الثَّالِثِ.	I live on the third floor.			A2							ar_SA			ar-wrd-0069	ar word home a2
+إِيجَار	ar	word	noun		masculine			rent	الإِيجَارُ غَالٍ هُنَا.	The rent is expensive here.			A2							ar_SA			ar-wrd-0070	ar word home a2
+ثَلَّاجَة	ar	word	noun		feminine	ثَلَّاجَات		fridge	الحَلِيبُ فِي الثَّلَّاجَةِ.	The milk is in the fridge.			A2							ar_SA			ar-wrd-0071	ar word home a2
+نَظِيف	ar	word	adjective			نَظِيفَة, نُظَفَاء, نَظِيفَات		clean	الغُرْفَةُ نَظِيفَةٌ.	The room is clean.			A1							ar_SA			ar-wrd-0072	ar word home a1
+مُرِيح	ar	word	adjective			مُرِيحَة, مُرِيحُون, مُرِيحَات		comfortable	الكُرْسِيُّ مُرِيحٌ.	The chair is comfortable.			A2							ar_SA			ar-wrd-0073	ar word home a2
+مَفْتُوح	ar	word	adjective			مَفْتُوحَة, مَفْتُوحُون, مَفْتُوحَات		open	المَحَلُّ مَفْتُوحٌ.	The shop is open.			A1							ar_SA			ar-wrd-0074	ar word home a1
+مُغْلَق	ar	word	adjective			مُغْلَقَة, مُغْلَقُون, مُغْلَقَات		closed	المَكْتَبُ مُغْلَقٌ اليَوْمَ.	The office is closed today.			A2							ar_SA			ar-wrd-0075	ar word home a2
+فَتَحَ	ar	word	verb			يَفْتَحُ; فَتْح	form I	to open	فَتَحَتِ النَّافِذَةَ.	She opened the window.			A1							ar_SA			ar-wrd-0076	ar word home a1
+أَغْلَقَ	ar	word	verb			يُغْلِقُ; إِغْلَاق	form IV	to close	أَغْلِقِ البَابَ، مِنْ فَضْلِكَ.	Close the door, please.			A2							ar_SA			ar-wrd-0077	ar word home a2
+نَامَ	ar	word	verb			يَنَامُ; نَوْم	form I	to sleep	أَنَامُ فِي السَّاعَةِ الحَادِيَةَ عَشْرَةَ.	I go to sleep at eleven.			A1							ar_SA			ar-wrd-0078	ar word home a1
+جَلَسَ	ar	word	verb			يَجْلِسُ; جُلُوس	form I	to sit	جَلَسْنَا فِي المَقْهَى.	We sat in the café.			A1							ar_SA			ar-wrd-0079	ar word home a1
+نَظَّفَ	ar	word	verb			يُنَظِّفُ; تَنْظِيف	form II	to clean	أُنَظِّفُ البَيْتَ يَوْمَ السَّبْتِ.	I clean the house on Saturday.			A2							ar_SA			ar-wrd-0080	ar word home a2
+اسْتَيْقَظَ	ar	word	verb			يَسْتَيْقِظُ; اسْتِيقَاظ	form X	to wake up	أَسْتَيْقِظُ فِي السَّاعَةِ السَّابِعَةِ.	I wake up at seven.			A2							ar_SA			ar-wrd-0081	ar word home a2
+طَعَام	ar	word	noun		masculine	أَطْعِمَة		food	الطَّعَامُ لَذِيذٌ.	The food is delicious.			A1							ar_SA			ar-wrd-0082	ar word food a1
+مَاء	ar	word	noun		masculine	مِيَاه		water	أُرِيدُ كَأْسَ مَاءٍ.	I’d like a glass of water.			A1							ar_SA			ar-wrd-0083	ar word food a1
+خُبْز	ar	word	noun		masculine			bread	اشْتَرَيْتُ خُبْزًا طَازَجًا.	I bought fresh bread.			A1							ar_SA			ar-wrd-0084	ar word food a1
+قَهْوَة	ar	word	noun		feminine			coffee	أَشْرَبُ القَهْوَةَ بِدُونِ سُكَّرٍ.	I drink coffee without sugar.			A1							ar_SA			ar-wrd-0085	ar word food a1
+شَاي	ar	word	noun		masculine			tea	تُرِيدُ شَايًا؟	Would you like tea?			A1							ar_SA			ar-wrd-0086	ar word food a1
+حَلِيب	ar	word	noun		masculine			milk	الحَلِيبُ فِي الثَّلَّاجَةِ.	The milk is in the fridge.			A1							ar_SA			ar-wrd-0087	ar word food a1
+لَحْم	ar	word	noun		masculine	لُحُوم		meat	لَا آكُلُ اللَّحْمَ.	I don’t eat meat.			A1							ar_SA			ar-wrd-0088	ar word food a1
+دَجَاج	ar	word	noun		masculine			chicken	نَطْبُخُ الدَّجَاجَ مَعَ الأَرُزِّ.	We cook the chicken with rice.			A1							ar_SA			ar-wrd-0089	ar word food a1
+سَمَك	ar	word	noun		masculine	أَسْمَاك		fish	السَّمَكُ طَازَجٌ اليَوْمَ.	The fish is fresh today.			A1							ar_SA			ar-wrd-0090	ar word food a1
+أَرُزّ	ar	word	noun		masculine			rice	الأَرُزُّ جَاهِزٌ.	The rice is ready.			A1							ar_SA			ar-wrd-0091	ar word food a1
+خُضَار	ar	word	noun		masculine			vegetables	أُحِبُّ الخُضَارَ.	I like vegetables.			A1							ar_SA			ar-wrd-0092	ar word food a1
+فَاكِهَة	ar	word	noun		feminine	فَوَاكِه		fruit	الفَاكِهَةُ رَخِيصَةٌ فِي الصَّيْفِ.	Fruit is cheap in summer.			A1							ar_SA			ar-wrd-0093	ar word food a1
+تُفَّاحَة	ar	word	noun		feminine	تُفَّاح		apple	أَكَلْتُ تُفَّاحَةً.	I ate an apple.			A1							ar_SA			ar-wrd-0094	ar word food a1
+بَيْض	ar	word	noun		masculine			eggs	عِنْدَنَا بَيْضٌ لِلْفُطُورِ.	We have eggs for breakfast.			A1							ar_SA			ar-wrd-0095	ar word food a1
+سُكَّر	ar	word	noun		masculine			sugar	قَلِيلٌ مِنَ السُّكَّرِ، مِنْ فَضْلِكَ.	A little sugar, please.			A1							ar_SA			ar-wrd-0096	ar word food a1
+فُطُور	ar	word	noun		masculine			breakfast	الفُطُورُ فِي السَّاعَةِ الثَّامِنَةِ.	Breakfast is at eight.			A1							ar_SA			ar-wrd-0097	ar word food a1
+غَدَاء	ar	word	noun		masculine			lunch	مَاذَا عَلَى الغَدَاءِ؟	What’s for lunch?			A1							ar_SA			ar-wrd-0098	ar word food a1
+عَشَاء	ar	word	noun		masculine			dinner	نَتَعَشَّى فِي المَطْعَمِ.	We’re having dinner at the restaurant.			A1							ar_SA			ar-wrd-0099	ar word food a1
+مَطْعَم	ar	word	noun		masculine	مَطَاعِم		restaurant	هٰذَا المَطْعَمُ مَشْهُورٌ.	This restaurant is famous.			A1							ar_SA			ar-wrd-0100	ar word food a1
+قَائِمَة	ar	word	noun		feminine	قَوَائِم		menu; list	القَائِمَةُ، مِنْ فَضْلِكَ.	The menu, please.			A2							ar_SA			ar-wrd-0101	ar word food a2
+حِسَاب	ar	word	noun		masculine	حِسَابَات		bill; account	الحِسَابُ، مِنْ فَضْلِكَ.	The bill, please.			A2							ar_SA			ar-wrd-0102	ar word food a2
+لَذِيذ	ar	word	adjective			لَذِيذَة, لَذِيذُون, لَذِيذَات		delicious	الكُنَافَةُ لَذِيذَةٌ!	The kunafa is delicious!			A1							ar_SA			ar-wrd-0103	ar word food a1
+طَازَج	ar	word	adjective			طَازَجَة, طَازَجُون, طَازَجَات		fresh	الخُبْزُ طَازَجٌ.	The bread is fresh.			A2							ar_SA			ar-wrd-0104	ar word food a2
+جَائِع	ar	word	adjective			جَائِعَة, جِيَاع, جَائِعَات		hungry	أَنَا جَائِعٌ جِدًّا.	I’m very hungry.			A1							ar_SA			ar-wrd-0105	ar word food a1
+عَطْشَان	ar	word	adjective			عَطْشَانَة, عِطَاش, عَطْشَانَات		thirsty	هَلْ أَنْتَ عَطْشَانُ؟	Are you thirsty?			A1							ar_SA			ar-wrd-0106	ar word food a1
+أَكَلَ	ar	word	verb			يَأْكُلُ; أَكْل	form I	to eat	مَاذَا أَكَلْتَ؟	What did you eat?			A1							ar_SA			ar-wrd-0107	ar word food a1
+شَرِبَ	ar	word	verb			يَشْرَبُ; شُرْب	form I	to drink	أَشْرَبُ الشَّايَ كُلَّ صَبَاحٍ.	I drink tea every morning.			A1							ar_SA			ar-wrd-0108	ar word food a1
+طَبَخَ	ar	word	verb			يَطْبُخُ; طَبْخ	form I	to cook	مَنْ طَبَخَ هٰذَا الطَّعَامَ؟	Who cooked this food?			A1							ar_SA			ar-wrd-0109	ar word food a1
+طَلَبَ	ar	word	verb			يَطْلُبُ; طَلَب	form I	to order, ask for	طَلَبْنَا سَمَكًا وَسَلَطَةً.	We ordered fish and salad.			A2							ar_SA			ar-wrd-0110	ar word food a2
+اشْتَرَى	ar	word	verb			يَشْتَرِي; شِرَاء	form VIII	to buy	اشْتَرَيْتُ فَاكِهَةً مِنَ السُّوقِ.	I bought fruit at the market.			A1							ar_SA			ar-wrd-0111	ar word food a1
+بِالهَنَاءِ وَالشِّفَاءِ	ar	phrase	phrase					enjoy your meal	تَفَضَّلْ، بِالهَنَاءِ وَالشِّفَاءِ!	Here you go, enjoy your meal!			A2							ar_SA			ar-wrd-0112	ar phrase food a2
+تَفَضَّلْ	ar	phrase	phrase					please (go ahead, help yourself)	تَفَضَّلْ، اجْلِسْ.	Please, have a seat.			A1							ar_SA			ar-wrd-0113	ar phrase food a1
+يَوْم	ar	word	noun		masculine	أَيَّام		day	كُلَّ يَوْمٍ أَذْهَبُ إِلَى العَمَلِ.	I go to work every day.			A1							ar_SA			ar-wrd-0114	ar word time a1
+أُسْبُوع	ar	word	noun		masculine	أَسَابِيع		week	سَأُسَافِرُ الأُسْبُوعَ القَادِمَ.	I’ll travel next week.			A1							ar_SA			ar-wrd-0115	ar word time a1
+شَهْر	ar	word	noun		masculine	أَشْهُر		month	بَقِيتُ هُنَاكَ شَهْرًا.	I stayed there a month.			A1							ar_SA			ar-wrd-0116	ar word time a1
+سَنَة	ar	word	noun		feminine	سَنَوَات		year	أَدْرُسُ العَرَبِيَّةَ مُنْذُ سَنَةٍ.	I’ve been studying Arabic for a year.			A1							ar_SA			ar-wrd-0117	ar word time a1
+سَاعَة	ar	word	noun		feminine	سَاعَات		hour; clock, watch	كَمِ السَّاعَةُ؟	What time is it?			A1							ar_SA			ar-wrd-0118	ar word time a1
+دَقِيقَة	ar	word	noun		feminine	دَقَائِق		minute	انْتَظِرْ دَقِيقَةً.	Wait a minute.			A1							ar_SA			ar-wrd-0119	ar word time a1
+وَقْت	ar	word	noun		masculine	أَوْقَات		time	لَيْسَ عِنْدِي وَقْتٌ.	I don’t have time.			A1							ar_SA			ar-wrd-0120	ar word time a1
+صَبَاح	ar	word	noun		masculine			morning	صَبَاحَ الخَيْرِ!	Good morning!			A1							ar_SA			ar-wrd-0121	ar word time a1
+مَسَاء	ar	word	noun		masculine			evening	مَسَاءَ الخَيْرِ!	Good evening!			A1							ar_SA			ar-wrd-0122	ar word time a1
+لَيْل	ar	word	noun		masculine			night	نَامَ الأَطْفَالُ فِي اللَّيْلِ.	The children slept at night.			A1							ar_SA			ar-wrd-0123	ar word time a1
+اليَوْم	ar	word	noun		masculine			today	اليَوْمَ يَوْمُ الجُمُعَةِ.	Today is Friday.			A1							ar_SA			ar-wrd-0124	ar word time a1
+غَد	ar	word	noun		masculine			tomorrow	أَرَاكَ غَدًا.	See you tomorrow.			A1							ar_SA			ar-wrd-0125	ar word time a1
+أَمْس	ar	word	noun		masculine			yesterday	وَصَلْتُ أَمْسِ.	I arrived yesterday.			A1							ar_SA			ar-wrd-0126	ar word time a1
+الأَحَد	ar	word	noun		masculine			Sunday	يَبْدَأُ الأُسْبُوعُ يَوْمَ الأَحَدِ.	The week starts on Sunday.			A1							ar_SA			ar-wrd-0127	ar word time a1
+الاثْنَيْن	ar	word	noun		masculine			Monday	عِنْدِي امْتِحَانٌ يَوْمَ الاثْنَيْنِ.	I have an exam on Monday.			A1							ar_SA			ar-wrd-0128	ar word time a1
+الجُمُعَة	ar	word	noun		feminine			Friday	يَوْمُ الجُمُعَةِ عُطْلَةٌ.	Friday is a holiday.			A1							ar_SA			ar-wrd-0129	ar word time a1
+السَّبْت	ar	word	noun		masculine			Saturday	نَذْهَبُ إِلَى البَحْرِ يَوْمَ السَّبْتِ.	We go to the sea on Saturday.			A1							ar_SA			ar-wrd-0130	ar word time a1
+عُطْلَة	ar	word	noun		feminine	عُطَل		holiday, day off	العُطْلَةُ طَوِيلَةٌ هٰذِهِ السَّنَةَ.	The holiday is long this year.			A1							ar_SA			ar-wrd-0131	ar word time a1
+مَوْعِد	ar	word	noun		masculine	مَوَاعِيد		appointment	عِنْدِي مَوْعِدٌ مَعَ الطَّبِيبِ.	I have a doctor’s appointment.			A2							ar_SA			ar-wrd-0132	ar word time a2
+قَرْن	ar	word	noun		masculine	قُرُون		century	بُنِيَ المَسْجِدُ فِي القَرْنِ العَاشِرِ.	The mosque was built in the tenth century.			B1							ar_SA			ar-wrd-0133	ar word time b1
+قَادِم	ar	word	adjective			قَادِمَة, قَادِمُون, قَادِمَات		next, coming	الشَّهْرَ القَادِمَ.	Next month.			A2							ar_SA			ar-wrd-0134	ar word time a2
+مَاضٍ	ar	word	adjective			مَاضِيَة, مَاضُون, مَاضِيَات		last, past	زُرْتُهُ الأُسْبُوعَ المَاضِيَ.	I visited him last week.			A2							ar_SA			ar-wrd-0135	ar word time a2
+بَدَأَ	ar	word	verb			يَبْدَأُ; بِدَايَة	form I	to begin	يَبْدَأُ الدَّرْسُ فِي التَّاسِعَةِ.	The lesson begins at nine.			A1							ar_SA			ar-wrd-0136	ar word time a1
+انْتَهَى	ar	word	verb			يَنْتَهِي; انْتِهَاء	form VIII	to end, finish	انْتَهَى الفِيلْمُ مُتَأَخِّرًا.	The film ended late.			A2							ar_SA			ar-wrd-0137	ar word time a2
+انْتَظَرَ	ar	word	verb			يَنْتَظِرُ; انْتِظَار	form VIII	to wait (for)	أَنْتَظِرُكَ أَمَامَ المَحَطَّةِ.	I’ll wait for you in front of the station.			A1							ar_SA			ar-wrd-0138	ar word time a1
+مَتَى؟	ar	phrase	phrase					when?	مَتَى تَصِلُ؟	When do you arrive?			A1							ar_SA			ar-wrd-0139	ar phrase time a1
+كَمِ السَّاعَةُ؟	ar	phrase	phrase					what time is it?	كَمِ السَّاعَةُ الآنَ؟	What time is it now?			A1							ar_SA			ar-wrd-0140	ar phrase time a1
+الآنَ	ar	phrase	phrase					now	أَنَا مَشْغُولٌ الآنَ.	I’m busy now.			A1							ar_SA			ar-wrd-0141	ar phrase time a1
+دَائِمًا	ar	phrase	phrase					always	هُوَ دَائِمًا مُتَأَخِّرٌ.	He’s always late.			A1							ar_SA			ar-wrd-0142	ar phrase time a1
+أَحْيَانًا	ar	phrase	phrase					sometimes	أَحْيَانًا أَمْشِي إِلَى العَمَلِ.	Sometimes I walk to work.			A1							ar_SA			ar-wrd-0143	ar phrase time a1
+مَدِينَة	ar	word	noun		feminine	مُدُن		city	عَمَّانُ مَدِينَةٌ جَمِيلَةٌ.	Amman is a beautiful city.			A1							ar_SA			ar-wrd-0144	ar word city a1
+شَارِع	ar	word	noun		masculine	شَوَارِع		street	أَسْكُنُ فِي هٰذَا الشَّارِعِ.	I live on this street.			A1							ar_SA			ar-wrd-0145	ar word city a1
+سُوق	ar	word	noun		feminine	أَسْوَاق		market	السُّوقُ مُزْدَحِمَةٌ.	The market is crowded.			A1							ar_SA			ar-wrd-0146	ar word city a1
+مَحَلّ	ar	word	noun		masculine	مَحَلَّات		shop	المَحَلُّ مَفْتُوحٌ حَتَّى العَاشِرَةِ.	The shop is open until ten.			A1							ar_SA			ar-wrd-0147	ar word city a1
+مَسْجِد	ar	word	noun		masculine	مَسَاجِد		mosque	المَسْجِدُ قَدِيمٌ جِدًّا.	The mosque is very old.			A1							ar_SA			ar-wrd-0148	ar word city a1
+كَنِيسَة	ar	word	noun		feminine	كَنَائِس		church	الكَنِيسَةُ بِجَانِبِ المَسْجِدِ.	The church is next to the mosque.			A2							ar_SA			ar-wrd-0149	ar word city a2
+مُسْتَشْفَى	ar	word	noun		masculine	مُسْتَشْفَيَات		hospital	أَيْنَ المُسْتَشْفَى؟	Where is the hospital?			A1							ar_SA			ar-wrd-0150	ar word city a1
+بَنْك	ar	word	noun		masculine	بُنُوك		bank	البَنْكُ مُغْلَقٌ يَوْمَ الجُمُعَةِ.	The bank is closed on Friday.			A1							ar_SA			ar-wrd-0151	ar word city a1
+صَيْدَلِيَّة	ar	word	noun		feminine	صَيْدَلِيَّات		pharmacy	هَلْ هُنَاكَ صَيْدَلِيَّةٌ قَرِيبَةٌ؟	Is there a pharmacy nearby?			A1							ar_SA			ar-wrd-0152	ar word city a1
+مَقْهًى	ar	word	noun		masculine	مَقَاهٍ		café	نَلْتَقِي فِي المَقْهَى.	We’ll meet at the café.			A1							ar_SA			ar-wrd-0153	ar word city a1
+مَكْتَبَة	ar	word	noun		feminine	مَكْتَبَات		library; bookshop	أَدْرُسُ فِي المَكْتَبَةِ.	I study in the library.			A1							ar_SA			ar-wrd-0154	ar word city a1
+مَتْحَف	ar	word	noun		masculine	مَتَاحِف		museum	زُرْنَا المَتْحَفَ الوَطَنِيَّ.	We visited the national museum.			A2							ar_SA			ar-wrd-0155	ar word city a2
+مَيْدَان	ar	word	noun		masculine	مَيَادِين		square	المَيْدَانُ فِي وَسَطِ المَدِينَةِ.	The square is in the city centre.			A2							ar_SA			ar-wrd-0156	ar word city a2
+وَسَط	ar	word	noun		masculine			centre, middle	الفُنْدُقُ فِي وَسَطِ البَلَدِ.	The hotel is downtown.			A2							ar_SA			ar-wrd-0157	ar word city a2
+حَيّ	ar	word	noun		masculine	أَحْيَاء		neighbourhood	هٰذَا الحَيُّ هَادِئٌ.	This neighbourhood is quiet.			A2							ar_SA			ar-wrd-0158	ar word city a2
+مَبْنًى	ar	word	noun		masculine	مَبَانٍ		building	المَبْنَى عَالٍ جِدًّا.	The building is very tall.			A2							ar_SA			ar-wrd-0159	ar word city a2
+جِسْر	ar	word	noun		masculine	جُسُور		bridge	عَبَرْنَا الجِسْرَ.	We crossed the bridge.			A2							ar_SA			ar-wrd-0160	ar word city a2
+يَمِين	ar	word	noun		masculine			right	اذْهَبْ إِلَى اليَمِينِ.	Go right.			A1							ar_SA			ar-wrd-0161	ar word city a1
+يَسَار	ar	word	noun		masculine			left	المَحَطَّةُ عَلَى اليَسَارِ.	The station is on the left.			A1							ar_SA			ar-wrd-0162	ar word city a1
+قَرِيب	ar	word	adjective			قَرِيبَة, أَقْرِبَاء, قَرِيبَات		near, close	البَنْكُ قَرِيبٌ مِنْ هُنَا.	The bank is close to here.			A1							ar_SA			ar-wrd-0163	ar word city a1
+بَعِيد	ar	word	adjective			بَعِيدَة, بُعَدَاء, بَعِيدَات		far	المَطَارُ بَعِيدٌ.	The airport is far.			A1							ar_SA			ar-wrd-0164	ar word city a1
+مُزْدَحِم	ar	word	adjective			مُزْدَحِمَة, مُزْدَحِمُون, مُزْدَحِمَات		crowded	الشَّوَارِعُ مُزْدَحِمَةٌ.	The streets are crowded.			A2							ar_SA			ar-wrd-0165	ar word city a2
+هَادِئ	ar	word	adjective			هَادِئَة, هَادِئُون, هَادِئَات		quiet, calm	القَرْيَةُ هَادِئَةٌ.	The village is quiet.			A2							ar_SA			ar-wrd-0166	ar word city a2
+ذَهَبَ	ar	word	verb			يَذْهَبُ; ذَهَاب	form I	to go	ذَهَبْتُ إِلَى السُّوقِ.	I went to the market.			A1							ar_SA			ar-wrd-0167	ar word city a1
+مَشَى	ar	word	verb			يَمْشِي; مَشْي	form I	to walk	نَمْشِي إِلَى المَدْرَسَةِ.	We walk to school.			A1							ar_SA			ar-wrd-0168	ar word city a1
+بَحَثَ عَنْ	ar	word	verb			يَبْحَثُ; بَحْث	form I	to look for	أَبْحَثُ عَنْ صَيْدَلِيَّةٍ.	I’m looking for a pharmacy.			A2							ar_SA			ar-wrd-0169	ar word city a2
+وَجَدَ	ar	word	verb			يَجِدُ; وُجُود	form I	to find	وَجَدْتُ المِفْتَاحَ.	I found the key.			A2							ar_SA			ar-wrd-0170	ar word city a2
+أَيْنَ …؟	ar	phrase	phrase					where is …?	أَيْنَ المَحَطَّةُ، مِنْ فَضْلِكَ؟	Where’s the station, please?			A1							ar_SA			ar-wrd-0171	ar phrase city a1
+عَلَى طُولٍ	ar	phrase	phrase					straight on	امْشِ عَلَى طُولٍ ثُمَّ إِلَى اليَمِينِ.	Walk straight on, then right.			A2							ar_SA			ar-wrd-0172	ar phrase city a2
+هُنَا	ar	phrase	phrase					here	أَنَا هُنَا!	I’m here!			A1							ar_SA			ar-wrd-0173	ar phrase city a1
+هُنَاكَ	ar	phrase	phrase					there; there is	هُنَاكَ مَقْهًى جَمِيلٌ.	There’s a nice café.			A1							ar_SA			ar-wrd-0174	ar phrase city a1
+سَفَر	ar	word	noun		masculine			travel	أُحِبُّ السَّفَرَ.	I love travelling.			A1							ar_SA			ar-wrd-0175	ar word travel a1
+مَطَار	ar	word	noun		masculine	مَطَارَات		airport	وَصَلْنَا إِلَى المَطَارِ مُبَكِّرًا.	We got to the airport early.			A1							ar_SA			ar-wrd-0176	ar word travel a1
+طَائِرَة	ar	word	noun		feminine	طَائِرَات		plane	سَافَرْنَا بِالطَّائِرَةِ.	We travelled by plane.			A1							ar_SA			ar-wrd-0177	ar word travel a1
+قِطَار	ar	word	noun		masculine	قِطَارَات		train	القِطَارُ مُتَأَخِّرٌ.	The train is late.			A1							ar_SA			ar-wrd-0178	ar word travel a1
+حَافِلَة	ar	word	noun		feminine	حَافِلَات		bus	أَرْكَبُ الحَافِلَةَ كُلَّ يَوْمٍ.	I take the bus every day.			A1							ar_SA			ar-wrd-0179	ar word travel a1
+سَيَّارَة	ar	word	noun		feminine	سَيَّارَات		car	سَيَّارَتُهُ جَدِيدَةٌ.	His car is new.			A1							ar_SA			ar-wrd-0180	ar word travel a1
+تَاكْسِي	ar	word	noun		masculine			taxi	أَخَذْنَا تَاكْسِي إِلَى الفُنْدُقِ.	We took a taxi to the hotel.			A1							ar_SA			ar-wrd-0181	ar word travel a1
+مَحَطَّة	ar	word	noun		feminine	مَحَطَّات		station	المَحَطَّةُ بَعِيدَةٌ.	The station is far.			A1							ar_SA			ar-wrd-0182	ar word travel a1
+تَذْكِرَة	ar	word	noun		feminine	تَذَاكِر		ticket	تَذْكِرَةٌ إِلَى الإِسْكَنْدَرِيَّةِ، مِنْ فَضْلِكَ.	A ticket to Alexandria, please.			A1							ar_SA			ar-wrd-0183	ar word travel a1
+جَوَاز سَفَر	ar	word	noun		masculine	جَوَازَات سَفَر		passport	هٰذَا جَوَازُ سَفَرِي.	This is my passport.			A1							ar_SA			ar-wrd-0184	ar word travel a1
+فُنْدُق	ar	word	noun		masculine	فَنَادِق		hotel	الفُنْدُقُ قَرِيبٌ مِنَ البَحْرِ.	The hotel is near the sea.			A1							ar_SA			ar-wrd-0185	ar word travel a1
+حَقِيبَة	ar	word	noun		feminine	حَقَائِب		bag, suitcase	حَقِيبَتِي ثَقِيلَةٌ.	My suitcase is heavy.			A1							ar_SA			ar-wrd-0186	ar word travel a1
+رِحْلَة	ar	word	noun		feminine	رِحْلَات		trip; flight	كَانَتِ الرِّحْلَةُ مُمْتِعَةً.	The trip was fun.			A1							ar_SA			ar-wrd-0187	ar word travel a1
+خَرِيطَة	ar	word	noun		feminine	خَرَائِط		map	هَلْ عِنْدَكَ خَرِيطَةٌ؟	Do you have a map?			A2							ar_SA			ar-wrd-0188	ar word travel a2
+سَائِح	ar	word	noun		masculine	سُيَّاح		tourist	يَأْتِي سُيَّاحٌ كَثِيرُونَ فِي الشِّتَاءِ.	Many tourists come in winter.			A2							ar_SA			ar-wrd-0189	ar word travel a2
+حُدُود	ar	word	noun		masculine			border	انْتَظَرْنَا سَاعَتَيْنِ عَلَى الحُدُودِ.	We waited two hours at the border.			B1							ar_SA			ar-wrd-0190	ar word travel b1
+حَجْز	ar	word	noun		masculine	حُجُوزَات		booking	عِنْدِي حَجْزٌ بِاسْمِ سَمِيرٍ.	I have a booking in Samir’s name.			A2							ar_SA			ar-wrd-0191	ar word travel a2
+مُتَأَخِّر	ar	word	adjective			مُتَأَخِّرَة, مُتَأَخِّرُون, مُتَأَخِّرَات		late	آسِفٌ، أَنَا مُتَأَخِّرٌ.	Sorry, I’m late.			A1							ar_SA			ar-wrd-0192	ar word travel a1
+ثَقِيل	ar	word	adjective			ثَقِيلَة, ثِقَال, ثَقِيلَات		heavy	الحَقِيبَةُ ثَقِيلَةٌ.	The bag is heavy.			A2							ar_SA			ar-wrd-0193	ar word travel a2
+سَافَرَ	ar	word	verb			يُسَافِرُ; سَفَر	form III	to travel	سَافَرْتُ إِلَى المَغْرِبِ.	I travelled to Morocco.			A1							ar_SA			ar-wrd-0194	ar word travel a1
+وَصَلَ	ar	word	verb			يَصِلُ; وُصُول	form I	to arrive	مَتَى يَصِلُ القِطَارُ؟	When does the train arrive?			A1							ar_SA			ar-wrd-0195	ar word travel a1
+رَكِبَ	ar	word	verb			يَرْكَبُ; رُكُوب	form I	to ride, get on	رَكِبْنَا الجَمَلَ فِي الصَّحْرَاءِ.	We rode a camel in the desert.			A2							ar_SA			ar-wrd-0196	ar word travel a2
+رَجَعَ	ar	word	verb			يَرْجِعُ; رُجُوع	form I	to return	رَجَعْنَا إِلَى البَيْتِ مُتَأَخِّرِينَ.	We got home late.			A1							ar_SA			ar-wrd-0197	ar word travel a1
+غَادَرَ	ar	word	verb			يُغَادِرُ; مُغَادَرَة	form III	to leave, depart	غَادَرَتِ الطَّائِرَةُ فِي المَوْعِدِ.	The plane left on time.			B1							ar_SA			ar-wrd-0198	ar word travel b1
+حَجَزَ	ar	word	verb			يَحْجِزُ; حَجْز	form I	to book	حَجَزْتُ غُرْفَةً لِلَيْلَتَيْنِ.	I booked a room for two nights.			A2							ar_SA			ar-wrd-0199	ar word travel a2
+رِحْلَة سَعِيدَة	ar	phrase	phrase					have a good trip	رِحْلَةً سَعِيدَةً!	Have a good trip!			A1							ar_SA			ar-wrd-0200	ar phrase travel a1
+كَمْ ثَمَنُ …؟	ar	phrase	phrase					how much is …?	كَمْ ثَمَنُ التَّذْكِرَةِ؟	How much is the ticket?			A1							ar_SA			ar-wrd-0201	ar phrase travel a1
+رِيَاضَة	ar	word	noun		feminine			sport	أُمَارِسُ الرِّيَاضَةَ كُلَّ يَوْمٍ.	I do sport every day.			A1							ar_SA			ar-wrd-0202	ar word leisure a1
+كُرَة القَدَم	ar	word	noun		feminine			football	نَلْعَبُ كُرَةَ القَدَمِ يَوْمَ الجُمُعَةِ.	We play football on Friday.			A1							ar_SA			ar-wrd-0203	ar word leisure a1
+فِيلْم	ar	word	noun		masculine	أَفْلَام		film	شَاهَدْنَا فِيلْمًا مِصْرِيًّا.	We watched an Egyptian film.			A1							ar_SA			ar-wrd-0204	ar word leisure a1
+مُوسِيقَى	ar	word	noun		feminine			music	أُحِبُّ المُوسِيقَى العَرَبِيَّةَ.	I love Arabic music.			A1							ar_SA			ar-wrd-0205	ar word leisure a1
+أُغْنِيَة	ar	word	noun		feminine	أَغَانٍ		song	هٰذِهِ الأُغْنِيَةُ مَشْهُورَةٌ.	This song is famous.			A2							ar_SA			ar-wrd-0206	ar word leisure a2
+كِتَاب	ar	word	noun		masculine	كُتُب		book	قَرَأْتُ كِتَابًا جَمِيلًا.	I read a beautiful book.			A1							ar_SA			ar-wrd-0207	ar word leisure a1
+هِوَايَة	ar	word	noun		feminine	هِوَايَات		hobby	مَا هِوَايَتُكَ؟	What’s your hobby?			A2							ar_SA			ar-wrd-0208	ar word leisure a2
+بَحْر	ar	word	noun		masculine	بِحَار		sea	نَسْبَحُ فِي البَحْرِ.	We swim in the sea.			A1							ar_SA			ar-wrd-0209	ar word leisure a1
+حَفْلَة	ar	word	noun		feminine	حَفَلَات		party; concert	ذَهَبْنَا إِلَى حَفْلَةٍ مُوسِيقِيَّةٍ.	We went to a concert.			A2							ar_SA			ar-wrd-0210	ar word leisure a2
+صُورَة	ar	word	noun		feminine	صُوَر		picture, photo	التَقَطْتُ صُوَرًا كَثِيرَةً.	I took lots of photos.			A1							ar_SA			ar-wrd-0211	ar word leisure a1
+لُعْبَة	ar	word	noun		feminine	أَلْعَاب		game; toy	هٰذِهِ لُعْبَةٌ جَدِيدَةٌ.	This is a new game.			A2							ar_SA			ar-wrd-0212	ar word leisure a2
+فَرِيق	ar	word	noun		masculine	فِرَق		team	أَيُّ فَرِيقٍ تُشَجِّعُ؟	Which team do you support?			A2							ar_SA			ar-wrd-0213	ar word leisure a2
+مُمْتِع	ar	word	adjective			مُمْتِعَة, مُمْتِعُون, مُمْتِعَات		fun, enjoyable	كَانَ الفِيلْمُ مُمْتِعًا.	The film was fun.			A1							ar_SA			ar-wrd-0214	ar word leisure a1
+مَشْهُور	ar	word	adjective			مَشْهُورَة, مَشْهُورُون, مَشْهُورَات		famous	هُوَ مُغَنٍّ مَشْهُورٌ.	He’s a famous singer.			A2							ar_SA			ar-wrd-0215	ar word leisure a2
+مُمِلّ	ar	word	adjective			مُمِلَّة, مُمِلُّون, مُمِلَّات		boring	الكِتَابُ مُمِلٌّ.	The book is boring.			A2							ar_SA			ar-wrd-0216	ar word leisure a2
+لَعِبَ	ar	word	verb			يَلْعَبُ; لَعِب	form I	to play	الأَطْفَالُ يَلْعَبُونَ فِي الحَدِيقَةِ.	The children are playing in the park.			A1							ar_SA			ar-wrd-0217	ar word leisure a1
+قَرَأَ	ar	word	verb			يَقْرَأُ; قِرَاءَة	form I	to read	أَقْرَأُ الجَرِيدَةَ كُلَّ صَبَاحٍ.	I read the paper every morning.			A1							ar_SA			ar-wrd-0218	ar word leisure a1
+شَاهَدَ	ar	word	verb			يُشَاهِدُ; مُشَاهَدَة	form III	to watch	نُشَاهِدُ التِّلْفَازَ فِي المَسَاءِ.	We watch TV in the evening.			A1							ar_SA			ar-wrd-0219	ar word leisure a1
+سَمِعَ	ar	word	verb			يَسْمَعُ; سَمَاع	form I	to hear, listen	هَلْ سَمِعْتَ هٰذِهِ الأُغْنِيَةَ؟	Have you heard this song?			A1							ar_SA			ar-wrd-0220	ar word leisure a1
+سَبَحَ	ar	word	verb			يَسْبَحُ; سِبَاحَة	form I	to swim	سَبَحْنَا فِي البَحْرِ الأَحْمَرِ.	We swam in the Red Sea.			A2							ar_SA			ar-wrd-0221	ar word leisure a2
+غَنَّى	ar	word	verb			يُغَنِّي; غِنَاء	form II	to sing	غَنَّتْ أُغْنِيَةً قَدِيمَةً.	She sang an old song.			A2							ar_SA			ar-wrd-0222	ar word leisure a2
+مَارَسَ	ar	word	verb			يُمَارِسُ; مُمَارَسَة	form III	to practise, do (a sport)	يُمَارِسُ السِّبَاحَةَ.	He goes swimming.			A2							ar_SA			ar-wrd-0223	ar word leisure a2
+جِسْم	ar	word	noun		masculine	أَجْسَام		body	الرِّيَاضَةُ مُفِيدَةٌ لِلْجِسْمِ.	Sport is good for the body.			A2							ar_SA			ar-wrd-0224	ar word health a2
+رَأْس	ar	word	noun		masculine	رُؤُوس		head	رَأْسِي يُؤْلِمُنِي.	My head hurts.			A1							ar_SA			ar-wrd-0225	ar word health a1
+يَد	ar	word	noun		feminine	أَيْدٍ		hand	اغْسِلْ يَدَيْكَ.	Wash your hands.			A1							ar_SA			ar-wrd-0226	ar word health a1
+عَيْن	ar	word	noun		feminine	عُيُون		eye	عُيُونُهَا خَضْرَاءُ.	Her eyes are green.			A1							ar_SA			ar-wrd-0227	ar word health a1
+قَلْب	ar	word	noun		masculine	قُلُوب		heart	عِنْدَهُ مُشْكِلَةٌ فِي القَلْبِ.	He has a heart problem.			A2							ar_SA			ar-wrd-0228	ar word health a2
+بَطْن	ar	word	noun		masculine			stomach, belly	عِنْدِي أَلَمٌ فِي البَطْنِ.	I have a stomach ache.			A2							ar_SA			ar-wrd-0229	ar word health a2
+طَبِيب	ar	word	noun		masculine	أَطِبَّاء		doctor	يَجِبُ أَنْ تَذْهَبَ إِلَى الطَّبِيبِ.	You should go to the doctor.			A1							ar_SA			ar-wrd-0230	ar word health a1
+مَرِيض	ar	word	noun		masculine	مَرْضَى		patient	المَرِيضُ فِي الغُرْفَةِ رَقْمِ خَمْسَةٍ.	The patient is in room five.			A2							ar_SA			ar-wrd-0231	ar word health a2
+دَوَاء	ar	word	noun		masculine	أَدْوِيَة		medicine	خُذْ هٰذَا الدَّوَاءَ بَعْدَ الأَكْلِ.	Take this medicine after eating.			A1							ar_SA			ar-wrd-0232	ar word health a1
+أَلَم	ar	word	noun		masculine	آلَام		pain	عِنْدِي أَلَمٌ فِي ظَهْرِي.	I have back pain.			A2							ar_SA			ar-wrd-0233	ar word health a2
+صِحَّة	ar	word	noun		feminine			health	الصِّحَّةُ أَهَمُّ شَيْءٍ.	Health is the most important thing.			A2							ar_SA			ar-wrd-0234	ar word health a2
+حَرَارَة	ar	word	noun		feminine			temperature, fever; heat	عِنْدَهُ حَرَارَةٌ.	He has a temperature.			A2							ar_SA			ar-wrd-0235	ar word health a2
+زُكَام	ar	word	noun		masculine			cold (illness)	عِنْدِي زُكَامٌ.	I have a cold.			A2							ar_SA			ar-wrd-0236	ar word health a2
+إِسْعَاف	ar	word	noun		masculine			ambulance; first aid	اتَّصِلْ بِالإِسْعَافِ!	Call an ambulance!			B1							ar_SA			ar-wrd-0237	ar word health b1
+مَرِيض	ar	word	adjective			مَرِيضَة, مَرْضَى, مَرِيضَات		ill, sick	أَنَا مَرِيضٌ اليَوْمَ.	I’m ill today.			A1							ar_SA			ar-wrd-0238	ar word health a1
+مُتْعَب	ar	word	adjective			مُتْعَبَة, مُتْعَبُون, مُتْعَبَات		tired	أَنَا مُتْعَبٌ جِدًّا.	I’m very tired.			A1							ar_SA			ar-wrd-0239	ar word health a1
+صِحِّيّ	ar	word	adjective			صِحِّيَّة, صِحِّيُّون, صِحِّيَّات		healthy (food etc.)	هٰذَا الطَّعَامُ صِحِّيٌّ.	This food is healthy.			A2							ar_SA			ar-wrd-0240	ar word health a2
+خَطِير	ar	word	adjective			خَطِيرَة, خَطِيرُون, خَطِيرَات		dangerous; serious	المَرَضُ لَيْسَ خَطِيرًا.	The illness isn’t serious.			B1							ar_SA			ar-wrd-0241	ar word health b1
+شَعَرَ بِـ	ar	word	verb			يَشْعُرُ; شُعُور	form I	to feel	أَشْعُرُ بِالبَرْدِ.	I feel cold.			A2							ar_SA			ar-wrd-0242	ar word health a2
+أَخَذَ	ar	word	verb			يَأْخُذُ; أَخْذ	form I	to take	أَخَذْتُ الدَّوَاءَ.	I took the medicine.			A1							ar_SA			ar-wrd-0243	ar word health a1
+اسْتَرَاحَ	ar	word	verb			يَسْتَرِيحُ; اسْتِرَاحَة	form X	to rest	يَجِبُ أَنْ تَسْتَرِيحَ قَلِيلًا.	You need to rest a little.			B1							ar_SA			ar-wrd-0244	ar word health b1
+غَسَلَ	ar	word	verb			يَغْسِلُ; غَسْل	form I	to wash	غَسَلْتُ المَلَابِسَ.	I washed the clothes.			A2							ar_SA			ar-wrd-0245	ar word health a2
+سَلَامَتُكَ	ar	phrase	phrase					get well soon	أَنْتَ مَرِيضٌ؟ سَلَامَتُكَ!	You’re ill? Get well soon!			A2							ar_SA			ar-wrd-0246	ar phrase health a2
+يُؤْلِمُنِي …	ar	phrase	phrase					my … hurts	ظَهْرِي يُؤْلِمُنِي.	My back hurts.			A2							ar_SA			ar-wrd-0247	ar phrase health a2
+عَمَل	ar	word	noun		masculine	أَعْمَال		work, job	أَذْهَبُ إِلَى العَمَلِ بِالحَافِلَةِ.	I go to work by bus.			A1							ar_SA			ar-wrd-0248	ar word work a1
+وَظِيفَة	ar	word	noun		feminine	وَظَائِف		job, post	وَجَدَتْ وَظِيفَةً جَدِيدَةً.	She found a new job.			A2							ar_SA			ar-wrd-0249	ar word work a2
+مَكْتَب	ar	word	noun		masculine	مَكَاتِب		office; desk	المُدِيرُ فِي مَكْتَبِهِ.	The manager is in his office.			A1							ar_SA			ar-wrd-0250	ar word work a1
+شَرِكَة	ar	word	noun		feminine	شَرِكَات		company	يَعْمَلُ فِي شَرِكَةٍ كَبِيرَةٍ.	He works at a big company.			A1							ar_SA			ar-wrd-0251	ar word work a1
+مُدِير	ar	word	noun		masculine	مُدَرَاء		manager, director	المُدِيرُ مَشْغُولٌ.	The manager is busy.			A1							ar_SA			ar-wrd-0252	ar word work a1
+زَمِيل	ar	word	noun		masculine	زُمَلَاء		colleague	زُمَلَائِي لُطَفَاءُ.	My colleagues are nice.			A2							ar_SA			ar-wrd-0253	ar word work a2
+مُهَنْدِس	ar	word	noun		masculine	مُهَنْدِسُون		engineer	أَبِي مُهَنْدِسٌ.	My father is an engineer.			A1							ar_SA			ar-wrd-0254	ar word work a1
+رَاتِب	ar	word	noun		masculine	رَوَاتِب		salary	الرَّاتِبُ جَيِّدٌ.	The salary is good.			A2							ar_SA			ar-wrd-0255	ar word work a2
+اجْتِمَاع	ar	word	noun		masculine	اجْتِمَاعَات		meeting	عِنْدِي اجْتِمَاعٌ فِي العَاشِرَةِ.	I have a meeting at ten.			A2							ar_SA			ar-wrd-0256	ar word work a2
+مَشْرُوع	ar	word	noun		masculine	مَشَارِيع		project	المَشْرُوعُ جَاهِزٌ تَقْرِيبًا.	The project is almost ready.			B1							ar_SA			ar-wrd-0257	ar word work b1
+خِبْرَة	ar	word	noun		feminine	خِبْرَات		experience	عِنْدَهَا خِبْرَةٌ طَوِيلَةٌ.	She has long experience.			B1							ar_SA			ar-wrd-0258	ar word work b1
+سِيرَة ذَاتِيَّة	ar	word	noun		feminine			CV	أَرْسَلْتُ سِيرَتِي الذَّاتِيَّةَ.	I sent my CV.			B1							ar_SA			ar-wrd-0259	ar word work b1
+مُقَابَلَة	ar	word	noun		feminine	مُقَابَلَات		interview	عِنْدِي مُقَابَلَةُ عَمَلٍ غَدًا.	I have a job interview tomorrow.			B1							ar_SA			ar-wrd-0260	ar word work b1
+بَرِيد إِلِكْتُرُونِيّ	ar	word	noun		masculine			email	أَرْسِلْ لِي بَرِيدًا إِلِكْتُرُونِيًّا.	Send me an email.			A2							ar_SA			ar-wrd-0261	ar word work a2
+مَشْغُول	ar	word	adjective			مَشْغُولَة, مَشْغُولُون, مَشْغُولَات		busy	أَنَا مَشْغُولٌ اليَوْمَ.	I’m busy today.			A1							ar_SA			ar-wrd-0262	ar word work a1
+مُهِمّ	ar	word	adjective			مُهِمَّة, مُهِمُّون, مُهِمَّات		important	هٰذَا مُهِمٌّ جِدًّا.	This is very important.			A1							ar_SA			ar-wrd-0263	ar word work a1
+صَعْب	ar	word	adjective			صَعْبَة, صِعَاب, صَعْبَات		difficult	العَمَلُ صَعْبٌ.	The work is hard.			A1							ar_SA			ar-wrd-0264	ar word work a1
+سَهْل	ar	word	adjective			سَهْلَة, سَهْلُون, سَهْلَات		easy	السُّؤَالُ سَهْلٌ.	The question is easy.			A1							ar_SA			ar-wrd-0265	ar word work a1
+عَمِلَ	ar	word	verb			يَعْمَلُ; عَمَل	form I	to work	أَعْمَلُ فِي مُسْتَشْفًى.	I work in a hospital.			A1							ar_SA			ar-wrd-0266	ar word work a1
+كَتَبَ	ar	word	verb			يَكْتُبُ; كِتَابَة	form I	to write	كَتَبْتُ رِسَالَةً إِلَى المُدِيرِ.	I wrote a letter to the manager.			A1							ar_SA			ar-wrd-0267	ar word work a1
+أَرْسَلَ	ar	word	verb			يُرْسِلُ; إِرْسَال	form IV	to send	أَرْسَلْتُ لَكَ المِلَفَّ.	I sent you the file.			A2							ar_SA			ar-wrd-0268	ar word work a2
+سَاعَدَ	ar	word	verb			يُسَاعِدُ; مُسَاعَدَة	form III	to help	هَلْ يُمْكِنُ أَنْ تُسَاعِدَنِي؟	Can you help me?			A1							ar_SA			ar-wrd-0269	ar word work a1
+اسْتَخْدَمَ	ar	word	verb			يَسْتَخْدِمُ; اسْتِخْدَام	form X	to use	نَسْتَخْدِمُ هٰذَا البَرْنَامَجَ.	We use this program.			B1							ar_SA			ar-wrd-0270	ar word work b1
+اتَّصَلَ بِـ	ar	word	verb			يَتَّصِلُ; اتِّصَال	form VIII	to call, contact	اتَّصِلْ بِي غَدًا.	Call me tomorrow.			A2							ar_SA			ar-wrd-0271	ar word work a2
+حَصَلَ عَلَى	ar	word	verb			يَحْصُلُ; حُصُول	form I	to get, obtain	حَصَلَتْ عَلَى وَظِيفَةٍ جَيِّدَةٍ.	She got a good job.			B1							ar_SA			ar-wrd-0272	ar word work b1
+اجْتَمَعَ	ar	word	verb			يَجْتَمِعُ; اجْتِمَاع	form VIII	to meet (in a group)	اجْتَمَعَ الفَرِيقُ صَبَاحًا.	The team met in the morning.			B1							ar_SA			ar-wrd-0273	ar word work b1
+مَدْرَسَة	ar	word	noun		feminine	مَدَارِس		school	المَدْرَسَةُ قَرِيبَةٌ مِنْ بَيْتِنَا.	The school is near our house.			A1							ar_SA			ar-wrd-0274	ar word study a1
+جَامِعَة	ar	word	noun		feminine	جَامِعَات		university	أَدْرُسُ فِي جَامِعَةِ القَاهِرَةِ.	I study at Cairo University.			A1							ar_SA			ar-wrd-0275	ar word study a1
+صَفّ	ar	word	noun		masculine	صُفُوف		class, classroom	فِي الصَّفِّ عِشْرُونَ طَالِبًا.	There are twenty students in the class.			A1							ar_SA			ar-wrd-0276	ar word study a1
+دَرْس	ar	word	noun		masculine	دُرُوس		lesson	الدَّرْسُ الأَوَّلُ سَهْلٌ.	The first lesson is easy.			A1							ar_SA			ar-wrd-0277	ar word study a1
+سُؤَال	ar	word	noun		masculine	أَسْئِلَة		question	عِنْدِي سُؤَالٌ.	I have a question.			A1							ar_SA			ar-wrd-0278	ar word study a1
+جَوَاب	ar	word	noun		masculine	أَجْوِبَة		answer	الجَوَابُ صَحِيحٌ.	The answer is correct.			A1							ar_SA			ar-wrd-0279	ar word study a1
+امْتِحَان	ar	word	noun		masculine	امْتِحَانَات		exam	نَجَحْتُ فِي الامْتِحَانِ.	I passed the exam.			A1							ar_SA			ar-wrd-0280	ar word study a1
+قَلَم	ar	word	noun		masculine	أَقْلَام		pen	هَلْ عِنْدَكَ قَلَمٌ؟	Do you have a pen?			A1							ar_SA			ar-wrd-0281	ar word study a1
+دَفْتَر	ar	word	noun		masculine	دَفَاتِر		notebook	اكْتُبْ فِي الدَّفْتَرِ.	Write in the notebook.			A1							ar_SA			ar-wrd-0282	ar word study a1
+كَلِمَة	ar	word	noun		feminine	كَلِمَات		word	مَا مَعْنَى هٰذِهِ الكَلِمَةِ؟	What does this word mean?			A1							ar_SA			ar-wrd-0283	ar word study a1
+جُمْلَة	ar	word	noun		feminine	جُمَل		sentence	اكْتُبْ جُمْلَةً قَصِيرَةً.	Write a short sentence.			A2							ar_SA			ar-wrd-0284	ar word study a2
+مَعْنًى	ar	word	noun		masculine	مَعَانٍ		meaning	لَا أَعْرِفُ مَعْنَاهَا.	I don’t know its meaning.			A2							ar_SA			ar-wrd-0285	ar word study a2
+قَامُوس	ar	word	noun		masculine	قَوَامِيس		dictionary	ابْحَثْ فِي القَامُوسِ.	Look it up in the dictionary.			A2							ar_SA			ar-wrd-0286	ar word study a2
+عِلْم	ar	word	noun		masculine	عُلُوم		science; knowledge	يَدْرُسُ العُلُومَ.	He studies science.			B1							ar_SA			ar-wrd-0287	ar word study b1
+شَهَادَة	ar	word	noun		feminine	شَهَادَات		certificate, degree	حَصَلَ عَلَى شَهَادَةٍ فِي الهَنْدَسَةِ.	He got a degree in engineering.			B1							ar_SA			ar-wrd-0288	ar word study b1
+صَحِيح	ar	word	adjective			صَحِيحَة, صَحِيحُون, صَحِيحَات		correct, right	هٰذَا صَحِيحٌ.	That’s right.			A1							ar_SA			ar-wrd-0289	ar word study a1
+خَطَأ	ar	word	adjective			خَاطِئَة, خَاطِئُون, خَاطِئَات		wrong (as noun: mistake)	الجَوَابُ خَطَأٌ.	The answer is wrong.			A2							ar_SA			ar-wrd-0290	ar word study a2
+ذَكِيّ	ar	word	adjective			ذَكِيَّة, أَذْكِيَاء, ذَكِيَّات		clever	هِيَ طَالِبَةٌ ذَكِيَّةٌ.	She’s a clever student.			A1							ar_SA			ar-wrd-0291	ar word study a1
+دَرَسَ	ar	word	verb			يَدْرُسُ; دِرَاسَة	form I	to study	أَدْرُسُ العَرَبِيَّةَ فِي المَسَاءِ.	I study Arabic in the evening.			A1							ar_SA			ar-wrd-0292	ar word study a1
+تَعَلَّمَ	ar	word	verb			يَتَعَلَّمُ; تَعَلُّم	form V	to learn	تَعَلَّمْتُ كَلِمَاتٍ جَدِيدَةً.	I learnt new words.			A1							ar_SA			ar-wrd-0293	ar word study a1
+عَلَّمَ	ar	word	verb			يُعَلِّمُ; تَعْلِيم	form II	to teach	تُعَلِّمُ الأَطْفَالَ القِرَاءَةَ.	She teaches children to read.			A2							ar_SA			ar-wrd-0294	ar word study a2
+فَهِمَ	ar	word	verb			يَفْهَمُ; فَهْم	form I	to understand	لَمْ أَفْهَمِ السُّؤَالَ.	I didn’t understand the question.			A1							ar_SA			ar-wrd-0295	ar word study a1
+سَأَلَ	ar	word	verb			يَسْأَلُ; سُؤَال	form I	to ask	سَأَلْتُ المُعَلِّمَ.	I asked the teacher.			A1							ar_SA			ar-wrd-0296	ar word study a1
+أَجَابَ	ar	word	verb			يُجِيبُ; إِجَابَة	form IV	to answer	أَجِبْ عَنِ السُّؤَالِ.	Answer the question.			A2							ar_SA			ar-wrd-0297	ar word study a2
+نَجَحَ	ar	word	verb			يَنْجَحُ; نَجَاح	form I	to succeed, pass	نَجَحَ كُلُّ الطُّلَّابِ.	All the students passed.			A2							ar_SA			ar-wrd-0298	ar word study a2
+نَسِيَ	ar	word	verb			يَنْسَى; نِسْيَان	form I	to forget	نَسِيتُ دَفْتَرِي فِي البَيْتِ.	I forgot my notebook at home.			A2							ar_SA			ar-wrd-0299	ar word study a2
+تَذَكَّرَ	ar	word	verb			يَتَذَكَّرُ; تَذَكُّر	form V	to remember	لَا أَتَذَكَّرُ اسْمَهُ.	I don’t remember his name.			B1							ar_SA			ar-wrd-0300	ar word study b1
+تَرْجَمَ	ar	word	verb			يُتَرْجِمُ; تَرْجَمَة	four-letter root	to translate	تَرْجَمَ الكِتَابَ إِلَى الإِنْجِلِيزِيَّةِ.	He translated the book into English.			B1							ar_SA			ar-wrd-0301	ar word study b1
+طَقْس	ar	word	noun		masculine			weather	الطَّقْسُ جَمِيلٌ اليَوْمَ.	The weather is nice today.			A1							ar_SA			ar-wrd-0302	ar word nature a1
+شَمْس	ar	word	noun		feminine			sun	الشَّمْسُ حَارَّةٌ.	The sun is hot.			A1							ar_SA			ar-wrd-0303	ar word nature a1
+مَطَر	ar	word	noun		masculine	أَمْطَار		rain	المَطَرُ يَنْزِلُ.	It’s raining.			A1							ar_SA			ar-wrd-0304	ar word nature a1
+رِيح	ar	word	noun		feminine	رِيَاح		wind	الرِّيحُ قَوِيَّةٌ.	The wind is strong.			A2							ar_SA			ar-wrd-0305	ar word nature a2
+ثَلْج	ar	word	noun		masculine	ثُلُوج		snow; ice	نَزَلَ الثَّلْجُ عَلَى الجِبَالِ.	Snow fell on the mountains.			A2							ar_SA			ar-wrd-0306	ar word nature a2
+صَيْف	ar	word	noun		masculine			summer	الصَّيْفُ حَارٌّ هُنَا.	Summer is hot here.			A1							ar_SA			ar-wrd-0307	ar word nature a1
+شِتَاء	ar	word	noun		masculine			winter	الشِّتَاءُ قَصِيرٌ.	Winter is short.			A1							ar_SA			ar-wrd-0308	ar word nature a1
+رَبِيع	ar	word	noun		masculine			spring	الرَّبِيعُ أَجْمَلُ فَصْلٍ.	Spring is the most beautiful season.			A2							ar_SA			ar-wrd-0309	ar word nature a2
+خَرِيف	ar	word	noun		masculine			autumn	نُسَافِرُ فِي الخَرِيفِ.	We travel in the autumn.			A2							ar_SA			ar-wrd-0310	ar word nature a2
+جَبَل	ar	word	noun		masculine	جِبَال		mountain	صَعِدْنَا الجَبَلَ.	We climbed the mountain.			A1							ar_SA			ar-wrd-0311	ar word nature a1
+صَحْرَاء	ar	word	noun		feminine	صَحَارَى		desert	نَامُوا فِي الصَّحْرَاءِ.	They slept in the desert.			A2							ar_SA			ar-wrd-0312	ar word nature a2
+نَهْر	ar	word	noun		masculine	أَنْهَار		river	النِّيلُ أَطْوَلُ نَهْرٍ.	The Nile is the longest river.			A2							ar_SA			ar-wrd-0313	ar word nature a2
+شَجَرَة	ar	word	noun		feminine	أَشْجَار		tree	جَلَسْنَا تَحْتَ الشَّجَرَةِ.	We sat under the tree.			A1							ar_SA			ar-wrd-0314	ar word nature a1
+حَيَوَان	ar	word	noun		masculine	حَيَوَانَات		animal	الجَمَلُ حَيَوَانٌ صَبُورٌ.	The camel is a patient animal.			A2							ar_SA			ar-wrd-0315	ar word nature a2
+بِيئَة	ar	word	noun		feminine			environment	يَجِبُ أَنْ نَحْمِيَ البِيئَةَ.	We must protect the environment.			B1							ar_SA			ar-wrd-0316	ar word nature b1
+حَارّ	ar	word	adjective			حَارَّة, حَارُّون, حَارَّات		hot	الجَوُّ حَارٌّ.	It’s hot.			A1							ar_SA			ar-wrd-0317	ar word nature a1
+بَارِد	ar	word	adjective			بَارِدَة, بَارِدُون, بَارِدَات		cold	المَاءُ بَارِدٌ.	The water is cold.			A1							ar_SA			ar-wrd-0318	ar word nature a1
+مُشْمِس	ar	word	adjective			مُشْمِسَة, مُشْمِسُون, مُشْمِسَات		sunny	اليَوْمُ مُشْمِسٌ.	Today is sunny.			A2							ar_SA			ar-wrd-0319	ar word nature a2
+أَخْضَر	ar	word	adjective			خَضْرَاء, خُضْر, خُضْر		green	الحَدِيقَةُ خَضْرَاءُ.	The garden is green.			A1							ar_SA			ar-wrd-0320	ar word nature a1
+أَزْرَق	ar	word	adjective			زَرْقَاء, زُرْق, زُرْق		blue	البَحْرُ أَزْرَقُ.	The sea is blue.			A1							ar_SA			ar-wrd-0321	ar word nature a1
+نَزَلَ	ar	word	verb			يَنْزِلُ; نُزُول	form I	to come down, fall; get off	نَزَلَ المَطَرُ طُولَ اللَّيْلِ.	It rained all night.			A2							ar_SA			ar-wrd-0322	ar word nature a2
+صَعِدَ	ar	word	verb			يَصْعَدُ; صُعُود	form I	to go up, climb	صَعِدْنَا إِلَى قِمَّةِ الجَبَلِ.	We climbed to the top of the mountain.			B1							ar_SA			ar-wrd-0323	ar word nature b1
+حَمَى	ar	word	verb			يَحْمِي; حِمَايَة	form I	to protect	الأَشْجَارُ تَحْمِي التُّرْبَةَ.	Trees protect the soil.			B1							ar_SA			ar-wrd-0324	ar word nature b1
+جَمِيل	ar	word	adjective			جَمِيلَة, جَمِيلُون, جَمِيلَات		beautiful	المَدِينَةُ جَمِيلَةٌ.	The city is beautiful.			A1							ar_SA			ar-wrd-0325	ar word describe a1
+جَدِيد	ar	word	adjective			جَدِيدَة, جُدُد, جَدِيدَات		new	هٰذَا هَاتِفٌ جَدِيدٌ.	This is a new phone.			A1							ar_SA			ar-wrd-0326	ar word describe a1
+قَدِيم	ar	word	adjective			قَدِيمَة, قُدَمَاء, قَدِيمَات		old	البَيْتُ قَدِيمٌ.	The house is old.			A1							ar_SA			ar-wrd-0327	ar word describe a1
+جَيِّد	ar	word	adjective			جَيِّدَة, جَيِّدُون, جَيِّدَات		good	هٰذَا فُنْدُقٌ جَيِّدٌ.	This is a good hotel.			A1							ar_SA			ar-wrd-0328	ar word describe a1
+سَيِّئ	ar	word	adjective			سَيِّئَة, سَيِّئُون, سَيِّئَات		bad	الطَّقْسُ سَيِّئٌ.	The weather is bad.			A1							ar_SA			ar-wrd-0329	ar word describe a1
+غَالٍ	ar	word	adjective			غَالِيَة, غَالُون, غَالِيَات		expensive	المَطْعَمُ غَالٍ.	The restaurant is expensive.			A1							ar_SA			ar-wrd-0330	ar word describe a1
+رَخِيص	ar	word	adjective			رَخِيصَة, رُخَصَاء, رَخِيصَات		cheap	الخُضَارُ رَخِيصَةٌ.	Vegetables are cheap.			A1							ar_SA			ar-wrd-0331	ar word describe a1
+سَرِيع	ar	word	adjective			سَرِيعَة, سِرَاع, سَرِيعَات		fast	القِطَارُ سَرِيعٌ.	The train is fast.			A1							ar_SA			ar-wrd-0332	ar word describe a1
+بَطِيء	ar	word	adjective			بَطِيئَة, بِطَاء, بَطِيئَات		slow	الإِنْتَرْنِتُ بَطِيءٌ.	The internet is slow.			A2							ar_SA			ar-wrd-0333	ar word describe a2
+كَثِير	ar	word	adjective			كَثِيرَة, كَثِيرُون, كَثِيرَات		a lot of, many	عِنْدِي عَمَلٌ كَثِيرٌ.	I have a lot of work.			A1							ar_SA			ar-wrd-0334	ar word describe a1
+قَلِيل	ar	word	adjective			قَلِيلَة, قَلِيلُون, قَلِيلَات		little, few	عِنْدِي وَقْتٌ قَلِيلٌ.	I have little time.			A1							ar_SA			ar-wrd-0335	ar word describe a1
+أَبْيَض	ar	word	adjective			بَيْضَاء, بِيض, بِيض		white	القَمِيصُ أَبْيَضُ.	The shirt is white.			A1							ar_SA			ar-wrd-0336	ar word describe a1
+أَسْوَد	ar	word	adjective			سَوْدَاء, سُود, سُود		black	السَّيَّارَةُ سَوْدَاءُ.	The car is black.			A1							ar_SA			ar-wrd-0337	ar word describe a1
+أَحْمَر	ar	word	adjective			حَمْرَاء, حُمْر, حُمْر		red	الوَرْدَةُ حَمْرَاءُ.	The rose is red.			A1							ar_SA			ar-wrd-0338	ar word describe a1
+وَاسِع	ar	word	adjective			وَاسِعَة, وَاسِعُون, وَاسِعَات		wide, spacious	الغُرْفَةُ وَاسِعَةٌ.	The room is spacious.			A2							ar_SA			ar-wrd-0339	ar word describe a2
+ضَيِّق	ar	word	adjective			ضَيِّقَة, ضَيِّقُون, ضَيِّقَات		narrow, tight	الشَّارِعُ ضَيِّقٌ.	The street is narrow.			A2							ar_SA			ar-wrd-0340	ar word describe a2
+مُخْتَلِف	ar	word	adjective			مُخْتَلِفَة, مُخْتَلِفُون, مُخْتَلِفَات		different	الثَّقَافَتَانِ مُخْتَلِفَتَانِ.	The two cultures are different.			B1							ar_SA			ar-wrd-0341	ar word describe b1
+مُشَابِه	ar	word	adjective			مُشَابِهَة, مُشَابِهُون, مُشَابِهَات		similar	اللُّغَتَانِ مُتَشَابِهَتَانِ قَلِيلًا.	The two languages are a bit similar.			B1							ar_SA			ar-wrd-0342	ar word describe b1
+كَامِل	ar	word	adjective			كَامِلَة, كَامِلُون, كَامِلَات		complete, whole	قَرَأْتُ الكِتَابَ كَامِلًا.	I read the whole book.			B1							ar_SA			ar-wrd-0343	ar word describe b1
+لَوْن	ar	word	noun		masculine	أَلْوَان		colour	مَا لَوْنُ سَيَّارَتِكَ؟	What colour is your car?			A1							ar_SA			ar-wrd-0344	ar word describe a1
+شَكْل	ar	word	noun		masculine	أَشْكَال		shape, form	شَكْلُهُ غَرِيبٌ.	It looks strange.			A2							ar_SA			ar-wrd-0345	ar word describe a2
+حَجْم	ar	word	noun		masculine	أَحْجَام		size	مَا حَجْمُ الغُرْفَةِ؟	What size is the room?			B1							ar_SA			ar-wrd-0346	ar word describe b1
+حُبّ	ar	word	noun		masculine			love	الحُبُّ أَعْمَى.	Love is blind.			A2							ar_SA			ar-wrd-0347	ar word feelings a2
+سَعَادَة	ar	word	noun		feminine			happiness	المَالُ لَا يَشْتَرِي السَّعَادَةَ.	Money doesn’t buy happiness.			B1							ar_SA			ar-wrd-0348	ar word feelings b1
+خَوْف	ar	word	noun		masculine			fear	لَا خَوْفَ عَلَيْكَ.	You have nothing to fear.			B1							ar_SA			ar-wrd-0349	ar word feelings b1
+غَضَب	ar	word	noun		masculine			anger	تَكَلَّمَ بِغَضَبٍ.	He spoke angrily.			B1							ar_SA			ar-wrd-0350	ar word feelings b1
+أَمَل	ar	word	noun		masculine	آمَال		hope	عِنْدِي أَمَلٌ كَبِيرٌ.	I have great hope.			B1							ar_SA			ar-wrd-0351	ar word feelings b1
+شُعُور	ar	word	noun		masculine	مَشَاعِر		feeling	مَشَاعِرُهُ صَادِقَةٌ.	His feelings are sincere.			B1							ar_SA			ar-wrd-0352	ar word feelings b1
+سَعِيد	ar	word	adjective			سَعِيدَة, سُعَدَاء, سَعِيدَات		happy	أَنَا سَعِيدٌ جِدًّا.	I’m very happy.			A1							ar_SA			ar-wrd-0353	ar word feelings a1
+حَزِين	ar	word	adjective			حَزِينَة, حَزَانَى, حَزِينَات		sad	لِمَاذَا أَنْتَ حَزِينٌ؟	Why are you sad?			A1							ar_SA			ar-wrd-0354	ar word feelings a1
+غَاضِب	ar	word	adjective			غَاضِبَة, غَاضِبُون, غَاضِبَات		angry	المُدِيرُ غَاضِبٌ.	The manager is angry.			A2							ar_SA			ar-wrd-0355	ar word feelings a2
+قَلِق	ar	word	adjective			قَلِقَة, قَلِقُون, قَلِقَات		worried	أُمِّي قَلِقَةٌ عَلَيَّ.	My mother is worried about me.			A2							ar_SA			ar-wrd-0356	ar word feelings a2
+خَائِف	ar	word	adjective			خَائِفَة, خَائِفُون, خَائِفَات		afraid	الطِّفْلُ خَائِفٌ مِنَ الكَلْبِ.	The child is afraid of the dog.			A2							ar_SA			ar-wrd-0357	ar word feelings a2
+مَسْرُور	ar	word	adjective			مَسْرُورَة, مَسْرُورُون, مَسْرُورَات		pleased, glad	أَنَا مَسْرُورٌ بِلِقَائِكَ.	I’m glad to meet you.			A2							ar_SA			ar-wrd-0358	ar word feelings a2
+مُتَحَمِّس	ar	word	adjective			مُتَحَمِّسَة, مُتَحَمِّسُون, مُتَحَمِّسَات		excited, keen	الطُّلَّابُ مُتَحَمِّسُونَ لِلرِّحْلَةِ.	The students are excited about the trip.			B1							ar_SA			ar-wrd-0359	ar word feelings b1
+وَحِيد	ar	word	adjective			وَحِيدَة, وَحِيدُون, وَحِيدَات		alone, lonely; only	يَشْعُرُ بِأَنَّهُ وَحِيدٌ.	He feels lonely.			B1							ar_SA			ar-wrd-0360	ar word feelings b1
+ضَحِكَ	ar	word	verb			يَضْحَكُ; ضَحِك	form I	to laugh	ضَحِكْنَا كَثِيرًا.	We laughed a lot.			A2							ar_SA			ar-wrd-0361	ar word feelings a2
+بَكَى	ar	word	verb			يَبْكِي; بُكَاء	form I	to cry	بَكَتِ الطِّفْلَةُ.	The little girl cried.			A2							ar_SA			ar-wrd-0362	ar word feelings a2
+خَافَ مِنْ	ar	word	verb			يَخَافُ; خَوْف	form I	to be afraid of	أَخَافُ مِنَ الطَّائِرَاتِ.	I’m afraid of planes.			A2							ar_SA			ar-wrd-0363	ar word feelings a2
+غَضِبَ	ar	word	verb			يَغْضَبُ; غَضَب	form I	to get angry	لَا تَغْضَبْ!	Don’t get angry!			B1							ar_SA			ar-wrd-0364	ar word feelings b1
+شَكَرَ	ar	word	verb			يَشْكُرُ; شُكْر	form I	to thank	أَشْكُرُكَ عَلَى المُسَاعَدَةِ.	Thank you for the help.			A2							ar_SA			ar-wrd-0365	ar word feelings a2
+اعْتَذَرَ	ar	word	verb			يَعْتَذِرُ; اعْتِذَار	form VIII	to apologise	أَعْتَذِرُ عَنِ التَّأْخِيرِ.	I apologise for the delay.			B1							ar_SA			ar-wrd-0366	ar word feelings b1
+آسِف	ar	phrase	phrase					sorry	آسِفٌ، لَمْ أَفْهَمْ.	Sorry, I didn’t understand.			A1							ar_SA			ar-wrd-0367	ar phrase feelings a1
+مَا شَاءَ اللّٰهُ	ar	phrase	phrase					how wonderful (praise)	بَيْتُكَ جَمِيلٌ، مَا شَاءَ اللّٰهُ!	Your house is lovely, how wonderful!			A2							ar_SA			ar-wrd-0368	ar phrase feelings a2
+لَا بَأْسَ	ar	phrase	phrase					it’s alright, no problem	تَأَخَّرْتُ. — لَا بَأْسَ.	I’m late. — That’s alright.			A2							ar_SA			ar-wrd-0369	ar phrase feelings a2
+دَوْلَة	ar	word	noun		feminine	دُوَل		state, country	الأُرْدُنُّ دَوْلَةٌ صَغِيرَةٌ.	Jordan is a small country.			A2							ar_SA			ar-wrd-0370	ar word society a2
+حُكُومَة	ar	word	noun		feminine	حُكُومَات		government	أَعْلَنَتِ الحُكُومَةُ قَرَارًا جَدِيدًا.	The government announced a new decision.			B1							ar_SA			ar-wrd-0371	ar word society b1
+شَعْب	ar	word	noun		masculine	شُعُوب		people, nation	الشَّعْبُ يُرِيدُ السَّلَامَ.	The people want peace.			B1							ar_SA			ar-wrd-0372	ar word society b1
+مُجْتَمَع	ar	word	noun		masculine	مُجْتَمَعَات		society	تَغَيَّرَ المُجْتَمَعُ كَثِيرًا.	Society has changed a lot.			B1							ar_SA			ar-wrd-0373	ar word society b1
+قَانُون	ar	word	noun		masculine	قَوَانِين		law	القَانُونُ وَاضِحٌ.	The law is clear.			B1							ar_SA			ar-wrd-0374	ar word society b1
+حَقّ	ar	word	noun		masculine	حُقُوق		right; truth	التَّعْلِيمُ حَقٌّ لِكُلِّ طِفْلٍ.	Education is every child’s right.			B1							ar_SA			ar-wrd-0375	ar word society b1
+ثَقَافَة	ar	word	noun		feminine	ثَقَافَات		culture	أَهْتَمُّ بِالثَّقَافَةِ العَرَبِيَّةِ.	I’m interested in Arab culture.			B1							ar_SA			ar-wrd-0376	ar word society b1
+دِين	ar	word	noun		masculine	أَدْيَان		religion	يَحْتَرِمُ كُلَّ الأَدْيَانِ.	He respects all religions.			B1							ar_SA			ar-wrd-0377	ar word society b1
+سَلَام	ar	word	noun		masculine			peace	نُرِيدُ السَّلَامَ.	We want peace.			A2							ar_SA			ar-wrd-0378	ar word society a2
+حَرْب	ar	word	noun		feminine	حُرُوب		war	انْتَهَتِ الحَرْبُ سَنَةَ ١٩٤٥.	The war ended in 1945.			B1							ar_SA			ar-wrd-0379	ar word society b1
+اقْتِصَاد	ar	word	noun		masculine			economy	الاقْتِصَادُ يَنْمُو بِبُطْءٍ.	The economy is growing slowly.			B1							ar_SA			ar-wrd-0380	ar word society b1
+مُشْكِلَة	ar	word	noun		feminine	مَشَاكِل		problem	لَا مُشْكِلَةَ.	No problem.			A1							ar_SA			ar-wrd-0381	ar word society a1
+حَلّ	ar	word	noun		masculine	حُلُول		solution	يَجِبُ أَنْ نَجِدَ حَلًّا.	We must find a solution.			B1							ar_SA			ar-wrd-0382	ar word society b1
+انْتِخَابَات	ar	word	noun		feminine			elections	جَرَتِ الانْتِخَابَاتُ فِي نُوفَمْبِر.	The elections were held in November.			B2							ar_SA			ar-wrd-0383	ar word society b2
+مُوَاطِن	ar	word	noun		masculine	مُوَاطِنُون		citizen	لِكُلِّ مُوَاطِنٍ حُقُوقٌ.	Every citizen has rights.			B1							ar_SA			ar-wrd-0384	ar word society b1
+فَقْر	ar	word	noun		masculine			poverty	يُعَانِي كَثِيرُونَ مِنَ الفَقْرِ.	Many suffer from poverty.			B2							ar_SA			ar-wrd-0385	ar word society b2
+سِيَاسِيّ	ar	word	adjective			سِيَاسِيَّة, سِيَاسِيُّون, سِيَاسِيَّات		political	هٰذِهِ مُشْكِلَةٌ سِيَاسِيَّةٌ.	This is a political problem.			B1							ar_SA			ar-wrd-0386	ar word society b1
+اجْتِمَاعِيّ	ar	word	adjective			اجْتِمَاعِيَّة, اجْتِمَاعِيُّون, اجْتِمَاعِيَّات		social	هُوَ شَخْصٌ اجْتِمَاعِيٌّ.	He’s a sociable person.			B1							ar_SA			ar-wrd-0387	ar word society b1
+دَوْلِيّ	ar	word	adjective			دَوْلِيَّة, دَوْلِيُّون, دَوْلِيَّات		international	مَطَارٌ دَوْلِيٌّ.	An international airport.			B1							ar_SA			ar-wrd-0388	ar word society b1
+فَقِير	ar	word	adjective			فَقِيرَة, فُقَرَاء, فَقِيرَات		poor	سَاعَدُوا العَائِلَاتِ الفَقِيرَةَ.	They helped the poor families.			A2							ar_SA			ar-wrd-0389	ar word society a2
+غَنِيّ	ar	word	adjective			غَنِيَّة, أَغْنِيَاء, غَنِيَّات		rich	البَلَدُ غَنِيٌّ بِالنِّفْطِ.	The country is rich in oil.			A2							ar_SA			ar-wrd-0390	ar word society a2
+تَغَيَّرَ	ar	word	verb			يَتَغَيَّرُ; تَغَيُّر	form V	to change (intr.)	تَغَيَّرَتِ المَدِينَةُ كَثِيرًا.	The city has changed a lot.			B1							ar_SA			ar-wrd-0391	ar word society b1
+احْتَرَمَ	ar	word	verb			يَحْتَرِمُ; احْتِرَام	form VIII	to respect	يَجِبُ أَنْ نَحْتَرِمَ القَانُونَ.	We must respect the law.			B1							ar_SA			ar-wrd-0392	ar word society b1
+عَانَى مِنْ	ar	word	verb			يُعَانِي; مُعَانَاة	form III	to suffer from	تُعَانِي المِنْطَقَةُ مِنَ الجَفَافِ.	The region suffers from drought.			B2							ar_SA			ar-wrd-0393	ar word society b2
+شَارَكَ فِي	ar	word	verb			يُشَارِكُ; مُشَارَكَة	form III	to take part in	شَارَكَ آلَافُ النَّاسِ فِي المَسِيرَةِ.	Thousands of people took part in the march.			B1							ar_SA			ar-wrd-0394	ar word society b1
+انْتَخَبَ	ar	word	verb			يَنْتَخِبُ; انْتِخَاب	form VIII	to elect	انْتَخَبَ الشَّعْبُ رَئِيسًا جَدِيدًا.	The people elected a new president.			B2							ar_SA			ar-wrd-0395	ar word society b2
+خَبَر	ar	word	noun		masculine	أَخْبَار		piece of news	هَلْ سَمِعْتَ الخَبَرَ؟	Have you heard the news?			A2							ar_SA			ar-wrd-0396	ar word media a2
+جَرِيدَة	ar	word	noun		feminine	جَرَائِد		newspaper	قَرَأْتُ ذٰلِكَ فِي الجَرِيدَةِ.	I read that in the paper.			A2							ar_SA			ar-wrd-0397	ar word media a2
+صَحَفِيّ	ar	word	noun		masculine	صَحَفِيُّون		journalist	الصَّحَفِيُّ سَأَلَ الوَزِيرَ.	The journalist questioned the minister.			B1							ar_SA			ar-wrd-0398	ar word media b1
+مَقَالَة	ar	word	noun		feminine	مَقَالَات		article	كَتَبَتْ مَقَالَةً عَنِ البِيئَةِ.	She wrote an article about the environment.			B1							ar_SA			ar-wrd-0399	ar word media b1
+تِلْفَاز	ar	word	noun		masculine			television	التِّلْفَازُ فِي غُرْفَةِ الجُلُوسِ.	The TV is in the living room.			A1							ar_SA			ar-wrd-0400	ar word media a1
+إِذَاعَة	ar	word	noun		feminine	إِذَاعَات		radio (station)	أَسْمَعُ الإِذَاعَةَ فِي السَّيَّارَةِ.	I listen to the radio in the car.			B1							ar_SA			ar-wrd-0401	ar word media b1
+هَاتِف	ar	word	noun		masculine	هَوَاتِف		telephone	رَقْمُ هَاتِفِكَ، مِنْ فَضْلِكَ.	Your phone number, please.			A1							ar_SA			ar-wrd-0402	ar word media a1
+رِسَالَة	ar	word	noun		feminine	رَسَائِل		letter, message	أَرْسَلْتُ لَهُ رِسَالَةً.	I sent him a message.			A1							ar_SA			ar-wrd-0403	ar word media a1
+إِنْتَرْنِت	ar	word	noun		masculine			internet	هَلْ هُنَاكَ إِنْتَرْنِت فِي الفُنْدُقِ؟	Is there internet at the hotel?			A1							ar_SA			ar-wrd-0404	ar word media a1
+مَوْقِع	ar	word	noun		masculine	مَوَاقِع		website; site, position	زُرْ مَوْقِعَنَا.	Visit our website.			B1							ar_SA			ar-wrd-0405	ar word media b1
+وَسَائِل التَّوَاصُل الاجْتِمَاعِيّ	ar	word	noun		feminine			social media	يَقْضِي سَاعَاتٍ عَلَى وَسَائِلِ التَّوَاصُلِ الاجْتِمَاعِيِّ.	He spends hours on social media.			B1							ar_SA			ar-wrd-0406	ar word media b1
+مَصْدَر	ar	word	noun		masculine	مَصَادِر		source	قَالَ مَصْدَرٌ رَسْمِيٌّ إِنَّ …	An official source said that …			B2							ar_SA			ar-wrd-0407	ar word media b2
+تَقْرِير	ar	word	noun		masculine	تَقَارِير		report	نَشَرَتِ الوِزَارَةُ تَقْرِيرًا.	The ministry published a report.			B1							ar_SA			ar-wrd-0408	ar word media b1
+مُؤْتَمَر	ar	word	noun		masculine	مُؤْتَمَرَات		conference	عُقِدَ المُؤْتَمَرُ فِي الرِّيَاضِ.	The conference was held in Riyadh.			B2							ar_SA			ar-wrd-0409	ar word media b2
+وَزِير	ar	word	noun		masculine	وُزَرَاء		minister	صَرَّحَ الوَزِيرُ بِأَنَّ …	The minister stated that …			B1							ar_SA			ar-wrd-0410	ar word media b1
+رَسْمِيّ	ar	word	adjective			رَسْمِيَّة, رَسْمِيُّون, رَسْمِيَّات		official, formal	اللُّغَةُ الرَّسْمِيَّةُ هِيَ العَرَبِيَّةُ.	The official language is Arabic.			B1							ar_SA			ar-wrd-0411	ar word media b1
+عَاجِل	ar	word	adjective			عَاجِلَة, عَاجِلُون, عَاجِلَات		urgent; breaking (news)	خَبَرٌ عَاجِلٌ!	Breaking news!			B1							ar_SA			ar-wrd-0412	ar word media b1
+نَشَرَ	ar	word	verb			يَنْشُرُ; نَشْر	form I	to publish	نَشَرَتِ الجَرِيدَةُ الخَبَرَ.	The paper published the news.			B1							ar_SA			ar-wrd-0413	ar word media b1
+أَعْلَنَ	ar	word	verb			يُعْلِنُ; إِعْلَان	form IV	to announce	أَعْلَنَتِ الشَّرِكَةُ عَنْ مُنْتَجٍ جَدِيدٍ.	The company announced a new product.			B1							ar_SA			ar-wrd-0414	ar word media b1
+صَرَّحَ	ar	word	verb			يُصَرِّحُ; تَصْرِيح	form II	to state, declare	صَرَّحَ المُتَحَدِّثُ بِأَنَّ المُفَاوَضَاتِ مُسْتَمِرَّةٌ.	The spokesman stated that talks are continuing.			B2							ar_SA			ar-wrd-0415	ar word media b2
+أَكَّدَ	ar	word	verb			يُؤَكِّدُ; تَأْكِيد	form II	to confirm, stress	أَكَّدَ الوَزِيرُ الخَبَرَ.	The minister confirmed the news.			B2							ar_SA			ar-wrd-0416	ar word media b2
+حَدَثَ	ar	word	verb			يَحْدُثُ; حُدُوث	form I	to happen	مَاذَا حَدَثَ؟	What happened?			A2							ar_SA			ar-wrd-0417	ar word media a2
+قَالَ	ar	word	verb			يَقُولُ; قَوْل	form I	to say	مَاذَا قَالَ؟	What did he say?			A1							ar_SA			ar-wrd-0418	ar word media a1
+رَأْي	ar	word	noun		masculine	آرَاء		opinion	مَا رَأْيُكَ؟	What do you think?			A2							ar_SA			ar-wrd-0419	ar word ideas a2
+فِكْرَة	ar	word	noun		feminine	أَفْكَار		idea	فِكْرَةٌ مُمْتَازَةٌ!	Great idea!			A2							ar_SA			ar-wrd-0420	ar word ideas a2
+سَبَب	ar	word	noun		masculine	أَسْبَاب		reason	مَا السَّبَبُ؟	What’s the reason?			A2							ar_SA			ar-wrd-0421	ar word ideas a2
+نَتِيجَة	ar	word	noun		feminine	نَتَائِج		result	النَّتِيجَةُ مُمْتَازَةٌ.	The result is excellent.			B1							ar_SA			ar-wrd-0422	ar word ideas b1
+مَوْضُوع	ar	word	noun		masculine	مَوَاضِيع		topic, subject	هٰذَا مَوْضُوعٌ مُهِمٌّ.	This is an important topic.			B1							ar_SA			ar-wrd-0423	ar word ideas b1
+قَرَار	ar	word	noun		masculine	قَرَارَات		decision	اتَّخَذْتُ قَرَارًا صَعْبًا.	I took a difficult decision.			B1							ar_SA			ar-wrd-0424	ar word ideas b1
+حَقِيقَة	ar	word	noun		feminine	حَقَائِق		truth, fact	فِي الحَقِيقَةِ، لَا أَعْرِفُ.	In fact, I don’t know.			B1							ar_SA			ar-wrd-0425	ar word ideas b1
+مُسْتَقْبَل	ar	word	noun		masculine			future	المُسْتَقْبَلُ لِلشَّبَابِ.	The future belongs to the young.			B1							ar_SA			ar-wrd-0426	ar word ideas b1
+مَاضٍ	ar	word	noun		masculine			past	نَسِيتُ المَاضِيَ.	I’ve forgotten the past.			B1							ar_SA			ar-wrd-0427	ar word ideas b1
+فَرْق	ar	word	noun		masculine	فُرُوق		difference	مَا الفَرْقُ بَيْنَهُمَا؟	What’s the difference between them?			B1							ar_SA			ar-wrd-0428	ar word ideas b1
+هَدَف	ar	word	noun		masculine	أَهْدَاف		goal, aim	مَا هَدَفُكَ؟	What’s your goal?			B1							ar_SA			ar-wrd-0429	ar word ideas b1
+تَجْرِبَة	ar	word	noun		feminine	تَجَارِب		experience; experiment	كَانَتْ تَجْرِبَةً مُفِيدَةً.	It was a useful experience.			B2							ar_SA			ar-wrd-0430	ar word ideas b2
+مَوْقِف	ar	word	noun		masculine	مَوَاقِف		position, stance; situation	مَا مَوْقِفُكَ مِنْ هٰذَا القَرَارِ؟	What’s your position on this decision?			B2							ar_SA			ar-wrd-0431	ar word ideas b2
+ظَاهِرَة	ar	word	noun		feminine	ظَوَاهِر		phenomenon	هٰذِهِ ظَاهِرَةٌ جَدِيدَةٌ نِسْبِيًّا.	This is a relatively new phenomenon.			C1							ar_SA			ar-wrd-0432	ar word ideas c1
+مُمْكِن	ar	word	adjective			مُمْكِنَة, مُمْكِنُون, مُمْكِنَات		possible	هٰذَا غَيْرُ مُمْكِنٍ.	That’s impossible.			A2							ar_SA			ar-wrd-0433	ar word ideas a2
+ضَرُورِيّ	ar	word	adjective			ضَرُورِيَّة, ضَرُورِيُّون, ضَرُورِيَّات		necessary	مِنَ الضَّرُورِيِّ أَنْ نَتَكَلَّمَ.	It’s necessary that we talk.			B1							ar_SA			ar-wrd-0434	ar word ideas b1
+مُفِيد	ar	word	adjective			مُفِيدَة, مُفِيدُون, مُفِيدَات		useful	هٰذَا الكِتَابُ مُفِيدٌ.	This book is useful.			A2							ar_SA			ar-wrd-0435	ar word ideas a2
+وَاضِح	ar	word	adjective			وَاضِحَة, وَاضِحُون, وَاضِحَات		clear	الشَّرْحُ وَاضِحٌ.	The explanation is clear.			A2							ar_SA			ar-wrd-0436	ar word ideas a2
+مُمْتَاز	ar	word	adjective			مُمْتَازَة, مُمْتَازُون, مُمْتَازَات		excellent	عَمَلٌ مُمْتَازٌ!	Excellent work!			A1							ar_SA			ar-wrd-0437	ar word ideas a1
+عَامّ	ar	word	adjective			عَامَّة, عَامُّون, عَامَّات		general, public	بِشَكْلٍ عَامٍّ، أُوَافِقُ.	In general, I agree.			B1							ar_SA			ar-wrd-0438	ar word ideas b1
+فَكَّرَ فِي	ar	word	verb			يُفَكِّرُ; تَفْكِير	form II	to think about	أُفَكِّرُ فِي المُسْتَقْبَلِ.	I’m thinking about the future.			A2							ar_SA			ar-wrd-0439	ar word ideas a2
+اعْتَقَدَ	ar	word	verb			يَعْتَقِدُ; اعْتِقَاد	form VIII	to believe, think	أَعْتَقِدُ أَنَّكَ عَلَى حَقٍّ.	I think you’re right.			B1							ar_SA			ar-wrd-0440	ar word ideas b1
+وَافَقَ عَلَى	ar	word	verb			يُوَافِقُ; مُوَافَقَة	form III	to agree to	وَافَقَ المُدِيرُ عَلَى الفِكْرَةِ.	The manager agreed to the idea.			B1							ar_SA			ar-wrd-0441	ar word ideas b1
+قَرَّرَ	ar	word	verb			يُقَرِّرُ; تَقْرِير	form II	to decide	قَرَّرْتُ أَنْ أَدْرُسَ الطِّبَّ.	I decided to study medicine.			B1							ar_SA			ar-wrd-0442	ar word ideas b1
+ظَنَّ	ar	word	verb			يَظُنُّ; ظَنّ	form I	to think, suppose	أَظُنُّ أَنَّهُ مُسَافِرٌ.	I think he’s away.			B1							ar_SA			ar-wrd-0443	ar word ideas b1
+نَاقَشَ	ar	word	verb			يُنَاقِشُ; مُنَاقَشَة	form III	to discuss	نَاقَشْنَا المَوْضُوعَ طَوِيلًا.	We discussed the topic at length.			B1							ar_SA			ar-wrd-0444	ar word ideas b1
+اقْتَرَحَ	ar	word	verb			يَقْتَرِحُ; اقْتِرَاح	form VIII	to suggest	أَقْتَرِحُ أَنْ نَبْدَأَ غَدًا.	I suggest we start tomorrow.			B1							ar_SA			ar-wrd-0445	ar word ideas b1
+اعْتَبَرَ	ar	word	verb			يَعْتَبِرُ; اعْتِبَار	form VIII	to consider, regard	يُعْتَبَرُ هٰذَا الكِتَابُ مِنْ أَهَمِّ الكُتُبِ.	This book is considered one of the most important.			B2							ar_SA			ar-wrd-0446	ar word ideas b2
+أَثَّرَ فِي	ar	word	verb			يُؤَثِّرُ; تَأْثِير	form II	to affect, influence	يُؤَثِّرُ المُنَاخُ فِي الزِّرَاعَةِ.	The climate affects farming.			B2							ar_SA			ar-wrd-0447	ar word ideas b2
+اسْتَنْتَجَ	ar	word	verb			يَسْتَنْتِجُ; اسْتِنْتَاج	form X	to conclude	نَسْتَنْتِجُ مِنْ ذٰلِكَ أَنَّ …	We conclude from this that …			C1							ar_SA			ar-wrd-0448	ar word ideas c1
+انْعَكَسَ عَلَى	ar	word	verb			يَنْعَكِسُ; انْعِكَاس	form VII	to be reflected in	انْعَكَسَتِ الأَزْمَةُ عَلَى الأَسْعَارِ.	The crisis was reflected in prices.			C1							ar_SA			ar-wrd-0449	ar word ideas c1
+فِي رَأْيِي	ar	phrase	phrase					in my opinion	فِي رَأْيِي، هٰذَا أَفْضَلُ.	In my opinion, this is better.			A2							ar_SA			ar-wrd-0450	ar phrase ideas a2
+مِنْ جِهَةٍ أُخْرَى	ar	phrase	phrase					on the other hand	مِنْ جِهَةٍ أُخْرَى، السِّعْرُ غَالٍ.	On the other hand, the price is high.			B1							ar_SA			ar-wrd-0451	ar phrase ideas b1
+بِالإِضَافَةِ إِلَى	ar	phrase	phrase					in addition to	بِالإِضَافَةِ إِلَى ذٰلِكَ، …	In addition to that, …			B1							ar_SA			ar-wrd-0452	ar phrase ideas b1
+عَلَى الرَّغْمِ مِنْ	ar	phrase	phrase					despite	عَلَى الرَّغْمِ مِنَ المَطَرِ، خَرَجْنَا.	Despite the rain, we went out.			B1							ar_SA			ar-wrd-0453	ar phrase ideas b1
+بِاخْتِصَارٍ	ar	phrase	phrase					in short	بِاخْتِصَارٍ، كَانَتْ تَجْرِبَةً رَائِعَةً.	In short, it was a wonderful experience.			B2							ar_SA			ar-wrd-0454	ar phrase ideas b2

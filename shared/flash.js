@@ -55,6 +55,8 @@
       const theme = src === 'import' ? 'imported' : (tags.find(t => THEMES[t]) || 'general');
       out.push({ id: c.id || 'imp-' + hash(c.term + '|' + c.meaning_en), term: c.term, kind: c.kind || 'word', cat: c.category || '', gender: c.gender || '', forms: c.forms || '', grammar: c.grammar || '',
         meaning: strip(c.meaning_en), ex: c.example_target || '', exEn: c.example_en || '', mistake: c.common_mistake || '', notes: c.notes || '', ipa: c.ipa || '', level, theme, src, raw: cols ? c : null });
+      // Arabic: example sentences lose vowel marks as the level rises (the word itself keeps them); A1 words show a transliteration
+      if (L === 'ar' && window.GR_AR) { const o = out[out.length - 1]; o.ex = GR_AR.fade(o.ex, level); if (level === 'A1' && !o.ipa) o.ipa = GR_AR.tr(o.term); }
     });
     return out;
   }
@@ -315,7 +317,7 @@ ${following() ? (() => { const M = MEAS = measure(); return `<p class="fc-note">
   }
   function info(c) {
     const g = { m: DE ? 'masculine' : 'masculine', f: 'feminine', n: 'neuter', pl: 'plural' }[c.gender] || '';
-    return [c.cat, g].filter(Boolean).join(', ');
+    return [c.ipa && L === 'ar' ? c.ipa : '', c.cat, g].filter(Boolean).join(', ');
   }
   function formTable(c) {
     const f = forms && forms[c.id]; if (!f || !f.r || !f.r.length) return c.forms ? `<div class="fc-sec"><h4>Forms</h4><p lang="${L}">${esc(c.forms)}</p></div>` : '';

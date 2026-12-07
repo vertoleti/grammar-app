@@ -25,6 +25,13 @@ window.buildLine = function (spec) {
     if (also) { q.also = also.split(';').map(s => s.trim()).filter(Boolean); q.also.forEach(x => { if (!fl.includes(x)) console.warn('also-right form not among the forms on line', n, x); }); }
     if (par && spec.labels) q.labels = kinds.map(k => spec.opts[k].name.split(' · ')[0]);
     q.fnote = spec.fnote ? spec.fnote(q) : '';
+    // Arabic: the sentence around the gap loses vowel marks as the level rises; the forms to choose keep them.
+    // A1 sentences carry a transliteration of the whole answer, shown with the translation.
+    if (window.GR_LANG === 'ar' && window.GR_AR) {
+      const L = q.lv || (spec.levels || {})[t] || 'A1';
+      q.ru = GR_AR.fade(q.ru, L); q.cue = GR_AR.fade(q.cue, L); q.hint = GR_AR.fade(q.hint, L);
+      if (L === 'A1') q.tr = GR_AR.tr(q.ru.replace('___', fl[a2] || ''));
+    }
     items.push(q);
   });
   window.EXERCISE = Object.assign({}, spec, { items, data: undefined });

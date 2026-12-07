@@ -1,0 +1,227 @@
+# Nouns and adjectives {#nouns}
+
+## Gender {#gender}
+
+Every noun is masculine or feminine. Most feminine nouns end in ة: _مَدِينَة_ (city), _سَيَّارَة_ (car). Women are feminine whatever the ending (_أُمّ_, _بِنْت_), and a few common nouns are feminine without ة: _شَمْس_ (sun), _أَرْض_ (earth), _دَار_ (house), _حَرْب_ (war), and most body parts that come in pairs (_يَد_, _عَيْن_, _رِجْل_).
+
+## This and that {#demonstratives}
+
+@for ar-basics:dem
+
+| | Near (this, these) | Far (that, those) |
+| masculine | هٰذَا | ذٰلِكَ |
+| feminine, and plurals of things | هٰذِهِ | تِلْكَ |
+| plural of people | هٰؤُلَاءِ | أُولٰئِكَ |
+| two (m. / f.) | هٰذَانِ / هَاتَانِ | |
+
+_هٰذَا كِتَابٌ_ — This is a book. (a sentence)
+_هٰذَا الكِتَابُ_ — this book (a phrase)
+_هٰذَا الكِتَابُ جَدِيدٌ_ — This book is new.
+
+## The article and the adjective {#article}
+
+@for ar-basics:def
+
+Arabic has no word for “a”; an indefinite noun usually ends in tanwin: _بَيْتٌ_ (a house). “The” is ال. An adjective comes after its noun and copies its definiteness, gender, number and case.
+
+| Arabic | English | |
+| _بَيْتٌ كَبِيرٌ_ | a big house | both indefinite |
+| _البَيْتُ الكَبِيرُ_ | the big house | both with ال: a phrase |
+| _البَيْتُ كَبِيرٌ_ | the house is big | a definite noun + an indefinite adjective: a sentence |
+
+!! There is no verb “to be” in the present. _البَيْتُ كَبِيرٌ_ is a complete sentence; _أَنَا طَالِبٌ_ = I am a student.
+
+## Adjectives agree {#agreement}
+
+@for ar-basics:adj
+
+| | Singular | Plural (people) |
+| masculine | _طَالِبٌ ذَكِيٌّ_ | _طُلَّابٌ أَذْكِيَاءُ_ |
+| feminine | _طَالِبَةٌ ذَكِيَّةٌ_ | _طَالِبَاتٌ ذَكِيَّاتٌ_ |
+
+The rule that surprises learners: **a plural of things is grammatically feminine singular**. Its adjective, its verb and its pronoun are “she”: _كُتُبٌ جَدِيدَةٌ_ (new books), _الشَّوَارِعُ وَاسِعَةٌ_ (the streets are wide), _أَيْنَ المَفَاتِيحُ؟ وَضَعْتُهَا هُنَا_.
+
+Many adjectives have a broken plural for people: _كَبِير → كِبَار, سَعِيد → سُعَدَاء, جَدِيد → جُدُد_.
+
+## Nationality adjectives (nisba) {#nisba}
+
+@for ar-basics:nisba
+
+Add ـِيّ to a place to make an adjective: _مِصْر → مِصْرِيّ_ (Egyptian), _عَرَب → عَرَبِيّ_ (Arab, Arabic), _تَارِيخ → تَارِيخِيّ_ (historical). A final ـا or ـة of the place drops: _سُورِيَا → سُورِيّ_, _أَمْرِيكَا → أَمْرِيكِيّ_.
+
+| | Singular | Plural |
+| masculine | مِصْرِيٌّ | مِصْرِيُّونَ |
+| feminine | مِصْرِيَّةٌ | مِصْرِيَّاتٌ |
+
+Languages are the feminine nisba with ال: _العَرَبِيَّةُ_, _الفَرَنْسِيَّةُ_ (because _اللُّغَة_ is feminine).
+
+## Plurals {#plural}
+
+@for ar-plur:sound, ar-plur:broken
+
+Sound plurals add an ending to the singular:
+
+| | Nominative | Accusative and genitive | Used for |
+| masculine | ـُونَ: _مُهَنْدِسُونَ_ | ـِينَ: _مُهَنْدِسِينَ_ | men and mixed groups, many participles and nisbas |
+| feminine | ـَاتٌ: _مُعَلِّمَاتٌ_ | ـَاتٍ: _مُعَلِّمَاتٍ_ | women, most nouns in ة, many long and foreign nouns (_اجْتِمَاعَات, تِلِفُونَات_) |
+
+Broken plurals change the vowels around the root. Learn the plural with the word; these patterns are common:
+
+| Pattern | Examples |
+| فُعُول | _بَيْت → بُيُوت, دَرْس → دُرُوس_ |
+| فُعُل | _كِتَاب → كُتُب, مَدِينَة → مُدُن_ |
+| أَفْعَال | _وَلَد → أَوْلَاد, قَلَم → أَقْلَام, يَوْم → أَيَّام_ |
+| فِعَال | _رَجُل → رِجَال, جَبَل → جِبَال_ |
+| فُعَّال | _طَالِب → طُلَّاب, عَامِل → عُمَّال_ |
+| مَفَاعِل | _مَدْرَسَة → مَدَارِس, مَكْتَب → مَكَاتِب_ |
+| فَوَاعِل | _شَارِع → شَوَارِع_ |
+| أَفْعِلَاء | _صَدِيق → أَصْدِقَاء_ |
+
+## The dual {#dual}
+
+@for ar-plur:dual, ar-num:one2
+
+Two of anything use the dual: ـَانِ as subject, ـَيْنِ as object or after a preposition. ة becomes ت.
+
+| | Nominative | Accusative and genitive |
+| _كِتَاب_ | كِتَابَانِ | كِتَابَيْنِ |
+| _سَيَّارَة_ | سَيَّارَتَانِ | سَيَّارَتَيْنِ |
+
+Adjectives, pronouns and verbs have dual forms too: _هُمَا طَالِبَانِ جَدِيدَانِ_ (they are two new students), _يَدْرُسَانِ_ (they two study), _كَتَبَا_ (they two wrote). In an iḍāfa the ن drops: _سَيَّارَتَا أَخِي_.
+
+## Collective nouns {#collective}
+
+@for ar-plur:coll
+
+Fruit, trees, some animals and foods have a collective (the thing in general, masculine singular) and a unit noun with ة (one piece): _تُفَّاح_ (apples) → _تُفَّاحَة_ (an apple) → _ثَلَاثُ تُفَّاحَاتٍ_ (three apples). Also _شَجَر / شَجَرَة, بَيْض / بَيْضَة, سَمَك / سَمَكَة, وَرْد / وَرْدَة_.
+
+## The iḍāfa: “the … of …” {#idafa}
+
+@for ar-prep:idafa
+
+Two nouns side by side make an iḍāfa: _كِتَابُ الطَّالِبِ_ (the student’s book, “book of the student”).
+
+- The first noun has no ال and no tanwin. Its case is whatever its role needs.
+- The second noun is genitive, and makes the whole phrase definite (with ال or a name) or indefinite (with tanwin).
+- ة is said t: _مَحَطَّةُ القِطَارِ_ (maḥaṭṭatu l-qiṭār).
+- Masculine plurals and duals drop their ن: _مُعَلِّمُو المَدْرَسَةِ_.
+- An adjective comes after the whole iḍāfa: _بَيْتُ أَبِي الجَدِيدُ_ (my father’s new house).
+
+| Arabic | English |
+| _مِفْتَاحُ بَيْتٍ_ | a house key |
+| _مِفْتَاحُ البَيْتِ_ | the house key |
+| _جَامِعَةُ دِمَشْقَ_ | Damascus University |
+
+# Pronouns {#pronouns}
+
+## Personal pronouns {#personal}
+
+@for ar-pron:pers
+
+| | Singular | Plural | Dual |
+| 1st | أَنَا I | نَحْنُ we | |
+| 2nd m. | أَنْتَ you | أَنْتُمْ you | أَنْتُمَا you two |
+| 2nd f. | أَنْتِ you | أَنْتُنَّ you | أَنْتُمَا |
+| 3rd m. | هُوَ he, it | هُمْ they | هُمَا they two |
+| 3rd f. | هِيَ she, it | هُنَّ they (women) | هُمَا |
+
+The verb shows the person, so the pronoun is often left out: _أَدْرُسُ_ = I study. You need it in a sentence without a verb: _أَنَا طَالِبٌ_.
+
+## Possessive and object endings {#endings}
+
+@for ar-pron:poss, ar-pron:obj
+
+| | On a noun | On a verb (object) |
+| me, my | ـِي: _كِتَابِي_ | ـنِي: _يَعْرِفُنِي_ |
+| you, your (m.) | ـكَ: _كِتَابُكَ_ | ـكَ: _يَعْرِفُكَ_ |
+| you, your (f.) | ـكِ: _كِتَابُكِ_ | ـكِ |
+| him, his | ـهُ: _كِتَابُهُ_ | ـهُ |
+| her | ـهَا: _كِتَابُهَا_ | ـهَا |
+| us, our | ـنَا: _كِتَابُنَا_ | ـنَا |
+| you, your (pl.) | ـكُمْ: _كِتَابُكُمْ_ | ـكُمْ |
+| them, their | ـهُمْ: _كِتَابُهُمْ_ | ـهُمْ |
+
+ة becomes ت before an ending (_سَيَّارَتِي_). After an i or y, ـهُ, ـهُمْ become ـهِ, ـهِمْ: _فِي بَيْتِهِ_. A noun with an ending is definite and has no ال. أَب and أَخ add a long vowel: _أَبُوكَ, أَخُوهُ_ (but _أَبِي_).
+
+## I have {#have}
+
+@for ar-pron:inda
+
+Arabic has no verb “have”. It says “at me there is”: عِنْدَ (at), لِـ (for) or مَعَ (with) + an ending, and the thing you have is the subject, in the nominative.
+
+| | Use | Example |
+| _عِنْدِي_ | most things you have | _عِنْدِي سَيَّارَةٌ_ — I have a car. |
+| _لِي_ | family, body, relationships | _لِي أَخٌ_ — I have a brother. |
+| _مَعِي_ | what you carry now | _مَعِي قَلَمٌ_ — I have a pen on me. |
+
+In the negative: _لَيْسَ عِنْدِي وَقْتٌ_ (I don’t have time); in the past: _كَانَ عِنْدِي كَلْبٌ_.
+
+## Every, all, some, self {#kull}
+
+@for ar-pron:kull
+
+| Arabic | Meaning | Example |
+| كُلّ + indefinite singular | every | _كُلَّ يَوْمٍ_ — every day |
+| كُلّ + definite plural | all | _كُلُّ الطُّلَّابِ_ — all the students |
+| كُلّ + definite singular | the whole | _كُلَّ اللَّيْلِ_ — the whole night |
+| بَعْض + definite plural | some of | _بَعْضُ النَّاسِ_ — some people |
+| نَفْس + noun | the same | _نَفْسُ الشَّارِعِ_ — the same street |
+| نَفْس + ending | -self | _بِنَفْسِي_ — myself |
+| وَحْد + ending | alone | _وَحْدِي, وَحْدَهَا_ |
+
+# Numbers {#numbers}
+
+## One to ten {#numbers-1-10}
+
+@for ar-num:n310
+
+| | With a masculine noun | With a feminine noun |
+| 1 | وَاحِدٌ (after the noun) | وَاحِدَةٌ |
+| 2 | اثْنَانِ (the dual is enough) | اثْنَتَانِ |
+| 3 | ثَلَاثَةُ | ثَلَاثُ |
+| 4 | أَرْبَعَةُ | أَرْبَعُ |
+| 5 | خَمْسَةُ | خَمْسُ |
+| 6 | سِتَّةُ | سِتُّ |
+| 7 | سَبْعَةُ | سَبْعُ |
+| 8 | ثَمَانِيَةُ | ثَمَانِي |
+| 9 | تِسْعَةُ | تِسْعُ |
+| 10 | عَشَرَةُ | عَشْرُ |
+
+3 to 10 take the **opposite** gender of the singular noun, which follows in the genitive plural: _ثَلَاثَةُ كُتُبٍ_ (كِتَاب is masculine), _ثَلَاثُ سَيَّارَاتٍ_.
+
+## Eleven and up {#numbers-11}
+
+@for ar-num:n1199
+
+| Number | The noun after it | Example |
+| 11–99 | singular, accusative | _عِشْرُونَ طَالِبًا_ |
+| 100, 1000 and up | singular, genitive | _مِئَةُ كِتَابٍ, أَلْفُ سَنَةٍ_ |
+| كَمْ (how many) | singular, accusative | _كَمْ أَخًا عِنْدَكَ؟_ |
+
+Tens: _عِشْرُونَ, ثَلَاثُونَ, أَرْبَعُونَ … تِسْعُونَ_ (ـِينَ as object). Units come before tens: _خَمْسَةٌ وَعِشْرُونَ_ (25). Arabic digits: ٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩, written left to right like Western digits.
+
+## Ordinals {#ordinals}
+
+@for ar-num:ord
+
+| | Masculine | Feminine |
+| first | الأَوَّلُ | الأُولَى |
+| second | الثَّانِي | الثَّانِيَةُ |
+| third | الثَّالِثُ | الثَّالِثَةُ |
+| fourth … tenth | الرَّابِعُ, الخَامِسُ, السَّادِسُ, السَّابِعُ, الثَّامِنُ, التَّاسِعُ, العَاشِرُ | add ـة |
+
+They are adjectives after the noun: _الطَّابِقُ الثَّالِثُ, المَرَّةُ الثَّانِيَةُ_.
+
+## Telling the time {#time}
+
+@for ar-num:time
+
+_كَمِ السَّاعَةُ؟_ — What time is it? Use السَّاعَةُ + the feminine ordinal: _السَّاعَةُ الثَّالِثَةُ_ (three o’clock), but _السَّاعَةُ الوَاحِدَةُ_ (one o’clock).
+
+| Arabic | Time |
+| _الخَامِسَةُ وَالرُّبْعُ_ | 5:15 |
+| _الخَامِسَةُ وَالثُّلْثُ_ | 5:20 |
+| _الخَامِسَةُ وَالنِّصْفُ_ | 5:30 |
+| _السَّادِسَةُ إِلَّا رُبْعًا_ | 5:45 |
+
+“At” is فِي: _فِي السَّاعَةِ الثَّامِنَةِ_.

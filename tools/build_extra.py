@@ -77,7 +77,7 @@ ANALYSIS = '''<section class="mstrip" id="mstat"></section>
 <details class="xcard xfold"><summary><h2>Over time</h2></summary><div id="trend"></div></details>
 <details class="xcard xfold"><summary><h2>Words</h2></summary><div id="words"></div></details>
 <section class="xcard"><h2>Plan for this week</h2><div id="plan"></div><p class="abtns"><button class="btn" id="copy" type="button">Copy as text</button></p><p class="note">The text version lists your weak topics, mix-ups and examples. Paste it into a message to a teacher, or to Claude for a deeper look.</p><textarea id="copytext" hidden readonly rows="8" style="width:100%"></textarea></section>'''
-for lang, cat in (('ru', 'catalog'), ('de', 'catalog-de'), ('tr', 'catalog-tr'), ('vi', 'catalog-vi'), ('it', 'catalog-it'), ('fr', 'catalog-fr'), ('uk', 'catalog-uk'), ('fi', 'catalog-fi'), ('es', 'catalog-es'), ('he', 'catalog-he')):
+for lang, cat in (('ru', 'catalog'), ('de', 'catalog-de'), ('tr', 'catalog-tr'), ('vi', 'catalog-vi'), ('it', 'catalog-it'), ('fr', 'catalog-fr'), ('uk', 'catalog-uk'), ('fi', 'catalog-fi'), ('es', 'catalog-es'), ('he', 'catalog-he'), ('ar', 'catalog-ar')):
     path = ('' if lang == 'ru' else lang + '/') + 'analysis/index.html'
     built.append(shell(path, lang, 'Анализ', 'Mistakes', '!', '#b23a48', ANALYSIS,
       '<script src="{R}shared/levels.js"></script>\n<script src="{R}shared/%s.js"></script>\n<script src="{R}shared/guide-map.js"></script>\n<script src="{R}shared/errors.js"></script>\n<script src="{R}shared/coach.js"></script>\n<script src="{R}shared/analysis.js"></script>' % cat,
@@ -260,6 +260,17 @@ built.append(shell('he/phrases/index.html', 'he', 'שיחון', 'Phrasebook', '�
 built.append(shell('he/exam/index.html', 'he', 'מבחן', 'Mock exam', '✓', '#37474f', '<div id="main"></div>', exam_js('he'), sub='timed, by CEFR level', score=False))
 built.append(shell('he/dictionary/index.html', 'he', 'מילון', 'Dictionary', 'Aa', '#7b5ea7', '<div id="main"></div>', DICT_JS, sub='every word in the app, with your progress', score=False))
 built.append(shell('he/writing/index.html', 'he', 'כתיבה', 'Writing', '✎', '#8d6e63', '<div id="main"></div>', WR_JS, sub='messages, emails and essays, A1 to B1', score=False))
+if __name__ == '__main__':
+    for p in built[-6:]: print('built', p)
+
+# ---------- Arabic ----------
+built.append(shell('ar/review/index.html', 'ar', 'المراجعة الأسبوعية', 'Weekly review', '↻', '#141414', REVIEW,
+  '<script src="{R}shared/levels.js"></script>\n<script src="{R}shared/catalog-ar.js"></script>\n<script src="{R}shared/coach.js"></script>\n<script src="{R}shared/review.js"></script>', score=False))
+built.append(shell('ar/reading/index.html', 'ar', 'القراءة', 'Reading', '¶', '#00796b', '<div id="main"></div>', rjs('ar/'), sub='graded texts and your own', score=False))
+built.append(shell('ar/phrases/index.html', 'ar', 'كتاب العبارات', 'Phrasebook', '“', '#5c6bc0', '<div id="main"></div>', PB_JS, sub='situations: phrases, dialogues, drills', score=False))
+built.append(shell('ar/exam/index.html', 'ar', 'امتحان', 'Mock exam', '✓', '#37474f', '<div id="main"></div>', exam_js('ar'), sub='timed, by CEFR level', score=False))
+built.append(shell('ar/dictionary/index.html', 'ar', 'القاموس', 'Dictionary', 'Aa', '#7b5ea7', '<div id="main"></div>', DICT_JS, sub='every word in the app, with your progress', score=False))
+built.append(shell('ar/writing/index.html', 'ar', 'الكتابة', 'Writing', '✎', '#8d6e63', '<div id="main"></div>', WR_JS, sub='messages, emails and essays, A1 to C1', score=False))
 if __name__ == '__main__':
     for p in built[-6:]: print('built', p)
 

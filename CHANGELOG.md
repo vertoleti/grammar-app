@@ -2,6 +2,16 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v84 · Arabic (December 2026)
+
+- **Arabic (Modern Standard) is a new language**, with a written course as full as German’s: 16 units from A1 to C1 (`ar/curriculum.js`), 64 lessons, the Today · Course · Read · Review · Me home page, checkpoints and badges. It is written right to left, like Hebrew.
+- **Vowel marks fade as you progress**: everything is stored fully vowelled, and `GR_AR` in `shared/lang.js` shows all marks at A1–A2, drops fatha and sukun at B1, keeps only shadda at B2 and none from C1, as in real texts. A1 texts, phrases, sentences and flashcards also show a Latin transliteration, generated from the vowelled text. Typed answers ignore vowel marks and hamza seats.
+- **13 grammar lines, 972 sentences**: the basics, pronouns, past, present, negation and the future, prepositions and the iḍāfa, numbers, plurals, moods, case endings, the verb forms, weak verbs and complex sentences, plus a daily mix, a placement test, 22 verb tables (`ar/tables/`) and 50 whole sentences with 22 matching sets (`ar/sentences/`).
+- **A grammar guide** (`guide/ar/`, 13 chapters, 66 sections) from the alphabet and letter shapes to the ḥāl and exceptions, with every drill topic linked.
+- **454 words** in 17 themes (`tools/ar_deck.txt`, built by `tools/build_ar_deck.py`) with plurals, feminine forms, and past, present and verbal noun for every verb.
+- **19 texts** with culture notes (greetings, the kunya, coffee, the souq, Petra, Ramadan, fuṣḥā and the dialects, al-Qarawiyyin, calligraphy, maqluba, Dubai, the aflaj, the House of Wisdom, poetry), 10 phrasebook situations, 16 writing tasks and 10 pronunciation sets (long vowels, ح and ه, ع and the hamza, ق and خ, the emphatics, sun and moon letters, shadda, ث and ذ, ة and tanwin, stress).
+- Arabic is in the language picker, search, the dictionary, progress backup and sync (`ar-`), the mock exam and the Arabic voice settings.
+
 ## v83 · A Russian course (December 2026)
 
 - **Russian now has a written course**, like German: 14 units from A1 to C1 (`curriculum.js` at the root of the site), 62 grammar lessons taken from every line, and the Today · Course · Read · Review · Me home page. Every unit has a can-do goal, a words theme, a text with a culture note, and a checkpoint badge; most also have a dialogue, a writing task and a pronunciation set. Course pages are at `course/`, `checkpoint/` and `pronunciation/` (`tools/build_course.py` now handles a language at the root).

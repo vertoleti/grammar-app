@@ -10,11 +10,11 @@ import os, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STEPS = [
-    ('Word decks and word tables', ['build_tr_deck.py', 'build_vi_deck.py', 'build_it_deck.py', 'build_fr_deck.py', 'build_uk_deck.py', 'build_fi_deck.py', 'build_he_deck.py', 'build_es_deck.py']),
+    ('Word decks and word tables', ['build_tr_deck.py', 'build_vi_deck.py', 'build_it_deck.py', 'build_fr_deck.py', 'build_uk_deck.py', 'build_fi_deck.py', 'build_he_deck.py', 'build_ar_deck.py', 'build_es_deck.py']),
     ('Words in context (needs the decks)', ['build_cloze.py']),
     ('Grammar guides, harder tasks, flashcard pages', ['build_guide.py', 'build_challenge.py', 'build_flash.py']),
     ('Catalogs (first pass: the line pages read them)', ['build_catalog.js']),
-    ('Exercise pages', ['build_pages.py', 'build_vom.py', 'build_de.py', 'build_tr.py', 'build_vi.py', 'build_it.py', 'build_fr.py', 'build_uk.py', 'build_fi.py', 'build_he.py', 'build_es.py']),
+    ('Exercise pages', ['build_pages.py', 'build_vom.py', 'build_de.py', 'build_tr.py', 'build_vi.py', 'build_it.py', 'build_fr.py', 'build_uk.py', 'build_fi.py', 'build_he.py', 'build_ar.py', 'build_es.py']),
     ('Reading, phrasebook, writing, exam, dictionary, reviews', ['build_extra.py']),
     ('Catalogs (second pass), search index', ['build_catalog.js', 'build_search.py']),
     ('Home pages, course pages and the reader', ['build_hub.py', 'build_course.py', 'build_reader.py']),

@@ -29,6 +29,8 @@ LANGS = {
              back='← All exercises', search='Search the guide', toc='Contents'),
   'fi': dict(src='guide/fi', out='fi/grammar/index.html', root='../../', home='../', lang='fi', title='Finnish grammar', en='Finnish grammar reference',
              back='← All exercises', search='Search the guide', toc='Contents'),
+  'ar': dict(src='guide/ar', out='ar/grammar/index.html', root='../../', home='../', lang='ar', title='Arabic grammar', en='Arabic grammar reference',
+             back='← All exercises', search='Search the guide', toc='Contents'),
   'he': dict(src='guide/he', out='he/grammar/index.html', root='../../', home='../', lang='he', title='Hebrew grammar', en='Hebrew grammar reference',
              back='← All exercises', search='Search the guide', toc='Contents'),
   'uk': dict(src='guide/uk', out='uk/grammar/index.html', root='../../', home='../', lang='uk', title='Ukrainian grammar', en='Ukrainian grammar reference',
@@ -75,8 +77,10 @@ def inline(s):
     s = re.sub(r'\[([^\]]+)\]\(#([\w-]+)\)', r'<a href="#\2">\1</a>', s)
     # Hebrew inside English: each Hebrew phrase is its own right-to-left run, so “אני כותב, אתה כותב and …” keeps its order
     s = HEB.sub(lambda m: f'<span lang="he">{m.group(0)}</span>', s)
+    s = ARB.sub(lambda m: f'<span lang="ar">{m.group(0)}</span>', s)
     return s
 
+ARB = re.compile(r'[\u0621-\u064A][\u0621-\u065F\u0670\u0640\u0671،؟"\'\- ]*[\u0621-\u065F\u0670\u0671]|[\u0621-\u064A]')
 HEB = re.compile(r'[\u05D0-\u05EA][\u05D0-\u05EA\u0591-\u05C7׳״־"\'\- ]*[\u05D0-\u05EA\u0591-\u05C7׳״]|[\u05D0-\u05EA]')
 
 def build(code, cfg):

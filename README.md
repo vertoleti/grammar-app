@@ -8,7 +8,7 @@ What changed in each version is in [CHANGELOG.md](CHANGELOG.md). This file expla
 
 ## How a learner sees it
 
-Every language has a home page with five tabs. German, French, Russian and Hebrew have a written course; the other languages still use the older layout (Today · Grammar · Words · Reading · Progress) until they get one. Hebrew is written right to left: anything marked `lang="he"` runs right to left (`shared/theme.css`).
+Every language has a home page with five tabs. German, French, Russian, Hebrew and Arabic have a written course; the other languages still use the older layout (Today · Grammar · Words · Reading · Progress) until they get one. Hebrew and Arabic are written right to left: anything marked `lang="he"` or `lang="ar"` runs right to left (`shared/theme.css`). Arabic (Modern Standard) is stored fully vowelled; `GR_AR` in `shared/lang.js` fades the vowel marks by level (all at A1–A2, fewer at B1, none from C1) and adds a Latin transliteration at A1 only.
 
 | Tab | German (course) | Job |
 |---|---|---|
@@ -24,9 +24,9 @@ A unit (`de/course/#u3`) lists its steps in order: grammar lessons, words for it
 
 ```
 index.html            Russian home page (Russian has no folder of its own yet)
-<lang>/               one folder per other language: de, he, tr, vi, it, fr, uk, fi, es (en: an English word deck)
+<lang>/               one folder per other language: de, he, ar, tr, vi, it, fr, uk, fi, es (en: an English word deck)
   index.html          home page (built)
-  curriculum.js       the written course, where there is one (German, French, Hebrew; Russian’s is at the root)
+  curriculum.js       the written course, where there is one (German, French, Hebrew, Arabic; Russian’s is at the root)
   <line>/data.js      a grammar line: topics, rules, sentences (format in shared/lines.js)
   <line>/index.html   its page (built)
   course/ checkpoint/ pronunciation/     course pages (built by tools/build_course.py)

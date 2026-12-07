@@ -1,0 +1,298 @@
+# Verbs {#verbs}
+
+## Roots and patterns {#roots}
+
+Most Arabic words are built from a root of three consonants put into a pattern. From ك-ت-ب (writing): _كَتَبَ_ (he wrote), _يَكْتُبُ_ (he writes), _كِتَاب_ (book), _مَكْتَب_ (office, desk), _مَكْتَبَة_ (library), _كَاتِب_ (writer), _مَكْتُوب_ (written). Dictionaries list words by root, and verbs by their he-form in the past: كَتَبَ “to write”.
+
+## The past tense {#past}
+
+@for ar-past:sound
+
+Start from the he form and add an ending for the person.
+
+| Person | Ending | كَتَبَ (write) | دَرَسَ (study) |
+| أَنَا | ـْتُ | كَتَبْتُ | دَرَسْتُ |
+| أَنْتَ | ـْتَ | كَتَبْتَ | دَرَسْتَ |
+| أَنْتِ | ـْتِ | كَتَبْتِ | دَرَسْتِ |
+| هُوَ | — | كَتَبَ | دَرَسَ |
+| هِيَ | ـَتْ | كَتَبَتْ | دَرَسَتْ |
+| نَحْنُ | ـْنَا | كَتَبْنَا | دَرَسْنَا |
+| أَنْتُمْ | ـْتُمْ | كَتَبْتُمْ | دَرَسْتُمْ |
+| أَنْتُنَّ | ـْتُنَّ | كَتَبْتُنَّ | دَرَسْتُنَّ |
+| هُمْ | ـُوا | كَتَبُوا | دَرَسُوا |
+| هُنَّ | ـْنَ | كَتَبْنَ | دَرَسْنَ |
+
+The alif after ـُوا is not pronounced. Before ال, ـَتْ takes a helping i: _ذَهَبَتِ المُعَلِّمَةُ_.
+
+## كَانَ: was {#kana}
+
+@for ar-past:kana
+
+| أَنَا كُنْتُ | نَحْنُ كُنَّا |
+| أَنْتَ كُنْتَ, أَنْتِ كُنْتِ | أَنْتُمْ كُنْتُمْ |
+| هُوَ كَانَ, هِيَ كَانَتْ | هُمْ كَانُوا, هُنَّ كُنَّ |
+
+The present is يَكُونُ, used after سَـ, أَنْ and لَمْ: _سَيَكُونُ, أَنْ يَكُونَ, لَمْ يَكُنْ_. After كَانَ the describing word is accusative: _كَانَ الجَوُّ جَمِيلًا_ (see [كَانَ and its sisters](#kana-sisters)).
+
+## Verb and subject {#verb-subject}
+
+@for ar-past:vagr
+
+Arabic sentences often start with the verb. A verb **before** its subject stays singular, masculine or feminine to match; a verb **after** its subject agrees in full.
+
+| Verb first | Subject first |
+| _ذَهَبَ الطُّلَّابُ_ | _الطُّلَّابُ ذَهَبُوا_ |
+| _ذَهَبَتِ الطَّالِبَاتُ_ | _الطَّالِبَاتُ ذَهَبْنَ_ |
+| _سَقَطَتِ الأَمْطَارُ_ | _الأَمْطَارُ سَقَطَتْ_ (things: feminine singular) |
+
+## Have done, used to {#qad}
+
+@for ar-past:qad
+
+| Form | Meaning | Example |
+| past | one finished event | _سَافَرْتُ سَنَةَ ٢٠١٠._ |
+| قَدْ / لَقَدْ + past | has (already) done, with a result now | _قَدْ وَصَلَ القِطَارُ._ |
+| كَانَ + present | used to, was doing | _كُنْتُ أَلْعَبُ كُلَّ يَوْمٍ. كُنْتُ أُشَاهِدُ التِّلْفَازَ عِنْدَمَا …_ |
+
+## The present tense {#present}
+
+@for ar-pres:pres
+
+The present (المُضَارِع) adds a prefix and, for some persons, an ending.
+
+| Person | يَكْتُبُ (write) | يُرْسِلُ (send) |
+| أَنَا | أَكْتُبُ | أُرْسِلُ |
+| أَنْتَ | تَكْتُبُ | تُرْسِلُ |
+| أَنْتِ | تَكْتُبِينَ | تُرْسِلِينَ |
+| هُوَ | يَكْتُبُ | يُرْسِلُ |
+| هِيَ | تَكْتُبُ | تُرْسِلُ |
+| نَحْنُ | نَكْتُبُ | نُرْسِلُ |
+| أَنْتُمْ | تَكْتُبُونَ | تُرْسِلُونَ |
+| أَنْتُنَّ | تَكْتُبْنَ | تُرْسِلْنَ |
+| هُمْ | يَكْتُبُونَ | يُرْسِلُونَ |
+| هُنَّ | يَكْتُبْنَ | يُرْسِلْنَ |
+
+It means both I write and I am writing, and can refer to the near future.
+
+## Want, like, can {#want}
+
+@for ar-pres:want
+
+_أُرِيدُ_ (I want), _أُحِبُّ_ (I like, love), _أُفَضِّلُ_ (I prefer), _أَسْتَطِيعُ_ (I can), _يَجِبُ أَنْ_ (must), _يُمْكِنُ أَنْ_ (can, may) take a noun or أَنْ + a verb in the subjunctive: _أُرِيدُ قَهْوَةً. أُرِيدُ أَنْ أَنَامَ._
+
+## The prefix vowel {#prefix-vowel}
+
+@for ar-pres:prefix
+
+Forms II, III and IV have u in the prefix; all others have a.
+
+| Past | Form | Present |
+| _دَرَسَ_ | I | يَدْرُسُ (studies) |
+| _دَرَّسَ_ | II | يُدَرِّسُ (teaches) |
+| _سَاعَدَ_ | III | يُسَاعِدُ |
+| _أَرْسَلَ_ | IV | يُرْسِلُ |
+| _تَكَلَّمَ_ | V | يَتَكَلَّمُ |
+| _اسْتَخْدَمَ_ | X | يَسْتَخْدِمُ |
+
+## The stem vowel {#stem-vowel}
+
+@for ar-pres:vowel
+
+Basic (form I) verbs have a, i or u in the present stem: learn it with the verb, the way dictionaries give it.
+
+| u | a | i |
+| _كَتَبَ يَكْتُبُ_ | _فَتَحَ يَفْتَحُ_ | _جَلَسَ يَجْلِسُ_ |
+| _دَخَلَ يَدْخُلُ_ | _ذَهَبَ يَذْهَبُ_ | _عَرَفَ يَعْرِفُ_ |
+| _سَكَنَ يَسْكُنُ_ | _شَرِبَ يَشْرَبُ_ | _رَجَعَ يَرْجِعُ_ |
+
+Past verbs with i (_شَرِبَ, فَهِمَ, عَمِلَ_) take a in the present. A guttural (ح ع ه خ غ) as second or third letter often brings a.
+
+## The future {#future}
+
+@for ar-neg:fut
+
+سَـ (joined) or سَوْفَ + the present: _سَأُسَافِرُ_ = _سَوْفَ أُسَافِرُ_. Never both. The negative future is لَنْ + the subjunctive: _لَنْ أُسَافِرَ_.
+
+## Saying “not” {#negation}
+
+@for ar-neg:neg
+
+| | Negation | Example |
+| present | لَا + present | _لَا أَفْهَمُ_ — I don’t understand. |
+| past | لَمْ + jussive | _لَمْ أَفْهَمْ_ — I didn’t understand. |
+| past (also) | مَا + past | _مَا فَهِمْتُ_ |
+| future | لَنْ + subjunctive | _لَنْ أَفْهَمَ_ — I won’t understand. |
+| no verb | لَيْسَ | _لَسْتُ مُتْعَبًا_ — I’m not tired. |
+| order | لَا + jussive | _لَا تَقْلَقْ_ — Don’t worry. |
+
+## لَيْسَ: is not {#laysa}
+
+@for ar-neg:laysa
+
+| أَنَا لَسْتُ | نَحْنُ لَسْنَا |
+| أَنْتَ لَسْتَ, أَنْتِ لَسْتِ | أَنْتُمْ لَسْتُمْ |
+| هُوَ لَيْسَ, هِيَ لَيْسَتْ | هُمْ لَيْسُوا, هُنَّ لَسْنَ |
+
+The word after لَيْسَ is accusative: _هُوَ لَيْسَ مِصْرِيًّا_.
+
+## No, un-, lack of {#negnoun}
+
+@for ar-neg:negnoun
+
+| Arabic | Meaning | Example |
+| لَا + accusative without tanwin | there is no … at all | _لَا شَكَّ, لَا مُشْكِلَةَ, لَا بُدَّ مِنْ_ |
+| غَيْر + genitive | un-, non-, other than | _غَيْرُ مُمْكِنٍ_ (impossible) |
+| عَدَم + verbal noun | not doing, lack of | _عَدَمُ الحُضُورِ_ (not attending) |
+
+# Moods {#moods}
+
+## The subjunctive {#subjunctive}
+
+@for ar-mood:subj
+
+After أَنْ (to, that), لَنْ (will not), لِـ / لِكَيْ / كَيْ (in order to) and حَتَّى (until, so that), the present ends in ـَ, and endings with ن lose it.
+
+| | Ordinary | Subjunctive |
+| أَنَا | أَذْهَبُ | أَنْ أَذْهَبَ |
+| أَنْتِ | تَذْهَبِينَ | أَنْ تَذْهَبِي |
+| هُمْ | يَذْهَبُونَ | أَنْ يَذْهَبُوا |
+
+!! أَنْ (to) takes a verb; أَنَّ (that, with shadda) takes a noun or a pronoun ending: _أَعْرِفُ أَنَّكَ مَشْغُولٌ_.
+
+## The jussive {#jussive}
+
+@for ar-mood:jus
+
+After لَمْ (did not), لَا meaning “don’t”, لِـ meaning “let”, and in both halves of an إِنْ sentence, the present has no final vowel, loses its ن endings, and shortens a long vowel before the last letter.
+
+| Ordinary | Jussive |
+| يَذْهَبُ | لَمْ يَذْهَبْ |
+| يَذْهَبُونَ | لَمْ يَذْهَبُوا |
+| يَقُولُ | لَمْ يَقُلْ |
+| يَكُونُ | لَمْ يَكُنْ |
+| يَمْشِي, يَنْسَى, يَدْعُو | لَمْ يَمْشِ, لَمْ يَنْسَ, لَمْ يَدْعُ |
+
+## The imperative {#imperative}
+
+@for ar-mood:imp
+
+Drop تـ from the jussive “you” form; if two consonants are left at the start, add اُ (stem with u) or اِ (otherwise). Form IV keeps أَ.
+
+| | أَنْتَ | أَنْتِ | أَنْتُمْ |
+| كَتَبَ | اُكْتُبْ | اُكْتُبِي | اُكْتُبُوا |
+| جَلَسَ | اِجْلِسْ | اِجْلِسِي | اِجْلِسُوا |
+| أَرْسَلَ | أَرْسِلْ | أَرْسِلِي | أَرْسِلُوا |
+| قَالَ | قُلْ | قُولِي | قُولُوا |
+| أَخَذَ | خُذْ | خُذِي | خُذُوا |
+| وَقَفَ | قِفْ | قِفِي | قِفُوا |
+
+The negative imperative is لَا + jussive: _لَا تَكْتُبْ, لَا تَقُولِي_.
+
+# Weak verbs {#weak}
+
+## Hollow verbs {#hollow}
+
+@for ar-weak:hollow, ar-past:pastq
+
+The middle root letter is و or ي, shown as a long vowel: _قَالَ يَقُولُ_ (say), _بَاعَ يَبِيعُ_ (sell), _نَامَ يَنَامُ_ (sleep). The long vowel shortens when a consonant follows: in past endings, the jussive and the imperative.
+
+| | قَالَ | بَاعَ | نَامَ |
+| أَنَا (past) | قُلْتُ | بِعْتُ | نِمْتُ |
+| هُوَ (past) | قَالَ | بَاعَ | نَامَ |
+| هُنَّ (past) | قُلْنَ | بِعْنَ | نِمْنَ |
+| present | يَقُولُ | يَبِيعُ | يَنَامُ |
+| jussive | لَمْ يَقُلْ | لَمْ يَبِعْ | لَمْ يَنَمْ |
+| imperative | قُلْ | بِعْ | نَمْ |
+
+## Verbs ending in a vowel {#defective}
+
+@for ar-weak:defect, ar-pres:presq
+
+| | مَشَى (walk) | دَعَا (invite) | نَسِيَ (forget) |
+| أَنَا (past) | مَشَيْتُ | دَعَوْتُ | نَسِيتُ |
+| هُمْ (past) | مَشَوْا | دَعَوْا | نَسُوا |
+| present | يَمْشِي | يَدْعُو | يَنْسَى |
+| هُمْ (present) | يَمْشُونَ | يَدْعُونَ | يَنْسَوْنَ |
+| jussive | لَمْ يَمْشِ | لَمْ يَدْعُ | لَمْ يَنْسَ |
+
+## Verbs starting with و {#assimilated}
+
+@for ar-weak:assim
+
+The و stays in the past and drops in the present: _وَصَلَ يَصِلُ_ (arrive), _وَجَدَ يَجِدُ_ (find), _وَضَعَ يَضَعُ_ (put), _وَقَفَ يَقِفُ_ (stand). Imperatives: _صِلْ, ضَعْ, قِفْ_.
+
+## Doubled verbs {#doubled}
+
+@for ar-weak:doubled
+
+The second and third root letters are the same and written once with shadda: _رَدَّ_ (reply), _مَرَّ_ (pass), _ظَنَّ_ (think), _أَحَبَّ_ (love). Before a consonant ending they split: _رَدَدْتُ, مَرَرْنَا, أَحْبَبْتُ_; otherwise they stay joined: _رَدَّ, رَدُّوا, يَرُدُّ_.
+
+## Verbs with hamza {#hamzated}
+
+@for ar-weak:hamz
+
+Hamzated verbs are regular in sound; only the hamza’s seat changes: _سَأَلَ يَسْأَلُ, قَرَأَ يَقْرَأُ, يَقْرَؤُونَ, تَقْرَئِينَ_. Note _خُذْ_ and _كُلْ_ (imperatives of أَخَذَ, أَكَلَ), _جَاءَ, جِئْتُ, يَجِيءُ_ (hollow and hamzated) and _رَأَى, يَرَى_ (the hamza drops in the present).
+
+# Verb forms {#forms}
+
+## The ten forms {#verb-forms}
+
+@for ar-forms:form
+
+A root can be put into up to ten verb patterns, each with a typical meaning. Not every root has every form.
+
+| Form | Past | Present | Typical meaning | Example |
+| I | فَعَلَ | يَفْعَلُ | basic | _عَلِمَ_ know |
+| II | فَعَّلَ | يُفَعِّلُ | make do, do intensively | _عَلَّمَ_ teach |
+| III | فَاعَلَ | يُفَاعِلُ | do with someone | _سَاعَدَ_ help |
+| IV | أَفْعَلَ | يُفْعِلُ | make happen | _أَخْرَجَ_ take out |
+| V | تَفَعَّلَ | يَتَفَعَّلُ | II done to yourself | _تَعَلَّمَ_ learn |
+| VI | تَفَاعَلَ | يَتَفَاعَلُ | do to each other | _تَعَاوَنَ_ cooperate |
+| VII | انْفَعَلَ | يَنْفَعِلُ | happen to the subject | _انْكَسَرَ_ break (intr.) |
+| VIII | افْتَعَلَ | يَفْتَعِلُ | often for yourself | _اجْتَمَعَ_ meet, gather |
+| X | اسْتَفْعَلَ | يَسْتَفْعِلُ | seek, use, consider | _اسْتَعْمَلَ_ use |
+
+## Verbal nouns {#masdar}
+
+@for ar-forms:masdar
+
+Every verb has a verbal noun (مَصْدَر), used like “-ing” or “to …”: _تَعَلُّمُ اللُّغَاتِ مُمْتِعٌ_ (learning languages is fun). Forms II–X are regular:
+
+| Form | Pattern | Example |
+| II | تَفْعِيل | _تَعْلِيم, تَرْتِيب_ |
+| III | مُفَاعَلَة | _مُسَاعَدَة, مُنَاقَشَة_ |
+| IV | إِفْعَال | _إِرْسَال, إِصْلَاح_ |
+| V | تَفَعُّل | _تَعَلُّم, تَخَرُّج_ |
+| VI | تَفَاعُل | _تَعَاوُن_ |
+| VII | انْفِعَال | _انْكِسَار_ |
+| VIII | افْتِعَال | _انْتِظَار, اجْتِمَاع_ |
+| X | اسْتِفْعَال | _اسْتِخْدَام, اسْتِقْبَال_ |
+
+Form I verbal nouns vary and are learnt with the verb: _عِلْم, خُرُوج, دِرَاسَة, كِتَابَة_.
+
+## Participles {#participles}
+
+@for ar-forms:part
+
+| | Active (doer) | Passive (done to) |
+| I | فَاعِل: _كَاتِب_ writer | مَفْعُول: _مَكْتُوب_ written |
+| II | مُفَعِّل: _مُدَرِّس_ teacher | مُفَعَّل: _مُدَرَّس_ taught |
+| IV | مُفْعِل: _مُرْسِل_ sender | مُفْعَل: _مُرْسَل_ sent |
+| X | مُسْتَفْعِل: _مُسْتَعِدّ_ ready | مُسْتَفْعَل: _مُسْتَعَار_ borrowed |
+
+From form II on, the active participle has i before the last letter and the passive has a. Many are everyday words: _مَشْغُول_ (busy), _مَفْتُوح_ (open), _مُغْلَق_ (closed).
+
+## The passive {#passive}
+
+@for ar-forms:pass
+
+The passive changes the vowels: past u–i, present u–a.
+
+| Active | Passive |
+| _كَتَبَ_ wrote | _كُتِبَ_ was written |
+| _يَكْتُبُ_ writes | _يُكْتَبُ_ is written |
+| _أَرْسَلَ_ sent | _أُرْسِلَ_ was sent |
+| _بَنَى_ built | _بُنِيَ_ was built |
+| _قَالَ, يَقُولُ_ said, says | _قِيلَ, يُقَالُ_ was said, is said |
+
+Arabic rarely names who did it. _يُقَالُ إِنَّ …_ = it is said that … .

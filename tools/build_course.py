@@ -6,7 +6,7 @@ Run after tools/build_de.py (the checkpoint page is made from the daily mix page
     python3 tools/build_course.py"""
 import os, re
 
-COURSES = ['de', 'he', 'fr', 'ru']   # Russian lives at the root of the site: course/, checkpoint/, pronunciation/
+COURSES = ['de', 'he', 'fr', 'ru', 'ar']   # Russian lives at the root of the site: course/, checkpoint/, pronunciation/
 
 HEAD = '''<!DOCTYPE html>
 <html lang="en">

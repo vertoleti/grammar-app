@@ -8,8 +8,8 @@
    Uses the browser’s own voices (speechSynthesis); nothing is sent anywhere. */
 window.GRVoice = (function () {
   const TTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
-  const LOC = { ru: 'ru-RU', de: 'de-DE', tr: 'tr-TR', vi: 'vi-VN', it: 'it-IT', fr: 'fr-FR', uk: 'uk-UA', fi: 'fi-FI', es: 'es-ES', he: 'he-IL', en: 'en-GB' };
-  const NAME = { ru: 'Russian', de: 'German', tr: 'Turkish', vi: 'Vietnamese', it: 'Italian', fr: 'French', uk: 'Ukrainian', fi: 'Finnish', es: 'Spanish', he: 'Hebrew' };
+  const LOC = { ru: 'ru-RU', de: 'de-DE', tr: 'tr-TR', vi: 'vi-VN', it: 'it-IT', fr: 'fr-FR', uk: 'uk-UA', fi: 'fi-FI', es: 'es-ES', he: 'he-IL', ar: 'ar-SA', en: 'en-GB' };
+  const NAME = { ru: 'Russian', de: 'German', tr: 'Turkish', vi: 'Vietnamese', it: 'Italian', fr: 'French', uk: 'Ukrainian', fi: 'Finnish', es: 'Spanish', he: 'Hebrew', ar: 'Arabic' };
   // Accents a learner may want; only those with a voice on this device are offered.
   const ACCENTS = {
     es: [['es-ES', 'Spain'], ['es-MX', 'Mexico'], ['es-US', 'United States'], ['es-AR', 'Argentina'], ['es-CO', 'Colombia'], ['es-CL', 'Chile']],
@@ -20,7 +20,7 @@ window.GRVoice = (function () {
   const SAMPLE = {
     es: 'Hola, ¿qué tal? Me alegro mucho de que estés aquí.', fr: 'Bonjour ! Je suis très content de te voir.', de: 'Hallo! Schön, dass du da bist.',
     it: 'Ciao! Sono molto contento di vederti.', ru: 'Привет! Я очень рад тебя видеть.', uk: 'Привіт! Я дуже радий тебе бачити.',
-    fi: 'Hei! Kiva nähdä sinua.', he: 'שלום! כמה טוב שבאת.', tr: 'Merhaba! Seni gördüğüme çok sevindim.', vi: 'Xin chào! Rất vui được gặp bạn.'
+    fi: 'Hei! Kiva nähdä sinua.', he: 'שלום! כמה טוב שבאת.', ar: 'مَرْحَبًا! سَعِيدٌ جِدًّا بِلِقَائِكَ.', tr: 'Merhaba! Seni gördüğüme çok sevindim.', vi: 'Xin chào! Rất vui được gặp bạn.'
   };
   const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));

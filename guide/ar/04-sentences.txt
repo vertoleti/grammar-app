@@ -1,0 +1,156 @@
+# Sentences {#sentences}
+
+## Two kinds of sentence {#sentence-types}
+
+A **nominal sentence** starts with a noun and needs no verb in the present: _البَيْتُ كَبِيرٌ_ (the house is big), _أَنَا مِنْ مِصْرَ_. A **verbal sentence** starts with a verb: _ذَهَبَ أَحْمَدُ إِلَى السُّوقِ_. Both orders are normal; news and stories often put the verb first.
+
+## Questions {#questions}
+
+@for ar-basics:q
+
+| Word | Meaning | Example |
+| هَلْ | yes/no question | _هَلْ أَنْتَ طَالِبٌ؟_ |
+| مَا | what (+ noun) | _مَا اسْمُكَ؟_ |
+| مَاذَا | what (+ verb) | _مَاذَا تَدْرُسُ؟_ |
+| مَنْ | who | _مَنْ هٰذَا؟_ |
+| أَيْنَ | where | _أَيْنَ تَسْكُنُ؟_ |
+| مِنْ أَيْنَ | where from | _مِنْ أَيْنَ أَنْتَ؟_ |
+| مَتَى | when | _مَتَى تَبْدَأُ الحِصَّةُ؟_ |
+| كَيْفَ | how | _كَيْفَ حَالُكَ؟_ |
+| كَمْ | how many, how much (+ singular accusative) | _كَمْ كِتَابًا عِنْدَكَ؟_ |
+| لِمَاذَا | why | _لِمَاذَا أَنْتَ حَزِينٌ؟_ |
+| أَيّ | which | _أَيُّ كِتَابٍ؟_ |
+
+The answer to a yes/no question: _نَعَمْ_ (yes), _لَا_ (no), _بَلَى_ (yes, after a negative question).
+
+# Prepositions {#prepositions}
+
+## Which preposition? {#preps}
+
+@for ar-prep:prep
+
+| Preposition | Meaning | Example |
+| فِي | in, at | _فِي البَيْتِ, فِي الصَّبَاحِ_ |
+| عَلَى | on | _عَلَى الطَّاوِلَةِ_ |
+| إِلَى | to | _إِلَى المَدْرَسَةِ_ |
+| مِنْ | from, of | _مِنَ الأُرْدُنِّ_ |
+| عَنْ | about, away from | _عَنِ المُشْكِلَةِ_ |
+| مَعَ | with (together with) | _مَعَ عَائِلَتِي_ |
+| بِـ | with, by, in (joined) | _بِالقَلَمِ, بِالسَّيَّارَةِ_ |
+| لِـ | for, belonging to (joined) | _لِأَخِي_ |
+| كَـ | like, as (joined) | _كَالأَسَدِ_ |
+
+Every noun after a preposition is genitive. Before ال, مِنْ becomes مِنَ and عَنْ becomes عَنِ.
+
+## Where exactly {#place-words}
+
+@for ar-prep:place
+
+Place words are nouns in the accusative used like prepositions; the noun after them is genitive.
+
+| Arabic | Meaning |
+| أَمَامَ | in front of |
+| خَلْفَ / وَرَاءَ | behind |
+| تَحْتَ | under |
+| فَوْقَ | above |
+| بَيْنَ | between |
+| قُرْبَ / بِالقُرْبِ مِنْ | near |
+| بِجَانِبِ | next to |
+| عِنْدَ | at (someone’s place) |
+
+## Prepositions with endings {#preps-endings}
+
+@for ar-prep:prepsuf
+
+| | لِـ | مِنْ | عَنْ | عَلَى | إِلَى | فِي | بِـ |
+| me | لِي | مِنِّي | عَنِّي | عَلَيَّ | إِلَيَّ | فِيَّ | بِي |
+| you (m.) | لَكَ | مِنْكَ | عَنْكَ | عَلَيْكَ | إِلَيْكَ | فِيكَ | بِكَ |
+| him | لَهُ | مِنْهُ | عَنْهُ | عَلَيْهِ | إِلَيْهِ | فِيهِ | بِهِ |
+| her | لَهَا | مِنْهَا | عَنْهَا | عَلَيْهَا | إِلَيْهَا | فِيهَا | بِهَا |
+| us | لَنَا | مِنَّا | عَنَّا | عَلَيْنَا | إِلَيْنَا | فِينَا | بِنَا |
+| them | لَهُمْ | مِنْهُمْ | عَنْهُمْ | عَلَيْهِمْ | إِلَيْهِمْ | فِيهِمْ | بِهِمْ |
+
+A plural of things is “her”: _الأَسْئِلَةُ صَعْبَةٌ، لَمْ أُجِبْ عَنْهَا_.
+
+## Verbs with prepositions {#verb-preps}
+
+@for ar-prep:verbprep
+
+| Verb | Meaning |
+| بَحَثَ عَنْ | look for |
+| احْتَاجَ إِلَى | need |
+| فَكَّرَ فِي | think about |
+| خَافَ مِنْ | be afraid of |
+| وَافَقَ عَلَى | agree to |
+| اعْتَمَدَ عَلَى | depend on |
+| حَصَلَ عَلَى | get, obtain |
+| اتَّصَلَ بِـ | call (on the phone) |
+| اهْتَمَّ بِـ | be interested in |
+| تَكَلَّمَ مَعَ / عَنْ | talk with / about |
+| انْتَظَرَ (no preposition) | wait for |
+
+# Linking ideas {#linking}
+
+## Relative clauses {#relative}
+
+@for ar-syn:rel
+
+| | Singular | Dual (subject) | Plural |
+| masculine | الَّذِي | اللَّذَانِ | الَّذِينَ |
+| feminine | الَّتِي | اللَّتَانِ | اللَّوَاتِي / اللَّاتِي |
+
+Use them only after a **definite** noun. A plural of things takes الَّتِي. After an indefinite noun, the clause follows directly. When the noun is the object inside the clause, a pronoun refers back to it.
+
+_الكِتَابُ الَّذِي قَرَأْتُهُ_ — the book (that) I read (lit. read it)
+_قَرَأْتُ كِتَابًا يَتَكَلَّمُ عَنْ مِصْرَ_ — I read a book that talks about Egypt.
+_سَمِعْتُ مَا قُلْتَ_ — I heard what you said. _مَنْ يَدْرُسْ يَنْجَحْ_ — Whoever studies succeeds.
+
+## If: إِذَا, إِنْ, لَوْ {#conditionals}
+
+@for ar-syn:cond
+
+| Word | Use | Example |
+| إِذَا | real or likely; + past | _إِذَا وَصَلْتَ فَاتَّصِلْ بِي._ |
+| إِنْ | formal; jussive in both halves | _إِنْ تَدْرُسْ تَنْجَحْ._ |
+| لَوْ | imagined or past; result with لَـ | _لَوْ كُنْتُ غَنِيًّا لَسَافَرْتُ._ |
+
+The result of إِذَا takes فَـ when it is an order, a question, a negation, or has no verb: _إِذَا كُنْتَ جَائِعًا فَكُلْ._ _إِذَا سَمَحْتَ_ (if you allow) is “excuse me”.
+
+## Linking words {#connectors}
+
+@for ar-syn:conn
+
+| Arabic | Meaning | Followed by |
+| لِأَنَّ | because | a noun in the accusative or a pronoun ending: _لِأَنَّنِي_ |
+| بِسَبَبِ | because of | a noun |
+| لِذٰلِكَ | so, therefore | a sentence |
+| لٰكِنْ / لٰكِنَّ | but | a sentence / a noun or pronoun ending |
+| رَغْمَ / رَغْمَ أَنَّ | despite / although | a noun / a clause |
+| بَيْنَمَا | while, whereas | a sentence |
+| عِنْدَمَا | when | a sentence |
+| قَبْلَ أَنْ | before | the subjunctive |
+| بَعْدَ أَنْ | after | usually the past |
+| حَتَّى | until; so that | the past; the subjunctive |
+| كَيْ / لِكَيْ | so that | the subjunctive |
+
+## Comparing {#comparing}
+
+@for ar-syn:comp
+
+Adjectives with three root letters have a comparative on أَفْعَل, the same for both genders and without tanwin.
+
+| Adjective | Comparative |
+| _كَبِير_ big | أَكْبَرُ |
+| _صَغِير_ small | أَصْغَرُ |
+| _جَمِيل_ beautiful | أَجْمَلُ |
+| _جَيِّد / حَسَن_ good | أَفْضَلُ / أَحْسَنُ |
+| _جَدِيد_ new | أَجَدُّ |
+| _ذَكِيّ_ clever | أَذْكَى |
+
+| Structure | Meaning | Example |
+| أَفْعَلُ مِنْ | -er than | _القَاهِرَةُ أَكْبَرُ مِنْ عَمَّانَ._ |
+| أَفْعَلُ + indefinite noun | the -est | _أَكْبَرُ مَدِينَةٍ_ |
+| noun + الأَفْعَلُ / الفُعْلَى | the -est one | _البَيْتُ الأَكْبَرُ, المَدِينَةُ الكُبْرَى_ |
+| أَكْثَرُ + accusative noun | more … | _أَكْثَرُ صُعُوبَةً_ (more difficult) |
+
+The feminine on فُعْلَى is used with ال: _الكُبْرَى, الصُّغْرَى, الأُولَى_; _أُخْتِي الكُبْرَى_ = my older sister.

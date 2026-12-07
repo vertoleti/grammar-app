@@ -1,0 +1,101 @@
+# Case endings {#cases}
+
+## The three cases {#case-endings}
+
+@for ar-case:caseend
+
+Nouns and adjectives end in a case vowel that shows their role. Indefinite nouns double it as tanwin.
+
+| Case | Definite | Indefinite | Used for |
+| nominative (مَرْفُوع) | ـُ: _الكِتَابُ_ | ـٌ: _كِتَابٌ_ | the subject; the predicate of a nominal sentence |
+| accusative (مَنْصُوب) | ـَ: _الكِتَابَ_ | ـً: _كِتَابًا_ | the object; time, manner and state (ḥāl) |
+| genitive (مَجْرُور) | ـِ: _الكِتَابِ_ | ـٍ: _كِتَابٍ_ | after a preposition; the second noun of an iḍāfa |
+
+Other noun types show case with letters:
+
+| | Nominative | Accusative and genitive |
+| masculine plural | ـُونَ | ـِينَ |
+| dual | ـَانِ | ـَيْنِ |
+| feminine plural | ـَاتُ, ـَاتٌ | ـَاتِ, ـَاتٍ (i in the accusative too) |
+
+In speech and when reading aloud at a pause, the final vowels are usually dropped, but writing and formal speech follow them, and they decide the meaning of many sentences.
+
+## كَانَ and its sisters {#kana-sisters}
+
+@for ar-case:kana
+
+These verbs leave the subject nominative and make the predicate accusative.
+
+| Verb | Meaning | Example |
+| كَانَ | was | _كَانَ الجَوُّ حَارًّا._ |
+| أَصْبَحَ, صَارَ | became | _أَصْبَحَ أَخِي طَبِيبًا._ |
+| ظَلَّ | stayed, kept | _ظَلَّ الطَّقْسُ بَارِدًا._ |
+| مَا زَالَ, لَا يَزَالُ | is still | _مَا زَالَ الطَّرِيقُ مُغْلَقًا._ |
+| لَيْسَ | is not | _لَيْسَ الامْتِحَانُ صَعْبًا._ |
+
+## إِنَّ and its sisters {#inna-sisters}
+
+@for ar-case:inna
+
+These particles put the subject in the accusative and leave the predicate nominative.
+
+| Particle | Meaning | Example |
+| إِنَّ | indeed; that (after قَالَ) | _إِنَّ الجَوَّ جَمِيلٌ._ |
+| أَنَّ | that | _أَعْرِفُ أَنَّ المُدِيرَ مَشْغُولٌ._ |
+| لٰكِنَّ | but | _لٰكِنَّ التَّذَاكِرَ غَالِيَةٌ._ |
+| لَعَلَّ | perhaps | _لَعَلَّ الطَّرْدَ يَصِلُ اليَوْمَ._ |
+| كَأَنَّ | as if | _كَأَنَّ المَدِينَةَ نَائِمَةٌ._ |
+| لَيْتَ | if only | _لَيْتَ العُطْلَةَ أَطْوَلُ!_ |
+
+With a pronoun they take an ending: _إِنَّهُ, أَنَّكَ, لٰكِنَّنِي, لِأَنَّهَا_.
+
+## The five nouns {#five-nouns}
+
+@for ar-case:five
+
+أَب (father), أَخ (brother), حَم (father-in-law), فُو (mouth) and ذُو (having) show their case with a long vowel when they lead an iḍāfa or take an ending other than “my”.
+
+| | Nominative | Accusative | Genitive |
+| father of Khalid | أَبُو خَالِدٍ | أَبَا خَالِدٍ | أَبِي خَالِدٍ |
+| your brother | أَخُوكَ | أَخَاكَ | أَخِيكَ |
+| having experience | ذُو خِبْرَةٍ | ذَا خِبْرَةٍ | ذِي خِبْرَةٍ |
+
+Names like _أَبُو بَكْر_ follow the same pattern.
+
+## Nouns without tanwin {#diptotes}
+
+@for ar-case:dipt
+
+Some nouns (diptotes, مَمْنُوع مِنَ الصَّرْف) never take tanwin, and their genitive ends in ـَ: _فِي مَسَاجِدَ كَثِيرَةٍ, مَعَ أَحْمَدَ_.
+
+| Type | Examples |
+| plurals on مَفَاعِل, مَفَاعِيل, فَعَائِل, فُعَلَاء, أَفْعِلَاء | _مَسَاجِد, حَدَائِق, زُمَلَاء, أَصْدِقَاء_ |
+| adjectives on أَفْعَل (colours, comparatives) | _أَحْمَر, أَكْبَر_ |
+| feminine names; most place names | _فَاطِمَة, مَكَّة, مِصْر_ |
+| foreign names; some men’s names | _بَارِيس, إِبْرَاهِيم, أَحْمَد_ |
+| words ending in ـَاء after a long pattern | _أَشْيَاء, صَحْرَاء_ |
+
+With ال or in an iḍāfa they take the normal genitive: _فِي المَسَاجِدِ_.
+
+## Except, only {#exception}
+
+@for ar-syn:except
+
+| Structure | Case after it | Example |
+| complete affirmative + إِلَّا | accusative | _حَضَرَ الطُّلَّابُ إِلَّا خَالِدًا._ — Everyone came except Khalid. |
+| negative missing a part + إِلَّا | the case of the missing part | _مَا حَضَرَ إِلَّا خَالِدٌ._ — Only Khalid came. |
+| غَيْر, سِوَى | genitive | _نَجَحَ الجَمِيعُ غَيْرَ طَالِبَيْنِ._ |
+
+A negative + إِلَّا is the usual way to say “only”: _لَا أُحِبُّ إِلَّا الشَّايَ_, _مَا هُوَ إِلَّا طِفْلٌ_ (he’s only a child).
+
+## The ḥāl: how, in what state {#hal}
+
+@for ar-syn:hal
+
+The ḥāl tells the state of someone while the action happens. It is indefinite and accusative.
+
+| Kind | Example |
+| an adjective or participle | _جَاءَتْ مُبْتَسِمَةً_ — She came smiling. |
+| a verbal noun | _وَصَلُوا مَشْيًا_ — They arrived on foot. |
+| a present verb | _جَلَسَتْ تَقْرَأُ_ — She sat reading. |
+| وَ + a nominal sentence | _خَرَجْتُ وَالمَطَرُ يَنْزِلُ_ — I went out while it was raining. |

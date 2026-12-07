@@ -441,8 +441,16 @@ body.dragging-tile{-webkit-user-select:none;user-select:none;cursor:grabbing}
 .upn-done{margin:0 0 2px;font:600 15px/1.35 Inter,system-ui,sans-serif;color:var(--ok)}
 .upn-done span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ok);color:#fff;font-size:13px;margin-right:4px}
 .upn-done b{color:var(--ink)}
-/* Hebrew runs right to left. Anything marked lang="he" keeps its own direction inside the English page around it;
-   blocks of Hebrew are set flush right, Hebrew inside an English line stays an isolated run. */
+/* Hebrew and Arabic run right to left. Anything marked lang="he" or lang="ar" keeps its own direction inside the English page around it;
+   blocks are set flush right, Hebrew or Arabic inside an English line stays an isolated run. */
 [lang="he"]{direction:rtl;unicode-bidi:isolate}
 p[lang="he"],div[lang="he"],li[lang="he"],h1[lang="he"],h2[lang="he"],h3[lang="he"],h4[lang="he"],blockquote[lang="he"],article[lang="he"],td[lang="he"],input[lang="he"],textarea[lang="he"]{text-align:right}
 [lang="he"]{font-family:'Arial Hebrew','SF Hebrew',Arial,Inter,system-ui,sans-serif}
+[lang="ar"]{direction:rtl;unicode-bidi:isolate}
+p[lang="ar"],div[lang="ar"],li[lang="ar"],h1[lang="ar"],h2[lang="ar"],h3[lang="ar"],h4[lang="ar"],blockquote[lang="ar"],article[lang="ar"],td[lang="ar"],input[lang="ar"],textarea[lang="ar"]{text-align:right}
+/* Arabic with vowel marks needs a face that places them well, a little more size and more line height */
+[lang="ar"]{font-family:'Geeza Pro','Noto Naskh Arabic','Noto Sans Arabic','Segoe UI','Arial',Inter,system-ui,sans-serif;font-size:1.08em;line-height:1.75}
+:lang(ar) [lang="ar"]{font-size:1em}
+
+/* Arabic transliteration under a sentence (A1) */
+.en.tr,.idn.tr{font-style:italic;color:var(--muted,#6b6b6b);margin-top:2px}

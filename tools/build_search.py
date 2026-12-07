@@ -38,4 +38,4 @@ def build(code):
 
 
 if __name__ == '__main__':
-    build('ru'); build('de'); build('tr'); build('vi'); build('it'); build('fr'); build('uk'); build('fi'); build('es'); build('he')
+    build('ru'); build('de'); build('tr'); build('vi'); build('it'); build('fr'); build('uk'); build('fi'); build('es'); build('he'); build('ar')
