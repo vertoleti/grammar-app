@@ -29,6 +29,8 @@ LANGS = {
              back='← All exercises', search='Search the guide', toc='Contents'),
   'fi': dict(src='guide/fi', out='fi/grammar/index.html', root='../../', home='../', lang='fi', title='Finnish grammar', en='Finnish grammar reference',
              back='← All exercises', search='Search the guide', toc='Contents'),
+  'he': dict(src='guide/he', out='he/grammar/index.html', root='../../', home='../', lang='he', title='Hebrew grammar', en='Hebrew grammar reference',
+             back='← All exercises', search='Search the guide', toc='Contents'),
   'uk': dict(src='guide/uk', out='uk/grammar/index.html', root='../../', home='../', lang='uk', title='Ukrainian grammar', en='Ukrainian grammar reference',
              back='← All exercises', search='Search the guide', toc='Contents'),
   'vi': dict(src='guide/vi', out='vi/grammar/index.html', root='../../', home='../', lang='vi', title='Vietnamese grammar', en='Vietnamese grammar reference',
@@ -71,7 +73,11 @@ def inline(s):
     s = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)
     s = re.sub(r'(?<![\w/])_(.+?)_(?![\w])', r'<i>\1</i>', s)
     s = re.sub(r'\[([^\]]+)\]\(#([\w-]+)\)', r'<a href="#\2">\1</a>', s)
+    # Hebrew inside English: each Hebrew phrase is its own right-to-left run, so “אני כותב, אתה כותב and …” keeps its order
+    s = HEB.sub(lambda m: f'<span lang="he">{m.group(0)}</span>', s)
     return s
+
+HEB = re.compile(r'[\u05D0-\u05EA][\u05D0-\u05EA\u0591-\u05C7׳״־"\'\- ]*[\u05D0-\u05EA\u0591-\u05C7׳״]|[\u05D0-\u05EA]')
 
 def build(code, cfg):
     files = sorted(glob.glob(cfg['src'] + '/*.txt'))

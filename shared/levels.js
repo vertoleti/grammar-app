@@ -24,6 +24,8 @@ if (window.GR_LANG === 'fr') window.CEFR.forEach(l => { l.ru = l.fr; l.test = l.
 window.CEFR.forEach((l, i) => { l.uk = ['Початковий', 'Елементарний', 'Середній', 'Вищий середній', 'Просунутий', 'Вільний'][i]; l.testUk = 'Рівень ' + l.code; });
 window.CEFR.forEach((l, i) => { l.fi = ['Alkeistaso', 'Perustaso', 'Keskitaso', 'Ylempi keskitaso', 'Edistynyt', 'Taitava'][i]; l.testFi = 'Taso ' + l.code; });
 if (window.GR_LANG === 'fi') window.CEFR.forEach(l => { l.ru = l.fi; l.test = l.testFi; });
+window.CEFR.forEach((l, i) => { l.he = ['מתחילים', 'בסיסי', 'בינוני', 'בינוני־גבוה', 'מתקדם', 'מתקדם מאוד'][i]; l.testHe = 'רמה ' + l.code; });
+if (window.GR_LANG === 'he') window.CEFR.forEach(l => { l.ru = l.he; l.test = l.testHe; });
 if (window.GR_LANG === 'uk') window.CEFR.forEach(l => { l.ru = l.uk; l.test = l.testUk; });
 // Spanish: the Instituto Cervantes level names; the DELE diplomas line up with A1–C2.
 window.CEFR.forEach((l, i) => { l.es = ['Acceso', 'Plataforma', 'Umbral', 'Avanzado', 'Dominio operativo eficaz', 'Maestría'][i]; l.testEs = 'DELE ' + l.code; });

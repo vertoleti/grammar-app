@@ -1,4 +1,4 @@
-/* Which language a page practises. German, Turkish, Vietnamese, Italian, French, Spanish, Ukrainian and Finnish pages set window.GR_LANG = 'de', 'tr', 'vi', 'it', 'fr', 'es', 'fi' or 'uk' before loading this file.
+/* Which language a page practises. Hebrew (he, written right to left: GR_L.rtl), German, Turkish, Vietnamese, Italian, French, Spanish, Ukrainian and Finnish pages set window.GR_LANG = 'de', 'tr', 'vi', 'it', 'fr', 'es', 'fi' or 'uk' before loading this file.
    Everything language-specific in the shared engine reads from window.GR_L. */
 window.GR_L = (function () {
   const code = window.GR_LANG || 'ru';
@@ -13,7 +13,7 @@ window.GR_L = (function () {
       norm: s => String(s).toLowerCase().replace(/ё/g, 'е')
     },
     de: {
-      name: 'Deutsch', en: 'German', tts: 'de-DE', root: '../../',
+      name: 'Deutsch', en: 'German', tts: 'de-DE', root: '../../', course: true,
       levelKey: 'de-level', levelsKey: 'de-levels', placedKey: 'de-placed', vocPrefix: 'de-voc-',
       smart: 'Recommended', all: 'All topics', miss: 'My mistakes',
       how: 'How you’re doing', listen: 'Listen', settings: 'Settings',
@@ -79,6 +79,16 @@ window.GR_L = (function () {
       typeHint: 'Type the answer', typeNote: 'Type ä and ö (hold a or o on a phone keyboard): they count, since vowel harmony is part of the answer.',
       norm: s => String(s).normalize('NFC').toLowerCase().replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ').trim()
     },
+    he: {
+      name: 'עברית', en: 'Hebrew', tts: 'he-IL', root: '../../', rtl: true, course: true,
+      levelKey: 'he-level', levelsKey: 'he-levels', placedKey: 'he-placed', vocPrefix: 'he-voc-',
+      smart: 'Recommended', all: 'All topics', miss: 'My mistakes',
+      how: 'How you’re doing', listen: 'Listen', settings: 'Settings',
+      mix: 'Daily mix', place: 'Placement test',
+      typeHint: 'Type the answer in Hebrew letters', typeNote: 'No vowel points needed. Use the Hebrew keyboard; a final letter (ך ם ן ף ץ) typed as a normal one counts as right.',
+      // vowel points and cantillation are dropped; final letters count as their normal forms
+      norm: s => String(s).normalize('NFC').replace(/[\u0591-\u05C7]/g, '').replace(/ך/g, 'כ').replace(/ם/g, 'מ').replace(/ן/g, 'נ').replace(/ף/g, 'פ').replace(/ץ/g, 'צ').replace(/[׳’`´]/g, "'").replace(/״/g, '"').replace(/\s+/g, ' ').trim()
+    },
     uk: {
       name: 'Українська', en: 'Ukrainian', tts: 'uk-UA', root: '../../',
       levelKey: 'uk-level', levelsKey: 'uk-levels', placedKey: 'uk-placed', vocPrefix: 'uk-voc-',
@@ -108,6 +118,8 @@ window.GR_L = (function () {
       t: { mine: 'My texts', lib: 'Texts', allTexts: 'All texts', questions: 'Questions', paste: 'Paste a French text…', hear: 'Write what you hear…', write: 'Write what you hear…', writeLong: 'Write here…', writing: 'Writing', allTasks: 'All tasks', me: 'Vous', situations: 'Situations', allSit: 'All situations', translateTo: 'Write it in French…', word: 'Word, e.g. le pont', word2: 'Word, e.g. la bibliothèque', ex: 'maison&#9;house', examTitle: 'Mock exam', passed: 'Passed', failed: 'Not passed yet' } },
     fi: { P: 'fi-', vp: 'fi-voc-', dir: 'fi/', decks: ['fi/vocabulary/decks/fi-core.tsv'], forms: 'fi/vocabulary/decks/fi-forms.json', cloze: 'fi/vocabulary/decks/fi-cloze.json',
       t: { mine: 'My texts', lib: 'Texts', allTexts: 'All texts', questions: 'Questions', paste: 'Paste a Finnish text…', hear: 'Write what you hear…', write: 'Write what you hear…', writeLong: 'Write here…', writing: 'Writing', allTasks: 'All tasks', me: 'Sinä', situations: 'Situations', allSit: 'All situations', translateTo: 'Write it in Finnish…', word: 'Word, e.g. talo', word2: 'Word, e.g. kirjasto', ex: 'talo&#9;house', examTitle: 'Mock exam', passed: 'Passed', failed: 'Not passed yet' } },
+    he: { P: 'he-', vp: 'he-voc-', dir: 'he/', decks: ['he/vocabulary/decks/he-core.tsv'], forms: 'he/vocabulary/decks/he-forms.json', cloze: '',
+      t: { mine: 'My texts', lib: 'Texts', allTexts: 'All texts', questions: 'Questions', paste: 'Paste a Hebrew text…', hear: 'Write what you hear…', write: 'Write what you hear…', writeLong: 'Write here…', writing: 'Writing', allTasks: 'All tasks', me: 'את/ה', situations: 'Situations', allSit: 'All situations', translateTo: 'Write it in Hebrew…', word: 'Word, e.g. בית', word2: 'Word, e.g. ספרייה', ex: 'בית&#9;house', examTitle: 'Mock exam', passed: 'Passed', failed: 'Not passed yet' } },
     uk: { P: 'uk-', vp: 'uk-voc-', dir: 'uk/', decks: ['uk/vocabulary/decks/uk-core.tsv', 'uk/vocabulary/decks/uk-notion.tsv'], forms: 'uk/vocabulary/decks/uk-forms.json', cloze: 'uk/vocabulary/decks/uk-cloze.json',
       t: { mine: 'My texts', lib: 'Texts', allTexts: 'All texts', questions: 'Questions', paste: 'Paste a Ukrainian text…', hear: 'Write what you hear…', write: 'Write what you hear…', writeLong: 'Write here…', writing: 'Writing', allTasks: 'All tasks', me: 'Ви', situations: 'Situations', allSit: 'All situations', translateTo: 'Write it in Ukrainian…', word: 'Word, e.g. міст', word2: 'Word, e.g. бібліотека', ex: 'дім&#9;house', examTitle: 'Mock exam', passed: 'Passed', failed: 'Not passed yet' } }
   };

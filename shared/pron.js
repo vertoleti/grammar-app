@@ -26,7 +26,7 @@
   }
   function listView() {
     const sv = saved();
-    $('main').innerHTML = `<p class="note">Short sets for the sounds that matter most in German. Each one has a listening game, a sound or stress quiz and words to say aloud.</p>
+    $('main').innerHTML = `<p class="note">Short sets for the sounds that matter most in ${(window.GR_L && GR_L.en) || 'German'}. Each one has a listening game, a sound or stress quiz and words to say aloud.</p>
 <ol class="usteps">${D.map(p => { const x = sv[p.id] || {}; return `<li class="${x.done ? 'done' : ''}"><a href="#${p.id}"><span class="sic" aria-hidden="true">${x.done ? '✓' : '◉'}</span><span class="stx"><b>${esc(p.title)}</b><small>${p.lv}${x.listen != null ? ` · listening ${x.listen}%` : ''}${x.quiz != null ? ` · sounds ${x.quiz}%` : ''}</small></span><span class="chev" aria-hidden="true"></span></a></li>`; }).join('')}</ol>`;
   }
   function setView(set) {
@@ -36,7 +36,7 @@
     $('main').innerHTML = `<p class="crumb"><a href="#">← All sounds</a></p>
 <section class="xcard"><p class="eyebrow">${set.lv} · Pronunciation</p><h2>${esc(set.title)}</h2><p>${esc(set.intro)}</p>
 <div class="tw"><table><thead><tr><th>Spelling</th><th>Sound</th><th>Examples</th></tr></thead><tbody>${set.rules.map(r => `<tr><td><b>${esc(r[0])}</b></td><td>${esc(r[1])}</td><td lang="${L}">${r[2].split(', ').map(w => `<button class="wbtn" data-say="${esc(w)}">${esc(w)}</button>`).join(' ')}</td></tr>`).join('')}</tbody></table></div>
-${S && S.tts ? '' : '<p class="note">This browser has no German voice, so the listening parts are silent. Settings → Voice explains how to add one.</p>'}</section>
+${S && S.tts ? '' : '<p class="note">This browser has no ' + ((window.GR_L && GR_L.en) || 'German') + ' voice, so the listening parts are silent. Settings → Voice explains how to add one.</p>'}</section>
 <div class="seg segctl ptabs" role="tablist">${ps.map(([k, n]) => `<button data-part="${k}" aria-pressed="${st.part === k}">${n}${x[k] != null ? ` <small>${x[k]}%</small>` : ''}</button>`).join('')}</div>
 <section class="card pcard" id="pcard" aria-live="polite"></section>`;
     drawPart();

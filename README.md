@@ -8,7 +8,7 @@ What changed in each version is in [CHANGELOG.md](CHANGELOG.md). This file expla
 
 ## How a learner sees it
 
-Every language has a home page with five tabs. German has a written course; the other languages still use the older layout (Today · Grammar · Words · Reading · Progress) until they get one.
+Every language has a home page with five tabs. German and Hebrew have a written course; the other languages still use the older layout (Today · Grammar · Words · Reading · Progress) until they get one. Hebrew is written right to left: anything marked `lang="he"` runs right to left (`shared/theme.css`).
 
 | Tab | German (course) | Job |
 |---|---|---|
@@ -24,9 +24,9 @@ A unit (`de/course/#u3`) lists its steps in order: grammar lessons, words for it
 
 ```
 index.html            Russian home page (Russian has no folder of its own yet)
-<lang>/               one folder per other language: de, tr, vi, it, fr, uk, fi, es (en: an English word deck)
+<lang>/               one folder per other language: de, he, tr, vi, it, fr, uk, fi, es (en: an English word deck)
   index.html          home page (built)
-  curriculum.js       the written course, where there is one (German)
+  curriculum.js       the written course, where there is one (German, Hebrew)
   <line>/data.js      a grammar line: topics, rules, sentences (format in shared/lines.js)
   <line>/index.html   its page (built)
   course/ checkpoint/ pronunciation/     course pages (built by tools/build_course.py)

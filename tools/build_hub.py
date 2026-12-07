@@ -21,7 +21,7 @@ LANGS = {
   'ru': dict(path='index.html', R='', title='Russian', mark='Р', sub='Grammar, words, reading', color='#c8102e',
              catalog='catalog.js', texts='reading/texts.js',
              cur=('./?ru', 'ru'), other=('de/', 'de'),
-             head='', redirect='<script>try{var gl=JSON.parse(localStorage.getItem(\'gr-lang\')||\'"ru"\');if((gl===\'de\'||gl===\'tr\'||gl===\'vi\'||gl===\'it\'||gl===\'fr\'||gl===\'uk\'||gl===\'fi\')&&!/[?&]ru\\b/.test(location.search))location.replace(gl+\'/\'+location.hash)}catch(e){}</script>\n',
+             head='', redirect='<script>try{var gl=JSON.parse(localStorage.getItem(\'gr-lang\')||\'"ru"\');if((gl===\'de\'||gl===\'tr\'||gl===\'vi\'||gl===\'it\'||gl===\'fr\'||gl===\'uk\'||gl===\'fi\'||gl===\'es\'||gl===\'he\')&&!/[?&]ru\\b/.test(location.search))location.replace(gl+\'/\'+location.hash)}catch(e){}</script>\n',
              h=dict(today='Сегодня', grammar='Грамматика', words='Слова', reading='Чтение', progress='Прогресс'),
              cfg=dict(code='ru', levelKey='gr-level', placedKey='gr-placed', vp='voc-', read='gr-', last='gr-last', exams='gr-exams', me='I',
                       mix='Ежедневно', dict='Словарь', profile='#progress', sw='sw.js', examName='ТРКИ',
@@ -34,6 +34,14 @@ LANGS = {
              course=True, cfg=dict(code='de', levelKey='de-level', placedKey='de-placed', vp='de-voc-', read='de-', last='de-last', exams='de-exams', me='I', course=True,
                       mix='Täglich', dict='Wörterbuch', profile='#me', sw='../sw.js', examName='Goethe',
                       groups=[['basics', 'The basics'], ['mixed', 'Harder: mixed tasks'], ['verbs', 'Verbs'], ['nouns', 'Nouns and prepositions'], ['adj', 'Adjectives'], ['syntax', 'Sentence structure'], ['adv', 'Advanced']])),
+  'he': dict(path='he/index.html', R='../', title='Hebrew', mark='א', sub='Grammar, words, reading', color='#0038b8',
+             catalog='catalog-he.js', texts='reading/texts.js',
+             cur=('./', 'he'), other=('../?ru', 'ru'),
+             head="<script>window.GR_LANG='he'</script>\n", redirect='',
+             h=dict(today='היום', grammar='דקדוק', words='מילים', reading='קריאה', progress='התקדמות'),
+             course=True, cfg=dict(code='he', levelKey='he-level', placedKey='he-placed', vp='he-voc-', read='he-', last='he-last', exams='he-exams', me='I', course=True,
+                      mix='תרגול יומי', dict='מילון', profile='#me', sw='../sw.js', examName='Hebrew',
+                      groups=[['nouns', 'Nouns and prepositions'], ['verbs', 'Verbs and tenses'], ['syntax', 'Sentences'], ['adv', 'Verb patterns (B1)']])),
   'tr': dict(path='tr/index.html', R='../', title='Turkish', mark='T', sub='Grammar, words, reading', color='#b4232a',
              catalog='catalog-tr.js', texts='reading/texts.js',
              cur=('./', 'tr'), other=('../?ru', 'ru'),
@@ -100,6 +108,7 @@ FLAGS = {
   'tr': '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#e30a17"/><circle cx="11.25" cy="10" r="5" fill="#fff"/><circle cx="12.5" cy="10" r="4" fill="#e30a17"/>'
         '<polygon fill="#fff" points="15.10,10.00 16.79,9.41 16.83,7.62 17.91,9.05 19.62,8.53 18.60,10.00 19.62,11.47 17.91,10.95 16.83,12.38 16.79,10.59"/></svg>',
   'it': '<svg viewBox="0 0 30 20"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#ce2b37"/></svg>',
+  'he': '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect y="2" width="30" height="3" fill="#0038b8"/><rect y="15" width="30" height="3" fill="#0038b8"/><path d="M15 6.2l3.3 5.7h-6.6zM15 13.8l-3.3-5.7h6.6z" fill="none" stroke="#0038b8" stroke-width=".8"/></svg>',
   'fi': '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#fff"/><rect x="8" width="5" height="20" fill="#003580"/><rect y="7.5" width="30" height="5" fill="#003580"/></svg>',
   'uk': '<svg viewBox="0 0 30 20"><rect width="30" height="10" fill="#0057b7"/><rect y="10" width="30" height="10" fill="#ffd700"/></svg>',
   'es': '<svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#aa151b"/><rect y="5" width="30" height="10" fill="#f1bf00"/></svg>',
@@ -113,8 +122,8 @@ def page(L):
     ru_first = code == 'ru'
     to = lambda t: ('./?ru' if t == 'ru' else t + '/') if ru_first else ('../?ru' if t == 'ru' else ('./' if t == code else '../' + t + '/'))
     sw = (f'<label class="langsel" title="Language: {L["title"]}"><span class="flag" aria-hidden="true">{FLAGS[code]}</span><span class="lcode" aria-hidden="true">{code.upper()}</span>'
-          f'<select id="langsel" aria-label="Language" data-ru="{to("ru")}" data-de="{to("de")}" data-tr="{to("tr")}" data-vi="{to("vi")}" data-it="{to("it")}" data-fr="{to("fr")}" data-uk="{to("uk")}" data-fi="{to("fi")}" data-es="{to("es")}">'
-          + ''.join(f'<option value="{k}"{" selected" if k == code else ""}>{n}</option>' for k, n in sorted((('ru', 'Russian'), ('de', 'German'), ('tr', 'Turkish'), ('vi', 'Vietnamese'), ('it', 'Italian'), ('fr', 'French'), ('uk', 'Ukrainian'), ('fi', 'Finnish'), ('es', 'Spanish')), key=lambda x: x[1])) + '</select></label>')
+          f'<select id="langsel" aria-label="Language" data-ru="{to("ru")}" data-de="{to("de")}" data-tr="{to("tr")}" data-vi="{to("vi")}" data-it="{to("it")}" data-fr="{to("fr")}" data-uk="{to("uk")}" data-fi="{to("fi")}" data-es="{to("es")}" data-he="{to("he")}">'
+          + ''.join(f'<option value="{k}"{" selected" if k == code else ""}>{n}</option>' for k, n in sorted((('ru', 'Russian'), ('de', 'German'), ('tr', 'Turkish'), ('vi', 'Vietnamese'), ('it', 'Italian'), ('fr', 'French'), ('uk', 'Ukrainian'), ('fi', 'Finnish'), ('he', 'Hebrew'), ('es', 'Spanish')), key=lambda x: x[1])) + '</select></label>')
     tabs = ''.join(f'<a href="#{k}" data-tab="{k}"><svg viewBox="0 0 24 24" aria-hidden="true">{ICON[k]}</svg>{n}</a>' for k, n in TABS)
     h = L['h']
     return f'''<!DOCTYPE html>

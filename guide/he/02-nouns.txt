@@ -1,0 +1,123 @@
+# Nouns and adjectives {#nouns}
+
+## Gender {#gender}
+
+Every noun is masculine or feminine. Most feminine nouns end in -ה or -ת; most masculine nouns don’t. A few feminine nouns don’t look it, and have to be learned: עיר (city), ארץ (country), אם (mother), and parts of the body that come in pairs (יד, רגל, עין).
+
+| Masculine | Feminine |
+| בית — house | דירה — flat |
+| ספר — book | מכונית — car |
+| שולחן — table | עיר — city |
+| ילד — boy | ילדה — girl |
+
+Adjectives come after the noun and agree with it in gender and number. Men and women together count as masculine.
+
+| | Masculine | Feminine |
+| one | גדול | גדולה |
+| several | גדולים | גדולות |
+
+> הבית גדול. — The house is big.
+> הדירה גדולה. — The flat is big.
+> הילדים עייפים. — The children are tired.
+> המכוניות יקרות. — The cars are expensive.
+
+@for he-basics:gender
+
+## The plural {#plural}
+
+Masculine nouns usually add -ים, feminine nouns -ות (dropping their -ה). The vowels inside the word often change too, which shows in speech more than in writing.
+
+| One | Several |
+| ילד | ילדים |
+| ספר | ספרים |
+| ילדה | ילדות |
+| מכונית | מכוניות |
+
+Some masculine nouns take -ות (שולחן → שולחנות, מקום → מקומות) and some feminine nouns -ים (שנה → שנים, מילה → מילים). The adjective still follows the gender, not the ending: שולחנות חדשים, שנים טובות.
+
+## The article ה {#article}
+
+ה means “the” and is joined to the word: ספר → הספר. There is no word for “a”: ספר means “a book”. Names never take ה.
+
+| | Example |
+| a book | ספר |
+| the book | הספר |
+| Dana, Jerusalem | דנה, ירושלים (no ה) |
+
+After ב (in), ל (to) and כ (like) the ה disappears into the vowel: בבית is “in the house” (babayit) or “in a house” (bevayit); you hear the difference, but you don’t see it.
+
+> הספר על השולחן. — The book is on the table.
+> יש לי טלפון חדש. — I have a new phone.
+> הוא מורה. — He’s a teacher.
+
+@for he-basics:art
+
+## This and these {#zeh}
+
+| | |
+| זה | this (masculine) |
+| זאת, זו | this (feminine) |
+| אלה | these |
+
+“This is …” needs no verb in Hebrew: זה הבית שלי. In everyday speech זה is also used loosely for anything (זה טוב = it’s good). After a noun with ה, the same words mean “this … here”: הבית הזה (this house), העיר הזאת, הילדים האלה.
+
+> זה הבית שלי. — This is my house.
+> זאת אחותי. — This is my sister.
+> אלה החברים שלי. — These are my friends.
+
+@for he-basics:zeh
+
+## Adjectives with ה {#adj}
+
+An adjective copies the ה of its noun. If it doesn’t, the sentence means “is”: Hebrew has no word for “is” in the present.
+
+| Hebrew | Meaning |
+| בית גדול | a big house |
+| הבית הגדול | the big house |
+| הבית גדול | the house is big |
+
+> הבית הגדול שלנו. — Our big house.
+> הבית שלנו גדול. — Our house is big.
+> יש לי שכנה נחמדה. — I have a nice neighbour.
+
+@for he-basics:adj
+
+## Numbers {#numbers}
+
+Numbers have two sets, and they agree with the noun back to front: from three to ten, the masculine noun takes the number with -ה, the feminine noun the number without it. Counting aloud (one, two, three) uses the feminine set.
+
+| | with a masculine noun | with a feminine noun |
+| 1 | אחד (after the noun) | אחת (after the noun) |
+| 2 | שני | שתי |
+| 3 | שלושה | שלוש |
+| 4 | ארבעה | ארבע |
+| 5 | חמישה | חמש |
+| 6 | שישה | שש |
+| 7 | שבעה | שבע |
+| 8 | שמונה | שמונה |
+| 9 | תשעה | תשע |
+| 10 | עשרה | עשר |
+
+> יש לי שלושה אחים ושתי אחיות. — I have three brothers and two sisters.
+> חיכיתי חמש דקות. — I waited five minutes.
+
+!! Many Israelis use the feminine set for everything in casual speech (שלוש שקלים). In writing and careful speech, the rule above holds.
+
+@for he-smix:num
+
+## The construct state {#smichut}
+
+Two nouns can be joined into one idea, the second saying what kind: עוגת שוקולד (chocolate cake), בית ספר (school, “house of book”). The first noun changes: -ה becomes -ת, and -ים becomes -י. To make the pair definite, ה goes on the second noun only.
+
+| Free form | Construct | Example |
+| עוגה | עוגת | עוגת שוקולד |
+| ארוחה | ארוחת | ארוחת בוקר |
+| ילדים | ילדי | ילדי הכיתה |
+| בית | בית | בית הספר (the school) |
+
+The alternative is של: העוגה של אמא = Mum’s cake. Both are common; the construct is shorter and fixed phrases always use it.
+
+> ארוחת הבוקר מוכנה. — Breakfast is ready.
+> ילדי הכיתה יצאו להפסקה. — The children of the class went out for a break.
+
+@for he-smix:smichut

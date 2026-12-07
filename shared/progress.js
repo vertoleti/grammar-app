@@ -212,8 +212,8 @@ window.GRSetTheme = function (t) { try { if (t === 'light' || t === 'dark') { lo
    so the home page has nothing to continue. Starting again (any answer a few seconds later) clears it. */
 (function () {
   try {
-    const m = location.pathname.match(/\/((?:de|tr|vi|it|fr|uk|fi|es)\/)?([a-z-]+)\/(?:index\.html)?$/);
-    if (!m || ['de', 'tr', 'vi', 'it', 'fr', 'uk', 'fi', 'es', 'grammar-app', 'profile', 'grammar', 'review', 'exam', 'placement'].includes(m[2])) return;
+    const m = location.pathname.match(/\/((?:de|tr|vi|it|fr|uk|fi|es|he)\/)?([a-z-]+)\/(?:index\.html)?$/);
+    if (!m || ['de', 'tr', 'vi', 'it', 'fr', 'uk', 'fi', 'es', 'he', 'grammar-app', 'profile', 'grammar', 'review', 'exam', 'placement'].includes(m[2])) return;
     const key = m[1] ? m[1].slice(0, 2) + '-last' : 'gr-last';
     let fin = 0;
     const save = () => { try { localStorage.setItem(key, JSON.stringify({ p: m[2], h: location.hash.replace(/^#/, ''), d: (document.body && document.body.dataset.where) || '', at: Date.now(), fin: fin || undefined })); } catch (e) {} };

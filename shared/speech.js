@@ -33,18 +33,18 @@ window.GRASR = (function () {
   }
   async function transcribe(blob, lang, onProgress) {
     const p = await load(onProgress), audio = await pcm(blob);
-    const out = await p(audio, { language: ({ de: 'german', tr: 'turkish', vi: 'vietnamese', it: 'italian', fr: 'french', uk: 'ukrainian', fi: 'finnish', es: 'spanish' })[lang] || 'russian', task: 'transcribe' });
+    const out = await p(audio, { language: ({ de: 'german', tr: 'turkish', vi: 'vietnamese', it: 'italian', fr: 'french', uk: 'ukrainian', fi: 'finnish', es: 'spanish', he: 'hebrew' })[lang] || 'russian', task: 'transcribe' });
     return String((out && out.text) || '').trim();
   }
   return { supported, state, load, transcribe, on: () => state() === 'on' };
 })();
 
 window.GRSpeech = (function () {
-  const LANG = { ru: 'ru-RU', de: 'de-DE', tr: 'tr-TR', vi: 'vi-VN', it: 'it-IT', fr: 'fr-FR', uk: 'uk-UA', fi: 'fi-FI', es: 'es-ES' };
+  const LANG = { ru: 'ru-RU', de: 'de-DE', tr: 'tr-TR', vi: 'vi-VN', it: 'it-IT', fr: 'fr-FR', uk: 'uk-UA', fi: 'fi-FI', es: 'es-ES', he: 'he-IL' };
   const TTS = 'speechSynthesis' in window;
   const REC = window.SpeechRecognition || window.webkitSpeechRecognition || null;
   let voices = {};
-  const pick = () => { if (!TTS) return; const all = speechSynthesis.getVoices(); ['ru', 'de', 'tr', 'vi', 'it', 'fr', 'uk', 'fi', 'es'].forEach(l => { const v = all.filter(x => x.lang && x.lang.toLowerCase().startsWith(l)); voices[l] = v.find(x => /google|milena|yuri|katya|anna|helena|markus|petra/i.test(x.name)) || v[0] || null; }); };
+  const pick = () => { if (!TTS) return; const all = speechSynthesis.getVoices(); ['ru', 'de', 'tr', 'vi', 'it', 'fr', 'uk', 'fi', 'es', 'he'].forEach(l => { const v = all.filter(x => x.lang && x.lang.toLowerCase().startsWith(l)); voices[l] = v.find(x => /google|milena|yuri|katya|anna|helena|markus|petra/i.test(x.name)) || v[0] || null; }); };
   if (TTS) { pick(); speechSynthesis.onvoiceschanged = pick; }
   function say(text, lang, slow, onend) {
     if (window.GRVoice) return GRVoice.say(text, lang, { slow, onend });   // one voice, speed and accent everywhere (shared/voice.js)

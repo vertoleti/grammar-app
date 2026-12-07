@@ -255,9 +255,13 @@
   // ---------- shell ----------
   const NAV = [['decks', 'Decks', '<rect x="4" y="6" width="13" height="14" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v12"/>'], ['browse', 'Browse', '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'], ['stats', 'Stats', '<path d="M5 20v-6M12 20V9M19 20V4"/>'], ['settings', 'Settings', '<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M4.2 7.5l2 1.2M17.8 15.3l2 1.2M4.2 16.5l2-1.2M17.8 8.7l2-1.2"/>']];
   const inSession = () => { try { return sessionStorage.getItem('gr-session') === '1'; } catch (e) { return false; } };
-  const homeHref = () => VC.home + (inSession() ? '#today' : '#words');
-  // the app's own tab bar, with Words current: the flashcards are the Words part of the app
+  const homeHref = () => VC.home + (inSession() ? '#today' : COURSE ? '#review' : '#words');
+  // the app's own tab bar, with Words current: the flashcards are the Words part of the app.
+  // Languages with a written course (GR_L.course) have Today · Course · Read · Review · Me, and flashcards live under Review.
+  const COURSE = !!(window.GR_L && GR_L.course);
   const APP = [['today', 'Today', '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>'], ['grammar', 'Grammar', '<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7h6M9 10.5h4"/>'], ['words', 'Words', '<rect x="7" y="3" width="13" height="15" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/><path d="M11 12.5l2.2-6 2.3 6M11.8 10.7h2.9"/>'], ['reading', 'Reading', '<path d="M2.5 5.5C6 4.5 9 5 12 7c3-2 6-2.5 9.5-1.5v13c-3.5-1-6.5-.5-9.5 1.5-3-2-6-2.5-9.5-1.5z"/><path d="M12 7v13"/>'], ['progress', 'Progress', '<path d="M5 20v-6M12 20V9M19 20V4"/>']];
+  const APPC = [APP[0], ['course', 'Course', '<path d="M4 19h4v-4h4v-4h4V7h4"/><path d="M15 4h5v5"/>'], ['read', 'Read', '<path d="M3 6.5C5.5 5.6 8.3 5.8 11 7.3v12c-2.7-1.5-5.5-1.7-8-.8z"/><path d="M11 7.3c1.5-.8 3-1.2 4.5-1.3"/><path d="M15.2 12.5a3 3 0 0 1 6 0v4.2"/>'],
+    ['review', 'Review', '<path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/>'], ['me', 'Me', '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/>']];
   
   // the line under the title: what is waiting today
   function headSub() {
@@ -268,10 +272,10 @@
   }
   function frame(view, title, body, opts = {}) {
     document.body.dataset.view = view;
-    $('app').innerHTML = `${opts.bare ? '' : `<header class="fc-head"><div class="fc-w fc-hrow"><a class="fc-back" href="${homeHref()}" aria-label="${inSession() ? 'Back to today’s session' : 'Back to Words'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><div class="fc-brand"><span class="fc-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="7" width="12.5" height="13" rx="2.2"/><path d="M8 4h10.3A2.2 2.2 0 0 1 20.5 6.2V16"/></svg></span><div><h1>${VC.name}</h1><p class="fc-hsub">${headSub()}</p></div></div>${opts.right || ''}</div>
+    $('app').innerHTML = `${opts.bare ? '' : `<header class="fc-head"><div class="fc-w fc-hrow"><a class="fc-back" href="${homeHref()}" aria-label="${inSession() ? 'Back to today’s session' : COURSE ? 'Back to Review' : 'Back to Words'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><div class="fc-brand"><span class="fc-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="7" width="12.5" height="13" rx="2.2"/><path d="M8 4h10.3A2.2 2.2 0 0 1 20.5 6.2V16"/></svg></span><div><h1>${VC.name}</h1><p class="fc-hsub">${headSub()}</p></div></div>${opts.right || ''}</div>
 <nav class="fc-w fc-tabs" aria-label="Flashcards">${NAV.map(([k, n]) => `<a href="#${k}" ${view === k ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</nav></header>`}
 ${opts.head || ''}<main class="fc-w fc-main">${body}</main>
-${opts.bare ? '' : `<nav class="fc-app" aria-label="Sections">${APP.map(([k, n, ic]) => `<a href="${VC.home}#${k}" ${k === 'words' ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${n}</a>`).join('')}</nav>`}`;
+${opts.bare ? '' : `<nav class="fc-app" aria-label="Sections">${(COURSE ? APPC : APP).map(([k, n, ic]) => `<a href="${VC.home}#${k}" ${k === (COURSE ? 'review' : 'words') ? 'aria-current="page"' : ''}><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${n}</a>`).join('')}</nav>`}`;
     window.scrollTo(0, 0);
   }
   const num = (n, cls, label) => `<div class="fc-num ${cls}"><b>${n}</b><span>${label}</span></div>`;

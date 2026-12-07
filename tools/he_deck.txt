@@ -1,0 +1,251 @@
+# Hebrew core words, by theme. Built into he/vocabulary/decks/he-core.tsv and he-forms.json by tools/build_he_deck.py.
+# @theme <name> starts a theme. Each line: category | term | meaning | options | level | example | example in English
+# options: nouns: m or f, pl=plural (no pl: no plural in use);  adjectives: f=fem,masc pl,fem pl
+#          verbs: b=pattern, root=x-y-z, pres=m,f,m pl,f pl, past=I,he,she,they, fut=I,he,she,they
+#          phrases: none
+
+@theme people
+noun|איש|man|m pl=אנשים|A1|האיש הזה גר לידי.|That man lives next to me.
+noun|אישה|woman, wife|f pl=נשים|A1|האישה שלו רופאה.|His wife is a doctor.
+noun|ילד|boy, child|m pl=ילדים|A1|הילד משחק בחוץ.|The boy is playing outside.
+noun|ילדה|girl|f pl=ילדות|A1|הילדה קוראת ספר.|The girl is reading a book.
+noun|חבר|friend (m.), boyfriend|m pl=חברים|A1|הוא החבר הכי טוב שלי.|He’s my best friend.
+noun|חברה|friend (f.), girlfriend; company|f pl=חברות|A1|היא עובדת בחברה גדולה.|She works for a big company.
+noun|שם|name|m pl=שמות|A1|מה השם שלך?|What’s your name?
+noun|מורה|teacher|m pl=מורים|A1|המורה שלנו נחמדה.|Our teacher is nice.
+noun|תלמיד|pupil, student|m pl=תלמידים|A1|יש עשרים תלמידים בכיתה.|There are twenty pupils in the class.
+noun|סטודנט|university student|m pl=סטודנטים|A1|אני סטודנט באוניברסיטה.|I’m a student at the university.
+noun|שכן|neighbour|m pl=שכנים|A1|השכנים שלנו מאוד נחמדים.|Our neighbours are very nice.
+noun|ארץ|country, land|f pl=ארצות|A1|מאיזו ארץ אתה?|Which country are you from?
+noun|שפה|language|f pl=שפות|A1|הוא מדבר ארבע שפות.|He speaks four languages.
+noun|עברית|Hebrew|f|A1|אני לומד עברית באולפן.|I’m learning Hebrew at the ulpan.
+noun|אנגלית|English|f|A1|את מדברת אנגלית?|Do you speak English?
+adj|נחמד|nice|f=נחמדה,נחמדים,נחמדות|A1|היא בחורה נחמדה.|She’s a nice girl.
+adj|חדש|new|f=חדשה,חדשים,חדשות|A1|אני חדש כאן.|I’m new here.
+adj|צעיר|young|f=צעירה,צעירים,צעירות|A1|הוא עוד צעיר.|He’s still young.
+adj|זקן|old (person)|f=זקנה,זקנים,זקנות|A2|הכלב שלנו כבר זקן.|Our dog is already old.
+verb|לגור|to live (somewhere)|b=paal root=ג-ו-ר pres=גר,גרה,גרים,גרות past=גרתי,גר,גרה,גרו fut=אגור,יגור,תגור,יגורו|A1|אני גר בחיפה.|I live in Haifa.
+verb|לדבר|to speak, talk|b=piel root=ד-ב-ר pres=מדבר,מדברת,מדברים,מדברות past=דיברתי,דיבר,דיברה,דיברו fut=אדבר,ידבר,תדבר,ידברו|A1|אתה מדבר עברית?|Do you speak Hebrew?
+verb|ללמוד|to learn, study|b=paal root=ל-מ-ד pres=לומד,לומדת,לומדים,לומדות past=למדתי,למד,למדה,למדו fut=אלמד,ילמד,תלמד,ילמדו|A1|אני לומד עברית.|I’m learning Hebrew.
+verb|להכיר|to know (a person), get to know|b=hifil root=נ-כ-ר pres=מכיר,מכירה,מכירים,מכירות past=הכרתי,הכיר,הכירה,הכירו fut=אכיר,יכיר,תכיר,יכירו|A1|אתה מכיר את דנה?|Do you know Dana?
+phrase|שלום|hello; goodbye; peace||A1|שלום, מה שלומך?|Hello, how are you?
+phrase|מה שלומך?|how are you?||A1|מה שלומך היום?|How are you today?
+phrase|נעים מאוד|nice to meet you||A1|נעים מאוד, אני רון.|Nice to meet you, I’m Ron.
+phrase|תודה רבה|thank you very much||A1|תודה רבה על העזרה!|Thanks a lot for the help!
+phrase|בבקשה|please; here you are; you’re welcome||A1|קפה, בבקשה.|A coffee, please.
+phrase|סליחה|excuse me, sorry||A1|סליחה, איפה התחנה?|Excuse me, where’s the station?
+phrase|להתראות|goodbye, see you||A1|להתראות, נתראה מחר!|Bye, see you tomorrow!
+
+@theme home
+noun|בית|house, home|m pl=בתים|A1|הבית שלנו קטן.|Our house is small.
+noun|דירה|flat, apartment|f pl=דירות|A1|אנחנו מחפשים דירה.|We’re looking for a flat.
+noun|חדר|room|m pl=חדרים|A1|יש לנו שלושה חדרים.|We have three rooms.
+noun|מטבח|kitchen|m pl=מטבחים|A1|אמא במטבח.|Mum is in the kitchen.
+noun|מרפסת|balcony|f pl=מרפסות|A1|אנחנו שותים קפה במרפסת.|We drink coffee on the balcony.
+noun|שולחן|table|m pl=שולחנות|A1|הספר על השולחן.|The book is on the table.
+noun|כיסא|chair|m pl=כיסאות|A1|יש כיסא פנוי?|Is there a free chair?
+noun|מיטה|bed|f pl=מיטות|A1|המיטה גדולה ונוחה.|The bed is big and comfortable.
+noun|דלת|door|f pl=דלתות|A1|תסגור את הדלת, בבקשה.|Close the door, please.
+noun|חלון|window|m pl=חלונות|A1|אפשר לפתוח את החלון?|Can I open the window?
+noun|משפחה|family|f pl=משפחות|A1|יש לי משפחה גדולה.|I have a big family.
+noun|אבא|dad, father|m pl=אבות|A1|אבא שלי רופא.|My father is a doctor.
+noun|אמא|mum, mother|f pl=אמהות|A1|אמא שלי מורה.|My mother is a teacher.
+noun|אח|brother|m pl=אחים|A1|יש לי אח אחד.|I have one brother.
+noun|אחות|sister; nurse|f pl=אחיות|A1|אחותי גרה בתל אביב.|My sister lives in Tel Aviv.
+noun|הורים|parents|m|A1|ההורים שלי גרים בחיפה.|My parents live in Haifa.
+noun|סבא|grandfather|m|A1|סבא שלי מדבר חמש שפות.|My grandfather speaks five languages.
+noun|סבתא|grandmother|f|A1|סבתא מבשלת מרק.|Grandma is cooking soup.
+noun|בן|son|m pl=בנים|A1|יש להם בן ובת.|They have a son and a daughter.
+noun|בת|daughter|f pl=בנות|A1|הבת שלהם בת חמש.|Their daughter is five.
+adj|גדול|big|f=גדולה,גדולים,גדולות|A1|הבית גדול.|The house is big.
+adj|קטן|small|f=קטנה,קטנים,קטנות|A1|הדירה קטנה אבל נעימה.|The flat is small but nice.
+adj|יפה|beautiful, pretty, nice|f=יפה,יפים,יפות|A1|איזה נוף יפה!|What a beautiful view!
+adj|נקי|clean|f=נקייה,נקיים,נקיות|A1|החדר נקי.|The room is clean.
+verb|לנקות|to clean|b=piel root=נ-ק-ה pres=מנקה,מנקה,מנקים,מנקות past=ניקיתי,ניקה,ניקתה,ניקו fut=אנקה,ינקה,תנקה,ינקו|A1|אני מנקה את הבית ביום שישי.|I clean the house on Friday.
+verb|לישון|to sleep|b=paal root=י-ש-ן pres=ישן,ישנה,ישנים,ישנות past=ישנתי,ישן,ישנה,ישנו fut=אישן,יישן,תישן,יישנו|A1|הילדים ישנים.|The children are asleep.
+
+@theme food
+noun|אוכל|food|m|A1|האוכל כאן טעים.|The food here is tasty.
+noun|לחם|bread|m|A1|אני קונה לחם כל בוקר.|I buy bread every morning.
+noun|מים|water|m|A1|אפשר מים, בבקשה?|Can I have some water, please?
+noun|קפה|coffee|m|A1|אני שותה קפה בלי סוכר.|I drink coffee without sugar.
+noun|תה|tea|m|A1|רוצה תה?|Would you like some tea?
+noun|חלב|milk|m|A1|אין חלב במקרר.|There’s no milk in the fridge.
+noun|ביצה|egg|f pl=ביצים|A1|אני אוכל שתי ביצים בבוקר.|I eat two eggs in the morning.
+noun|גבינה|cheese|f pl=גבינות|A1|הגבינה הזאת טעימה.|This cheese is tasty.
+noun|ירקות|vegetables|m|A1|אני אוכל הרבה ירקות.|I eat a lot of vegetables.
+noun|פרי|fruit|m pl=פירות|A1|הפירות בשוק זולים.|The fruit at the market is cheap.
+noun|עגבנייה|tomato|f pl=עגבניות|A1|קילו עגבניות, בבקשה.|A kilo of tomatoes, please.
+noun|מלפפון|cucumber|m pl=מלפפונים|A1|אני חותך מלפפון לסלט.|I’m cutting a cucumber for the salad.
+noun|עוף|chicken (meat)|m|A1|סבתא מבשלת מרק עוף.|Grandma cooks chicken soup.
+noun|בשר|meat|m|A1|הוא לא אוכל בשר.|He doesn’t eat meat.
+noun|ארוחה|meal|f pl=ארוחות|A1|ארוחת הבוקר מוכנה.|Breakfast is ready.
+noun|מסעדה|restaurant|f pl=מסעדות|A1|יש מסעדה טובה ליד הים.|There’s a good restaurant by the sea.
+noun|שוק|market|m pl=שווקים|A1|אני הולך לשוק ביום שישי.|I go to the market on Friday.
+noun|חשבון|bill; account; arithmetic|m pl=חשבונות|A1|אפשר את החשבון?|Can I have the bill?
+noun|כסף|money; silver|m|A1|אין לי כסף.|I don’t have any money.
+noun|שקל|shekel|m pl=שקלים|A1|זה עולה עשרה שקלים.|It costs ten shekels.
+adj|טעים|tasty, delicious|f=טעימה,טעימים,טעימות|A1|העוגה טעימה מאוד!|The cake is delicious!
+adj|רעב|hungry|f=רעבה,רעבים,רעבות|A1|אני רעב.|I’m hungry.
+adj|יקר|expensive; dear|f=יקרה,יקרים,יקרות|A1|זה יקר מדי.|It’s too expensive.
+adj|זול|cheap|f=זולה,זולים,זולות|A1|בשוק הכול זול יותר.|At the market everything is cheaper.
+verb|לאכול|to eat|b=paal root=א-כ-ל pres=אוכל,אוכלת,אוכלים,אוכלות past=אכלתי,אכל,אכלה,אכלו fut=אוכל,יאכל,תאכל,יאכלו|A1|מה אתה אוכל לארוחת בוקר?|What do you eat for breakfast?
+verb|לשתות|to drink|b=paal root=ש-ת-ה pres=שותה,שותה,שותים,שותות past=שתיתי,שתה,שתתה,שתו fut=אשתה,ישתה,תשתה,ישתו|A1|אני שותה הרבה מים.|I drink a lot of water.
+verb|לקנות|to buy|b=paal root=ק-נ-ה pres=קונה,קונה,קונים,קונות past=קניתי,קנה,קנתה,קנו fut=אקנה,יקנה,תקנה,יקנו|A1|מה קנית בשוק?|What did you buy at the market?
+verb|לבשל|to cook|b=piel root=ב-ש-ל pres=מבשל,מבשלת,מבשלים,מבשלות past=בישלתי,בישל,בישלה,בישלו fut=אבשל,יבשל,תבשל,יבשלו|A1|מי מבשל היום?|Who’s cooking today?
+verb|לשלם|to pay|b=piel root=ש-ל-ם pres=משלם,משלמת,משלמים,משלמות past=שילמתי,שילם,שילמה,שילמו fut=אשלם,ישלם,תשלם,ישלמו|A1|אפשר לשלם בכרטיס?|Can I pay by card?
+verb|להזמין|to order; to invite|b=hifil root=ז-מ-ן pres=מזמין,מזמינה,מזמינים,מזמינות past=הזמנתי,הזמין,הזמינה,הזמינו fut=אזמין,יזמין,תזמין,יזמינו|A1|אני רוצה להזמין שולחן לשניים.|I’d like to book a table for two.
+verb|לעלות|to cost; to go up|b=paal root=ע-ל-ה pres=עולה,עולה,עולים,עולות past=עליתי,עלה,עלתה,עלו fut=אעלה,יעלה,תעלה,יעלו|A1|כמה זה עולה?|How much does it cost?
+
+@theme time
+noun|יום|day|m pl=ימים|A1|יש שבעה ימים בשבוע.|There are seven days in a week.
+noun|לילה|night|m pl=לילות|A1|לילה טוב!|Good night!
+noun|בוקר|morning|m pl=בקרים|A1|בוקר טוב!|Good morning!
+noun|ערב|evening|m pl=ערבים|A1|ערב טוב!|Good evening!
+noun|צהריים|noon, midday|m|A1|נפגש בצהריים.|We’ll meet at noon.
+noun|שבוע|week|m pl=שבועות|A1|בשבוע הבא אני בחופש.|Next week I’m on holiday.
+noun|חודש|month|m pl=חודשים|A1|אני גר כאן שלושה חודשים.|I’ve lived here for three months.
+noun|שנה|year|f pl=שנים|A1|שנה טובה!|Happy new year!
+noun|שעה|hour; o’clock|f pl=שעות|A1|מה השעה?|What time is it?
+noun|דקה|minute|f pl=דקות|A1|חכה דקה!|Wait a minute!
+noun|זמן|time|m pl=זמנים|A1|אין לי זמן עכשיו.|I don’t have time now.
+noun|שבת|Saturday, Shabbat|f pl=שבתות|A1|שבת שלום!|Shabbat shalom!
+noun|סוף שבוע|weekend|m pl=סופי שבוע|A1|מה עשית בסוף השבוע?|What did you do at the weekend?
+noun|עבודה|work, job|f pl=עבודות|A1|אני נוסע לעבודה באוטובוס.|I go to work by bus.
+phrase|היום|today||A1|מה אתה עושה היום?|What are you doing today?
+phrase|מחר|tomorrow||A1|נתראה מחר.|See you tomorrow.
+phrase|אתמול|yesterday||A1|אתמול היה חם.|Yesterday it was hot.
+phrase|עכשיו|now||A1|אני עסוק עכשיו.|I’m busy now.
+phrase|תמיד|always||A1|הוא תמיד מאחר.|He’s always late.
+phrase|אף פעם|never||A2|אני אף פעם לא שותה קפה בערב.|I never drink coffee in the evening.
+verb|לקום|to get up|b=paal root=ק-ו-ם pres=קם,קמה,קמים,קמות past=קמתי,קם,קמה,קמו fut=אקום,יקום,תקום,יקומו|A1|אני קם בשש וחצי.|I get up at half past six.
+verb|להתחיל|to begin, start|b=hifil root=ת-ח-ל pres=מתחיל,מתחילה,מתחילים,מתחילות past=התחלתי,התחיל,התחילה,התחילו fut=אתחיל,יתחיל,תתחיל,יתחילו|A1|השיעור מתחיל בשמונה.|The lesson starts at eight.
+verb|לעבוד|to work|b=paal root=ע-ב-ד pres=עובד,עובדת,עובדים,עובדות past=עבדתי,עבד,עבדה,עבדו fut=אעבוד,יעבוד,תעבוד,יעבדו|A1|היא עובדת בבנק.|She works in a bank.
+verb|להתלבש|to get dressed|b=hitpael root=ל-ב-ש pres=מתלבש,מתלבשת,מתלבשים,מתלבשות past=התלבשתי,התלבש,התלבשה,התלבשו fut=אתלבש,יתלבש,תתלבש,יתלבשו|A1|הוא מתלבש מהר.|He gets dressed quickly.
+verb|להתקלח|to have a shower|b=hitpael root=ק-ל-ח pres=מתקלח,מתקלחת,מתקלחים,מתקלחות past=התקלחתי,התקלח,התקלחה,התקלחו fut=אתקלח,יתקלח,תתקלח,יתקלחו|A1|אני מתקלח בבוקר.|I shower in the morning.
+verb|לחכות|to wait|b=piel root=ח-כ-ה pres=מחכה,מחכה,מחכים,מחכות past=חיכיתי,חיכה,חיכתה,חיכו fut=אחכה,יחכה,תחכה,יחכו|A1|אני מחכה לך בתחנה.|I’m waiting for you at the station.
+
+@theme leisure
+noun|סרט|film|m pl=סרטים|A1|ראית את הסרט החדש?|Have you seen the new film?
+noun|ספר|book|m pl=ספרים|A1|אני קורא ספר מעניין.|I’m reading an interesting book.
+noun|מוזיקה|music|f|A1|אני אוהב מוזיקה ישראלית.|I like Israeli music.
+noun|שיר|song; poem|m pl=שירים|A1|זה השיר האהוב עליי.|It’s my favourite song.
+noun|ים|sea|m pl=ימים|A1|בקיץ אנחנו הולכים לים.|In summer we go to the beach.
+noun|חוף|beach, shore|m pl=חופים|A1|החוף מלא אנשים.|The beach is full of people.
+noun|טיול|trip, hike|m pl=טיולים|A1|יצאנו לטיול בצפון.|We went on a trip up north.
+noun|מסיבה|party|f pl=מסיבות|A1|המסיבה הייתה מעולה.|The party was great.
+noun|חופש|holiday, vacation; freedom|m|A1|בחופש אנחנו נוסעים לאילת.|In the holidays we’re going to Eilat.
+noun|כדורגל|football|m|A1|הילדים משחקים כדורגל.|The children are playing football.
+adj|מעניין|interesting|f=מעניינת,מעניינים,מעניינות|A1|הספר מעניין מאוד.|The book is very interesting.
+adj|שמח|happy, glad|f=שמחה,שמחים,שמחות|A1|אני שמח לראות אותך!|I’m glad to see you!
+adj|עייף|tired|f=עייפה,עייפים,עייפות|A1|אני עייף אחרי העבודה.|I’m tired after work.
+verb|לאהוב|to love, like|b=paal root=א-ה-ב pres=אוהב,אוהבת,אוהבים,אוהבות past=אהבתי,אהב,אהבה,אהבו fut=אוהב,יאהב,תאהב,יאהבו|A1|אני אוהב לקרוא.|I love reading.
+verb|לקרוא|to read; to call|b=paal root=ק-ר-א pres=קורא,קוראת,קוראים,קוראות past=קראתי,קרא,קראה,קראו fut=אקרא,יקרא,תקרא,יקראו|A1|היא קוראת עיתון.|She’s reading a newspaper.
+verb|לשמוע|to hear, listen|b=paal root=ש-מ-ע pres=שומע,שומעת,שומעים,שומעות past=שמעתי,שמע,שמעה,שמעו fut=אשמע,ישמע,תשמע,ישמעו|A1|אני שומע מוזיקה.|I’m listening to music.
+verb|לראות|to see, watch|b=paal root=ר-א-ה pres=רואה,רואה,רואים,רואות past=ראיתי,ראה,ראתה,ראו fut=אראה,יראה,תראה,יראו|A1|ראיתי סרט טוב.|I saw a good film.
+verb|לשחק|to play|b=piel root=ש-ח-ק pres=משחק,משחקת,משחקים,משחקות past=שיחקתי,שיחק,שיחקה,שיחקו fut=אשחק,ישחק,תשחק,ישחקו|A1|הילדים משחקים בפארק.|The children are playing in the park.
+verb|לשיר|to sing|b=paal root=ש-י-ר pres=שר,שרה,שרים,שרות past=שרתי,שר,שרה,שרו fut=אשיר,ישיר,תשיר,ישירו|A1|היא שרה יפה.|She sings beautifully.
+verb|לשחות|to swim|b=paal root=ש-ח-ה pres=שוחה,שוחה,שוחים,שוחות past=שחיתי,שחה,שחתה,שחו fut=אשחה,ישחה,תשחה,ישחו|A1|אתה יודע לשחות?|Can you swim?
+verb|לטייל|to travel around, hike, go for a walk|b=piel root=ט-י-ל pres=מטייל,מטיילת,מטיילים,מטיילות past=טיילתי,טייל,טיילה,טיילו fut=אטייל,יטייל,תטייל,יטיילו|A1|בשבת טיילנו בנחל.|On Saturday we went for a walk along a stream.
+
+@theme city
+noun|עיר|city, town|f pl=ערים|A1|ירושלים היא עיר עתיקה.|Jerusalem is an old city.
+noun|רחוב|street|m pl=רחובות|A1|אני גר ברחוב הרצל.|I live on Herzl Street.
+noun|כיכר|square|f pl=כיכרות|A2|נפגש בכיכר.|Let’s meet at the square.
+noun|תחנה|station, stop|f pl=תחנות|A1|איפה התחנה?|Where’s the stop?
+noun|בנק|bank|m pl=בנקים|A1|הבנק סגור בשבת.|The bank is closed on Saturday.
+noun|חנות|shop|f pl=חנויות|A1|החנות פתוחה עד שמונה.|The shop is open until eight.
+noun|בית קפה|café|m pl=בתי קפה|A1|נשב בבית קפה?|Shall we sit in a café?
+noun|בית ספר|school|m pl=בתי ספר|A1|הילדים בבית הספר.|The children are at school.
+noun|בית חולים|hospital|m pl=בתי חולים|A2|היא עובדת בבית חולים.|She works in a hospital.
+noun|פארק|park|m pl=פארקים|A1|יש פארק גדול ליד הבית.|There’s a big park near the house.
+noun|רמזור|traffic light|m pl=רמזורים|A2|תפנה ימינה ברמזור.|Turn right at the traffic lights.
+noun|פינה|corner|f pl=פינות|A2|המכולת בפינה.|The corner shop is on the corner.
+phrase|ימינה|to the right||A1|תפנה ימינה.|Turn right.
+phrase|שמאלה|to the left||A1|אחרי הבנק תפני שמאלה.|After the bank turn left.
+phrase|ישר|straight on; straight||A1|תלך ישר עד הכיכר.|Go straight on to the square.
+phrase|ליד|next to, near||A1|הבית שלי ליד הים.|My house is near the sea.
+phrase|רחוק|far||A1|זה רחוק מכאן?|Is it far from here?
+phrase|קרוב|near, close||A1|התחנה קרובה.|The station is close.
+verb|ללכת|to go, walk|b=paal root=ה-ל-ך pres=הולך,הולכת,הולכים,הולכות past=הלכתי,הלך,הלכה,הלכו fut=אלך,ילך,תלך,ילכו|A1|אני הולך ברגל.|I’m going on foot.
+verb|להגיע|to arrive, get to|b=hifil root=נ-ג-ע pres=מגיע,מגיעה,מגיעים,מגיעות past=הגעתי,הגיע,הגיעה,הגיעו fut=אגיע,יגיע,תגיע,יגיעו|A1|איך מגיעים לתחנה?|How do you get to the station?
+verb|לפנות|to turn|b=paal root=פ-נ-ה pres=פונה,פונה,פונים,פונות past=פניתי,פנה,פנתה,פנו fut=אפנה,יפנה,תפנה,יפנו|A2|תפנה שמאלה ברמזור.|Turn left at the lights.
+verb|לחפש|to look for|b=piel root=ח-פ-ש pres=מחפש,מחפשת,מחפשים,מחפשות past=חיפשתי,חיפש,חיפשה,חיפשו fut=אחפש,יחפש,תחפש,יחפשו|A1|אני מחפש את הבנק.|I’m looking for the bank.
+
+@theme travel
+noun|אוטובוס|bus|m pl=אוטובוסים|A1|האוטובוס מגיע בעוד חמש דקות.|The bus arrives in five minutes.
+noun|רכבת|train|f pl=רכבות|A1|נסענו ברכבת לחיפה.|We went to Haifa by train.
+noun|מונית|taxi|f pl=מוניות|A1|נזמין מונית.|We’ll call a taxi.
+noun|מטוס|plane|m pl=מטוסים|A1|המטוס יוצא בשש.|The plane leaves at six.
+noun|כרטיס|ticket; card|m pl=כרטיסים|A1|צריך כרטיס לאוטובוס?|Do you need a ticket for the bus?
+noun|מלון|hotel|m pl=מלונות|A1|המלון קרוב לים.|The hotel is close to the sea.
+noun|מזוודה|suitcase|f pl=מזוודות|A2|המזוודה כבדה מדי.|The suitcase is too heavy.
+noun|דרכון|passport|m pl=דרכונים|A2|אל תשכח את הדרכון!|Don’t forget your passport!
+noun|נמל תעופה|airport|m pl=נמלי תעופה|A2|נפגש בנמל התעופה.|We’ll meet at the airport.
+noun|מפה|map|f pl=מפות|A1|יש לך מפה של העיר?|Do you have a map of the city?
+noun|צפון|north|m|A1|הם גרים בצפון.|They live in the north.
+noun|דרום|south|m|A1|אילת בדרום.|Eilat is in the south.
+verb|לנסוע|to travel, go (by vehicle)|b=paal root=נ-ס-ע pres=נוסע,נוסעת,נוסעים,נוסעות past=נסעתי,נסע,נסעה,נסעו fut=אסע,ייסע,תיסע,ייסעו|A1|אנחנו נוסעים לירושלים.|We’re going to Jerusalem.
+verb|לטוס|to fly|b=paal root=ט-ו-ס pres=טס,טסה,טסים,טסות past=טסתי,טס,טסה,טסו fut=אטוס,יטוס,תטוס,יטוסו|A1|אני טס לאילת מחר.|I’m flying to Eilat tomorrow.
+verb|לצאת|to go out, leave|b=paal root=י-צ-א pres=יוצא,יוצאת,יוצאים,יוצאות past=יצאתי,יצא,יצאה,יצאו fut=אצא,ייצא,תצא,ייצאו|A1|האוטובוס יוצא בשבע.|The bus leaves at seven.
+verb|לבוא|to come|b=paal root=ב-ו-א pres=בא,באה,באים,באות past=באתי,בא,באה,באו fut=אבוא,יבוא,תבוא,יבואו|A1|אתה בא איתנו?|Are you coming with us?
+verb|לחזור|to come back, return|b=paal root=ח-ז-ר pres=חוזר,חוזרת,חוזרים,חוזרות past=חזרתי,חזר,חזרה,חזרו fut=אחזור,יחזור,תחזור,יחזרו|A1|מתי אתה חוזר הביתה?|When are you coming back home?
+verb|להחליט|to decide|b=hifil root=ח-ל-ט pres=מחליט,מחליטה,מחליטים,מחליטות past=החלטתי,החליט,החליטה,החליטו fut=אחליט,יחליט,תחליט,יחליטו|A2|החלטנו לנסוע ברכבת.|We decided to go by train.
+
+@theme health
+noun|רופא|doctor|m pl=רופאים|A1|אני צריך ללכת לרופא.|I need to go to the doctor.
+noun|ראש|head|m pl=ראשים|A1|יש לי כאב ראש.|I have a headache.
+noun|גרון|throat|m|A2|כואב לי הגרון.|My throat hurts.
+noun|בטן|stomach, belly|f|A2|כואבת לי הבטן.|I have a stomach ache.
+noun|יד|hand, arm|f pl=ידיים|A1|תרים את היד.|Raise your hand.
+noun|רגל|leg, foot|f pl=רגליים|A1|כואבת לי הרגל.|My leg hurts.
+noun|עין|eye|f pl=עיניים|A1|יש לה עיניים כחולות.|She has blue eyes.
+noun|חום|temperature, fever; heat|m|A2|יש לי חום.|I have a temperature.
+noun|כאב|pain|m pl=כאבים|A2|יש לי כאב גב.|I have back pain.
+noun|תרופה|medicine|f pl=תרופות|A2|קח את התרופה אחרי האוכל.|Take the medicine after food.
+noun|תור|appointment; queue|m pl=תורים|A2|קבעתי תור לרופאה.|I made an appointment with the doctor.
+noun|בית מרקחת|pharmacy|m pl=בתי מרקחת|A2|בית המרקחת פתוח עד עשר.|The pharmacy is open until ten.
+adj|חולה|ill, sick|f=חולה,חולים,חולות|A1|אני חולה היום.|I’m ill today.
+adj|בריא|healthy|f=בריאה,בריאים,בריאות|A1|הוא אוכל אוכל בריא.|He eats healthy food.
+verb|לכאוב|to hurt|b=paal root=כ-א-ב pres=כואב,כואבת,כואבים,כואבות past=כאבתי,כאב,כאבה,כאבו fut=אכאב,יכאב,תכאב,יכאבו|A2|כואב לי הראש.|My head hurts.
+verb|להרגיש|to feel|b=hifil root=ר-ג-ש pres=מרגיש,מרגישה,מרגישים,מרגישות past=הרגשתי,הרגיש,הרגישה,הרגישו fut=ארגיש,ירגיש,תרגיש,ירגישו|A2|אני מרגיש יותר טוב.|I feel better.
+verb|לנוח|to rest|b=paal root=נ-ו-ח pres=נח,נחה,נחים,נחות past=נחתי,נח,נחה,נחו fut=אנוח,ינוח,תנוח,ינוחו|A2|אתה צריך לנוח.|You need to rest.
+verb|להתקשר|to phone, call|b=hitpael root=ק-ש-ר pres=מתקשר,מתקשרת,מתקשרים,מתקשרות past=התקשרתי,התקשר,התקשרה,התקשרו fut=אתקשר,יתקשר,תתקשר,יתקשרו|A2|התקשרתי לקופת החולים.|I phoned the health fund.
+
+@theme work
+noun|משרד|office; ministry|m pl=משרדים|A1|המשרד בקומה השלישית.|The office is on the third floor.
+noun|מנהל|manager|m pl=מנהלים|A2|המנהלת שלי נחמדה.|My manager is nice.
+noun|פגישה|meeting|f pl=פגישות|A2|יש לי פגישה בעשר.|I have a meeting at ten.
+noun|משכורת|salary|f pl=משכורות|A2|המשכורת לא גבוהה.|The salary isn’t high.
+noun|ניסיון|experience; attempt|m pl=ניסיונות|B1|יש לי ניסיון של חמש שנים.|I have five years’ experience.
+noun|ראיון|interview|m pl=ראיונות|B1|מחר יש לי ראיון עבודה.|Tomorrow I have a job interview.
+noun|מחשב|computer|m pl=מחשבים|A1|אני עובד כל היום מול המחשב.|I work in front of the computer all day.
+noun|אוניברסיטה|university|f pl=אוניברסיטאות|A1|היא לומדת באוניברסיטה.|She studies at the university.
+noun|מבחן|test, exam|m pl=מבחנים|A2|יש לי מבחן ביום ראשון.|I have a test on Sunday.
+noun|צוות|team, staff|m pl=צוותים|B1|אני עובד טוב בצוות.|I work well in a team.
+adj|עסוק|busy|f=עסוקה,עסוקים,עסוקות|A1|אני עסוק מאוד השבוע.|I’m very busy this week.
+adj|קשה|hard, difficult|f=קשה,קשים,קשות|A1|העבודה קשה.|The work is hard.
+adj|קל|easy, light|f=קלה,קלים,קלות|A1|המבחן היה קל.|The test was easy.
+verb|ללמד|to teach|b=piel root=ל-מ-ד pres=מלמד,מלמדת,מלמדים,מלמדות past=לימדתי,לימד,לימדה,לימדו fut=אלמד,ילמד,תלמד,ילמדו|A2|היא מלמדת עברית.|She teaches Hebrew.
+verb|להבין|to understand|b=hifil root=ב-י-ן pres=מבין,מבינה,מבינים,מבינות past=הבנתי,הבין,הבינה,הבינו fut=אבין,יבין,תבין,יבינו|A1|אני לא מבין.|I don’t understand.
+verb|לכתוב|to write|b=paal root=כ-ת-ב pres=כותב,כותבת,כותבים,כותבות past=כתבתי,כתב,כתבה,כתבו fut=אכתוב,יכתוב,תכתוב,יכתבו|A1|אני כותב מייל.|I’m writing an email.
+verb|לעזור|to help|b=paal root=ע-ז-ר pres=עוזר,עוזרת,עוזרים,עוזרות past=עזרתי,עזר,עזרה,עזרו fut=אעזור,יעזור,תעזור,יעזרו|A1|אפשר לעזור לך?|Can I help you?
+verb|להתכונן|to prepare (yourself)|b=hitpael root=כ-ו-ן pres=מתכונן,מתכוננת,מתכוננים,מתכוננות past=התכוננתי,התכונן,התכוננה,התכוננו fut=אתכונן,יתכונן,תתכונן,יתכוננו|B1|אני מתכונן לראיון.|I’m preparing for the interview.
+
+@theme society
+noun|מדינה|state, country|f pl=מדינות|A2|ישראל היא מדינה קטנה.|Israel is a small country.
+noun|ממשלה|government|f pl=ממשלות|B1|הממשלה החליטה להעלות מסים.|The government decided to raise taxes.
+noun|חדשות|news|f|A2|שמעת את החדשות?|Did you hear the news?
+noun|עיתון|newspaper|m pl=עיתונים|A1|אני קורא עיתון כל בוקר.|I read a newspaper every morning.
+noun|בחירות|elections|f|B1|הבחירות בעוד חודש.|The elections are in a month.
+noun|חג|holiday, festival|m pl=חגים|A1|חג שמח!|Happy holiday!
+noun|היסטוריה|history|f|A2|אני אוהב היסטוריה.|I love history.
+noun|דעה|opinion|f pl=דעות|B1|מה דעתך?|What’s your opinion?
+noun|בעיה|problem|f pl=בעיות|A1|אין בעיה!|No problem!
+noun|עולה חדש|new immigrant|m pl=עולים חדשים|B1|הוא עולה חדש מצרפת.|He’s a new immigrant from France.
+adj|חשוב|important|f=חשובה,חשובים,חשובות|A2|זה חשוב מאוד.|This is very important.
+adj|עתיק|ancient, old (thing)|f=עתיקה,עתיקים,עתיקות|A2|ירושלים היא עיר עתיקה.|Jerusalem is an ancient city.
+verb|לחשוב|to think|b=paal root=ח-ש-ב pres=חושב,חושבת,חושבים,חושבות past=חשבתי,חשב,חשבה,חשבו fut=אחשוב,יחשוב,תחשוב,יחשבו|A1|אני חושב שאתה צודק.|I think you’re right.
+verb|להסכים|to agree|b=hifil root=ס-כ-ם pres=מסכים,מסכימה,מסכימים,מסכימות past=הסכמתי,הסכים,הסכימה,הסכימו fut=אסכים,יסכים,תסכים,יסכימו|B1|אני לא מסכים איתך.|I don’t agree with you.
+verb|להשתנות|to change (itself)|b=hitpael root=ש-נ-ה pres=משתנה,משתנה,משתנים,משתנות past=השתניתי,השתנה,השתנתה,השתנו fut=אשתנה,ישתנה,תשתנה,ישתנו|B1|העיר השתנתה מאוד.|The city has changed a lot.
+verb|להיבנות|to be built|b=nifal root=ב-נ-ה pres=נבנה,נבנית,נבנים,נבנות past=נבניתי,נבנה,נבנתה,נבנו fut=איבנה,ייבנה,תיבנה,ייבנו|B1|הבניין נבנה לפני מאה שנה.|The building was built a hundred years ago.

@@ -70,7 +70,7 @@ ${extra.length ? `<h3 class="sh">More reading</h3><ul class="ulinks">${extra.map
     const items = [];
     G.d.forEach(d => { const x = K.split(d), ln = line(x.line), t = s.topics.find(y => y.d === d) || {};
       items.push({ h: `../${ln.href || ''}#${x.topic}${x.sub ? '/' + x.sub : ''}`, t: `Drill: ${topicName(ln, x.topic, x.sub)}`, sub: `${ln.en || ''}`, st: t.st || 'new', pct: t.pct }); });
-    const tab = G.tab ? (line('de-tables').modes || []).find(m => m.k === G.tab) : null;
+    const tab = G.tab ? (line(L + '-tables').modes || []).find(m => m.k === G.tab) : null;
     if (tab) items.push({ h: `../tables/#${G.tab}`, t: `Table: ${tab.name}`, sub: 'Fill in the forms' });
     if (G.genus) items.push({ h: '../genus/', t: 'der · die · das', sub: 'A fast drill for the gender of common nouns' });
     items.push({ h: '../sentences/', t: 'Whole sentences', sub: 'Translate, order and write whole sentences' });

@@ -1,0 +1,141 @@
+# Verbs {#verbs}
+
+## The present tense {#present}
+
+The present has four forms, chosen by gender and number; the person doesn’t matter. אני כותב, אתה כותב and הוא כותב are all the same form. A woman says אני כותבת.
+
+| | Masculine | Feminine |
+| one (I, you, he / she) | כותב | כותבת |
+| several (we, you, they) | כותבים | כותבות |
+
+There is no “to be” in the present: אני מורה = I am a teacher, הבית גדול = the house is big.
+
+> דנה כותבת מכתב. — Dana is writing a letter.
+> אתה הולך הביתה? — Are you going home?
+> הבנות שומעות מוזיקה. — The girls are listening to music.
+
+@for he-pres:paal
+
+## The present in other patterns {#present-patterns}
+
+| Pattern | Infinitive | he | she | they (m.) | they (f.) |
+| פעל ע״ו | לגור | גר | גרה | גרים | גרות |
+| פעל ל״ה | לקנות | קונה | קונה | קונים | קונות |
+| פיעל | לדבר | מדבר | מדברת | מדברים | מדברות |
+| הפעיל | להזמין | מזמין | מזמינה | מזמינים | מזמינות |
+| התפעל | להתלבש | מתלבש | מתלבשת | מתלבשים | מתלבשות |
+
+Pi’el, hif’il and hitpa’el all start with מ־ in the present; hitpa’el with מת־. In verbs like קונה the masculine and feminine are written the same (koneh, konah).
+
+> רון גר בירושלים. — Ron lives in Jerusalem.
+> סבא מדבר חמש שפות. — Grandpa speaks five languages.
+> היא מבינה הכול. — She understands everything.
+> הילד מתלבש לבד. — The boy gets dressed by himself.
+
+@for he-pres:ayin, he-pres:lamedhe, he-pres:piel, he-pres:hifil, he-pres:hitpael
+
+## The past tense {#past}
+
+The past adds an ending for each person, so the pronoun can be left out: כתבתי = I wrote. הוא has no ending.
+
+| Person | Ending | כתב (pa’al) | דיבר (pi’el) |
+| אני | -תי | כתבתי | דיברתי |
+| אתה | -ת | כתבת | דיברת |
+| את | -ת | כתבת | דיברת |
+| הוא | — | כתב | דיבר |
+| היא | -ה | כתבה | דיברה |
+| אנחנו | -נו | כתבנו | דיברנו |
+| אתם, אתן | -תם, -תן | כתבתם | דיברתם |
+| הם, הן | -ו | כתבו | דיברו |
+
+## היה: was, had {#haya}
+
+להיות has no present but a full past: הייתי, היית, היית, היה, הייתה, היינו, הייתם, היו. “There was” and “I had” use it with the thing as the subject, so it agrees with that thing:
+
+> היה לי כלב. — I had a dog.
+> הייתה לנו בעיה. — We had a problem.
+> היו הרבה אנשים. — There were a lot of people.
+
+@for he-past:paal, he-past:haya
+
+## The past in other patterns {#past-patterns}
+
+| | קנה | הזמין | התלבש |
+| אני | קניתי | הזמנתי | התלבשתי |
+| הוא | קנה | הזמין | התלבש |
+| היא | קנתה | הזמינה | התלבשה |
+| אנחנו | קנינו | הזמנו | התלבשנו |
+| הם | קנו | הזמינו | התלבשו |
+
+Hif’il keeps its י only with הוא, היא and הם. Verbs like לקנות have -י- before the endings, and -תה with היא.
+
+@for he-past:lamedhe, he-past:piel, he-past:hifil, he-past:hitpael
+
+## The future tense {#future}
+
+The future marks the person at the front, and for some persons at the end too.
+
+| Person | Prefix and ending | כתב | קנה | דיבר | הזמין |
+| אני | א־ | אכתוב | אקנה | אדבר | אזמין |
+| אתה | ת־ | תכתוב | תקנה | תדבר | תזמין |
+| את | ת־ …י | תכתבי | תקני | תדברי | תזמיני |
+| הוא | י־ | יכתוב | יקנה | ידבר | יזמין |
+| היא | ת־ | תכתוב | תקנה | תדבר | תזמין |
+| אנחנו | נ־ | נכתוב | נקנה | נדבר | נזמין |
+| אתם | ת־ …ו | תכתבו | תקנו | תדברו | תזמינו |
+| הם | י־ …ו | יכתבו | יקנו | ידברו | יזמינו |
+
+אתה and היא share one form. In speech, the future also gives polite orders: תשב, בבקשה (sit down, please).
+
+> מחר אכתוב לך. — Tomorrow I’ll write to you.
+> השיעור יתחיל בעוד חמש דקות. — The lesson will start in five minutes.
+
+@for he-fut:paal, he-fut:lamedhe, he-fut:piel, he-fut:hifil
+
+## The infinitive {#infinitive}
+
+The infinitive starts with ל־ and never changes. It follows verbs and words like רוצה, צריך, יכול, מתחיל, and the impersonal אפשר, מותר, אסור.
+
+| Pattern | Infinitive |
+| פעל | לכתוב, ללמוד, לגור, לקנות |
+| פיעל | לדבר, לשלם |
+| הפעיל | להזמין, להתחיל |
+| התפעל | להתלבש, להתקשר |
+
+> אני רוצה ללמוד עברית. — I want to learn Hebrew.
+> אסור לעשן כאן. — Smoking is forbidden here.
+
+@for he-fut:inf
+
+## The verb patterns (בניינים) {#binyanim}
+
+A root goes into one of seven patterns, and the pattern changes the meaning in a fairly regular way.
+
+| Pattern | Present | Typical meaning | Example |
+| פעל | כותב | the basic action | לומד — learns |
+| נפעל | נכתב | passive of pa’al, or it happens by itself | נכתב — is written |
+| פיעל | מדבר | often a stronger or causing action | מלמד — teaches |
+| פועל | מדובר | passive of pi’el | נוקה — was cleaned |
+| הפעיל | מזמין | making someone do it | מראה — shows (makes see) |
+| הופעל | מוזמן | passive of hif’il | הוחלט — was decided |
+| התפעל | מתלבש | to yourself, or each other | מתלבש — gets dressed |
+
+> הילדים לומדים, והמורה מלמד אותם. — The children learn, and the teacher teaches them.
+> אמא הלבישה את התינוק, ואחר כך התלבשה. — Mum dressed the baby, and then got dressed.
+
+@for he-binyan:act, he-binyan:refl
+
+## The passive {#passive}
+
+Each active pattern has a passive partner. In everyday Hebrew the passive is less common than in English: Hebrew often says “they” instead (אומרים ש… = it is said that …).
+
+| Active | Passive |
+| כתב — wrote | נכתב — was written |
+| בנה — built | נבנה — was built |
+| ניקה — cleaned | נוקה — was cleaned |
+| החליט — decided | הוחלט — was decided |
+
+> הבית נבנה לפני מאה שנה. — The house was built a hundred years ago.
+> הדלת נפתחה פתאום. — The door suddenly opened.
+
+@for he-binyan:pass

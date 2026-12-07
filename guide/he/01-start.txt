@@ -1,0 +1,75 @@
+# How to use this guide {#start}
+
+## Reading the guide {#reading}
+
+Each section gives the idea first, then a table, then examples. Hebrew is in the tables and example lines; English follows a dash. After a wrong answer in an exercise, **Rule** opens the section that explains it.
+
+Hebrew is written from right to left, and usually without vowel points. The examples here are written the way you will see Hebrew in Israel: plain letters, in the full spelling that adds ו and י as vowel letters (כתיב מלא).
+
+| Term | Meaning |
+| root (שורש) | the three consonants that carry a word’s core meaning: כ־ת־ב (writing) in כתב, מכתב, כתובת |
+| pattern (בניין) | one of seven verb patterns that put a root into a verb: כתב, הכתיב, התכתב |
+| construct state (סמיכות) | two nouns joined into one idea: בית ספר (a school, “house of book”) |
+| gender | every noun is masculine or feminine; adjectives and verbs agree with it |
+| the article ה | “the”, written as one letter joined to the word: הבית |
+
+# Letters and sounds {#sounds}
+
+## The alphabet {#alphabet}
+
+Hebrew has 22 letters, all consonants. Five have a special shape at the end of a word (ך ם ן ף ץ). Some letters that once sounded different now sound the same, so you learn which one each word uses.
+
+| Letter | Name | Sound | Example |
+| א | alef | silent, or a light catch in the voice | _אני_ (ani) |
+| ב | bet / vet | b, or v | _בית, אוהב_ |
+| ג | gimel | g | _גדול_ |
+| ד | dalet | d | _דלת_ |
+| ה | he | h, silent at the end of a word | _הוא, תודה_ |
+| ו | vav | v, or the vowel o / u | _ורד, שלום, שוק_ |
+| ז | zayin | z | _זמן_ |
+| ח | chet | ch as in “loch” | _חבר_ |
+| ט | tet | t | _טוב_ |
+| י | yod | y, or the vowel i | _ילד, שיר_ |
+| כ ך | kaf / chaf | k, or ch as in “loch” | _כן, לך_ |
+| ל | lamed | l | _לחם_ |
+| מ ם | mem | m | _מים_ |
+| נ ן | nun | n | _נעים, כן_ |
+| ס | samech | s | _ספר_ |
+| ע | ayin | like א | _עברית_ |
+| פ ף | pe / fe | p, or f | _פה, כסף_ |
+| צ ץ | tsadi | ts | _צהריים, ארץ_ |
+| ק | kof | k | _קפה_ |
+| ר | resh | r, said in the throat | _ראש_ |
+| ש | shin / sin | sh, sometimes s | _שלום, ישראל_ |
+| ת | tav | t | _תודה_ |
+
+!! Letters that sound the same today: ט and ת (t), כּ and ק (k), ח and כ (ch), ב and ו (v), א and ע. When you learn a new word, notice which one it uses.
+
+## Reading without vowels {#vowels}
+
+Vowel points (ניקוד) appear in children’s books, poetry and dictionaries, but not in everyday Hebrew. Two letters help: ו stands for o or u, and י for i (sometimes e). The vowels a and e are usually not written at all, so you learn the shape of each word.
+
+| Written | Said | Meaning |
+| ספר | sefer | book |
+| שלום | shalom | hello, peace |
+| שוק | shuk | market |
+| שיר | shir | song |
+| ילד | yeled | boy, child |
+| מכתב | michtav | letter |
+
+Context does the rest. ספר alone could be sefer (book), sapar (barber) or siper (he told), but in a sentence there is only one choice.
+
+> אני קורא ספר. — I’m reading a book.
+> הוא סיפר לי סיפור. — He told me a story.
+
+## Roots and patterns {#roots}
+
+Most Hebrew words are built from a root of three consonants put into a pattern. Once you know a root, you can guess many words: כ־ת־ב (writing) gives כתב (he wrote), מכתב (a letter), כתובת (an address), הכתיב (he dictated). ל־מ־ד (learning) gives לומד (learns), מלמד (teaches), תלמיד (pupil).
+
+| Root | Words |
+| כ־ת־ב | כותב, מכתב, כתובת, כתבה |
+| ל־מ־ד | לומד, מלמד, תלמיד, למידה |
+| ס־פ־ר | ספר, סיפר, ספרייה, מספר |
+| ד־ב־ר | דיבר, דבר, מדבר |
+
+Verbs come in seven patterns (בניינים), each with its own shape and a typical meaning. The chapter on verbs explains them.

@@ -2,6 +2,15 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v80 · A Hebrew course (December 2026)
+
+- **Hebrew (`he/`), built like the German course**: 10 units from A1 to B1 (`he/curriculum.js`), 34 grammar lessons, each unit with a can-do goal, a words theme, a text with a culture note, a phrasebook dialogue, a writing task, pronunciation and a checkpoint badge. Home page with Today · Course · Read · Review · Me.
+- **Grammar**: 8 lines and 251 drill sentences written by hand (`he/<line>/data.js`): the basics (זה/זאת, gender, ה, adjectives with ה, את, יש/אין), the present, past and future in every pattern, the infinitive, prepositions with endings, numbers and the construct state, sentences (question words, ש/כי/אם/כש, לא/אין/אל, comparison) and the verb patterns with the passive. Items never offer two forms that are spelled the same (קונה he/she, כתבת you m./f., תכתוב you/she). Pages: `tools/build_he.py`.
+- **Also**: whole sentences (48 to translate, 16 mistakes to find), verb and preposition tables, a four-chapter grammar guide (`guide/he/`), 12 graded texts with questions, 7 phrasebook situations, 10 writing tasks with model answers, 6 pronunciation sets, and 226 flashcards with present, past and future tables (`tools/he_deck.txt`, `tools/build_he_deck.py`). Mock exam, dictionary, weekly review, mistakes analysis and Read & listen work as in the other languages.
+- **Right to left**: `[lang="he"]` text runs right to left inside the English pages (`shared/theme.css`, `GR_L.rtl`), and Hebrew phrases inside English sentences of the guide are isolated so they keep their order. Typing ignores vowel points and accepts a normal letter for a final one (ם → מ).
+- Flashcards in a course language (German, Hebrew) show the course tab bar, with flashcards under Review.
+- Tests: `tools/test_he.py`.
+
 ## v79 · Today that adds up; Read & listen (December 2026)
 
 - **Today agrees with the pages it opens.** Review counts only what is due now, each kind counted the way its page counts it: grammar rules due, open grammar mistakes from the lines in the daily mix (sentences that were since rewritten are dropped once a day, and harder-task mistakes stay with the harder tasks), flashcards due now (forgotten cards are among them), harder tasks and sentences due. Words you forgot before and nouns to repeat moved to “Mistakes to practise any time” on Review. Before, Today could say “8 due” while the mistakes page said “No open mistakes” and the flashcards “Nothing due”.

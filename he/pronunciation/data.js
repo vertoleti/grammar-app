@@ -1,0 +1,36 @@
+/* Hebrew pronunciation sets. Each set: rules [spelling, sound, examples], pairs (minimal pairs: you hear one word and pick it),
+   quiz [word, the letters to listen for, options, right index, why], say (words and sentences to say aloud and check).
+   Several letters that were once different now sound the same (ט and ת, כּ and ק, ח and כ without a dot, א and ע), so those
+   sets have no listening pairs: the point is to learn which letter to write. */
+window.PRON = [
+{ id: 'p1', lv: 'A1', title: 'ח, כ and ר', intro: 'Hebrew has a rough sound at the back of the mouth, like the “ch” in Scottish “loch” or German “Bach”. It is written ח, or כ without a dot (also ך at the end of a word). ר is said in the throat too, a little like the French r.',
+  rules: [['ח', 'rough “ch”, as in “loch”', 'חם, לחם, חבר'], ['כ, ך (no dot)', 'the same rough “ch”', 'מכתב, לך, ברוך'], ['כּ, ק', 'k', 'כן, קפה, קר'], ['ר', 'in the throat, like French r', 'ראש, רחוב, ערב']],
+  pairs: [['חם', 'קם'], ['חול', 'קול'], ['חור', 'קור'], ['חל', 'קל']],
+  quiz: [['לחם', 'ח', ['like “ch” in loch', 'like “h” in hat', 'like “k”'], 0, 'ח is the rough “ch”.'], ['כן', 'כ', ['like “ch” in loch', 'like “k”'], 1, 'At the start of a word כ is k.'], ['מכתב', 'כ', ['like “ch” in loch', 'like “k”'], 0, 'In the middle, after a vowel, כ is usually the rough “ch”.'], ['לך', 'ך', ['like “ch” in loch', 'like “k”'], 0, 'Final ך is always the rough “ch”.'], ['קפה', 'ק', ['like “ch” in loch', 'like “k”'], 1, 'ק is always k.']],
+  say: ['לחם', 'חבר', 'ערב טוב', 'בוקר טוב, מה שלומך?', 'אני רוצה לחם וחלב.'] },
+{ id: 'p2', lv: 'A1', title: 'ש, ס and צ', intro: 'ש is usually “sh”; with a dot on the left (שׂ) it is “s”, but the dot is almost never written, so you learn those words by heart. ס is always “s”, and צ is “ts”, as in “cats”.',
+  rules: [['ש', 'usually “sh”', 'שלום, שם, שיר'], ['ש (שׂ)', 'sometimes “s”', 'ישראל, שמח, עשר'], ['ס', 's', 'סיר, ספר, כסף'], ['צ, ץ', 'ts, as in “cats”', 'צר, ציפור, ארץ'], ['ז', 'z', 'זר, זמן']],
+  pairs: [['שיר', 'סיר'], ['שם', 'סם'], ['שער', 'סער'], ['צר', 'זר'], ['צבע', 'שבע']],
+  quiz: [['שלום', 'ש', ['sh', 's', 'ts'], 0, 'Most of the time ש is “sh”.'], ['ישראל', 'ש', ['sh', 's', 'ts'], 1, 'In ישראל the ש is a שׂ: “s”.'], ['ארץ', 'ץ', ['sh', 's', 'ts'], 2, 'צ and final ץ are “ts”.'], ['כסף', 'ס', ['sh', 's', 'ts'], 1, 'ס is always “s”.'], ['עשר', 'ש', ['sh', 's'], 1, 'עשר (ten) has a שׂ: “eser”.']],
+  say: ['שלום', 'ישראל', 'צריך', 'אני שמח מאוד.', 'יש לי עשרה שקלים.'] },
+{ id: 'p3', lv: 'A1', title: 'Reading without vowels: ו and י', intro: 'Everyday Hebrew is written without vowel points, so the letters ו and י do double work. ו can be a consonant “v” or the vowels “o” and “u”; י can be “y” or the vowel “i” (sometimes “e”). The other vowels, a and e, are usually not written at all.',
+  rules: [['ו as a consonant', 'v', 'ורד, ויקי, ועד'], ['ו as a vowel', 'o or u', 'שלום, שוק, אוכל'], ['י as a consonant', 'y', 'ילד, יום, ים'], ['י as a vowel', 'i (or e)', 'שיר, תיק, מישהו'], ['a and e', 'often not written', 'ספר (sefer), מלך (melech)']],
+  pairs: [],
+  quiz: [['שלום', 'ו', ['v', 'o', 'u'], 1, 'shalom: here ו is “o”.'], ['שוק', 'ו', ['v', 'o', 'u'], 2, 'shuk: here ו is “u”.'], ['ורד', 'ו', ['v', 'o', 'u'], 0, 'vered: at the start of a word ו is usually “v”.'], ['שיר', 'י', ['y', 'i'], 1, 'shir: here י is “i”.'], ['ילד', 'י', ['y', 'i'], 0, 'yeled: at the start י is “y”.'], ['ספר', 'vowels', ['sfr', 'sefer', 'sapar'], 1, 'The vowels e-e are not written: sefer.']],
+  say: ['שלום', 'ילד', 'שוק', 'יום טוב', 'הספר על השולחן.'] },
+{ id: 'p4', lv: 'A1', title: 'Final letters', intro: 'Five letters have a different shape at the end of a word: כ → ך, מ → ם, נ → ן, פ → ף, צ → ץ. They sound the same as their normal forms (ף is always “f”, ך always “ch”). Recognising them helps you see where one word ends and the next begins.',
+  rules: [['כ → ך', 'ch', 'מלך, לך, דרך'], ['מ → ם', 'm', 'שלום, יום, הם'], ['נ → ן', 'n', 'כן, לבן, שולחן'], ['פ → ף', 'f', 'כסף, אף, חוף'], ['צ → ץ', 'ts', 'ארץ, עץ, קיץ']],
+  pairs: [],
+  quiz: [['שלום', 'ם', ['m', 'n', 's'], 0, 'ם is a final מ: m.'], ['כן', 'ן', ['m', 'n', 'v'], 1, 'ן is a final נ: n.'], ['כסף', 'ף', ['p', 'f'], 1, 'Final ף is always f.'], ['עץ', 'ץ', ['ts', 's', 'z'], 0, 'Final ץ is ts.'], ['מלך', 'ך', ['k', 'ch'], 1, 'Final ך is always the rough ch.']],
+  say: ['שלום', 'כן', 'כסף', 'קיץ חם', 'בוקר טוב לכולם.'] },
+{ id: 'p5', lv: 'A2', title: 'Where the stress falls', intro: 'Most Hebrew words are stressed on the last syllable: shaLOM, toDA, yeLAdim. A group of common words is stressed on the second-to-last: words like YEled, BOker, SEfer (the “segolates”), and many everyday words and names. In speech, names are often said with the stress earlier than in careful Hebrew.',
+  rules: [['most words', 'last syllable', 'שלום (shaLOM), תודה (toDA), מחשב (machSHEV)'], ['segolates', 'second-to-last', 'ילד (YEled), בוקר (BOker), ספר (SEfer)'], ['plural endings -ים, -ות', 'stressed', 'ילדים (yelaDIM), ספרים (sfaRIM)'], ['past endings -תי, -נו', 'not stressed', 'כתבתי (kaTAVti), כתבנו (kaTAVnu)']],
+  pairs: [],
+  quiz: [['תודה', 'stress', ['TO-da', 'to-DA'], 1, 'Most words: the last syllable.'], ['ילד', 'stress', ['YE-led', 'ye-LED'], 0, 'A segolate: the first syllable.'], ['ילדים', 'stress', ['ye-LA-dim', 'ye-la-DIM'], 1, 'Plural -ים is stressed.'], ['בוקר', 'stress', ['BO-ker', 'bo-KER'], 0, 'בוקר (morning): the first syllable.'], ['כתבתי', 'stress', ['ka-TAV-ti', 'ka-tav-TI'], 0, '-תי is never stressed.'], ['מחשב', 'stress', ['MACH-shev', 'mach-SHEV'], 1, 'The last syllable, as in most words.']],
+  say: ['תודה רבה', 'בוקר טוב', 'הילדים בבית', 'כתבתי לך מכתב.', 'יש לי מחשב חדש.'] },
+{ id: 'p6', lv: 'A2', title: 'Sounds that are spelled two ways', intro: 'Some letters that sound alike today were different long ago, so you have to learn which one a word uses: ט and ת are both t, כּ and ק both k, ח and כ both ch, ב (without a dot) and ו both v, and א and ע are both silent or a light catch in the voice.',
+  rules: [['ט, ת', 't', 'טוב, תודה'], ['כּ, ק', 'k', 'כן, קפה'], ['ח, כ', 'ch', 'חבר, מכתב'], ['ב, ו', 'v', 'אוהב, ורד'], ['א, ע', 'silent, or a light catch', 'אני, עברית']],
+  pairs: [],
+  quiz: [['תודה', 'first letter', ['ט', 'ת'], 1, 'תודה is written with ת.'], ['טוב', 'first letter', ['ט', 'ת'], 0, 'טוב is written with ט.'], ['קפה', 'first letter', ['כ', 'ק'], 1, 'קפה is written with ק.'], ['עברית', 'first letter', ['א', 'ע'], 1, 'עברית starts with ע.'], ['חבר', 'first letter', ['ח', 'כ'], 0, 'חבר starts with ח.']],
+  say: ['טוב מאוד', 'תודה', 'אני מדבר עברית.', 'יש לי חבר טוב.', 'כן, קפה בבקשה.'] }
+];

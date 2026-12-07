@@ -185,7 +185,7 @@
     a.push('<a href="analysis/">Mistake notebook</a>');
     return `<p class="mextra">${a.join('<span aria-hidden="true"> · </span>')}</p>`;
   }
-  const sugItem = x => `<li><a class="nx" href="${x.href}" style="--c:${x.c}" ${x.level ? `data-level="${x.level}"` : ''} ${x.setLevel ? `data-set="${x.setLevel}"` : ''}><span class="nd">${esc(x.n)}</span><span class="nt"><b ${x.lang ? `lang="${x.lang}"` : ''}>${esc(x.title)}</b><small>${esc(x.why)}</small></span><span class="chev" aria-hidden="true"></span></a></li>`;
+  const sugItem = x => `<li><a class="nx" href="${x.href}" style="--c:${x.c}" ${x.level ? `data-level="${x.level}"` : ''} ${x.setLevel ? `data-set="${x.setLevel}"` : ''}><span class="nd">${esc(x.n)}</span><span class="nt"><b ${x.lang && !(window.GR_L && GR_L.rtl) ? `lang="${x.lang}"` : ''}>${esc(x.title)}</b><small>${esc(x.why)}</small></span><span class="chev" aria-hidden="true"></span></a></li>`;
 
   // ---------- cards ----------
   const OPEN = new Set(LS.get('hub-open-lines', []));
@@ -280,7 +280,7 @@
     const rows = [], plan = [];
     if (q.length) { rows.push({ title: 'Review', why: q.map(x => x.short).join(' · '), href: q[0].href, done: false }); q.forEach(x => plan.push({ title: x.title, href: x.href, keys: x.keys })); }
     else rows.push({ title: 'Review', why: 'Nothing due right now', href: '#review', done: true });
-    if (fresh) { rows.push({ title: 'Find your level', why: 'Placement test: 16 questions, so the course starts at the right unit', href: 'placement/', done: false }); plan.push({ title: 'Find your level', href: 'placement/', keys: [] }); }
+    if (fresh) { rows.push({ title: 'Find your level', why: 'A short placement test, so the course starts at the right unit', href: 'placement/', done: false }); plan.push({ title: 'Find your level', href: 'placement/', keys: [] }); }
     if (u && nx) {
       const moved = K.movedToday(), nxT = `${nx.kind === 'lesson' ? `Lesson ${K.NUM[nx.id]}: ` : ''}${nx.kind === 'words' ? `Words: ${u.words.label}` : nx.kind === 'read' && TEXTS.find(x => x.id === nx.id) ? `Read: ${TEXTS.find(x => x.id === nx.id).title}` : nx.title}`;
       rows.push({ title: `Unit ${unitNo(u)} · ${nxT}`, why: moved ? `You moved on today ✓ · ${S.done} of ${S.total} steps · carry on if you like` : `${u.title} · ${S.done} of ${S.total} steps`, href: K.stepHref(u, nx), done: moved, keep: true, unit: u, k: S.steps.indexOf(nx), lang: nx.kind === 'lesson' || nx.kind === 'read' ? H.code : '' });
@@ -298,7 +298,7 @@
     savePlan(plan, '#today');
     if (window.GR_BADGE) window.GR_BADGE(rows.length - nDone);
     $('sess').innerHTML = `<div class="shead"><b>Today</b><span>${nDone === rows.length ? 'All done ✓' : `${nDone} of ${rows.length} done`}</span></div>
-<ol class="steps">${rows.map((x, i) => `<li><a class="step${x.done ? ' done' : ''}${x.keep ? ' keep' : ''}${x === first ? ' now' : ''}" href="${x.href.startsWith('#') ? x.href : withS(x.href)}"${x.unit ? ` data-cu="${x.unit.id}" data-ck="${x.k}"` : ''}><span class="ck">${x.done ? '✓' : i + 1}</span><span class="nt"><b ${x.lang ? `lang="${x.lang}"` : ''}>${esc(x.title)}</b><small>${esc(x.why)}</small></span><span class="chev" aria-hidden="true"></span></a></li>`).join('')}</ol>
+<ol class="steps">${rows.map((x, i) => `<li><a class="step${x.done ? ' done' : ''}${x.keep ? ' keep' : ''}${x === first ? ' now' : ''}" href="${x.href.startsWith('#') ? x.href : withS(x.href)}"${x.unit ? ` data-cu="${x.unit.id}" data-ck="${x.k}"` : ''}><span class="ck">${x.done ? '✓' : i + 1}</span><span class="nt"><b ${x.lang && !(window.GR_L && GR_L.rtl) ? `lang="${x.lang}"` : ''}>${esc(x.title)}</b><small>${esc(x.why)}</small></span><span class="chev" aria-hidden="true"></span></a></li>`).join('')}</ol>
 ${first ? `<a class="hbtn" href="${withS(first.href)}"${first.unit ? ` data-cu="${first.unit.id}" data-ck="${first.k}"` : ''}>${nDone ? 'Next step' : 'Start'}</a>` : `<p class="sdone">That’s today done. ${u && nx ? `<a href="${withS(K.stepHref(u, nx))}" data-cu="${u.id}" data-ck="${S.steps.indexOf(nx)}">Keep going with Unit ${unitNo(u)}</a>` : 'Well done!'}</p>`}
 ${u ? `<a class="unow" href="course/#${u.id}" style="--u:${LVC[u.lv]}"><span class="ueb">Your unit · ${u.lv}</span><b>Unit ${unitNo(u)}: ${esc(u.title)}</b><span class="ubar" aria-hidden="true"><i style="width:${Math.round(S.done / S.total * 100)}%"></i></span><small>${S.done} of ${S.total} steps · ${esc(u.can)}</small></a>` : ''}`;
   }
@@ -465,7 +465,7 @@ ${lr.length ? `<h3 class="sh">Lessons to refresh</h3><ul class="nxl">${lr.slice(
       if (window.GR_BADGE) window.GR_BADGE(ss.length - nDone);
     }
     if (K) courseToday(est, v); else $('sess').innerHTML = `<div class="shead"><b>Today’s session</b><span>${nDone} of ${ss.length} done</span></div>
-<ol class="steps">${ss.map((x, i) => `<li><a class="step${x.done ? ' done' : ''}${x === nxt ? ' now' : ''}" href="${withS(x.href)}"><span class="ck">${x.done ? '✓' : i + 1}</span><span class="nt"><b ${x.lang ? `lang="${x.lang}"` : ''}>${esc(x.title)}</b><small>${esc(x.why)}</small></span><span class="chev" aria-hidden="true"></span></a>${x.m ? mExtra(x.m) : ''}</li>`).join('')}</ol>
+<ol class="steps">${ss.map((x, i) => `<li><a class="step${x.done ? ' done' : ''}${x === nxt ? ' now' : ''}" href="${withS(x.href)}"><span class="ck">${x.done ? '✓' : i + 1}</span><span class="nt"><b ${x.lang && !(window.GR_L && GR_L.rtl) ? `lang="${x.lang}"` : ''}>${esc(x.title)}</b><small>${esc(x.why)}</small></span><span class="chev" aria-hidden="true"></span></a>${x.m ? mExtra(x.m) : ''}</li>`).join('')}</ol>
 ${nxt ? `<a class="hbtn" href="${withS(nxt.href)}">${nDone ? 'Next step' : 'Start the session'}</a>` : '<p class="sdone">All done for today. Well done!</p>'}`;
     $('goal').innerHTML = `<div class="gtxt"><b>${td.met ? 'Daily goal reached' : `${td.done} of ${td.goal}`}</b><span>${td.met ? `${td.done} answers today` : 'answers today'}</span></div><div class="gbar"><i style="width:${Math.round(fr * 100)}%"></i></div><div class="gstreak"><b>${sk.now}</b><span>day streak</span></div>`;
     const inSession = h => ['mix/', VOC.href, READ && READ.href, CLOZE && CLOZE.href].includes(h.split('#')[0]);

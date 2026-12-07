@@ -1,0 +1,233 @@
+#separator:tab
+#html:true
+#notetype:Vocab
+#deck:Languages::Hebrew
+#guid column:24
+#tags column:25
+#columns:term	language	kind	category	article	gender	forms	grammar	meaning_en	example_target	example_en	common_mistake	register	cefr	frequency	notes	ipa	image	audio	audio_sentence	voice	headword	partner_word	id	tags
+איש	he	word	noun		masculine	אנשים		man	האיש הזה גר לידי.	That man lives next to me.			A1							he_IL			he-wrd-0001	he word people a1
+אישה	he	word	noun		feminine	נשים		woman, wife	האישה שלו רופאה.	His wife is a doctor.			A1							he_IL			he-wrd-0002	he word people a1
+ילד	he	word	noun		masculine	ילדים		boy, child	הילד משחק בחוץ.	The boy is playing outside.			A1							he_IL			he-wrd-0003	he word people a1
+ילדה	he	word	noun		feminine	ילדות		girl	הילדה קוראת ספר.	The girl is reading a book.			A1							he_IL			he-wrd-0004	he word people a1
+חבר	he	word	noun		masculine	חברים		friend (m.), boyfriend	הוא החבר הכי טוב שלי.	He’s my best friend.			A1							he_IL			he-wrd-0005	he word people a1
+חברה	he	word	noun		feminine	חברות		friend (f.), girlfriend; company	היא עובדת בחברה גדולה.	She works for a big company.			A1							he_IL			he-wrd-0006	he word people a1
+שם	he	word	noun		masculine	שמות		name	מה השם שלך?	What’s your name?			A1							he_IL			he-wrd-0007	he word people a1
+מורה	he	word	noun		masculine	מורים		teacher	המורה שלנו נחמדה.	Our teacher is nice.			A1							he_IL			he-wrd-0008	he word people a1
+תלמיד	he	word	noun		masculine	תלמידים		pupil, student	יש עשרים תלמידים בכיתה.	There are twenty pupils in the class.			A1							he_IL			he-wrd-0009	he word people a1
+סטודנט	he	word	noun		masculine	סטודנטים		university student	אני סטודנט באוניברסיטה.	I’m a student at the university.			A1							he_IL			he-wrd-0010	he word people a1
+שכן	he	word	noun		masculine	שכנים		neighbour	השכנים שלנו מאוד נחמדים.	Our neighbours are very nice.			A1							he_IL			he-wrd-0011	he word people a1
+ארץ	he	word	noun		feminine	ארצות		country, land	מאיזו ארץ אתה?	Which country are you from?			A1							he_IL			he-wrd-0012	he word people a1
+שפה	he	word	noun		feminine	שפות		language	הוא מדבר ארבע שפות.	He speaks four languages.			A1							he_IL			he-wrd-0013	he word people a1
+עברית	he	word	noun		feminine			Hebrew	אני לומד עברית באולפן.	I’m learning Hebrew at the ulpan.			A1							he_IL			he-wrd-0014	he word people a1
+אנגלית	he	word	noun		feminine			English	את מדברת אנגלית?	Do you speak English?			A1							he_IL			he-wrd-0015	he word people a1
+נחמד	he	word	adjective			נחמדה, נחמדים, נחמדות		nice	היא בחורה נחמדה.	She’s a nice girl.			A1							he_IL			he-wrd-0016	he word people a1
+חדש	he	word	adjective			חדשה, חדשים, חדשות		new	אני חדש כאן.	I’m new here.			A1							he_IL			he-wrd-0017	he word people a1
+צעיר	he	word	adjective			צעירה, צעירים, צעירות		young	הוא עוד צעיר.	He’s still young.			A1							he_IL			he-wrd-0018	he word people a1
+זקן	he	word	adjective			זקנה, זקנים, זקנות		old (person)	הכלב שלנו כבר זקן.	Our dog is already old.			A2							he_IL			he-wrd-0019	he word people a2
+לגור	he	word	verb			גר, גרה; גר; יגור	פעל · pa’al	to live (somewhere)	אני גר בחיפה.	I live in Haifa.			A1							he_IL			he-wrd-0020	he word people a1
+לדבר	he	word	verb			מדבר, מדברת; דיבר; ידבר	פיעל · pi’el	to speak, talk	אתה מדבר עברית?	Do you speak Hebrew?			A1							he_IL			he-wrd-0021	he word people a1
+ללמוד	he	word	verb			לומד, לומדת; למד; ילמד	פעל · pa’al	to learn, study	אני לומד עברית.	I’m learning Hebrew.			A1							he_IL			he-wrd-0022	he word people a1
+להכיר	he	word	verb			מכיר, מכירה; הכיר; יכיר	הפעיל · hif’il	to know (a person), get to know	אתה מכיר את דנה?	Do you know Dana?			A1							he_IL			he-wrd-0023	he word people a1
+שלום	he	phrase	phrase					hello; goodbye; peace	שלום, מה שלומך?	Hello, how are you?			A1							he_IL			he-wrd-0024	he phrase people a1
+מה שלומך?	he	phrase	phrase					how are you?	מה שלומך היום?	How are you today?			A1							he_IL			he-wrd-0025	he phrase people a1
+נעים מאוד	he	phrase	phrase					nice to meet you	נעים מאוד, אני רון.	Nice to meet you, I’m Ron.			A1							he_IL			he-wrd-0026	he phrase people a1
+תודה רבה	he	phrase	phrase					thank you very much	תודה רבה על העזרה!	Thanks a lot for the help!			A1							he_IL			he-wrd-0027	he phrase people a1
+בבקשה	he	phrase	phrase					please; here you are; you’re welcome	קפה, בבקשה.	A coffee, please.			A1							he_IL			he-wrd-0028	he phrase people a1
+סליחה	he	phrase	phrase					excuse me, sorry	סליחה, איפה התחנה?	Excuse me, where’s the station?			A1							he_IL			he-wrd-0029	he phrase people a1
+להתראות	he	phrase	phrase					goodbye, see you	להתראות, נתראה מחר!	Bye, see you tomorrow!			A1							he_IL			he-wrd-0030	he phrase people a1
+בית	he	word	noun		masculine	בתים		house, home	הבית שלנו קטן.	Our house is small.			A1							he_IL			he-wrd-0031	he word home a1
+דירה	he	word	noun		feminine	דירות		flat, apartment	אנחנו מחפשים דירה.	We’re looking for a flat.			A1							he_IL			he-wrd-0032	he word home a1
+חדר	he	word	noun		masculine	חדרים		room	יש לנו שלושה חדרים.	We have three rooms.			A1							he_IL			he-wrd-0033	he word home a1
+מטבח	he	word	noun		masculine	מטבחים		kitchen	אמא במטבח.	Mum is in the kitchen.			A1							he_IL			he-wrd-0034	he word home a1
+מרפסת	he	word	noun		feminine	מרפסות		balcony	אנחנו שותים קפה במרפסת.	We drink coffee on the balcony.			A1							he_IL			he-wrd-0035	he word home a1
+שולחן	he	word	noun		masculine	שולחנות		table	הספר על השולחן.	The book is on the table.			A1							he_IL			he-wrd-0036	he word home a1
+כיסא	he	word	noun		masculine	כיסאות		chair	יש כיסא פנוי?	Is there a free chair?			A1							he_IL			he-wrd-0037	he word home a1
+מיטה	he	word	noun		feminine	מיטות		bed	המיטה גדולה ונוחה.	The bed is big and comfortable.			A1							he_IL			he-wrd-0038	he word home a1
+דלת	he	word	noun		feminine	דלתות		door	תסגור את הדלת, בבקשה.	Close the door, please.			A1							he_IL			he-wrd-0039	he word home a1
+חלון	he	word	noun		masculine	חלונות		window	אפשר לפתוח את החלון?	Can I open the window?			A1							he_IL			he-wrd-0040	he word home a1
+משפחה	he	word	noun		feminine	משפחות		family	יש לי משפחה גדולה.	I have a big family.			A1							he_IL			he-wrd-0041	he word home a1
+אבא	he	word	noun		masculine	אבות		dad, father	אבא שלי רופא.	My father is a doctor.			A1							he_IL			he-wrd-0042	he word home a1
+אמא	he	word	noun		feminine	אמהות		mum, mother	אמא שלי מורה.	My mother is a teacher.			A1							he_IL			he-wrd-0043	he word home a1
+אח	he	word	noun		masculine	אחים		brother	יש לי אח אחד.	I have one brother.			A1							he_IL			he-wrd-0044	he word home a1
+אחות	he	word	noun		feminine	אחיות		sister; nurse	אחותי גרה בתל אביב.	My sister lives in Tel Aviv.			A1							he_IL			he-wrd-0045	he word home a1
+הורים	he	word	noun		masculine			parents	ההורים שלי גרים בחיפה.	My parents live in Haifa.			A1							he_IL			he-wrd-0046	he word home a1
+סבא	he	word	noun		masculine			grandfather	סבא שלי מדבר חמש שפות.	My grandfather speaks five languages.			A1							he_IL			he-wrd-0047	he word home a1
+סבתא	he	word	noun		feminine			grandmother	סבתא מבשלת מרק.	Grandma is cooking soup.			A1							he_IL			he-wrd-0048	he word home a1
+בן	he	word	noun		masculine	בנים		son	יש להם בן ובת.	They have a son and a daughter.			A1							he_IL			he-wrd-0049	he word home a1
+בת	he	word	noun		feminine	בנות		daughter	הבת שלהם בת חמש.	Their daughter is five.			A1							he_IL			he-wrd-0050	he word home a1
+גדול	he	word	adjective			גדולה, גדולים, גדולות		big	הבית גדול.	The house is big.			A1							he_IL			he-wrd-0051	he word home a1
+קטן	he	word	adjective			קטנה, קטנים, קטנות		small	הדירה קטנה אבל נעימה.	The flat is small but nice.			A1							he_IL			he-wrd-0052	he word home a1
+יפה	he	word	adjective			יפה, יפים, יפות		beautiful, pretty, nice	איזה נוף יפה!	What a beautiful view!			A1							he_IL			he-wrd-0053	he word home a1
+נקי	he	word	adjective			נקייה, נקיים, נקיות		clean	החדר נקי.	The room is clean.			A1							he_IL			he-wrd-0054	he word home a1
+לנקות	he	word	verb			מנקה, מנקה; ניקה; ינקה	פיעל · pi’el	to clean	אני מנקה את הבית ביום שישי.	I clean the house on Friday.			A1							he_IL			he-wrd-0055	he word home a1
+לישון	he	word	verb			ישן, ישנה; ישן; יישן	פעל · pa’al	to sleep	הילדים ישנים.	The children are asleep.			A1							he_IL			he-wrd-0056	he word home a1
+אוכל	he	word	noun		masculine			food	האוכל כאן טעים.	The food here is tasty.			A1							he_IL			he-wrd-0057	he word food a1
+לחם	he	word	noun		masculine			bread	אני קונה לחם כל בוקר.	I buy bread every morning.			A1							he_IL			he-wrd-0058	he word food a1
+מים	he	word	noun		masculine			water	אפשר מים, בבקשה?	Can I have some water, please?			A1							he_IL			he-wrd-0059	he word food a1
+קפה	he	word	noun		masculine			coffee	אני שותה קפה בלי סוכר.	I drink coffee without sugar.			A1							he_IL			he-wrd-0060	he word food a1
+תה	he	word	noun		masculine			tea	רוצה תה?	Would you like some tea?			A1							he_IL			he-wrd-0061	he word food a1
+חלב	he	word	noun		masculine			milk	אין חלב במקרר.	There’s no milk in the fridge.			A1							he_IL			he-wrd-0062	he word food a1
+ביצה	he	word	noun		feminine	ביצים		egg	אני אוכל שתי ביצים בבוקר.	I eat two eggs in the morning.			A1							he_IL			he-wrd-0063	he word food a1
+גבינה	he	word	noun		feminine	גבינות		cheese	הגבינה הזאת טעימה.	This cheese is tasty.			A1							he_IL			he-wrd-0064	he word food a1
+ירקות	he	word	noun		masculine			vegetables	אני אוכל הרבה ירקות.	I eat a lot of vegetables.			A1							he_IL			he-wrd-0065	he word food a1
+פרי	he	word	noun		masculine	פירות		fruit	הפירות בשוק זולים.	The fruit at the market is cheap.			A1							he_IL			he-wrd-0066	he word food a1
+עגבנייה	he	word	noun		feminine	עגבניות		tomato	קילו עגבניות, בבקשה.	A kilo of tomatoes, please.			A1							he_IL			he-wrd-0067	he word food a1
+מלפפון	he	word	noun		masculine	מלפפונים		cucumber	אני חותך מלפפון לסלט.	I’m cutting a cucumber for the salad.			A1							he_IL			he-wrd-0068	he word food a1
+עוף	he	word	noun		masculine			chicken (meat)	סבתא מבשלת מרק עוף.	Grandma cooks chicken soup.			A1							he_IL			he-wrd-0069	he word food a1
+בשר	he	word	noun		masculine			meat	הוא לא אוכל בשר.	He doesn’t eat meat.			A1							he_IL			he-wrd-0070	he word food a1
+ארוחה	he	word	noun		feminine	ארוחות		meal	ארוחת הבוקר מוכנה.	Breakfast is ready.			A1							he_IL			he-wrd-0071	he word food a1
+מסעדה	he	word	noun		feminine	מסעדות		restaurant	יש מסעדה טובה ליד הים.	There’s a good restaurant by the sea.			A1							he_IL			he-wrd-0072	he word food a1
+שוק	he	word	noun		masculine	שווקים		market	אני הולך לשוק ביום שישי.	I go to the market on Friday.			A1							he_IL			he-wrd-0073	he word food a1
+חשבון	he	word	noun		masculine	חשבונות		bill; account; arithmetic	אפשר את החשבון?	Can I have the bill?			A1							he_IL			he-wrd-0074	he word food a1
+כסף	he	word	noun		masculine			money; silver	אין לי כסף.	I don’t have any money.			A1							he_IL			he-wrd-0075	he word food a1
+שקל	he	word	noun		masculine	שקלים		shekel	זה עולה עשרה שקלים.	It costs ten shekels.			A1							he_IL			he-wrd-0076	he word food a1
+טעים	he	word	adjective			טעימה, טעימים, טעימות		tasty, delicious	העוגה טעימה מאוד!	The cake is delicious!			A1							he_IL			he-wrd-0077	he word food a1
+רעב	he	word	adjective			רעבה, רעבים, רעבות		hungry	אני רעב.	I’m hungry.			A1							he_IL			he-wrd-0078	he word food a1
+יקר	he	word	adjective			יקרה, יקרים, יקרות		expensive; dear	זה יקר מדי.	It’s too expensive.			A1							he_IL			he-wrd-0079	he word food a1
+זול	he	word	adjective			זולה, זולים, זולות		cheap	בשוק הכול זול יותר.	At the market everything is cheaper.			A1							he_IL			he-wrd-0080	he word food a1
+לאכול	he	word	verb			אוכל, אוכלת; אכל; יאכל	פעל · pa’al	to eat	מה אתה אוכל לארוחת בוקר?	What do you eat for breakfast?			A1							he_IL			he-wrd-0081	he word food a1
+לשתות	he	word	verb			שותה, שותה; שתה; ישתה	פעל · pa’al	to drink	אני שותה הרבה מים.	I drink a lot of water.			A1							he_IL			he-wrd-0082	he word food a1
+לקנות	he	word	verb			קונה, קונה; קנה; יקנה	פעל · pa’al	to buy	מה קנית בשוק?	What did you buy at the market?			A1							he_IL			he-wrd-0083	he word food a1
+לבשל	he	word	verb			מבשל, מבשלת; בישל; יבשל	פיעל · pi’el	to cook	מי מבשל היום?	Who’s cooking today?			A1							he_IL			he-wrd-0084	he word food a1
+לשלם	he	word	verb			משלם, משלמת; שילם; ישלם	פיעל · pi’el	to pay	אפשר לשלם בכרטיס?	Can I pay by card?			A1							he_IL			he-wrd-0085	he word food a1
+להזמין	he	word	verb			מזמין, מזמינה; הזמין; יזמין	הפעיל · hif’il	to order; to invite	אני רוצה להזמין שולחן לשניים.	I’d like to book a table for two.			A1							he_IL			he-wrd-0086	he word food a1
+לעלות	he	word	verb			עולה, עולה; עלה; יעלה	פעל · pa’al	to cost; to go up	כמה זה עולה?	How much does it cost?			A1							he_IL			he-wrd-0087	he word food a1
+יום	he	word	noun		masculine	ימים		day	יש שבעה ימים בשבוע.	There are seven days in a week.			A1							he_IL			he-wrd-0088	he word time a1
+לילה	he	word	noun		masculine	לילות		night	לילה טוב!	Good night!			A1							he_IL			he-wrd-0089	he word time a1
+בוקר	he	word	noun		masculine	בקרים		morning	בוקר טוב!	Good morning!			A1							he_IL			he-wrd-0090	he word time a1
+ערב	he	word	noun		masculine	ערבים		evening	ערב טוב!	Good evening!			A1							he_IL			he-wrd-0091	he word time a1
+צהריים	he	word	noun		masculine			noon, midday	נפגש בצהריים.	We’ll meet at noon.			A1							he_IL			he-wrd-0092	he word time a1
+שבוע	he	word	noun		masculine	שבועות		week	בשבוע הבא אני בחופש.	Next week I’m on holiday.			A1							he_IL			he-wrd-0093	he word time a1
+חודש	he	word	noun		masculine	חודשים		month	אני גר כאן שלושה חודשים.	I’ve lived here for three months.			A1							he_IL			he-wrd-0094	he word time a1
+שנה	he	word	noun		feminine	שנים		year	שנה טובה!	Happy new year!			A1							he_IL			he-wrd-0095	he word time a1
+שעה	he	word	noun		feminine	שעות		hour; o’clock	מה השעה?	What time is it?			A1							he_IL			he-wrd-0096	he word time a1
+דקה	he	word	noun		feminine	דקות		minute	חכה דקה!	Wait a minute!			A1							he_IL			he-wrd-0097	he word time a1
+זמן	he	word	noun		masculine	זמנים		time	אין לי זמן עכשיו.	I don’t have time now.			A1							he_IL			he-wrd-0098	he word time a1
+שבת	he	word	noun		feminine	שבתות		Saturday, Shabbat	שבת שלום!	Shabbat shalom!			A1							he_IL			he-wrd-0099	he word time a1
+סוף שבוע	he	word	noun		masculine	סופי		weekend	מה עשית בסוף השבוע?	What did you do at the weekend?			A1							he_IL			he-wrd-0100	he word time a1
+עבודה	he	word	noun		feminine	עבודות		work, job	אני נוסע לעבודה באוטובוס.	I go to work by bus.			A1							he_IL			he-wrd-0101	he word time a1
+היום	he	phrase	phrase					today	מה אתה עושה היום?	What are you doing today?			A1							he_IL			he-wrd-0102	he phrase time a1
+מחר	he	phrase	phrase					tomorrow	נתראה מחר.	See you tomorrow.			A1							he_IL			he-wrd-0103	he phrase time a1
+אתמול	he	phrase	phrase					yesterday	אתמול היה חם.	Yesterday it was hot.			A1							he_IL			he-wrd-0104	he phrase time a1
+עכשיו	he	phrase	phrase					now	אני עסוק עכשיו.	I’m busy now.			A1							he_IL			he-wrd-0105	he phrase time a1
+תמיד	he	phrase	phrase					always	הוא תמיד מאחר.	He’s always late.			A1							he_IL			he-wrd-0106	he phrase time a1
+אף פעם	he	phrase	phrase					never	אני אף פעם לא שותה קפה בערב.	I never drink coffee in the evening.			A2							he_IL			he-wrd-0107	he phrase time a2
+לקום	he	word	verb			קם, קמה; קם; יקום	פעל · pa’al	to get up	אני קם בשש וחצי.	I get up at half past six.			A1							he_IL			he-wrd-0108	he word time a1
+להתחיל	he	word	verb			מתחיל, מתחילה; התחיל; יתחיל	הפעיל · hif’il	to begin, start	השיעור מתחיל בשמונה.	The lesson starts at eight.			A1							he_IL			he-wrd-0109	he word time a1
+לעבוד	he	word	verb			עובד, עובדת; עבד; יעבוד	פעל · pa’al	to work	היא עובדת בבנק.	She works in a bank.			A1							he_IL			he-wrd-0110	he word time a1
+להתלבש	he	word	verb			מתלבש, מתלבשת; התלבש; יתלבש	התפעל · hitpa’el	to get dressed	הוא מתלבש מהר.	He gets dressed quickly.			A1							he_IL			he-wrd-0111	he word time a1
+להתקלח	he	word	verb			מתקלח, מתקלחת; התקלח; יתקלח	התפעל · hitpa’el	to have a shower	אני מתקלח בבוקר.	I shower in the morning.			A1							he_IL			he-wrd-0112	he word time a1
+לחכות	he	word	verb			מחכה, מחכה; חיכה; יחכה	פיעל · pi’el	to wait	אני מחכה לך בתחנה.	I’m waiting for you at the station.			A1							he_IL			he-wrd-0113	he word time a1
+סרט	he	word	noun		masculine	סרטים		film	ראית את הסרט החדש?	Have you seen the new film?			A1							he_IL			he-wrd-0114	he word leisure a1
+ספר	he	word	noun		masculine	ספרים		book	אני קורא ספר מעניין.	I’m reading an interesting book.			A1							he_IL			he-wrd-0115	he word leisure a1
+מוזיקה	he	word	noun		feminine			music	אני אוהב מוזיקה ישראלית.	I like Israeli music.			A1							he_IL			he-wrd-0116	he word leisure a1
+שיר	he	word	noun		masculine	שירים		song; poem	זה השיר האהוב עליי.	It’s my favourite song.			A1							he_IL			he-wrd-0117	he word leisure a1
+ים	he	word	noun		masculine	ימים		sea	בקיץ אנחנו הולכים לים.	In summer we go to the beach.			A1							he_IL			he-wrd-0118	he word leisure a1
+חוף	he	word	noun		masculine	חופים		beach, shore	החוף מלא אנשים.	The beach is full of people.			A1							he_IL			he-wrd-0119	he word leisure a1
+טיול	he	word	noun		masculine	טיולים		trip, hike	יצאנו לטיול בצפון.	We went on a trip up north.			A1							he_IL			he-wrd-0120	he word leisure a1
+מסיבה	he	word	noun		feminine	מסיבות		party	המסיבה הייתה מעולה.	The party was great.			A1							he_IL			he-wrd-0121	he word leisure a1
+חופש	he	word	noun		masculine			holiday, vacation; freedom	בחופש אנחנו נוסעים לאילת.	In the holidays we’re going to Eilat.			A1							he_IL			he-wrd-0122	he word leisure a1
+כדורגל	he	word	noun		masculine			football	הילדים משחקים כדורגל.	The children are playing football.			A1							he_IL			he-wrd-0123	he word leisure a1
+מעניין	he	word	adjective			מעניינת, מעניינים, מעניינות		interesting	הספר מעניין מאוד.	The book is very interesting.			A1							he_IL			he-wrd-0124	he word leisure a1
+שמח	he	word	adjective			שמחה, שמחים, שמחות		happy, glad	אני שמח לראות אותך!	I’m glad to see you!			A1							he_IL			he-wrd-0125	he word leisure a1
+עייף	he	word	adjective			עייפה, עייפים, עייפות		tired	אני עייף אחרי העבודה.	I’m tired after work.			A1							he_IL			he-wrd-0126	he word leisure a1
+לאהוב	he	word	verb			אוהב, אוהבת; אהב; יאהב	פעל · pa’al	to love, like	אני אוהב לקרוא.	I love reading.			A1							he_IL			he-wrd-0127	he word leisure a1
+לקרוא	he	word	verb			קורא, קוראת; קרא; יקרא	פעל · pa’al	to read; to call	היא קוראת עיתון.	She’s reading a newspaper.			A1							he_IL			he-wrd-0128	he word leisure a1
+לשמוע	he	word	verb			שומע, שומעת; שמע; ישמע	פעל · pa’al	to hear, listen	אני שומע מוזיקה.	I’m listening to music.			A1							he_IL			he-wrd-0129	he word leisure a1
+לראות	he	word	verb			רואה, רואה; ראה; יראה	פעל · pa’al	to see, watch	ראיתי סרט טוב.	I saw a good film.			A1							he_IL			he-wrd-0130	he word leisure a1
+לשחק	he	word	verb			משחק, משחקת; שיחק; ישחק	פיעל · pi’el	to play	הילדים משחקים בפארק.	The children are playing in the park.			A1							he_IL			he-wrd-0131	he word leisure a1
+לשיר	he	word	verb			שר, שרה; שר; ישיר	פעל · pa’al	to sing	היא שרה יפה.	She sings beautifully.			A1							he_IL			he-wrd-0132	he word leisure a1
+לשחות	he	word	verb			שוחה, שוחה; שחה; ישחה	פעל · pa’al	to swim	אתה יודע לשחות?	Can you swim?			A1							he_IL			he-wrd-0133	he word leisure a1
+לטייל	he	word	verb			מטייל, מטיילת; טייל; יטייל	פיעל · pi’el	to travel around, hike, go for a walk	בשבת טיילנו בנחל.	On Saturday we went for a walk along a stream.			A1							he_IL			he-wrd-0134	he word leisure a1
+עיר	he	word	noun		feminine	ערים		city, town	ירושלים היא עיר עתיקה.	Jerusalem is an old city.			A1							he_IL			he-wrd-0135	he word city a1
+רחוב	he	word	noun		masculine	רחובות		street	אני גר ברחוב הרצל.	I live on Herzl Street.			A1							he_IL			he-wrd-0136	he word city a1
+כיכר	he	word	noun		feminine	כיכרות		square	נפגש בכיכר.	Let’s meet at the square.			A2							he_IL			he-wrd-0137	he word city a2
+תחנה	he	word	noun		feminine	תחנות		station, stop	איפה התחנה?	Where’s the stop?			A1							he_IL			he-wrd-0138	he word city a1
+בנק	he	word	noun		masculine	בנקים		bank	הבנק סגור בשבת.	The bank is closed on Saturday.			A1							he_IL			he-wrd-0139	he word city a1
+חנות	he	word	noun		feminine	חנויות		shop	החנות פתוחה עד שמונה.	The shop is open until eight.			A1							he_IL			he-wrd-0140	he word city a1
+בית קפה	he	word	noun		masculine	בתי		café	נשב בבית קפה?	Shall we sit in a café?			A1							he_IL			he-wrd-0141	he word city a1
+בית ספר	he	word	noun		masculine	בתי		school	הילדים בבית הספר.	The children are at school.			A1							he_IL			he-wrd-0142	he word city a1
+בית חולים	he	word	noun		masculine	בתי		hospital	היא עובדת בבית חולים.	She works in a hospital.			A2							he_IL			he-wrd-0143	he word city a2
+פארק	he	word	noun		masculine	פארקים		park	יש פארק גדול ליד הבית.	There’s a big park near the house.			A1							he_IL			he-wrd-0144	he word city a1
+רמזור	he	word	noun		masculine	רמזורים		traffic light	תפנה ימינה ברמזור.	Turn right at the traffic lights.			A2							he_IL			he-wrd-0145	he word city a2
+פינה	he	word	noun		feminine	פינות		corner	המכולת בפינה.	The corner shop is on the corner.			A2							he_IL			he-wrd-0146	he word city a2
+ימינה	he	phrase	phrase					to the right	תפנה ימינה.	Turn right.			A1							he_IL			he-wrd-0147	he phrase city a1
+שמאלה	he	phrase	phrase					to the left	אחרי הבנק תפני שמאלה.	After the bank turn left.			A1							he_IL			he-wrd-0148	he phrase city a1
+ישר	he	phrase	phrase					straight on; straight	תלך ישר עד הכיכר.	Go straight on to the square.			A1							he_IL			he-wrd-0149	he phrase city a1
+ליד	he	phrase	phrase					next to, near	הבית שלי ליד הים.	My house is near the sea.			A1							he_IL			he-wrd-0150	he phrase city a1
+רחוק	he	phrase	phrase					far	זה רחוק מכאן?	Is it far from here?			A1							he_IL			he-wrd-0151	he phrase city a1
+קרוב	he	phrase	phrase					near, close	התחנה קרובה.	The station is close.			A1							he_IL			he-wrd-0152	he phrase city a1
+ללכת	he	word	verb			הולך, הולכת; הלך; ילך	פעל · pa’al	to go, walk	אני הולך ברגל.	I’m going on foot.			A1							he_IL			he-wrd-0153	he word city a1
+להגיע	he	word	verb			מגיע, מגיעה; הגיע; יגיע	הפעיל · hif’il	to arrive, get to	איך מגיעים לתחנה?	How do you get to the station?			A1							he_IL			he-wrd-0154	he word city a1
+לפנות	he	word	verb			פונה, פונה; פנה; יפנה	פעל · pa’al	to turn	תפנה שמאלה ברמזור.	Turn left at the lights.			A2							he_IL			he-wrd-0155	he word city a2
+לחפש	he	word	verb			מחפש, מחפשת; חיפש; יחפש	פיעל · pi’el	to look for	אני מחפש את הבנק.	I’m looking for the bank.			A1							he_IL			he-wrd-0156	he word city a1
+אוטובוס	he	word	noun		masculine	אוטובוסים		bus	האוטובוס מגיע בעוד חמש דקות.	The bus arrives in five minutes.			A1							he_IL			he-wrd-0157	he word travel a1
+רכבת	he	word	noun		feminine	רכבות		train	נסענו ברכבת לחיפה.	We went to Haifa by train.			A1							he_IL			he-wrd-0158	he word travel a1
+מונית	he	word	noun		feminine	מוניות		taxi	נזמין מונית.	We’ll call a taxi.			A1							he_IL			he-wrd-0159	he word travel a1
+מטוס	he	word	noun		masculine	מטוסים		plane	המטוס יוצא בשש.	The plane leaves at six.			A1							he_IL			he-wrd-0160	he word travel a1
+כרטיס	he	word	noun		masculine	כרטיסים		ticket; card	צריך כרטיס לאוטובוס?	Do you need a ticket for the bus?			A1							he_IL			he-wrd-0161	he word travel a1
+מלון	he	word	noun		masculine	מלונות		hotel	המלון קרוב לים.	The hotel is close to the sea.			A1							he_IL			he-wrd-0162	he word travel a1
+מזוודה	he	word	noun		feminine	מזוודות		suitcase	המזוודה כבדה מדי.	The suitcase is too heavy.			A2							he_IL			he-wrd-0163	he word travel a2
+דרכון	he	word	noun		masculine	דרכונים		passport	אל תשכח את הדרכון!	Don’t forget your passport!			A2							he_IL			he-wrd-0164	he word travel a2
+נמל תעופה	he	word	noun		masculine	נמלי		airport	נפגש בנמל התעופה.	We’ll meet at the airport.			A2							he_IL			he-wrd-0165	he word travel a2
+מפה	he	word	noun		feminine	מפות		map	יש לך מפה של העיר?	Do you have a map of the city?			A1							he_IL			he-wrd-0166	he word travel a1
+צפון	he	word	noun		masculine			north	הם גרים בצפון.	They live in the north.			A1							he_IL			he-wrd-0167	he word travel a1
+דרום	he	word	noun		masculine			south	אילת בדרום.	Eilat is in the south.			A1							he_IL			he-wrd-0168	he word travel a1
+לנסוע	he	word	verb			נוסע, נוסעת; נסע; ייסע	פעל · pa’al	to travel, go (by vehicle)	אנחנו נוסעים לירושלים.	We’re going to Jerusalem.			A1							he_IL			he-wrd-0169	he word travel a1
+לטוס	he	word	verb			טס, טסה; טס; יטוס	פעל · pa’al	to fly	אני טס לאילת מחר.	I’m flying to Eilat tomorrow.			A1							he_IL			he-wrd-0170	he word travel a1
+לצאת	he	word	verb			יוצא, יוצאת; יצא; ייצא	פעל · pa’al	to go out, leave	האוטובוס יוצא בשבע.	The bus leaves at seven.			A1							he_IL			he-wrd-0171	he word travel a1
+לבוא	he	word	verb			בא, באה; בא; יבוא	פעל · pa’al	to come	אתה בא איתנו?	Are you coming with us?			A1							he_IL			he-wrd-0172	he word travel a1
+לחזור	he	word	verb			חוזר, חוזרת; חזר; יחזור	פעל · pa’al	to come back, return	מתי אתה חוזר הביתה?	When are you coming back home?			A1							he_IL			he-wrd-0173	he word travel a1
+להחליט	he	word	verb			מחליט, מחליטה; החליט; יחליט	הפעיל · hif’il	to decide	החלטנו לנסוע ברכבת.	We decided to go by train.			A2							he_IL			he-wrd-0174	he word travel a2
+רופא	he	word	noun		masculine	רופאים		doctor	אני צריך ללכת לרופא.	I need to go to the doctor.			A1							he_IL			he-wrd-0175	he word health a1
+ראש	he	word	noun		masculine	ראשים		head	יש לי כאב ראש.	I have a headache.			A1							he_IL			he-wrd-0176	he word health a1
+גרון	he	word	noun		masculine			throat	כואב לי הגרון.	My throat hurts.			A2							he_IL			he-wrd-0177	he word health a2
+בטן	he	word	noun		feminine			stomach, belly	כואבת לי הבטן.	I have a stomach ache.			A2							he_IL			he-wrd-0178	he word health a2
+יד	he	word	noun		feminine	ידיים		hand, arm	תרים את היד.	Raise your hand.			A1							he_IL			he-wrd-0179	he word health a1
+רגל	he	word	noun		feminine	רגליים		leg, foot	כואבת לי הרגל.	My leg hurts.			A1							he_IL			he-wrd-0180	he word health a1
+עין	he	word	noun		feminine	עיניים		eye	יש לה עיניים כחולות.	She has blue eyes.			A1							he_IL			he-wrd-0181	he word health a1
+חום	he	word	noun		masculine			temperature, fever; heat	יש לי חום.	I have a temperature.			A2							he_IL			he-wrd-0182	he word health a2
+כאב	he	word	noun		masculine	כאבים		pain	יש לי כאב גב.	I have back pain.			A2							he_IL			he-wrd-0183	he word health a2
+תרופה	he	word	noun		feminine	תרופות		medicine	קח את התרופה אחרי האוכל.	Take the medicine after food.			A2							he_IL			he-wrd-0184	he word health a2
+תור	he	word	noun		masculine	תורים		appointment; queue	קבעתי תור לרופאה.	I made an appointment with the doctor.			A2							he_IL			he-wrd-0185	he word health a2
+בית מרקחת	he	word	noun		masculine	בתי		pharmacy	בית המרקחת פתוח עד עשר.	The pharmacy is open until ten.			A2							he_IL			he-wrd-0186	he word health a2
+חולה	he	word	adjective			חולה, חולים, חולות		ill, sick	אני חולה היום.	I’m ill today.			A1							he_IL			he-wrd-0187	he word health a1
+בריא	he	word	adjective			בריאה, בריאים, בריאות		healthy	הוא אוכל אוכל בריא.	He eats healthy food.			A1							he_IL			he-wrd-0188	he word health a1
+לכאוב	he	word	verb			כואב, כואבת; כאב; יכאב	פעל · pa’al	to hurt	כואב לי הראש.	My head hurts.			A2							he_IL			he-wrd-0189	he word health a2
+להרגיש	he	word	verb			מרגיש, מרגישה; הרגיש; ירגיש	הפעיל · hif’il	to feel	אני מרגיש יותר טוב.	I feel better.			A2							he_IL			he-wrd-0190	he word health a2
+לנוח	he	word	verb			נח, נחה; נח; ינוח	פעל · pa’al	to rest	אתה צריך לנוח.	You need to rest.			A2							he_IL			he-wrd-0191	he word health a2
+להתקשר	he	word	verb			מתקשר, מתקשרת; התקשר; יתקשר	התפעל · hitpa’el	to phone, call	התקשרתי לקופת החולים.	I phoned the health fund.			A2							he_IL			he-wrd-0192	he word health a2
+משרד	he	word	noun		masculine	משרדים		office; ministry	המשרד בקומה השלישית.	The office is on the third floor.			A1							he_IL			he-wrd-0193	he word work a1
+מנהל	he	word	noun		masculine	מנהלים		manager	המנהלת שלי נחמדה.	My manager is nice.			A2							he_IL			he-wrd-0194	he word work a2
+פגישה	he	word	noun		feminine	פגישות		meeting	יש לי פגישה בעשר.	I have a meeting at ten.			A2							he_IL			he-wrd-0195	he word work a2
+משכורת	he	word	noun		feminine	משכורות		salary	המשכורת לא גבוהה.	The salary isn’t high.			A2							he_IL			he-wrd-0196	he word work a2
+ניסיון	he	word	noun		masculine	ניסיונות		experience; attempt	יש לי ניסיון של חמש שנים.	I have five years’ experience.			B1							he_IL			he-wrd-0197	he word work b1
+ראיון	he	word	noun		masculine	ראיונות		interview	מחר יש לי ראיון עבודה.	Tomorrow I have a job interview.			B1							he_IL			he-wrd-0198	he word work b1
+מחשב	he	word	noun		masculine	מחשבים		computer	אני עובד כל היום מול המחשב.	I work in front of the computer all day.			A1							he_IL			he-wrd-0199	he word work a1
+אוניברסיטה	he	word	noun		feminine	אוניברסיטאות		university	היא לומדת באוניברסיטה.	She studies at the university.			A1							he_IL			he-wrd-0200	he word work a1
+מבחן	he	word	noun		masculine	מבחנים		test, exam	יש לי מבחן ביום ראשון.	I have a test on Sunday.			A2							he_IL			he-wrd-0201	he word work a2
+צוות	he	word	noun		masculine	צוותים		team, staff	אני עובד טוב בצוות.	I work well in a team.			B1							he_IL			he-wrd-0202	he word work b1
+עסוק	he	word	adjective			עסוקה, עסוקים, עסוקות		busy	אני עסוק מאוד השבוע.	I’m very busy this week.			A1							he_IL			he-wrd-0203	he word work a1
+קשה	he	word	adjective			קשה, קשים, קשות		hard, difficult	העבודה קשה.	The work is hard.			A1							he_IL			he-wrd-0204	he word work a1
+קל	he	word	adjective			קלה, קלים, קלות		easy, light	המבחן היה קל.	The test was easy.			A1							he_IL			he-wrd-0205	he word work a1
+ללמד	he	word	verb			מלמד, מלמדת; לימד; ילמד	פיעל · pi’el	to teach	היא מלמדת עברית.	She teaches Hebrew.			A2							he_IL			he-wrd-0206	he word work a2
+להבין	he	word	verb			מבין, מבינה; הבין; יבין	הפעיל · hif’il	to understand	אני לא מבין.	I don’t understand.			A1							he_IL			he-wrd-0207	he word work a1
+לכתוב	he	word	verb			כותב, כותבת; כתב; יכתוב	פעל · pa’al	to write	אני כותב מייל.	I’m writing an email.			A1							he_IL			he-wrd-0208	he word work a1
+לעזור	he	word	verb			עוזר, עוזרת; עזר; יעזור	פעל · pa’al	to help	אפשר לעזור לך?	Can I help you?			A1							he_IL			he-wrd-0209	he word work a1
+להתכונן	he	word	verb			מתכונן, מתכוננת; התכונן; יתכונן	התפעל · hitpa’el	to prepare (yourself)	אני מתכונן לראיון.	I’m preparing for the interview.			B1							he_IL			he-wrd-0210	he word work b1
+מדינה	he	word	noun		feminine	מדינות		state, country	ישראל היא מדינה קטנה.	Israel is a small country.			A2							he_IL			he-wrd-0211	he word society a2
+ממשלה	he	word	noun		feminine	ממשלות		government	הממשלה החליטה להעלות מסים.	The government decided to raise taxes.			B1							he_IL			he-wrd-0212	he word society b1
+חדשות	he	word	noun		feminine			news	שמעת את החדשות?	Did you hear the news?			A2							he_IL			he-wrd-0213	he word society a2
+עיתון	he	word	noun		masculine	עיתונים		newspaper	אני קורא עיתון כל בוקר.	I read a newspaper every morning.			A1							he_IL			he-wrd-0214	he word society a1
+בחירות	he	word	noun		feminine			elections	הבחירות בעוד חודש.	The elections are in a month.			B1							he_IL			he-wrd-0215	he word society b1
+חג	he	word	noun		masculine	חגים		holiday, festival	חג שמח!	Happy holiday!			A1							he_IL			he-wrd-0216	he word society a1
+היסטוריה	he	word	noun		feminine			history	אני אוהב היסטוריה.	I love history.			A2							he_IL			he-wrd-0217	he word society a2
+דעה	he	word	noun		feminine	דעות		opinion	מה דעתך?	What’s your opinion?			B1							he_IL			he-wrd-0218	he word society b1
+בעיה	he	word	noun		feminine	בעיות		problem	אין בעיה!	No problem!			A1							he_IL			he-wrd-0219	he word society a1
+עולה חדש	he	word	noun		masculine	עולים		new immigrant	הוא עולה חדש מצרפת.	He’s a new immigrant from France.			B1							he_IL			he-wrd-0220	he word society b1
+חשוב	he	word	adjective			חשובה, חשובים, חשובות		important	זה חשוב מאוד.	This is very important.			A2							he_IL			he-wrd-0221	he word society a2
+עתיק	he	word	adjective			עתיקה, עתיקים, עתיקות		ancient, old (thing)	ירושלים היא עיר עתיקה.	Jerusalem is an ancient city.			A2							he_IL			he-wrd-0222	he word society a2
+לחשוב	he	word	verb			חושב, חושבת; חשב; יחשוב	פעל · pa’al	to think	אני חושב שאתה צודק.	I think you’re right.			A1							he_IL			he-wrd-0223	he word society a1
+להסכים	he	word	verb			מסכים, מסכימה; הסכים; יסכים	הפעיל · hif’il	to agree	אני לא מסכים איתך.	I don’t agree with you.			B1							he_IL			he-wrd-0224	he word society b1
+להשתנות	he	word	verb			משתנה, משתנה; השתנה; ישתנה	התפעל · hitpa’el	to change (itself)	העיר השתנתה מאוד.	The city has changed a lot.			B1							he_IL			he-wrd-0225	he word society b1
+להיבנות	he	word	verb			נבנה, נבנית; נבנה; ייבנה	נפעל · nif’al	to be built	הבניין נבנה לפני מאה שנה.	The building was built a hundred years ago.			B1							he_IL			he-wrd-0226	he word society b1

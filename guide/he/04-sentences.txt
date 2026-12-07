@@ -1,0 +1,139 @@
+# Sentences {#sentences}
+
+## יש and אין: there is, I have {#yesh}
+
+יש = there is / there are; אין = there isn’t / there aren’t. They never change. Hebrew has no verb “to have”: it says “there is to me”, יש לי.
+
+| | |
+| יש לי אח | I have a brother |
+| אין לי זמן | I don’t have time |
+| יש לדני מכונית | Danny has a car |
+| יש כאן בית קפה? | Is there a café here? |
+| היה לי, יהיה לי | I had, I will have |
+
+> יש לי שני אחים. — I have two brothers.
+> אין בעיה! — No problem!
+
+@for he-basics:yesh
+
+## את before a definite object {#et}
+
+את marks a direct object that is definite. It has no meaning of its own and isn’t translated. Leave it out with an indefinite object, and never use it with the subject.
+
+| Object | |
+| את הסרט | definite: the film |
+| את דנה | a name |
+| את הספר שלי | with שלי |
+| סרט | indefinite: a film, no את |
+
+> ראיתי את הסרט. — I saw the film.
+> ראיתי סרט טוב. — I saw a good film.
+> אני אוהב את תל אביב. — I love Tel Aviv.
+
+@for he-basics:et
+
+## Prepositions with endings {#prep}
+
+Prepositions take a personal ending instead of a separate pronoun: “to me” is לי, “with her” is איתה, “my” is שלי (of me).
+
+| | של | ל | עם | את | על | מ | ב |
+| אני | שלי | לי | איתי | אותי | עליי | ממני | בי |
+| אתה | שלך | לך | איתך | אותך | עליך | ממך | בך |
+| את | שלך | לך | איתך | אותך | עלייך | ממך | בך |
+| הוא | שלו | לו | איתו | אותו | עליו | ממנו | בו |
+| היא | שלה | לה | איתה | אותה | עליה | ממנה | בה |
+| אנחנו | שלנו | לנו | איתנו | אותנו | עלינו | מאיתנו | בנו |
+| אתם | שלכם | לכם | איתכם | אתכם | עליכם | מכם | בכם |
+| הם | שלהם | להם | איתם | אותם | עליהם | מהם | בהם |
+
+For “it”, use the gender of the thing: the book (ספר, masculine) → אותו, the cake (עוגה, feminine) → אותה. Many verbs take a fixed preposition: לחכות ל (wait for), לפחד מ (be afraid of), לכעוס על (be angry with), להשתמש ב (use).
+
+> זה הספר שלי. — This is my book.
+> אתה בא איתי? — Are you coming with me?
+> הוא גבוה ממני. — He’s taller than me.
+
+@for he-prep:shel, he-prep:le, he-prep:be, he-prep:im, he-prep:et, he-prep:al, he-prep:me
+
+## Questions {#questions}
+
+A yes/no question is a statement with a question mark (and a rising voice): אתה מדבר עברית? A question word comes first, and nothing else moves.
+
+| | |
+| מה | what |
+| מי | who |
+| איפה | where |
+| לאן | where to |
+| מאיפה | where from |
+| מתי | when |
+| למה | why |
+| כמה | how much, how many |
+| איך | how |
+| איזה, איזו, אילו | which (m., f., pl.) |
+
+> איך קוראים לך? — What’s your name?
+> לאן את נוסעת? — Where are you going?
+> כמה זה עולה? — How much is it?
+
+@for he-syntax:q
+
+## Need, want, can {#modal}
+
+| | agrees with the person | example |
+| צריך | צריך, צריכה, צריכים, צריכות | אני צריכה ללכת |
+| רוצה | רוצה, רוצים, רוצות | הם רוצים לאכול |
+| יכול | יכול, יכולה, יכולים, יכולות | אתה יכול לעזור? |
+| אפשר, מותר | never changes | אפשר לשבת כאן? |
+| אסור | never changes | אסור לעשן |
+
+> דני צריך ללכת עכשיו. — Danny has to go now.
+> אפשר לשלם בכרטיס? — Can I pay by card?
+
+@for he-syntax:modal
+
+## Linking words {#conj}
+
+ש (that, who, which) and כש (when) are written joined to the next word. In English “that” can be left out; ש can’t.
+
+| | |
+| ש־ | that, who, which: אני חושב שהוא צודק; הספר שקניתי |
+| כש־ | when: כשהייתי ילד |
+| כי | because |
+| אם | if (with the future for the future: אם יהיה חם) |
+| אבל | but |
+| או | or |
+| לכן | so, therefore |
+
+> לא באתי כי הייתי חולה. — I didn’t come because I was ill.
+> אם יהיה חם, נלך לים. — If it’s hot, we’ll go to the beach.
+
+@for he-syntax:conj
+
+## Saying no {#neg}
+
+| | |
+| לא | not: אני לא מבין; זה לא טוב |
+| אין | there isn’t, I don’t have: אין לי כסף |
+| אל + future | don’t (an order): אל תדאג |
+| אף אחד, שום דבר | nobody, nothing (with לא or אין): אין פה אף אחד |
+
+> אני לא מבין. — I don’t understand.
+> אל תשכח את המפתחות! — Don’t forget the keys!
+
+@for he-syntax:neg
+
+## Comparing {#comp}
+
+The adjective never changes. Put יותר (more) or פחות (less) before it, and מ before what you compare with. הכי makes the superlative; כמו means “as” or “like”.
+
+| | |
+| יותר גדול מ… | bigger than … |
+| פחות יקר מ… | cheaper (less expensive) than … |
+| הכי טוב | the best |
+| גבוה כמו… | as tall as … |
+
+Before a word that starts with ב, use מאשר for “than”: יותר קר בירושלים מאשר בתל אביב.
+
+> תל אביב יותר גדולה מחיפה. — Tel Aviv is bigger than Haifa.
+> זה הסרט הכי טוב שראיתי. — It’s the best film I’ve seen.
+
+@for he-syntax:comp

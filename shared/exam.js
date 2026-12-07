@@ -2,14 +2,16 @@
    four scored parts: grammar, vocabulary, reading, listening. Nothing is marked until you hand in.
    Page provides: window.ALL (line data), window.TEXTS (reading texts), window.PHRASES (phrasebook), GRLookup (decks). */
 (function () {
-  const LG = window.GR_L || { code: 'ru' }, L = LG.code, DE = L === 'de', TR = L === 'tr', VI = L === 'vi', IT = L === 'it', FR = L === 'fr', UK = L === 'uk', FI = L === 'fi', ES = L === 'es', P = LG.P;
+  const LG = window.GR_L || { code: 'ru' }, L = LG.code, DE = L === 'de', TR = L === 'tr', VI = L === 'vi', IT = L === 'it', FR = L === 'fr', UK = L === 'uk', FI = L === 'fi', ES = L === 'es', HE = L === 'he', P = LG.P;
   const ALL = window.ALL || [], TEXTS = window.TEXTS || [], PB = window.PHRASES || [], C = window.GRCoach, S = window.GRSpeech;
   const $ = id => document.getElementById(id);
   const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const ORDER = ['A1', 'A2', 'B1', 'B2', 'C1'];
-  const NAME = ES
+  const NAME = HE
+    ? { A1: 'Hebrew A1 · Aleph', A2: 'Hebrew A2 · Bet', B1: 'Hebrew B1 · Gimel', B2: 'Hebrew B2 · Dalet', C1: 'Hebrew C1 · Hey' }
+    : ES
     ? { A1: 'DELE A1', A2: 'DELE A2', B1: 'DELE B1', B2: 'DELE B2', C1: 'DELE C1' }
     : FI
     ? { A1: 'Taso A1', A2: 'Taso A2', B1: 'Taso B1', B2: 'Taso B2', C1: 'Taso C1' }
@@ -26,13 +28,13 @@
     : DE
     ? { A1: 'Goethe-Zertifikat A1 (Start Deutsch 1)', A2: 'Goethe-Zertifikat A2', B1: 'Goethe-Zertifikat B1', B2: 'Goethe-Zertifikat B2', C1: 'Goethe-Zertifikat C1' }
     : { A1: 'TORFL Elementary (A1)', A2: 'TORFL Basic (A2)', B1: 'TORFL-1 (B1)', B2: 'TORFL-2 (B2)', C1: 'TORFL-3 (C1)' };
-  const PASS = ES ? 60 : FI ? 60 : UK ? 60 : FR ? 50 : DE || TR || VI || IT ? 60 : 66;   // DELF / DALF: 50 out of 100                      // Goethe: 60 % per module; ТРКИ: 66 % per subtest
+  const PASS = HE ? 60 : ES ? 60 : FI ? 60 : UK ? 60 : FR ? 50 : DE || TR || VI || IT ? 60 : 66;   // DELF / DALF: 50 out of 100                      // Goethe: 60 % per module; ТРКИ: 66 % per subtest
   const MIN = { A1: 25, A2: 30, B1: 35, B2: 40, C1: 45 };
   const PARTS = [
-    { k: 'gram', name: ES ? 'Gramática · Grammar' : FI ? 'Kielioppi · Grammar' : UK ? 'Граматика · Grammar' : FR ? 'Grammaire · Grammar' : IT ? 'Grammatica · Grammar' : VI ? 'Ngữ pháp · Grammar' : TR ? 'Dilbilgisi · Grammar' : DE ? 'Grammatik · Grammar' : 'Grammar', n: 15 },
-    { k: 'voc', name: ES ? 'Vocabulario · Vocabulary' : FI ? 'Sanasto · Vocabulary' : UK ? 'Лексика · Vocabulary' : FR ? 'Vocabulaire · Vocabulary' : IT ? 'Lessico · Vocabulary' : VI ? 'Từ vựng · Vocabulary' : TR ? 'Kelime · Vocabulary' : DE ? 'Wortschatz · Vocabulary' : 'Vocabulary', n: 10 },
-    { k: 'read', name: ES ? 'Comprensión de lectura · Reading' : FI ? 'Luetun ymmärtäminen · Reading' : UK ? 'Читання · Reading' : FR ? 'Compréhension écrite · Reading' : IT ? 'Lettura · Reading' : VI ? 'Đọc · Reading' : TR ? 'Okuma · Reading' : DE ? 'Lesen · Reading' : 'Reading' },
-    { k: 'listen', name: ES ? 'Comprensión auditiva · Listening' : FI ? 'Kuullun ymmärtäminen · Listening' : UK ? 'Аудіювання · Listening' : FR ? 'Compréhension orale · Listening' : IT ? 'Ascolto · Listening' : VI ? 'Nghe · Listening' : TR ? 'Dinleme · Listening' : DE ? 'Listening' : 'Listening', n: 8 }];
+    { k: 'gram', name: HE ? 'דקדוק · Grammar' : ES ? 'Gramática · Grammar' : FI ? 'Kielioppi · Grammar' : UK ? 'Граматика · Grammar' : FR ? 'Grammaire · Grammar' : IT ? 'Grammatica · Grammar' : VI ? 'Ngữ pháp · Grammar' : TR ? 'Dilbilgisi · Grammar' : DE ? 'Grammatik · Grammar' : 'Grammar', n: 15 },
+    { k: 'voc', name: HE ? 'אוצר מילים · Vocabulary' : ES ? 'Vocabulario · Vocabulary' : FI ? 'Sanasto · Vocabulary' : UK ? 'Лексика · Vocabulary' : FR ? 'Vocabulaire · Vocabulary' : IT ? 'Lessico · Vocabulary' : VI ? 'Từ vựng · Vocabulary' : TR ? 'Kelime · Vocabulary' : DE ? 'Wortschatz · Vocabulary' : 'Vocabulary', n: 10 },
+    { k: 'read', name: HE ? 'הבנת הנקרא · Reading' : ES ? 'Comprensión de lectura · Reading' : FI ? 'Luetun ymmärtäminen · Reading' : UK ? 'Читання · Reading' : FR ? 'Compréhension écrite · Reading' : IT ? 'Lettura · Reading' : VI ? 'Đọc · Reading' : TR ? 'Okuma · Reading' : DE ? 'Lesen · Reading' : 'Reading' },
+    { k: 'listen', name: HE ? 'הבנת הנשמע · Listening' : ES ? 'Comprensión auditiva · Listening' : FI ? 'Kuullun ymmärtäminen · Listening' : UK ? 'Аудіювання · Listening' : FR ? 'Compréhension orale · Listening' : IT ? 'Ascolto · Listening' : VI ? 'Nghe · Listening' : TR ? 'Dinleme · Listening' : DE ? 'Listening' : 'Listening', n: 8 }];
   const HIST = P + 'exams';
   let ex = null, timer = null;
 
@@ -91,7 +93,7 @@
     const h = LS.get(HIST, []), lv = LS.get(LG.levelKey || (P + 'level'), 'B1');
     const def = ORDER.includes(lv) ? lv : 'B1';
     $('main').innerHTML = `<section class="xcard"><h2>${LG.t.examTitle}</h2>
-<p class="note">A timed practice exam in the style of ${ES ? 'the DELE diplomas of the Instituto Cervantes, by CEFR level' : FI ? 'the Finnish National Certificates of Language Proficiency (YKI), by CEFR level' : UK ? 'certificate exams in Ukrainian as a foreign language, by CEFR level' : FR ? 'the DELF and DALF diplomas of France Éducation international' : IT ? 'the CELI exams of the Università per Stranieri di Perugia' : VI ? 'the Vietnamese proficiency test for foreigners (Khung năng lực tiếng Việt, Bậc 1–6)' : TR ? 'the TYS, the Turkish proficiency exam of the Yunus Emre Institute' : DE ? 'the Goethe-Zertifikat' : 'ТРКИ, the Russian state test for foreigners'}. Four scored parts; you see the answers only after you hand in. Pass mark: <b>${PASS}%</b> in every part, as in the real exam.</p>
+<p class="note">A timed practice exam in the style of ${HE ? 'the Hebrew proficiency levels of the ulpan (Aleph to Hey), by CEFR level' : ES ? 'the DELE diplomas of the Instituto Cervantes, by CEFR level' : FI ? 'the Finnish National Certificates of Language Proficiency (YKI), by CEFR level' : UK ? 'certificate exams in Ukrainian as a foreign language, by CEFR level' : FR ? 'the DELF and DALF diplomas of France Éducation international' : IT ? 'the CELI exams of the Università per Stranieri di Perugia' : VI ? 'the Vietnamese proficiency test for foreigners (Khung năng lực tiếng Việt, Bậc 1–6)' : TR ? 'the TYS, the Turkish proficiency exam of the Yunus Emre Institute' : DE ? 'the Goethe-Zertifikat' : 'ТРКИ, the Russian state test for foreigners'}. Four scored parts; you see the answers only after you hand in. Pass mark: <b>${PASS}%</b> in every part, as in the real exam.</p>
 <div class="seg segctl" id="xl" role="group" aria-label="Level">${ORDER.map(l => `<button data-l="${l}" aria-pressed="${l === def}">${l}</button>`).join('')}</div>
 <p class="exname" id="xn">${esc(NAME[def])}</p>
 <ol class="plan">${PARTS.map(p => `<li>${esc(p.name)}${p.k === 'gram' ? ' · 15 questions' : p.k === 'voc' ? ' · 10 questions' : p.k === 'read' ? ' · 2 texts' : S && S.tts ? ' · 8 recordings, each can be played twice' : ' · not available: this browser can’t play speech'}</li>`).join('')}</ol>
