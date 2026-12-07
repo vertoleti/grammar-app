@@ -95,8 +95,8 @@ LANGS = {
              cur=('./', 'fr'), other=('../?ru', 'ru'),
              head="<script>window.GR_LANG='fr'</script>\n", redirect='',
              h=dict(today='Aujourd’hui', grammar='Grammaire', words='Mots', reading='Lecture', progress='Progrès'),
-             cfg=dict(code='fr', levelKey='fr-level', placedKey='fr-placed', vp='fr-voc-', read='fr-', last='fr-last', exams='fr-exams', me='I',
-                      mix='Chaque jour', dict='Dictionnaire', profile='#progress', sw='../sw.js', examName='DELF',
+             course=True, cfg=dict(code='fr', levelKey='fr-level', placedKey='fr-placed', vp='fr-voc-', read='fr-', last='fr-last', exams='fr-exams', me='I', course=True,
+                      mix='Chaque jour', dict='Dictionnaire', profile='#me', sw='../sw.js', examName='DELF',
                       groups=[['mixed', 'Harder: mixed tasks'], ['verbs', 'Verbs and tenses'], ['nouns', 'Articles, nouns and prepositions'], ['adj', 'Adjectives'], ['syntax', 'Sentences, pronouns and connectors'], ['adv', 'Advanced']])),
 }
 

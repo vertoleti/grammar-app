@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>More grammar</title>
+<meta name="description" content="More French grammar for the course: avoir or être, venir de and être en train de, c’est or il est, the imperative, tout and chaque, the past conditional, c’est … qui / que, and formal connectors.">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Venn">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script src="../../shared/progress.js"></script>
+<script src="../../shared/voice.js"></script>
+<script>window.GR_LANG='fr'</script>
+<script src="../../shared/lang.js"></script>
+<script src="../../shared/config.js"></script>
+<script src="../../shared/account.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/engine.css">
+<link rel="stylesheet" href="../../shared/ui.css">
+<style>:root{--red:#2f5fc4}</style>
+<link rel="stylesheet" href="../../shared/theme.css">
+</head>
+<body>
+<header class="top band tint">
+  <div class="wrap">
+    <nav class="topnav" aria-label="Page"><a class="back" href="../" aria-label="All exercises" title="All exercises"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a class="guide" href="../grammar/" aria-label="Grammar guide" title="Grammar guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg><span>Guide</span></a></nav>
+    <div class="head">
+      <div class="brand"><a class="m" href="../" aria-label="All exercises" title="All exercises">20</a><div><h1>More grammar</h1><p class="sub">pick the form<span id="count" hidden></span></p></div></div>
+      <div class="score" id="score"></div>
+    </div>
+    <div class="track" id="track" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap layout">
+    <div class="maincol">
+      <section class="card" id="card" aria-live="polite"></section>
+      <p class="keys">Keyboard: <kbd>1</kbd>–<kbd>6</kbd> to choose, <kbd>Enter</kbd> for the next station. Tap any French word to look it up.</p>
+    </div>
+    <aside class="ctrls" data-sheet>
+      <section class="grp" data-all="All levels" data-fmt="Level {v}"><h3>Level</h3><div class="seg segctl" id="lvls" role="group" aria-label="Level"></div></section>
+      <section class="grp" data-all="All topics"><h3>Topic</h3><div class="seg list" id="topics" role="group" aria-label="Topic"></div></section>
+      <section class="grp" data-fmt="{v} the form"><h3>Answer by</h3><div class="seg segctl" id="modes" role="group" aria-label="Answer mode"><button id="m-pick" data-m="pick">Choose</button><button id="m-type" data-m="type">Type</button><button id="m-listen" data-m="listen">Listen</button></div></section>
+      <section class="grp" data-fmt="Translation {v}"><h3>Translation</h3><div class="seg segctl" id="ens" role="group" aria-label="Translation"><button id="e-after" data-e="after">after answering</button><button id="e-always" data-e="always">always</button></div></section>
+      <section class="grp" data-fmt="{v}"><h3>Steps</h3><div class="seg segctl" id="steps" role="group" aria-label="Steps"><button id="s-one" data-s="one">One step</button><button id="s-two" data-s="two">Two steps</button></div></section>
+      <section class="grp" data-fmt="{v} per round" data-all="Every question"><h3>Questions per round</h3><div class="seg segctl" id="sizes" role="group" aria-label="Questions per round"></div></section>
+      <p class="note">Progress is saved in this browser. <a href="../../profile/">Sign in to keep it on every device</a></p>
+    </aside>
+  </div>
+</main>
+
+<section class="band ref">
+  <div class="wrap">
+    <details class="refbox"><summary>Quick reference <a href="../grammar/">Full grammar guide →</a></summary><div class="refin">
+<div class="cols"><div><h3>avoir, être, faire</h3><div class="tbl"><table><thead><tr><th>Verb</th><th>Examples</th></tr></thead><tbody><tr><td>avoir</td><td>faim, soif, froid, chaud, peur, sommeil, raison, tort, besoin de, 20 ans</td></tr><tr><td>être</td><td>fatigué, malade, content, en retard, d’accord</td></tr><tr><td>faire (weather)</td><td>il fait beau, il fait froid, il fait 20 degrés</td></tr></tbody></table></div><h3>Just, now, soon</h3><div class="tbl"><table><thead><tr><th>Meaning</th><th>Form</th><th>Example</th></tr></thead><tbody><tr><td>have just</td><td>venir de + inf.</td><td>je viens de manger</td></tr><tr><td>right now</td><td>être en train de + inf.</td><td>je suis en train de manger</td></tr><tr><td>going to</td><td>aller + inf.</td><td>je vais manger</td></tr></tbody></table></div><h3>c’est or il est</h3><p><b>c’est</b> + article or possessive + noun, a name, moi / toi, or a comment on a whole idea (c’est facile). <b>il est / elle est</b> + adjective about someone named, or a job without an article (il est médecin).</p><h3>The imperative</h3><div class="tbl"><table><thead><tr><th></th><th>tu</th><th>nous</th><th>vous</th></tr></thead><tbody><tr><td>parler</td><td>parle</td><td>parlons</td><td>parlez</td></tr><tr><td>prendre</td><td>prends</td><td>prenons</td><td>prenez</td></tr><tr><td>être</td><td>sois</td><td>soyons</td><td>soyez</td></tr><tr><td>avoir</td><td>aie</td><td>ayons</td><td>ayez</td></tr></tbody></table></div></div><div><h3>tout and friends</h3><div class="tbl"><table><thead><tr><th></th><th>Example</th></tr></thead><tbody><tr><td>tout / toute</td><td>tout le temps, toute la journée</td></tr><tr><td>tous / toutes</td><td>tous les jours, toutes les semaines</td></tr><tr><td>chaque + singular</td><td>chaque matin</td></tr><tr><td>ne … aucun(e)</td><td>je n’ai aucune idée</td></tr><tr><td>plusieurs, certain(e)s</td><td>plusieurs fois, certaines personnes</td></tr></tbody></table></div><h3>The past conditional</h3><p>aurais / serais + participle: si j’avais su, je serais venu. Regret: j’aurais dû. Unconfirmed news: il aurait démissionné.</p><h3>c’est … qui / que</h3><p>qui when the stressed part is the subject (c’est Marie qui a appelé), que for anything else (c’est demain que je pars).</p><h3>Formal connectors (C1)</h3><div class="tbl"><table><thead><tr><th>Meaning</th><th>Words</th><th>Mood</th></tr></thead><tbody><tr><td>although</td><td>quoique, bien que</td><td>subjunctive</td></tr><tr><td>provided that</td><td>pour peu que, à condition que, pourvu que</td><td>subjunctive</td></tr><tr><td>so that (result)</td><td>si bien que, de sorte que</td><td>indicative</td></tr><tr><td>given that</td><td>dès lors que, étant donné que, vu que</td><td>indicative</td></tr></tbody></table></div></div></div>
+    </div></details>
+  </div>
+</section>
+<script src="../../shared/levels.js"></script>
+<script src="../../shared/guide-map.js"></script>
+<script src="../../shared/lines.js"></script>
+<script src="data.js"></script>
+<script src="../../shared/coach.js"></script>
+<script src="../../shared/ui.js"></script>
+<script src="../../shared/engine.js"></script>
+<script src="../../shared/lookup.js"></script>
+</body>
+</html>

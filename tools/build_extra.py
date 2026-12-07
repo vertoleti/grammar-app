@@ -111,8 +111,11 @@ if __name__ == '__main__':
 
 # ---------- reading ----------
 READ_JS = '<script src="{R}shared/levels.js"></script>\n<script src="{R}shared/coach.js"></script>\n<script src="{R}shared/speech.js"></script>\n<script src="texts.js"></script>\n<script src="series.js"></script>\n<script src="{R}shared/reading.js"></script>\n<script src="{R}shared/lookup.js"></script>'
-built.append(shell('reading/index.html', 'ru', 'Чтение', 'Reading', '¶', '#00796b', '<div id="main"></div>', READ_JS, sub='graded texts and your own', score=False))
-built.append(shell('de/reading/index.html', 'de', 'Lesen', 'Reading', '¶', '#00796b', '<div id="main"></div>', READ_JS.replace('<script src="series.js"></script>', '<script src="series.js"></script>\n<script src="course.js"></script>'), sub='graded texts and your own', score=False))
+import os as _os
+def rjs(base):
+    return READ_JS.replace('<script src="series.js"></script>', '<script src="series.js"></script>\n<script src="course.js"></script>') if _os.path.exists(base + 'reading/course.js') else READ_JS
+built.append(shell('reading/index.html', 'ru', 'Чтение', 'Reading', '¶', '#00796b', '<div id="main"></div>', rjs(''), sub='graded texts and your own', score=False))
+built.append(shell('de/reading/index.html', 'de', 'Lesen', 'Reading', '¶', '#00796b', '<div id="main"></div>', rjs('de/'), sub='graded texts and your own', score=False))
 if __name__ == '__main__':
     for p in built[-2:]: print('built', p)
 
@@ -130,7 +133,7 @@ def exam_js(lang):
     data = ''.join(m + '\n' for m in _re.findall(r'<script src="\.\./[a-z]+/data\.js"></script><script>ALL\.push\(EXERCISE\)</script>', place))
     lines = '<script src="{R}shared/lines.js"></script>\n'
     return ('<script src="{R}shared/coach.js"></script>\n<script src="{R}shared/speech.js"></script>\n' + lines + '<script>window.ALL=[]</script>\n' + data +
-            '<script src="../reading/texts.js"></script>\n<script src="../reading/series.js"></script>\n' + ('<script src="../reading/course.js"></script>\n' if lang == 'de' else '') + '<script src="../phrases/data.js"></script>\n<script src="{R}shared/lookup.js"></script>\n<script src="{R}shared/exam.js"></script>')
+            '<script src="../reading/texts.js"></script>\n<script src="../reading/series.js"></script>\n' + ('<script src="../reading/course.js"></script>\n' if _os.path.exists(('' if lang == 'ru' else lang + '/') + 'reading/course.js') else '') + '<script src="../phrases/data.js"></script>\n<script src="{R}shared/lookup.js"></script>\n<script src="{R}shared/exam.js"></script>')
 built.append(shell('exam/index.html', 'ru', 'Экзамен', 'Mock exam', '✓', '#37474f', '<div id="main"></div>', exam_js('ru'), sub='timed, in the style of ТРКИ', score=False))
 built.append(shell('de/exam/index.html', 'de', 'Prüfung', 'Mock exam', '✓', '#37474f', '<div id="main"></div>', exam_js('de'), sub='timed, in the style of the Goethe-Zertifikat', score=False))
 if __name__ == '__main__':
@@ -170,7 +173,7 @@ UYUM = '''<div class="seg segctl" id="lvls" role="group" aria-label="Level" styl
 </tbody></table></div><p class="note">-da, -dan become -ta, -tan after f, s, t, k, ç, ş, h, p. After a vowel: y before -a and -ı (arabaya, arabayı), n before -ın (arabanın).</p></div></details>'''
 built.append(shell('tr/uyum/index.html', 'tr', 'Ek uyumu', 'Vowel harmony drill', 'ü', '#1f8a3b', UYUM,
   '<script src="{R}shared/levels.js"></script>\n<script src="{R}shared/coach.js"></script>\n<script src="data.js"></script>\n<script src="app.js"></script>', sub='pick the right ending'))
-built.append(shell('tr/reading/index.html', 'tr', 'Okuma', 'Reading', '¶', '#00796b', '<div id="main"></div>', READ_JS, sub='graded texts and your own', score=False))
+built.append(shell('tr/reading/index.html', 'tr', 'Okuma', 'Reading', '¶', '#00796b', '<div id="main"></div>', rjs('tr/'), sub='graded texts and your own', score=False))
 built.append(shell('tr/phrases/index.html', 'tr', 'Konuşma kalıpları', 'Phrasebook', '“', '#5c6bc0', '<div id="main"></div>', PB_JS, sub='situations: phrases, dialogues, drills', score=False))
 built.append(shell('tr/exam/index.html', 'tr', 'Deneme sınavı', 'Mock exam', '✓', '#37474f', '<div id="main"></div>', exam_js('tr'), sub='timed, in the style of the TYS', score=False))
 built.append(shell('tr/dictionary/index.html', 'tr', 'Sözlük', 'Dictionary', 'Aa', '#7b5ea7', '<div id="main"></div>', DICT_JS, sub='every word in the app, with your progress', score=False))
@@ -182,7 +185,7 @@ if __name__ == '__main__':
 # ---------- Vietnamese ----------
 built.append(shell('vi/review/index.html', 'vi', 'Tổng kết tuần', 'Weekly review', '↻', '#141414', REVIEW,
   '<script src="{R}shared/levels.js"></script>\n<script src="{R}shared/catalog-vi.js"></script>\n<script src="{R}shared/coach.js"></script>\n<script src="{R}shared/review.js"></script>', score=False))
-built.append(shell('vi/reading/index.html', 'vi', 'Đọc', 'Reading', '¶', '#00796b', '<div id="main"></div>', READ_JS, sub='graded texts and your own', score=False))
+built.append(shell('vi/reading/index.html', 'vi', 'Đọc', 'Reading', '¶', '#00796b', '<div id="main"></div>', rjs('vi/'), sub='graded texts and your own', score=False))
 built.append(shell('vi/phrases/index.html', 'vi', 'Mẫu câu giao tiếp', 'Phrasebook', '“', '#5c6bc0', '<div id="main"></div>', PB_JS, sub='situations: phrases, dialogues, drills', score=False))
 built.append(shell('vi/exam/index.html', 'vi', 'Thi thử', 'Mock exam', '✓', '#37474f', '<div id="main"></div>', exam_js('vi'), sub='timed, in the style of the Vietnamese proficiency test', score=False))
 built.append(shell('vi/dictionary/index.html', 'vi', 'Từ điển', 'Dictionary', 'Aa', '#7b5ea7', '<div id="main"></div>', DICT_JS, sub='every word in the app, with your progress', score=False))
@@ -194,7 +197,7 @@ if __name__ == '__main__':
 # ---------- Italian ----------
 built.append(shell('it/review/index.html', 'it', 'Riepilogo', 'Weekly review', '↻', '#141414', REVIEW,
   '<script src="{R}shared/levels.js"></script>\n<script src="{R}shared/catalog-it.js"></script>\n<script src="{R}shared/coach.js"></script>\n<script src="{R}shared/review.js"></script>', score=False))
-built.append(shell('it/reading/index.html', 'it', 'Lettura', 'Reading', '¶', '#00796b', '<div id="main"></div>', READ_JS, sub='graded texts and your own', score=False))
+built.append(shell('it/reading/index.html', 'it', 'Lettura', 'Reading', '¶', '#00796b', '<div id="main"></div>', rjs('it/'), sub='graded texts and your own', score=False))
 built.append(shell('it/phrases/index.html', 'it', 'Frasario', 'Phrasebook', '“', '#5c6bc0', '<div id="main"></div>', PB_JS, sub='situations: phrases, dialogues, drills', score=False))
 built.append(shell('it/exam/index.html', 'it', 'Esame', 'Mock exam', '✓', '#37474f', '<div id="main"></div>', exam_js('it'), sub='timed, in the style of the CELI exams', score=False))
 built.append(shell('it/dictionary/index.html', 'it', 'Dizionario', 'Dictionary', 'Aa', '#7b5ea7', '<div id="main"></div>', DICT_JS, sub='every word in the app, with your progress', score=False))
@@ -216,7 +219,7 @@ built.append(shell('fr/review/index.html', 'fr', 'Bilan de la semaine', 'Weekly 
   '<script src="{R}shared/levels.js"></script>\n<script src="{R}shared/catalog-fr.js"></script>\n<script src="{R}shared/coach.js"></script>\n<script src="{R}shared/review.js"></script>', score=False))
 built.append(shell('fr/genre/index.html', 'fr', 'le · la', 'Noun genders', 'Ⓐ', '#1f8a3b', GENRE,
   '<script src="{R}shared/levels.js"></script>\n<script src="{R}shared/coach.js"></script>\n<script src="data.js"></script>\n<script src="app.js"></script>', sub='common nouns, le or la'))
-built.append(shell('fr/reading/index.html', 'fr', 'Lecture', 'Reading', '¶', '#00796b', '<div id="main"></div>', READ_JS, sub='graded texts and your own', score=False))
+built.append(shell('fr/reading/index.html', 'fr', 'Lecture', 'Reading', '¶', '#00796b', '<div id="main"></div>', rjs('fr/'), sub='graded texts and your own', score=False))
 built.append(shell('fr/phrases/index.html', 'fr', 'Situations', 'Phrasebook', '“', '#5c6bc0', '<div id="main"></div>', PB_JS, sub='situations: phrases, dialogues, drills', score=False))
 built.append(shell('fr/exam/index.html', 'fr', 'Examen', 'Mock exam', '✓', '#37474f', '<div id="main"></div>', exam_js('fr'), sub='timed, in the style of the DELF and DALF', score=False))
 built.append(shell('fr/dictionary/index.html', 'fr', 'Dictionnaire', 'Dictionary', 'Aa', '#7b5ea7', '<div id="main"></div>', DICT_JS, sub='every word in the app, with your progress', score=False))
@@ -228,7 +231,7 @@ if __name__ == '__main__':
 # ---------- Ukrainian ----------
 built.append(shell('uk/review/index.html', 'uk', 'Тиждень', 'Weekly review', '↻', '#141414', REVIEW,
   '<script src="{R}shared/levels.js"></script>\n<script src="{R}shared/catalog-uk.js"></script>\n<script src="{R}shared/coach.js"></script>\n<script src="{R}shared/review.js"></script>', score=False))
-built.append(shell('uk/reading/index.html', 'uk', 'Читання', 'Reading', '¶', '#00796b', '<div id="main"></div>', READ_JS, sub='graded texts and your own', score=False))
+built.append(shell('uk/reading/index.html', 'uk', 'Читання', 'Reading', '¶', '#00796b', '<div id="main"></div>', rjs('uk/'), sub='graded texts and your own', score=False))
 built.append(shell('uk/phrases/index.html', 'uk', 'Розмовник', 'Phrasebook', '“', '#5c6bc0', '<div id="main"></div>', PB_JS, sub='situations: phrases, dialogues, drills', score=False))
 built.append(shell('uk/exam/index.html', 'uk', 'Іспит', 'Mock exam', '✓', '#37474f', '<div id="main"></div>', exam_js('uk'), sub='timed, by CEFR level', score=False))
 built.append(shell('uk/dictionary/index.html', 'uk', 'Словник', 'Dictionary', 'Aa', '#7b5ea7', '<div id="main"></div>', DICT_JS, sub='every word in the app, with your progress', score=False))
@@ -240,7 +243,7 @@ if __name__ == '__main__':
 # ---------- Finnish ----------
 built.append(shell('fi/review/index.html', 'fi', 'Viikko', 'Weekly review', '↻', '#141414', REVIEW,
   '<script src="{R}shared/levels.js"></script>\n<script src="{R}shared/catalog-fi.js"></script>\n<script src="{R}shared/coach.js"></script>\n<script src="{R}shared/review.js"></script>', score=False))
-built.append(shell('fi/reading/index.html', 'fi', 'Lukeminen', 'Reading', '¶', '#00796b', '<div id="main"></div>', READ_JS, sub='graded texts and your own', score=False))
+built.append(shell('fi/reading/index.html', 'fi', 'Lukeminen', 'Reading', '¶', '#00796b', '<div id="main"></div>', rjs('fi/'), sub='graded texts and your own', score=False))
 built.append(shell('fi/phrases/index.html', 'fi', 'Fraasit', 'Phrasebook', '“', '#5c6bc0', '<div id="main"></div>', PB_JS, sub='situations: phrases, dialogues, drills', score=False))
 built.append(shell('fi/exam/index.html', 'fi', 'Koe', 'Mock exam', '✓', '#37474f', '<div id="main"></div>', exam_js('fi'), sub='timed, by CEFR level', score=False))
 built.append(shell('fi/dictionary/index.html', 'fi', 'Sanakirja', 'Dictionary', 'Aa', '#7b5ea7', '<div id="main"></div>', DICT_JS, sub='every word in the app, with your progress', score=False))
@@ -252,7 +255,7 @@ if __name__ == '__main__':
 # ---------- Hebrew ----------
 built.append(shell('he/review/index.html', 'he', 'סיכום שבועי', 'Weekly review', '↻', '#141414', REVIEW,
   '<script src="{R}shared/levels.js"></script>\n<script src="{R}shared/catalog-he.js"></script>\n<script src="{R}shared/coach.js"></script>\n<script src="{R}shared/review.js"></script>', score=False))
-built.append(shell('he/reading/index.html', 'he', 'קריאה', 'Reading', '¶', '#00796b', '<div id="main"></div>', READ_JS, sub='graded texts and your own', score=False))
+built.append(shell('he/reading/index.html', 'he', 'קריאה', 'Reading', '¶', '#00796b', '<div id="main"></div>', rjs('he/'), sub='graded texts and your own', score=False))
 built.append(shell('he/phrases/index.html', 'he', 'שיחון', 'Phrasebook', '“', '#5c6bc0', '<div id="main"></div>', PB_JS, sub='situations: phrases, dialogues, drills', score=False))
 built.append(shell('he/exam/index.html', 'he', 'מבחן', 'Mock exam', '✓', '#37474f', '<div id="main"></div>', exam_js('he'), sub='timed, by CEFR level', score=False))
 built.append(shell('he/dictionary/index.html', 'he', 'מילון', 'Dictionary', 'Aa', '#7b5ea7', '<div id="main"></div>', DICT_JS, sub='every word in the app, with your progress', score=False))
@@ -273,7 +276,7 @@ built.append(shell('es/review/index.html', 'es', 'Repaso semanal', 'Weekly revie
   '<script src="{R}shared/levels.js"></script>\n<script src="{R}shared/catalog-es.js"></script>\n<script src="{R}shared/coach.js"></script>\n<script src="{R}shared/review.js"></script>', score=False))
 built.append(shell('es/genre/index.html', 'es', 'el · la', 'Noun genders', 'Ⓐ', '#1f8a3b', GENERO,
   '<script src="{R}shared/levels.js"></script>\n<script src="{R}shared/coach.js"></script>\n<script src="data.js"></script>\n<script src="app.js"></script>', sub='common nouns, el or la'))
-built.append(shell('es/reading/index.html', 'es', 'Lectura', 'Reading', '¶', '#00796b', '<div id="main"></div>', READ_JS, sub='graded texts and your own', score=False))
+built.append(shell('es/reading/index.html', 'es', 'Lectura', 'Reading', '¶', '#00796b', '<div id="main"></div>', rjs('es/'), sub='graded texts and your own', score=False))
 built.append(shell('es/phrases/index.html', 'es', 'Situaciones', 'Phrasebook', '“', '#5c6bc0', '<div id="main"></div>', PB_JS, sub='situations: phrases, dialogues, drills', score=False))
 built.append(shell('es/exam/index.html', 'es', 'Examen', 'Mock exam', '✓', '#37474f', '<div id="main"></div>', exam_js('es'), sub='timed, in the style of the DELE', score=False))
 built.append(shell('es/dictionary/index.html', 'es', 'Diccionario', 'Dictionary', 'Aa', '#7b5ea7', '<div id="main"></div>', DICT_JS, sub='every word in the app, with your progress', score=False))

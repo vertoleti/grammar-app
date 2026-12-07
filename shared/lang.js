@@ -61,7 +61,7 @@ window.GR_L = (function () {
       norm: s => String(s).normalize('NFC').toLowerCase().replace(/[¿¡]/g, '').replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ').trim()
     },
     fr: {
-      name: 'Français', en: 'French', tts: 'fr-FR', root: '../../',
+      name: 'Français', en: 'French', tts: 'fr-FR', root: '../../', course: true,
       levelKey: 'fr-level', levelsKey: 'fr-levels', placedKey: 'fr-placed', vocPrefix: 'fr-voc-',
       smart: 'Recommended', all: 'All topics', miss: 'My mistakes',
       how: 'How you’re doing', listen: 'Listen', settings: 'Settings',

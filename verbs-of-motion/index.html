@@ -599,7 +599,7 @@ function enterQ(){
 }
 function poolFor(t,lv){lv=lv||st.level||'all';return Q.map((q,k)=>k).filter(k=>(lv==='all'||Q[k].lv===lv)&&(t==='all'||t==='smart'||(t==='miss'?miss.has(Q[k].ru):Q[k].t===t)))}
 function newRound(){
-  let pick;st.frontier=null;
+  let pick;st.frontier=null;st.partSaved=false;
   if(st.topic==='smart'&&COACH){const r=COACH.smartPick('vom',Q,st.size||20,seen,st.level);pick=r.picks;st.frontier=r.frontier}
   else{
   const pool=poolFor(st.topic);
@@ -700,7 +700,9 @@ function endHTML(){
   const one=ONE(),right=st.res.filter(r=>r.v&&r.f).length;
   const tot=one?right:st.res.reduce((s,r)=>s+(r.v?1:0)+(r.f?1:0),0),max=one?n:n*2;
   const ms=st.round.map((k,j)=>({q:Q[k],r:st.res[j]})).filter(o=>!(o.r.v&&o.r.f));
-  return`<p class="meta"><span>End of the line</span></p><p class="big">${tot}/${max}</p>
+  let upn='';
+  if(window.GRCourseBar&&GRCourseBar.where()){const pct=Math.round(tot/Math.max(1,max)*100);if(!st.partSaved){st.partRes=GRCourseBar.partDone(pct);st.partSaved=true;}upn=GRCourseBar.upNext({again:'',weak:pct<70,pct,result:st.partRes})||'';}
+  return`${upn}<p class="meta"><span>End of the line</span></p><p class="big">${tot}/${max}</p>
 <p>${tot===max?'A perfect ride: every answer right.':one?`You got ${right} of ${n} right.`:`You got ${st.res.filter(r=>r.v).length} of ${n} verbs and ${st.res.filter(r=>r.f).length} of ${n} forms right.`}</p>
 ${ms.length?`<h3 style="font:700 17px 'PT Sans',sans-serif;margin:20px 0 0">Worth another look (saved to My mistakes)</h3><ul class="misses">${ms.map(o=>`<li><span lang="ru">${o.q.ru.replace('___','<b>'+info(o.q.v)[o.q.tn][o.q.i]+'</b>')}</span><br><span class="note">${o.q.en} Rule: ${RULES[o.q.rule][0]}.</span></li>`).join('')}</ul>`:''}
 ${report()}

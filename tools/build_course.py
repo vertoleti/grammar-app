@@ -6,7 +6,7 @@ Run after tools/build_de.py (the checkpoint page is made from the daily mix page
     python3 tools/build_course.py"""
 import os, re
 
-COURSES = ['de', 'he']
+COURSES = ['de', 'he', 'fr']
 
 HEAD = '''<!DOCTYPE html>
 <html lang="en">

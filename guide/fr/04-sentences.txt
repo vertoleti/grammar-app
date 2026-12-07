@@ -45,6 +45,21 @@ Question words: _qui_ (who), _où_ (where), _quand_ (when), _comment_ (how), _po
 | before | _avant de_ + infinitive (same subject), _avant que_ + subjunctive |
 | after | _après_ + _avoir / être_ + participle: _après avoir mangé_ |
 
+## Formal connectors {#formal-connectors}
+
+@for fr-plus:c1conn
+
+Written and formal French links ideas with connectors that each take a fixed mood.
+
+| Meaning | Connectors | Mood |
+| although | _quoique, bien que, encore que_ | subjunctive |
+| provided that, unless | _pour peu que, à condition que, pourvu que; à moins que_ | subjunctive |
+| so (result) | _si bien que, de sorte que, au point que_ | indicative |
+| since, given that | _dès lors que, étant donné que, vu que, du moment que_ | indicative |
+| however, nevertheless | _cependant, toutefois, néanmoins, en revanche_ | (start a sentence or follow the verb) |
+
+!! _de sorte que_ + subjunctive expresses an aim (so that it happens); + indicative, a result (so it happened).
+
 # Pronouns {#pronouns}
 
 ## Object pronouns {#object-pronouns}
@@ -100,6 +115,30 @@ In the affirmative imperative: _Donne-le-moi !_
 After a preposition, for things: _avec lequel, pour laquelle, sans lesquels_. With à and de: _auquel, auxquels, auxquelles; duquel_ (after _près de, à côté de, au milieu de_). For people, _preposition + qui_ is common: _l’ami avec qui je travaille_.
 
 When there is no noun before: _ce qui_ (subject), _ce que_ (object), _ce dont_ (with de): _Dis-moi ce que tu veux. Ce qui compte, c’est la santé. Voilà ce dont j’ai besoin._
+
+## c’est or il est {#cest}
+
+@for fr-plus:cest
+
+| Use c’est | Use il est / elle est |
+| + article or possessive + noun: _c’est un ami, c’est mon frère_ | + adjective about someone or something named: _il est grand_ |
+| + a name or a stressed pronoun: _c’est Paul, c’est moi_ | + a job, nationality or religion without an article: _elle est médecin_ |
+| + adjective to comment on an idea: _c’est facile, c’est dommage_ | |
+
+With an article the job becomes a noun again: _c’est une excellente avocate_.
+
+## c’est … qui, c’est … que {#mise-en-relief}
+
+@for fr-plus:relief
+
+To stress one part of a sentence, put it between _c’est_ and _qui_ or _que_. Use _qui_ when that part is the subject of the next verb, and _que_ for anything else: an object, a time, a place, a reason.
+
+| Neutral | Stressed |
+| Marie a appelé. | C’est Marie qui a appelé. |
+| Je veux ce livre. | C’est ce livre que je veux. |
+| Je pars demain. | C’est demain que je pars. |
+
+After _c’est moi qui, c’est toi qui_, the verb agrees with the pronoun: _c’est moi qui paie, c’est vous qui avez raison_.
 
 ## Stressed pronouns {#stressed}
 

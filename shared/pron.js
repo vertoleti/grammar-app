@@ -21,7 +21,7 @@
   function start(set, part) {
     let items = [];
     if (part === 'listen') items = shuf(set.pairs).map(p => { const k = Math.random() < 0.5 ? 0 : 1; return { kind: 'pair', opts: p, a: k, w: p[k] }; });
-    if (part === 'quiz') items = set.stress && set.stress.length ? shuf(set.stress).map(x => ({ kind: 'stress', w: x[0], opts: x[1], a: x[2] })) : shuf(set.quiz).map(x => ({ kind: 'quiz', w: x[0], mark: x[1], opts: x[2], a: x[3], why: x[4] }));
+    if (part === 'quiz') items = set.stress && set.stress.length ? shuf(set.stress).map(x => ({ kind: 'stress', w: x[0], opts: x[1], a: x[2] })) : shuf(set.quiz).map(x => ({ kind: 'quiz', w: x[0], mark: x[1], opts: x[2], a: x[3], why: x[4], ask: x[5] }));
     st = { set, part, items, i: 0, ok: 0, picked: null };
   }
   function listView() {
@@ -62,8 +62,8 @@ ${S && S.tts ? '' : '<p class="note">This browser has no ' + ((window.GR_L && GR
 <div class="btns"><button class="btn go" data-say="${esc(q.w)}">▶ Play</button><button class="btn" data-slow="${esc(q.w)}">Slowly</button></div><div class="opts two">${q.opts.map(btn).join('')}</div>`;
     else if (q.kind === 'stress') body = `<p class="meta"><span>Which ${q.opts.length > 5 || / /.test(q.w) ? 'word carries the stress' : 'syllable is stressed'}?</span><span>${st.i + 1} / ${st.items.length}</span></p>
 <p class="pword" lang="${L}">${esc(q.w)} <button class="wbtn" data-say="${esc(q.w)}" aria-label="Listen">▶</button></p><div class="opts syl">${q.opts.map(btn).join('')}</div>`;
-    else { const i = q.w.indexOf(q.mark), w = i >= 0 ? `${esc(q.w.slice(0, i))}<mark>${esc(q.mark)}</mark>${esc(q.w.slice(i + q.mark.length))}` : esc(q.w);
-      body = `<p class="meta"><span>How do you say the marked letters?</span><span>${st.i + 1} / ${st.items.length}</span></p>
+    else { const i = q.mark ? q.w.indexOf(q.mark) : -1, w = i >= 0 ? `${esc(q.w.slice(0, i))}<mark>${esc(q.mark)}</mark>${esc(q.w.slice(i + q.mark.length))}` : esc(q.w);
+      body = `<p class="meta"><span>${esc(q.ask || 'How do you say the marked letters?')}</span><span>${st.i + 1} / ${st.items.length}</span></p>
 <p class="pword" lang="${L}">${w} <button class="wbtn" data-say="${esc(q.w)}" aria-label="Listen">▶</button></p><div class="opts">${q.opts.map(btn).join('')}</div>`; }
     box.innerHTML = body + (ans ? `<p class="${picked === q.a ? 'ok' : 'no'}">${picked === q.a ? 'Right.' : `It was <b lang="${q.kind === 'quiz' ? 'en' : L}">${esc(q.opts[q.a])}</b>.`} ${q.why ? esc(q.why) : q.kind === 'pair' ? `Compare: ${q.opts.map(o => `<button class="wbtn" data-say="${esc(o)}" lang="${L}">${esc(o)}</button>`).join(' ')}` : ''}</p><div class="btns"><button class="btn go" data-next>Next</button></div>` : '');
     if (q.kind === 'pair' && !ans && !st.played) { st.played = true; setTimeout(() => say(q.w), 300); }

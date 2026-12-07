@@ -190,6 +190,22 @@ Most adjectives go **after** the noun: colours, nationalities, shapes, long adje
 
 The possessive agrees with the thing owned, not the owner: _son vélo_ is his or her bike. Before a feminine noun starting with a vowel, use _mon, ton, son_: _mon amie, son école_.
 
+## tout, chaque, aucun, plusieurs {#tout}
+
+@for fr-plus:tout, fr-plus:indef
+
+| | m | f |
+| singular | tout le temps | toute la journée |
+| plural | tous les jours | toutes les semaines |
+
+_Tout le monde_ means everyone and takes a singular verb. As a pronoun, the s of _tous_ is pronounced: _ils sont tous venus_.
+
+| Word | Meaning | Example |
+| chaque + singular | each, every | chaque matin |
+| ne … aucun / aucune + singular | not a single | je n’ai aucune idée |
+| plusieurs + plural | several (no feminine form) | plusieurs fois |
+| certains / certaines + plural | some, not all | certaines personnes |
+
 # Time expressions {#time}
 
 ## depuis, il y a, pendant, en, dans {#duration}

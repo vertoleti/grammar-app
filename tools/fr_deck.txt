@@ -425,3 +425,94 @@ se rendre compte|phrase|to realise|Je me suis rendu compte de mon erreur.|I real
 en revanche|phrase|on the other hand|Le loyer est cher ; en revanche, l’appartement est grand.|The rent is high; on the other hand, the flat is big.|B2|ideas|
 il s’agit de|phrase|it’s about, it’s a matter of|Il s’agit d’un problème sérieux.|It’s a serious problem.|C1|ideas|
 mettre en œuvre|phrase|to implement|Le gouvernement doit mettre en œuvre la réforme.|The government must implement the reform.|C1|society|
+# ---- course additions (B1–C1) ----
+le congé|noun|leave, time off|Je suis en congé la semaine prochaine.|I’m on leave next week.|B1|work|
+l’horaire|noun|timetable, working hours|Mes horaires sont flexibles.|My working hours are flexible.|B1|work|g=m
+le contrat|noun|contract|J’ai signé un contrat de deux ans.|I signed a two-year contract.|B1|work|
+le formulaire|noun|form|Remplissez ce formulaire, s’il vous plaît.|Please fill in this form.|B1|society|
+le rendez-vous|noun|appointment, meeting|J’ai rendez-vous chez le dentiste.|I have a dentist’s appointment.|B1|town|pl=les rendez-vous
+le justificatif|noun|proof, supporting document|Il faut un justificatif de domicile.|You need a proof of address.|B1|society|
+le propriétaire|noun|owner, landlord|Le propriétaire veut vendre l’appartement.|The landlord wants to sell the flat.|B1|home|
+l’embouteillage|noun|traffic jam|Il y a des embouteillages sur l’autoroute.|There are traffic jams on the motorway.|B1|travel|g=m
+la correspondance|noun|connection (train), correspondence|J’ai raté ma correspondance à Lyon.|I missed my connection in Lyon.|B1|travel|
+le séjour|noun|stay|Bon séjour à Paris !|Enjoy your stay in Paris!|A2|travel|
+le paysage|noun|landscape, scenery|Le paysage est magnifique.|The scenery is magnificent.|B1|nature|
+la côte|noun|coast|Nous avons loué une maison sur la côte.|We rented a house on the coast.|B1|nature|
+le réchauffement|noun|warming|Le réchauffement climatique inquiète les jeunes.|Global warming worries young people.|B2|nature|
+les déchets|noun|waste, rubbish|Nous trions nos déchets.|We sort our rubbish.|B1|nature|g=m
+l’énergie|noun|energy|Les énergies renouvelables se développent.|Renewable energies are growing.|B1|nature|g=f
+l’ordonnance|noun|prescription|Le médecin m’a fait une ordonnance.|The doctor wrote me a prescription.|B1|body|g=f
+la douleur|noun|pain|J’ai une douleur dans le dos.|I have a pain in my back.|B1|body|
+l’enfance|noun|childhood|J’ai passé mon enfance à la campagne.|I spent my childhood in the countryside.|B1|family|g=f
+la naissance|noun|birth|Félicitations pour la naissance de votre fille !|Congratulations on the birth of your daughter!|B1|family|
+le mariage|noun|wedding, marriage|Le mariage aura lieu en juin.|The wedding will be in June.|A2|family|
+la honte|noun|shame|J’avais honte de mon accent.|I was ashamed of my accent.|B1|feelings|
+la fierté|noun|pride|Elle parle de son fils avec fierté.|She speaks of her son with pride.|B2|feelings|
+l’inquiétude|noun|worry|Je comprends ton inquiétude.|I understand your worry.|B2|feelings|g=f
+le malentendu|noun|misunderstanding|C’est un malentendu, je vais t’expliquer.|It’s a misunderstanding, I’ll explain.|B2|feelings|
+le point de vue|noun|point of view|Je comprends ton point de vue.|I understand your point of view.|B1|ideas|pl=les points de vue
+l’argument|noun|argument (reason)|C’est un argument convaincant.|That’s a convincing argument.|B2|ideas|g=m
+l’hypothèse|noun|hypothesis, assumption|C’est une hypothèse intéressante.|That’s an interesting hypothesis.|C1|ideas|g=f
+le prêt|noun|loan|Ils ont fait un prêt pour acheter la maison.|They took out a loan to buy the house.|B2|money|
+l’épargne|noun|savings|Les Français ont beaucoup d’épargne.|The French have a lot of savings.|C1|money|g=f
+le citoyen|noun|citizen|Chaque citoyen peut voter.|Every citizen can vote.|B2|society|
+la manifestation|noun|demonstration, event|Il y a une manifestation contre la réforme.|There is a demonstration against the reform.|B2|society|
+l’inégalité|noun|inequality|Les inégalités augmentent.|Inequality is rising.|C1|society|g=f
+le chercheur|noun|researcher|Les chercheurs ont publié une étude.|The researchers published a study.|B2|work|
+l’étude|noun|study|Selon une étude récente, …|According to a recent study, …|B2|school|g=f
+l’apprentissage|noun|learning, apprenticeship|L’apprentissage d’une langue prend du temps.|Learning a language takes time.|B2|school|g=m
+le locuteur|noun|speaker (of a language)|Le français compte des millions de locuteurs.|French has millions of speakers.|C1|culture|
+l’usage|noun|use, usage|L’usage l’emporte souvent sur la règle.|Usage often wins over the rule.|C1|culture|g=m
+le patrimoine|noun|heritage|Ce château fait partie du patrimoine.|This castle is part of the national heritage.|B2|culture|
+le tutoiement|noun|using tu|Le tutoiement est fréquent au travail.|Using tu is common at work.|C1|culture|
+convaincre|verb|to convince|Tu m’as convaincu.|You’ve convinced me.|B2|ideas|pres=convaincs, convaincs, convainc, convainquons, convainquez, convainquent; pp=convaincu
+prévoir|verb|to plan, forecast|Qu’est-ce que tu as prévu ce week-end ?|What have you planned this weekend?|B1|time|pres=prévois, prévois, prévoit, prévoyons, prévoyez, prévoient; pp=prévu; fut=prévoir
+obtenir|verb|to get, obtain|Il a obtenu son permis.|He got his driving licence.|B1|basic|pres=obtiens, obtiens, obtient, obtenons, obtenez, obtiennent; pp=obtenu; fut=obtiendr
+rater|verb|to miss, fail|J’ai raté le bus.|I missed the bus.|B1|basic|
+remplir|verb|to fill (in)|Remplis le formulaire.|Fill in the form.|B1|basic|
+signer|verb|to sign|Signez ici, s’il vous plaît.|Sign here, please.|B1|work|
+renouveler|verb|to renew|Je dois renouveler mon passeport.|I need to renew my passport.|B2|society|pres=renouvelle, renouvelles, renouvelle, renouvelons, renouvelez, renouvellent; fut=renouveller
+louer|verb|to rent, hire|Nous avons loué une voiture.|We hired a car.|A2|travel|
+déménager|verb|to move house|Ils ont déménagé à Bordeaux.|They moved to Bordeaux.|B1|home|nous=déménageons
+s’installer|verb|to settle, move in|Nous nous sommes installés à Lyon.|We settled in Lyon.|B1|home|
+s’habituer|verb|to get used to|Je me suis habitué au froid.|I’ve got used to the cold.|B1|feelings|
+se plaindre|verb|to complain|Il se plaint toujours du bruit.|He always complains about the noise.|B1|feelings|pres=plains, plains, plaint, plaignons, plaignez, plaignent; pp=plaint
+se dépêcher|verb|to hurry|Dépêche-toi, on va être en retard !|Hurry up, we’re going to be late!|A2|time|
+s’inquiéter|verb|to worry|Ne t’inquiète pas.|Don’t worry.|B1|feelings|
+se disputer|verb|to argue|Ils se disputent souvent.|They argue often.|B1|family|
+partager|verb|to share|On partage l’addition ?|Shall we split the bill?|B1|basic|nous=partageons
+emprunter|verb|to borrow|Je peux emprunter ton stylo ?|Can I borrow your pen?|B1|money|
+rembourser|verb|to pay back, refund|Je te rembourse demain.|I’ll pay you back tomorrow.|B1|money|
+économiser|verb|to save (money)|J’économise pour les vacances.|I’m saving for the holidays.|B1|money|
+augmenter|verb|to increase|Les prix ont augmenté.|Prices have gone up.|B1|money|
+diminuer|verb|to decrease|Le chômage diminue.|Unemployment is going down.|B2|money|
+protéger|verb|to protect|Il faut protéger la nature.|We must protect nature.|B1|nature|pres=protège, protèges, protège, protégeons, protégez, protègent
+recycler|verb|to recycle|Nous recyclons le verre.|We recycle glass.|B1|nature|
+soutenir|verb|to support|Je te soutiens à cent pour cent.|I support you a hundred percent.|B2|ideas|pres=soutiens, soutiens, soutient, soutenons, soutenez, soutiennent; pp=soutenu; fut=soutiendr
+défendre|verb|to defend|Elle défend ses idées.|She defends her ideas.|B2|ideas|
+nuancer|verb|to qualify, nuance|Il faut nuancer cette affirmation.|That statement needs qualifying.|C1|ideas|nous=nuançons
+souligner|verb|to underline, stress|Je voudrais souligner un point.|I’d like to stress one point.|B2|ideas|
+constater|verb|to note, observe|On constate une baisse des ventes.|We see a fall in sales.|C1|ideas|
+aborder|verb|to tackle, approach (a subject)|Abordons maintenant la question du coût.|Let’s now tackle the question of cost.|C1|ideas|
+remettre en question|phrase|to call into question|Cette étude remet en question nos idées.|This study calls our ideas into question.|C1|ideas|
+s’engager|verb|to commit, get involved|Elle s’est engagée dans une association.|She got involved in a charity.|B2|society|nous=engageons
+voter|verb|to vote|Tu as voté dimanche ?|Did you vote on Sunday?|B1|society|
+évoluer|verb|to change, develop|La langue évolue sans cesse.|Language is always changing.|B2|culture|
+fêter|verb|to celebrate|On fête son anniversaire samedi.|We’re celebrating her birthday on Saturday.|A2|culture|
+fiable|adjective|reliable|Cette voiture est fiable.|This car is reliable.|B2|describe|
+épuisé|adjective|exhausted|Après le voyage, j’étais épuisé.|After the journey I was exhausted.|B1|feelings|
+déçu|adjective|disappointed|Je suis déçu par le film.|I’m disappointed by the film.|B1|feelings|
+gêné|adjective|embarrassed|Il avait l’air gêné.|He looked embarrassed.|B2|feelings|
+quotidien|adjective|daily, everyday|La vie quotidienne est chère.|Everyday life is expensive.|B1|time|f=quotidienne
+indispensable|adjective|essential|Ton aide est indispensable.|Your help is essential.|B2|describe|
+convaincant|adjective|convincing|Son discours était convaincant.|His speech was convincing.|B2|ideas|
+pertinent|adjective|relevant, apt|C’est une remarque pertinente.|That’s a relevant remark.|C1|ideas|
+ambitieux|adjective|ambitious|C’est un projet ambitieux.|It’s an ambitious project.|B2|work|
+néanmoins|adverb|nevertheless|C’est cher ; néanmoins, c’est de bonne qualité.|It’s expensive; nevertheless, it’s good quality.|C1|ideas|
+autrement dit|phrase|in other words|Autrement dit, il faut recommencer.|In other words, we have to start again.|B2|ideas|
+au fur et à mesure|phrase|as you go along, gradually|On apprend au fur et à mesure.|You learn as you go along.|C1|time|
+à condition que|phrase|provided that (+ subjunctive)|Je viens, à condition que tu conduises.|I’ll come, provided you drive.|B2|ideas|
+si bien que|phrase|so that, with the result that|Il a plu, si bien que la fête a été annulée.|It rained, so the party was cancelled.|C1|ideas|
+quoique|phrase|although (+ subjunctive)|Quoiqu’il soit riche, il vit simplement.|Although he is rich, he lives simply.|C1|ideas|
+avoir du mal à|phrase|to find it hard to|J’ai du mal à comprendre l’accent du sud.|I find it hard to understand the southern accent.|B1|feelings|
+faire la queue|phrase|to queue|On a fait la queue pendant une heure.|We queued for an hour.|A2|town|

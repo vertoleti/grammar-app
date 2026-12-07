@@ -1090,6 +1090,74 @@ window.CATALOG = [
   "type": "adv"
  },
  {
+  "id": "fr-plus",
+  "href": "plus/",
+  "n": 20,
+  "c": "#2f5fc4",
+  "ru": "Plus de grammaire",
+  "en": "More grammar",
+  "d": "avoir or être, je viens de, c’est or il est, the imperative, tout, the past conditional, c’est … qui",
+  "group": "verbs",
+  "topics": [
+   {
+    "k": "avoir",
+    "name": "Avoir ou être · j’ai faim, je suis fatigué",
+    "lv": "A1",
+    "count": 10
+   },
+   {
+    "k": "recent",
+    "name": "Je viens de, je suis en train de, je vais · just, right now, about to",
+    "lv": "A2",
+    "count": 7
+   },
+   {
+    "k": "cest",
+    "name": "C’est ou il est · c’est un ami, il est médecin",
+    "lv": "A2",
+    "count": 8
+   },
+   {
+    "k": "imper",
+    "name": "Impératif · viens, venons, venez",
+    "lv": "A2",
+    "count": 9
+   },
+   {
+    "k": "tout",
+    "name": "Tout, toute, tous, toutes · all, every",
+    "lv": "B1",
+    "count": 8
+   },
+   {
+    "k": "indef",
+    "name": "Chaque, aucun, plusieurs, certains · each, none, several",
+    "lv": "B1",
+    "count": 8
+   },
+   {
+    "k": "condp",
+    "name": "Conditionnel passé · si j’avais su, je serais venu",
+    "lv": "B2",
+    "count": 8
+   },
+   {
+    "k": "relief",
+    "name": "Mise en relief · c’est lui qui, c’est ça que",
+    "lv": "B2",
+    "count": 7
+   },
+   {
+    "k": "c1conn",
+    "name": "Connecteurs soutenus · quoique, pour peu que, si bien que",
+    "lv": "C1",
+    "count": 8
+   }
+  ],
+  "total": 73,
+  "type": "verbs"
+ },
+ {
   "id": "fr-sent",
   "href": "sentences/",
   "n": 9,
@@ -1225,13 +1293,14 @@ window.CATALOG = [
     "name": "Speaking"
    }
   ],
-  "total": 10,
+  "total": 14,
   "unit": "situations",
   "levels": {
-   "A1": 3,
+   "A1": 5,
    "A2": 3,
-   "B1": 3,
-   "B2": 1
+   "B1": 4,
+   "B2": 1,
+   "C1": 1
   },
   "type": "skills"
  },
@@ -1278,14 +1347,14 @@ window.CATALOG = [
     "name": "Words in context"
    }
   ],
-  "total": 620,
+  "total": 712,
   "unit": "sentences",
   "levels": {
    "A1": 424,
-   "A2": 113,
-   "B1": 57,
-   "B2": 21,
-   "C1": 5
+   "A2": 118,
+   "B1": 103,
+   "B2": 48,
+   "C1": 19
   },
   "type": "words"
  },
@@ -1305,14 +1374,14 @@ window.CATALOG = [
     "name": "Writing"
    }
   ],
-  "total": 7,
+  "total": 12,
   "unit": "tasks",
   "levels": {
-   "A1": 1,
-   "A2": 2,
-   "B1": 2,
-   "B2": 1,
-   "C1": 1
+   "A1": 2,
+   "A2": 3,
+   "B1": 3,
+   "B2": 2,
+   "C1": 2
   },
   "type": "skills"
  },
@@ -1354,12 +1423,12 @@ window.CATALOG = [
   "vocab": true,
   "levels": {
    "A1": 249,
-   "A2": 98,
-   "B1": 63,
-   "B2": 20,
-   "C1": 5
+   "A2": 104,
+   "B1": 105,
+   "B2": 47,
+   "C1": 20
   },
-  "total": 435,
+  "total": 525,
   "type": "words"
  }
 ];

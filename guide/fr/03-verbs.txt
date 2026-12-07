@@ -26,6 +26,38 @@ The -e, -es, -e and -ent endings of -er verbs all sound the same. **Stem changes
 
 Also learn _dire (dis, dit, disons, dites, disent), boire (bois, buvons, boivent), mettre (mets, mettons), voir (vois, voyons, voient), partir (pars, part, partons)_.
 
+## avoir, être or faire {#avoir-etre}
+
+@for fr-plus:avoir
+
+Where English says “be”, French often says _avoir_: _avoir faim, soif, froid, chaud, peur, sommeil, raison, tort, besoin de, envie de_, and age: _j’ai trente ans_. Adjectives keep _être_: _je suis fatigué, malade, content, en retard, d’accord_. The weather uses _faire_: _il fait beau, il fait froid, il fait 20 degrés_.
+
+!! _Il fait froid_ is the weather; _j’ai froid_ is how you feel. _Je suis froid_ means you are a cold person.
+
+## Just done, happening now, about to {#venir-de}
+
+@for fr-plus:recent
+
+| Meaning | Form | Example |
+| have just done | _venir de_ + infinitive | Je viens de rentrer. |
+| be in the middle of | _être en train de_ + infinitive | Je suis en train de cuisiner. |
+| be going to | _aller_ + infinitive | Je vais sortir. |
+
+Only the first verb changes: _nous venons de, ils sont en train de, tu vas_. Before a vowel, _de_ becomes _d’_: _elle vient d’arriver_.
+
+## The imperative {#imperative}
+
+@for fr-plus:imper
+
+Take the present tense of _tu, nous_ or _vous_ and drop the pronoun: _viens, venons, venez_. -er verbs and _aller_ drop the -s of the tu form: _parle, mange, va_ (but _vas-y_). _nous_ means “let’s”: _allons-y_.
+
+| | être | avoir | savoir | vouloir |
+| tu | sois | aie | sache | (veuille) |
+| nous | soyons | ayons | sachons | |
+| vous | soyez | ayez | sachez | veuillez |
+
+Pronouns come after the verb with a hyphen, and _me, te_ become _moi, toi_: _donne-le-moi, lève-toi_. In the negative they go back in front: _ne le donne pas, ne te lève pas_.
+
 ## Reflexive verbs {#reflexive}
 
 The pronoun matches the subject: _je me lève, tu te lèves, il se lève, nous nous levons, vous vous levez, ils se lèvent_. Before a vowel: _m’, t’, s’_ (_je m’appelle_). In the passé composé every reflexive verb takes être: _je me suis levé(e)_.
@@ -147,6 +179,18 @@ The conditional uses the future stem with the imparfait endings: _je voudrais, t
 | plus-que-parfait | conditionnel passé | Si j’avais su, je serais venu. |
 
 !! Never a conditional or a future right after _si_ (if).
+
+## The past conditional {#conditional-past}
+
+@for fr-plus:condp
+
+_avoir_ or _être_ in the conditional + the past participle: _j’aurais pu, tu aurais dû, elle serait venue, nous nous serions vus_. It is used for:
+
+- the result of an unreal past: _Si j’avais su, je serais venu_ (si + plus-que-parfait).
+- a regret or a reproach: _J’aurais dû partir plus tôt. Tu aurais pu m’appeler !_
+- news that is not confirmed: _Le suspect aurait quitté le pays_ (has reportedly left).
+
+_sans_ + noun and _à ta place_ work like a si-clause: _Sans toi, je n’aurais pas réussi._
 
 ## The passive {#passive}
 

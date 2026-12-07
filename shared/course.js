@@ -8,6 +8,7 @@
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const L = K.CU.lang, TEXTS = window.TEXTS || [], PH = window.PHRASES || [], WR = window.WRITING || [], PR = window.PRON || [];
   const line = id => CAT.find(x => x.id === id) || {};
+  const pline = k => CAT.find(x => x.practice === k) || {}, phref = k => '../' + (pline(k).href || k + '/');
   const ST = { new: 'Not started', started: 'Started', weak: 'Needs work', good: 'Good', mastered: 'Mastered' };
   const ico = { lesson: '§', words: 'Aa', read: '¶', dialog: '“”', pron: '◉', write: '✎', check: '★' };
   const topicName = (ln, t, sub) => { const x = (ln.topics || []).find(y => y.k === t) || {}; const s = sub && (x.subs || []).find(y => y.k === sub); return s ? s.name : String(x.name || t).split(' · ')[0]; };
@@ -70,10 +71,10 @@ ${extra.length ? `<h3 class="sh">More reading</h3><ul class="ulinks">${extra.map
     const items = [];
     G.d.forEach(d => { const x = K.split(d), ln = line(x.line), t = s.topics.find(y => y.d === d) || {};
       items.push({ h: `../${ln.href || ''}#${x.topic}${x.sub ? '/' + x.sub : ''}`, t: `Drill: ${topicName(ln, x.topic, x.sub)}`, sub: `${ln.en || ''}`, st: t.st || 'new', pct: t.pct }); });
-    const tab = G.tab ? (line(L + '-tables').modes || []).find(m => m.k === G.tab) : null;
-    if (tab) items.push({ h: `../tables/#${G.tab}`, t: `Table: ${tab.name}`, sub: 'Fill in the forms' });
-    if (G.genus) items.push({ h: '../genus/', t: 'der · die · das', sub: 'A fast drill for the gender of common nouns' });
-    items.push({ h: '../sentences/', t: 'Whole sentences', sub: 'Translate, order and write whole sentences' });
+    const tab = G.tab ? (pline('tables').modes || []).find(m => m.k === G.tab) : null;
+    if (tab) items.push({ h: `${phref('tables')}#${G.tab}`, t: `Table: ${tab.name}`, sub: 'Fill in the forms' });
+    if (G.genus) items.push({ h: phref('genus'), t: pline('genus').modeName || pline('genus').ru || 'Noun genders', sub: 'A fast drill for the gender of common nouns' });
+    items.push({ h: phref('sentences'), t: 'Whole sentences', sub: 'Translate, order and write whole sentences' });
     const parts = s.parts || {}, pdone = k => parts[k] && parts[k].best >= 70, firstOpen = items.findIndex((x, k) => !pdone(k));
     const nOk = items.filter((x, k) => pdone(k)).length;
     // one button that always knows the next thing to do: start, continue with the next part, or (when done) go on in the unit
