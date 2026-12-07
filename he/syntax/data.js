@@ -17,9 +17,9 @@ buildLine({
     can: { name: 'יכול · can, be able to', use: 'יכול, יכולה, יכולים, יכולות + infinitive' },
     may: { name: 'אפשר, מותר · it’s possible, allowed', use: 'no person: אפשר לשבת כאן? = may I / can one sit here?' },
     mustnot: { name: 'אסור · it’s forbidden', use: 'no person: אסור לעשן = no smoking' },
-    ma: { name: 'מה · what', use: '' }, mi: { name: 'מי · who', use: '' }, eifo: { name: 'איפה · where', use: 'where something is' },
-    lean: { name: 'לאן · where to', use: 'with movement: לאן אתה הולך?' }, meeifo: { name: 'מאיפה · where from', use: '' },
-    matai: { name: 'מתי · when', use: '' }, lama: { name: 'למה · why', use: '' }, kama: { name: 'כמה · how much, how many', use: '' }, eich: { name: 'איך · how', use: '' },
+    ma: { name: 'מה · what', use: 'asks for a thing: מה זה?' }, mi: { name: 'מי · who', use: 'asks for a person: מי זה?' }, eifo: { name: 'איפה · where', use: 'where something is' },
+    lean: { name: 'לאן · where to', use: 'with movement: לאן אתה הולך?' }, meeifo: { name: 'מאיפה · where from', use: 'asks where someone or something comes from: מאיפה אתה?' },
+    matai: { name: 'מתי · when', use: 'asks for a time: מתי השיעור?' }, lama: { name: 'למה · why', use: 'asks for a reason: למה את לא באה?' }, kama: { name: 'כמה · how much, how many', use: 'asks for an amount or a price: כמה זה עולה?' }, eich: { name: 'איך · how', use: 'asks for a way or manner: איך מגיעים?' },
     she: { name: 'ש־ · that, who, which', use: 'joined to the next word: אני חושב שהוא צודק; הספר שקניתי' },
     ki: { name: 'כי · because', use: 'a reason: לא באתי כי הייתי חולה' },
     im: { name: 'אם · if', use: 'a condition: אם יהיה חם, נלך לים' },
@@ -42,39 +42,39 @@ buildLine({
   },
   data: `
 modal|דני ___ ללכת עכשיו, יש לו פגישה.|Danny has to go now, he has a meeting.||need;want;can|need|צריך;רוצה;יכול||modal|יש לו פגישה|
-modal|___ לעשן במסעדה.|You mustn’t smoke in the restaurant.||mustnot;may;need|mustnot|אסור;מותר;צריך||modal|mustn’t|
-modal|___ לשבת כאן?|May I sit here?||may;mustnot;need|may|אפשר;אסור;צריך||modal|may|You can also ask מותר לשבת כאן? (is it allowed?)
-modal|רותי ___ לשחות מצוין.|Ruti can swim very well.||can;want;need|can|יכולה;רוצה;צריכה||modal|can|
-modal|הילדים ___ גלידה!|The children want ice cream!||want;can;need|want|רוצים;יכולים;צריכים||modal|want|
-modal|אתן ___ לבוא מחר?|Can you (f. pl.) come tomorrow?||can;want;need|can|יכולות;רוצות;צריכות||modal|can|
-q|___ אתה גר?|Where do you live?||eifo;lean;meeifo;matai|eifo|איפה;לאן;מאיפה;מתי||q|where|
-q|___ את נוסעת מחר?|Where are you going tomorrow? (to a woman)||eifo;lean;meeifo;matai|lean|איפה;לאן;מאיפה;מתי||q|where to|Movement towards a place: לאן.
-q|___ אתם?|Where are you (pl.) from?||eifo;lean;meeifo;mi|meeifo|איפה;לאן;מאיפה;מי||q|where from|
-q|___ זה עולה?|How much does it cost?||kama;ma;eich;lama|kama|כמה;מה;איך;למה||q|how much|
-q|___ קוראים לך?|What’s your name?||ma;mi;eich;kama|eich|מה;מי;איך;כמה||q|name|Literally “how do they call you?”: איך קוראים לך. Also heard: מה השם שלך?
-q|___ זה? זה אח שלי.|Who’s that? It’s my brother.||mi;ma;eifo;lama|mi|מי;מה;איפה;למה||q|who|
-q|___ השיעור מתחיל? בשמונה.|When does the lesson start? At eight.||matai;eifo;kama;lama|matai|מתי;איפה;כמה;למה||q|when|
-q|___ את לא באה? אני חולה.|Why aren’t you coming? I’m ill.||lama;matai;eich;mi|lama|למה;מתי;איך;מי||q|why|
-q|___ מגיעים לתחנה?|How do you get to the station?||eich;ma;kama;lean|eich|איך;מה;כמה;לאן||q|how|
-conj|אני חושב ___הוא צודק.|I think (that) he’s right.||she;ki;im;kshe|she|ש;כי;אם;כש||conj|that|ש is joined to the next word: שהוא.
-conj|לא באתי ___ הייתי חולה.|I didn’t come because I was ill.||she;ki;im;aval|ki|ש;כי;אם;אבל||conj|because|
-conj|___ יהיה חם, נלך לים.|If it’s hot, we’ll go to the beach.||im;ki;kshe;aval|im|אם;כי;כש;אבל||conj|if|
-conj|___אני הייתי ילד, גרנו בחיפה.|When I was a child, we lived in Haifa.||kshe;im;ki;she|kshe|כש;אם;כי;ש||conj|when|כש is joined to the next word: כשאני.
-conj|הוא נחמד, ___ קצת עצלן.|He’s nice, but a bit lazy.||aval;ki;im;she|aval|אבל;כי;אם;ש||conj|but|
-conj|זה הספר ___קניתי אתמול.|This is the book (that) I bought yesterday.||she;kshe;ki;im|she|ש;כש;כי;אם||conj|that|In English “that” can be left out; ש can’t.
-conj|תתקשר אליי ___אתה מגיע.|Call me when you arrive.||kshe;im;she;aval|kshe|כש;אם;ש;אבל||conj|when|
-neg|אני ___ מבין.|I don’t understand.||lo;ein;al|lo|לא;אין;אל||neg|don’t|
-neg|___ לי כסף.|I don’t have any money.||lo;ein;al|ein|לא;אין;אל||neg|don’t have|
-neg|___ תדאג, הכול בסדר.|Don’t worry, everything’s fine.||lo;ein;al|al|לא;אין;אל||neg|don’t (order)|
-neg|הסרט ___ היה טוב.|The film wasn’t good.||lo;ein;al|lo|לא;אין;אל||neg|wasn’t|
-neg|___ כאן אף אחד.|There’s nobody here.||lo;ein;al|ein|לא;אין;אל||neg|there’s nobody|
-neg|___ תשכח את המפתחות!|Don’t forget the keys!||lo;ein;al|al|לא;אין;אל||neg|don’t (order)|
-neg|היא ___ גרה כאן יותר.|She doesn’t live here any more.||lo;ein;al|lo|לא;אין;אל||neg|doesn’t|
-comp|תל אביב ___ גדולה מחיפה.|Tel Aviv is bigger than Haifa.||more;most;less;as|more|יותר;הכי;פחות;כמו||comp|bigger than|
-comp|זה הסרט ___ טוב שראיתי.|It’s the best film I’ve seen.||more;most;less;as|most|יותר;הכי;פחות;כמו||comp|the best|
-comp|הוא גבוה ___ אבא שלו.|He’s as tall as his father.||more;most;less;as|as|יותר;הכי;פחות;כמו||comp|as tall as|
-comp|האוטובוס ___ מהיר מהרכבת.|The bus is slower than the train.||more;most;less;as|less|יותר;הכי;פחות;כמו||comp|slower|Literally “less fast than”.
-comp|היא התלמידה ___ חכמה בכיתה.|She’s the cleverest pupil in the class.||more;most;less;as|most|יותר;הכי;פחות;כמו||comp|the cleverest|
-comp|בחורף ___ קר בירושלים מאשר בתל אביב.|In winter it’s colder in Jerusalem than in Tel Aviv.||more;most;less;as|more|יותר;הכי;פחות;כמו||comp|colder|Before a word with ב, “than” is מאשר.
+modal|___ לעשן במסעדה.|You mustn’t smoke in the restaurant.||mustnot;may;need|mustnot|אסור;מותר;צריך||modal||
+modal|___ לשבת כאן?|May I sit here?||may;mustnot;need|may|אפשר;אסור;צריך||modal||You can also ask מותר לשבת כאן? (is it allowed?)
+modal|רותי ___ לשחות מצוין.|Ruti can swim very well.||can;want;need|can|יכולה;רוצה;צריכה||modal||
+modal|הילדים ___ גלידה!|The children want ice cream!||want;can;need|want|רוצים;יכולים;צריכים||modal||
+modal|אתן ___ לבוא מחר?|Can you (f. pl.) come tomorrow?||can;want;need|can|יכולות;רוצות;צריכות||modal||
+q|___ אתה גר?|Where do you live?||eifo;lean;meeifo;matai|eifo|איפה;לאן;מאיפה;מתי||q||
+q|___ את נוסעת מחר?|Where are you going tomorrow? (to a woman)||eifo;lean;meeifo;matai|lean|איפה;לאן;מאיפה;מתי||q||Movement towards a place: לאן.
+q|___ אתם?|Where are you (pl.) from?||eifo;lean;meeifo;mi|meeifo|איפה;לאן;מאיפה;מי||q||
+q|___ זה עולה?|How much does it cost?||kama;ma;eich;lama|kama|כמה;מה;איך;למה||q||
+q|___ קוראים לך?|What’s your name?||ma;mi;eich;kama|eich|מה;מי;איך;כמה||q||Literally “how do they call you?”: איך קוראים לך. Also heard: מה השם שלך?
+q|___ זה? זה אח שלי.|Who’s that? It’s my brother.||mi;ma;eifo;lama|mi|מי;מה;איפה;למה||q||
+q|___ השיעור מתחיל? בשמונה.|When does the lesson start? At eight.||matai;eifo;kama;lama|matai|מתי;איפה;כמה;למה||q||
+q|___ את לא באה? אני חולה.|Why aren’t you coming? I’m ill.||lama;matai;eich;mi|lama|למה;מתי;איך;מי||q||
+q|___ מגיעים לתחנה?|How do you get to the station?||eich;ma;kama;lean|eich|איך;מה;כמה;לאן||q||
+conj|אני חושב ___הוא צודק.|I think (that) he’s right.||she;ki;im;kshe|she|ש;כי;אם;כש||conj||ש is joined to the next word: שהוא.
+conj|לא באתי ___ הייתי חולה.|I didn’t come because I was ill.||she;ki;im;aval|ki|ש;כי;אם;אבל||conj||
+conj|___ יהיה חם, נלך לים.|If it’s hot, we’ll go to the beach.||im;ki;kshe;aval|im|אם;כי;כש;אבל||conj||
+conj|___אני הייתי ילד, גרנו בחיפה.|When I was a child, we lived in Haifa.||kshe;im;ki;she|kshe|כש;אם;כי;ש||conj||כש is joined to the next word: כשאני.
+conj|הוא נחמד, ___ קצת עצלן.|He’s nice, but a bit lazy.||aval;ki;im;she|aval|אבל;כי;אם;ש||conj||
+conj|זה הספר ___קניתי אתמול.|This is the book (that) I bought yesterday.||she;kshe;ki;im|she|ש;כש;כי;אם||conj||In English “that” can be left out; ש can’t.
+conj|תתקשר אליי ___אתה מגיע.|Call me when you arrive.||kshe;im;she;aval|kshe|כש;אם;ש;אבל||conj||
+neg|אני ___ מבין.|I don’t understand.||lo;ein;al|lo|לא;אין;אל||neg||
+neg|___ לי כסף.|I don’t have any money.||lo;ein;al|ein|לא;אין;אל||neg||
+neg|___ תדאג, הכול בסדר.|Don’t worry, everything’s fine.||lo;ein;al|al|לא;אין;אל||neg||
+neg|הסרט ___ היה טוב.|The film wasn’t good.||lo;ein;al|lo|לא;אין;אל||neg||
+neg|___ כאן אף אחד.|There’s nobody here.||lo;ein;al|ein|לא;אין;אל||neg||
+neg|___ תשכח את המפתחות!|Don’t forget the keys!||lo;ein;al|al|לא;אין;אל||neg||
+neg|היא ___ גרה כאן יותר.|She doesn’t live here any more.||lo;ein;al|lo|לא;אין;אל||neg||
+comp|תל אביב ___ גדולה מחיפה.|Tel Aviv is bigger than Haifa.||more;most;less;as|more|יותר;הכי;פחות;כמו||comp||
+comp|זה הסרט ___ טוב שראיתי.|It’s the best film I’ve seen.||more;most;less;as|most|יותר;הכי;פחות;כמו||comp||
+comp|הוא גבוה ___ אבא שלו.|He’s as tall as his father.||more;most;less;as|as|יותר;הכי;פחות;כמו||comp||
+comp|האוטובוס ___ מהיר מהרכבת.|The bus is slower than the train.||more;most;less;as|less|יותר;הכי;פחות;כמו||comp||Literally “less fast than”.
+comp|היא התלמידה ___ חכמה בכיתה.|She’s the cleverest pupil in the class.||more;most;less;as|most|יותר;הכי;פחות;כמו||comp||
+comp|בחורף ___ קר בירושלים מאשר בתל אביב.|In winter it’s colder in Jerusalem than in Tel Aviv.||more;most;less;as|more|יותר;הכי;פחות;כמו||comp||Before a word with ב, “than” is מאשר.
 `
 });

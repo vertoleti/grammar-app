@@ -131,7 +131,7 @@ for e in E:
     if sent in used:
         continue
     used.add(sent)
-    items.append('|'.join([t, sent, e['exen'], e['mean'], ';'.join(x for x, _ in TONES), t, ';'.join(forms), '', 'tone_' + t, '', '', e['lv']]))
+    items.append('|'.join([t, sent, e['exen'], e['mean'], ';'.join(x for x, _ in TONES), t, ';'.join(forms), '', t, '', '', e['lv']]))
 
 RULES = {k: [NAMES[k].split(' · ')[0] + ': ' + NAMES[k].split(' · ')[1], f'{USE[k][0].upper() + USE[k][1:]}. Every syllable has one of six tones, and the tone changes the meaning: ma (ghost), mà (but), má (mother, cheek), mả (grave), mã (horse, code), mạ (rice seedling).', ex]
          for k, ex in [('ngang', 'Tôi ăn cơm.'), ('huyen', 'Bà tôi ở quê.'), ('sac', 'Mẹ tôi nấu cá.'), ('hoi', 'Bạn hỏi gì?'), ('nga', 'Tôi nghĩ vậy.'), ('nang', 'Cảm ơn bạn.')]}

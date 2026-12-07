@@ -54,34 +54,34 @@ gender|המכוניות ___.|The cars are expensive.|יקר|ms;fs;mp;fp|fp|יק�
 gender|דני ורותי ___.|Danny and Ruti are tall.|גבוה|ms;fs;mp;fp|mp|גבוה;גבוהה;גבוהים;גבוהות||agree|דני ורותי|A man and a woman together: masculine plural.
 gender|הקפה ___!|The coffee is hot!|חם|ms;fs;mp;fp|ms|חם;חמה;חמים;חמות||agree|הקפה|
 gender|השמלה ___.|The dress is new.|חדש|ms;fs;mp;fp|fs|חדש;חדשה;חדשים;חדשות||agree|השמלה|
-art|___ על השולחן הוא שלי.|The book on the table is mine.|ספר|def;none|def|הספר;ספר||art|the book|A particular book: הספר.
-art|יש לי ___ חדש.|I have a new phone.|טלפון|def;none|none|הטלפון;טלפון||art|a phone|There is no word for “a”: טלפון = a phone.
-art|___ נוסעים מחר לירושלים.|The children are going to Jerusalem tomorrow.|ילדים|def;none|def|הילדים;ילדים||art|the children|
-art|אני רוצה ___, בבקשה.|I’d like a coffee, please.|קפה|def;none|none|הקפה;קפה||art|a coffee|
-art|איפה ___?|Where’s the station?|תחנה|def;none|def|התחנה;תחנה||art|the station|
-art|הוא ___ בבית ספר.|He’s a teacher at a school.|מורה|def;none|none|המורה;מורה||art|a teacher|Jobs take no article: הוא מורה = he is a teacher.
-art|ירושלים היא ___ עתיקה.|Jerusalem is an old city.|עיר|def;none|none|העיר;עיר||art|an old city|
-art|אתה מכיר את ___ החדש?|Do you know the new neighbour?|שכן|def;none|def|השכן;שכן||art|את, החדש|את and החדש both show that the noun is definite.
+art|___ על השולחן הוא שלי.|The book on the table is mine.|ספר|def;none|def|הספר;ספר||art||A particular book: הספר.
+art|יש לי ___ חדש.|I have a new phone.|טלפון|def;none|none|הטלפון;טלפון||art||There is no word for “a”: טלפון = a phone.
+art|___ נוסעים מחר לירושלים.|The children are going to Jerusalem tomorrow.|ילדים|def;none|def|הילדים;ילדים||art||
+art|אני רוצה ___, בבקשה.|I’d like a coffee, please.|קפה|def;none|none|הקפה;קפה||art||
+art|איפה ___?|Where’s the station?|תחנה|def;none|def|התחנה;תחנה||art||
+art|הוא ___ בבית ספר.|He’s a teacher at a school.|מורה|def;none|none|המורה;מורה||art||Jobs take no article: הוא מורה = he is a teacher.
+art|ירושלים היא ___ עתיקה.|Jerusalem is an old city.|עיר|def;none|none|העיר;עיר||art||
+art|אתה מכיר את ___ החדש?|Do you know the new neighbour?|שכן|def;none|def|השכן;שכן||art||את and החדש both show that the noun is definite.
 adj|הבית ___ הוא שלנו.|The big house is ours.|גדול|with;without|with|הגדול;גדול||adj|הבית|The big house: both words take ה.
-adj|הבית ___.|The house is big.|גדול|with;without|without|הגדול;גדול||adj|is|No ה on the adjective: “is big”.
+adj|הבית ___.|The house is big.|גדול|with;without|without|הגדול;גדול||adj||No ה on the adjective: “is big”.
 adj|אתה רואה את המכונית ___?|Do you see the red car?|אדום|with;without|with|האדומה;אדומה||adj|המכונית|
-adj|המכונית ___.|The car is red.|אדום|with;without|without|האדומה;אדומה||adj|is|
+adj|המכונית ___.|The car is red.|אדום|with;without|without|האדומה;אדומה||adj||
 adj|הסטודנטים ___ גרים כאן.|The new students live here.|חדש|with;without|with|החדשים;חדשים||adj|הסטודנטים|
-adj|הסטודנטים ___.|The students are new.|חדש|with;without|without|החדשים;חדשים||adj|are|
+adj|הסטודנטים ___.|The students are new.|חדש|with;without|without|החדשים;חדשים||adj||
 adj|יש לי שכנה ___.|I have a nice neighbour.|נחמד|with;without|without|הנחמדה;נחמדה||adj|שכנה|שכנה has no ה, so the adjective has none either.
 adj|השיעור ___ מתחיל בשמונה.|The first lesson starts at eight.|ראשון|with;without|with|הראשון;ראשון||adj|השיעור|
-et|ראיתי ___ אתמול.|I saw the film yesterday.|סרט|et;noet|et|את הסרט;הסרט||et|the film|
-et|ראיתי ___ טוב אתמול.|I saw a good film yesterday.|סרט|et;noet|noet|את סרט;סרט||et|a film|Indefinite object: no את.
-et|אני אוהב ___.|I love Tel Aviv.|תל אביב|et;noet|et|את תל אביב;תל אביב||et|Tel Aviv|Names count as definite.
-et|היא קונה ___ כל בוקר.|She buys a newspaper every morning.|עיתון|et;noet|noet|את עיתון;עיתון||et|a newspaper|
-et|אתה מכיר ___?|Do you know Dana?|דנה|et;noet|et|את דנה;דנה||et|Dana|
-et|___ פתוחה.|The door is open.|דלת|et;noet|noet|את הדלת;הדלת||et|subject|הדלת is the subject: את only marks an object.
-et|שתיתי ___ שלך בטעות.|I drank your coffee by mistake.|קפה|et;noet|et|את הקפה;הקפה||et|your coffee|
-yesh|___ לי שני אחים.|I have two brothers.||yesh;ein|yesh|יש;אין||yesh|have|
-yesh|סליחה, ___ לי זמן עכשיו.|Sorry, I don’t have time now.||yesh;ein|ein|יש;אין||yesh|don’t have|
-yesh|___ כאן בית קפה טוב?|Is there a good café here?||yesh;ein|yesh|יש;אין||yesh|is there|A question is just the statement with a question mark.
-yesh|במקרר ___ חלב, צריך לקנות.|There’s no milk in the fridge, we need to buy some.||yesh;ein|ein|יש;אין||yesh|no milk|
-yesh|___ לך עט?|Do you have a pen?||yesh;ein|yesh|יש;אין||yesh|have|
-yesh|___ בעיה, אני אעזור לך.|No problem, I’ll help you.||yesh;ein|ein|יש;אין||yesh|no problem|
+et|ראיתי ___ אתמול.|I saw the film yesterday.|סרט|et;noet|et|את הסרט;הסרט||et||
+et|ראיתי ___ טוב אתמול.|I saw a good film yesterday.|סרט|et;noet|noet|את סרט;סרט||et||Indefinite object: no את.
+et|אני אוהב ___.|I love Tel Aviv.|תל אביב|et;noet|et|את תל אביב;תל אביב||et||Names count as definite.
+et|היא קונה ___ כל בוקר.|She buys a newspaper every morning.|עיתון|et;noet|noet|את עיתון;עיתון||et||
+et|אתה מכיר ___?|Do you know Dana?|דנה|et;noet|et|את דנה;דנה||et||
+et|___ פתוחה.|The door is open.|דלת|et;noet|noet|את הדלת;הדלת||et||הדלת is the subject: את only marks an object.
+et|שתיתי ___ שלך בטעות.|I drank your coffee by mistake.|קפה|et;noet|et|את הקפה;הקפה||et||
+yesh|___ לי שני אחים.|I have two brothers.||yesh;ein|yesh|יש;אין||yesh||
+yesh|סליחה, ___ לי זמן עכשיו.|Sorry, I don’t have time now.||yesh;ein|ein|יש;אין||yesh||
+yesh|___ כאן בית קפה טוב?|Is there a good café here?||yesh;ein|yesh|יש;אין||yesh||A question is just the statement with a question mark.
+yesh|במקרר ___ חלב, צריך לקנות.|There’s no milk in the fridge, we need to buy some.||yesh;ein|ein|יש;אין||yesh||
+yesh|___ לך עט?|Do you have a pen?||yesh;ein|yesh|יש;אין||yesh||
+yesh|___ בעיה, אני אעזור לך.|No problem, I’ll help you.||yesh;ein|ein|יש;אין||yesh||
 `
 });

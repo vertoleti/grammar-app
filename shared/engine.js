@@ -9,7 +9,9 @@ const Q = EX.items;
 const EN = t => { t = String(t || ''); const i = t.indexOf(' · '); return i < 0 ? t : /^[\p{Lu}]/u.test(t) ? t.slice(i + 3) : t; };
 if (EX.topics) Object.keys(EX.topics).forEach(k => { EX.topics[k] = String(EX.topics[k]).split(' · ').pop(); });
 if (EX.opts) Object.values(EX.opts).forEach(o => { o.name = EN(o.name); });
-Q.forEach(q => { if (q.labels) q.labels = q.labels.map((l, k) => q.o1[k] ? EN((EX.opts[q.o1[k].kind] || {}).name || l) : l); });
+// Labels name each form. When there is one form per choice they are the choices’ names; otherwise (Russian prepositions: three
+// prepositions, six cases) they are the line’s own labels, and must not be renamed after the choices.
+Q.forEach(q => { if (q.labels) q.labels = q.labels.map((l, k) => q.labels.length === q.o1.length && q.o1[k] ? EN((EX.opts[q.o1[k].kind] || {}).name || l) : EN(l)); });
 Q.forEach(q => { q.lv = q.lv || (EX.levels && EX.levels[q.t]) || 'B1'; });
 const LEVELS = (window.CEFR || []).filter(l => Q.some(q => q.lv === l.code));
 const $ = id => document.getElementById(id);
@@ -183,8 +185,22 @@ function guideTitle(q) {
   return T[a] || 'Grammar guide';
 }
 // What kind of answer a form is, when the line lists one form per choice (cases, persons …)
-const kindOfForm = (q, f) => { if (!q.labels) return ''; const k = q.forms.indexOf(f); return k >= 0 && q.o1[k] ? shortName(q.o1[k]) : ''; };
-const firstSent = t => (String(t || '').match(/^.*?[.!?](\s|$)/) || [String(t || '')])[0].trim();
+const kindOfForm = (q, f) => {
+  if (!q.labels) return '';
+  const name = k => q.labels.length === q.o1.length && q.o1[k] ? shortName(q.o1[k]) : q.labels[k] ? String(q.labels[k]).split(' · ').pop() : '';
+  const ks = [...new Set(q.forms.map((x, k) => norm(x) === norm(f) ? name(k) : '').filter(Boolean))];
+  return ks.length > 2 ? ks.slice(0, -1).join(', ') + ' or ' + ks[ks.length - 1] : ks.join(' or ');
+};
+const firstSent = t => {
+  const s = String(t || ''), abbr = /(\b(e\.g|i\.e|etc|vs|cf|sb|sth|z\. ?B|d\. ?h|u\. ?a|usw|bzw|ca|Nr|т\. ?е|т\. ?д|т\. ?п|и др|напр|см|p\. ?ex|c\.-à-d|ecc|ad es|vb|örn|yani|ok)|\b\p{L})$/iu;
+  let depth = 0;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if ('([«“'.includes(c)) depth++; else if (')]»”'.includes(c)) depth = Math.max(0, depth - 1);
+    else if ('.!?'.includes(c) && !depth && (i + 1 === s.length || /\s/.test(s[i + 1])) && !abbr.test(s.slice(0, i))) return s.slice(0, i + 1).trim();
+  }
+  return s.trim();
+};
 const shortName = o => ((o.label && opt(o).name !== o.label) ? o.label : opt(o).name).split(' · ').pop();
 function qHTML() {
   const q = cur(), r = st.res[st.i] || {}, fx = st.fx;
@@ -214,24 +230,35 @@ function qHTML() {
   }
   if (st.step === 3) {
     const R = EX.rules[q.rule] || ['', '', ''], open = st.open;
-    const nots = q.o1.map((o, k) => k === q.a1 ? '' : `<li><b>${optLabel(o)}</b>${o.label && opt(o).name !== o.label ? ` (${opt(o).name})` : ''}: ${opt(o).use}</li>`).join('');
     const table = q.labels ? `<table class="par casetbl" aria-label="All forms">${q.labels.map((l, k) => q.forms[k] === undefined ? '' : `<tr class="${k === q.a2 ? 'hit' : q.forms[k] === st.pickF && q.forms[k] !== ans ? 'miss' : ''}"><td>${l}</td><td>${q.forms[k]}</td></tr>`).join('')}</table>` : '';
     const ok = one ? r.f : (r.a && r.f);
     // Objective feedback: what you answered, what is right, what exactly differs
     const rk = shortName(right1), typed = st.mode === 'type';
+    const useOf = o => o ? String(opt(o).use || '').trim() : '';
     const yourForm = one ? st.pickF : (st.pickF || '');
     const yourKind = one ? kindOfForm(q, st.pickF) : (st.p1 !== null && q.o1[st.p1] ? shortName(q.o1[st.p1]) : '');
-    const rightKind = q.labels || !one ? rk : '';
+    const rightKind = one && GP(q) && q.labels && q.labels[q.a2] ? String(q.labels[q.a2]).split(' · ').pop() : q.labels || !one ? rk : '';
     let mistake = '';
     if (!ok) {
-      if (!one && !r.a && r.f) mistake = `You chose <b>${yourKind}</b>, but this sentence needs <b>${rk}</b>. Your form was right.`;
-      else if (!one && !r.a) mistake = `You chose <b>${yourKind}</b>, but this sentence needs <b>${rk}</b>.`;
+      const pickedUse = !one && q.o1[st.p1] ? useOf(q.o1[st.p1]) : '';
+      const contrast = `You chose <b>${yourKind}</b>${pickedUse ? `: ${pickedUse}` : ''}.<br>This sentence needs <b>${rk}</b>${useOf(right1) ? `: ${useOf(right1)}` : ''}.`;
+      if (!one && !r.a && r.f) mistake = contrast + ' Your form was right.';
+      else if (!one && !r.a) mistake = contrast;
       else if (!one) mistake = `Right choice (${rk}), wrong form: you picked “${esc(yourForm)}”${kindOfForm(q, st.pickF) ? `, which is the ${kindOfForm(q, st.pickF)} form` : ''}.`;
+      else if (GP(q) && yourForm.includes(' ')) {
+        const p = optLabel(right1), pp = yourForm.split(' ')[0], rest = yourForm.slice(pp.length + 1), kRest = kindOfForm(q, rest), kAns = q.labels && q.labels[q.a2] ? String(q.labels[q.a2]).split(' · ').pop() : '';
+        mistake = norm(pp) !== norm(p) ? `The preposition: this sentence needs <b>${p}</b>, not ${esc(pp)}.${kRest && kAns && kRest !== kAns ? ` And after ${p} here the noun takes the <b>${kAns}</b>, not the ${kRest}.` : ''}`
+          : `Right preposition (${p}), but “${esc(rest)}” is the ${kRest || 'wrong form'}; here ${p} takes the <b>${kAns || 'form'}</b>: ${esc(q.forms[q.a2])}.`;
+      }
       else if (yourKind) mistake = `“${esc(yourForm)}” is the <b>${yourKind}</b> form; this sentence needs the <b>${rk}</b>.`;
       else if (typed) mistake = `You wrote “${esc(yourForm)}”; the correct form is “${ans}”.`;
       else mistake = `“${esc(yourForm)}” doesn’t fit here; the correct form is “${ans}”.`;
     }
-    const reason = (q.cue ? `Look at <mark>${q.cue}</mark>. ` : '') + (q.note ? firstSent(q.note) : firstSent(R[1]) || R[0] + '.');
+    // In this sentence: the item's own note, in full. Without one, what the right choice is for, unless the mistake line
+    // above already says it. The clue word is named only when it is in the sentence (it is highlighted there too).
+    const cueIn = q.cue && q.ru.toLowerCase().includes(String(q.cue).toLowerCase());
+    const reason = q.note ? (cueIn ? `Look at <mark>${q.cue}</mark>. ` : '') + q.note
+      : ok || one ? `<b>${rk || ans}</b>${useOf(right1) ? ': ' + useOf(right1) : ''}.` : '';
     const yourShown = one ? esc(yourForm || '') : `${yourKind}${yourForm ? ' → ' + esc(yourForm) : ''}`;
     const rightShown = alsoPicked ? (one ? st.pickF : `${rk} → ${st.pickF}`) : one ? ans : `${rk} → ${q.forms[q.a2]}`;
     const others = [ans, ...alsoOK(q, one)].filter(x => !alsoPicked || norm(x) !== norm(st.pickF));
@@ -243,9 +270,9 @@ ${ok ? `<p class="verdict ok">✓ Correct: <b lang="${LG.code}">${rightShown}</b
 <p class="why"><b>The mistake:</b> ${mistake}</p>`}
 ${alsoLine}${srsLine()}<p class="links"><button id="more" type="button" data-act="more" aria-expanded="${open}" aria-controls="panel"><span>${open ? 'Hide' : (ok ? 'Explain' : 'Why?')}</span></button><a href="${guideHref(q)}" target="_blank" rel="noopener">Guide: ${esc(guideTitle(q))} →</a>${window.GRReport ? '<button type="button" class="repbtn" data-act="report">Report</button>' : ''}</p></div>
 <div class="panel ${open ? 'open' : ''}" id="panel" ${open ? '' : 'inert'}><div><div class="exp">
-<section><h3>In this sentence</h3><p>${reason}</p><p class="idn">${q.en}</p></section>
-<section><h3>The rule: ${R[0]}</h3><p>${R[1]}</p><p class="idn">Example: <span lang="${LG.code}">${R[2]}</span></p></section>
-<section><h3>Why ${optLabel(right1)}</h3><p>${right1.label && opt(right1).name !== right1.label ? `${right1.label} is ${opt(right1).name.split(' · ').pop().toLowerCase()} (${opt(right1).name.split(' · ')[0].toLowerCase()})` : opt(right1).name}: ${opt(right1).use}</p><h3 style="margin-top:12px">Why not the others</h3><ul class="nots">${nots}</ul></section>
+<section><h3>In this sentence</h3>${reason ? `<p>${reason}</p>` : ''}<p class="idn">${q.en}</p></section>
+${R[0] ? `<section><h3>The rule: ${R[0]}</h3><p>${R[1]}</p>${R[2] ? `<p class="idn">Example: <span lang="${LG.code}">${R[2]}</span></p>` : ''}</section>` : ''}
+${q.o1.length > 1 ? `<section><h3>The choices</h3><ul class="nots">${q.o1.map((o, k) => `<li>${k === q.a1 ? '✓ ' : k === st.p1 ? '✗ ' : ''}<b>${optLabel(o)}</b>${o.label && opt(o).name !== o.label ? ` (${opt(o).name})` : ''}${useOf(o) ? ': ' + useOf(o) : ''}</li>`).join('')}</ul></section>` : ''}
 <section class="formgrid"><div><h3>The form</h3><p>${q.fnote || ''}</p></div>${table}</section></div></div></div>
 <div class="dock">${(+localStorage.getItem('gr-taphint')||0) <= 5 ? '<span class="taphint">Or tap your answer again</span>' : `<span>${st.i + 1} / ${st.round.length}</span>`}<button class="btn go" id="next" data-act="next">${st.i + 1 < st.round.length ? 'Next' : 'See results'}</button></div>`;
   }

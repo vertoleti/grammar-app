@@ -2,6 +2,13 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v81 · Explanations that fit the mistake (December 2026)
+
+- **After a wrong answer**, the explanation now says what you chose and what it is for, then what the sentence needs and what that is for (“You chose Nominative: the subject … This sentence needs Accusative: the direct object …”). The sentence’s own note is shown in full instead of being cut at its first full stop, and the “Look at …” clue is only named when that word is in the sentence. The rule section is left out when a line has no rule, and the separate “Why / Why not the others” lists became one list of the choices, with the right one and yours marked.
+- **Forms tables were mislabelled** where a line has fewer choices than forms (Russian prepositions: three prepositions, six cases). The first rows were renamed after the prepositions, so the table read “на | магазина” and a wrong form could be called “the на form”. Rows now keep their case names, and a form that is two cases at once (стол: nominative and accusative) says so.
+- **Russian prepositions in one step**: a wrong answer now says which part is wrong: the preposition, or the case after it (“Right preposition (в), but маленькому городу is the dative; here в takes the prepositional”).
+- Vietnamese tones had no rule text at all (the items pointed at rules that didn’t exist), so the panel showed an empty rule. Hebrew sentence-clues written in English were removed, and question words got their descriptions.
+
 ## v80 · A Hebrew course (December 2026)
 
 - **Hebrew (`he/`), built like the German course**: 10 units from A1 to B1 (`he/curriculum.js`), 34 grammar lessons, each unit with a can-do goal, a words theme, a text with a culture note, a phrasebook dialogue, a writing task, pronunciation and a checkpoint badge. Home page with Today · Course · Read · Review · Me.
