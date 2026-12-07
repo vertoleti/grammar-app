@@ -6,7 +6,7 @@ Run after tools/build_de.py (the checkpoint page is made from the daily mix page
     python3 tools/build_course.py"""
 import os, re
 
-COURSES = ['de', 'he', 'fr']
+COURSES = ['de', 'he', 'fr', 'ru']   # Russian lives at the root of the site: course/, checkpoint/, pronunciation/
 
 HEAD = '''<!DOCTYPE html>
 <html lang="en">
@@ -59,37 +59,39 @@ HEAD = '''<!DOCTYPE html>
 
 
 def write(path, html):
-    os.makedirs(os.path.dirname(path), exist_ok=True)
+    if os.path.dirname(path): os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, 'w', encoding='utf-8').write(html)
     print('built', path)
 
 
 def build(lang):
-    R = '../../shared/'
+    base, up = ('', '../') if lang == 'ru' else (lang + '/', '../../')   # the language folder, and the way back to the site root
+    R = up + 'shared/'
+    H = HEAD.replace('../../', up)
     cat = 'catalog.js' if lang == 'ru' else f'catalog-{lang}.js'
     # unit and lesson page
-    write(f'{lang}/course/index.html', HEAD.format(
+    write(f'{base}course/index.html', H.format(
         title='Course', desc='Units and grammar lessons', lang=lang, color='#1b1b1f', css='<link rel="stylesheet" href="../../shared/guide.css">\n',
         back='../#course', num='§', h1='Course', sub='units and lessons',
         scripts='\n'.join(f'<script src="{s}"></script>' for s in [R + 'levels.js', R + cat, R + 'coach.js', '../curriculum.js', '../reading/texts.js', '../reading/series.js',
                                                                       '../reading/course.js', '../phrases/data.js', '../writing/tasks.js', '../pronunciation/data.js', R + 'curric.js', R + 'course.js', R + 'lookup.js'])))
     # pronunciation sets
-    write(f'{lang}/pronunciation/index.html', HEAD.format(
+    write(f'{base}pronunciation/index.html', H.format(
         title='Pronunciation', desc='Sounds, stress and speaking practice', lang=lang, color='#8d5b2d', css='',
         back='../#course', num='◉', h1='Pronunciation', sub='listen, compare, speak',
         scripts='\n'.join(f'<script src="{s}"></script>' for s in [R + 'levels.js', R + 'coach.js', R + 'speech.js', 'data.js', R + 'pron.js'])))
     # checkpoint: the daily mix page with the checkpoint builder, without level, topic and size controls
-    mix = open(f'{lang}/mix/index.html', encoding='utf-8').read()
+    mix = open(f'{base}mix/index.html', encoding='utf-8').read()
     h = mix.replace('<title>Daily mix</title>', '<title>Checkpoint</title>')
     h = re.sub(r'<h1>[^<]*</h1><p class="sub">[^<]*', '<h1>Checkpoint</h1><p class="sub">pass with 75% to earn the unit’s badge', h, count=1)
     h = re.sub(r'(<a class="back" href=")[^"]*"', r'\1../#course"', h, count=1)
     h = h.replace('<p class="home"><a href="../">', '<p class="home"><a href="../#course">', 1)   # before tools/topnav.py turns it into the back button
-    h = h.replace('<script src="../../shared/lines.js"></script>', f'<script src="../../shared/lines.js"></script>\n<script src="../curriculum.js"></script>\n<script src="{R}curric.js"></script>', 1)
+    h = h.replace(f'<script src="{R}lines.js"></script>', f'<script src="{R}lines.js"></script>\n<script src="../curriculum.js"></script>\n<script src="{R}curric.js"></script>', 1)
     h = h.replace('<script>buildMix()</script>', '<script>buildCheckpoint()</script>')
-    h = h.replace('</style>', '</style>\n<style>#lvls,#topics,#sizes{display:none}.grp:has(#lvls),.grp:has(#topics),.grp:has(#sizes){display:none}</style>\n<link rel="stylesheet" href="../../shared/course.css">', 1)
+    h = h.replace('</style>', '</style>\n<style>#lvls,#topics,#sizes{display:none}.grp:has(#lvls),.grp:has(#topics),.grp:has(#sizes){display:none}</style>\n<link rel="stylesheet" href="' + R + 'course.css">', 1)
     h = re.sub(r'<section class="band ref">.*?</section>\n', '', h, count=1, flags=re.S)
     assert 'buildCheckpoint()' in h and 'curric.js' in h
-    write(f'{lang}/checkpoint/index.html', h)
+    write(f'{base}checkpoint/index.html', h)
 
 
 if __name__ == '__main__':

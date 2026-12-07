@@ -4,7 +4,7 @@ window.GR_L = (function () {
   const code = window.GR_LANG || 'ru';
   const C = {
     ru: {
-      name: 'Русский', en: 'Russian', tts: 'ru-RU', root: '../',
+      name: 'Русский', en: 'Russian', tts: 'ru-RU', root: '../', course: true,
       levelKey: 'gr-level', levelsKey: 'gr-levels', placedKey: 'gr-placed', vocPrefix: 'voc-',
       smart: 'Recommended', all: 'All topics', miss: 'My mistakes',
       how: 'How you’re doing', listen: 'Listen', settings: 'Settings',

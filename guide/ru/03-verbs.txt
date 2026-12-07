@@ -114,7 +114,7 @@ _Двое, трое, четверо, пятеро, шестеро, семеро_
 
 ## Present tense: two conjugations {#conj}
 
-@for tables:pres
+@for basics:conj1, basics:conj2, tables:pres
 
 Russian verbs have two sets of present-tense endings. The infinitive does not always tell you which one a verb uses; the _ты_- or _они_-form in the dictionary does.
 
@@ -162,7 +162,7 @@ In 2nd-conjugation verbs the last stem consonant changes **in the я-form only**
 
 ## Irregular verbs {#irregular}
 
-@for aspect:irr
+@for basics:want, aspect:irr
 
 | | хотеть | есть (eat) | дать (pf) | бежать | мочь | быть (future) |
 | я | хочу | ем | дам | бегу | могу | буду |
@@ -176,6 +176,8 @@ In 2nd-conjugation verbs the last stem consonant changes **in the я-form only**
 Also learn: _идти_ (иду, идёшь; past шёл, шла), _ехать_ (еду, едешь), _жить_ (живу, живёшь), _брать_ (беру, берёшь), _звать_ (зову, зовёшь), _ждать_ (жду, ждёшь), _петь_ (пою, поёшь), _пить_ (пью, пьёшь), _мыть_ (мою, моешь), _спать_ (сплю, спишь), _встать_ (встану, встанешь), _сесть_ (сяду, сядешь), _лечь_ (лягу, ляжешь, лягут; past лёг, легла), _взять_ (возьму, возьмёшь), _понять_ (пойму, поймёшь), _начать_ (начну, начнёшь), _открыть_ (открою, откроешь).
 
 ## Past tense {#past}
+
+@for basics:past
 
 The past tense agrees with the subject in gender and number, not in person. Take the infinitive stem and add _-л, -ла, -ло, -ли_.
 

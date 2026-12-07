@@ -2,6 +2,22 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v83 · A Russian course (December 2026)
+
+- **Russian now has a written course**, like German: 14 units from A1 to C1 (`curriculum.js` at the root of the site), 62 grammar lessons taken from every line, and the Today · Course · Read · Review · Me home page. Every unit has a can-do goal, a words theme, a text with a culture note, and a checkpoint badge; most also have a dialogue, a writing task and a pronunciation set. Course pages are at `course/`, `checkpoint/` and `pronunciation/` (`tools/build_course.py` now handles a language at the root).
+- **New line, the basics** (`basics/`, 76 sentences) for what the course needed at A1: gender with мой / моя / моё / мои, adjectives that agree, the plural, both present-tense conjugations, хотеть and мочь, the past tense, and у меня есть / нет. Guide sections linked, including a new one on у меня есть.
+- **New content**: 5 texts (meeting people, a neighbourhood in St Petersburg, a birthday, seeing a doctor, the night train), culture notes for every course text, 3 phrasebook situations (meeting people, asking the way, giving your opinion), 4 writing tasks (two at A1), 10 pronunciation sets (stress and о, ы and и, hard and soft, final devoicing, ж ш щ ч ц, р and л, moving stress, intonation, soft vowels, silent letters) and 21 A1 words.
+- A round on the motion-verb page now counts as a lesson part, so motion lessons can be finished.
+- Progress backup and sync now include Hebrew (`he-`), Russian time expressions (`time-`) and the basics (`basics-`); Hebrew progress was left out before.
+
+## v82 · A French course (December 2026)
+
+- **French now has a written course**: 14 units from A1 to C1 (`fr/curriculum.js`), 51 grammar lessons, Course · Read · Review · Me tabs and checkpoints.
+- **New line, more grammar** (`fr/plus/`, 73 sentences): avoir or être, venir de / être en train de / aller, c’est or il est, the imperative, tout / chaque / aucun / plusieurs, the past conditional, c’est … qui / que, and formal connectors (C1), with new guide sections.
+- **New content**: 4 texts (with a C1 text on the Académie française), culture notes for every course text, 4 phrasebook situations (meeting people, asking the way, paperwork, debating), 5 writing tasks, 10 pronunciation sets and 90 words.
+- Course lessons link to each language’s own tables and sentences folders (French tables are `tableaux/`), and reading pages load the course texts wherever a language has them.
+- Pronunciation quiz questions can ask their own question (“How does the voice end?”).
+
 ## v81 · Explanations that fit the mistake (December 2026)
 
 - **After a wrong answer**, the explanation now says what you chose and what it is for, then what the sentence needs and what that is for (“You chose Nominative: the subject … This sentence needs Accusative: the direct object …”). The sentence’s own note is shown in full instead of being cut at its first full stop, and the “Look at …” clue is only named when that word is in the sentence. The rule section is left out when a line has no rule, and the separate “Why / Why not the others” lists became one list of the choices, with the right one and yours marked.

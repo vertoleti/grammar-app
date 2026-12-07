@@ -55,6 +55,8 @@ At the end of a word, and before a voiceless consonant, voiced consonants lose t
 
 ## Gender {#gender}
 
+@for basics:gender
+
 Every noun has a gender, and you can almost always see it from the ending of the dictionary form.
 
 | Ending | Gender | Examples |
@@ -83,7 +85,7 @@ Feminine nouns in _-а_ / _-я_ always have their own accusative in the singular
 
 ## The plural (nominative) {#plural}
 
-@for cases:plur
+@for basics:plur, cases:plur
 
 | Singular ending | Plural ending | Examples |
 | hard consonant | -ы | стол – столы, журнал – журналы |
@@ -328,6 +330,27 @@ _О_ becomes _об_ before a vowel (_об Анне_, _об этом_) and _об�
 > Книга лежит на столе. — The book is on the table.
 > Мы говорили о погоде. — We talked about the weather.
 > Он живёт в Санкт-Петербурге. — He lives in Saint Petersburg.
+
+## I have: у меня есть, у меня нет {#u-menya}
+
+@for basics:u
+
+Russian has no everyday verb for “have”. It says “at me there is”: _у_ + the owner in the genitive, then _есть_, and the thing you have is the subject, in the nominative.
+
+| Pronoun | у + genitive | Example |
+| я | у меня | У меня есть брат. |
+| ты | у тебя | У тебя есть время? |
+| он, оно | у него | У него есть собака. |
+| она | у неё | У неё две сестры. |
+| мы | у нас | У нас новая квартира. |
+| вы | у вас | У вас есть вопросы? |
+| они | у них | У них много друзей. |
+
+After a preposition, _его, её, их_ take an _н_: _у него, у неё, у них_. With a noun: _у брата, у мамы_.
+
+“I don’t have” is _у меня нет_ + the genitive: _У меня нет машины. У нас нет времени._
+
+!! _есть_ is often left out when the point is a description, not whether you have it: _У неё голубые глаза. У меня болит голова._
 
 ## Full declension tables {#noun-tables}
 

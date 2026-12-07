@@ -1,11 +1,12 @@
 // Offline support for Venn. Bump VERSION whenever files change.
-const VERSION = 'grammar-v82';
+const VERSION = 'grammar-v83';
 const SHELL = [
   'vocabulary/decks/ru-notion.tsv', 'de/vocabulary/decks/de-notion.tsv', 'fr/vocabulary/decks/fr-notion.tsv', 'uk/vocabulary/decks/uk-notion.tsv', 'en/vocabulary/decks/en-notion.tsv', 'en/vocabulary/', 'en/vocabulary/decks/en-forms.json',
   './', 'index.html', 'manifest.webmanifest',
   'verbs-of-motion/', 'verbs-of-motion/index.html',
   'shared/engine.css', 'shared/engine.js', 'shared/progress.js', 'shared/levels.js', 'shared/ui.css', 'shared/ui.js', 'shared/coach.js', 'shared/catalog.js', 'shared/config.js', 'shared/account.js', 'profile/', 'mix/', 'placement/', 'shared/multi.js', 'shared/lookup.js', 'sentences/', 'sentences/data.js', 'sentences/app.js', 'tables/', 'tables/data.js', 'tables/app.js',
   'vocabulary/', 'vocabulary/decks/ru-core.tsv', 'vocabulary/decks/ru-levels.tsv',
+  'basics/', 'basics/data.js', 'curriculum.js', 'course/', 'checkpoint/', 'pronunciation/', 'pronunciation/data.js', 'reading/course.js',
   'cases/', 'cases/data.js', 'aspect/', 'aspect/data.js', 'numbers/', 'numbers/data.js', 'advanced/', 'advanced/data.js', 'prep/', 'prep/data.js', 'compare/', 'compare/data.js', 'gov/', 'gov/data.js', 'pron/', 'pron/data.js', 'time/', 'time/data.js', 'challenge/', 'challenge/data.js', 'analysis/', 'shared/challenge.js', 'shared/challenge.css', 'shared/errors.js', 'shared/analysis.js',
   'shared/lang.js', 'shared/theme.css', 'shared/extra.css', 'shared/review.js', 'shared/speech.js', 'shared/voice.js', 'shared/reading.js', 'shared/phrases.js', 'shared/exam.js', 'shared/hub.js', 'shared/me.js', 'shared/flash.js', 'shared/flash.css', 'shared/search.js', 'shared/search-ru.js', 'shared/search-de.js', 'shared/cloze.js', 'shared/writing.js', 'writing/', 'writing/tasks.js', 'de/writing/', 'de/writing/tasks.js', 'cloze/', 'de/cloze/', 'vocabulary/decks/ru-cloze.json', 'de/vocabulary/decks/de-cloze.json', 'shared/hub.css', 'shared/dictionary.js', 'vocabulary/decks/ru-forms.json', 'de/vocabulary/decks/de-forms.json', 'dictionary/', 'de/dictionary/', 'exam/', 'de/exam/', 'phrases/', 'phrases/data.js', 'de/phrases/', 'de/phrases/data.js', 'reading/', 'reading/texts.js', 'reading/series.js', 'de/reading/', 'de/reading/texts.js', 'de/reading/series.js', 'review/', 'de/review/', 'de/genus/', 'de/genus/data.js', 'de/genus/app.js', 'shared/guide.css', 'shared/guide-map.js', 'grammar/', 'de/grammar/', 'shared/lines.js', 'shared/catalog-de.js',
   'de/curriculum.js', 'de/course/', 'de/checkpoint/', 'de/pronunciation/', 'de/pronunciation/data.js', 'de/basics/', 'de/basics/data.js', 'de/reading/course.js', 'shared/curric.js', 'shared/course.js', 'shared/course.css', 'shared/pron.js',

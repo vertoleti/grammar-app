@@ -8,7 +8,7 @@ What changed in each version is in [CHANGELOG.md](CHANGELOG.md). This file expla
 
 ## How a learner sees it
 
-Every language has a home page with five tabs. German and Hebrew have a written course; the other languages still use the older layout (Today · Grammar · Words · Reading · Progress) until they get one. Hebrew is written right to left: anything marked `lang="he"` runs right to left (`shared/theme.css`).
+Every language has a home page with five tabs. German, French, Russian and Hebrew have a written course; the other languages still use the older layout (Today · Grammar · Words · Reading · Progress) until they get one. Hebrew is written right to left: anything marked `lang="he"` runs right to left (`shared/theme.css`).
 
 | Tab | German (course) | Job |
 |---|---|---|
@@ -26,7 +26,7 @@ A unit (`de/course/#u3`) lists its steps in order: grammar lessons, words for it
 index.html            Russian home page (Russian has no folder of its own yet)
 <lang>/               one folder per other language: de, he, tr, vi, it, fr, uk, fi, es (en: an English word deck)
   index.html          home page (built)
-  curriculum.js       the written course, where there is one (German, Hebrew)
+  curriculum.js       the written course, where there is one (German, French, Hebrew; Russian’s is at the root)
   <line>/data.js      a grammar line: topics, rules, sentences (format in shared/lines.js)
   <line>/index.html   its page (built)
   course/ checkpoint/ pronunciation/     course pages (built by tools/build_course.py)
@@ -78,14 +78,14 @@ Then bump `VERSION` in `sw.js` so installed copies update.
 ## Checking
 
 - Data: `node tools/validate.js` (Russian), `node tools/validate_de.js` (German), `node tools/check_vom.js` (verbs of motion).
-- Browser tests (Playwright) need a local server: `python3 -m http.server 8765`, then `python3 tools/test_<name>.py`. German: `test_de.py` and `test_course.py`. Others: `test_es.py`, `test_fr.py`, `test_reviews.py`, `test_reading.py`, `test_writing.py` and more in `tools/`.
+- Browser tests (Playwright) need a local server: `python3 -m http.server 8765`, then `python3 tools/test_<name>.py`. German: `test_de.py` and `test_course.py`. Course checks for French and Russian: `test_fr_course.py`, `test_ru_course.py`. Others: `test_es.py`, `test_fr.py`, `test_reviews.py`, `test_reading.py`, `test_writing.py` and more in `tools/`.
 
 ## Adding things
 
 - **Sentences to a line:** add lines to the `data` block of `<lang>/<line>/data.js` (fields at the top of `shared/lines.js`), run `tools/build.py` and the validator.
 - **A grammar line:** a new folder with `data.js`, an entry in the language's list in `tools/build_catalog.js`, a page entry and the `LINES` list in the language's build script (e.g. `tools/build_de.py`), and `@for <line>:<topic>` tags in the guide so wrong answers link to the rule.
 - **A course lesson or unit:** edit `<lang>/curriculum.js`. A lesson names its guide section (`g`) and drills (`d: ['line:topic']`); a unit lists its lessons and the ids of its text, dialogue, writing task and pronunciation set. `tools/test_course.py` checks that every reference exists.
-- **A text with a culture note:** German course texts and culture notes are in `de/reading/course.js`; graded texts in `<lang>/reading/texts.js`.
+- **A text with a culture note:** course texts and culture notes are in `<lang>/reading/course.js` (Russian: `reading/course.js`); graded texts in `<lang>/reading/texts.js`.
 - **A pronunciation set:** `de/pronunciation/data.js` (rules, minimal pairs, a sound or stress quiz, sentences to say).
 - **A new course for another language:** add `<lang>/curriculum.js`, set `course=True` for the language in `tools/build_hub.py`, add it to `COURSES` in `tools/build_course.py`, and write its texts, culture notes and pronunciation sets.
 

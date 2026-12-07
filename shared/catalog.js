@@ -51,6 +51,68 @@ window.CATALOG = [
   "type": "verbs"
  },
  {
+  "id": "basics",
+  "href": "basics/",
+  "n": 20,
+  "c": "#00838f",
+  "ru": "Основы",
+  "en": "The basics",
+  "d": "мой or моя, the plural, читаю and говорю, хочу and могу, был or была, у меня есть",
+  "group": "basics",
+  "topics": [
+   {
+    "k": "gender",
+    "name": "Gender and “my”",
+    "lv": "A1",
+    "count": 10
+   },
+   {
+    "k": "adj",
+    "name": "Adjectives agree",
+    "lv": "A1",
+    "count": 8
+   },
+   {
+    "k": "plur",
+    "name": "The plural",
+    "lv": "A1",
+    "count": 10
+   },
+   {
+    "k": "conj1",
+    "name": "Present tense: 1st conjugation",
+    "lv": "A1",
+    "count": 10
+   },
+   {
+    "k": "conj2",
+    "name": "Present tense: 2nd conjugation",
+    "lv": "A1",
+    "count": 10
+   },
+   {
+    "k": "want",
+    "name": "Хочу, могу · хотеть and мочь",
+    "lv": "A1",
+    "count": 8
+   },
+   {
+    "k": "past",
+    "name": "The past tense",
+    "lv": "A1",
+    "count": 10
+   },
+   {
+    "k": "u",
+    "name": "I have, I don’t have",
+    "lv": "A1",
+    "count": 10
+   }
+  ],
+  "total": 76,
+  "type": "basics"
+ },
+ {
   "id": "aspect",
   "href": "aspect/",
   "n": 3,
@@ -373,12 +435,13 @@ window.CATALOG = [
     "name": "Speaking"
    }
   ],
-  "total": 8,
+  "total": 11,
   "unit": "situations",
   "levels": {
    "A2": 3,
    "B1": 3,
-   "A1": 2
+   "A1": 4,
+   "B2": 1
   },
   "type": "skills"
  },
@@ -427,12 +490,12 @@ window.CATALOG = [
     "name": "Words in context"
    }
   ],
-  "total": 641,
+  "total": 665,
   "unit": "sentences",
   "levels": {
-   "A2": 221,
+   "A2": 222,
    "B1": 90,
-   "A1": 213,
+   "A1": 236,
    "B2": 56,
    "C1": 38,
    "C2": 23
@@ -456,13 +519,14 @@ window.CATALOG = [
     "name": "Writing"
    }
   ],
-  "total": 6,
+  "total": 10,
   "unit": "tasks",
   "levels": {
-   "A2": 2,
-   "B1": 2,
+   "A2": 3,
+   "B1": 3,
    "B2": 1,
-   "C1": 1
+   "C1": 1,
+   "A1": 2
   },
   "type": "skills"
  },
@@ -743,14 +807,14 @@ window.CATALOG = [
   "group": "vocab",
   "vocab": true,
   "levels": {
-   "A2": 181,
+   "A2": 182,
    "B1": 689,
    "B2": 58,
-   "A1": 88,
+   "A1": 108,
    "C1": 48,
    "C2": 28
   },
-  "total": 1092,
+  "total": 1113,
   "type": "words"
  }
 ];

@@ -20,6 +20,7 @@ const typed = list => { english0(list); list.forEach(l => { l.type = typeOf(l); 
 const english0 = list => list.forEach(l => { (l.topics || []).forEach(t => { t.name = EN(t.name); }); (l.modes || []).forEach(m => { m.name = EN(m.name); }); });
 const LINES = [
   { id: 'vom', href: 'verbs-of-motion/', n: 1, c: '#d4202c', ru: 'Глаголы движения', en: 'Verbs of motion', d: 'Pick the verb, then the form', group: 'verbs' },
+  { id: 'basics', href: 'basics/', n: 20, c: '#2e7d5b', ru: 'Основы', en: 'The basics', d: 'мой or моя, the plural, читаю and говорю, хочу and могу, был or была, у меня есть', group: 'basics', src: 'basics' },
   { id: 'aspect', href: 'aspect/', n: 3, c: '#0a68b0', ru: 'Вид глагола', en: 'Verb aspect', d: 'Imperfective or perfective, then the form', group: 'verbs', src: 'aspect' },
   { id: 'cases', href: 'cases/', n: 2, c: '#1f8a3b', ru: 'Падежи', en: 'Cases', d: 'Pick the case, then the form', group: 'nouns', src: 'cases' },
   { id: 'prep', href: 'prep/', n: 7, c: '#8d5b2d', ru: 'Предлоги', en: 'Prepositions', d: 'Pick the preposition, then the case form', group: 'nouns', src: 'prep' },

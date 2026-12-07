@@ -151,6 +151,12 @@ pages['time']=dict(num='19',color='#3f6fb5',title='Время',en='Time expressi
  '<h3>Clock time</h3>'+tbl(['What','Form','Example'],[['at','в + Acc','в три часа'],['half past','в половине + Gen (next hour)','в половине третьего'],['quarter past','четверть + Gen','четверть пятого'],['to','без + Gen','без пяти пять'],['about','около + Gen','около десяти'],['from … to','с + Gen … до + Gen','с девяти до шести']])+'</div><div><h3>How long? How often?</h3>'+tbl(['What','Form','Example'],[
  ['for (duration)','Acc, no preposition','всю ночь, целый час, каждую неделю'],['in (from now)','через + Acc','через неделю'],['ago','Acc + назад','месяц назад'],['time taken','за + Acc','за час'],['planned period','на + Acc','на лето, на месяц'],['every Monday','по + Dat pl','по понедельникам, по утрам'],['during (span)','в течение + Gen','в течение недели']])+
  '<h3>Before, after, during</h3>'+tbl(['Meaning','Form','Example'],[['after','после + Gen','после работы'],['before, until','до + Gen','до обеда'],['just before','перед + Ins','перед едой'],['during','во время + Gen','во время урока'],['by','к + Dat','к вечеру, к пяти часам'],['since','с + Gen','с утра, с детства'],['over (a meal)','за + Ins','за ужином']])+'<p class="note">летом = in summer, на лето = for the summer. в субботу = this Saturday, по субботам = every Saturday.</p></div></div>')
+pages['basics']=dict(num='20',color='#2e7d5b',title='Основы',en='The basics',sub='pick the form',desc='Russian basics for beginners: gender and мой / моя / моё, adjectives that agree, the plural, the present tense of both conjugations, хотеть and мочь, the past tense, and у меня есть.',
+ cheat='<div class="cols"><div><h3>Gender and “my”</h3>'+tbl(['Gender','Ending','my','new'],[['masculine','consonant, -й, some -ь','мой','новый'],['feminine','-а, -я, some -ь','моя','новая'],['neuter','-о, -е, -мя','моё','новое'],['plural','-ы, -и, -а','мои','новые']])+
+ '<h3>The plural</h3><p>-ы after a hard consonant (столы); -и after г, к, х, ж, ш, щ, ч and for -й, -ь, -я (книги, музеи); neuter -а, -я (окна, моря).</p>'+
+ '<h3>I have</h3><p>у + genitive + есть: у меня, у тебя, у него, у неё, у нас, у вас, у них есть… Not having: у меня нет + genitive (нет времени).</p></div><div><h3>Present tense</h3>'+tbl(['','читать (1st)','говорить (2nd)','хотеть','мочь'],[
+ ['я','читаю','говорю','хочу','могу'],['ты','читаешь','говоришь','хочешь','можешь'],['он, она','читает','говорит','хочет','может'],['мы','читаем','говорим','хотим','можем'],['вы','читаете','говорите','хотите','можете'],['они','читают','говорят','хотят','могут']])+
+ '<h3>Past tense</h3><p>-л (он, a man), -ла (она, a woman), -ло (оно), -ли (они, вы): был, была, было, были.</p></div></div>')
 T=T.replace('<script src="data.js"></script>','<script src="../shared/lines.js"></script>\n<script src="data.js"></script>')
 for k,v in pages.items():
     os.makedirs(k,exist_ok=True)
@@ -158,7 +164,7 @@ for k,v in pages.items():
 print('ok')
 
 # ---------- combined pages: Daily mix and placement test ----------
-LINES=['cases','aspect','numbers','advanced','prep','compare','gov','pron','time']
+LINES=['basics','cases','aspect','numbers','advanced','prep','compare','gov','pron','time']
 def multi(slug,builder,color,title,en,sub,desc,about,hide):
     h=T.format(num='★',color=color,title=title,en=en,sub=sub,desc=desc,cheat=about)
     h=h.replace(' · <span id="count"></span> sentences','<span id="count" hidden></span>')

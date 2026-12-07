@@ -331,7 +331,7 @@ _Себя_ (oneself) has no nominative: _себя, себе, собой, о се
 
 ## Adjective endings {#adj-endings}
 
-@for cases:adj
+@for basics:adj, cases:adj
 
 Adjectives agree with their noun in gender, number and case. There are three spelling types: hard (_новый_), soft (_синий_), and stems in _г, к, х, ж, ш, щ, ч_ that follow the [spelling rules](#spelling-rules) (_русский, хороший, большой_). Stressed endings in _-ой_ follow the hard type.
 
