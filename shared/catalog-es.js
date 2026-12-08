@@ -1453,13 +1453,14 @@ window.CATALOG = [
     "name": "Speaking"
    }
   ],
-  "total": 8,
+  "total": 13,
   "unit": "situations",
   "levels": {
-   "A1": 3,
-   "A2": 1,
+   "A1": 5,
+   "A2": 2,
    "B1": 3,
-   "B2": 1
+   "B2": 2,
+   "C1": 1
   },
   "type": "skills"
  },
@@ -1533,13 +1534,13 @@ window.CATALOG = [
     "name": "Writing"
    }
   ],
-  "total": 7,
+  "total": 11,
   "unit": "tasks",
   "levels": {
-   "A1": 1,
-   "A2": 1,
-   "B1": 2,
-   "B2": 2,
+   "A1": 2,
+   "A2": 2,
+   "B1": 3,
+   "B2": 3,
    "C1": 1
   },
   "type": "skills"

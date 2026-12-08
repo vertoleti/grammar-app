@@ -1,6 +1,6 @@
 # Venn
 
-Grammar, vocabulary, reading, writing and speaking practice for Russian, German, Turkish, Vietnamese, Italian, French, Ukrainian, Finnish and Spanish, in the browser and as a home-screen app. Named after its icon: two languages overlapping, like a Venn diagram.
+Grammar, vocabulary, reading, writing and speaking practice for Russian, German, French, Spanish, Italian, Hebrew, Arabic, Turkish, Vietnamese, Ukrainian and Finnish, in the browser and as a home-screen app that also works offline. Named after its icon: two languages overlapping, like a Venn diagram.
 
 Live site: https://vertoleti.github.io/grammar-app/
 
@@ -8,7 +8,7 @@ What changed in each version is in [CHANGELOG.md](CHANGELOG.md). This file expla
 
 ## How a learner sees it
 
-Every language has a home page with five tabs. German, French, Russian, Hebrew and Arabic have a written course; the other languages still use the older layout (Today · Grammar · Words · Reading · Progress) until they get one. Hebrew and Arabic are written right to left: anything marked `lang="he"` or `lang="ar"` runs right to left (`shared/theme.css`). Arabic (Modern Standard) is stored fully vowelled; `GR_AR` in `shared/lang.js` fades the vowel marks by level (all at A1–A2, fewer at B1, none from C1) and adds a Latin transliteration at A1 only.
+Every language has a home page with five tabs. German, French, Spanish, Italian, Russian, Hebrew and Arabic have a written course; the other languages still use the older layout (Today · Grammar · Words · Reading · Progress) until they get one. Hebrew and Arabic are written right to left: anything marked `lang="he"` or `lang="ar"` runs right to left (`shared/theme.css`). Arabic (Modern Standard) is stored fully vowelled; `GR_AR` in `shared/lang.js` fades the vowel marks by level (all at A1–A2, fewer at B1, none from C1) and adds a Latin transliteration at A1 only.
 
 | Tab | German (course) | Job |
 |---|---|---|
@@ -26,7 +26,7 @@ A unit (`de/course/#u3`) lists its steps in order: grammar lessons, words for it
 index.html            Russian home page (Russian has no folder of its own yet)
 <lang>/               one folder per other language: de, he, ar, tr, vi, it, fr, uk, fi, es (en: an English word deck)
   index.html          home page (built)
-  curriculum.js       the written course, where there is one (German, French, Hebrew, Arabic; Russian’s is at the root)
+  curriculum.js       the written course, where there is one (German, French, Spanish, Italian, Hebrew, Arabic; Russian’s is at the root)
   <line>/data.js      a grammar line: topics, rules, sentences (format in shared/lines.js)
   <line>/index.html   its page (built)
   course/ checkpoint/ pronunciation/     course pages (built by tools/build_course.py)
@@ -35,7 +35,7 @@ index.html            Russian home page (Russian has no folder of its own yet)
 guide/<lang>/*.txt    grammar guide chapters (built into <lang>/grammar/)
 shared/               everything the pages share (below)
 tools/                build scripts, validators and browser tests
-sw.js                 offline cache; bump VERSION whenever files change
+sw.js                 offline cache; its file list is written by tools/build_sw.py
 ```
 
 The German practice folders use the same names as Russian and Spanish (`sentences`, `tables`); the old addresses (`saetze`, `tabellen`) redirect. Turkish, Vietnamese, Italian and French still use their own names for these folders.
@@ -73,12 +73,12 @@ python3 tools/build.py          # every step, in order (python3 tools/build.py -
 
 It runs the deck builders, words in context, the guides, harder tasks, flashcard pages, catalogs, every language's exercise pages, the reading/phrasebook/writing/exam pages, the search index, the home pages, the course pages and finally `tools/topnav.py` (headers and voice), which must always run last. Two steps are left out because they need extra packages or change data: `tools/build_forms.py` (word tables, needs `pymorphy3`) and `tools/build_ru_more.py` (adds the sentences in `tools/more/` to the Russian data).
 
-Then bump `VERSION` in `sw.js` so installed copies update.
+The last step, `tools/build_sw.py`, writes every served file with a content hash into `sw.js`. Installed copies then update by themselves, downloading only the files whose hash changed, and keep everything on the device for offline use (Me → Offline shows the state). `APP` at the top of `sw.js` is only the version label shown there; raise it with each release.
 
 ## Checking
 
 - Data: `node tools/validate.js` (Russian), `node tools/validate_de.js` (German), `node tools/check_vom.js` (verbs of motion).
-- Browser tests (Playwright) need a local server: `python3 -m http.server 8765`, then `python3 tools/test_<name>.py`. German: `test_de.py` and `test_course.py`. Course checks for French and Russian: `test_fr_course.py`, `test_ru_course.py`. Others: `test_es.py`, `test_fr.py`, `test_reviews.py`, `test_reading.py`, `test_writing.py` and more in `tools/`.
+- Browser tests (Playwright) need a local server: `python3 -m http.server 8765`, then `python3 tools/test_<name>.py`. German: `test_de.py` and `test_course.py`. Course checks for French, Spanish, Italian and Russian: `test_fr_course.py`, `test_es_it_course.py`, `test_ru_course.py`. Others: `test_es.py`, `test_fr.py`, `test_reviews.py`, `test_reading.py`, `test_writing.py` and more in `tools/`.
 
 ## Adding things
 
@@ -87,7 +87,7 @@ Then bump `VERSION` in `sw.js` so installed copies update.
 - **A course lesson or unit:** edit `<lang>/curriculum.js`. A lesson names its guide section (`g`) and drills (`d: ['line:topic']`); a unit lists its lessons and the ids of its text, dialogue, writing task and pronunciation set. `tools/test_course.py` checks that every reference exists.
 - **A text with a culture note:** course texts and culture notes are in `<lang>/reading/course.js` (Russian: `reading/course.js`); graded texts in `<lang>/reading/texts.js`.
 - **A pronunciation set:** `de/pronunciation/data.js` (rules, minimal pairs, a sound or stress quiz, sentences to say).
-- **A new course for another language:** add `<lang>/curriculum.js`, set `course=True` for the language in `tools/build_hub.py`, add it to `COURSES` in `tools/build_course.py`, and write its texts, culture notes and pronunciation sets.
+- **A new course for another language:** add `<lang>/curriculum.js`, set `course=True` for the language in `tools/build_hub.py` and `course: true` in `shared/lang.js`, add it to `COURSES` in `tools/build_course.py`, and write its texts, culture notes and pronunciation sets.
 
 ## Account and sync
 

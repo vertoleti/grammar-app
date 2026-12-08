@@ -1,7 +1,7 @@
 {
   "name": "Venn: Russian, German, Turkish and Vietnamese",
   "short_name": "Venn",
-  "description": "Venn: grammar drills, harder mixed tasks, a diagnosis of where you need help, and Anki-style flashcards for Russian, German, Turkish and Vietnamese, sorted by CEFR level.",
+  "description": "Venn: courses from A1 to C1 with grammar drills, flashcards, reading and listening, writing and speaking for Russian, German, French, Spanish, Italian, Hebrew, Arabic, Turkish, Vietnamese, Ukrainian and Finnish. Works offline.",
   "lang": "ru",
   "start_url": "./",
   "scope": "./",

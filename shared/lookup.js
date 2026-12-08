@@ -249,7 +249,7 @@
 <div id="lkdeck"></div>
 <form><label class="note" style="margin:0">Meaning</label><div class="row2">${artSel}<input id="lkm" placeholder="Meaning in English" aria-label="Meaning in English" autocomplete="off"></div>
 <div class="lk-sugs" id="lksug"><span class="lk-wait">Finding meanings…</span></div><button class="go">Add ${multi ? 'phrase' : 'word'} to my flashcards</button></form>
-<p class="note">The sentence becomes the card’s example. Look it up: <a href="https://en.wiktionary.org/wiki/${encodeURIComponent(bare(lang === 'de' && /^[A-ZÄÖÜ]/.test(text) && ctx.i > 0 ? text : key(text)).replace(/ /g, '_'))}#${({ he: 'Hebrew', de: 'German', tr: 'Turkish', ru: 'Russian', vi: 'Vietnamese', it: 'Italian', fr: 'French', uk: 'Ukrainian', fi: 'Finnish', es: 'Spanish' })[lang]}" target="_blank" rel="noopener">Wiktionary</a></p>`;
+<p class="note">The sentence becomes the card’s example. Look it up: <a href="https://en.wiktionary.org/wiki/${encodeURIComponent(bare(lang === 'de' && /^[A-ZÄÖÜ]/.test(text) && ctx.i > 0 ? text : key(text)).replace(/ /g, '_'))}#${({ he: 'Hebrew', de: 'German', tr: 'Turkish', ru: 'Russian', vi: 'Vietnamese', it: 'Italian', fr: 'French', uk: 'Ukrainian', fi: 'Finnish', es: 'Spanish', ar: 'Arabic' })[lang]}" target="_blank" rel="noopener">Wiktionary</a></p>`;
     load(lang).then(cards => {
       if (!ctx || seq !== ctx.seq) return;
       const r = find(cards, text, lang, ctx && ctx.sentence);

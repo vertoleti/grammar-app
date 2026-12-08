@@ -127,7 +127,7 @@ window.GR_L = (function () {
       norm: s => String(s).normalize('NFC').toLowerCase().replace(/\s+/g, ' ').trim()
     },
     it: {
-      name: 'Italiano', en: 'Italian', tts: 'it-IT', root: '../../',
+      name: 'Italiano', en: 'Italian', tts: 'it-IT', root: '../../', course: true,
       levelKey: 'it-level', levelsKey: 'it-levels', placedKey: 'it-placed', vocPrefix: 'it-voc-',
       smart: 'Recommended', all: 'All topics', miss: 'My mistakes',
       how: 'How you’re doing', listen: 'Listen', settings: 'Settings',
@@ -136,7 +136,7 @@ window.GR_L = (function () {
       norm: s => String(s).normalize('NFC').toLowerCase().replace(/[’‘`´]/g, "'").replace(/\s+/g, ' ').trim()
     },
     es: {
-      name: 'Español', en: 'Spanish', tts: 'es-ES', root: '../../',
+      name: 'Español', en: 'Spanish', tts: 'es-ES', root: '../../', course: true,
       levelKey: 'es-level', levelsKey: 'es-levels', placedKey: 'es-placed', vocPrefix: 'es-voc-',
       smart: 'Recommended', all: 'All topics', miss: 'My mistakes',
       how: 'How you’re doing', listen: 'Listen', settings: 'Settings',

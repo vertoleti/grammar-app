@@ -2,6 +2,16 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v85 · Spanish and Italian courses; works fully offline (December 2026)
+
+- **Spanish now has a written course**, like German: 16 units from A1 to C1 (`es/curriculum.js`), 62 lessons built from every grammar line, and the Today · Course · Read · Review · Me home page. Every unit has a can-do goal, a words theme, a text with a culture note and a checkpoint badge; most also have a dialogue, a writing task and a pronunciation set.
+- **Italian now has a written course**: 14 units from A1 to C1 (`it/curriculum.js`), 42 lessons, the same home page and checkpoints.
+- **New Italian line, more grammar** (`it/altro/`, 74 sentences) for what the course needed: question words, negatives, stare + gerund and stare per, the imperative, relative pronouns, the impersonal si, the passive with essere and andare, reported speech and the passato remoto (C1), with nine new guide sections.
+- **New content**: Spanish: 6 texts (meeting people, Lavapiés, the Boquería, a summer trip north, sleeping badly, the Camino de Santiago), culture notes for every course text, 5 phrasebook situations (meeting people, asking the way, the hotel, giving your opinion, a debate), 4 writing tasks and 10 pronunciation sets. Italian: 6 texts (meeting people, a day in Milan, Porta Palazzo market, back pain, one-euro houses, Italo Calvino), culture notes, 5 phrasebook situations, 4 writing tasks and 10 pronunciation sets.
+- **Offline, properly.** The offline file list in `sw.js` is now written by the build (`tools/build_sw.py`) instead of by hand, so nothing is left out (six Turkish pages were missing before, among them writing, the weekly review and the mock exam). An update copies unchanged files from the old version and downloads only what changed. A page that takes more than 4 seconds on a weak signal opens from the device instead. Me → Offline shows whether everything is saved, the download progress, and a button to check for an update.
+- **Fixes:** Hebrew and Arabic calendar reminders were titled “Russian practice”; the Wiktionary link in Arabic word lookups pointed to no section; the downloaded reminder file is now called venn-….ics; the app description on the home screen listed only four languages.
+- Tests: `tools/test_es_it_course.py`.
+
 ## v84 · Arabic (December 2026)
 
 - **Arabic (Modern Standard) is a new language**, with a written course as full as German’s: 16 units from A1 to C1 (`ar/curriculum.js`), 64 lessons, the Today · Course · Read · Review · Me home page, checkpoints and badges. It is written right to left, like Hebrew.

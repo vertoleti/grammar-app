@@ -71,8 +71,8 @@ LANGS = {
              cur=('./', 'it'), other=('../?ru', 'ru'),
              head="<script>window.GR_LANG='it'</script>\n", redirect='',
              h=dict(today='Oggi', grammar='Grammatica', words='Parole', reading='Lettura', progress='Progressi'),
-             cfg=dict(code='it', levelKey='it-level', placedKey='it-placed', vp='it-voc-', read='it-', last='it-last', exams='it-exams', me='I',
-                      mix='Ogni giorno', dict='Dizionario', profile='#progress', sw='../sw.js', examName='CELI',
+             course=True, cfg=dict(code='it', levelKey='it-level', placedKey='it-placed', vp='it-voc-', read='it-', last='it-last', exams='it-exams', me='I', course=True,
+                      mix='Ogni giorno', dict='Dizionario', profile='#me', sw='../sw.js', examName='CELI',
                       groups=[['mixed', 'Harder: mixed tasks'], ['nouns', 'Articles, nouns and prepositions'], ['verbs', 'Verbs and tenses'], ['syntax', 'Pronouns and clauses'], ['adv', 'Advanced']])),
   'fi': dict(path='fi/index.html', R='../', title='Finnish', mark='S', sub='Grammar, words, reading', color='#003580',
              catalog='catalog-fi.js', texts='reading/texts.js',
@@ -95,8 +95,8 @@ LANGS = {
              cur=('./', 'es'), other=('../?ru', 'ru'),
              head="<script>window.GR_LANG='es'</script>\n", redirect='',
              h=dict(today='Hoy', grammar='Gramática', words='Palabras', reading='Lectura', progress='Progreso'),
-             cfg=dict(code='es', levelKey='es-level', placedKey='es-placed', vp='es-voc-', read='es-', last='es-last', exams='es-exams', me='I',
-                      mix='Cada día', dict='Diccionario', profile='#progress', sw='../sw.js', examName='DELE',
+             course=True, cfg=dict(code='es', levelKey='es-level', placedKey='es-placed', vp='es-voc-', read='es-', last='es-last', exams='es-exams', me='I', course=True,
+                      mix='Cada día', dict='Diccionario', profile='#me', sw='../sw.js', examName='DELE',
                       groups=[['mixed', 'Harder: mixed tasks'], ['verbs', 'Verbs and tenses'], ['nouns', 'Articles, nouns and prepositions'], ['adj', 'Adjectives'], ['syntax', 'Pronouns, sentences and connectors'], ['adv', 'Subjunctive and advanced']])),
   'fr': dict(path='fr/index.html', R='../', title='French', mark='F', sub='Grammar, words, reading', color='#2f5fc4',
              catalog='catalog-fr.js', texts='reading/texts.js',
@@ -240,6 +240,13 @@ def page(L):
     <h4>Older option: sync through a GitHub Gist</h4>
     <div id="sync-off"><p>Signing in under Account above is simpler. If you prefer GitHub, paste a token with Gist read and write access.</p><input type="password" id="tok" placeholder="github_pat_…" autocomplete="off" aria-label="GitHub token"><div class="btns"><button class="btn" id="bcon">Connect</button></div></div>
     <div id="sync-on" hidden><div class="btns"><button class="btn" id="bsync">Sync now</button><button class="btn" id="bdis">Disconnect</button></div></div><p class="msg" id="smsg"></p>
+  </div></details>
+  <details class="fold" id="fold-off"><summary>Offline <small id="offst">checking…</small></summary><div class="foldin">
+    <p>Venn keeps every language on this device, so lessons, drills, flashcards, texts and tests work without internet. Updates download only the files that changed.</p>
+    <div class="offbar" id="offbar" hidden><i id="offfill"></i></div>
+    <p class="msg" id="offmsg"></p>
+    <p class="msg">Without internet: reading aloud uses your phone’s own voices, and looking up words on the web, the speaking check and sync wait until you’re back online.</p>
+    <div class="btns"><button class="btn" id="offchk">Check for an update</button></div>
   </div></details>
   <details class="fold"><summary>Install on your phone</summary><div class="foldin"><p><b>iPhone:</b> open in Safari, tap Share, then “Add to Home Screen”. <b>Android:</b> Chrome menu → “Install app”.</p><button class="btn" id="install" hidden>Install</button></div></details>
 </section>

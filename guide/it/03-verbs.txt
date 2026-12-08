@@ -189,3 +189,103 @@ avere or essere in the conditional + participle: _avrei voluto, sarebbe venuto_.
 
 > Avrei voluto venire, ma ero malato. — I would have liked to come, but I was ill.
 > Ha detto che sarebbe venuto. — He said he would come.
+
+# More verb patterns {#verb-patterns}
+
+## Doing, about to, just done {#stare}
+
+@for it-altro:stare
+
+| Meaning | Form | Example |
+| happening right now | stare + gerund | Sto lavorando. Stanno dormendo. |
+| about to happen | stare per + infinitive | Sta per piovere. Il film sta per cominciare. |
+| has just happened | appena + participle | Ho appena mangiato. È appena partito. |
+
+The gerund: -are → -ando (parlando), -ere and -ire → -endo (prendendo, dormendo). Irregular: fare → facendo, dire → dicendo, bere → bevendo.
+
+!! Italian uses stare + gerund only for what is happening at this very moment. For plans and general truths the present is enough: _domani parto_, _lavoro in banca_.
+
+> — Dove sei? — Sto arrivando! — Where are you? — I’m on my way!
+
+## The imperative {#imperativo}
+
+@for it-altro:imper
+
+| | tu | noi | voi | Lei |
+| parlare | parla | parliamo | parlate | parli |
+| prendere | prendi | prendiamo | prendete | prenda |
+| sentire | senti | sentiamo | sentite | senta |
+| finire | finisci | finiamo | finite | finisca |
+| andare | va’ (vai) | andiamo | andate | vada |
+| fare | fa’ (fai) | facciamo | fate | faccia |
+| venire | vieni | veniamo | venite | venga |
+| essere | sii | siamo | siate | sia |
+
+tu: -are verbs end in -a; other verbs use the present. noi and voi use the present. Lei uses the present subjunctive.
+
+!! The negative tu form is non + infinitive: _non parlare!_, _non toccare!_ Other persons just add non: _non fate rumore_, _non si preoccupi_.
+
+Pronouns are attached to tu, noi and voi (_dimmi_, _guardiamolo_, _sedetevi_) but go before the Lei form (_mi dica_, _si accomodi_). With the short forms fa’, da’, sta’, va’, di’ the first consonant doubles: _fammi_, _dammi_, _dimmi_.
+
+> Signora, si accomodi e mi dica tutto. — Take a seat, madam, and tell me everything.
+
+## The impersonal si {#si-impersonale}
+
+@for it-altro:si
+
+si + third person means “one, people, you”: _in Italia si mangia bene_. If there is a plural object, the verb is plural: _si vendono biciclette_. Modal verbs follow the same rule: _si può fumare_, _si possono comprare i biglietti online_.
+
+!! A reflexive verb would need “si si”, so the first si becomes ci: _ci si alza presto_, _ci si diverte_.
+
+Adjectives after si è are plural: _quando si è stanchi, si lavora male_.
+
+> Come si dice “spoon” in italiano? Si dice cucchiaio. — How do you say “spoon” in Italian? You say cucchiaio.
+
+## The passive {#passivo}
+
+@for it-altro:pass
+
+| Form | Use | Example |
+| essere + participle | the normal passive, all tenses | La casa è stata venduta. |
+| venire + participle | an action, simple tenses only | La cena viene servita alle otto. |
+| andare + participle | must be done | Il modulo va firmato. |
+
+The participle agrees with the subject: _la lettera è stata spedita_, _i risultati sono stati pubblicati_. The agent comes after da: _è stato scritto da Calvino_.
+
+!! venire can’t be used in compound tenses: _è stato costruito_, never _è venuto costruito_.
+
+## Reported speech {#discorso-indiretto}
+
+@for it-altro:indir
+
+After a past verb of saying (ha detto, ha raccontato, ha scritto, mi ha chiesto) the tenses move back:
+
+| Said | Reported |
+| presente: «Sono stanco» | imperfetto: ha detto che era stanco |
+| passato prossimo: «Ho perso il treno» | trapassato: ha detto che aveva perso il treno |
+| futuro: «Verrò» | condizionale passato: ha detto che sarebbe venuto |
+| imperfetto: «Lavoravo» | imperfetto: ha detto che lavorava |
+
+Words of time and place change too: oggi → quel giorno, domani → il giorno dopo, ieri → il giorno prima, qui → lì.
+
+!! The future in the past is the condizionale passato (_sarebbe venuto_), not the condizionale presente as in English “would come”. In everyday speech the imperfetto is also common: _ha detto che veniva_.
+
+## Passato remoto {#passato-remoto}
+
+@for it-altro:remoto
+
+The passato remoto is the past tense of history, novels and fairy tales: _Dante nacque nel 1265_, _C’era una volta un re che disse …_ In northern speech it is rare, but in the south many people use it every day.
+
+| | parlare | credere | dormire |
+| io | parlai | credetti (credei) | dormii |
+| tu | parlasti | credesti | dormisti |
+| lui, lei | parlò | credette (credé) | dormì |
+| noi | parlammo | credemmo | dormimmo |
+| voi | parlaste | credeste | dormiste |
+| loro | parlarono | credettero | dormirono |
+
+Many common verbs are irregular in io, lui and loro: essere (fui, fu, furono), avere (ebbi, ebbe, ebbero), fare (feci, fece, fecero), dire (dissi, disse, dissero), nascere (nacqui, nacque), scrivere (scrissi, scrisse), vedere (vidi, vide), venire (venni, venne), prendere (presi, prese).
+
+As with the passato prossimo, single finished events are in the passato remoto and background and description in the imperfetto.
+
+> Era una notte buia quando qualcuno bussò alla porta. — It was a dark night when someone knocked at the door.

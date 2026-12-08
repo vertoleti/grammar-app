@@ -124,3 +124,52 @@ The tense of the congiuntivo follows the main verb.
 
 > Pensavo che tu fossi a casa. — I thought you were at home.
 > Credevo che fosse già partito. — I thought he had already left.
+
+# Sentences {#sentences}
+
+## Question words {#domande}
+
+@for it-altro:dom
+
+| Word | Meaning | Example |
+| chi | who | Chi è? Con chi parli? |
+| che cosa, che, cosa | what | Che cosa fai stasera? |
+| dove | where | Dove abiti? Di dove sei? |
+| quando | when | Quando parte il treno? |
+| come | how | Come stai? Come ti chiami? |
+| perché | why | Perché studi l’italiano? |
+| quale, quali | which, what | Qual è il tuo numero? |
+| quanto, quanta, quanti, quante | how much, how many | Quanto costa? Quanti anni hai? |
+
+Prepositions go at the start: _con chi?_, _di dove?_, _da quanto tempo?_ perché also means “because”, so the answer begins with it too.
+
+!! Before è, quale loses its e without an apostrophe: _qual è_.
+
+## Negatives {#negazione}
+
+@for it-altro:neg
+
+| Meaning | Form | Example |
+| not | non + verb | Non capisco. |
+| never | non … mai | Non bevo mai il caffè. |
+| nothing | non … niente (nulla) | Non ho mangiato niente. |
+| nobody | non … nessuno | Non c’è nessuno. |
+| not any more | non … più | Non fumo più. |
+| not yet | non … ancora | Non è ancora arrivato. |
+| neither … nor | non … né … né | Non ho né tempo né soldi. |
+| me neither | neanche io, nemmeno io | — Non lo so. — Neanche io. |
+
+Italian needs both non and the second word. When nessuno or niente come before the verb, non is dropped: _nessuno è venuto_, _niente è cambiato_.
+
+## Relative pronouns {#relativi}
+
+@for it-altro:rel
+
+| Use | Word | Example |
+| subject or direct object | che | il libro che leggo, la ragazza che canta |
+| after a preposition | cui | la città in cui vivo, l’amico a cui scrivo, il motivo per cui |
+| whose | il cui, la cui, i cui, le cui | un film il cui finale è triste |
+| whoever, the person who | chi | Chi trova un amico trova un tesoro. |
+| what (the thing that) | quello che, ciò che | Non capisco quello che dici. |
+
+!! che never follows a preposition: _la casa in cui abito_, not _in che_. il quale (la quale, i quali, le quali) can replace che or cui in formal writing.

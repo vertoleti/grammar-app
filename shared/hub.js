@@ -584,6 +584,46 @@ ${wp ? `<p class="note">Working on <b>${est.working}</b>: ${wp.solid} of ${wp.to
   instB.addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); try { await deferred.userChoice; } catch (e) {} deferred = null; instB.hidden = true; });
   try { if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register(H.sw, H.code !== 'ru' ? { scope: '../' } : undefined).catch(() => {})); } catch (e) {}
 
+  // ---------- offline: is everything on this device? ----------
+  (function offline() {
+    const st = $('offst'), msg = $('offmsg'), bar = $('offbar'), fill = $('offfill'), chk = $('offchk');
+    if (!st) return;
+    let checking = false, fetched;
+    const mb = b => (b / 1e6).toFixed(b < 1e7 ? 1 : 0) + ' MB';
+    if (!('serviceWorker' in navigator) || location.protocol !== 'https:') { st.textContent = 'not in this browser'; msg.textContent = 'Offline use needs the app opened from its web address (https).'; chk.hidden = true; return; }
+    function show(m) {
+      if (!m || m.venn !== 'offline') return;
+      if (m.state === 'ready' && m.total) {
+        if (m.fetched !== undefined) fetched = m.fetched;
+        bar.hidden = true; st.textContent = 'ready ✓';
+        msg.textContent = (checking ? 'You have the latest version. ' : '') + `Everything is saved on this device${m.app ? ` (Venn ${m.app}` : ''}${m.bytes ? `, ${mb(m.bytes)}` : ''}${m.app ? ')' : ''}.` + (fetched !== undefined && fetched < m.total ? ` The last update downloaded ${fetched} changed file${fetched === 1 ? '' : 's'}.` : '');
+      } else if (m.state === 'downloading' || m.state === 'partial') {
+        bar.hidden = false; fill.style.width = Math.round(100 * m.done / m.total) + '%';
+        st.textContent = `saving ${Math.round(100 * m.done / m.total)}%`;
+        msg.textContent = navigator.onLine ? `Saving files for offline use: ${m.done} of ${m.total}. Keep the app open for a moment.` : `${m.done} of ${m.total} files are saved. The rest will download next time you’re online.`;
+      } else if (m.state === 'failed') {
+        bar.hidden = true; st.textContent = 'update paused';
+        msg.textContent = `${m.missing} file${m.missing === 1 ? '' : 's'} couldn’t be downloaded, so the previous version stays on this device. It will try again next time you open the app online.`;
+      }
+    }
+    navigator.serviceWorker.addEventListener('message', e => show(e.data));
+    function ask() {
+      navigator.serviceWorker.getRegistration().then(r => {
+        const w = r && (r.active || r.waiting);
+        if (r && r.installing) { st.textContent = 'saving…'; msg.textContent = 'Saving files for offline use…'; }
+        if (w) w.postMessage({ venn: 'status' });
+        else if (!r || !r.installing) { st.textContent = 'not yet'; msg.textContent = 'Open the app once with internet to save it for offline use.'; }
+      }).catch(() => {});
+    }
+    navigator.serviceWorker.ready.then(ask); ask();
+    navigator.serviceWorker.addEventListener('controllerchange', ask);
+    chk.addEventListener('click', () => {
+      if (!navigator.onLine) { msg.textContent = 'You’re offline. Venn will check for updates when you’re back online.'; return; }
+      msg.textContent = 'Checking…';
+      navigator.serviceWorker.getRegistration().then(r => r ? r.update().then(() => setTimeout(() => { if (r.installing) { checking = false; st.textContent = 'saving…'; msg.textContent = 'An update was found and is downloading.'; } else { checking = true; ask(); } }, 400)) : ask()).catch(() => { msg.textContent = 'Couldn’t reach the server. Try again later.'; });
+    });
+  })();
+
   // ---------- daily reminder (calendar file) and app badge ----------
   const REM = 'gr-reminder';
   function remState() { const r = LS.get(REM, null); $('remst').textContent = r ? `every day at ${r.t}` : 'not set'; if (r) { $('remt').value = r.t; $('remd').value = String(r.d); } }
@@ -592,15 +632,15 @@ ${wp ? `<p class="note">Working on <b>${est.working}</b>: ${wp.solid} of ${wp.to
     if (start < now) start.setDate(start.getDate() + 1);
     const end = new Date(start.getTime() + d * 60000), f = x => `${x.getFullYear()}${String(x.getMonth() + 1).padStart(2, '0')}${String(x.getDate()).padStart(2, '0')}T${String(x.getHours()).padStart(2, '0')}${String(x.getMinutes()).padStart(2, '0')}00`;
     const url = location.href.split('#')[0].split('?')[0] + '#today', st = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
-    const name = ({ de: 'German practice', tr: 'Turkish practice', vi: 'Vietnamese practice', it: 'Italian practice', fr: 'French practice', uk: 'Ukrainian practice', fi: 'Finnish practice', es: 'Spanish practice' })[H.code] || 'Russian practice';
-    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Grammatika//Reminder//EN', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', `UID:grammatika-${H.code}-daily@vertoleti.github.io`, `DTSTAMP:${st}`,
+    const name = ({ de: 'German practice', tr: 'Turkish practice', vi: 'Vietnamese practice', it: 'Italian practice', fr: 'French practice', uk: 'Ukrainian practice', fi: 'Finnish practice', es: 'Spanish practice', he: 'Hebrew practice', ar: 'Arabic practice' })[H.code] || 'Russian practice';
+    return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Venn//Reminder//EN', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', `UID:grammatika-${H.code}-daily@vertoleti.github.io`, `DTSTAMP:${st}`,
       `DTSTART:${f(start)}`, `DTEND:${f(end)}`, 'RRULE:FREQ=DAILY', `SUMMARY:${name}`, `DESCRIPTION:Today’s session (${d} min): ${url}`, `URL:${url}`,
       'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${name}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n') + '\r\n';
   }
   $('remadd').addEventListener('click', () => {
     const t = $('remt').value || '19:00', d = +$('remd').value || 15;
     const blob = new Blob([ics(t, d)], { type: 'text/calendar' }), a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = `grammatika-${H.code}-reminder.ics`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    a.href = URL.createObjectURL(blob); a.download = `venn-${H.code}-reminder.ics`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
     LS.set(REM, { t, d }); remState();
     $('remmsg').textContent = 'Open the downloaded file and tap “Add” (iPhone: “Add All”). To change the time later, delete the old event and add a new one.';
   });

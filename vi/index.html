@@ -106,6 +106,13 @@
     <div id="sync-off"><p>Signing in under Account above is simpler. If you prefer GitHub, paste a token with Gist read and write access.</p><input type="password" id="tok" placeholder="github_pat_…" autocomplete="off" aria-label="GitHub token"><div class="btns"><button class="btn" id="bcon">Connect</button></div></div>
     <div id="sync-on" hidden><div class="btns"><button class="btn" id="bsync">Sync now</button><button class="btn" id="bdis">Disconnect</button></div></div><p class="msg" id="smsg"></p>
   </div></details>
+  <details class="fold" id="fold-off"><summary>Offline <small id="offst">checking…</small></summary><div class="foldin">
+    <p>Venn keeps every language on this device, so lessons, drills, flashcards, texts and tests work without internet. Updates download only the files that changed.</p>
+    <div class="offbar" id="offbar" hidden><i id="offfill"></i></div>
+    <p class="msg" id="offmsg"></p>
+    <p class="msg">Without internet: reading aloud uses your phone’s own voices, and looking up words on the web, the speaking check and sync wait until you’re back online.</p>
+    <div class="btns"><button class="btn" id="offchk">Check for an update</button></div>
+  </div></details>
   <details class="fold"><summary>Install on your phone</summary><div class="foldin"><p><b>iPhone:</b> open in Safari, tap Share, then “Add to Home Screen”. <b>Android:</b> Chrome menu → “Install app”.</p><button class="btn" id="install" hidden>Install</button></div></details>
 </section>
 </main>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>More grammar</title>
+<meta name="description" content="More Italian grammar for the course: question words, negatives, stare + gerund and stare per, the imperative, relative pronouns, the impersonal si, the passive, reported speech and the passato remoto.">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Venn">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<script src="../../shared/progress.js"></script>
+<script src="../../shared/voice.js"></script>
+<script>window.GR_LANG='it'</script>
+<script src="../../shared/lang.js"></script>
+<script src="../../shared/config.js"></script>
+<script src="../../shared/account.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../shared/engine.css">
+<link rel="stylesheet" href="../../shared/ui.css">
+<style>:root{--red:#c25e00}</style>
+<link rel="stylesheet" href="../../shared/theme.css">
+</head>
+<body>
+<header class="top band tint">
+  <div class="wrap">
+    <nav class="topnav" aria-label="Page"><a class="back" href="../" aria-label="All exercises" title="All exercises"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><a class="guide" href="../grammar/" aria-label="Grammar guide" title="Grammar guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg><span>Guide</span></a></nav>
+    <div class="head">
+      <div class="brand"><a class="m" href="../" aria-label="All exercises" title="All exercises">10</a><div><h1>More grammar</h1><p class="sub">pick the form<span id="count" hidden></span></p></div></div>
+      <div class="score" id="score"></div>
+    </div>
+    <div class="track" id="track" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap layout">
+    <div class="maincol">
+      <section class="card" id="card" aria-live="polite"></section>
+      <p class="keys">Keyboard: <kbd>1</kbd>–<kbd>6</kbd> to choose, <kbd>Enter</kbd> for the next station. Tap any Italian word to look it up.</p>
+    </div>
+    <aside class="ctrls" data-sheet>
+      <section class="grp" data-all="All levels" data-fmt="Level {v}"><h3>Level</h3><div class="seg segctl" id="lvls" role="group" aria-label="Level"></div></section>
+      <section class="grp" data-all="All topics"><h3>Topic</h3><div class="seg list" id="topics" role="group" aria-label="Topic"></div></section>
+      <section class="grp" data-fmt="{v} the form"><h3>Answer by</h3><div class="seg segctl" id="modes" role="group" aria-label="Answer mode"><button id="m-pick" data-m="pick">Choose</button><button id="m-type" data-m="type">Type</button><button id="m-listen" data-m="listen">Listen</button></div></section>
+      <section class="grp" data-fmt="Translation {v}"><h3>Translation</h3><div class="seg segctl" id="ens" role="group" aria-label="Translation"><button id="e-after" data-e="after">after answering</button><button id="e-always" data-e="always">always</button></div></section>
+      <section class="grp" data-fmt="{v}"><h3>Steps</h3><div class="seg segctl" id="steps" role="group" aria-label="Steps"><button id="s-one" data-s="one">One step</button><button id="s-two" data-s="two">Two steps</button></div></section>
+      <section class="grp" data-fmt="{v} per round" data-all="Every question"><h3>Questions per round</h3><div class="seg segctl" id="sizes" role="group" aria-label="Questions per round"></div></section>
+      <p class="note">Progress is saved in this browser. <a href="../../profile/">Sign in to keep it on every device</a></p>
+    </aside>
+  </div>
+</main>
+
+<section class="band ref">
+  <div class="wrap">
+    <details class="refbox"><summary>Quick reference <a href="../grammar/">Full grammar guide →</a></summary><div class="refin">
+<div class="cols"><div><h3>Question words</h3><div class="tbl"><table><thead><tr><th>Word</th><th>Example</th></tr></thead><tbody><tr><td>chi</td><td>Chi è?</td></tr><tr><td>che cosa, che, cosa</td><td>Che cosa fai?</td></tr><tr><td>dove</td><td>Di dove sei?</td></tr><tr><td>quando, come, perché</td><td>Come stai?</td></tr><tr><td>quale, qual è</td><td>Qual è il tuo numero?</td></tr><tr><td>quanto, -a, -i, -e</td><td>Quanti anni hai?</td></tr></tbody></table></div><h3>Negatives</h3><div class="tbl"><table><thead><tr><th>Meaning</th><th>Form</th></tr></thead><tbody><tr><td>never</td><td>non … mai</td></tr><tr><td>nothing</td><td>non … niente</td></tr><tr><td>nobody</td><td>non … nessuno / Nessuno …</td></tr><tr><td>not any more</td><td>non … più</td></tr><tr><td>not yet</td><td>non … ancora</td></tr><tr><td>me neither</td><td>neanche io</td></tr></tbody></table></div><h3>Doing, about to, just</h3><div class="tbl"><table><thead><tr><th>Meaning</th><th>Form</th></tr></thead><tbody><tr><td>right now</td><td>sto facendo</td></tr><tr><td>about to</td><td>sto per fare</td></tr><tr><td>just done</td><td>ho appena fatto</td></tr></tbody></table></div><h3>The imperative</h3><div class="tbl"><table><thead><tr><th></th><th>tu</th><th>noi</th><th>voi</th><th>Lei</th></tr></thead><tbody><tr><td>parlare</td><td>parla</td><td>parliamo</td><td>parlate</td><td>parli</td></tr><tr><td>prendere</td><td>prendi</td><td>prendiamo</td><td>prendete</td><td>prenda</td></tr><tr><td>venire</td><td>vieni</td><td>veniamo</td><td>venite</td><td>venga</td></tr><tr><td>negative</td><td>non parlare</td><td>non parliamo</td><td>non parlate</td><td>non parli</td></tr></tbody></table></div></div><div><h3>Relative pronouns</h3><div class="tbl"><table><thead><tr><th>Use</th><th>Word</th></tr></thead><tbody><tr><td>subject, object</td><td>che</td></tr><tr><td>after a preposition</td><td>in cui, a cui, per cui</td></tr><tr><td>whose</td><td>il cui, la cui, i cui, le cui</td></tr><tr><td>whoever</td><td>chi</td></tr><tr><td>what</td><td>quello che, ciò che</td></tr></tbody></table></div><h3>si</h3><p>si mangia bene · si vendono case (plural object) · ci si alza presto (reflexive verbs) · si può, si deve</p><h3>The passive</h3><div class="tbl"><table><thead><tr><th>Form</th><th>Use</th></tr></thead><tbody><tr><td>essere + participle</td><td>always; the only one in compound tenses: è stato venduto</td></tr><tr><td>venire + participle</td><td>an action, simple tenses only: viene servito</td></tr><tr><td>andare + participle</td><td>must be: va firmato</td></tr></tbody></table></div><h3>Reported speech</h3><div class="tbl"><table><thead><tr><th>Said</th><th>Reported</th></tr></thead><tbody><tr><td>presente</td><td>imperfetto</td></tr><tr><td>passato prossimo</td><td>trapassato prossimo</td></tr><tr><td>futuro</td><td>condizionale passato</td></tr></tbody></table></div><h3>Passato remoto (C1)</h3><div class="tbl"><table><thead><tr><th></th><th>regular</th><th>irregular</th></tr></thead><tbody><tr><td>io</td><td>parlai, credetti, dormii</td><td>fui, ebbi, feci, dissi</td></tr><tr><td>lui, lei</td><td>parlò, credette, dormì</td><td>fu, ebbe, fece, disse, nacque, scrisse</td></tr><tr><td>loro</td><td>parlarono, credettero, dormirono</td><td>furono, ebbero, fecero, dissero</td></tr></tbody></table></div></div></div>
+    </div></details>
+  </div>
+</section>
+<script src="../../shared/levels.js"></script>
+<script src="../../shared/guide-map.js"></script>
+<script src="../../shared/lines.js"></script>
+<script src="data.js"></script>
+<script src="../../shared/coach.js"></script>
+<script src="../../shared/ui.js"></script>
+<script src="../../shared/engine.js"></script>
+<script src="../../shared/lookup.js"></script>
+</body>
+</html>

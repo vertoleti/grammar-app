@@ -364,6 +364,74 @@ window.CATALOG = [
   "type": "adv"
  },
  {
+  "id": "it-altro",
+  "href": "altro/",
+  "n": 19,
+  "c": "#c25e00",
+  "ru": "Altra grammatica",
+  "en": "More grammar",
+  "d": "Question words, negatives, stare + gerund, the imperative, relatives, si, the passive, reported speech, passato remoto",
+  "group": "syntax",
+  "topics": [
+   {
+    "k": "dom",
+    "name": "Parole interrogative · chi, che cosa, dove, quanto",
+    "lv": "A1",
+    "count": 10
+   },
+   {
+    "k": "neg",
+    "name": "Negazione · non … mai, niente, nessuno, più, ancora",
+    "lv": "A1",
+    "count": 8
+   },
+   {
+    "k": "stare",
+    "name": "Sto facendo, sto per fare, ho appena fatto · doing, about to, just done",
+    "lv": "A2",
+    "count": 8
+   },
+   {
+    "k": "imper",
+    "name": "Imperativo · parla, parliamo, parlate, parli",
+    "lv": "A2",
+    "count": 8
+   },
+   {
+    "k": "rel",
+    "name": "Pronomi relativi · che, cui, il cui, chi, quello che",
+    "lv": "B1",
+    "count": 9
+   },
+   {
+    "k": "si",
+    "name": "Si impersonale · si mangia, si vendono, ci si alza",
+    "lv": "B2",
+    "count": 7
+   },
+   {
+    "k": "pass",
+    "name": "Passivo · è stato costruito, va fatto",
+    "lv": "B2",
+    "count": 8
+   },
+   {
+    "k": "indir",
+    "name": "Discorso indiretto · ha detto che era, aveva, sarebbe",
+    "lv": "B2",
+    "count": 8
+   },
+   {
+    "k": "remoto",
+    "name": "Passato remoto o imperfetto · nacque, scrisse, era",
+    "lv": "C1",
+    "count": 8
+   }
+  ],
+  "total": 74,
+  "type": "syntax"
+ },
+ {
   "id": "it-sent",
   "href": "frasi/",
   "n": 10,
@@ -451,12 +519,14 @@ window.CATALOG = [
     "name": "Speaking"
    }
   ],
-  "total": 6,
+  "total": 11,
   "unit": "situations",
   "levels": {
-   "A1": 3,
-   "A2": 2,
-   "B1": 1
+   "A1": 4,
+   "A2": 3,
+   "B1": 2,
+   "B2": 1,
+   "C1": 1
   },
   "type": "skills"
  },
@@ -528,13 +598,14 @@ window.CATALOG = [
     "name": "Writing"
    }
   ],
-  "total": 5,
+  "total": 9,
   "unit": "tasks",
   "levels": {
    "A1": 1,
-   "A2": 1,
-   "B1": 2,
-   "B2": 1
+   "A2": 3,
+   "B1": 3,
+   "B2": 1,
+   "C1": 1
   },
   "type": "skills"
  },
