@@ -70,7 +70,7 @@ def build(lang, decks, forms_path, text_paths, out_path):
                 for sent in split_sents(txt):
                     if len(sent) > 160: continue
                     for tok in W.findall(sent):
-                        for cid in index.get(K(tok), ()):
+                        for cid in sorted(index.get(K(tok), ())):
                             if byid[cid]['category'] in ('noun', 'verb', 'adjective', 'adverb') and sum(1 for x in items if x['id'] == cid) < 4:
                                 add(cid, sent, tok, '', 'text')
     json.dump(items, open(out_path, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))

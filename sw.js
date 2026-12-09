@@ -138,7 +138,7 @@ const FILES = [
 ["de/verbs/", "f2fc6acd92", 6436],
 ["de/verbs/data.js", "938904855f", 30632],
 ["de/vocabulary/", "fd5c874552", 2557],
-["de/vocabulary/decks/de-cloze.json", "ea6f4845c2", 98235],
+["de/vocabulary/decks/de-cloze.json", "0458608e2d", 98235],
 ["de/vocabulary/decks/de-core.tsv", "c35028bfa6", 84198],
 ["de/vocabulary/decks/de-forms.json", "3d2dcfeac7", 129667],
 ["de/vocabulary/decks/de-notion.tsv", "9114ae9bb1", 1060],
@@ -203,7 +203,7 @@ const FILES = [
 ["es/verbs/", "89a65dbb44", 5403],
 ["es/verbs/data.js", "2d661c809f", 22498],
 ["es/vocabulary/", "eb7f90662b", 2388],
-["es/vocabulary/decks/es-cloze.json", "83ad8b8b9e", 93422],
+["es/vocabulary/decks/es-cloze.json", "485b314b42", 93422],
 ["es/vocabulary/decks/es-core.tsv", "cdecd02dbd", 69166],
 ["es/vocabulary/decks/es-forms.json", "3f55e11557", 118199],
 ["es/writing/", "514771823c", 2739],
@@ -413,7 +413,7 @@ const FILES = [
 ["it/reading/texts.js", "9c112e99ac", 11627],
 ["it/review/", "9e7d4a11c4", 3088],
 ["it/vocabulary/", "13ee3a65b4", 2442],
-["it/vocabulary/decks/it-cloze.json", "7541f8a472", 71180],
+["it/vocabulary/decks/it-cloze.json", "f12d991068", 71180],
 ["it/vocabulary/decks/it-core.tsv", "33e575dc37", 54462],
 ["it/vocabulary/decks/it-forms.json", "08191a3174", 87101],
 ["it/writing/", "230f78a55e", 2745],
@@ -549,7 +549,7 @@ const FILES = [
 ["tr/verbs/", "940948bd91", 6199],
 ["tr/verbs/data.js", "31b5b445ed", 22567],
 ["tr/vocabulary/", "57c0155b5c", 2448],
-["tr/vocabulary/decks/tr-cloze.json", "4c4b90f73b", 94443],
+["tr/vocabulary/decks/tr-cloze.json", "ef578ce25d", 94443],
 ["tr/vocabulary/decks/tr-core.tsv", "bae617f7a5", 67834],
 ["tr/vocabulary/decks/tr-forms.json", "64e6b3390a", 330432],
 ["tr/writing/", "9ec27e1fb8", 2739],
@@ -655,7 +655,7 @@ const FILES = [
 ["writing/", "686dcd8a2c", 2651],
 ["writing/tasks.js", "75c468589a", 21143]
 ];
-const VERSION = 'grammar-061aa5c5e6';
+const VERSION = 'grammar-34dbd09c0d';
 // FILES END
 const META = '__venn-files.json';
 const BYTES = FILES.reduce((n, f) => n + f[2], 0);
