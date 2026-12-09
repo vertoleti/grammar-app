@@ -60,7 +60,7 @@ buildLine({
   data: `
 avoir|J’___ très faim, on mange ?|I’m very hungry, shall we eat?|faim|av;et;fa|av|ai;suis;fais||avoir|faim|Hunger is something you “have”: avoir faim.
 avoir|Elle ___ fatiguée ce soir.|She’s tired this evening.|fatiguée|av;et;fa|et|a;est;fait||avoir|fatiguée|fatigué is an adjective: être.
-avoir|Il ___ froid aujourd’hui, prends un manteau.|It’s cold today, take a coat.|froid|av;et;fa|fa|a;est;fait||avoir|Il … froid|The weather: il fait froid. (A person who feels cold: j’ai froid.)
+avoir|Il ___ froid aujourd’hui, prends un manteau.|It’s cold today, take a coat.|froid|av;et;fa|fa|a;est;fait||avoir|froid|The weather: il fait froid. (A person who feels cold: j’ai froid.)
 avoir|Mon fils ___ dix ans.|My son is ten.|dix ans|av;et;fa|av|a;est;fait||avoir|dix ans|Age uses avoir.
 avoir|Tu ___ raison, c’est trop cher.|You’re right, it’s too expensive.|raison|av;et;fa|av|as;es;fais||avoir|raison|“To be right” is avoir raison.
 avoir|Nous ___ en retard, désolés !|We’re late, sorry!|en retard|av;et;fa|et|avons;sommes;faisons||avoir|en retard|
@@ -84,14 +84,14 @@ cest|Ma sœur ? ___ une excellente avocate.|My sister? She’s an excellent lawy
 cest|Ton frère ? ___ très sympa.|Your brother? He’s very nice.||cest;ilest|ilest|C’est;Il est||cest|ton frère|
 cest|___ dommage que tu ne viennes pas.|It’s a pity you’re not coming.||cest;ilest|cest|C’est;Il est||cest|dommage|In speech: c’est dommage. In writing you will also see il est dommage que.|A2|Il est
 imper|Marc, ___ la porte, s’il te plaît.|Marc, close the door, please.|fermer|tu;nous;vous|tu|ferme;fermons;fermez||imper|s’il te plaît|One person you know (s’il te plaît): tu. -er verbs: no -s.
-imper|Il est tard. ___ à la maison !|It’s late. Let’s go home!|rentrer|tu;nous;vous|nous|rentre;rentrons;rentrez||imper|Let’s|
+imper|Il est tard. ___ à la maison !|It’s late. Let’s go home!|rentrer|tu;nous;vous|nous|rentre;rentrons;rentrez||imper||
 imper|Madame, ___ ici, s’il vous plaît.|Madam, sign here, please.|signer|tu;nous;vous|vous|signe;signons;signez||imper|s’il vous plaît|Polite: vous.
 imper|Les enfants, ___ sages !|Children, be good!|être|tu;nous;vous|vous|sois;soyons;soyez||imper|Les enfants|être is irregular: sois, soyons, soyez.
 imper|N’___ pas peur, ce n’est rien.|Don’t be afraid, it’s nothing.|avoir|tu;nous;vous|tu|aie;ayons;ayez||imper|ce n’est rien|avoir: aie, ayons, ayez. Negative: n’aie pas peur.
 imper|Tu as faim ? ___ un sandwich.|Are you hungry? Have a sandwich.|prendre|tu;nous;vous|tu|Prends;Prenons;Prenez||imper|Tu|-re verbs keep the -s: prends.
 imper|___-moi ton adresse, je t’écris.|Give me your address, I’ll write to you.|donner|tu;nous;vous|tu|Donne;Donnons;Donnez||imper|ton adresse|ton: tu. The pronoun follows with a hyphen: donne-moi.
 imper|___ calmement, s’il vous plaît.|Please speak calmly.|parler|tu;nous;vous|vous|Parle;Parlons;Parlez||imper|s’il vous plaît|
-imper|Tu veux aller au cinéma ? Oui, ___-y !|Do you want to go to the cinema? Yes, let’s go!|aller|tu;nous;vous|nous|va;allons;allez||imper|Let’s|
+imper|Tu veux aller au cinéma ? Oui, ___-y !|Do you want to go to the cinema? Yes, let’s go!|aller|tu;nous;vous|nous|va;allons;allez||imper||
 tout|Je travaille ___ les jours.|I work every day.||ms;fs;mp;fp|mp|tout;toute;tous;toutes||tout|les jours|jours is masculine plural: tous.
 tout|Il a plu ___ la journée.|It rained all day.||ms;fs;mp;fp|fs|tout;toute;tous;toutes||tout|la journée|
 tout|___ le monde est là ?|Is everyone here?||ms;fs;mp;fp|ms|Tout;Toute;Tous;Toutes||tout|le monde|Tout le monde takes a singular verb.

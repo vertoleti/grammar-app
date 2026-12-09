@@ -2,6 +2,23 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v87 · Russian gets its own folder; text size; quicker word lookup (December 2026)
+
+- **Russian lives in `ru/`** like every other language. The site root now opens the language you used last (or lists them all), and every old Russian address (`cases/`, `vocabulary/#study`, `reading/?s=1#t=…`, `?ru#course`, `#me`) forwards to its new place, so bookmarks and installed home-screen apps keep working. Saved progress is untouched: Russian keeps its `gr-` keys.
+- **Text size.** An “Aa” button in the header of every exercise, and Me → Appearance → Text size, make all text smaller or larger in six steps (13 to 20 px) and remember the choice on every page. The default is a step smaller than before (15 px instead of 16), so sentences, answer buttons and cards have more room. Every font size is now relative to that one setting; the reader's own size button still works on top of it.
+- **Word lookup is quicker.** Meanings from your decks show the moment you tap a word, and the web suggestions (Wiktionary, then the translation service) are added as each one answers, with “looking for more…” until they do, instead of everything waiting for the slowest. The decks load in the background when a page opens, so the first tap no longer waits for them; words are found through a ready index instead of reading every card; a word the web didn't know isn't asked again, and nothing is asked while offline. Web requests give up after 4 seconds instead of 6.
+- Tests: `tools/test_fontsize.py` (text size and lookup), and `tools/test_ru_course.py` now checks the old addresses forward.
+
+## v86 · Sound and speech; tests that can fail (December 2026)
+
+- **Answer sounds.** A short rising tone for a right answer, a soft low one for a wrong answer and a little arpeggio when a round ends, in grammar drills, mixes, checkpoints, words in context, harder tasks and typed flashcards. They are made on the spot with Web Audio (nothing to download) and switch off under Voice → “Answer sounds”. On Android a wrong answer also gives a tiny vibration.
+- **Repeat after me** in Read & listen (🗣 in the player): after each sentence the player waits about as long as the sentence took, with “Your turn: say it” and the sentence outlined, then plays the next one. Works with ⟲ to practise one sentence over and over, and on every device, since it needs no speech recognition. The choice is remembered.
+- **Say the answer on flashcards.** EN → target cards get a “🎤 Say it” button where the browser has speech recognition (Chrome, Edge, Safari): what you say is checked like a typed answer (German nouns need der, die or das) and the rating is suggested.
+- **Listen to a word list hands-free.** Flashcards → Browse → “▶ Listen to these” plays each word in the list, a pause to recall it, then the English (optional). It does not touch your reviews and stops when you leave the list.
+- **Fixes:** the words-in-context build put words in a different order on every run, so every release made installed apps download five decks again; signal words that weren’t in the sentence (six Italian, three French, one Turkish).
+- **Checks.** `tools/run_tests.py` runs every data check and browser test (four at a time, starting a local server if needed) and fails clearly; tests now check results instead of only printing them (`tools/testkit.py`). `tools/validate_all.js` checks the grammar lines of every language (7,254 sentences). Six out-of-date tests were brought up to date with the course layout and the one-step drills, and the speech-recognition test no longer downloads a 40 MB model. A GitHub workflow (`.github/workflows/checks.yml`) rebuilds the site, makes sure the committed files match, and runs everything on each push.
+- Tests: `tools/test_sound.py`.
+
 ## v85 · Spanish and Italian courses; works fully offline (December 2026)
 
 - **Spanish now has a written course**, like German: 16 units from A1 to C1 (`es/curriculum.js`), 62 lessons built from every grammar line, and the Today · Course · Read · Review · Me home page. Every unit has a can-do goal, a words theme, a text with a culture note and a checkpoint badge; most also have a dialogue, a writing task and a pronunciation set.

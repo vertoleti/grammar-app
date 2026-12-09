@@ -25,7 +25,7 @@ async def main():
             ctx=await b.new_context(viewport=vp,device_scale_factor=2,is_mobile=mob,has_touch=mob)
             for h in ["https://fonts.googleapis.com/**","https://fonts.gstatic.com/**"]: await ctx.route(h,lambda r:r.fulfill(status=200,body=""))
             pg=await ctx.new_page(); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
-            await pg.goto(B+"?ru"); await pg.evaluate("localStorage.setItem('gr-level',JSON.stringify('B1'))")
+            await pg.goto(B+"ru/"); await pg.evaluate("localStorage.setItem('gr-level',JSON.stringify('B1'))")
             # every Finnish grammar line: a full correct round, all topics, all levels
             for l in LINES:
                 await pg.goto("about:blank"); await pg.goto(B+f"fi/{l}/#all"); await pg.wait_for_timeout(350)

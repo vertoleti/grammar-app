@@ -504,7 +504,7 @@ ${nxt ? `<a class="hbtn" href="${withS(nxt.href)}">${nDone ? 'Next step' : 'Star
     const dictN = LS.get(H.vp + 'custom', []).length;
     if ($('words')) $('words').innerHTML = `<a class="lc" href="${VOC.href}" style="--c:${VOC.c}"><span class="lch"><span class="nd">${VOC.n}</span><span class="lt"><b>Flashcards</b><small>Spaced repetition, like Anki</small></span><span class="chev" aria-hidden="true"></span></span>
 <span class="bar" aria-hidden="true"><i class="mastered" style="flex:${v.learned}"></i><i class="started" style="flex:${Math.max(0, v.started - v.learned)}"></i><i style="flex:${Math.max(1, VOC.total - v.started)}"></i></span><span class="lf">${v.due ? `<b class="due">${v.due} due today</b> · ` : ''}${v.learned} learned · ${v.started} started · ${VOC.total} in the decks</span></a>` +
-      simpleCard((H.code === 'ru' ? '' : '../') + 'en/vocabulary/', '#7b5ea7', 'Aa', 'English vocabulary', 'Imported vocabulary · definitions and spaced repetition', '22 words') +
+      simpleCard('../en/vocabulary/', '#7b5ea7', 'Aa', 'English vocabulary', 'Imported vocabulary · definitions and spaced repetition', '22 words') +
       simpleCard('dictionary/', '#7b5ea7', 'Aa', 'Dictionary', 'Every word, searchable', `${VOC.total + dictN} words${dictN ? ` · ${dictN} of your own` : ''}`) +
       (CLOZE ? pracCard(CLOZE, `${CLOZE.total} sentences · learning words first`) : '') +
       (GENUS ? pracCard(GENUS, GENUS.practice === 'harmony' ? `${GENUS.total} words · endings by vowel harmony` : `${GENUS.total} nouns · ending rules`) : '');
@@ -549,6 +549,7 @@ ${wp ? `<p class="note">Working on <b>${est.working}</b>: ${wp.solid} of ${wp.to
     else LS.set(H.levelKey, a.dataset.level);
   });
   $('lvrow').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; LS.set(H.levelKey, b.dataset.l); const v = LS.get(H.vp + 'settings', {}); v.levels = b.dataset.l === 'all' ? (window.CEFR || []).map(l => l.code) : [b.dataset.l]; LS.set(H.vp + 'settings', v); draw(); });
+  LS.set('gr-lang', H.code);   // the site root (and the home-screen app) opens the language used last
   const ls = $('langsel'); if (ls) ls.addEventListener('change', () => { LS.set('gr-lang', ls.value); location.href = ls.dataset[ls.value]; });
   window.GR_NO_TOAST = true;
   addEventListener('gr-progress-merged', draw);
@@ -582,7 +583,7 @@ ${wp ? `<p class="note">Working on <b>${est.working}</b>: ${wp.solid} of ${wp.to
   let deferred = null; const instB = $('install');
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; instB.hidden = false; });
   instB.addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); try { await deferred.userChoice; } catch (e) {} deferred = null; instB.hidden = true; });
-  try { if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register(H.sw, H.code !== 'ru' ? { scope: '../' } : undefined).catch(() => {})); } catch (e) {}
+  try { if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register(H.sw, { scope: '../' }).catch(() => {})); } catch (e) {}
 
   // ---------- offline: is everything on this device? ----------
   (function offline() {

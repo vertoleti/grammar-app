@@ -3,7 +3,7 @@ from playwright.async_api import async_playwright
 B="http://localhost:8765/"
 async def main():
     async with async_playwright() as p:
-        b=await p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])
+        b=await p.chromium.launch(args=["--no-sandbox"])
         c=await b.new_context(viewport={"width":390,"height":844},device_scale_factor=2,is_mobile=True,has_touch=True)
         pg=await c.new_page(); e=[]; pg.on("pageerror",lambda x:e.append(str(x)))
         for u in ["reading/#t=ru-a1-family","de/reading/#t=de-a1-familie"]:

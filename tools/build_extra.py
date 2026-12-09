@@ -5,6 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from topnav import apply as topnav
 
 def shell(path, lang, title, en, num, color, body, scripts, sub='', score=True):
+    if lang == 'ru' and not path.startswith('ru/'): path = 'ru/' + path   # Russian lives in ru/ like the others
     depth = path.count('/')           # 'review/index.html' -> 1, 'de/review/index.html' -> 2
     R = '../' * depth
     de = lang == 'de'
@@ -78,7 +79,7 @@ ANALYSIS = '''<section class="mstrip" id="mstat"></section>
 <details class="xcard xfold"><summary><h2>Words</h2></summary><div id="words"></div></details>
 <section class="xcard"><h2>Plan for this week</h2><div id="plan"></div><p class="abtns"><button class="btn" id="copy" type="button">Copy as text</button></p><p class="note">The text version lists your weak topics, mix-ups and examples. Paste it into a message to a teacher, or to Claude for a deeper look.</p><textarea id="copytext" hidden readonly rows="8" style="width:100%"></textarea></section>'''
 for lang, cat in (('ru', 'catalog'), ('de', 'catalog-de'), ('tr', 'catalog-tr'), ('vi', 'catalog-vi'), ('it', 'catalog-it'), ('fr', 'catalog-fr'), ('uk', 'catalog-uk'), ('fi', 'catalog-fi'), ('es', 'catalog-es'), ('he', 'catalog-he'), ('ar', 'catalog-ar')):
-    path = ('' if lang == 'ru' else lang + '/') + 'analysis/index.html'
+    path = (lang + '/') + 'analysis/index.html'
     built.append(shell(path, lang, 'Анализ', 'Mistakes', '!', '#b23a48', ANALYSIS,
       '<script src="{R}shared/levels.js"></script>\n<script src="{R}shared/%s.js"></script>\n<script src="{R}shared/guide-map.js"></script>\n<script src="{R}shared/errors.js"></script>\n<script src="{R}shared/coach.js"></script>\n<script src="{R}shared/analysis.js"></script>' % cat,
       sub='what goes wrong, and how to fix it', score=False))
@@ -114,7 +115,7 @@ READ_JS = '<script src="{R}shared/levels.js"></script>\n<script src="{R}shared/c
 import os as _os
 def rjs(base):
     return READ_JS.replace('<script src="series.js"></script>', '<script src="series.js"></script>\n<script src="course.js"></script>') if _os.path.exists(base + 'reading/course.js') else READ_JS
-built.append(shell('reading/index.html', 'ru', 'Чтение', 'Reading', '¶', '#00796b', '<div id="main"></div>', rjs(''), sub='graded texts and your own', score=False))
+built.append(shell('reading/index.html', 'ru', 'Чтение', 'Reading', '¶', '#00796b', '<div id="main"></div>', rjs('ru/'), sub='graded texts and your own', score=False))
 built.append(shell('de/reading/index.html', 'de', 'Lesen', 'Reading', '¶', '#00796b', '<div id="main"></div>', rjs('de/'), sub='graded texts and your own', score=False))
 if __name__ == '__main__':
     for p in built[-2:]: print('built', p)
@@ -129,11 +130,11 @@ if __name__ == '__main__':
 # ---------- exam ----------
 import re as _re
 def exam_js(lang):
-    place = open(('' if lang == 'ru' else lang + '/') + 'placement/index.html', encoding='utf-8').read()
+    place = open((lang + '/') + 'placement/index.html', encoding='utf-8').read()
     data = ''.join(m + '\n' for m in _re.findall(r'<script src="\.\./[a-z]+/data\.js"></script><script>ALL\.push\(EXERCISE\)</script>', place))
     lines = '<script src="{R}shared/lines.js"></script>\n'
     return ('<script src="{R}shared/coach.js"></script>\n<script src="{R}shared/speech.js"></script>\n' + lines + '<script>window.ALL=[]</script>\n' + data +
-            '<script src="../reading/texts.js"></script>\n<script src="../reading/series.js"></script>\n' + ('<script src="../reading/course.js"></script>\n' if _os.path.exists(('' if lang == 'ru' else lang + '/') + 'reading/course.js') else '') + '<script src="../phrases/data.js"></script>\n<script src="{R}shared/lookup.js"></script>\n<script src="{R}shared/exam.js"></script>')
+            '<script src="../reading/texts.js"></script>\n<script src="../reading/series.js"></script>\n' + ('<script src="../reading/course.js"></script>\n' if _os.path.exists((lang + '/') + 'reading/course.js') else '') + '<script src="../phrases/data.js"></script>\n<script src="{R}shared/lookup.js"></script>\n<script src="{R}shared/exam.js"></script>')
 built.append(shell('exam/index.html', 'ru', 'Экзамен', 'Mock exam', '✓', '#37474f', '<div id="main"></div>', exam_js('ru'), sub='timed, in the style of ТРКИ', score=False))
 built.append(shell('de/exam/index.html', 'de', 'Prüfung', 'Mock exam', '✓', '#37474f', '<div id="main"></div>', exam_js('de'), sub='timed, in the style of the Goethe-Zertifikat', score=False))
 if __name__ == '__main__':

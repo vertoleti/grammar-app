@@ -5,7 +5,7 @@
   const ROOT = new URL('../', document.currentScript.src);
   const CFG = {
     en: { decks: ['en/vocabulary/decks/en-notion.tsv'], prefix: 'en-voc-', word: /[A-Za-z'-]/, has: /[A-Za-z]/, level: 'en-level', vocab: 'English vocabulary' },
-    ru: { decks: ['vocabulary/decks/ru-core.tsv', 'vocabulary/decks/ru-levels.tsv', 'vocabulary/decks/ru-notion.tsv'], prefix: 'voc-', word: /[А-Яа-яЁё́-]/, has: /[А-Яа-яЁё]/, level: 'gr-level', vocab: 'Vocabulary' },
+    ru: { decks: ['ru/vocabulary/decks/ru-core.tsv', 'ru/vocabulary/decks/ru-levels.tsv', 'ru/vocabulary/decks/ru-notion.tsv'], prefix: 'voc-', word: /[А-Яа-яЁё́-]/, has: /[А-Яа-яЁё]/, level: 'gr-level', vocab: 'Vocabulary' },
     de: { decks: ['de/vocabulary/decks/de-core.tsv', 'de/vocabulary/decks/de-notion.tsv'], prefix: 'de-voc-', word: /[A-Za-zÄÖÜäöüß-]/, has: /[A-Za-zÄÖÜäöüß]/, level: 'de-level', vocab: 'Wortschatz · Vocabulary' },
     tr: { decks: ['tr/vocabulary/decks/tr-core.tsv'], prefix: 'tr-voc-', word: /[A-Za-zÇçĞğİıÖöŞşÜüÂâÎîÛû’'-]/, has: /[A-Za-zÇçĞğİıÖöŞşÜüÂâÎîÛû]/, level: 'tr-level', vocab: 'Kelimeler · Vocabulary' },
     vi: { decks: ['vi/vocabulary/decks/vi-core.tsv'], prefix: 'vi-voc-', word: /[\p{L}\p{M}]/u, has: /\p{L}/u, level: 'vi-level', vocab: 'Từ vựng · Vocabulary' },
@@ -69,6 +69,17 @@
     });
     return out;
   }
+  // Every spelling a card answers to (its word, the word without an article, each part, each listed form), built once per deck
+  // so a tap is a single map lookup instead of re-reading every card's forms.
+  const IDX = new WeakMap();
+  function index(cards) {
+    let m = IDX.get(cards);
+    if (m && m.n === cards.length) return m.map;
+    const map = new Map(), add = (k, c) => { if (!k) return; const a = map.get(k); if (!a) map.set(k, [c]); else if (!a.includes(c)) a.push(c); };
+    cards.forEach(c => { add(c.k, c); add(c.b, c); c.k.split(/[ ,]+/).forEach(x => add(x, c)); if (c.forms) key(c.forms).split(/[ ,.;]+/).forEach(x => add(x, c)); });
+    IDX.set(cards, { n: cards.length, map });
+    return map;
+  }
   function find(cards, w, lang, sent) {
     const k = key(w);
     if (lang === 'vi') {
@@ -79,7 +90,7 @@
       const list = [...new Set([...inSent, ...hits.filter(c => c.b === k), ...hits])].slice(0, 4);
       return { exact: inSent.length > 0 || hits.some(c => c.b === k), list };
     }
-    const exact = cards.filter(c => c.k === k || c.b === k || c.k.split(/[ ,]+/).includes(k) || key(c.forms || '').split(/[ ,.;]+/).includes(k));
+    const exact = (index(cards).get(k) || []);
     if (exact.length) return { exact: true, list: exact.slice(0, 4) };
     if (lang === 'tr') {
       const C = trStems(k.split("'")[0]), vstem = b => b.replace(/m[ae]k$/, '');
@@ -113,7 +124,7 @@
 
   // ---------- meaning suggestions (like LingQ): your decks first, then Wiktionary, then a translation service ----------
   const MC = 'gr-meaning-cache';
-  const withTimeout = (url, ms = 6000) => { const a = new AbortController(); const t = setTimeout(() => a.abort(), ms); return fetch(url, { signal: a.signal }).finally(() => clearTimeout(t)); };
+  const withTimeout = (url, ms = 4000) => { const a = new AbortController(); const t = setTimeout(() => a.abort(), ms); return fetch(url, { signal: a.signal }).finally(() => clearTimeout(t)); };
   const clean = h => String(h || '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
   const FORM = /\b(inflection|plural|singular|genitive|dative|accusative|instrumental|prepositional|locative|nominative|participle|past|present|imperative|feminine|masculine|neuter|comparative|superlative|first-person|second-person|third-person|form|short)\b.*\bof\s+([\p{L}́-]+(?:\s[\p{L}́-]+)?)/iu;
   async function wiktionary(lang, text) {
@@ -147,47 +158,72 @@
       return out;
     } catch (e) { return []; }
   }
-  // returns { list: [{ m, src }], lemma, formOf }
-  async function suggest(lang, text, deckMeanings) {
-    const k = lang + ':' + key(text), cached = LS.get(MC, {});
-    let web = cached[k];
-    if (!web) {
-      const [w, t] = await Promise.all([wiktionary(lang, text), translate(lang, text)]);
-      web = { w: w ? w.means : [], lemma: w ? w.lemma : '', formOf: w ? w.formOf : '', t };
-      if (web.w.length || web.t.length || web.lemma) { cached[k] = web; const ks = Object.keys(cached); if (ks.length > 300) delete cached[ks[0]]; LS.set(MC, cached); }
-    }
+  // Meanings: your decks at once, then Wiktionary and a translation service, each shown as soon as it answers.
+  // Answers are kept (gr-meaning-cache, and in memory for this page); a word nothing was found for is not asked again
+  // on this page, and nothing is asked while the device is offline.
+  const memo = {}, missed = new Set();
+  function compose(deckMeanings, web) {
     const seen = new Set(), list = [];
     const push = (m, src) => { const kk = key(m).replace(/[^\p{L}\d ]/gu, ''); if (m && !seen.has(kk)) { seen.add(kk); list.push({ m, src }); } };
     (deckMeanings || []).forEach(m => push(m, 'deck'));
-    web.w.slice(0, 4).forEach(m => push(m, 'Wiktionary'));
-    web.t.slice(0, 3).forEach(m => push(m, 'translation'));
-    return { list: list.slice(0, 6), lemma: web.lemma, formOf: web.formOf };
+    (web.w || []).slice(0, 4).forEach(m => push(m, 'Wiktionary'));
+    (web.t || []).slice(0, 3).forEach(m => push(m, 'translation'));
+    return { list: list.slice(0, 6), lemma: web.lemma || '', formOf: web.formOf || '' };
   }
+  // onUpdate(res, done) is called right away (decks, or a saved answer) and again as each web source answers
+  function suggestLive(lang, text, deckMeanings, onUpdate) {
+    const k = lang + ':' + key(text);
+    let web = memo[k] || LS.get(MC, {})[k];
+    if (web) { memo[k] = web; onUpdate(compose(deckMeanings, web), true); return Promise.resolve(compose(deckMeanings, web)); }
+    if (missed.has(k) || (typeof navigator !== 'undefined' && navigator.onLine === false)) { const r = compose(deckMeanings, {}); onUpdate(r, true); return Promise.resolve(r); }
+    web = { w: [], t: [], lemma: '', formOf: '' };
+    onUpdate(compose(deckMeanings, web), false);
+    let left = 2;
+    const step = () => { left--; onUpdate(compose(deckMeanings, web), left === 0); };
+    const pw = wiktionary(lang, text).then(w => { if (w) Object.assign(web, { w: w.means, lemma: w.lemma, formOf: w.formOf }); step(); });
+    const pt = translate(lang, text).then(t => { web.t = t || []; step(); });
+    return Promise.all([pw, pt]).then(() => {
+      if (web.w.length || web.t.length || web.lemma) {
+        memo[k] = web; const cached = LS.get(MC, {}); cached[k] = web; const ks = Object.keys(cached); if (ks.length > 300) delete cached[ks[0]]; LS.set(MC, cached);
+      } else missed.add(k);
+      return compose(deckMeanings, web);
+    });
+  }
+  // returns { list: [{ m, src }], lemma, formOf } once every source has answered
+  function suggest(lang, text, deckMeanings) { return suggestLive(lang, text, deckMeanings, () => {}); }
   // chips under a meaning input; onPick(meaning)
-  function chips(el, res, onPick, onLemma) {
+  function chips(el, res, onPick, onLemma, pending) {
     if (!el) return;
-    if (!res.list.length && !res.lemma) { el.innerHTML = '<span class="lk-none">No suggestions (offline?). Type your own meaning.</span>'; return; }
+    if (!res.list.length && !res.lemma) { el.innerHTML = pending ? '<span class="lk-wait">Finding meanings…</span>' : `<span class="lk-none">${navigator.onLine === false ? 'Offline: no web suggestions.' : 'No suggestions.'} Type your own meaning.</span>`; return; }
+    const picked = (el.querySelector('.lk-chip[aria-pressed=true]') || {}).dataset;
     el.innerHTML = (res.lemma ? `<p class="lk-lemma">${esc(res.formOf || 'Form of ' + res.lemma)} <button type="button" data-lemma="${esc(res.lemma)}">Add “${esc(res.lemma)}” instead</button></p>` : '') +
-      res.list.map(x => `<button type="button" class="lk-chip" data-m="${esc(x.m)}">${esc(x.m)}<small>${x.src}</small></button>`).join('');
+      res.list.map(x => `<button type="button" class="lk-chip" data-m="${esc(x.m)}"${picked && picked.m === x.m ? ' aria-pressed="true"' : ''}>${esc(x.m)}<small>${x.src}</small></button>`).join('') +
+      (pending ? '<span class="lk-wait">looking for more…</span>' : '');
     el.onclick = e => { const b = e.target.closest('button'); if (!b) return; e.preventDefault(); e.stopPropagation(); if (b.dataset.m) onPick(b.dataset.m, b); else if (b.dataset.lemma && onLemma) onLemma(b.dataset.lemma); };
   }
-  window.GRLookup = { addCustom, load, key, pin, suggest, chips, find };
-  window.GRMeanings = { suggest, chips };
+  // Load this page's decks while the browser is idle, so the first tapped word opens at once.
+  const pre = window.GR_LANG || (/\/ru\//.test(location.pathname) ? 'ru' : '');
+  if (CFG[pre]) {
+    const go = () => load(pre).then(index).catch(() => {});
+    if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 3000 }); else setTimeout(go, 1500);
+  }
+  window.GRLookup = { addCustom, load, key, pin, suggest, suggestLive, chips, find };
+  window.GRMeanings = { suggest, suggestLive, chips };
 
   // ---------- popover: one word, or several words as a phrase ----------
   let box = null, ctx = null;
-  const CSS = `.lk{position:fixed;z-index:60;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(460px,calc(100vw - 20px));max-height:min(78vh,640px);overflow-y:auto;background:var(--surface,#fff);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 48px rgba(0,0,0,.25);padding:16px 18px 14px;font:16px Inter,system-ui,sans-serif}
-.lk h3{font:650 22px/1.25 Inter,sans-serif;margin:0 40px 2px 0}.lk .x{position:absolute;right:8px;top:8px;width:40px;height:40px;border:0;background:none;color:var(--mute);font-size:24px;cursor:pointer}
-.lk .lk-ext{display:flex;gap:6px;margin:8px 0 4px;flex-wrap:wrap}.lk .lk-ext button{font:600 13px Inter,sans-serif;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface,#fff);color:var(--ink);cursor:pointer}
+  const CSS = `.lk{position:fixed;z-index:60;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(460px,calc(100vw - 20px));max-height:min(78vh,640px);overflow-y:auto;background:var(--surface,#fff);color:var(--ink);border:1px solid var(--line);border-radius:18px;box-shadow:0 16px 48px rgba(0,0,0,.25);padding:16px 18px 14px;font:1rem Inter,system-ui,sans-serif}
+.lk h3{font:650 1.375rem/1.25 Inter,sans-serif;margin:0 40px 2px 0}.lk .x{position:absolute;right:8px;top:8px;width:40px;height:40px;border:0;background:none;color:var(--mute);font-size:1.5rem;cursor:pointer}
+.lk .lk-ext{display:flex;gap:6px;margin:8px 0 4px;flex-wrap:wrap}.lk .lk-ext button{font:600 .8125rem Inter,sans-serif;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface,#fff);color:var(--ink);cursor:pointer}
 .lk .lk-ext button[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
 .lk ul{list-style:none;margin:8px 0 0;padding:0}.lk li{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)}
-.lk li b{font-size:17px}.lk li small{display:block;color:var(--mute);font-size:13px}.lk .add{flex:none;font:600 14px Inter,sans-serif;min-height:38px;padding:4px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface,#fff);color:var(--ink);cursor:pointer}
-.lk .add.done{border-color:transparent;color:var(--ok);cursor:default}.lk .note{color:var(--mute);font-size:13px;margin:8px 0 0}
-.lk form{display:grid;gap:8px;margin-top:10px}.lk .row2{display:flex;gap:8px}.lk input,.lk select{font:16px Inter,sans-serif;min-height:42px;padding:4px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.lk input{flex:1;min-width:0}
-.lk .go{min-height:44px;border:0;border-radius:12px;background:var(--ink);color:var(--surface);font:600 15px Inter,sans-serif;cursor:pointer}
-.lk-sugs{display:flex;flex-wrap:wrap;gap:6px}.lk-chip{display:inline-flex;flex-direction:column;align-items:flex-start;text-align:left;font:500 14px Inter,sans-serif;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;max-width:100%}
-.lk-chip small{font-size:10px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}.lk-chip[aria-pressed=true]{border-color:var(--ok);background:var(--okbg)}
-.lk-none,.lk-wait{font-size:13px;color:var(--mute)}.lk-lemma{margin:0 0 6px;font-size:13px;color:var(--mute);width:100%}.lk-lemma button{font:600 13px Inter,sans-serif;border:0;background:none;color:var(--blue);padding:0;cursor:pointer;text-decoration:underline}
+.lk li b{font-size:1.0625rem}.lk li small{display:block;color:var(--mute);font-size:.8125rem}.lk .add{flex:none;font:600 .875rem Inter,sans-serif;min-height:38px;padding:4px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface,#fff);color:var(--ink);cursor:pointer}
+.lk .add.done{border-color:transparent;color:var(--ok);cursor:default}.lk .note{color:var(--mute);font-size:.8125rem;margin:8px 0 0}
+.lk form{display:grid;gap:8px;margin-top:10px}.lk .row2{display:flex;gap:8px}.lk input,.lk select{font:1rem Inter,sans-serif;min-height:42px;padding:4px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.lk input{flex:1;min-width:0}
+.lk .go{min-height:44px;border:0;border-radius:12px;background:var(--ink);color:var(--surface);font:600 .9375rem Inter,sans-serif;cursor:pointer}
+.lk-sugs{display:flex;flex-wrap:wrap;gap:6px}.lk-chip{display:inline-flex;flex-direction:column;align-items:flex-start;text-align:left;font:500 .875rem Inter,sans-serif;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;max-width:100%}
+.lk-chip small{font-size:.625rem;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}.lk-chip[aria-pressed=true]{border-color:var(--ok);background:var(--okbg)}
+.lk-none,.lk-wait{font-size:.8125rem;color:var(--mute)}.lk-lemma{margin:0 0 6px;font-size:.8125rem;color:var(--mute);width:100%}.lk-lemma button{font:600 .8125rem Inter,sans-serif;border:0;background:none;color:var(--blue);padding:0;cursor:pointer;text-decoration:underline}
 .lk-sel{background:var(--mark);border-radius:3px}
 .lk a{color:inherit}`;
   function ensureBox() {
@@ -255,10 +291,15 @@
       const r = find(cards, text, lang, ctx && ctx.sentence);
       const deckMeans = r.list.map(c => String(c.meaning || '').replace(/<[^>]+>/g, ''));
       if (r.list.length) box.querySelector('#lkdeck').innerHTML = `${r.exact ? '' : '<p class="note">In your decks (closest forms):</p>'}<ul>${r.list.map(c => `<li><span><b lang="${lang}">${esc(c.term)}</b> <small>${esc(c.meaning)}${c.level ? ' · ' + esc(c.level) : ''}</small></span><button class="add${has(lang, c.id) ? ' done' : ''}" data-id="${esc(c.id)}">${has(lang, c.id) ? 'In flashcards' : '+ Flashcards'}</button></li>`).join('')}</ul>`;
-      suggest(lang, text, r.exact ? deckMeans : []).then(res => {
+      const pick = (m, b) => { box.querySelector('#lkm').value = m; box.querySelectorAll('.lk-chip').forEach(x => x.setAttribute('aria-pressed', x === b)); };
+      const onLemma = lemma => {
+        ctx.text = lemma; box.querySelector('h3').textContent = lemma;
+        const s2 = ++ctx.seq;
+        suggestLive(lang, lemma, [], (r2, done) => { if (!ctx || s2 !== ctx.seq) return; chips(box.querySelector('#lksug'), r2, pick, null, !done); });
+      };
+      suggestLive(lang, text, r.exact ? deckMeans : [], (res, done) => {
         if (!ctx || seq !== ctx.seq) return;
-        chips(box.querySelector('#lksug'), res, (m, b) => { const inp = box.querySelector('#lkm'); inp.value = m; box.querySelectorAll('.lk-chip').forEach(x => x.setAttribute('aria-pressed', x === b)); },
-          lemma => { ctx.text = lemma; box.querySelector('h3').textContent = lemma; box.querySelector('#lksug').innerHTML = '<span class="lk-wait">Finding meanings…</span>'; suggest(lang, lemma, []).then(r2 => chips(box.querySelector('#lksug'), r2, m => { box.querySelector('#lkm').value = m; })); });
+        chips(box.querySelector('#lksug'), res, pick, onLemma, !done);
       });
     });
   }

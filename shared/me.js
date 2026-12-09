@@ -13,7 +13,7 @@ window.GRMe = (function () {
     const box = $('me-today'); if (!box) return;
     const p = C.profile(), t = C.today(), sk = C.streak();
     const frac = Math.min(1, t.done / t.goal), R = 46, L = 2 * Math.PI * R;
-    box.innerHTML = `<svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="${R}" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="56" cy="56" r="${R}" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L * (1 - frac)}" transform="rotate(-90 56 56)"/><text x="56" y="62" text-anchor="middle" style="font:700 20px Inter,sans-serif;fill:var(--ink)">${Math.round(frac * 100)}%</text></svg>
+    box.innerHTML = `<svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="${R}" fill="none" stroke="var(--line)" stroke-width="12"/><circle cx="56" cy="56" r="${R}" fill="none" stroke="var(--red)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L * (1 - frac)}" transform="rotate(-90 56 56)"/><text x="56" y="62" text-anchor="middle" style="font:700 1.25rem Inter,sans-serif;fill:var(--ink)">${Math.round(frac * 100)}%</text></svg>
 <div><span class="eyebrow">${p.name ? `Today, ${esc(p.name)}` : 'Today'}</span><p class="mev">${t.done}<small> / ${t.goal}</small></p><p>${t.met ? 'Goal met today. Well done!' : `${t.goal - t.done} more to reach today’s goal.`}</p><p><b>${sk.now} day${sk.now === 1 ? '' : 's'}</b> streak · best ${sk.best}</p></div>`;
   }
 

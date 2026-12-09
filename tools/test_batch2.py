@@ -3,12 +3,12 @@ from playwright.async_api import async_playwright
 B="http://localhost:8765/"
 async def main():
     async with async_playwright() as p:
-        b=await p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])
+        b=await p.chromium.launch(args=["--no-sandbox"])
         ctx=await b.new_context(viewport={"width":390,"height":844},device_scale_factor=2,is_mobile=True,has_touch=True)
         for h in ["https://fonts.googleapis.com/**","https://fonts.gstatic.com/**"]: await ctx.route(h,lambda r:r.fulfill(status=200,body=""))
         pg=await ctx.new_page(); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
         # placement: answer all correctly up to B1, wrong at B2
-        await pg.goto(B+"placement/"); await pg.wait_for_timeout(500)
+        await pg.goto(B+"ru/placement/"); await pg.wait_for_timeout(500)
         n=0
         while await pg.locator("#next").count() or await pg.locator('#card button[data-act="f"]').count():
             if not await pg.locator('#card button[data-act="f"]').count(): break
@@ -32,7 +32,7 @@ async def main():
         print("now at:", pg.url, "| gr-level:", await pg.evaluate("localStorage.getItem('gr-level')"),
               "| cases topics marked known:", await pg.evaluate("Object.values(JSON.parse(localStorage.getItem('cases-stats')||'{}')).filter(x=>x.placed).length"))
         # mix
-        await pg.goto(B+"mix/"); await pg.wait_for_timeout(500)
+        await pg.goto(B+"ru/mix/"); await pg.wait_for_timeout(500)
         lines=set(); 
         await pg.screenshot(path="/tmp/b2-mix.png")
         for i in range(10):

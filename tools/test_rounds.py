@@ -19,7 +19,7 @@ async def run_round(pg):
     return n
 async def main():
     async with async_playwright() as p:
-        b=await p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])
+        b=await p.chromium.launch(args=["--no-sandbox"])
         errs=[]
         for phone,vp in [(True,{"width":390,"height":844}),(False,{"width":1280,"height":860})]:
             ctx=await b.new_context(viewport=vp,device_scale_factor=2 if phone else 1,has_touch=phone,is_mobile=phone)

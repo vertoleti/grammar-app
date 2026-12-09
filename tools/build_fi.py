@@ -99,7 +99,7 @@ multi('placement', 'buildPlacement', '#3d3d3d', 'Tasotesti', 'Placement test', '
 def practice(slug, appdir, v, aside, keys):
     h = fi(T.format(**v))
     h = re.sub(r'<aside class="ctrls" data-sheet>.*?</aside>', '<aside class="ctrls" data-sheet>' + aside + '</aside>', h, flags=re.S)
-    h = h.replace('<script src="../../shared/engine.js"></script>', f'<script src="../../{appdir}/app.js"></script>')
+    h = h.replace('<script src="../../shared/engine.js"></script>', f'<script src="../../ru/{appdir}/app.js"></script>')
     h = re.sub(r'<p class="keys">.*?</p>', '<p class="keys">' + keys + '</p>', h)
     write(slug, h)
 

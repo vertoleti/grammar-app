@@ -3,7 +3,8 @@
    - GRVoice.auto(text, lang)                        speak if “Read sentences aloud” is on (after an answer)
    - GRVoice.btn(text, lang)                         HTML for a small speaker button; a second tap within a few seconds repeats it slowly
    - GRVoice.open()                                  the voice settings (also the speaker button in the page header)
-   Settings: gr-voice = { auto, rate } (synced with the rest of the progress), vn-voice = the voice and accent chosen
+   - GRVoice.sfx('ok' | 'bad' | 'done')              a short sound for a right or wrong answer, or a finished round (if “Answer sounds” is on)
+   Settings: gr-voice = { auto, rate, sfx } (synced with the rest of the progress), vn-voice = the voice and accent chosen
    on this device (voices differ from device to device, so this one is not synced).
    Uses the browser’s own voices (speechSynthesis); nothing is sent anywhere. */
 window.GRVoice = (function () {
@@ -25,7 +26,7 @@ window.GRVoice = (function () {
   const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const cur = () => (window.GR_L && window.GR_L.code) || window.GR_LANG || 'ru';
-  const opts = () => Object.assign({ auto: true, rate: 1 }, LS.get('gr-voice', {}));
+  const opts = () => Object.assign({ auto: true, rate: 1, sfx: true }, LS.get('gr-voice', {}));
   const dev = () => LS.get('vn-voice', {});
   const tag = v => String(v.lang || '').replace('_', '-').toLowerCase();
 
@@ -93,6 +94,30 @@ window.GRVoice = (function () {
   }
   function auto(text, lang) { if (opts().auto) return say(text, lang); return false; }
 
+  // ---------- answer sounds ----------
+  // Made with Web Audio on the spot (no sound files): two rising notes for right, a soft low pair for wrong,
+  // a short arpeggio for a finished round. Quiet, under half a second, and off with one switch in the settings.
+  const ACx = window.AudioContext || window.webkitAudioContext;
+  let actx = null;
+  const NOTES = { ok: [[659.25, 0, 0.11], [880, 0.09, 0.16]], bad: [[220, 0, 0.14], [174.6, 0.12, 0.2]], done: [[523.25, 0, 0.12], [659.25, 0.1, 0.12], [783.99, 0.2, 0.12], [1046.5, 0.3, 0.26]] };
+  function sfx(kind) {
+    if (!opts().sfx || !ACx || !NOTES[kind]) return false;
+    try {
+      if (!actx) actx = new ACx();
+      if (actx.state === 'suspended') actx.resume();
+      const t0 = actx.currentTime + 0.01, out = actx.createGain();
+      out.gain.value = kind === 'bad' ? 0.11 : 0.09; out.connect(actx.destination);
+      NOTES[kind].forEach(([f, at, len]) => {
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = kind === 'bad' ? 'triangle' : 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t0 + at); g.gain.exponentialRampToValueAtTime(1, t0 + at + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + len);
+        o.connect(g); g.connect(out); o.start(t0 + at); o.stop(t0 + at + len + 0.02);
+      });
+      if (kind === 'bad' && navigator.vibrate) { try { navigator.vibrate(25); } catch (e) {} }
+      return true;
+    } catch (e) { return false; }
+  }
+
   // ---------- buttons ----------
   const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w1" d="M15.5 9a4 4 0 0 1 0 6"/><path class="w2" d="M18.3 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
   const MUTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
@@ -112,6 +137,7 @@ window.GRVoice = (function () {
       : !vs.length ? `<p class="vnote">No ${NAME[L] || ''} voice is installed on this device yet. iPhone and iPad: Settings → Accessibility → Spoken Content → Voices → ${NAME[L] || 'the language'}. Android: Settings → System → Languages → Text-to-speech. Windows: Settings → Time &amp; language → Speech → Add voices. Then reload this page.</p>` : '';
     return `<div class="vhead"><h3>Voice${NAME[L] ? ' · ' + NAME[L] : ''}</h3><button type="button" class="vx" data-v="close" aria-label="Close">×</button></div>
 <label class="vrow"><input type="checkbox" id="vauto" ${set.auto ? 'checked' : ''}><span>Read each sentence aloud after I answer</span></label>
+<label class="vrow"><input type="checkbox" id="vsfx" ${set.sfx ? 'checked' : ''}><span>Answer sounds: a short tone for right and wrong</span></label>
 <label class="vrow vcol"><span>Speed <output id="vrateo">${(+set.rate || 1).toFixed(2).replace(/0$/, '')}×</output></span><input type="range" id="vrate" min="0.6" max="1.3" step="0.05" value="${+set.rate || 1}"></label>
 ${acc.length > 1 ? `<label class="vrow vcol"><span>Accent</span><select id="vacc">${acc.map(([c, n]) => `<option value="${c}" ${(d[L + '-acc'] || LOC[L]) === c ? 'selected' : ''}>${n}</option>`).join('')}</select></label>` : ''}
 ${vs.length ? `<label class="vrow vcol"><span>Voice</span><select id="vsel">${vs.map(x => `<option value="${esc(x.voiceURI || x.name)}" ${v && x === v ? 'selected' : ''}>${esc(x.name)}${x.lang ? ' · ' + esc(x.lang) : ''}</option>`).join('')}</select></label>` : ''}
@@ -128,6 +154,7 @@ ${TTS && vs.length ? `<p class="vbtns"><button type="button" class="btn" data-v=
       pop.addEventListener('change', e => {
         const L = cur(), d = dev(), s = opts();
         if (e.target.id === 'vauto') { s.auto = e.target.checked; LS.set('gr-voice', s); headerIcon(); }
+        else if (e.target.id === 'vsfx') { s.sfx = e.target.checked; LS.set('gr-voice', s); if (s.sfx) sfx('ok'); }
         else if (e.target.id === 'vsel') { d[L] = e.target.value; LS.set('vn-voice', d); say(SAMPLE[L] || 'Hello', L); }
         else if (e.target.id === 'vacc') { d[L + '-acc'] = e.target.value; delete d[L]; LS.set('vn-voice', d); pop.innerHTML = panelHTML(); say(SAMPLE[L] || 'Hello', L); }
       });
@@ -183,22 +210,22 @@ ${TTS && vs.length ? `<p class="vbtns"><button type="button" class="btn" data-v=
 .topnav .vbtn[aria-pressed=false]{color:var(--mute,#6b6b72)}
 .hh .vbtn{margin-left:auto}.hh .vbtn+#sbtn{margin-left:8px}
 @media(max-width:370px){.hh .vbtn{display:none}.hh .vbtn+#sbtn{margin-left:auto}}
-.vpop{position:fixed;z-index:60;width:min(360px,calc(100vw - 16px));max-height:min(80vh,560px);overflow:auto;background:var(--surface,#fff);color:var(--ink,#1b1b1f);border:1px solid var(--line,#e3e3df);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.18);padding:14px 16px 16px;font:15px/1.4 Inter,system-ui,sans-serif}
+.vpop{position:fixed;z-index:60;width:min(360px,calc(100vw - 16px));max-height:min(80vh,560px);overflow:auto;background:var(--surface,#fff);color:var(--ink,#1b1b1f);border:1px solid var(--line,#e3e3df);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.18);padding:14px 16px 16px;font:.9375rem/1.4 Inter,system-ui,sans-serif}
 .vpop.sheet{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));top:auto;width:auto}
 .vpop[hidden]{display:none}
-.vhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.vhead h3{margin:0;font-size:17px;font-weight:650}
-.vx{width:36px;height:36px;border:0;background:none;color:var(--mute,#6b6b72);font-size:24px;cursor:pointer;border-radius:999px}
+.vhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}.vhead h3{margin:0;font-size:1.0625rem;font-weight:650}
+.vx{width:36px;height:36px;border:0;background:none;color:var(--mute,#6b6b72);font-size:1.5rem;cursor:pointer;border-radius:999px}
 .vrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line,#e3e3df)}.vrow:first-of-type{border-top:0}
-.vrow.vcol{flex-direction:column;align-items:stretch;gap:6px}.vrow.vcol>span{display:flex;justify-content:space-between;color:var(--mute,#6b6b72);font-size:13px}
+.vrow.vcol{flex-direction:column;align-items:stretch;gap:6px}.vrow.vcol>span{display:flex;justify-content:space-between;color:var(--mute,#6b6b72);font-size:.8125rem}
 .vrow input[type=checkbox]{width:20px;height:20px;flex:none;accent-color:var(--red,#2f5fc4)}
 .vrow input[type=range]{width:100%;accent-color:var(--red,#2f5fc4)}
 .vrow select{width:100%;min-height:40px;border:1px solid var(--line,#e3e3df);border-radius:10px;background:var(--sunk,#f1f1ee);color:inherit;font:inherit;padding:0 8px}
 .vbtns{display:flex;gap:8px;margin:10px 0 4px}
-.vnote{color:var(--mute,#6b6b72);font-size:13px;margin:8px 0 0}
+.vnote{color:var(--mute,#6b6b72);font-size:.8125rem;margin:8px 0 0}
 .vmini{display:inline-grid;vertical-align:-4px}
 .vsay.vex{width:28px;height:28px;margin:0 6px}.vsay.vex svg{width:15px;height:15px}`;
   document.head.appendChild(css);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 
-  return { tts: TTS, say, auto, stop, btn, open, voices, pick, settings: opts, sample: l => SAMPLE[l || cur()] };
+  return { tts: TTS, say, auto, stop, btn, open, voices, pick, settings: opts, sfx, sample: l => SAMPLE[l || cur()] };
 })();

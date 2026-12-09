@@ -253,6 +253,29 @@
     speechSynthesis.cancel(); speechSynthesis.speak(u);
   }
   const TTS = 'speechSynthesis' in window;
+  // ---------- say the answer (EN → target cards) ----------
+  // With the browser's speech recognition (Chrome, Edge, Safari) you can answer a recall card out loud:
+  // what was heard is compared with the word like a typed answer (articles, stress marks and case are handled the same way).
+  const REC = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  let hearing = null;
+  function sayIt(btn) {
+    if (!REC || !S.cur || S.shown) return;
+    if (hearing) { try { hearing.stop(); } catch (e) {} return; }
+    const c = byId[S.cur.split('|')[0]], want = tnorm(c.term), noArt = want.replace(/^(der|die|das) /, '');
+    const r = new REC(); r.lang = VC.tts || L; r.interimResults = false; r.maxAlternatives = 5; r.continuous = false;
+    hearing = r; btn.classList.add('on'); btn.textContent = '● Listening…';
+    const end = msg => { hearing = null; if (msg !== undefined) { btn.classList.remove('on'); btn.textContent = msg; } };
+    r.onresult = e => {
+      const alts = [...e.results[0]].map(a => a.transcript.trim());
+      // the alternative that matches best: exact, then without the article, then the first one heard
+      const best = alts.find(a => tnorm(a) === want) || alts.find(a => tnorm(a) === noArt) || alts[0] || '';
+      end(); S.typed = best; S.heard = true; S.shown = true; viewStudy();
+      if (window.GRVoice && GRVoice.sfx) GRVoice.sfx(S.typedOk === 3 ? 'ok' : 'bad');
+    };
+    r.onerror = e => end(e.error === 'not-allowed' ? 'Microphone blocked' : e.error === 'no-speech' ? 'Nothing heard · try again' : '🎤 Say it');
+    r.onend = () => { if (hearing === r) end('🎤 Say it'); };
+    try { r.start(); } catch (e) { end('🎤 Say it'); }
+  }
 
   // ---------- shell ----------
   const NAV = [['decks', 'Decks', '<rect x="4" y="6" width="13" height="14" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v12"/>'], ['browse', 'Browse', '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>'], ['stats', 'Stats', '<path d="M5 20v-6M12 20V9M19 20V4"/>'], ['settings', 'Settings', '<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M4.2 7.5l2 1.2M17.8 15.3l2 1.2M4.2 16.5l2-1.2M17.8 8.7l2-1.2"/>']];
@@ -383,7 +406,7 @@ ${c.notes ? `<div class="fc-sec fc-notes"><p>${String(c.notes).split(/<br\s*\/?>
     frame('study', '', `<article class="fc-card${S.shown ? ' shown' : ''}" id="fcard"><div class="fc-meta"><span>${c.level}${c.theme && THEMES[c.theme] ? ' · ' + esc(String(THEMES[c.theme]).split(' · ').pop()) : ''}</span><span>${d === 'r' ? `${TL} → EN · recognise` : `EN → ${TL} · recall`}</span></div>
 <div class="fc-front">${front}</div>${back}<span class="fc-flash" aria-hidden="true"></span></article>
 ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe right Good, left Again' : 'Tap the card to see the answer · double-tap if you knew it'}</p>` : ''}
-<div class="fc-bottom">${S.shown ? `<div class="fc-rates">${btn(1, 'again', 'Again')}${btn(2, 'hard', 'Hard')}${btn(3, 'good', 'Good')}${btn(4, 'easy', 'Easy')}</div>` : '<button class="fc-show" data-act="show">Show answer</button>'}</div>`, { bare: true, head: studyHead(q, state === 'new' ? 'n' : state === 'review' ? 'r' : 'l', true) });
+<div class="fc-bottom">${S.shown ? `<div class="fc-rates">${btn(1, 'again', 'Again')}${btn(2, 'hard', 'Hard')}${btn(3, 'good', 'Good')}${btn(4, 'easy', 'Easy')}</div>` : (REC && d === 'p' ? '<div class="fc-row2"><button class="fc-show" data-act="show">Show answer</button><button class="fc-mic" data-act="sayit" type="button">🎤 Say it</button></div>' : '<button class="fc-show" data-act="show">Show answer</button>')}</div>`, { bare: true, head: studyHead(q, state === 'new' ? 'n' : state === 'review' ? 'r' : 'l', true) });
     if (cfg.auto && !S.shown && d === 'r') say(c.term);
     if ($('fans')) setTimeout(() => $('fans').focus(), 50);
     bindSwipe();
@@ -394,9 +417,9 @@ ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe 
     const t = S.typed, want = tnorm(c.term), got = tnorm(t), noArt = want.replace(/^(der|die|das) /, '');
     const ok = got === want, nearly = !ok && got === noArt;
     S.typedOk = ok ? 3 : nearly ? 2 : 1;
-    return `<p class="fc-typed ${ok ? 'ok' : 'no'}">${ok ? '✓ Correct' : nearly ? `Almost: the article is missing` : `You wrote: <b lang="${L}">${esc(t || '—')}</b>`}</p>`;
+    return `<p class="fc-typed ${ok ? 'ok' : 'no'}">${ok ? '✓ Correct' : nearly ? `Almost: the article is missing` : `${S.heard ? 'Heard' : 'You wrote'}: <b lang="${L}">${esc(t || '—')}</b>`}${ok && S.heard ? ' · said right' : ''}</p>`;
   }
-  function check() { const i = $('fans'); S.typed = i ? i.value.trim() : ''; S.shown = true; viewStudy(); }
+  function check() { const i = $('fans'); S.typed = i ? i.value.trim() : ''; S.heard = false; S.shown = true; viewStudy(); if (window.GRVoice && GRVoice.sfx) GRVoice.sfx(S.typedOk === 3 ? 'ok' : 'bad'); }
   function show() { if (!S.cur || S.shown) return; if (cfg.type && S.cur.endsWith('|p') && $('fans')) { check(); return; } S.shown = true; viewStudy(); const c = byId[S.cur.split('|')[0]]; if (cfg.auto && S.cur.endsWith('|p')) say(c.term); }
   function rate(r) {
     if (!S.cur) return;
@@ -462,6 +485,7 @@ ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe 
   let B = { q: '', f: 'all', lv: 'all', shown: 60, arm: '', msg: '', undo: null };
   const lvMatch = c => B.lv === 'all' || c.level === B.lv;
   function viewBrowse() {
+    if (LISTEN.on) listenStop();
     const cnt = { all: 0, new: 0, learning: 0, young: 0, mature: 0, hard: 0, mine: 0, retired: 0 };
     cards.forEach(c => { if (!lvMatch(c)) return; cnt.all++; const s = status(c); cnt[s]++; if (hardCard(c) && s !== 'retired') cnt.hard++; if (isMine(c)) cnt.mine++; });
     const F = [['all', 'All'], ['new', 'New'], ['learning', 'Learning'], ['young', 'Young'], ['mature', 'Mature'], ['hard', 'Hard'], ['retired', 'Retired'], ['mine', 'Mine']].filter(([k]) => k === 'all' || cnt[k] || B.f === k);
@@ -469,6 +493,7 @@ ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe 
     frame('browse', 'Browse', `<div class="fc-search"><input id="bq" type="search" placeholder="Search ${LNAME} or English" value="${esc(B.q)}" autocomplete="off" lang="${L}"></div>
 <div class="fc-chips" id="blv">${[['all', 'All levels']].concat(lvs.map(l => [l, l])).map(([k, n]) => `<button data-lv="${k}" aria-pressed="${B.lv === k}">${n}</button>`).join('')}</div>
 <div class="fc-chips" id="bf">${F.map(([k, n]) => `<button data-f="${k}" aria-pressed="${B.f === k}">${n} <small>${cnt[k]}</small></button>`).join('')}</div>
+${TTS && window.GRVoice ? `<div class="fc-listen" id="blisten"><button type="button" class="fc-btn" id="blplay" aria-pressed="false">▶ Listen to these</button><label class="fc-check"><input type="checkbox" id="blen" ${LS.get(K('listen-en'), true) ? 'checked' : ''}> English after each word</label><p class="fc-sub" id="blnow" aria-live="polite"></p></div>` : ''}
 <div class="fc-bulk" id="bb"></div>
 <ul class="fc-list" id="bl"></ul><button class="fc-btn wide" id="bm" hidden>Show more</button>`);
     list();
@@ -476,6 +501,10 @@ ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe 
     $('bf').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; B.f = b.dataset.f; B.shown = 60; B.arm = ''; B.msg = ''; $('bf').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); list(); });
     $('blv').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; B.lv = b.dataset.lv; B.shown = 60; B.arm = ''; B.msg = ''; viewBrowse(); });
     $('bm').addEventListener('click', () => { B.shown += 60; list(); });
+    if ($('blplay')) {
+      $('blplay').addEventListener('click', () => LISTEN.on ? listenStop() : listenStart(shown()));
+      $('blen').addEventListener('change', () => LS.set(K('listen-en'), $('blen').checked));
+    }
     $('bb').addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
       const act = b.dataset.bulk, items = shown();
@@ -496,6 +525,31 @@ ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe 
       viewBrowse();
     });
   }
+  // Listen hands-free: the words in the list one after another — the word, a pause to recall the meaning,
+  // then the English (if chosen) — without touching the reviews. Stops when you leave the list.
+  const LISTEN = { on: false, i: 0, items: [], t: null };
+  function listenStart(items) {
+    if (!items.length) return;
+    LISTEN.on = true; LISTEN.i = 0; LISTEN.items = items.slice(0, 200);
+    const b = $('blplay'); if (b) { b.textContent = '■ Stop'; b.setAttribute('aria-pressed', 'true'); }
+    listenNext();
+  }
+  function listenStop() {
+    LISTEN.on = false; clearTimeout(LISTEN.t); if (window.GRVoice) GRVoice.stop();
+    const b = $('blplay'); if (b) { b.textContent = '▶ Listen to these'; b.setAttribute('aria-pressed', 'false'); }
+    const n = $('blnow'); if (n) n.textContent = '';
+  }
+  function listenNext() {
+    if (!LISTEN.on) return;
+    if (LISTEN.i >= LISTEN.items.length || !$('blplay')) { listenStop(); return; }
+    const c = LISTEN.items[LISTEN.i++], en = $('blen') && $('blen').checked, wait = (ms, f) => { LISTEN.t = setTimeout(() => { if (LISTEN.on) f(); }, ms); };
+    const n = $('blnow'); if (n) n.innerHTML = `${LISTEN.i} of ${LISTEN.items.length}: <b lang="${L}">${esc(c.term)}</b>`;
+    GRVoice.say(bare(strip(c.term)), L, { onend: () => wait(1600, () => {
+      if (n) n.innerHTML = `${LISTEN.i} of ${LISTEN.items.length}: <b lang="${L}">${esc(c.term)}</b> · ${esc(c.meaning)}`;
+      if (en) GRVoice.say(c.meaning, 'en', { onend: () => wait(1000, listenNext) }); else wait(900, listenNext);
+    }) });
+  }
+  addEventListener('hashchange', () => { if (LISTEN.on) listenStop(); });
   const shown = () => { const q = fold(B.q.trim()); return cards.filter(c => lvMatch(c) && (B.f === 'all' || (B.f === 'hard' ? hardCard(c) && !isRet(c) : B.f === 'mine' ? isMine(c) : status(c) === B.f)) && (!q || fold(c.term + ' ' + c.meaning).includes(q))); };
   function list() {
     const now = Date.now(), items = shown();
@@ -664,6 +718,7 @@ ${ret ? `<p class="fc-note">Retired ${dueDate(Math.max(...['r', 'p'].map(d => (s
     const b = e.target.closest('[data-act]'); if (!b) return;
     const a = b.dataset.act, c = S.cur && byId[S.cur.split('|')[0]];
     if (a === 'show') show();
+    else if (a === 'sayit') sayIt(b);
     else if (a === 'rate') rate(+b.dataset.r);
     else if (a === 'undo') undo();
     else if (a === 'retire') retireCur();

@@ -168,16 +168,16 @@ function render() {
 }
 
 function emptyHTML() {
-  if (st.topic === 'smart' && EX.lockTopic && location.hash === '#mistakes') return `<p class="meta"><span>${TOP.smart}</span></p><p class="ru" style="font-size:24px">No open mistakes.</p><p class="en">Every sentence you got wrong has since been answered right. New mistakes will collect here.</p><a class="btn go" href="./">Do the daily mix</a>`;
-  if (st.topic === 'smart') return `<p class="meta"><span>${TOP.smart}</span></p><p class="ru" style="font-size:24px">Nothing to recommend at this level.</p><p class="en">Pick another level, or practise all topics.</p><button class="btn go" data-act="level" data-k="all">Show all levels</button>`;
-  if (st.topic !== 'miss') return `<p class="meta"><span>${TOP[st.topic]}</span></p><p class="ru" style="font-size:24px">No sentences at this level here.</p><p class="en">This topic has no ${st.level} sentences. Pick another level or topic.</p><button class="btn go" data-act="level" data-k="all">Show all levels</button>`;
-  return `<p class="meta"><span>My mistakes</span></p><p class="ru" style="font-size:24px">Nothing to review yet.</p><p class="en">Every sentence you get wrong is saved here, and it leaves the list once you answer it fully right.</p><button class="btn go" data-act="topic" data-k="all">Practise all sentences</button>`;
+  if (st.topic === 'smart' && EX.lockTopic && location.hash === '#mistakes') return `<p class="meta"><span>${TOP.smart}</span></p><p class="ru" style="font-size:1.5rem">No open mistakes.</p><p class="en">Every sentence you got wrong has since been answered right. New mistakes will collect here.</p><a class="btn go" href="./">Do the daily mix</a>`;
+  if (st.topic === 'smart') return `<p class="meta"><span>${TOP.smart}</span></p><p class="ru" style="font-size:1.5rem">Nothing to recommend at this level.</p><p class="en">Pick another level, or practise all topics.</p><button class="btn go" data-act="level" data-k="all">Show all levels</button>`;
+  if (st.topic !== 'miss') return `<p class="meta"><span>${TOP[st.topic]}</span></p><p class="ru" style="font-size:1.5rem">No sentences at this level here.</p><p class="en">This topic has no ${st.level} sentences. Pick another level or topic.</p><button class="btn go" data-act="level" data-k="all">Show all levels</button>`;
+  return `<p class="meta"><span>My mistakes</span></p><p class="ru" style="font-size:1.5rem">Nothing to review yet.</p><p class="en">Every sentence you get wrong is saved here, and it leaves the list once you answer it fully right.</p><button class="btn go" data-act="topic" data-k="all">Practise all sentences</button>`;
 }
 
 function guideHref(q) {
   const map = ((window.GUIDE_MAP || {})[LG.code]) || {}, id = q.ex || EX.id, t = q.ot || q.t;
   const a = map[id + '#' + q.rule] || map[id + ':' + t] || map[id] || '';
-  return LG.root + (LG.code === 'ru' ? '' : LG.code + '/') + 'grammar/' + (a ? '#' + a : '');
+  return LG.root + LG.code + '/grammar/' + (a ? '#' + a : '');
 }
 function guideTitle(q) {
   const map = ((window.GUIDE_MAP || {})[LG.code]) || {}, T = ((window.GUIDE_TITLES || {})[LG.code]) || {}, id = q.ex || EX.id;
@@ -295,7 +295,7 @@ function endHTML() {
   const inCourse = !!(window.GRCourseBar && GRCourseBar.where() && !EX.multi);
   return `<p class="meta"><span>Round complete</span></p><p class="big">${tot}/${max}</p>
 <p>${tot === max ? 'Perfect: every answer right.' : one ? `You got ${right} of ${n} right.` : `You got ${st.res.filter(r => r.a).length} of ${n} choices and ${st.res.filter(r => r.f).length} of ${n} forms right.`}</p>
-${ms.length ? `<h3 style="font:700 17px 'PT Sans',sans-serif;margin:20px 0 0">Worth another look (saved to My mistakes)</h3><ul class="misses">${ms.map(o => `<li><span lang="${LG.code}">${o.q.ru.replace('___', '<b>' + full(o.q) + '</b>')}</span><br><span class="note">${o.q.en} Rule: ${EX.rules[o.q.rule][0]}.</span></li>`).join('')}</ul>` : ''}
+${ms.length ? `<h3 style="font:700 1.0625rem 'PT Sans',sans-serif;margin:20px 0 0">Worth another look (saved to My mistakes)</h3><ul class="misses">${ms.map(o => `<li><span lang="${LG.code}">${o.q.ru.replace('___', '<b>' + full(o.q) + '</b>')}</span><br><span class="note">${o.q.en} Rule: ${EX.rules[o.q.rule][0]}.</span></li>`).join('')}</ul>` : ''}
 ${report(inCourse)}
 ${inCourse ? courseNext() : `<div class="btns" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px"><button class="btn go" data-act="new" id="again">${st.topic === 'smart' ? 'Next recommended round' : 'New round'}</button>${nextButtons()}</div>`}`;
 }
@@ -355,6 +355,7 @@ function srsKey(q) {
   return COACH.srs.keys.line(line, q.ot || q.t, rule);
 }
 function track(q, ok) {
+  if (window.GRVoice && GRVoice.sfx) GRVoice.sfx(ok ? 'ok' : 'bad');
   if (COACH) COACH.record(q.ex || EX.id, q.ot || q.t, ok, q.ru);
   if (COACH && COACH.srs) { const typed = st.mode === 'type', k = ONE() ? 1 : 1.5; st.srsR = COACH.srs.answer(srsKey(q), ok, COACH.srs.speed(Date.now() - (st.t0 || 0), (typed ? 12000 : 8000) * k, (typed ? 40000 : 25000) * k), q.lv || (EX.levels || {})[q.ot || q.t]); }
   if (COACH && COACH.logErr && !ok) { const d = diagnose(q); if (d) COACH.logErr(Object.assign({ l: q.ex || EX.id, t: q.ot || q.t, lv: q.lv, ru: q.ru, r: q.rule || '' }, d)); }
@@ -397,7 +398,7 @@ function next() {
     st.busy = false; st.i++; st.srsEasy = null; enterQ(); st.fx = 'card'; render();
     const top = card.getBoundingClientRect().top;
     if (top < 0 || top > innerHeight * 0.5) window.scrollBy({ top: top - 16, behavior: RM.matches ? 'auto' : 'smooth' });
-    if (st.i >= st.round.length) { const a = $('again'); if (a) a.focus({ preventScroll: true }); if (COACH) LS.set((LG.P || 'gr-') + 'done-' + (EX.doneId || EX.id), COACH.dkey()); if (window.GRSession) GRSession.offer($('card')); }
+    if (st.i >= st.round.length) { if (window.GRVoice && GRVoice.sfx) GRVoice.sfx('done'); const a = $('again'); if (a) a.focus({ preventScroll: true }); if (COACH) LS.set((LG.P || 'gr-') + 'done-' + (EX.doneId || EX.id), COACH.dkey()); if (window.GRSession) GRSession.offer($('card')); }
   };
   if (RM.matches) go(); else { card.classList.remove('enter'); card.classList.add('leave'); setTimeout(go, 170); }
 }

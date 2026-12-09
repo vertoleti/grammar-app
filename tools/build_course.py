@@ -6,7 +6,7 @@ Run after tools/build_de.py (the checkpoint page is made from the daily mix page
     python3 tools/build_course.py"""
 import os, re
 
-COURSES = ['de', 'he', 'fr', 'ru', 'ar', 'es', 'it']   # Russian lives at the root of the site: course/, checkpoint/, pronunciation/
+COURSES = ['de', 'he', 'fr', 'ru', 'ar', 'es', 'it']
 
 HEAD = '''<!DOCTYPE html>
 <html lang="en">
@@ -65,7 +65,7 @@ def write(path, html):
 
 
 def build(lang):
-    base, up = ('', '../') if lang == 'ru' else (lang + '/', '../../')   # the language folder, and the way back to the site root
+    base, up = lang + '/', '../../'   # the language folder, and the way back to the site root
     R = up + 'shared/'
     H = HEAD.replace('../../', up)
     cat = 'catalog.js' if lang == 'ru' else f'catalog-{lang}.js'

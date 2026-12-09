@@ -1,8 +1,8 @@
 {
-  "name": "Venn: Russian, German, Turkish and Vietnamese",
+  "name": "Venn: language practice",
   "short_name": "Venn",
   "description": "Venn: courses from A1 to C1 with grammar drills, flashcards, reading and listening, writing and speaking for Russian, German, French, Spanish, Italian, Hebrew, Arabic, Turkish, Vietnamese, Ukrainian and Finnish. Works offline.",
-  "lang": "ru",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -30,7 +30,7 @@
     {
       "name": "Where you need help",
       "short_name": "Analysis",
-      "url": "analysis/",
+      "url": "ru/analysis/",
       "icons": [
         {
           "src": "icons/icon-192.png",
@@ -41,7 +41,7 @@
     {
       "name": "Harder tasks",
       "short_name": "Harder",
-      "url": "challenge/",
+      "url": "ru/challenge/",
       "icons": [
         {
           "src": "icons/icon-192.png",
@@ -52,7 +52,7 @@
     {
       "name": "Словарь · Vocabulary",
       "short_name": "Словарь",
-      "url": "vocabulary/",
+      "url": "ru/vocabulary/",
       "icons": [
         {
           "src": "icons/icon-192.png",
@@ -63,7 +63,7 @@
     {
       "name": "Глаголы движения · Verbs of motion",
       "short_name": "Движение",
-      "url": "verbs-of-motion/",
+      "url": "ru/verbs-of-motion/",
       "icons": [
         {
           "src": "icons/icon-192.png",
@@ -74,7 +74,7 @@
     {
       "name": "Падежи · Cases",
       "short_name": "Падежи",
-      "url": "cases/",
+      "url": "ru/cases/",
       "icons": [
         {
           "src": "icons/icon-192.png",

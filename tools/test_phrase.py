@@ -6,7 +6,7 @@ WIKFORM={"de":[{"partOfSpeech":"Noun","language":"German","definitions":[{"defin
 MM={"responseData":{"translatedText":"family"},"matches":[{"translation":"family","quality":"80"},{"translation":"the family","quality":"70"}]}
 async def main():
     async with async_playwright() as p:
-        b=await p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])
+        b=await p.chromium.launch(args=["--no-sandbox"])
         c=await b.new_context(viewport={"width":393,"height":852},device_scale_factor=2,is_mobile=True,has_touch=True)
         async def wik(route):
             u=route.request.url
