@@ -1,6 +1,7 @@
 # Builds the "Harder tasks" pages (challenge/ and de/challenge/) from the exercise page template.
 # Run from the repo root:  python3 tools/build_challenge.py
 import re
+from rupath import deepen
 src = open('tools/build_pages.py').read()
 T = re.search(r"T='''(.*?)'''", src, re.S).group(1)
 
@@ -33,7 +34,8 @@ def page(lang):
         swaps = eval(re.search(r'SWAP = (\[.*?\n\])', de_src, re.S).group(1).replace("HEAD", repr('<script>window.GR_LANG=\'de\'</script>\n<script src="../../shared/lang.js"></script>\n')))
         for a, b in swaps: h = h.replace(a, b)
         h = h.replace('"../shared/', '"../../shared/')
-    open(('' if ru else lang + '/') + 'challenge/index.html', 'w').write(h)
+    if ru: h = deepen(h)
+    open(lang + '/challenge/index.html', 'w').write(h)
 
 page('ru'); page('de'); page('vi'); page('it'); page('fr'); page('uk'); page('fi'); page('es')
 print('challenge pages ok')

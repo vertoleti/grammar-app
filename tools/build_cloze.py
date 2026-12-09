@@ -1,6 +1,6 @@
 """Builds gap sentences ("words in context") for each language from the deck examples and the reading texts.
 A word is found in a sentence through its full list of forms (tools/build_forms.py), so inflected forms count.
-Writes vocabulary/decks/ru-cloze.json, de/vocabulary/decks/de-cloze.json and tr/vocabulary/decks/tr-cloze.json:
+Writes ru/vocabulary/decks/ru-cloze.json, de/vocabulary/decks/de-cloze.json and tr/vocabulary/decks/tr-cloze.json:
   [ { "id": card id, "s": sentence with ___, "a": the missing form, "en": translation or "", "src": "deck"|"text", "cat": category, "lv": level } ]
 Run after build_forms.py: python3 tools/build_cloze.py"""
 import json, re, subprocess
@@ -112,7 +112,7 @@ def build_vi(decks, text_paths, out_path):
 
 
 if __name__ == '__main__':
-    build('ru', ['vocabulary/decks/ru-core.tsv', 'vocabulary/decks/ru-levels.tsv'], 'vocabulary/decks/ru-forms.json', ['reading/texts.js', 'reading/series.js'], 'vocabulary/decks/ru-cloze.json')
+    build('ru', ['ru/vocabulary/decks/ru-core.tsv', 'ru/vocabulary/decks/ru-levels.tsv'], 'ru/vocabulary/decks/ru-forms.json', ['ru/reading/texts.js', 'ru/reading/series.js'], 'ru/vocabulary/decks/ru-cloze.json')
     build('de', ['de/vocabulary/decks/de-core.tsv'], 'de/vocabulary/decks/de-forms.json', ['de/reading/texts.js', 'de/reading/series.js'], 'de/vocabulary/decks/de-cloze.json')
     build('tr', ['tr/vocabulary/decks/tr-core.tsv'], 'tr/vocabulary/decks/tr-forms.json', ['tr/reading/texts.js', 'tr/reading/series.js'], 'tr/vocabulary/decks/tr-cloze.json')
     build_vi(['vi/vocabulary/decks/vi-core.tsv'], ['vi/reading/texts.js'], 'vi/vocabulary/decks/vi-cloze.json')

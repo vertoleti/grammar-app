@@ -94,7 +94,7 @@
     const foot = `<div class="lr-foot" id="lrfoot">${blue ? `<p class="lr-how">${blue} new word${blue > 1 ? 's' : ''} on this page. Moving on marks ${blue > 1 ? 'them' : 'it'} as known; tap any you don’t know first.</p>` : ''}
 <div class="lr-nav">${pg ? '<button type="button" class="lr-btn" data-act="prev">← Page ' + pg + '</button>' : ''}${last ? `<button type="button" class="lr-btn go" data-act="finish">Finish the text ✓</button>` : `<button type="button" class="lr-btn go" data-act="next">Next page →</button>`}</div></div>`;
     shell({ t: t.title, lang: true }, `${t.lv ? t.lv + ' · ' : ''}${pages.length > 1 ? `page ${pg + 1} of ${pages.length} · ` : ''}<span id="lrpct">${x.pct}% known</span>`,
-      `<article class="lr-text${view.blind ? ' blind' : ''}" id="lrtext" lang="${code}"${DIR} style="font-size:${font()}px">${body}</article>${qs}${foot}`,
+      `<article class="lr-text${view.blind ? ' blind' : ''}" id="lrtext" lang="${code}"${DIR} style="font-size:${font() / 16}rem">${body}</article>${qs}${foot}`,
       `<button type="button" class="lr-icon" data-act="tr" aria-pressed="${view.showTr}" title="Show the translation"${tr.some(Boolean) ? '' : ' hidden'}>EN</button><button type="button" class="lr-icon" data-act="font" title="Text size">Aa</button>`);
     $('lr').insertAdjacentHTML('beforeend', playerHTML());
     if (window.GRCourseBar) { const c = GRCourseBar.get(); if (c && !document.querySelector('.cbar')) GRCourseBar.draw(c); }
@@ -168,7 +168,7 @@
       const has = id => !!(srs[id + '|r'] || srs[id + '|p']);
       if (r.list.length) $('lrdeck').innerHTML = `${r.exact ? '' : `<p class="lr-how">${r.phr ? 'Phrases with this word:' : 'Closest words in your decks:'}</p>`}<ul class="lr-deck">${r.list.map(c => `<li><span><b lang="${code}"${DIR}>${esc(c.term)}</b> <small>${esc(String(c.meaning || '').replace(/<[^>]+>/g, ''))}${c.level ? ' · ' + c.level : ''}</small></span><button type="button" class="lr-btn sm${has(c.id) ? ' did' : ''}" data-pin="${esc(c.id)}">${has(c.id) ? 'In flashcards ✓' : '+ Flashcard'}</button></li>`).join('')}</ul>`;
       const means = r.exact ? r.list.map(c => String(c.meaning || '').replace(/<[^>]+>/g, '')) : [];
-      GRLookup.suggest(code, w, means).then(res => { if (!sheet || sheet.dataset.k !== k) return; GRLookup.chips($('lrsug'), res, (mm, b) => { $('lrm').value = mm; sheet.querySelectorAll('.lk-chip').forEach(x => x.setAttribute('aria-pressed', x === b)); }); }).catch(() => { if ($('lrsug')) $('lrsug').innerHTML = '<span class="lk-none">No suggestions offline. Type your own meaning.</span>'; });
+      GRLookup.suggestLive(code, w, means, (res, done) => { if (!sheet || sheet.dataset.k !== k || !$('lrsug')) return; GRLookup.chips($('lrsug'), res, (mm, b) => { $('lrm').value = mm; sheet.querySelectorAll('.lk-chip').forEach(x => x.setAttribute('aria-pressed', x === b)); }, null, !done); });
     }); else $('lrsug').innerHTML = '';
     $('lradd').addEventListener('submit', e => {
       e.preventDefault(); const mm = $('lrm').value.trim(); if (!mm) { $('lrm').focus(); return; }
@@ -254,7 +254,7 @@
     else if (act === 'rate') { const r = [0.7, 0.85, 1, 1.15][([0.7, 0.85, 1, 1.15].indexOf(rate()) + 1) % 4]; LS.set(P + 'lr-rate', r); a.textContent = r + '×'; }
     else if (act === 'blind') { view.blind = !view.blind; closeSheet(); $('lrtext').classList.toggle('blind', view.blind); a.textContent = view.blind ? 'Show' : 'Hide'; a.setAttribute('aria-pressed', view.blind); document.querySelectorAll('#lrtext .lr-s.seen').forEach(x => x.classList.remove('seen')); }
     else if (act === 'tr') { view.showTr = !view.showTr; LS.set('lr-showtr', view.showTr); a.setAttribute('aria-pressed', view.showTr); document.querySelectorAll('#lrtext .lr-tr').forEach(p => { p.hidden = !view.showTr; }); }
-    else if (act === 'font') { const f = [18, 20, 22, 25][([18, 20, 22, 25].indexOf(font()) + 1) % 4]; LS.set('lr-font', f); $('lrtext').style.fontSize = f + 'px'; }
+    else if (act === 'font') { const f = [18, 20, 22, 25][([18, 20, 22, 25].indexOf(font()) + 1) % 4]; LS.set('lr-font', f); $('lrtext').style.fontSize = f / 16 + 'rem'; }
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
   addEventListener('pagehide', stop);

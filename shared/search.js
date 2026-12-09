@@ -1,7 +1,7 @@
 /* Search everything for one language from the home page: grammar rules, words, texts, exercises,
    phrasebook situations and writing tasks. Opens as a full-screen panel; data loads on first use. */
 (function () {
-  const H = window.HUB, L = H.code, R = H.code !== 'ru' ? '../' : '';
+  const H = window.HUB, L = H.code, R = '../';
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fold = s => String(s || '').replace(/<[^>]+>/g, '').replace(/İ/g, 'i').toLowerCase().replace(/ı/g, 'i').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ё/g, 'е').replace(/ß/g, 'ss').replace(/đ/g, 'd');

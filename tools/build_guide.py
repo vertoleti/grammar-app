@@ -15,7 +15,7 @@
 import os, re, glob, json, html
 
 LANGS = {
-  'ru': dict(src='guide/ru', out='grammar/index.html', root='../', home='../', lang='ru', title='Russian grammar', en='Russian grammar reference',
+  'ru': dict(src='guide/ru', out='ru/grammar/index.html', root='../../', home='../', lang='ru', title='Russian grammar', en='Russian grammar reference',
              back='← All exercises', search='Search the guide', toc='Contents'),
   'de': dict(src='guide/de', out='de/grammar/index.html', root='../../', home='../', lang='de', title='German grammar', en='German grammar reference',
              back='← All exercises', search='Search the guide', toc='Contents'),

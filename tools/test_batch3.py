@@ -10,7 +10,7 @@ async def main():
             pg=await ctx.new_page(); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)))
             tag="phone" if mob else "desktop"
             # --- translate: exact, reordered, wrong + override
-            await pg.goto("about:blank"); await pg.goto(B+"sentences/#tr"); await pg.wait_for_timeout(400)
+            await pg.goto("about:blank"); await pg.goto(B+"ru/sentences/#tr"); await pg.wait_for_timeout(400)
             ans=await pg.evaluate("window.__gr.answer()")
             await pg.fill("#ans",ans); await pg.press("#ans","Enter"); await pg.wait_for_timeout(150)
             v1=await pg.locator(".verdict").inner_text()
@@ -26,7 +26,7 @@ async def main():
             v4=await pg.locator(".verdict").inner_text()
             print(tag,"translate:",v1,"|",v2,"|",v3,"|",v4,"| diff has del/ins:", "<del>" in diff or "<ins>" in diff)
             # --- word order
-            await pg.goto("about:blank"); await pg.goto(B+"sentences/#order"); await pg.wait_for_timeout(400)
+            await pg.goto("about:blank"); await pg.goto(B+"ru/sentences/#order"); await pg.wait_for_timeout(400)
             ans=await pg.evaluate("window.__gr.answer()")
             target=[x for x in ans.replace('.','').replace(',','').replace('?','').replace('!','').split(' ') if x not in ('—','–','-')]
             for i,wd in enumerate(target):
@@ -40,13 +40,13 @@ async def main():
             await pg.click('[data-act="check"]'); await pg.wait_for_timeout(150)
             print(tag,"order:",await pg.locator(".verdict").inner_text())
             # --- find the mistake
-            await pg.goto("about:blank"); await pg.goto(B+"sentences/#err"); await pg.wait_for_timeout(400)
+            await pg.goto("about:blank"); await pg.goto(B+"ru/sentences/#err"); await pg.wait_for_timeout(400)
             bad=await pg.evaluate("window.__gr.answer()")
             await pg.locator(".wtok").nth(bad).click(); await pg.wait_for_timeout(150)
             print(tag,"mistake:",await pg.locator(".verdict").inner_text())
             if mob: await pg.screenshot(path="/tmp/b3-err.png")
             # --- tables
-            await pg.goto("about:blank"); await pg.goto(B+"tables/#noun"); await pg.wait_for_timeout(400)
+            await pg.goto("about:blank"); await pg.goto(B+"ru/tables/#noun"); await pg.wait_for_timeout(400)
             t=await pg.evaluate("window.__gr.table()"); bl=await pg.evaluate("window.__gr.blanks()")
             for i,c in enumerate(bl):
                 r,k=map(int,c.split(':')); v=t["rows"][r]["cells"][k].split('/')[0]
@@ -55,9 +55,9 @@ async def main():
             await pg.locator('#f button.btn.go').click(); await pg.wait_for_timeout(150)
             print(tag,"table:",await pg.locator(".verdict").inner_text(), "| ok cells", await pg.locator("td.c-ok").count(), "bad", await pg.locator("td.c-bad").count())
             await pg.screenshot(path=f"/tmp/b3-tab-{tag}.png")
-            await pg.goto("about:blank"); await pg.goto(B+"tables/#pron"); await pg.wait_for_timeout(400)
+            await pg.goto("about:blank"); await pg.goto(B+"ru/tables/#pron"); await pg.wait_for_timeout(400)
             print(tag,"pronoun inputs:", await pg.locator("#card input").count())
-            await pg.goto(B); await pg.wait_for_timeout(400)
+            await pg.goto(B+"ru/"); await pg.wait_for_timeout(400)
             print(tag,"home skills cards:", await pg.locator('#skills a.lc[href="sentences/"], #skills a.lc[href="tables/"]').count())
             print(tag,"errors",errs)
             await ctx.close()

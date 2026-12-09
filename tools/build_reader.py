@@ -6,8 +6,8 @@ ROOT = Path(__file__).resolve().parent.parent
 LANGS = {'ru': '#c8102e', 'de': '#1f2937', 'tr': '#b4232a', 'vi': '#c8102e', 'it': '#c8102e', 'fr': '#2f5fc4', 'uk': '#0057b7', 'fi': '#003580', 'es': '#c60b1e', 'he': '#0038b8', 'ar': '#007a3d'}
 
 def page(code):
-    d = ROOT if code == 'ru' else ROOT / code
-    R = '../' if code == 'ru' else '../../'
+    d = ROOT / code
+    R = '../../'
     rd = d / 'reading'
     if not (rd / 'texts.js').exists(): return None
     extra = ''.join(f'<script src="../reading/{f}"></script>\n' for f in ['series.js', 'course.js'] if (rd / f).exists())

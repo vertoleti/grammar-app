@@ -18,6 +18,7 @@ STEPS = [
     ('Reading, phrasebook, writing, exam, dictionary, reviews', ['build_extra.py']),
     ('Catalogs (second pass), search index', ['build_catalog.js', 'build_search.py']),
     ('Home pages, course pages and the reader', ['build_hub.py', 'build_course.py', 'build_reader.py']),
+    ('The root page and the old Russian addresses', ['build_redirects.py']),
     ('Page headers and voice', ['topnav.py']),
     ('Offline file list in sw.js (always last)', ['build_sw.py']),
 ]

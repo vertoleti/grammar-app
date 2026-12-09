@@ -1,4 +1,4 @@
-// Checks every grammar line of every language (each <lang>/<line>/data.js built with buildLine, and Russian's at the root):
+// Checks every grammar line of every language (each <lang>/<line>/data.js built with buildLine):
 // one gap per sentence, topics, rules and choices exist, answers point at real choices and forms, a level is set,
 // "also right" forms are real alternatives, the signal word is in the sentence, and no sentence appears twice.
 // Russian and German have stricter checks of their own (tools/validate.js, tools/validate_de.js).
@@ -10,7 +10,7 @@ const LANGS = ['ru', 'de', 'fr', 'es', 'it', 'he', 'ar', 'tr', 'vi', 'uk', 'fi']
 const only = process.argv.slice(2);
 
 function lineFiles(lang) {
-  const dir = lang === 'ru' ? ROOT : path.join(ROOT, lang);
+  const dir = path.join(ROOT, lang);
   return fs.readdirSync(dir, { withFileTypes: true }).filter(d => d.isDirectory())
     .map(d => path.join(dir, d.name, 'data.js'))
     .filter(f => fs.existsSync(f) && /buildLine\s*\(/.test(fs.readFileSync(f, 'utf8')));

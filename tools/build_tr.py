@@ -114,7 +114,7 @@ multi('placement', 'buildPlacement', '#3d3d3d', 'Seviye testi', 'Placement test'
 def practice(slug, appdir, v, aside, keys):
     h = tr(T.format(**v))
     h = re.sub(r'<aside class="ctrls" data-sheet>.*?</aside>', '<aside class="ctrls" data-sheet>' + aside + '</aside>', h, flags=re.S)
-    h = h.replace('<script src="../../shared/engine.js"></script>', f'<script src="../../{appdir}/app.js"></script>')
+    h = h.replace('<script src="../../shared/engine.js"></script>', f'<script src="../../ru/{appdir}/app.js"></script>')
     h = re.sub(r'<p class="keys">.*?</p>', '<p class="keys">' + keys + '</p>', h)
     os.makedirs(f'tr/{slug}', exist_ok=True)
     open(f'tr/{slug}/index.html', 'w').write(h)

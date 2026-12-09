@@ -20,22 +20,22 @@ const typed = list => { english0(list); list.forEach(l => { l.type = typeOf(l); 
 const english0 = list => list.forEach(l => { (l.topics || []).forEach(t => { t.name = EN(t.name); }); (l.modes || []).forEach(m => { m.name = EN(m.name); }); });
 const LINES = [
   { id: 'vom', href: 'verbs-of-motion/', n: 1, c: '#d4202c', ru: 'Глаголы движения', en: 'Verbs of motion', d: 'Pick the verb, then the form', group: 'verbs' },
-  { id: 'basics', href: 'basics/', n: 20, c: '#2e7d5b', ru: 'Основы', en: 'The basics', d: 'мой or моя, the plural, читаю and говорю, хочу and могу, был or была, у меня есть', group: 'basics', src: 'basics' },
-  { id: 'aspect', href: 'aspect/', n: 3, c: '#0a68b0', ru: 'Вид глагола', en: 'Verb aspect', d: 'Imperfective or perfective, then the form', group: 'verbs', src: 'aspect' },
-  { id: 'cases', href: 'cases/', n: 2, c: '#1f8a3b', ru: 'Падежи', en: 'Cases', d: 'Pick the case, then the form', group: 'nouns', src: 'cases' },
-  { id: 'prep', href: 'prep/', n: 7, c: '#8d5b2d', ru: 'Предлоги', en: 'Prepositions', d: 'Pick the preposition, then the case form', group: 'nouns', src: 'prep' },
-  { id: 'numbers', href: 'numbers/', n: 4, c: '#c25e00', ru: 'Числа', en: 'Numbers', d: '1, 2–4, 5+: age, time, money, quantity', group: 'nouns', src: 'numbers' },
-  { id: 'compare', href: 'compare/', n: 8, c: '#c2185b', ru: 'Сравнение и краткие формы', en: 'Comparison and short forms', d: 'Comparatives, superlatives, short adjectives, adverbs', group: 'adj', src: 'compare' },
-  { id: 'advanced', href: 'advanced/', n: 5, c: '#7a2a8c', ru: 'Продвинутый уровень', en: 'Advanced grammar', d: 'Participles, verbal adverbs, -ся verbs, бы and чтобы', group: 'adv', src: 'advanced' },
-  { id: 'read', href: 'reading/', n: 12, c: '#00796b', ru: 'Чтение', en: 'Reading', d: 'Graded texts with questions, your own texts, speaking', group: 'practice', practice: 'reading', dir: 'reading' },
-  { id: 'phrases', href: 'phrases/', n: 13, c: '#5c6bc0', ru: 'Разговорник', en: 'Phrasebook', d: 'Everyday situations: key phrases, a dialogue to role-play, a drill', group: 'practice', practice: 'phrases', dir: 'phrases' },
-  { id: 'exam', href: 'exam/', n: 14, c: '#37474f', ru: 'Экзамен', en: 'Mock exam', d: 'Timed practice exam in the style of ТРКИ, A1 to C1', group: 'practice', practice: 'exam', dir: 'exam' },
-  { id: 'cloze', href: 'cloze/', n: 15, c: '#b04a8a', ru: 'Слова в контексте', en: 'Words in context', d: 'Choose the word that fits the sentence', group: 'practice', practice: 'cloze', dir: 'vocabulary/decks/ru-cloze.json' },
-  { id: 'writing', href: 'writing/', n: 16, c: '#8d6e63', ru: 'Письмо', en: 'Writing', d: 'Messages, emails and essays with a model answer', group: 'practice', practice: 'writing', dir: 'writing' },
-  { id: 'pron', href: 'pron/', n: 17, c: '#00838f', ru: 'Местоимения и связки', en: 'Pronouns and clauses', d: 'свой or его, себя, который, -то / -нибудь, ни- / не-, ли / чтобы', group: 'syntax', src: 'pron' },
-  { id: 'time', href: 'time/', n: 19, c: '#3f6fb5', ru: 'Время', en: 'Time expressions', d: 'в понедельник, в мае, на неделе, утром, пятого мая, через, за, на: which case', group: 'nouns', src: 'time' },
-  { id: 'chal', href: 'challenge/', n: 18, c: '#b23a48', ru: 'Сложные задания', en: 'Harder tasks', d: 'Several rules in one sentence, rewriting, finding the mistake', group: 'mixed', challenge: 'challenge/data.js' },
-  { id: 'gov', href: 'gov/', n: 11, c: '#9a7b00', ru: 'Управление', en: 'Government', d: 'Cases after verbs and formal prepositions (B2–C2)', group: 'adv', src: 'gov' },
+  { id: 'basics', href: 'basics/', n: 20, c: '#2e7d5b', ru: 'Основы', en: 'The basics', d: 'мой or моя, the plural, читаю and говорю, хочу and могу, был or была, у меня есть', group: 'basics', src: 'ru/basics' },
+  { id: 'aspect', href: 'aspect/', n: 3, c: '#0a68b0', ru: 'Вид глагола', en: 'Verb aspect', d: 'Imperfective or perfective, then the form', group: 'verbs', src: 'ru/aspect' },
+  { id: 'cases', href: 'cases/', n: 2, c: '#1f8a3b', ru: 'Падежи', en: 'Cases', d: 'Pick the case, then the form', group: 'nouns', src: 'ru/cases' },
+  { id: 'prep', href: 'prep/', n: 7, c: '#8d5b2d', ru: 'Предлоги', en: 'Prepositions', d: 'Pick the preposition, then the case form', group: 'nouns', src: 'ru/prep' },
+  { id: 'numbers', href: 'numbers/', n: 4, c: '#c25e00', ru: 'Числа', en: 'Numbers', d: '1, 2–4, 5+: age, time, money, quantity', group: 'nouns', src: 'ru/numbers' },
+  { id: 'compare', href: 'compare/', n: 8, c: '#c2185b', ru: 'Сравнение и краткие формы', en: 'Comparison and short forms', d: 'Comparatives, superlatives, short adjectives, adverbs', group: 'adj', src: 'ru/compare' },
+  { id: 'advanced', href: 'advanced/', n: 5, c: '#7a2a8c', ru: 'Продвинутый уровень', en: 'Advanced grammar', d: 'Participles, verbal adverbs, -ся verbs, бы and чтобы', group: 'adv', src: 'ru/advanced' },
+  { id: 'read', href: 'reading/', n: 12, c: '#00796b', ru: 'Чтение', en: 'Reading', d: 'Graded texts with questions, your own texts, speaking', group: 'practice', practice: 'reading', dir: 'ru/reading' },
+  { id: 'phrases', href: 'phrases/', n: 13, c: '#5c6bc0', ru: 'Разговорник', en: 'Phrasebook', d: 'Everyday situations: key phrases, a dialogue to role-play, a drill', group: 'practice', practice: 'phrases', dir: 'ru/phrases' },
+  { id: 'exam', href: 'exam/', n: 14, c: '#37474f', ru: 'Экзамен', en: 'Mock exam', d: 'Timed practice exam in the style of ТРКИ, A1 to C1', group: 'practice', practice: 'exam', dir: 'ru/exam' },
+  { id: 'cloze', href: 'cloze/', n: 15, c: '#b04a8a', ru: 'Слова в контексте', en: 'Words in context', d: 'Choose the word that fits the sentence', group: 'practice', practice: 'cloze', dir: 'ru/vocabulary/decks/ru-cloze.json' },
+  { id: 'writing', href: 'writing/', n: 16, c: '#8d6e63', ru: 'Письмо', en: 'Writing', d: 'Messages, emails and essays with a model answer', group: 'practice', practice: 'writing', dir: 'ru/writing' },
+  { id: 'pron', href: 'pron/', n: 17, c: '#00838f', ru: 'Местоимения и связки', en: 'Pronouns and clauses', d: 'свой or его, себя, который, -то / -нибудь, ни- / не-, ли / чтобы', group: 'syntax', src: 'ru/pron' },
+  { id: 'time', href: 'time/', n: 19, c: '#3f6fb5', ru: 'Время', en: 'Time expressions', d: 'в понедельник, в мае, на неделе, утром, пятого мая, через, за, на: which case', group: 'nouns', src: 'ru/time' },
+  { id: 'chal', href: 'challenge/', n: 18, c: '#b23a48', ru: 'Сложные задания', en: 'Harder tasks', d: 'Several rules in one sentence, rewriting, finding the mistake', group: 'mixed', challenge: 'ru/challenge/data.js' },
+  { id: 'gov', href: 'gov/', n: 11, c: '#9a7b00', ru: 'Управление', en: 'Government', d: 'Cases after verbs and formal prepositions (B2–C2)', group: 'adv', src: 'ru/gov' },
   { id: 'sent', href: 'sentences/', n: 9, c: '#3949ab', ru: 'Предложения', en: 'Sentences', d: 'Translate, word order, dictation, find the mistake', group: 'practice', practice: 'sentences' },
   { id: 'tables', href: 'tables/', n: 10, c: '#5d7a00', ru: 'Таблицы', en: 'Tables', d: 'Fill in conjugation and declension tables', group: 'practice', practice: 'tables' },
   { id: 'voc', href: 'vocabulary/', n: 6, c: '#00897b', ru: 'Карточки', en: 'Flashcards', d: 'Anki-style flashcards with spaced repetition', group: 'vocab', vocab: true }
@@ -61,7 +61,7 @@ for (const L of LINES) {
     line.topics = Object.keys(E.topics).map(k => topicEntry(E, k, cnt));
     line.total = E.items.length;
   } else if (L.id === 'vom') {
-    const h = fs.readFileSync('verbs-of-motion/index.html', 'utf8');
+    const h = fs.readFileSync('ru/verbs-of-motion/index.html', 'utf8');
     const top = eval('(' + h.match(/const TOP=(\{[^\n]*?\});/)[1] + ')');
     const tlv = eval('(' + h.match(/const TLV=(\{[^\n]*?\});/)[1] + ')');
     const rows = h.match(/const DATA=`([\s\S]*?)`;/)[1].split('\n').filter(Boolean), cnt = {};
@@ -87,20 +87,20 @@ for (const L of LINES) {
     line.modes = [{ k: 'reading', name: 'Reading' }, { k: 'speaking', name: 'Speaking' }]; line.total = W.TEXTS.length; line.unit = 'texts';
     line.levels = {}; W.TEXTS.forEach(t => { line.levels[t.lv] = (line.levels[t.lv] || 0) + 1; });
   } else if (L.practice === 'sentences') {
-    const window = {}; new Function('window', fs.readFileSync('sentences/data.js', 'utf8'))(window);
+    const window = {}; new Function('window', fs.readFileSync('ru/sentences/data.js', 'utf8'))(window);
     const D = window.SENTENCES;
     line.modes = [{ k: 'tr', name: 'Перевод · Translate' }, { k: 'order', name: 'Порядок слов · Word order' }, { k: 'dict', name: 'Диктант · Dictation' }, { k: 'err', name: 'Найди ошибку · Find the mistake' }];
     line.total = D.S.length + D.M.length; line.unit = 'sentences';
     line.levels = {}; [...D.S, ...D.M].forEach(x => { line.levels[x[0]] = (line.levels[x[0]] || 0) + 1; });
   } else if (L.practice === 'tables') {
-    const window = {}; new Function('window', fs.readFileSync('tables/data.js', 'utf8'))(window);
+    const window = {}; new Function('window', fs.readFileSync('ru/tables/data.js', 'utf8'))(window);
     const D = window.TABLES;
     line.modes = [{ k: 'pres', name: 'Спряжение · Present and future' }, { k: 'past', name: 'Прошедшее время · Past tense' }, { k: 'noun', name: 'Склонение · Nouns' }, { k: 'pron', name: 'Местоимения · Pronouns' }];
     line.total = D.V.length + D.N.length + 1; line.unit = 'verbs, nouns and pronouns';
     line.levels = {}; [...D.V, ...D.N].forEach(x => { line.levels[x[0]] = (line.levels[x[0]] || 0) + 1; });
   } else if (L.vocab) {
     const lv = {};
-    ['vocabulary/decks/ru-core.tsv', 'vocabulary/decks/ru-levels.tsv', 'vocabulary/decks/ru-notion.tsv'].forEach(f => fs.readFileSync(f, 'utf8').split('\n').filter(l => l && !l.startsWith('#')).forEach(l => { const c = l.split('\t')[13]; lv[c] = (lv[c] || 0) + 1; }));
+    ['ru/vocabulary/decks/ru-core.tsv', 'ru/vocabulary/decks/ru-levels.tsv', 'ru/vocabulary/decks/ru-notion.tsv'].forEach(f => fs.readFileSync(f, 'utf8').split('\n').filter(l => l && !l.startsWith('#')).forEach(l => { const c = l.split('\t')[13]; lv[c] = (lv[c] || 0) + 1; }));
     line.levels = lv;
     line.total = Object.values(lv).reduce((a, b) => a + b, 0);
   }

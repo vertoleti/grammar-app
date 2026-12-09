@@ -392,7 +392,7 @@ window.CATALOG = [
   "d": "Graded texts with questions, your own texts, speaking",
   "group": "practice",
   "practice": "reading",
-  "dir": "reading",
+  "dir": "ru/reading",
   "modes": [
    {
     "k": "reading",
@@ -424,7 +424,7 @@ window.CATALOG = [
   "d": "Everyday situations: key phrases, a dialogue to role-play, a drill",
   "group": "practice",
   "practice": "phrases",
-  "dir": "phrases",
+  "dir": "ru/phrases",
   "modes": [
    {
     "k": "phrases",
@@ -455,7 +455,7 @@ window.CATALOG = [
   "d": "Timed practice exam in the style of ТРКИ, A1 to C1",
   "group": "practice",
   "practice": "exam",
-  "dir": "exam",
+  "dir": "ru/exam",
   "modes": [
    {
     "k": "exam",
@@ -483,7 +483,7 @@ window.CATALOG = [
   "d": "Choose the word that fits the sentence",
   "group": "practice",
   "practice": "cloze",
-  "dir": "vocabulary/decks/ru-cloze.json",
+  "dir": "ru/vocabulary/decks/ru-cloze.json",
   "modes": [
    {
     "k": "cloze",
@@ -512,7 +512,7 @@ window.CATALOG = [
   "d": "Messages, emails and essays with a model answer",
   "group": "practice",
   "practice": "writing",
-  "dir": "writing",
+  "dir": "ru/writing",
   "modes": [
    {
     "k": "writing",

@@ -167,7 +167,7 @@
   }
   function guideHref(area) {
     const map = ((window.GUIDE_MAP || {})[LG.code]) || {}, a = map[area] || '';
-    return LG.root + (LG.code === 'ru' ? '' : LG.code + '/') + 'grammar/' + (a ? '#' + a : '');
+    return LG.root + LG.code + '/grammar/' + (a ? '#' + a : '');
   }
   function resultHTML(q, r) {
     const rows = q.gaps.map((g, k) => {
@@ -222,8 +222,8 @@ ${rows ? `<h3 class="rh">${esc(LG.how || 'How you’re doing')}</h3><ul class="m
     $('track').innerHTML = `<div class="rail"><i style="width:${pct}%"></i></div><div class="stops">${st.round.map((_, k) => { const r = st.res[k]; return `<span class="st ${k === st.i && st.i < n ? 'now' : r ? (r.ok ? 'ok' : 'bad') : ''}"></span>`; }).join('')}</div>`;
     const card = $('card');
     const nextDue = () => { const S = SRS ? SRS.all() : {}, ks = Object.keys(S).filter(k => k.startsWith('C:' + CH.id + ':')).sort((a, b) => S[a].due - S[b].due); return ks.length ? SRS.when(S[ks[0]]) : ''; };
-    card.innerHTML = !n && st.topic === 'due' ? `<p class="ru" style="font-size:22px">No harder tasks due for review.</p><p class="note">${nextDue() ? `The next one is due ${nextDue()}.` : 'Tasks you answer join the reviews: easy kinds come back later and later, hard ones sooner.'}</p><button class="btn go" data-act="topic" data-k="smart">Recommended round</button>`
-      : !n ? `<p class="ru" style="font-size:22px">Nothing here at this level.</p><button class="btn go" data-act="level" data-k="all">Show all levels</button>` : st.i >= n ? endHTML() : qHTML();
+    card.innerHTML = !n && st.topic === 'due' ? `<p class="ru" style="font-size:1.375rem">No harder tasks due for review.</p><p class="note">${nextDue() ? `The next one is due ${nextDue()}.` : 'Tasks you answer join the reviews: easy kinds come back later and later, hard ones sooner.'}</p><button class="btn go" data-act="topic" data-k="smart">Recommended round</button>`
+      : !n ? `<p class="ru" style="font-size:1.375rem">Nothing here at this level.</p><button class="btn go" data-act="level" data-k="all">Show all levels</button>` : st.i >= n ? endHTML() : qHTML();
     if (!soft) { card.classList.remove('enter'); void card.offsetWidth; card.classList.add('enter'); }
     const inp = $('cans'); if (inp && soft) inp.focus({ preventScroll: true });
     const nx = $('next'); if (nx && soft) nx.focus({ preventScroll: true });

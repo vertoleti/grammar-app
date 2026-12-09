@@ -18,17 +18,17 @@ TABS_COURSE = [('today', 'Today'), ('course', 'Course'), ('read', 'Read'), ('rev
 TABS = [('today', 'Today'), ('grammar', 'Grammar'), ('words', 'Words'), ('reading', 'Reading'), ('progress', 'Progress')]
 
 LANGS = {
-  'ru': dict(path='index.html', R='', title='Russian', mark='Р', sub='Grammar, words, reading', color='#c8102e',
+  'ru': dict(path='ru/index.html', R='../', title='Russian', mark='Р', sub='Grammar, words, reading', color='#c8102e',
              catalog='catalog.js', texts='reading/texts.js',
-             cur=('./?ru', 'ru'), other=('de/', 'de'),
-             head='', redirect='<script>try{var gl=JSON.parse(localStorage.getItem(\'gr-lang\')||\'"ru"\');if((gl===\'de\'||gl===\'tr\'||gl===\'vi\'||gl===\'it\'||gl===\'fr\'||gl===\'uk\'||gl===\'fi\'||gl===\'es\'||gl===\'he\'||gl===\'ar\')&&!/[?&]ru\\b/.test(location.search))location.replace(gl+\'/\'+location.hash)}catch(e){}</script>\n',
+             cur=('./', 'ru'), other=('../de/', 'de'),
+             head='', redirect='',
              h=dict(today='Сегодня', grammar='Грамматика', words='Слова', reading='Чтение', progress='Прогресс'),
              course=True, cfg=dict(code='ru', levelKey='gr-level', placedKey='gr-placed', vp='voc-', read='gr-', last='gr-last', exams='gr-exams', me='I', course=True,
-                      mix='Ежедневно', dict='Словарь', profile='#me', sw='sw.js', examName='ТРКИ',
+                      mix='Ежедневно', dict='Словарь', profile='#me', sw='../sw.js', examName='ТРКИ',
                       groups=[['basics', 'The basics'], ['mixed', 'Harder: mixed tasks'], ['verbs', 'Verbs'], ['nouns', 'Nouns and prepositions'], ['adj', 'Adjectives'], ['syntax', 'Pronouns and clauses'], ['adv', 'Advanced']])),
   'de': dict(path='de/index.html', R='../', title='German', mark='D', sub='Grammar, words, reading', color='#1f2937',
              catalog='catalog-de.js', texts='reading/texts.js',
-             cur=('./', 'de'), other=('../?ru', 'ru'),
+             cur=('./', 'de'), other=('../ru/', 'ru'),
              head="<script>window.GR_LANG='de'</script>\n", redirect='',
              h=dict(today='Heute', grammar='Grammatik', words='Wörter', reading='Lesen', progress='Fortschritt'),
              course=True, cfg=dict(code='de', levelKey='de-level', placedKey='de-placed', vp='de-voc-', read='de-', last='de-last', exams='de-exams', me='I', course=True,
@@ -36,7 +36,7 @@ LANGS = {
                       groups=[['basics', 'The basics'], ['mixed', 'Harder: mixed tasks'], ['verbs', 'Verbs'], ['nouns', 'Nouns and prepositions'], ['adj', 'Adjectives'], ['syntax', 'Sentence structure'], ['adv', 'Advanced']])),
   'he': dict(path='he/index.html', R='../', title='Hebrew', mark='א', sub='Grammar, words, reading', color='#0038b8',
              catalog='catalog-he.js', texts='reading/texts.js',
-             cur=('./', 'he'), other=('../?ru', 'ru'),
+             cur=('./', 'he'), other=('../ru/', 'ru'),
              head="<script>window.GR_LANG='he'</script>\n", redirect='',
              h=dict(today='היום', grammar='דקדוק', words='מילים', reading='קריאה', progress='התקדמות'),
              course=True, cfg=dict(code='he', levelKey='he-level', placedKey='he-placed', vp='he-voc-', read='he-', last='he-last', exams='he-exams', me='I', course=True,
@@ -44,7 +44,7 @@ LANGS = {
                       groups=[['nouns', 'Nouns and prepositions'], ['verbs', 'Verbs and tenses'], ['syntax', 'Sentences'], ['adv', 'Verb patterns (B1)']])),
   'ar': dict(path='ar/index.html', R='../', title='Arabic', mark='ع', sub='Grammar, words, reading', color='#007a3d',
              catalog='catalog-ar.js', texts='reading/texts.js',
-             cur=('./', 'ar'), other=('../?ru', 'ru'),
+             cur=('./', 'ar'), other=('../ru/', 'ru'),
              head="<script>window.GR_LANG='ar'</script>\n", redirect='',
              h=dict(today='اليوم', grammar='القواعد', words='الكلمات', reading='القراءة', progress='التقدم'),
              course=True, cfg=dict(code='ar', levelKey='ar-level', placedKey='ar-placed', vp='ar-voc-', read='ar-', last='ar-last', exams='ar-exams', me='I', course=True,
@@ -52,7 +52,7 @@ LANGS = {
                       groups=[['nouns', 'Nouns, numbers and prepositions'], ['verbs', 'Verbs and tenses'], ['syntax', 'Sentences and cases'], ['adv', 'Verb forms']])),
   'tr': dict(path='tr/index.html', R='../', title='Turkish', mark='T', sub='Grammar, words, reading', color='#b4232a',
              catalog='catalog-tr.js', texts='reading/texts.js',
-             cur=('./', 'tr'), other=('../?ru', 'ru'),
+             cur=('./', 'tr'), other=('../ru/', 'ru'),
              head="<script>window.GR_LANG='tr'</script>\n", redirect='',
              h=dict(today='Bugün', grammar='Dilbilgisi', words='Kelimeler', reading='Okuma', progress='İlerleme'),
              cfg=dict(code='tr', levelKey='tr-level', placedKey='tr-placed', vp='tr-voc-', read='tr-', last='tr-last', exams='tr-exams', me='I',
@@ -60,7 +60,7 @@ LANGS = {
                       groups=[['basics', 'The basics'], ['nouns', 'Cases, possession, postpositions'], ['verbs', 'Verbs and tenses'], ['adv', 'Linking clauses']])),
   'vi': dict(path='vi/index.html', R='../', title='Vietnamese', mark='V', sub='Grammar, words, reading', color='#c8102e',
              catalog='catalog-vi.js', texts='reading/texts.js',
-             cur=('./', 'vi'), other=('../?ru', 'ru'),
+             cur=('./', 'vi'), other=('../ru/', 'ru'),
              head="<script>window.GR_LANG='vi'</script>\n", redirect='',
              h=dict(today='Hôm nay', grammar='Ngữ pháp', words='Từ vựng', reading='Đọc', progress='Tiến bộ'),
              cfg=dict(code='vi', levelKey='vi-level', placedKey='vi-placed', vp='vi-voc-', read='vi-', last='vi-last', exams='vi-exams', me='I',
@@ -68,7 +68,7 @@ LANGS = {
                       groups=[['mixed', 'Harder: mixed tasks'], ['basics', 'The basics'], ['nouns', 'Nouns, classifiers and people'], ['verbs', 'Verbs and time'], ['syntax', 'Sentences and connectors']])),
   'it': dict(path='it/index.html', R='../', title='Italian', mark='I', sub='Grammar, words, reading', color='#c8102e',
              catalog='catalog-it.js', texts='reading/texts.js',
-             cur=('./', 'it'), other=('../?ru', 'ru'),
+             cur=('./', 'it'), other=('../ru/', 'ru'),
              head="<script>window.GR_LANG='it'</script>\n", redirect='',
              h=dict(today='Oggi', grammar='Grammatica', words='Parole', reading='Lettura', progress='Progressi'),
              course=True, cfg=dict(code='it', levelKey='it-level', placedKey='it-placed', vp='it-voc-', read='it-', last='it-last', exams='it-exams', me='I', course=True,
@@ -76,7 +76,7 @@ LANGS = {
                       groups=[['mixed', 'Harder: mixed tasks'], ['nouns', 'Articles, nouns and prepositions'], ['verbs', 'Verbs and tenses'], ['syntax', 'Pronouns and clauses'], ['adv', 'Advanced']])),
   'fi': dict(path='fi/index.html', R='../', title='Finnish', mark='S', sub='Grammar, words, reading', color='#003580',
              catalog='catalog-fi.js', texts='reading/texts.js',
-             cur=('./', 'fi'), other=('../?ru', 'ru'),
+             cur=('./', 'fi'), other=('../ru/', 'ru'),
              head="<script>window.GR_LANG='fi'</script>\n", redirect='',
              h=dict(today='Tänään', grammar='Kielioppi', words='Sanat', reading='Lukeminen', progress='Edistyminen'),
              cfg=dict(code='fi', levelKey='fi-level', placedKey='fi-placed', vp='fi-voc-', read='fi-', last='fi-last', exams='fi-exams', me='I',
@@ -84,7 +84,7 @@ LANGS = {
                       groups=[['mixed', 'Harder: mixed tasks'], ['verbs', 'Verbs'], ['nouns', 'Cases and nouns'], ['adj', 'Adjectives and numbers'], ['syntax', 'Sentences'], ['adv', 'Advanced']])),
   'uk': dict(path='uk/index.html', R='../', title='Ukrainian', mark='У', sub='Grammar, words, reading', color='#0057b7',
              catalog='catalog-uk.js', texts='reading/texts.js',
-             cur=('./', 'uk'), other=('../?ru', 'ru'),
+             cur=('./', 'uk'), other=('../ru/', 'ru'),
              head="<script>window.GR_LANG='uk'</script>\n", redirect='',
              h=dict(today='Сьогодні', grammar='Граматика', words='Слова', reading='Читання', progress='Прогрес'),
              cfg=dict(code='uk', levelKey='uk-level', placedKey='uk-placed', vp='uk-voc-', read='uk-', last='uk-last', exams='uk-exams', me='I',
@@ -92,7 +92,7 @@ LANGS = {
                       groups=[['mixed', 'Harder: mixed tasks'], ['verbs', 'Verbs, aspect and motion'], ['nouns', 'Cases, prepositions and numbers'], ['adj', 'Adjectives'], ['syntax', 'Pronouns and clauses'], ['adv', 'Advanced']])),
   'es': dict(path='es/index.html', R='../', title='Spanish', mark='E', sub='Grammar, words, reading', color='#c60b1e',
              catalog='catalog-es.js', texts='reading/texts.js',
-             cur=('./', 'es'), other=('../?ru', 'ru'),
+             cur=('./', 'es'), other=('../ru/', 'ru'),
              head="<script>window.GR_LANG='es'</script>\n", redirect='',
              h=dict(today='Hoy', grammar='Gramática', words='Palabras', reading='Lectura', progress='Progreso'),
              course=True, cfg=dict(code='es', levelKey='es-level', placedKey='es-placed', vp='es-voc-', read='es-', last='es-last', exams='es-exams', me='I', course=True,
@@ -100,7 +100,7 @@ LANGS = {
                       groups=[['mixed', 'Harder: mixed tasks'], ['verbs', 'Verbs and tenses'], ['nouns', 'Articles, nouns and prepositions'], ['adj', 'Adjectives'], ['syntax', 'Pronouns, sentences and connectors'], ['adv', 'Subjunctive and advanced']])),
   'fr': dict(path='fr/index.html', R='../', title='French', mark='F', sub='Grammar, words, reading', color='#2f5fc4',
              catalog='catalog-fr.js', texts='reading/texts.js',
-             cur=('./', 'fr'), other=('../?ru', 'ru'),
+             cur=('./', 'fr'), other=('../ru/', 'ru'),
              head="<script>window.GR_LANG='fr'</script>\n", redirect='',
              h=dict(today='Aujourd’hui', grammar='Grammaire', words='Mots', reading='Lecture', progress='Progrès'),
              course=True, cfg=dict(code='fr', levelKey='fr-level', placedKey='fr-placed', vp='fr-voc-', read='fr-', last='fr-last', exams='fr-exams', me='I', course=True,
@@ -128,8 +128,7 @@ FLAGS = {
 def page(L):
     R = L['R']
     code = L['cfg']['code']
-    ru_first = code == 'ru'
-    to = lambda t: ('./?ru' if t == 'ru' else t + '/') if ru_first else ('../?ru' if t == 'ru' else ('./' if t == code else '../' + t + '/'))
+    to = lambda t: './' if t == code else '../' + t + '/'
     sw = (f'<label class="langsel" title="Language: {L["title"]}"><span class="flag" aria-hidden="true">{FLAGS[code]}</span><span class="lcode" aria-hidden="true">{code.upper()}</span>'
           f'<select id="langsel" aria-label="Language" data-ru="{to("ru")}" data-de="{to("de")}" data-tr="{to("tr")}" data-vi="{to("vi")}" data-it="{to("it")}" data-fr="{to("fr")}" data-uk="{to("uk")}" data-fi="{to("fi")}" data-es="{to("es")}" data-he="{to("he")}" data-ar="{to("ar")}">'
           + ''.join(f'<option value="{k}"{" selected" if k == code else ""}>{n}</option>' for k, n in sorted((('ru', 'Russian'), ('de', 'German'), ('tr', 'Turkish'), ('vi', 'Vietnamese'), ('it', 'Italian'), ('fr', 'French'), ('uk', 'Ukrainian'), ('fi', 'Finnish'), ('he', 'Hebrew'), ('ar', 'Arabic'), ('es', 'Spanish')), key=lambda x: x[1])) + '</select></label>')
@@ -232,7 +231,7 @@ def page(L):
     <p class="msg" id="remmsg"></p>
     <div id="badgebox" hidden><h4>Badge on the app icon</h4><p>Show how many session steps are left on the home-screen icon (iPhone: the app must be on the Home Screen).</p><div class="btns"><button class="btn" id="badgeon">Turn on the badge</button></div></div>
   </div></details>
-  <details class="fold"><summary>Appearance <small>light or dark</small></summary><div class="foldin"><div class="themepick" role="group" aria-label="Appearance"><button data-th="auto">Like my phone</button><button data-th="light">Light</button><button data-th="dark">Dark</button></div></div></details>
+  <details class="fold"><summary>Appearance <small>light or dark, text size</small></summary><div class="foldin"><div class="themepick" role="group" aria-label="Appearance"><button data-th="auto">Like my phone</button><button data-th="light">Light</button><button data-th="dark">Dark</button></div><p class="fsl">Text size</p><div class="fontpick"></div></div></details>
   <details class="fold"><summary>Voice <small>sentences read aloud</small></summary><div class="foldin"><p>Exercises read each sentence aloud once you have answered, and every sentence has a speaker button: tap it to hear it, tap again to hear it slowly. Choose the voice, the accent and the speed here, or with the speaker button at the top of any exercise.</p><div class="btns"><button class="btn fill" type="button" data-voice-open>Voice, accent and speed</button></div></div></details>
   <details class="fold" id="fold-data"><summary>Backup <small id="sstate">checking…</small></summary><div class="foldin">
     <p>Download everything the app remembers as one file, and restore it on any device. Newer progress always wins.</p>

@@ -38,9 +38,9 @@ def type_colours():
 
 
 def colour_for(path):
-    """path relative to the repo root, e.g. 'de/genus/index.html' or 'cases/index.html'."""
+    """path relative to the repo root, e.g. 'de/genus/index.html' or 'ru/cases/index.html'."""
     parts = pathlib.PurePosixPath(str(path).replace('\\', '/')).parts
-    lang, rest = (parts[0], parts[1:]) if parts and parts[0] in LANGS else ('ru', parts)
+    lang, rest = (parts[0], parts[1:]) if parts and (parts[0] in LANGS or parts[0] == 'ru') else ('ru', parts)
     if not rest:
         return None
     folder = rest[0]

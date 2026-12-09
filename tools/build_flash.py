@@ -1,4 +1,4 @@
-"""Builds the flashcard app pages: vocabulary/index.html (Russian), de/vocabulary/index.html (German) and tr/vocabulary/index.html (Turkish).
+"""Builds the flashcard app pages: ru/vocabulary/index.html (Russian), de/vocabulary/index.html (German) and tr/vocabulary/index.html (Turkish).
 Behaviour: shared/flash.js. Styles: shared/flash.css. Run: python3 tools/build_flash.py"""
 import json
 
@@ -31,7 +31,7 @@ AR_THEMES = {'people': 'People', 'family': 'Family', 'home': 'Home', 'food': 'Fo
 HE_THEMES = {'people': 'People', 'home': 'Family and home', 'food': 'Food and drink', 'time': 'Time and days', 'leisure': 'Free time', 'city': 'The city', 'travel': 'Travel', 'health': 'Health', 'work': 'Work and study', 'society': 'Society'}
 
 PAGES = [
-  dict(path='vocabulary/index.html', R='../', head='', title='Flashcards', cfg=dict(decks=['decks/ru-core.tsv', 'decks/ru-levels.tsv', 'decks/ru-notion.tsv'], forms='decks/ru-forms.json', prefix='voc-', lang='ru', tts='ru-RU', name='Flashcards', home='../', themes=RU_THEMES)),
+  dict(path='ru/vocabulary/index.html', R='../../', head='', title='Flashcards', cfg=dict(decks=['decks/ru-core.tsv', 'decks/ru-levels.tsv', 'decks/ru-notion.tsv'], forms='decks/ru-forms.json', prefix='voc-', lang='ru', tts='ru-RU', name='Flashcards', home='../', themes=RU_THEMES)),
   dict(path='de/vocabulary/index.html', R='../../', head="<script>window.GR_LANG='de'</script>\n", title='Flashcards', cfg=dict(decks=['decks/de-core.tsv', 'decks/de-notion.tsv'], forms='decks/de-forms.json', prefix='de-voc-', lang='de', tts='de-DE', name='Flashcards', home='../', themes=DE_THEMES)),
   dict(path='tr/vocabulary/index.html', R='../../', head="<script>window.GR_LANG='tr'</script>\n", title='Flashcards', cfg=dict(decks=['decks/tr-core.tsv'], forms='decks/tr-forms.json', prefix='tr-voc-', lang='tr', tts='tr-TR', name='Flashcards', home='../', themes=TR_THEMES)),
   dict(path='vi/vocabulary/index.html', R='../../', head="<script>window.GR_LANG='vi'</script>\n", title='Flashcards', cfg=dict(decks=['decks/vi-core.tsv'], forms='decks/vi-forms.json', prefix='vi-voc-', lang='vi', tts='vi-VN', name='Flashcards', home='../', themes=VI_THEMES)),

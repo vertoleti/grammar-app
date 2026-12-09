@@ -2,6 +2,13 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v87 · Russian gets its own folder; text size; quicker word lookup (December 2026)
+
+- **Russian lives in `ru/`** like every other language. The site root now opens the language you used last (or lists them all), and every old Russian address (`cases/`, `vocabulary/#study`, `reading/?s=1#t=…`, `?ru#course`, `#me`) forwards to its new place, so bookmarks and installed home-screen apps keep working. Saved progress is untouched: Russian keeps its `gr-` keys.
+- **Text size.** An “Aa” button in the header of every exercise, and Me → Appearance → Text size, make all text smaller or larger in six steps (13 to 20 px) and remember the choice on every page. The default is a step smaller than before (15 px instead of 16), so sentences, answer buttons and cards have more room. Every font size is now relative to that one setting; the reader's own size button still works on top of it.
+- **Word lookup is quicker.** Meanings from your decks show the moment you tap a word, and the web suggestions (Wiktionary, then the translation service) are added as each one answers, with “looking for more…” until they do, instead of everything waiting for the slowest. The decks load in the background when a page opens, so the first tap no longer waits for them; words are found through a ready index instead of reading every card; a word the web didn't know isn't asked again, and nothing is asked while offline. Web requests give up after 4 seconds instead of 6.
+- Tests: `tools/test_fontsize.py` (text size and lookup), and `tools/test_ru_course.py` now checks the old addresses forward.
+
 ## v86 · Sound and speech; tests that can fail (December 2026)
 
 - **Answer sounds.** A short rising tone for a right answer, a soft low one for a wrong answer and a little arpeggio when a round ends, in grammar drills, mixes, checkpoints, words in context, harder tasks and typed flashcards. They are made on the spot with Web Audio (nothing to download) and switch off under Voice → “Answer sounds”. On Android a wrong answer also gives a tiny vibration.

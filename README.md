@@ -23,10 +23,10 @@ A unit (`de/course/#u3`) lists its steps in order: grammar lessons, words for it
 ## Folders
 
 ```
-index.html            Russian home page (Russian has no folder of its own yet)
-<lang>/               one folder per other language: de, he, ar, tr, vi, it, fr, uk, fi, es (en: an English word deck)
+index.html            site root: opens the language used last (gr-lang), or lists them all
+<lang>/               one folder per language: ru, de, he, ar, tr, vi, it, fr, uk, fi, es (en: an English word deck)
   index.html          home page (built)
-  curriculum.js       the written course, where there is one (German, French, Spanish, Italian, Hebrew, Arabic; Russian’s is at the root)
+  curriculum.js       the written course, where there is one (Russian, German, French, Spanish, Italian, Hebrew, Arabic)
   <line>/data.js      a grammar line: topics, rules, sentences (format in shared/lines.js)
   <line>/index.html   its page (built)
   course/ checkpoint/ pronunciation/     course pages (built by tools/build_course.py)
@@ -37,6 +37,8 @@ shared/               everything the pages share (below)
 tools/                build scripts, validators and browser tests
 sw.js                 offline cache; its file list is written by tools/build_sw.py
 ```
+
+Russian moved from the site root into `ru/` in v87. The old addresses (`cases/`, `vocabulary/`, `?ru#course` …) are small pages written by `tools/build_redirects.py` that forward to `ru/`, keeping the query and the `#` part, so bookmarks and installed apps keep working. The Russian templates in `tools/build_pages.py` still describe pages one level deep, because the other languages' builders reuse them; `tools/rupath.py` adds the extra `../` when the Russian pages are written. Other languages' sentence and table pages load their engine from `ru/sentences/app.js` and `ru/tables/app.js`.
 
 The German practice folders use the same names as Russian and Spanish (`sentences`, `tables`); the old addresses (`saetze`, `tabellen`) redirect. Turkish, Vietnamese, Italian and French still use their own names for these folders.
 
@@ -57,11 +59,11 @@ The German practice folders use the same names as Russian and Spanish (`sentence
 | `reading.js`, `phrases.js`, `writing.js`, `exam.js`, `cloze.js`, `flash.js`, `dictionary.js`, `review.js`, `analysis.js` | the other practice pages |
 | `speech.js`, `voice.js` | reading aloud and the speaking check (speech recognition, or Whisper on the phone); `GRVoice.sfx` plays the answer sounds |
 | `catalog*.js`, `search*.js`, `guide-map.js` | generated: line lists, the search index, exercise → guide section |
-| `theme.css`, `extra.css`, `guide.css` | look |
+| `theme.css`, `extra.css`, `guide.css` | look; every font size is in `rem` (and the `vw` part of a `clamp()` is multiplied by `--fs`), so the text size setting in `progress.js` scales all type from one root size |
 
 ## Saved progress (localStorage)
 
-Per language prefix `<P>` (`de-` for German, `gr-` for Russian, whose line ids have no prefix): `<line>-stats` (topic answers), `<P>gram-srs` (grammar reviews), `<P>voc-srs` (flashcards), `<P>read-done`, `<P>writing`, `<P>level`, `<P>placed`, `<P>last`, and for the course `<P>badges`, `<P>unit-steps`, `<P>pron`. `gr-log` (answers per day) and `gr-profile` (goal) are shared by all languages. Everything is merged by `progress.js`, so new keys under these prefixes sync automatically.
+Per language prefix `<P>` (`de-` for German, `gr-` for Russian, whose line ids have no prefix): `<line>-stats` (topic answers), `<P>gram-srs` (grammar reviews), `<P>voc-srs` (flashcards), `<P>read-done`, `<P>writing`, `<P>level`, `<P>placed`, `<P>last`, and for the course `<P>badges`, `<P>unit-steps`, `<P>pron`. `gr-log` (answers per day) and `gr-profile` (goal) are shared by all languages. `gr-theme` (light/dark) and `gr-font` (text size: 13–20 px; absent means the 15 px default) apply everywhere. Everything is merged by `progress.js`, so new keys under these prefixes sync automatically.
 
 ## Building
 

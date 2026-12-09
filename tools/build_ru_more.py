@@ -23,7 +23,7 @@ def conv(src, kind):
     tmp = src.replace('.txt', '.full.txt'); open(tmp, 'w', encoding='utf-8').write('\n'.join(out) + '\n')
     return tmp
 
-for src, kind, target in [('tools/more/ru-gov.txt', 'gov', 'gov/data.js'), ('tools/more/ru-prep.txt', 'prep', 'prep/data.js'), ('tools/more/ru-cases.txt', 'cases', 'cases/data.js')]:
+for src, kind, target in [('tools/more/ru-gov.txt', 'gov', 'ru/gov/data.js'), ('tools/more/ru-prep.txt', 'prep', 'ru/prep/data.js'), ('tools/more/ru-cases.txt', 'cases', 'ru/cases/data.js')]:
     try: open(src).close()
     except FileNotFoundError: continue
     tmp = conv(src, kind)

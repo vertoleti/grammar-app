@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 B = 'http://localhost:8765/'
 fails = []
 def check(ok, msg): print(('ok   ' if ok else 'FAIL ') + msg); ok or fails.append(msg)
-PAGES = ['?ru#today', '?ru#course', '?ru#read', '?ru#review', '?ru#me', 'basics/', 'reading/', 'reader/', 'reader/#t=ru-b1-poezd',
+PAGES = ['#today', '#course', '#read', '#review', '#me', 'basics/', 'reading/', 'reader/', 'reader/#t=ru-b1-poezd',
          'phrases/', 'writing/', 'pronunciation/', 'pronunciation/#p7', 'grammar/', 'checkpoint/#u1', 'exam/', 'mix/', 'placement/', 'verbs-of-motion/#walk']
 with sync_playwright() as pw:
     br = pw.chromium.launch(); ctx = br.new_context(viewport={'width': 390, 'height': 844})
@@ -14,11 +14,18 @@ with sync_playwright() as pw:
         pg = ctx.new_page(); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)[:120]))
         pg.on('response', lambda r: errs.append(f'{r.status} {r.url}') if r.status >= 400 and 'localhost' in r.url else None)
-        pg.goto(B + p); pg.wait_for_timeout(wait)
+        pg.goto(B + 'ru/' + p); pg.wait_for_timeout(wait)   # Russian lives in ru/
         return pg, errs
     for p in PAGES:
         pg, errs = opened(p); check(not errs, f'{p} opens cleanly {errs[:2]}'); pg.close()
-    pg, errs = opened('?ru#course', 1200)
+    # the old addresses (before Russian moved into ru/) still lead to the same place
+    for old, new in [('cases/', 'ru/cases/'), ('vocabulary/#study', 'ru/vocabulary/#study'), ('reading/?s=1#t=ru-a1-semya', 'ru/reading/?s=1#t=ru-a1-semya'),
+                     ('?ru#course', 'ru/#course'), ('#me', 'ru/#me')]:
+        pg = ctx.new_page(); pg.goto(B + old); pg.wait_for_timeout(500)
+        check(pg.url == B + new, f'old address {old} → {pg.url[len(B):]}'); pg.close()
+    pg = ctx.new_page(); pg.goto(B + 'de/'); pg.wait_for_timeout(400); pg.goto(B); pg.wait_for_timeout(500)
+    check(pg.url == B + 'de/', f'the site root opens the language used last: {pg.url[len(B):]}'); pg.close()
+    pg, errs = opened('#course', 1200)
     C = pg.evaluate("""() => { const C = window.CURRICULUM, T = new Set((window.TEXTS || []).map(t => t.id));
       return { units: C.units.length, lessons: Object.keys(C.lessons).length, used: C.units.flatMap(u => u.lessons).length,
         missingText: C.units.flatMap(u => [u.read, ...(u.extra || [])]).filter(id => !T.has(id)),
@@ -47,16 +54,16 @@ with sync_playwright() as pw:
     pg = ctx.new_page(); errs = []
     pg.on('pageerror', lambda e: errs.append(str(e)[:120]))
     for lid in C['lessonIds']:
-        pg.goto(B + 'course/#' + lid); pg.wait_for_timeout(350)
+        pg.goto(B + 'ru/course/#' + lid); pg.wait_for_timeout(350)
         t = pg.inner_text('#rule') if pg.locator('#rule').count() else ''
         if not t.strip() or 'Loading' in t or 'couldn' in t: norule.append(lid)
     check(not norule, f'every lesson shows its rule {norule}')
     check(not errs, f'lesson pages open cleanly {errs[:2]}')
     hrefs = pg.locator('.usteps a').evaluate_all('as => as.map(a => a.getAttribute("href"))')
-    pg.goto(B + 'course/#r02'); pg.wait_for_timeout(500)
+    pg.goto(B + 'ru/course/#r02'); pg.wait_for_timeout(500)
     hrefs = pg.locator('.usteps a').evaluate_all('as => as.map(a => a.getAttribute("href"))')
     check('../basics/#conj1' in hrefs and '../tables/#pres' in hrefs and '../sentences/' in hrefs, f'lesson parts link to the drill, table and sentences {hrefs}')
-    pg.goto(B + 'course/#r18'); pg.wait_for_timeout(500)
+    pg.goto(B + 'ru/course/#r18'); pg.wait_for_timeout(500)
     hrefs = pg.locator('.usteps a').evaluate_all('as => as.map(a => a.getAttribute("href"))')
     check('../verbs-of-motion/#walk' in hrefs, f'a motion lesson links to the motion-verb page {hrefs}')
     pg.close()

@@ -8,6 +8,52 @@
 /* Appearance: gr-theme = 'light' | 'dark' | absent (follow the phone). Applied before the page draws. */
 try { const t = JSON.parse(localStorage.getItem('gr-theme') || 'null'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
 window.GRSetTheme = function (t) { try { if (t === 'light' || t === 'dark') { localStorage.setItem('gr-theme', JSON.stringify(t)); document.documentElement.dataset.theme = t; } else { localStorage.removeItem('gr-theme'); delete document.documentElement.dataset.theme; } } catch (e) {} };
+// Text size: every font size on the site is in rem, so the whole site's type follows this one root size. The default (15px)
+// is a step smaller than the browser's 16px, to give sentences and cards more room; people choose 13 to 20 px.
+window.GRFont = (function () {
+  const STEPS = [13, 14, 15, 16, 17.5, 20], DEF = 15, root = document.documentElement;
+  const get = () => { try { const v = +JSON.parse(localStorage.getItem('gr-font') || 'null'); return STEPS.includes(v) ? v : DEF; } catch (e) { return DEF; } };
+  const apply = () => { root.style.fontSize = get() / 16 * 100 + '%'; root.style.setProperty('--fs', get() / 16); };   // a share of the browser's own size, so its setting still counts
+  function set(v) { try { if (v === DEF) localStorage.removeItem('gr-font'); else localStorage.setItem('gr-font', JSON.stringify(v)); } catch (e) {} apply(); document.querySelectorAll('.fontpick').forEach(mark); dispatchEvent(new CustomEvent('gr-font', { detail: v })); }
+  const step = d => set(STEPS[Math.max(0, Math.min(STEPS.length - 1, STEPS.indexOf(get()) + d))]);
+  const label = v => v === DEF ? 'Default' : Math.round(v / 16 * 100) + '%';
+  function mark(box) {
+    const v = get(), i = STEPS.indexOf(v), o = box.querySelector('output');
+    if (o) o.textContent = label(v);
+    const a = box.querySelector('[data-fs="-1"]'), b = box.querySelector('[data-fs="1"]'), r = box.querySelector('[data-fs="0"]');
+    if (a) a.disabled = i <= 0; if (b) b.disabled = i >= STEPS.length - 1; if (r) r.hidden = v === DEF;
+  }
+  // a control anywhere on a page: <div class="fontpick"></div>, filled in here
+  const html = () => '<button type="button" data-fs="-1" aria-label="Smaller text"><span style="font-size:.8em">A</span>−</button><output aria-live="polite"></output><button type="button" data-fs="1" aria-label="Larger text">A+</button><button type="button" class="fsreset" data-fs="0">Reset</button>';
+  function fill(box) { if (!box.firstChild) box.innerHTML = html(); box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Text size'); mark(box); }
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('.fontpick [data-fs]'); if (!b) return;
+    e.preventDefault(); const d = +b.dataset.fs; if (d) step(d); else set(DEF);
+  });
+  addEventListener('storage', e => { if (e.key === 'gr-font') { apply(); document.querySelectorAll('.fontpick').forEach(mark); } });
+  apply();
+  // exercise pages: an "Aa" button in the header opens the control
+  let pop = null;
+  function mount() {
+    const nav = document.querySelector('.top .topnav'); if (!nav || nav.querySelector('.fbtn')) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'fbtn'; b.textContent = 'Aa';
+    b.setAttribute('aria-label', 'Text size'); b.title = 'Text size'; b.setAttribute('aria-expanded', 'false');
+    nav.insertBefore(b, nav.querySelector('.guide')); root.classList.add('has-fbtn');
+    const close = () => { if (pop) pop.hidden = true; b.setAttribute('aria-expanded', 'false'); };
+    b.addEventListener('click', e => {
+      e.stopPropagation();
+      if (pop && !pop.hidden) return close();
+      if (!pop) { pop = document.createElement('div'); pop.className = 'fpop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Text size'); pop.innerHTML = '<p>Text size</p><div class="fontpick"></div>'; document.body.appendChild(pop); fill(pop.querySelector('.fontpick')); }
+      const r = b.getBoundingClientRect(); pop.style.top = (r.bottom + 8) + 'px'; pop.style.right = Math.max(8, innerWidth - r.right) + 'px';
+      pop.hidden = false; b.setAttribute('aria-expanded', 'true'); mark(pop.querySelector('.fontpick'));
+    });
+    document.addEventListener('click', e => { if (pop && !pop.hidden && !pop.contains(e.target)) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && pop && !pop.hidden) { close(); b.focus(); } });
+  }
+  const init = () => { document.querySelectorAll('.fontpick').forEach(fill); mount(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  return { get, set, step, fill, STEPS, DEF };
+})();
 (function () {
   const PREFIXES = ['vom-', 'cases-', 'aspect-', 'numbers-', 'advanced-', 'prep-', 'compare-', 'voc-', 'gr-', 'mix-', 'placement-', 'sent-', 'tables-', 'gov-', 'pron-', 'chal-', 'de-', 'tr-', 'vi-', 'it-', 'fr-', 'uk-', 'fi-', 'en-', 'es-', 'he-', 'time-', 'basics-', 'ar-'];
   const META = 'gr-meta', SYNC = 'gr-sync', FILE = 'grammar-app-progress.json';
@@ -165,8 +211,8 @@ window.GRSetTheme = function (t) { try { if (t === 'light' || t === 'dark') { lo
     const d = document.createElement('div');
     d.id = 'gr-toast';
     d.setAttribute('role', 'status');
-    d.style.cssText = 'position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);padding:10px 10px 10px 18px;border-radius:999px;background:#141414;color:#fff;font:16px/1.3 "PT Sans",system-ui,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.25)';
-    d.innerHTML = '<span>Progress from your other device has arrived.</span><button style="font:700 15px \'PT Sans\',sans-serif;min-height:40px;padding:4px 16px;border:0;border-radius:999px;background:#fff;color:#141414;cursor:pointer">Refresh</button>';
+    d.style.cssText = 'position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9;display:flex;gap:12px;align-items:center;max-width:calc(100% - 32px);padding:10px 10px 10px 18px;border-radius:999px;background:#141414;color:#fff;font:1rem/1.3 "PT Sans",system-ui,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.25)';
+    d.innerHTML = '<span>Progress from your other device has arrived.</span><button style="font:700 .9375rem \'PT Sans\',sans-serif;min-height:40px;padding:4px 16px;border:0;border-radius:999px;background:#fff;color:#141414;cursor:pointer">Refresh</button>';
     d.querySelector('button').onclick = () => location.reload();
     document.body.appendChild(d);
   }
@@ -212,9 +258,9 @@ window.GRSetTheme = function (t) { try { if (t === 'light' || t === 'dark') { lo
    so the home page has nothing to continue. Starting again (any answer a few seconds later) clears it. */
 (function () {
   try {
-    const m = location.pathname.match(/\/((?:de|tr|vi|it|fr|uk|fi|es|he|ar)\/)?([a-z-]+)\/(?:index\.html)?$/);
-    if (!m || ['de', 'tr', 'vi', 'it', 'fr', 'uk', 'fi', 'es', 'he', 'ar', 'grammar-app', 'profile', 'grammar', 'review', 'exam', 'placement'].includes(m[2])) return;
-    const key = m[1] ? m[1].slice(0, 2) + '-last' : 'gr-last';
+    const m = location.pathname.match(/\/((?:ru|de|tr|vi|it|fr|uk|fi|es|he|ar)\/)?([a-z-]+)\/(?:index\.html)?$/);
+    if (!m || ['ru', 'de', 'tr', 'vi', 'it', 'fr', 'uk', 'fi', 'es', 'he', 'ar', 'grammar-app', 'profile', 'grammar', 'review', 'exam', 'placement'].includes(m[2])) return;
+    const key = m[1] && m[1] !== 'ru/' ? m[1].slice(0, 2) + '-last' : 'gr-last';   // Russian keeps its old key
     let fin = 0;
     const save = () => { try { localStorage.setItem(key, JSON.stringify({ p: m[2], h: location.hash.replace(/^#/, ''), d: (document.body && document.body.dataset.where) || '', at: Date.now(), fin: fin || undefined })); } catch (e) {} };
     addEventListener('gr-task-done', () => { fin = Date.now(); save(); });

@@ -89,7 +89,7 @@ window.GR_L = (function () {
   const code = window.GR_LANG || 'ru';
   const C = {
     ru: {
-      name: 'Русский', en: 'Russian', tts: 'ru-RU', root: '../', course: true,
+      name: 'Русский', en: 'Russian', tts: 'ru-RU', root: '../../', course: true,
       levelKey: 'gr-level', levelsKey: 'gr-levels', placedKey: 'gr-placed', vocPrefix: 'voc-',
       smart: 'Recommended', all: 'All topics', miss: 'My mistakes',
       how: 'How you’re doing', listen: 'Listen', settings: 'Settings',
@@ -197,7 +197,7 @@ window.GR_L = (function () {
   };
   // Shared per-language facts: storage prefixes, folders, deck files and the few interface words in the target language.
   const X = {
-    ru: { P: 'gr-', vp: 'voc-', dir: '', decks: ['vocabulary/decks/ru-core.tsv', 'vocabulary/decks/ru-levels.tsv', 'vocabulary/decks/ru-notion.tsv'], forms: 'vocabulary/decks/ru-forms.json', cloze: 'vocabulary/decks/ru-cloze.json',
+    ru: { P: 'gr-', vp: 'voc-', dir: 'ru/', decks: ['ru/vocabulary/decks/ru-core.tsv', 'ru/vocabulary/decks/ru-levels.tsv', 'ru/vocabulary/decks/ru-notion.tsv'], forms: 'ru/vocabulary/decks/ru-forms.json', cloze: 'ru/vocabulary/decks/ru-cloze.json',
       t: { mine: 'My texts', lib: 'Texts', allTexts: 'All texts', questions: 'Questions', paste: 'Paste a Russian text…', hear: 'Write what you hear…', write: 'Write what you hear…', writeLong: 'Write here…', writing: 'Writing', allTasks: 'All tasks', me: 'Вы', situations: 'Situations', allSit: 'All situations', translateTo: 'Write it in Russian…', word: 'Word, e.g. мост', word2: 'Word, e.g. библиотека', ex: 'дом&#9;house', examTitle: 'Mock exam', passed: 'Passed', failed: 'Not passed yet' } },
     de: { P: 'de-', vp: 'de-voc-', dir: 'de/', decks: ['de/vocabulary/decks/de-core.tsv', 'de/vocabulary/decks/de-notion.tsv'], forms: 'de/vocabulary/decks/de-forms.json', cloze: 'de/vocabulary/decks/de-cloze.json',
       t: { mine: 'My texts', lib: 'Texts', allTexts: 'All texts', questions: 'Questions', paste: 'Paste a German text…', hear: 'Write what you hear…', write: 'Write what you hear…', writeLong: 'Write here…', writing: 'Writing', allTasks: 'All tasks', me: 'Sie', situations: 'Situations', allSit: 'All situations', translateTo: 'Write it in German…', word: 'Word, e.g. die Brücke', word2: 'Word, e.g. die Stadtbibliothek', ex: 'das Haus&#9;house', examTitle: 'Mock exam', passed: 'Passed', failed: 'Not passed yet' } },

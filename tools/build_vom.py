@@ -6,7 +6,7 @@ s=s.replace("navigator.serviceWorker.register('sw.js')","navigator.serviceWorker
 s=s.replace('<div class="brand"><div class="m" aria-hidden="true">М</div>','<div class="brand"><a class="m" href="../" aria-label="All exercises" title="All exercises">1</a>')
 s=s.replace('.m{flex:none;','.m{text-decoration:none;flex:none;')
 s=s.replace('<div><h1>Verbs of motion</h1>','<div><p class="home"><a href="../">← All exercises</a> · <a href="../grammar/#motion">Grammar guide</a></p><h1>Verbs of motion</h1>')
-s=s.replace('h1{font-size:clamp(28px,5vw,44px)','.home{margin:0 0 4px;font-size:15px}\n.home a{color:#fff;opacity:.9}\nh1{font-size:clamp(28px,5vw,44px)')
+s=s.replace('h1{font-size:clamp(1.75rem,5vw*var(--fs,1),2.75rem)','.home{margin:0 0 4px;font-size:.9375rem}\n.home a{color:#fff;opacity:.9}\nh1{font-size:clamp(1.75rem,5vw*var(--fs,1),2.75rem)')
 s=s.replace('</body>','<script src="../shared/lookup.js"></script>\n</body>',1)
 s=s.replace('<kbd>Enter</kbd> for the next station</p>','<kbd>Enter</kbd> for the next station. Tap any Russian word to look it up.</p>',1)
 s=s.replace('<script src="levels.js"></script>','<script src="../shared/levels.js"></script>\n<script src="../shared/guide-map.js"></script>\n<script src="../shared/coach.js"></script>\n<script src="../shared/ui.js"></script>')
@@ -19,7 +19,8 @@ for must in ['../shared/account.js','../shared/coach.js',"register('../sw.js'",'
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from topnav import apply as topnav
-s = topnav(s, 'verbs-of-motion/index.html')
+from rupath import deepen
+s = topnav(deepen(s), 'ru/verbs-of-motion/index.html')
 assert 'class="topnav"' in s
-open('verbs-of-motion/index.html','w').write(s)
+open('ru/verbs-of-motion/index.html','w').write(s)
 print('built vom')
