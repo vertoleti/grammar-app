@@ -145,3 +145,29 @@ a.m{text-decoration:none}
 .casetbl td:first-child{width:7.5em}
 /* forms that are also correct in this sentence */
 .fb .also{margin:8px 0 0;color:var(--ok);font-size:15px}
+/* Speak: say the whole sentence (engine.js sayHTML) */
+.sayit{display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px 0 2px;text-align:center}
+.micbig{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;min-width:220px;padding:0 26px;border-radius:999px;border:0;background:var(--ink);color:var(--surface);font:600 17px Inter,system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.micbig svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.micbig.sp-on{background:var(--bad,#c62828);animation:micpulse 1.4s ease-in-out infinite}
+.micbig:disabled{opacity:1}
+@keyframes micpulse{50%{box-shadow:0 0 0 10px rgba(198,40,40,.15)}}
+@media(prefers-reduced-motion:reduce){.micbig.sp-on{animation:none}}
+.saymsg{margin:0;color:var(--mute);font-size:15px;line-height:1.4;max-width:34em}
+#s2>.saymsg{margin:0 0 10px;text-align:left}
+.linkbtn{border:0;background:none;padding:4px 2px;color:var(--mute);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sayself{display:flex;flex-direction:column;gap:10px}
+.saybox{margin:0;font-size:20px;line-height:1.45}.saybox b{color:var(--ok)}
+.sayq{margin:0}
+.saybtns{display:flex;flex-wrap:wrap;gap:8px}
+.card .sp-rec{display:flex;flex-wrap:wrap;gap:6px}
+.card .sp-rec button{font:600 14px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.heardl{margin:6px 0 0;color:var(--mute);font-size:15px}.heardl i{font-style:normal;color:var(--ink)}
+/* adaptive placement test (multi.js) */
+.pt-h{font:700 24px/1.2 Inter,system-ui,sans-serif;margin:6px 0 8px}
+.pt-p{margin:0 0 12px;line-height:1.5}
+.pt-self{display:flex;flex-direction:column;gap:8px;margin:4px 0 14px}.pt-self .btn{justify-content:flex-start;text-align:left;min-height:48px}
+.pt-term{font-size:28px;margin:8px 0 2px}
+.opt.pt-idk{color:var(--mute);font-weight:500}
+.pt-weak{margin:6px 0 12px;padding-left:20px;line-height:1.6}
+.pt-skills b{font-size:17px}

@@ -251,3 +251,13 @@ body[data-view=study] .fc-main{padding-top:14px}
 .fc-empty .upnext{max-width:420px;margin:18px auto 0;text-align:left}
 .fc-empty .upnext,.fc-empty .sessnext{text-align:left;margin:22px 0 0}
 .fc-empty .fc-quiet{margin-top:14px}.fc-empty .fc-quiet .fc-btn{font-size:14px;min-height:40px}
+/* speaking (flash.js mic) */
+.fc-sayrow{display:flex;gap:8px}.fc-sayrow .fc-show{flex:1}
+.fc-mic{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 18px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 16px Inter,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.fc-mic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fc-mic.sm{min-height:44px;margin-top:14px;border-radius:999px;font-size:14px;padding:0 14px}
+.fc-mic.sp-on{background:var(--bad);border-color:var(--bad);color:#fff}
+.fc-sayback{display:flex;justify-content:center;align-items:center;gap:10px}.fc-sayback .fc-say{margin-top:14px}
+.fc-saymsg{margin:6px 0 0;min-height:1em;text-align:center;font-size:13px;color:var(--mute)}.fc-saymsg:empty{display:none}
+.fc-me,.fc-link{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;font:600 13px Inter,sans-serif;min-height:32px;padding:0 12px;cursor:pointer;margin-left:4px}
+.fc-link{border:0;background:none;text-decoration:underline;color:var(--mute);font-weight:500}

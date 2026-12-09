@@ -55,13 +55,24 @@ The German practice folders use the same names as Russian and Spanish (`sentence
 | `pron.js` | pronunciation sets |
 | `lr.js`, `reader.js`, `reader.css` | Read & listen: word statuses (new, learning 1–4, known), the library, and the reader with tap-a-word and sentence-by-sentence audio (`<lang>/reader/`, built by `tools/build_reader.py`) |
 | `reading.js`, `phrases.js`, `writing.js`, `exam.js`, `cloze.js`, `flash.js`, `dictionary.js`, `review.js`, `analysis.js` | the other practice pages |
-| `speech.js`, `voice.js` | reading aloud and the speaking check (speech recognition, or Whisper on the phone) |
+| `speech.js`, `voice.js` | reading aloud and the speaking check (speech recognition, or a recording checked by Whisper on the phone); see Listening and speaking |
 | `catalog*.js`, `search*.js`, `guide-map.js` | generated: line lists, the search index, exercise → guide section |
 | `theme.css`, `extra.css`, `guide.css` | look |
 
 ## Saved progress (localStorage)
 
 Per language prefix `<P>` (`de-` for German, `gr-` for Russian, whose line ids have no prefix): `<line>-stats` (topic answers), `<P>gram-srs` (grammar reviews), `<P>voc-srs` (flashcards), `<P>read-done`, `<P>writing`, `<P>level`, `<P>placed`, `<P>last`, and for the course `<P>badges`, `<P>unit-steps`, `<P>pron`. `gr-log` (answers per day) and `gr-profile` (goal) are shared by all languages. Everything is merged by `progress.js`, so new keys under these prefixes sync automatically.
+
+## Listening and speaking
+
+- **Voice** (`voice.js`, `GRVoice`): the browser's own voices. On iPhone and iPad it asks for the media sound (`navigator.audioSession.type = 'playback'`, or a moment of silence through an `<audio>` element on older iOS) so speech is heard with the silent switch on, speaks a silent space on the first tap of every page (WebKit only speaks after it has spoken once inside a tap), waits 0.12 s after cutting speech off (Safari drops speech queued right after `cancel()`), and retries speech that hasn't started after 2.5 s once with the default voice, then shows a hint.
+- **Hearing you** (`speech.js`, `GRSpeech.capture`): Chrome and Edge use the browser's recognition. iPhone and iPad always record: WebKit gives home-screen apps no recognition (bug 225298) and in Safari it goes deaf once the page has played sound. A recording is checked by Whisper on the device once it has been downloaded (about 40 MB; Voice settings, or the link after a recording), otherwise you compare it with the voice yourself. Recognition errors that mean "not here" (`not-allowed`, `service-not-allowed`, `network`, a 12-second timeout …) switch to recording.
+- **Where you speak**: *Speak* is a fourth answer mode on every drill page (say the whole sentence; the missing form you said is marked right or wrong; two unclear tries and the choices appear). *Listen & speak* (`mix/#speak`, a Today step) is eight sentences from topics you know, alternately heard (Listen mode) and said (Speak mode), set by `EX.modeFor`. Flashcards have a *Say it* button on EN → target cards (it suggests a rating) and after the answer on the others; Settings turns it off. The reader has *Shadow*: hear a sentence, say it after the voice, see which words came across. Reading, phrasebook and pronunciation pages keep their 🎤 per sentence.
+- Test: `tools/test_speech.py` (speech, recognition and microphone stubbed, including an iPhone run).
+
+## Placement test
+
+`placement/` (every language) is adaptive (`multi.js`, `EX.adaptive`): you say roughly where you are (the prior), then each question is the unused topic whose level is closest to the current estimate of θ (levels sit at A1 −2 … C2 +3; P(right) = c + (1−c)·σ(1.7(θ−b)), c = 1/choices). θ is the posterior mean over a grid; the test stops at SE < 0.42 after 12 questions, or after 26. Every third question is in Listen mode. Then about 10 word meanings from the decks (`GRLookup`), with their own θ starting from the grammar one. Grammar decides where the course starts (the level after the highest one you'd get 8 in 10 right), words decide new flashcards. Test: `tools/test_placement.py`.
 
 ## Building
 

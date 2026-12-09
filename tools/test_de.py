@@ -47,16 +47,22 @@ async def main():
             if not mob:
                 # placement
                 await pg.goto("about:blank"); await pg.goto(B+"de/placement/"); await pg.wait_for_timeout(500)
+                await pg.locator('#card [data-act="begin"][data-k="?"]').click(); await pg.wait_for_timeout(300)
                 n=0
                 while await pg.locator('#card button[data-act="f"]').count():
                     await pg.wait_for_timeout(150)
                     want=await pg.evaluate("(()=>{try{return window.__gr.answer()}catch(e){return null}})()")
                     if want is None: break
-                    lv=(await pg.locator("#card .meta span").first.inner_text()).strip()[:2]
+                    lv=await pg.evaluate("window.__gr.level()")
                     ks=await pg.locator('#card button[data-act="f"]').evaluate_all("bs=>bs.map(b=>b.dataset.k)")
                     k=ks.index(want) if lv in ('A1','A2') else (ks.index(want)+1)%len(ks)
                     await pg.locator('#card button[data-act="f"]').nth(k).click(); await pg.wait_for_timeout(120); n+=1
                     await pg.click('#next'); await pg.wait_for_timeout(150)
+                for i in range(14):   # the word part: knows A1 and A2 words
+                    await pg.wait_for_timeout(500)
+                    if await pg.locator('#accept').count(): break
+                    w=await pg.evaluate("window.__ptw")
+                    if w: await pg.locator(f'#ptwords [data-pw="{w["right"] if w["level"] in ("A1","A2") else -1}"]').click(); await pg.wait_for_timeout(1200)
                 print("placement:",n,"questions, result",await pg.locator("#card .big").inner_text())
                 await pg.click("#accept"); await pg.wait_for_timeout(600)
                 print("after accept:",pg.url,"| de-level",await pg.evaluate("localStorage.getItem('de-level')"),"| ru gr-level untouched:",await pg.evaluate("localStorage.getItem('gr-level')"))

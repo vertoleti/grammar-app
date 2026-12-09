@@ -2,6 +2,17 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v86 · Listening and speaking everywhere; sound and microphone on iPhone (December 2026)
+
+- **Sound on iPhone.** Read-aloud was often silent on iPhone, above all in the home-screen app. The voice now plays through the silent switch (`navigator.audioSession` set to playback, or a silent `<audio>` moment on older iOS), the synthesizer is woken on the first tap of every page, speech waits a moment after cutting off other speech (Safari dropped it), and speech that never starts is retried once with the default voice, then a hint points to Voice settings.
+- **Microphone on iPhone.** The home-screen app has no speech recognition at all (WebKit bug 225298), so the speaking check used to stop at “The microphone is blocked”. iPhone and iPad now always record you: the audio session switches to play-and-record while the microphone is open and back afterwards. Your recording is checked on the phone by Whisper once downloaded (Voice settings → Speaking check, about 40 MB), or you compare it with the voice. Elsewhere, recognition errors such as `service-not-allowed` or a hang (12-second timeout) now switch to recording instead of showing an error. Whisper is pinned to WebAssembly and 8-bit weights.
+- **Speak mode** in every grammar drill (Settings → Answer by → Speak): say the whole sentence with the missing form. The form you said is marked right or wrong like a chosen answer and the app says what it heard; two unclear tries bring up the choices; “Can’t speak now? Choose instead” is always there.
+- **Listen & speak** (`mix/#speak`), a new Today step in every language: eight sentences from topics you already know, heard and said in turn, about five minutes.
+- **Speaking flashcards**: *Say it* next to Show answer on EN → target cards (it checks the word, notices a missing der/die/das and suggests a rating), and after the answer on the other cards. Flashcard settings can turn it off.
+- **Shadowing** in Read: the new Shadow button in the player plays a sentence, you say it after the voice, and the words that came across turn green.
+- **An adaptive level test** replaces the fixed 16 questions (A1–B2 only, pass or fail per level). It starts where you say you are, picks each question after your last answer (harder after a right one, easier after a wrong one) from A1 to C1, estimates your level after every answer (expected a posteriori ability with a guessing correction) and stops once it is sure (usually 15–20 questions, at most 26). Every third sentence is only heard. A short adaptive word part follows (10 or so “what does it mean?” questions from the flashcard decks, with “I don’t know”). The result gives an overall level with a likely range, grammar, words and listening separately, what each level showed and the topics to look at first; the course starts from the grammar result and new flashcards from the words result. The last ten results are kept (`<lang>-placement-log`). The engine gained `EX.adaptive`, `EX.intro` and `EX.begin` for this.
+- Tests: `tools/test_speech.py`, `tools/test_placement.py` (simulated learners at A1, A2, B1 and B2 are placed at their level).
+
 ## v85.1 · A tidier answer card (December 2026)
 
 - **Long answers stay in the sentence.** A filled gap now wraps with the text, so “Sie besteht auf einem schriftlichen Vertrag.” reads as one sentence instead of a centred block with the full stop on a line of its own.

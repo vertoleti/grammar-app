@@ -76,6 +76,7 @@
     const saved = R.pos()[id] || {};
     pg = pg != null ? pg : saved.done ? 0 : Math.min(saved.pg || 0, pages.length - 1);
     view = { t, pg, pages, ps, tr, sents: [], showTr: LS.get('lr-showtr', false), blind: false };
+    if (shadow.on) { shadow.on = false; shadowBar(); }
     R.setPos(id, { pg });
     document.body.dataset.where = t.title;   // for Continue on the home page (progress.js)
     document.body.classList.add('lr-reading');
@@ -112,7 +113,7 @@
   function turn(d) {
     const blueKeys = pageKeys().filter(k => R.statuses()[k] === undefined);
     if (d > 0) { R.setMany(blueKeys, 5); R.log({ w: pageWords() }); }
-    view.pg += d; R.setPos(view.t.id, { pg: view.pg }); stop(); closeSheet(); draw();
+    view.pg += d; R.setPos(view.t.id, { pg: view.pg }); stop(); closeSheet(); draw(); if (shadow.on) { shadowBar(); shadowGo(0); }
   }
   function finish() {
     const t = view.t, blueKeys = pageKeys().filter(k => R.statuses()[k] === undefined);
@@ -186,7 +187,8 @@
 <button type="button" data-act="play" class="lr-pb main" id="lrplay" aria-label="Play">▶</button>
 <button type="button" data-act="fwd" class="lr-pb" aria-label="Next sentence">⏭</button>
 <button type="button" data-act="rate" class="lr-pb sm" title="Speed">${rate()}×</button>
-<button type="button" data-act="blind" class="lr-pb sm" aria-pressed="${view.blind}" title="Listen first: hide the text">${view.blind ? 'Show' : 'Hide'}</button>` : '<p class="lr-how">This device has no voice for reading aloud.</p>'}</div>`;
+<button type="button" data-act="blind" class="lr-pb sm" aria-pressed="${view.blind}" title="Listen first: hide the text">${view.blind ? 'Show' : 'Hide'}</button>
+<button type="button" data-act="shadow" class="lr-pb sm lr-shb" aria-pressed="${shadow.on}" title="Shadowing: hear a sentence, say it after the voice">${MICSVG}<span>Shadow</span></button>` : '<p class="lr-how">This device has no voice for reading aloud.</p>'}</div>`;
   }
   function setPlaying() {
     const b = $('lrplay'); if (b) { b.textContent = play.on ? '⏸' : '▶'; b.setAttribute('aria-label', play.on ? 'Pause' : 'Play'); }
@@ -203,6 +205,91 @@
     if (play.on) { R.log({ s: Math.round((Date.now() - play.t0) / 1000) }); }
     play.on = false; try { if (V) V.stop ? V.stop() : speechSynthesis.cancel(); } catch (e) {}
     setPlaying();
+  }
+
+  // ---------- shadowing: hear a sentence, say it straight after the voice, see which words came across ----------
+  // Recognition (Chrome, Edge) or Whisper on the phone marks the words; with a recording only, play yours and the voice in turn.
+  const MICSVG = '<svg viewBox="0 0 24 24" aria-hidden="true" class="lr-mic"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>';
+  let shadow = { on: false, i: 0, n: 0, sum: 0, rec: null, audio: null }, speechP = null;
+  function needSpeech() {
+    if (window.GRSpeech) return Promise.resolve(window.GRSpeech);
+    if (!speechP) speechP = new Promise(res => {
+      const v = document.querySelector('script[src*="shared/voice.js"]'), sc = document.createElement('script');
+      sc.src = v ? v.getAttribute('src').replace('voice.js', 'speech.js') : '../../shared/speech.js';
+      sc.onload = () => res(window.GRSpeech || null); sc.onerror = () => { speechP = null; res(null); }; document.head.appendChild(sc);
+    });
+    return speechP;
+  }
+  function shadowBar() {
+    let b = $('lrshadow');
+    if (!shadow.on) { if (b) b.remove(); document.body.classList.remove('lr-shadowing'); return null; }
+    if (!b) { b = document.createElement('div'); b.id = 'lrshadow'; b.className = 'lr-shadow'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Shadowing'); $('lr').appendChild(b); }
+    document.body.classList.add('lr-shadowing');
+    const i = shadow.i, sent = view.sents[i] || '', G = window.GRSpeech;
+    b.innerHTML = `<div class="lr-sh-top"><span>Shadowing · sentence ${i + 1} of ${view.sents.length}${shadow.n ? ` · ${Math.round(shadow.sum / shadow.n)}% so far` : ''}</span><button type="button" class="lr-sh-x" data-act="shadow" aria-label="Stop shadowing">×</button></div>
+<p class="lr-sh-s" lang="${code}"${DIR} id="lrshs">${esc(sent)}</p>
+<div class="lr-sh-row"><button type="button" class="lr-btn" data-act="shlisten">▶ Listen</button>${G && G.mode() !== 'none' ? `<button type="button" class="lr-btn go lr-sh-mic" data-act="shmic">${MICSVG}<span class="ml">Your turn</span></button>` : ''}<button type="button" class="lr-btn" data-act="shnext">${i + 1 < view.sents.length ? 'Next →' : 'Finish'}</button></div>
+<p class="lr-sh-msg" id="lrshmsg" aria-live="polite">${!G ? 'Getting the microphone ready…' : G.mode() === 'none' ? 'This browser can’t use the microphone, so listen and repeat out loud.' : G.mode() === 'check' ? 'Listen, then tap Your turn and say the sentence.' : 'Listen, then tap Your turn, say the sentence and tap Stop.'}</p>`;
+    return b;
+  }
+  function shadowGo(i) {
+    if (i >= view.sents.length) { shadowEnd(); return; }
+    shadow.i = Math.max(0, i); shadow.rec = null; if (shadow.audio) { shadow.audio.pause(); shadow.audio = null; }
+    play.i = shadow.i; play.on = false;
+    document.querySelectorAll('#lrtext .lr-s').forEach(s => s.classList.toggle('now', +s.dataset.si === shadow.i));
+    const el = document.querySelector(`#lrtext .lr-s[data-si="${shadow.i}"]`); if (el) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    shadowBar();
+    V.say(view.sents[shadow.i], code, { rate: rate() });
+  }
+  function shadowEnd() {
+    const n = shadow.n, avg = n ? Math.round(shadow.sum / n) : null;
+    const b = shadowBar(); if (!b) return;
+    b.innerHTML = `<div class="lr-sh-top"><span>Shadowing done</span><button type="button" class="lr-sh-x" data-act="shadow" aria-label="Close">×</button></div>
+<p class="lr-sh-msg">${n ? `You said ${n} sentence${n > 1 ? 's' : ''}${avg !== null ? `; on average ${avg}% of the words came across` : ''}.` : 'You went through the page.'} ${view.pg < view.pages.length - 1 ? 'Turn the page to keep going.' : ''}</p>
+<div class="lr-sh-row"><button type="button" class="lr-btn" data-act="shagain">Start the page again</button><button type="button" class="lr-btn go" data-act="shadow">Done</button></div>`;
+  }
+  async function shadowMic(btn) {
+    const G = await needSpeech(); if (!G || !shadow.on) return;
+    const i0 = shadow.i, target = view.sents[i0];
+    const msg = t => { const m = $('lrshmsg'); if (m) m.textContent = t; };
+    const lab = t => { const l = btn.querySelector('.ml'); if (l) l.textContent = t; };
+    let r;
+    try {
+      r = await G.capture(btn, code, { keep: true, quiet: true, onBusy: msg, onState: x => {
+        if (x === 'listening') { lab('Listening…'); msg('Say the sentence now.'); }
+        else if (x === 'recording') { lab('Stop'); msg('Recording… say the sentence, then tap Stop.'); }
+        else lab('Your turn');
+      } });
+    } catch (e) { lab('Your turn'); msg(e.message); return; }
+    if (!r || !shadow.on || shadow.i !== i0) return;
+    shadowShow(r, target);
+  }
+  function shadowShow(r, target) {
+    const G = window.GRSpeech, sEl = $('lrshs'), row = document.querySelector('#lrshadow .lr-sh-row');
+    shadow.rec = r;
+    const me = r.url ? '<button type="button" class="lr-btn" data-act="shme">▶ You</button>' : '';
+    if (r.alts) {
+      const sc = G.score(target, r.alts);
+      if (sEl) sEl.innerHTML = sc.marks.map(m => `<span class="${m.ok ? 'wok' : 'wno'}">${esc(m.w)}</span>`).join(' ');
+      shadow.n++; shadow.sum += sc.pct;
+      R.log({ s: 5 });
+      const m = $('lrshmsg'); if (m) m.textContent = `${sc.pct}% of the words came across${sc.pct >= 85 ? ' ✓' : '. The red ones: listen again and repeat.'}${r.via === 'whisper' && sc.heard ? ` Heard: “${sc.heard}”` : ''}`;
+    } else {
+      const m = $('lrshmsg'); if (m) m.innerHTML = `Play yours, then the voice, and repeat until they sound alike.${G.canCheck() ? ' <button type="button" class="lr-link" data-act="shasr">Let the app check it · one-time download, about 40 MB</button>' : ''}`;
+    }
+    if (row && me && !row.querySelector('[data-act="shme"]')) row.insertAdjacentHTML('afterbegin', me);
+  }
+  async function shadowAsr() {
+    const r = shadow.rec, i0 = shadow.i; if (!r || !r.blob || !window.GRASR) return;
+    const m = $('lrshmsg'), msg = t => { if (m) m.textContent = t; };
+    try { const heard = await GRASR.transcribe(r.blob, code, pct => msg(`Downloading the speech model… ${pct}%`)); if (shadow.i !== i0) return; shadowShow(Object.assign({}, r, { alts: [heard], via: 'whisper' }), view.sents[i0]); }
+    catch (e) { msg('The speech model couldn’t be downloaded right now. Compare it yourself.'); }
+  }
+  function shadowToggle() {
+    shadow.on = !shadow.on; stop();
+    document.querySelectorAll('[data-act="shadow"].lr-pb').forEach(x => x.setAttribute('aria-pressed', shadow.on));
+    if (shadow.on) { shadow.n = 0; shadow.sum = 0; closeSheet(); needSpeech().then(() => { if (shadow.on) shadowBar(); }); shadowGo(play.i < view.sents.length ? play.i : 0); }
+    else { if (shadow.audio) shadow.audio.pause(); shadowBar(); document.querySelectorAll('#lrtext .lr-s.now').forEach(x => x.classList.remove('now')); }
   }
 
   // ---------- events ----------
@@ -226,7 +313,14 @@
     else if (act === 'finish') finish();
     else if (act === 'again') open(view.t.id, 0);
     else if (act === 'check') checkQs();
-    else if (act === 'play') { if (play.on) stop(); else { closeSheet(); speak(play.i < view.sents.length ? play.i : 0); } }
+    else if (act === 'shadow') shadowToggle();
+    else if (act === 'shlisten') { if (shadow.audio) shadow.audio.pause(); V.say(view.sents[shadow.i], code, { rate: rate() }); }
+    else if (act === 'shmic') shadowMic(a);
+    else if (act === 'shnext') shadowGo(shadow.i + 1);
+    else if (act === 'shagain') { shadow.n = 0; shadow.sum = 0; shadowGo(0); }
+    else if (act === 'shasr') shadowAsr();
+    else if (act === 'shme' && shadow.rec && shadow.rec.url) { V.stop(); const au = shadow.audio || (shadow.audio = new Audio(shadow.rec.url)); au.setAttribute('playsinline', ''); au.currentTime = 0; au.play().catch(() => {}); }
+    else if (act === 'play') { if (shadow.on) shadowToggle(); if (play.on) stop(); else { closeSheet(); speak(play.i < view.sents.length ? play.i : 0); } }
     else if (act === 'back') { const i = Math.max(0, play.i - (play.on ? 1 : 0)); stop(); speak(i); }
     else if (act === 'fwd') { const i = Math.min(view.sents.length - 1, play.i + 1); stop(); speak(i); }
     else if (act === 'loop') { play.loop = !play.loop; a.setAttribute('aria-pressed', play.loop); }

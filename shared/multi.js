@@ -35,7 +35,22 @@
     return out;
   }
   window.GRMistakes = { count: () => openMistakes().length };
-  const MISTAKES = location.hash === '#mistakes', CHECKUP = location.hash === '#checkup';
+  const MISTAKES = location.hash === '#mistakes', CHECKUP = location.hash === '#checkup', SPEAK = location.hash === '#speak';
+  // Listen & speak: 8 short sentences around your level, from topics you already know (it practises hearing and saying,
+  // not new grammar): hear one and pick the form, then say the next one aloud, and so on.
+  function speakPick(want, seen, level) {
+    const est = COACH ? COACH.estimate(CAT) : {}, base = level && level !== 'all' ? level : (est.working || est.reached || 'A2');
+    const top = Math.max(0, ORDER.indexOf(base));
+    const ok = q => !q.two && ORDER.indexOf(q.lv) <= top && String(q.ru).length <= 95 && (q.ru.match(/___/g) || []).length === 1;
+    const solid = q => { if (!COACH) return true; const st = COACH.state(q.ex, q.ot).st; return st !== 'weak' && st !== 'new'; };
+    let pool = items.map((q, k) => k).filter(k => ok(items[k]));
+    const known = pool.filter(k => solid(items[k]));
+    if (known.length >= 16) pool = known;
+    const byLine = {}; shuf(pool).forEach(k => (byLine[items[k].ex] = byLine[items[k].ex] || []).push(k));
+    const lines = shuf(Object.keys(byLine)), out = [];
+    for (let r = 0; out.length < 8 && r < 8; r++) lines.forEach(id => { const k = byLine[id][r]; if (k !== undefined && out.length < 8) out.push(k); });
+    return { picks: out, note: 'Odd sentences: listen and pick the form you hear. Even ones: say the whole sentence aloud. Topics you already know, so it’s about hearing and speaking.' };
+  }
   // Check-up: two questions from every topic around your level that has little or no evidence yet, then one from each weak topic
   function checkupPick(level) {
     const est = COACH.estimate(CAT), base = level && level !== 'all' ? level : (est.working || est.reached || 'A1');
@@ -51,6 +66,7 @@
   }
   function mixPick(want, seen, level) {
     if (CHECKUP) return checkupPick(level);
+    if (SPEAK) return speakPick(want, seen, level);
     if (MISTAKES) {
       const ids = ALL.map(E => E.id), due = new Set(ids.flatMap(id => COACH.dueReviews(id))), all = openMistakes();
       return { picks: shuf(all).sort((a, b) => (due.has(items[b].ru) ? 1 : 0) - (due.has(items[a].ru) ? 1 : 0)).slice(0, Math.max(want, 20)) };
@@ -81,9 +97,14 @@
     return n;
   }
 
+  if (SPEAK) {
+    const fix = () => { document.title = 'Listen & speak'; const h = document.querySelector('.brand h1'); if (h) h.textContent = 'Listen & speak'; const sb = document.querySelector('.brand .sub'); if (sb) sb.firstChild && (sb.firstChild.textContent = 'hear 4 sentences, say 4 · about 5 minutes'); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix); else fix();
+  }
   window.buildMix = function () {
     window.EXERCISE = {
-      id: PFX + 'mix', multi: true, step1: 'Which rule?', step1Short: 'Rule', scoreLabel: 'Rules right', smartName: MISTAKES ? 'My mistakes from every line' : CHECKUP ? 'Check-up: topics the app knows least about' : LG.mix, lockTopic: MISTAKES || CHECKUP, doneId: MISTAKES ? PFX + 'mistakes' : CHECKUP ? PFX + 'checkup' : undefined,
+      id: PFX + 'mix', multi: true, step1: 'Which rule?', step1Short: 'Rule', scoreLabel: 'Rules right', smartName: SPEAK ? 'Listen & speak' : MISTAKES ? 'My mistakes from every line' : CHECKUP ? 'Check-up: topics the app knows least about' : LG.mix, lockTopic: MISTAKES || CHECKUP || SPEAK, doneId: SPEAK ? PFX + 'speak' : MISTAKES ? PFX + 'mistakes' : CHECKUP ? PFX + 'checkup' : undefined,
+      modeFor: SPEAK ? (i => i % 2 ? 'say' : ('speechSynthesis' in window ? 'listen' : 'pick')) : undefined, keepOrder: SPEAK || undefined,
       topics, levels: {}, opts, rules, items, label, pick: mixPick,
       after() {
         const n = flashcardsDue(), out = [];
@@ -97,38 +118,140 @@
     };
   };
 
-  // ---------- placement test ----------
-  const PER = 4, LEVELS = ['A1', 'A2', 'B1', 'B2'];
-  function placePick() {
-    const out = [];
-    LEVELS.forEach(l => {
-      const pool = shuf(items.map((q, k) => k).filter(k => items[k].lv === l && !items[k].two));
-      const seenT = new Set(), got = [];
-      pool.forEach(k => { const key = items[k].ex + items[k].ot; if (got.length < PER && !seenT.has(key)) { seenT.add(key); got.push(k); } });
-      pool.forEach(k => { if (got.length < PER && !got.includes(k)) got.push(k); });
-      out.push(...got);
-    });
-    return { picks: out };
+  // ---------- placement test: adaptive ----------
+  // Each question is chosen after the last answer (computerised adaptive testing). Ability θ is estimated after every answer
+  // (expected a posteriori over a grid, with a prior from how you describe yourself); the next question is the unused topic
+  // whose level is closest to θ, so it gets harder after right answers and easier after wrong ones. Every third question is
+  // heard instead of read (listening). The test stops once the estimate is precise (SE < 0.42, at least 12 questions) or
+  // after 26. A short adaptive word part follows (meanings from the flashcard decks), then the result: an overall level with
+  // a likely range, grammar, words and listening separately, what each level showed, and the topics to look at first.
+  const B = { A1: -2, A2: -1, B1: 0, B2: 1, C1: 2, C2: 3 };
+  const GRID = []; for (let t = -4; t <= 4.001; t += 0.05) GRID.push(+t.toFixed(2));
+  const sig = x => 1 / (1 + Math.exp(-x));
+  const pOK = (th, b, c) => c + (1 - c) * sig(1.7 * (th - b));
+  function eap(mu, sd, obs) {   // obs: [{ b, c, ok }]
+    let w = GRID.map(t => Math.exp(-0.5 * ((t - mu) / sd) ** 2));
+    obs.forEach(o => { w = w.map((x, i) => { const p = pOK(GRID[i], o.b, o.c); return x * (o.ok ? p : 1 - p); }); });
+    const z = w.reduce((a, x) => a + x, 0) || 1, m = w.reduce((a, x, i) => a + x * GRID[i], 0) / z;
+    return { th: m, se: Math.sqrt(w.reduce((a, x, i) => a + x * (GRID[i] - m) ** 2, 0) / z) };
   }
-  function placeEnd(qs, res) {
-    const per = {};
-    qs.forEach((q, i) => { (per[q.lv] = per[q.lv] || { n: 0, ok: 0 }); per[q.lv].n++; if (res[i] && res[i].a && res[i].f) per[q.lv].ok++; });
-    let placed = null;
-    for (const l of LEVELS) { const p = per[l]; if (p && p.ok / p.n >= 0.75) placed = l; else break; }
-    const next = placed ? ORDER[Math.min(ORDER.indexOf(placed) + 1, ORDER.length - 1)] : 'A1';
-    window.__placed = { placed, next };
-    const rows = LEVELS.map(l => { const p = per[l] || { n: 0, ok: 0 }; const pass = p.n && p.ok / p.n >= 0.75; return `<li><span>${l}</span><span class="mstate" data-st="${pass ? 'mastered' : p.ok ? 'weak' : 'new'}"><b>${p.ok} of ${p.n}</b> · ${pass ? 'solid' : 'not yet'}</span></li>`; }).join('');
-    return `<p class="meta"><span>${LG.place}</span></p>
-<p class="big">${placed || 'A1'}</p>
-<p>${placed ? `Your grammar is solid up to <b>${placed}</b>. The app will start you on <b>${next}</b> and treat the topics up to ${placed} as known, so you don’t repeat what you already know.` : 'Start at A1: the basics need a little work first. The coach will move you up as soon as they are solid.'}</p>
-<ul class="mlist">${rows}</ul>
-<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px"><button class="btn go" id="accept" onclick="window.acceptPlacement()">Start at ${next}</button><a class="btn" href="../">Back home without changes</a></div>`;
+  const lvAt = th => ORDER[Math.max(0, Math.min(5, Math.floor(th + 0.3 + 2)))];        // the level whose questions you get about 7 in 10 right
+  const solidAt = th => { let r = null; ORDER.forEach(l => { if (B[l] <= th - 0.65) r = l; }); return r; };   // 8 in 10 or better
+  const PT = { mu: -0.5, sd: 1.6, obs: [], used: new Set(), lines: {}, est: null, self: null, words: null };
+  const SELF = [['new', 'I’m just starting', -2.2, 1.0], ['some', 'I know the basics', -1.1, 1.1], ['mid', 'I can get by in everyday situations', 0, 1.1], ['adv', 'I’m fairly fluent', 1.3, 1.2], ['?', 'Not sure', null, 1.6]];
+  const MIN = 12, MAX = 26, MAX_SE = 0.42;
+  const pool = () => items.map((q, k) => k).filter(k => !items[k].two && (items[k].ru.match(/___/g) || []).length === 1 && B[items[k].lv] !== undefined);
+  function pickNear(th) {
+    const P = pool(), seenT = PT.used;
+    const fresh = P.filter(k => !seenT.has(items[k].ex + ':' + items[k].ot));
+    const cand = (fresh.length ? fresh : P).map(k => ({ k, d: Math.abs(B[items[k].lv] - th) + (PT.lines[items[k].ex] || 0) * 0.35 + Math.random() * 0.25 }));
+    cand.sort((x, y) => x.d - y.d);
+    return cand.length ? cand[0].k : null;
+  }
+  const adaptive = {
+    first() { PT.obs = []; PT.used = new Set(); PT.lines = {}; PT.est = { th: PT.mu, se: PT.sd }; const k = pickNear(PT.mu); if (k != null) mark(k); return k; },
+    next(hist) {
+      const h = hist[hist.length - 1], q = h.q, ok = !!(h.r && h.r.a && h.r.f), n = Math.max(2, h.n || 4);
+      PT.obs.push({ b: B[q.lv], c: 1 / n, ok, lv: q.lv, listen: h.mode === 'listen', ex: q.ex, ot: q.ot, line: q.lineEn, topic: String(q.tname || '').split(' · ').pop() });
+      PT.est = eap(PT.mu, PT.sd, PT.obs);
+      const N = PT.obs.length;
+      if (N >= MAX || (N >= MIN && PT.est.se < MAX_SE)) return null;
+      if (N >= 10 && PT.est.se < 0.6 && (PT.est.th < -2.4 || PT.est.th > 2.8)) return null;   // clearly below A1 questions or above C1: nothing more to learn here
+      // the next question goes a little beyond the estimate after a right answer, a little below after a wrong one, so the test moves
+      const k = pickNear(PT.est.th + (ok ? 0.15 : -0.15)); if (k != null) mark(k); return k;
+    },
+    progress() {
+      const N = PT.obs.length, se = PT.est ? PT.est.se : PT.sd;
+      const pct = Math.max(N / MAX, Math.min(1, (PT.sd - se) / (PT.sd - MAX_SE)) * Math.min(1, N / MIN));
+      return { pct: Math.min(0.97, pct), label: `Question ${N + 1} · grammar and listening` };
+    }
+  };
+  window.__pt = () => ({ n: PT.obs.length, th: PT.est && PT.est.th, se: PT.est && PT.est.se, levels: PT.obs.map(o => o.lv), listen: PT.obs.filter(o => o.listen).length });   // for the tests
+  function mark(k) { const q = items[k]; PT.used.add(q.ex + ':' + q.ot); PT.lines[q.ex] = (PT.lines[q.ex] || 0) + 1; }
+  function placeIntro() {
+    return `<p class="meta"><span>${LG.place}</span></p><h2 class="pt-h">Find your level</h2>
+<p class="pt-p">The test adapts to you: a right answer brings a harder question, a wrong one an easier one, so it finds your level in about 15–25 questions (3–5 minutes). Some sentences are only heard. A short part on words comes at the end.</p>
+<p class="pt-p"><b>How would you describe your ${(window.GR_L && GR_L.en) || ''} now?</b> It only decides where the test starts.</p>
+<div class="pt-self">${SELF.map(([k, t]) => `<button type="button" class="btn${k === 'mid' ? '' : ''}" data-act="begin" data-k="${k}">${t}</button>`).join('')}</div>
+<p class="note">Don’t guess: an answer you don’t know is better left wrong, so the result stays honest.</p>`;
+  }
+  function placeBegin(k) {
+    const x = SELF.find(s => s[0] === k) || SELF[4]; PT.self = k;
+    let mu = x[2];
+    if (mu === null) { const est = COACH ? COACH.estimate(CAT) : {}; const l = est.working || est.reached; mu = l && est.answers >= 40 ? B[l] : -0.5; }
+    PT.mu = mu; PT.sd = x[3];
+  }
+  // ---------- words: 10 adaptive questions (what does this word mean?) ----------
+  function wordsPart(card) {
+    const box = card.querySelector('#ptwords'); if (!box) return;
+    if (!window.GRLookup) { finishPlacement(card); return; }
+    box.innerHTML = '<p class="note">Loading words…</p>';
+    GRLookup.load(LG.code).then(cards => {
+      const C2 = cards.filter(c => !c.mine && c.meaning && B[c.level] !== undefined && String(c.term).length < 40);
+      if (C2.length < 40) { finishPlacement(card); return; }
+      const W = { mu: PT.est.th, sd: 1.1, obs: [], used: new Set(), est: { th: PT.est.th, se: 1.1 } };
+      PT.words = W;
+      const meanOf = c => String(c.meaning).split(/[;,(]/)[0].trim();
+      const ask = () => {
+        const N = W.obs.length;
+        if (N >= 12 || (N >= 8 && W.est.se < 0.5)) { finishPlacement(card); return; }
+        const target = W.est.th + (N && W.obs[N - 1].ok ? 0.15 : -0.15);
+        const cand = C2.filter(c => !W.used.has(c.id)).map(c => ({ c, d: Math.abs(B[c.level] - target) + Math.random() * 0.4 })).sort((x, y) => x.d - y.d);
+        const c = cand[0].c; W.used.add(c.id);
+        const right = meanOf(c), others = shuf(C2.filter(x => x.level === c.level && x.id !== c.id && meanOf(x).toLowerCase() !== right.toLowerCase())).map(meanOf).filter((m, i, a) => a.indexOf(m) === i).slice(0, 3);
+        const opts = shuf([right, ...others]); window.__ptw = { right: opts.indexOf(right), level: c.level };   // read by the automated tests
+        box.innerHTML = `<div class="pt-wq"><p class="meta"><span>Words · ${N + 1}</span><span>${c.level}</span></p><p class="ru pt-term" lang="${LG.code}">${String(c.term).replace(/[<>&]/g, "")}</p><p class="en">What does it mean?</p>
+<div class="opts long">${opts.map((o, i) => `<button class="opt" type="button" data-pw="${i}"><kbd>${i + 1}</kbd>${o.replace(/[<>&]/g, '')}</button>`).join('')}<button class="opt pt-idk" type="button" data-pw="-1">I don’t know</button></div></div>`;
+        box.onclick = e => {
+          const bt = e.target.closest('[data-pw]'); if (!bt) return; box.onclick = null;
+          const i = +bt.dataset.pw, ok = i >= 0 && opts[i] === right;
+          bt.classList.add(ok ? 'ok' : 'bad'); if (!ok) { const r = [...box.querySelectorAll('[data-pw]')].find(x => opts[+x.dataset.pw] === right); if (r) r.classList.add('ok'); }
+          W.obs.push({ b: B[c.level], c: 1 / opts.length, ok, lv: c.level }); W.est = eap(W.mu, W.sd, W.obs);
+          setTimeout(ask, ok ? 450 : 1100);
+        };
+      };
+      ask();
+    }).catch(() => finishPlacement(card));
+  }
+  function placeEnd() {
+    setTimeout(() => wordsPart(document.getElementById('card')), 0);
+    return `<p class="meta"><span>${LG.place} · part 2</span></p><h2 class="pt-h">Words</h2><p class="pt-p">Grammar and listening are done. Now about 10 words: pick what each one means, or tap “I don’t know”.</p><div id="ptwords"></div>`;
+  }
+  function band(th, se) { const a = lvAt(th - se), b = lvAt(th + se); return a === b ? a : `${a}–${b}`; }
+  function finishPlacement(card) {
+    const G = PT.est || { th: -2, se: 1 }, W = PT.words && PT.words.obs.length ? PT.words.est : null;
+    const L = PT.obs.filter(o => o.listen);
+    // overall: grammar and words together, weighted by how precise each is
+    const wg = 1 / (G.se * G.se), ww = W ? 1 / (W.se * W.se) : 0, th = (G.th * wg + (W ? W.th * ww : 0)) / (wg + ww), se = 1 / Math.sqrt(wg + ww);
+    const lvl = lvAt(th), placed = solidAt(G.th), start = placed ? ORDER[Math.min(ORDER.indexOf(placed) + 1, 5)] : 'A1';
+    const vStart = W ? (solidAt(W.th) ? ORDER[Math.min(ORDER.indexOf(solidAt(W.th)) + 1, 5)] : 'A1') : start;
+    // listening: right answers on heard sentences compared with what your grammar estimate predicts for them
+    let lis = '';
+    if (L.length >= 2) {
+      const exp = L.reduce((a, o) => a + pOK(G.th, o.b, o.c), 0), got = L.filter(o => o.ok).length, d = (got - exp) / L.length;
+      lis = d < -0.2 ? 'behind your reading: you understood fewer heard sentences than your grammar level predicts' : d > 0.15 ? 'a strength: you understood heard sentences better than predicted' : 'in line with your grammar';
+      lis = `<li><span>Listening</span><span><b>${got} of ${L.length}</b> heard sentences right · ${lis}</span></li>`;
+    }
+    const per = {}; PT.obs.forEach(o => { const p = per[o.lv] = per[o.lv] || { n: 0, ok: 0 }; p.n++; if (o.ok) p.ok++; });
+    const rows = ORDER.filter(l => per[l]).map(l => { const p = per[l], pass = p.ok / p.n >= 0.75; return `<li><span>${l}</span><span class="mstate" data-st="${pass ? 'mastered' : p.ok ? 'weak' : 'new'}"><b>${p.ok} of ${p.n}</b> · ${pass ? 'solid' : p.ok ? 'partly' : 'not yet'}</span></li>`; }).join('');
+    const weak = PT.obs.filter(o => !o.ok && ORDER.indexOf(o.lv) <= ORDER.indexOf(start)).map(o => `${o.line}: ${o.topic}`).filter((x, i, a) => a.indexOf(x) === i).slice(0, 5);
+    window.__placed = { placed, next: start, vocab: vStart, theta: +th.toFixed(2), se: +se.toFixed(2), grammar: lvAt(G.th), words: W ? lvAt(W.th) : null, at: Date.now() };
+    const sure = se < 0.4 ? 'fairly sure' : se < 0.6 ? 'a good first estimate' : 'a rough estimate: retake it in a few weeks';
+    card.innerHTML = `<p class="meta"><span>${LG.place} · result</span></p>
+<p class="big">${lvl}</p><p class="pt-p">Most likely <b>${band(th, se)}</b> (${sure}).</p>
+<ul class="mlist pt-skills"><li><span>Grammar</span><span><b>${lvAt(G.th)}</b> · ${PT.obs.length} questions</span></li>${W ? `<li><span>Words</span><span><b>${lvAt(W.th)}</b> · ${PT.words.obs.filter(o => o.ok).length} of ${PT.words.obs.length} known</span></li>` : ''}${lis}</ul>
+<h3 class="rh">What each level showed</h3><ul class="mlist">${rows}</ul>
+${weak.length ? `<h3 class="rh">Worth a look first</h3><ul class="pt-weak">${weak.map(w => `<li>${w}</li>`).join('')}</ul>` : ''}
+<p class="pt-p">${placed ? `Grammar up to <b>${placed}</b> is solid, so the course starts at <b>${start}</b> and treats the topics up to ${placed} as known.` : 'The course starts at A1, so the basics are firm before you move on.'}${W && vStart !== start ? ` New flashcards will come from <b>${vStart}</b>, where your words are.` : ''}</p>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px"><button class="btn go" id="accept" onclick="window.acceptPlacement()">Start at ${start}</button><a class="btn" href="../">Back home without changes</a></div>`;
+    try { const h = JSON.parse(localStorage.getItem(PFX + 'placement-log') || '[]'); h.push(window.__placed); localStorage.setItem(PFX + 'placement-log', JSON.stringify(h.slice(-10))); } catch (e) {}
+    window.scrollTo({ top: 0 });
   }
   window.acceptPlacement = function () {
     const p = window.__placed || { placed: null, next: 'A1' };
     try {
       localStorage.setItem(LG.levelKey, JSON.stringify(p.next));
-      const v = JSON.parse(localStorage.getItem(LG.vocPrefix + 'settings') || '{}'); v.levels = [p.next]; localStorage.setItem(LG.vocPrefix + 'settings', JSON.stringify(v));
+      const v = JSON.parse(localStorage.getItem(LG.vocPrefix + 'settings') || '{}'); v.levels = [p.vocab || p.next]; localStorage.setItem(LG.vocPrefix + 'settings', JSON.stringify(v));
       if (p.placed) {
         const upTo = ORDER.indexOf(p.placed);
         CAT.filter(L => L.topics).forEach(L => {
@@ -137,7 +260,7 @@
           if (ch) localStorage.setItem(key, JSON.stringify(s));
         });
       }
-      localStorage.setItem(LG.placedKey, JSON.stringify({ at: Date.now(), level: p.placed || '' }));
+      localStorage.setItem(LG.placedKey, JSON.stringify({ at: Date.now(), level: p.placed || '', start: p.next, theta: p.theta, se: p.se }));
     } catch (e) {}
     location.href = '../';
   };
@@ -178,7 +301,8 @@
   window.buildPlacement = function () {
     window.EXERCISE = {
       id: PFX + 'placement', multi: true, step1: 'Which rule?', step1Short: 'Rule', smartName: LG.place,
-      topics, levels: {}, opts, rules, items, label, pick: placePick, keepOrder: true, lockTopic: true, end: placeEnd
+      topics, levels: {}, opts, rules, items, label, pick: () => ({ picks: [] }), keepOrder: true, lockTopic: true, end: placeEnd,
+      adaptive, intro: placeIntro, begin: placeBegin, modeFor: i => i % 3 === 2 && 'speechSynthesis' in window ? 'listen' : 'pick'
     };
   };
 })();

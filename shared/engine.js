@@ -39,7 +39,9 @@ const subRules = () => { const x = st && st.sub ? subOf(st.topic, st.sub) : null
 $('count').textContent = Q.length;
 
 const cur = () => Q[st.round[st.i]];
-const ONE = () => { const q = cur(); return !EX.twoStepOnly && !(q && q.two) && st.steps !== 'two'; };
+// The answer mode of this question: the page's (Choose, Type, Listen, Speak), or the session's own (Listen & speak alternates).
+const M = () => (st && st.qmode) || st.mode;
+const ONE = () => { const q = cur(); return !EX.twoStepOnly && !(q && q.two) && (st.steps !== 'two' || M() === 'say'); };
 const GP = q => q.gp !== undefined ? q.gp : !!EX.gapPrefix;
 const TTS = 'speechSynthesis' in window;
 function say(text, slow) {
@@ -75,6 +77,7 @@ function enterQ() {
   st.showEn = false; st.open = false;
   const q = cur(); if (!q) return;
   st.wasMiss = miss.has(q.ru); st.t0 = Date.now(); st.srsR = null;
+  st.qmode = EX.modeFor ? EX.modeFor(st.i, q) : null; st.sayTries = 0; st.sayPick = false; st.heard = null; st.selfRec = null; st.sayMsg = '';
   st.step = ONE() ? 2 : 1; st.p1 = null; st.pickF = null;
   const idx = q.o1.map((_, k) => k);
   st.o1 = (q.ko !== undefined ? q.ko : EX.keepOrder1) ? idx : shuf(idx);
@@ -109,6 +112,8 @@ function newRound() {
     pick = shuf(fresh).slice(0, want);
   }
   st.round = EX.keepOrder && st.topic === 'smart' ? pick : shuf(pick); st.i = 0; st.res = [];
+  // an adaptive test (EX.adaptive) chooses each question after the last answer: the round starts with one
+  if (EX.adaptive) { const k = EX.adaptive.first(); st.round = k == null ? [] : [k]; }
   st.reviewN = st.round.filter(k => miss.has(Q[k].ru)).length;
   if (COACH) { st.before = {}; st.round.forEach(k => { const q = Q[k], id = q.ex || EX.id, t = q.ot || q.t; st.before[id + ':' + t] = COACH.state(id, t).pct; }); }
   enterQ(); st.fx = 'card'; render();
@@ -153,7 +158,10 @@ function render() {
   lastScore = sc.map(s => s[0]);
   const pct = n > 1 ? Math.min(st.i, n - 1) / (n - 1) * 100 : 0;
   const tr = $('track');
-  if (n <= 15) {
+  if (EX.adaptive && EX.adaptive.progress) {
+    const pr = EX.adaptive.progress(); tr.className = 'track long';
+    tr.innerHTML = `<div class="rail"><i style="width:${Math.round(pr.pct * 100)}%"></i></div><span class="cnt">${pr.label}</span>`;
+  } else if (n <= 15) {
     tr.className = 'track';
     tr.innerHTML = `<div class="rail"><i style="width:${pct}%"></i></div><div class="stops">${st.round.map((_, k) => { const r = st.res[k]; const c = k === st.i && st.i < n ? 'now' : r && r.f !== undefined ? (r.a && r.f ? 'ok' : 'bad') : ''; return `<span class="st ${c}"></span>`; }).join('')}</div>`;
   } else {
@@ -161,8 +169,8 @@ function render() {
     tr.innerHTML = `<div class="rail"><i style="width:${pct}%"></i></div><span class="cnt">${Math.min(st.i + 1, n)} of ${n}</span>`;
   }
   const card = $('card');
-  card.innerHTML = !n ? emptyHTML() : st.i >= n ? endHTML() : qHTML();
-  if (st.fx === 'card') { card.classList.remove('enter', 'leave'); void card.offsetWidth; card.classList.add('enter'); if (st.mode === 'listen' && st.i < n && cur()) setTimeout(() => say(spoken(cur())), 350); }
+  card.innerHTML = EX.intro && !st.begun ? EX.intro() : !n ? emptyHTML() : st.i >= n ? endHTML() : qHTML();
+  if (st.fx === 'card') { card.classList.remove('enter', 'leave'); void card.offsetWidth; card.classList.add('enter'); if ((!EX.intro || st.begun) && M() === 'listen' && st.i < n && cur() && (!window.GRVoice || !GRVoice.ready || GRVoice.ready())) setTimeout(() => say(spoken(cur())), 350); }
   else card.classList.remove('leave');
   st.fx = null;
 }
@@ -221,7 +229,8 @@ function qHTML() {
   let s2 = '', exp = '';
   if (st.step >= 2) {
     let body;
-    if (st.mode !== 'type') {
+    if (M() === 'say' && st.step === 2 && !st.sayPick) body = sayHTML(q, one, ans);
+    else if (M() !== 'type') {
       body = `<div class="opts${st.fo.some(f => String(f).length > 14) ? ' long' : ''}">${st.fo.map((f, k) => { let c = ''; if (st.step === 3) { if (f === ans || isAlso(q, f, one)) c = 'ok'; else if (f === st.pickF) c = 'bad'; } if (fx === 'f' && f === st.pickF) c += fxc(r.f); return `<button class="opt ${c}" data-act="f" data-k="${esc(f)}" ${st.step === 3 ? 'aria-disabled="true"' : ''}><kbd>${k + 1}</kbd>${f}</button>`; }).join('')}</div>`;
     } else if (st.step === 2) {
       body = `<form class="type" id="tf"><input id="ans" lang="${LG.code}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="${LG.typeHint}" aria-label="Your answer"><button class="btn go" type="submit">Check</button></form><p class="note">${LG.typeNote}</p>`;
@@ -233,7 +242,7 @@ function qHTML() {
     const table = q.labels ? `<table class="par casetbl" aria-label="All forms">${q.labels.map((l, k) => q.forms[k] === undefined ? '' : `<tr class="${k === q.a2 ? 'hit' : q.forms[k] === st.pickF && q.forms[k] !== ans ? 'miss' : ''}"><td>${l}</td><td>${q.forms[k]}</td></tr>`).join('')}</table>` : '';
     const ok = one ? r.f : (r.a && r.f);
     // Objective feedback: what you answered, what is right, what exactly differs
-    const rk = shortName(right1), typed = st.mode === 'type';
+    const rk = shortName(right1), typed = M() === 'type';
     const useOf = o => o ? String(opt(o).use || '').trim() : '';
     const yourForm = one ? st.pickF : (st.pickF || '');
     const yourKind = one ? kindOfForm(q, st.pickF) : (st.p1 !== null && q.o1[st.p1] ? shortName(q.o1[st.p1]) : '');
@@ -268,7 +277,7 @@ ${ok ? `<p class="verdict ok">✓ Correct${one && String(rightShown).length > 14
   : `<p class="verdict bad">✗ Not correct</p>
 <dl class="cmp"><dt>You answered</dt><dd class="yours" lang="${LG.code}">${yourShown || '—'}${one && yourKind ? ` <span class="kind">${yourKind}</span>` : ''}</dd><dt>Correct</dt><dd class="right" lang="${LG.code}">${rightShown}${one && rightKind ? ` <span class="kind">${rightKind}</span>` : ''}</dd></dl>
 <p class="why"><b>The mistake:</b> ${mistake}</p>`}
-${alsoLine}<div class="links">${srsLine()}<button id="more" type="button" data-act="more" aria-expanded="${open}" aria-controls="panel"><span>${open ? 'Hide' : (ok ? 'Explain' : 'Why?')}</span></button>${window.GRReport ? '<button type="button" class="repbtn" data-act="report" aria-label="Report a problem with this sentence" title="Report a problem"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></button>' : ''}</div></div>
+${st.heard ? `<p class="heardl"><span aria-hidden="true">🎤</span> I heard: <i lang="${LG.code}">“${esc(st.heard)}”</i></p>` : ''}${alsoLine}<div class="links">${srsLine()}<button id="more" type="button" data-act="more" aria-expanded="${open}" aria-controls="panel"><span>${open ? 'Hide' : (ok ? 'Explain' : 'Why?')}</span></button>${window.GRReport ? '<button type="button" class="repbtn" data-act="report" aria-label="Report a problem with this sentence" title="Report a problem"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></button>' : ''}</div></div>
 <div class="panel ${open ? 'open' : ''}" id="panel" ${open ? '' : 'inert'}><div><div class="exp">
 <section><h3>In this sentence</h3>${reason ? `<p>${reason}</p>` : ''}<p class="idn">${q.en}</p>${q.tr ? `<p class="idn tr">${q.tr}</p>` : ''}</section>
 ${R[0] ? `<section><h3>The rule: ${R[0]}</h3><p>${R[1]}</p>${R[2] ? `<p class="idn">Example: <span lang="${LG.code}">${R[2]}</span></p>` : ''}</section>` : ''}
@@ -282,8 +291,81 @@ ${q.o1.length > 1 ? `<section><h3>The choices</h3><ul class="nots">${q.o1.map((o
     (first && st.reviewN ? `<p class="coachline rep">↻ ${st.reviewN} of these ${st.round.length} are sentences you got wrong before. Mistakes keep coming back in your grammar reviews until you get them right.</p>` : '');
   const enLine = st.step === 3 || st.en === 'always' || st.showEn ? `<p class="en">${q.en}</p>${q.tr && st.step === 3 ? `<p class="en tr">${q.tr}</p>` : ''}` : `<button class="entog" type="button" data-act="en">Show translation</button>`;
   return `${up}<div class="meta"><span>${st.wasMiss ? '<b class="repbadge">↻ Missed before</b> ' : ''}${st.step === 3 ? (EX.label ? EX.label(q) : (NAMES[q.t] || TOP[q.t])) + ' · ' + q.lv : ''}</span><span>${st.i + 1} / ${st.round.length}</span></div>
-${st.mode === 'listen' && st.step < 3 && TTS ? `<div class="listen"><button class="btn go" data-act="say">${LG.listen}</button><button class="btn" data-act="slow">Slower</button><span class="note">Pick the form you hear. The sentence appears after you answer.</span></div>` : `<p class="ru" lang="${LG.code}">${mark(a)}<span class="gap ${gc}">${gap}</span>${mark(b)}${st.step === 3 && window.GRVoice ? GRVoice.btn(spoken(q), LG.code) : ''}</p>${enLine}${st.mode === 'listen' && TTS ? `<p><button class="btn" data-act="say">Listen again</button></p>` : ''}`}
+${M() === 'listen' && st.step < 3 && TTS ? `<div class="listen"><button class="btn go" data-act="say">${LG.listen}</button><button class="btn" data-act="slow">Slower</button><span class="note">Pick the form you hear. The sentence appears after you answer.</span></div>` : `<p class="ru" lang="${LG.code}">${mark(a)}<span class="gap ${gc}">${gap}</span>${mark(b)}${st.step === 3 && window.GRVoice ? GRVoice.btn(spoken(q), LG.code) : ''}</p>${enLine}${M() === 'listen' && TTS ? `<p><button class="btn" data-act="say">Listen again</button></p>` : ''}`}
 ${one ? '' : `<div class="step"><h2><b>1</b> ${q.s1 || EX.step1}</h2><div class="opts">${b1}</div>${quick}</div>`}${s2}${exp}`;
+}
+
+// ---------- Speak: say the whole sentence with the missing form ----------
+// Recognition (Chrome, Edge) or a recording checked on the phone by Whisper decide which answer was said; with a recording only,
+// the answer is shown and you compare your recording with the voice. Two unclear tries, or no microphone, and you choose instead.
+const SAID = '(said aloud)';
+let speechP = null;
+function needSpeech() {
+  if (window.GRSpeech) return Promise.resolve(window.GRSpeech);
+  if (!speechP) speechP = new Promise(res => { const sc = document.createElement('script'); sc.src = LG.root + 'shared/speech.js'; sc.onload = () => res(window.GRSpeech || null); sc.onerror = () => { speechP = null; res(null); }; document.head.appendChild(sc); });
+  return speechP;
+}
+const MIC = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>';
+function sayHTML(q, one, ans) {
+  const S = window.GRSpeech;
+  if (!S) { needSpeech().then(() => { if (M() === 'say' && st.step === 2) { st.fx = ''; render(); } }); return '<p class="note">Getting the microphone ready…</p>'; }
+  if (S.mode() === 'none') { st.sayPick = true; return `<p class="note">This browser can’t use the microphone, so choose the answer instead.</p>` + optsHTML(q, one, ans); }
+  if (st.selfRec) {
+    const shown = one ? ans : (GP(q) ? optLabel(q.o1[q.a1]) + ' ' : '') + ans;
+    return `<div class="sayself"><p class="saybox" lang="${LG.code}">${esc(q.ru.split('___')[0])}<b>${shown}</b>${esc(q.ru.split('___')[1] || '')}</p>
+<div class="sp-rec"><button type="button" data-act="me">▶ You</button>${TTS ? '<button type="button" data-act="model">▶ The voice</button>' : ''}</div>
+<p class="sayq">Did you say <b lang="${LG.code}">${ans}</b>?</p>
+<div class="saybtns"><button class="btn go" type="button" data-act="selfok">✓ Yes</button><button class="btn" type="button" data-act="selfbad">✗ No, I said something else</button></div>
+${S.canCheck() ? `<p class="note"><button type="button" class="linkbtn" data-act="asr">Let the app check what you say · one-time download, about 40 MB</button></p>` : ''}${st.sayMsg ? `<p class="saymsg">${esc(st.sayMsg)}</p>` : ''}</div>`;
+  }
+  const how = S.mode() === 'check' ? 'Tap, then say the whole sentence. It stops by itself.' : 'Tap, say the whole sentence, then tap again to stop.';
+  return `<div class="sayit"><button type="button" class="micbig" data-act="mic">${MIC}<span class="ml">Say the sentence</span></button>
+<p class="saymsg" id="saymsg" aria-live="polite">${esc(st.sayMsg || how)}</p>
+<p class="note"><button type="button" class="linkbtn" data-act="saypick">Can’t speak now? Choose instead</button></p></div>`;
+}
+function optsHTML(q, one, ans) {
+  return `<div class="opts${st.fo.some(f => String(f).length > 14) ? ' long' : ''}">${st.fo.map((f, k) => `<button class="opt" data-act="f" data-k="${esc(f)}"><kbd>${k + 1}</kbd>${f}</button>`).join('')}</div>`;
+}
+function sayTargets(q) {
+  const one = ONE(), right = one ? [full(q), ...alsoOK(q, true)] : [q.forms[q.a2], ...alsoOK(q, false)];
+  const wrong = (one ? st.fo : [...new Set(q.forms)]).filter(f => !right.some(r => norm(r) === norm(f)));
+  return { right, wrong };
+}
+function heardIt(alts) {
+  const q = cur(), S = window.GRSpeech, T = sayTargets(q), f = S.said(alts, T.right, T.wrong);
+  st.heard = (f && f.heard) || (alts || []).find(Boolean) || '';
+  if (f) { pickF(f.said); return; }
+  st.sayTries++;
+  if (st.sayTries >= 2) { st.sayPick = true; st.sayMsg = ''; st.fx = ''; render(); const m = $('s2'); if (m) m.insertAdjacentHTML('afterbegin', `<p class="saymsg">I heard “${esc(st.heard)}”, but not the missing part, so choose it this time.</p>`); return; }
+  st.sayMsg = st.heard ? `I heard “${st.heard}”, but not the missing part. Try once more, a little slower.` : 'I didn’t catch anything. Try once more, a little closer to the phone.';
+  st.fx = ''; render();
+}
+async function mic(b) {
+  const S = window.GRSpeech; if (!S || st.step !== 2) return;
+  const msg = t => { st.sayMsg = t; const m = $('saymsg'); if (m) m.textContent = t; };
+  const lab = t => { const l = b.querySelector('.ml'); if (l) l.textContent = t; };
+  const i0 = st.i;
+  let r;
+  try {
+    r = await S.capture(b, LG.code, { keep: true, quiet: true, onBusy: msg, onState: x => {
+      if (x === 'listening') { lab('Listening…'); msg('Say the whole sentence now.'); }
+      else if (x === 'recording') { lab('Stop'); msg('Recording… say the whole sentence, then tap Stop.'); }
+      else if (x === 'checking' || x === 'done') { lab('Say the sentence'); }
+    } });
+  } catch (e) { lab('Say the sentence'); msg(e.message); return; }
+  if (!r || st.i !== i0 || st.step !== 2) return;   // this tap only ended the recording, or you moved on
+  if (r.alts) heardIt(r.alts);
+  else { st.selfRec = r; st.selfAudio = null; st.selfRight = sayTargets(cur()).right[0]; st.sayMsg = r.offline ? 'The app couldn’t check it right now (offline?), so compare it yourself.' : ''; st.fx = ''; render(); }
+}
+async function checkRec() {
+  const S = window.GRSpeech, R = st.selfRec, i0 = st.i; if (!S || !R) return;
+  const msg = t => { st.sayMsg = t; const m = document.querySelector('.sayself .saymsg') || (() => { const p = document.createElement('p'); p.className = 'saymsg'; const box = document.querySelector('.sayself'); if (box) box.appendChild(p); return p; })(); m.textContent = t; };
+  msg('Downloading the speech model…');
+  try {
+    const heard = await window.GRASR.transcribe(R.blob, LG.code, pct => msg(`Downloading the speech model… ${pct}%`));
+    if (st.i !== i0 || st.step !== 2) return;
+    st.selfRec = null; heardIt([heard]);
+  } catch (e) { msg('The speech model couldn’t be downloaded right now. Compare it yourself.'); }
 }
 
 function endHTML() {
@@ -342,7 +424,7 @@ function diagnose(q) {
   }
   if (GP(q)) {
     const p = optLabel(q.o1[q.a1]);
-    if (norm(f).startsWith(norm(p) + ' ') || st.mode === 'type') { const rest = norm(f).startsWith(norm(p) + ' ') ? f.slice(p.length + 1) : f; const k = kindOfForm(q, q.forms.find(x => norm(x) === norm(rest)) || ''); return { s: 'form', w: (q.labels && q.labels[q.a2]) || want, g: k || rest }; }
+    if (norm(f).startsWith(norm(p) + ' ') || M() === 'type') { const rest = norm(f).startsWith(norm(p) + ' ') ? f.slice(p.length + 1) : f; const k = kindOfForm(q, q.forms.find(x => norm(x) === norm(rest)) || ''); return { s: 'form', w: (q.labels && q.labels[q.a2]) || want, g: k || rest }; }
     return { s: 'prep', w: p, g: f.split(' ')[0] };
   }
   const k = kindOfForm(q, q.forms.find(x => norm(x) === norm(f)) || '');
@@ -356,7 +438,7 @@ function srsKey(q) {
 }
 function track(q, ok) {
   if (COACH) COACH.record(q.ex || EX.id, q.ot || q.t, ok, q.ru);
-  if (COACH && COACH.srs) { const typed = st.mode === 'type', k = ONE() ? 1 : 1.5; st.srsR = COACH.srs.answer(srsKey(q), ok, COACH.srs.speed(Date.now() - (st.t0 || 0), (typed ? 12000 : 8000) * k, (typed ? 40000 : 25000) * k), q.lv || (EX.levels || {})[q.ot || q.t]); }
+  if (COACH && COACH.srs) { const typed = M() === 'type' || M() === 'say', k = ONE() ? 1 : 1.5; st.srsR = COACH.srs.answer(srsKey(q), ok, COACH.srs.speed(Date.now() - (st.t0 || 0), (typed ? 12000 : 8000) * k, (typed ? 40000 : 25000) * k), q.lv || (EX.levels || {})[q.ot || q.t]); }
   if (COACH && COACH.logErr && !ok) { const d = diagnose(q); if (d) COACH.logErr(Object.assign({ l: q.ex || EX.id, t: q.ot || q.t, lv: q.lv, ru: q.ru, r: q.rule || '' }, d)); }
   seen.add(q.ru); LS.set(EX.id + '-seen', [...seen]);
   if (ok) miss.delete(q.ru); else miss.add(q.ru);
@@ -365,19 +447,19 @@ function track(q, ok) {
 }
 function pickA(k) {
   const q = cur(); st.p1 = k; st.res[st.i] = { a: k === q.a1 }; st.step = 2; st.fx = 'a'; render();
-  if (st.mode === 'type') { const i = $('ans'); if (i) i.focus({ preventScroll: true }); }
+  if (M() === 'type') { const i = $('ans'); if (i) i.focus({ preventScroll: true }); }
   reveal($('s2'));
 }
 function pickF(f) {
   const q = cur();
   if (ONE()) {
-    const ok = norm(f) === norm(full(q)) || (GP(q) && st.mode === 'type' && norm(f) === norm(q.forms[q.a2])) || isAlso(q, f, true) || (st.mode === 'type' && isAlso(q, f, false));
+    const ok = norm(f) === norm(full(q)) || (GP(q) && M() === 'type' && norm(f) === norm(q.forms[q.a2])) || isAlso(q, f, true) || (M() === 'type' && isAlso(q, f, false));
     st.p1 = q.a1; st.res[st.i] = { a: ok, f: ok };
   } else st.res[st.i].f = norm(f) === norm(q.forms[q.a2]) || isAlso(q, f, false);
   st.pickF = f; st.step = 3; st.fx = 'f'; st.doneAt = Date.now(); try { localStorage.setItem('gr-taphint', (+localStorage.getItem('gr-taphint') || 0) + 1); } catch (e) {}
   track(q, st.res[st.i].a && st.res[st.i].f);
   render();
-  if (window.GRVoice && st.mode !== 'listen') GRVoice.auto(spoken(q), LG.code);   // hear the whole sentence once it is answered
+  if (window.GRVoice && M() !== 'listen') { if (M() === 'say') GRVoice.say(spoken(q), LG.code); else GRVoice.auto(spoken(q), LG.code); }   // hear the whole sentence; after speaking it, always   // hear the whole sentence once it is answered
   const nx = $('next'); if (nx) nx.focus({ preventScroll: true });
   reveal($('exp'));
 }
@@ -392,6 +474,10 @@ function srsLine() {
 }
 function next() {
   if (st.busy) return; st.busy = true;
+  if (EX.adaptive && st.i + 1 >= st.round.length) {
+    const k = EX.adaptive.next(st.round.map((k, j) => ({ k, q: Q[k], r: st.res[j], mode: j === st.i ? M() : undefined, n: j === st.i ? (st.fo || []).length : undefined })));
+    if (k != null) st.round.push(k);
+  }
   const card = $('card');
   const go = () => {
     st.busy = false; st.i++; st.srsEasy = null; enterQ(); st.fx = 'card'; render();
@@ -435,6 +521,14 @@ $('card').addEventListener('click', e => {
   else if (a === 'easyundo' && st.srsR) { COACH.srs.restore(st.srsR.key, st.srsEasy); st.srsR = { card: COACH.srs.card(st.srsR.key), key: st.srsR.key }; st.srsEasy = null; st.fx = ''; render(); }
   else if (a === 'en') { st.showEn = true; render(); }
   else if (a === 'say' || a === 'slow') { const q = cur(); if (q) say(spoken(q), a === 'slow'); }
+  else if (a === 'mic') mic(b);
+  else if (a === 'begin' && EX.intro) { if (EX.begin) EX.begin(b.dataset.k); st.begun = true; newRound(); }
+  else if (a === 'saypick') { st.sayPick = true; st.fx = ''; render(); }
+  else if (a === 'selfok') pickF(st.selfRight);
+  else if (a === 'selfbad') pickF(SAID);
+  else if (a === 'me' && st.selfRec) { if (window.GRVoice) GRVoice.stop(); const au = st.selfAudio || (st.selfAudio = new Audio(st.selfRec.url)); au.setAttribute('playsinline', ''); au.currentTime = 0; au.play().catch(() => {}); }
+  else if (a === 'model') { const q = cur(); if (st.selfAudio) st.selfAudio.pause(); if (q) say(spoken(q)); }
+  else if (a === 'asr' && st.selfRec) checkRec();
   else if (a === 'level') setLevel(b.dataset.k);
   else if (a === 'up') { st.topic = 'smart'; savePrefs(); setLevel(b.dataset.k); }
 });
@@ -444,13 +538,13 @@ document.addEventListener('keydown', e => {
   const d = parseInt(e.key, 10);
   if (d >= 1 && d <= 9 && st.i < st.round.length) {
     if (st.step === 1 && st.o1[d - 1] !== undefined) pickA(st.o1[d - 1]);
-    else if (st.step === 2 && st.mode !== 'type' && st.fo[d - 1]) pickF(st.fo[d - 1]);
+    else if (st.step === 2 && M() !== 'type' && !(M() === 'say' && !st.sayPick) && st.fo[d - 1]) pickF(st.fo[d - 1]);
   }
 });
 $('topics').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setTopic(b.dataset.t); });
 $('lvls').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setLevel(b.dataset.l); });
 if ($('steps')) $('steps').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.steps = b.dataset.s; LS.set('gr-steps', st.steps); newRound(); });
-$('modes').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.mode = b.dataset.m; savePrefs(); render(); });
+$('modes').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.mode = b.dataset.m; savePrefs(); if (st.step === 2) { st.sayPick = false; st.selfRec = null; st.sayMsg = ''; } render(); });
 if ($('ens')) $('ens').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.en = b.dataset.e; LS.set('gr-en2', st.en); render(); });
 $('sizes').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.size = +b.dataset.n; LS.set('gr-size', st.size); newRound(); });
 
@@ -458,12 +552,18 @@ const prefs = LS.get(EX.id + '-prefs', {});
 const size = LS.get('gr-size', 10);
 const lvPref = LS.get(LG.levelKey, 'all');
 const hashFull = decodeURIComponent((location.hash || '').slice(1)), hashT = hashFull.split('/')[0], hashSub = hashFull.split('/')[1] || '';
-st = { level: lvPref === 'all' || LEVELS.some(l => l.code === lvPref) ? lvPref : 'all', topic: EX.lockTopic ? 'smart' : TOP[hashT] ? hashT : TOP[prefs.topic] ? prefs.topic : 'smart', mode: ['type', 'listen'].includes(prefs.mode) ? prefs.mode : 'pick', size: SIZES.includes(size) ? size : 10, round: [], i: 0, res: [], step: 1, o1: [], fo: [], p1: null, pickF: null, open: false, en: LS.get('gr-en2', 'always') === 'after' ? 'after' : 'always', showEn: false, steps: LS.get('gr-steps', 'one') === 'two' ? 'two' : 'one' };
+st = { level: lvPref === 'all' || LEVELS.some(l => l.code === lvPref) ? lvPref : 'all', topic: EX.lockTopic ? 'smart' : TOP[hashT] ? hashT : TOP[prefs.topic] ? prefs.topic : 'smart', mode: ['type', 'listen', 'say'].includes(prefs.mode) ? prefs.mode : 'pick', size: SIZES.includes(size) ? size : 10, round: [], i: 0, res: [], step: 1, o1: [], fo: [], p1: null, pickF: null, open: false, en: LS.get('gr-en2', 'always') === 'after' ? 'after' : 'always', showEn: false, steps: LS.get('gr-steps', 'one') === 'two' ? 'two' : 'one' };
 st.sub = !EX.lockTopic && st.topic === hashT && subOf(hashT, hashSub) ? hashSub : null;
 // a topic opened from a link: if your level filter leaves nothing in it, show every level
 if (TOP[hashT] && EX.topics[hashT] && !poolFor(st.topic).length) st.level = 'all';
 if (COACH && COACH.srs && !EX.multi) COACH.srs.seed(EX.id, Q);
+(function () {   // the Speak button (pages built before it existed), and Listen & speak sets the mode itself
+  const g = $('modes'); if (!g) return;
+  if (!g.querySelector('[data-m="say"]')) g.insertAdjacentHTML('beforeend', '<button id="m-say" data-m="say">Speak</button>');
+  if (EX.modeFor) { const sec = g.closest('.grp'); if (sec) sec.hidden = true; }
+})();
+if (st.mode === 'say' || EX.modeFor) needSpeech();
 newRound();
 try { if ('serviceWorker' in navigator && window.top === window && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register(LG.root + 'sw.js', { scope: LG.root }).catch(() => {})); } catch (e) {}
-window.__gr = { answer: () => full(cur()) };   // used by the automated tests
+window.__gr = { level: () => cur() && cur().lv, answer: () => full(cur()), sentence: () => spoken(cur()), mode: () => M(), forms: () => st.fo.slice() };   // used by the automated tests
 }

@@ -67,7 +67,7 @@
   if (VOC) plan.push(`<li><a href="../${VOC.href}"><b>Every day: flashcards</b><span>clear what’s due, then up to your new-card limit</span></a></li>`);
   weak.forEach(x => plan.push(`<li><a href="${href(x.L, x.t.k)}"><b>Focus: ${esc(en(x.t.name))}</b><span>${x.pct}% right lately · ${esc(short(x.L.ru))} · read the rule in the guide first</span></a></li>`));
   fresh.forEach(x => plan.push(`<li><a href="${href(x.L, x.t.k)}"><b>New at ${target}: ${esc(en(x.t.name))}</b><span>${esc(short(x.L.ru))}</span></a></li>`));
-  if (!LS.get(LG.placedKey || 'gr-placed', null) && est.answers < 40) plan.push(`<li><a href="../placement/"><b>Take the placement test</b><span>16 questions; it skips the topics you already know</span></a></li>`);
+  if (!LS.get(LG.placedKey || 'gr-placed', null) && est.answers < 40) plan.push(`<li><a href="../placement/"><b>Take the placement test</b><span>an adaptive test of 3–5 minutes; it skips the topics you already know</span></a></li>`);
   if (T.days >= 2 && avg < goal * 0.7) plan.push(`<li><a href="${LG.root || '../'}${LG.code && LG.code !== 'ru' ? LG.code + '/' : ''}#goal"><b>Make the goal fit your week</b><span>you averaged ${avg} a day against a goal of ${goal}. A smaller goal you hit every day beats a big one you miss</span></a></li>`);
   else if (T.days >= 4 && avg > goal * 1.4) plan.push(`<li><a href="${LG.root || '../'}${LG.code && LG.code !== 'ru' ? LG.code + '/' : ''}#goal"><b>Raise your daily goal</b><span>you averaged ${avg} a day, well above your goal of ${goal}</span></a></li>`);
   $('plan').innerHTML = `<ol class="tl plan">${plan.join('')}</ol>`;

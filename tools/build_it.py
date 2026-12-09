@@ -91,8 +91,8 @@ def multi(slug, builder, color, title, en, sub, desc, about, hide):
 multi('mix', 'buildMix', '#141414', 'Esercizio quotidiano', 'Daily mix', 'about 10 minutes of everything',
  'One short daily Italian session: grammar mistakes that are due, then the topics you most need, across every line.',
  '<h2>How the daily mix works</h2><div class="cols"><div><p>Each round starts with Italian grammar mistakes that are due again (they come back after 1, 3, 7 and 21 days). The rest is one recommended question from each of your weakest topics, across every line.</p></div><div><p>Every answer counts towards the same topic scores as the line pages, so the home page and the analysis stay up to date.</p></div></div>', False)
-multi('placement', 'buildPlacement', '#3d3d3d', 'Test di livello', 'Placement test', '16 questions, A1 to B2',
- 'Find your Italian grammar level in 16 questions.',
+multi('placement', 'buildPlacement', '#3d3d3d', 'Test di livello', 'Placement test', 'adapts to you · 3–5 minutes',
+ 'Find your Italian level with a test that adapts to your answers.',
  '<h2>How the test works</h2><div class="cols"><div><p>Four questions at each level from A1 to B2, easiest first, from all the Italian grammar lines. You pass a level with 3 of 4 right; the test places you at the highest level you pass in a row.</p></div><div><p>Your result sets your level on the home page, so recommended rounds start at the right place.</p></div></div>', True)
 
 

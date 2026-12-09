@@ -32,7 +32,7 @@
 
   let cards = [], byId = {}, forms = null;
   let srs = LS.get(K('srs'), {});
-  let cfg = Object.assign({ levels: LV.slice(), theme: 'all', dir: 'both', perDay: 20, auto: false, type: false, follow: true }, LS.get(K('settings'), {}));
+  let cfg = Object.assign({ levels: LV.slice(), theme: 'all', dir: 'both', perDay: 20, auto: false, type: false, follow: true, speak: true }, LS.get(K('settings'), {}));
   const saveCfg = () => LS.set(K('settings'), cfg);
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
   const endOfDay = () => { const d = new Date(); d.setHours(23, 59, 59, 999); return d.getTime(); };
@@ -313,7 +313,7 @@ ${following() ? (() => { const M = MEAS = measure(); return `<p class="fc-note">
   // learning step come only when nothing else is left.
   function pickNext() {
     const q = queue(S.scope), ready = q.learn.concat(q.review, q.newCards), other = ready.filter(k => k !== S.cur), pool = other.length ? other : ready;
-    S.cur = pool.length ? pool[Math.floor(Math.random() * pool.length)] : (q.ahead[0] || null); S.shown = false; S.q = q; S.typed = null; S.typedOk = null;
+    S.cur = pool.length ? pool[Math.floor(Math.random() * pool.length)] : (q.ahead[0] || null); S.shown = false; S.q = q; S.typed = null; S.typedOk = null; S.spoken = null; if (S.spokenAudio) { S.spokenAudio.pause(); S.spokenAudio = null; }
   }
   function info(c) {
     const g = { m: DE ? 'masculine' : 'masculine', f: 'feminine', n: 'neuter', pl: 'plural' }[c.gender] || '';
@@ -369,24 +369,78 @@ ${upn}<div class="fc-row fc-quiet"><a class="fc-btn" href="#decks">All decks</a>
     const front = d === 'r'
       ? `<p class="fc-term" lang="${L}">${esc(c.term)}</p><p class="fc-info">${esc(info(c))}</p>${TTS ? `<button class="fc-say" data-act="say" aria-label="Listen">▶</button>` : ''}`
       : `<p class="fc-mean">${esc(c.meaning)}</p><p class="fc-info">${esc(c.cat || '')}${c.cat ? ' · ' : ''}say it in ${LNAME}${DE && c.cat === 'noun' ? ', with der, die or das' : ''}</p>${cfg.type && !S.shown ? `<form class="fc-type" id="ftype"><input id="fans" lang="${L}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type it in ${DE ? 'German' : 'Russian'}"><button class="fc-btn">Check</button></form>` : ''}${S.typed ? typedView(c) : ''}`;
+    const micB = (cls, label) => SPEAKABLE() ? `<button type="button" class="${cls}" data-act="mic" aria-label="Say it aloud">${MICSVG}<span class="ml">${label}</span></button>` : '';
     const back = !S.shown ? '' : `<div class="fc-back-side">
-${d === 'r' ? `<p class="fc-mean">${esc(c.meaning)}</p>` : `<p class="fc-term" lang="${L}">${esc(c.term)}</p>${TTS ? `<button class="fc-say" data-act="say" aria-label="Listen">▶</button>` : ''}`}
+${d === 'r' ? `<p class="fc-mean">${esc(c.meaning)}</p>${cfg.speak ? `<div class="fc-sayback">${micB('fc-mic sm', 'Say it')}</div>` : ''}${spokenView()}` : `<p class="fc-term" lang="${L}">${esc(c.term)}</p><div class="fc-sayback">${TTS ? `<button class="fc-say" data-act="say" aria-label="Listen">▶</button>` : ''}${cfg.speak && !S.spoken ? micB('fc-mic sm', 'Say it') : ''}</div>${spokenView()}`}
 ${formTable(c)}
 ${c.ex ? `<div class="fc-sec fc-ex"><h4>Example${TTS ? ` <button class="fc-say sm" data-act="sayex" aria-label="Listen to the example">▶</button>` : ''}</h4><p lang="${L}">${esc(strip(c.ex))}</p>${c.exEn ? `<p class="fc-en">${esc(strip(c.exEn))}</p>` : ''}</div>` : ''}
 ${c.grammar || c.mistake || c.notes ? `<details class="fc-more"${LS.get(K('more-open'), false) ? ' open' : ''}><summary>${[c.grammar && 'Grammar', c.mistake && 'Watch out', c.notes && (/culture/i.test(c.notes) ? 'Culture note' : 'Note')].filter(Boolean).join(' · ')}</summary>
 ${c.grammar ? `<div class="fc-sec"><h4>Grammar</h4><p>${esc(c.grammar)}</p></div>` : ''}
 ${c.mistake ? `<div class="fc-sec"><h4>Watch out</h4><p>${esc(strip(c.mistake))}</p></div>` : ''}
 ${c.notes ? `<div class="fc-sec fc-notes"><p>${String(c.notes).split(/<br\s*\/?>/i).map(x => esc(strip(x))).join('</p><p>')}</p></div>` : ''}</details>` : ''}</div>`;
-    const sug = S.typed !== undefined && S.typed !== null && S.shown ? S.typedOk : 0;
+    const sug = S.shown && d === 'p' && S.spoken && S.spoken.ok ? S.spoken.ok : S.typed !== undefined && S.typed !== null && S.shown ? S.typedOk : 0;
     const btn = (r, cls, label) => `<button class="fc-rate ${cls}${sug === r ? ' sug' : ''}" data-act="rate" data-r="${r}"><b>${label}</b><small>${fmt(next(s, r, now, d, boostOf(c)).due - now)}</small></button>`;
     const hint = (+localStorage.getItem('gr-vtaps') || 0) < 6;
     frame('study', '', `<article class="fc-card${S.shown ? ' shown' : ''}" id="fcard"><div class="fc-meta"><span>${c.level}${c.theme && THEMES[c.theme] ? ' · ' + esc(String(THEMES[c.theme]).split(' · ').pop()) : ''}</span><span>${d === 'r' ? `${TL} → EN · recognise` : `EN → ${TL} · recall`}</span></div>
 <div class="fc-front">${front}</div>${back}<span class="fc-flash" aria-hidden="true"></span></article>
 ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe right Good, left Again' : 'Tap the card to see the answer · double-tap if you knew it'}</p>` : ''}
-<div class="fc-bottom">${S.shown ? `<div class="fc-rates">${btn(1, 'again', 'Again')}${btn(2, 'hard', 'Hard')}${btn(3, 'good', 'Good')}${btn(4, 'easy', 'Easy')}</div>` : '<button class="fc-show" data-act="show">Show answer</button>'}</div>`, { bare: true, head: studyHead(q, state === 'new' ? 'n' : state === 'review' ? 'r' : 'l', true) });
-    if (cfg.auto && !S.shown && d === 'r') say(c.term);
+<div class="fc-bottom">${S.shown ? `<div class="fc-rates">${btn(1, 'again', 'Again')}${btn(2, 'hard', 'Hard')}${btn(3, 'good', 'Good')}${btn(4, 'easy', 'Easy')}</div>` : d === 'p' && cfg.speak && SPEAKABLE() ? `<div class="fc-sayrow">${micB('fc-mic', 'Say it')}<button class="fc-show" data-act="show">Show answer</button></div><p class="fc-saymsg" id="fsaymsg" aria-live="polite"></p>` : '<button class="fc-show" data-act="show">Show answer</button>'}</div>`, { bare: true, head: studyHead(q, state === 'new' ? 'n' : state === 'review' ? 'r' : 'l', true) });
+    if (cfg.auto && !S.shown && d === 'r' && (!window.GRVoice || !GRVoice.ready || GRVoice.ready())) say(c.term);   // iPhone: not before the first tap on the page
+    if (cfg.speak && !window.GRSpeech) needSpeech().then(() => { if (document.body.dataset.view === 'study' && S.cur && !document.querySelector('[data-act="mic"]') && SPEAKABLE()) viewStudy(); });
     if ($('fans')) setTimeout(() => $('fans').focus(), 50);
     bindSwipe();
+  }
+  // ---------- speaking: say the word aloud (EN → target cards before the answer, the other cards after it) ----------
+  // Recognition (Chrome, Edge) or Whisper on the phone checks it and suggests a rating; with a recording only you compare by ear.
+  let speechP = null;
+  const MICSVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>';
+  function needSpeech() {
+    if (window.GRSpeech) return Promise.resolve(window.GRSpeech);
+    if (!speechP) speechP = new Promise(res => {
+      const v = document.querySelector('script[src*="shared/voice.js"]'), sc = document.createElement('script');
+      sc.src = v ? v.getAttribute('src').replace('voice.js', 'speech.js') : '../../shared/speech.js';
+      sc.onload = () => res(window.GRSpeech || null); sc.onerror = () => { speechP = null; res(null); }; document.head.appendChild(sc);
+    });
+    return speechP;
+  }
+  const SPEAKABLE = () => !!(window.GRSpeech && window.GRSpeech.mode() !== 'none');
+  function spokenView() {
+    const p = S.spoken; if (!p) return '';
+    const me = p.url ? ` <button type="button" class="fc-me" data-act="me">▶ You</button>` : '';
+    if (p.self) return `<p class="fc-typed">Your recording:${me} · compare it with the voice${TTS ? ' (▶)' : ''}.${window.GRSpeech && GRSpeech.canCheck() ? ` <button type="button" class="fc-link" data-act="asr">Let the app check it · one-time download, about 40 MB</button>` : ''}</p>`;
+    const msg = p.ok === 3 ? '✓ You said it' : p.art ? 'Almost: say the article too' : p.ok === 2 ? 'Nearly' : 'Not quite';
+    return `<p class="fc-typed ${p.ok === 3 ? 'ok' : 'no'}">${msg}${p.heard ? ` · heard “<span lang="${L}">${esc(p.heard)}</span>”` : ''}${me}</p>`;
+  }
+  function judge(c, alts, url) {
+    const G = window.GRSpeech, want = String(c.term).replace(/\s*[(\[].*?[)\]]\s*/g, ' ').split(/[;,/]/)[0].trim();
+    const full = G.score(want, alts), bare = DE ? want.replace(/^(der|die|das) /i, '') : want, b = bare !== want ? G.score(bare, alts) : null;
+    const art = !!(b && b.pct === 100 && full.pct < 100);
+    return { ok: full.pct >= 80 ? 3 : art || full.pct >= 50 ? 2 : 1, art, heard: (full.pct >= (b ? b.pct : 0) ? full : b).heard, url };
+  }
+  async function mic(b) {
+    const G = await needSpeech(); if (!G || !S.cur) return;
+    const key = S.cur, c = byId[key.split('|')[0]];
+    const msg = t => { const m = $('fsaymsg'); if (m) m.textContent = t; };
+    const lab = t => { const l = b.querySelector('.ml'); if (l) l.textContent = t; };
+    let r;
+    try {
+      r = await G.capture(b, L, { keep: true, quiet: true, onBusy: msg, onState: x => {
+        if (x === 'listening') { lab('Listening…'); msg(`Say it in ${LNAME}.`); }
+        else if (x === 'recording') { lab('Stop'); msg(`Recording… say it in ${LNAME}, then tap Stop.`); }
+        else lab('Say it');
+      } });
+    } catch (e) { lab('Say it'); msg(e.message); if (S.shown) { const p = document.createElement('p'); p.className = 'fc-typed no'; p.textContent = e.message; b.after(p); } return; }
+    if (!r || S.cur !== key) return;
+    S.spoken = r.alts ? judge(c, r.alts, r.url) : { self: true, url: r.url, blob: r.blob };
+    const wasShown = S.shown; S.shown = true; viewStudy();
+    if (!wasShown || key.endsWith('|r')) say(c.term);   // then hear it said right
+  }
+  async function checkRec() {
+    const p = S.spoken, key = S.cur; if (!p || !p.blob || !window.GRASR) return;
+    const c = byId[key.split('|')[0]], el = document.querySelector('.fc-typed');
+    const msg = t => { if (el) el.textContent = t; };
+    try { const heard = await GRASR.transcribe(p.blob, L, pct => msg(`Downloading the speech model… ${pct}%`)); if (S.cur !== key) return; S.spoken = judge(c, [heard], p.url); viewStudy(); }
+    catch (e) { msg('The speech model couldn’t be downloaded right now. Compare it yourself.'); }
   }
   // typed answers (production cards): compare, ignoring stress marks, ё/е, ß/ss and letter case
   const tnorm = t => fold(t).replace(/[.!?,;:]/g, '').replace(/\s+/g, ' ').trim();
@@ -570,6 +624,7 @@ ${ret ? `<p class="fc-note">Retired ${dueDate(Math.max(...['r', 'p'].map(d => (s
 <label class="fc-lab">Theme</label><select id="sth" class="fc-select"><option value="all">All themes</option>${Object.keys(THEMES).filter(t => themeCounts[t]).map(t => `<option value="${t}" ${cfg.theme === t ? 'selected' : ''}>${esc(String(THEMES[t]).split(' · ').pop())} (${themeCounts[t]})</option>`).join('')}</select>
 <label class="fc-check"><input type="checkbox" id="stype" ${cfg.type ? 'checked' : ''}> Type the answer on EN → ${TL} cards</label>
 <label class="fc-check"><input type="checkbox" id="sauto" ${cfg.auto ? 'checked' : ''}> Read ${LNAME} words aloud automatically</label>
+<label class="fc-check"><input type="checkbox" id="sspeak" ${cfg.speak ? 'checked' : ''}> Say the words aloud: a 🎤 button on EN → ${TL} cards before the answer, and on the other cards after it</label>
 <p class="fc-note"><b>${TL} → EN (recognise)</b> is the easier direction: steps 1 and 10 minutes, then 1 day, “Easy” 4 days. <b>EN → ${TL} (recall)</b> is harder, so it has an extra 1-hour step, starts with a lower ease, “Easy” gives 3 days and intervals grow a little more slowly. A word’s EN → ${TL} card only appears once you recognise it reliably (its ${TL} → EN card is due in ${UNLOCK} days or more).</p></section>
 <section class="fc-panel"><h3>Words that are too easy</h3><p class="fc-note">Retire every word of a level you haven’t started yet: they stop coming up in Study and count as known. Retire single words from a card (Retire) or from Browse; the Retired filter in Browse brings them back.</p>
 <div class="fc-row" id="sret">${LV.map(l => { const n = cards.filter(c => c.level === l && status(c) === 'new' && !isMine(c)).length; return n ? `<button class="fc-btn" data-lv="${l}">${l} · ${n} new</button>` : ''; }).join('')}</div><p class="fc-msg" id="sretm">${(() => { const n = cards.filter(isRet).length; return n ? `${n} word${n === 1 ? '' : 's'} retired.` : ''; })()}</p></section>
@@ -594,6 +649,7 @@ ${ret ? `<p class="fc-note">Retired ${dueDate(Math.max(...['r', 'p'].map(d => (s
       $('sretm').textContent = `Retired ${n} ${l} word${n === 1 ? '' : 's'}. Browse › Retired brings them back.`;
     });
     $('sauto').addEventListener('change', () => { cfg.auto = $('sauto').checked; saveCfg(); });
+    $('sspeak').addEventListener('change', () => { cfg.speak = $('sspeak').checked; saveCfg(); });
     $('stype').addEventListener('change', () => { cfg.type = $('stype').checked; saveCfg(); });
     let st2 = null;
     $('at').addEventListener('input', () => { clearTimeout(st2); const w = $('at').value.trim(); if (w.length < 2 || !window.GRMeanings) { $('asug').innerHTML = ''; return; } st2 = setTimeout(() => { if (!$('asug')) return; $('asug').innerHTML = '<span class="lk-wait">Finding meanings…</span>'; GRMeanings.suggest(L, w, []).then(r => { if ($('at') && $('asug') && $('at').value.trim() === w) GRMeanings.chips($('asug'), r, m => { $('am').value = m; }, lemma => { $('at').value = lemma; $('at').dispatchEvent(new Event('input')); }); }); }, 600); });
@@ -668,6 +724,9 @@ ${ret ? `<p class="fc-note">Retired ${dueDate(Math.max(...['r', 'p'].map(d => (s
     else if (a === 'undo') undo();
     else if (a === 'retire') retireCur();
     else if (a === 'say' && c) say(c.term);
+    else if (a === 'mic') mic(b);
+    else if (a === 'asr') checkRec();
+    else if (a === 'me' && S.spoken && S.spoken.url) { if (window.GRVoice) GRVoice.stop(); const au = S.spokenAudio || (S.spokenAudio = new Audio(S.spoken.url)); au.setAttribute('playsinline', ''); au.currentTime = 0; au.play().catch(() => {}); }
     else if (a === 'sayex' && c) say(c.ex);
     else if (a === 'saycard') { const m = location.hash.match(/card=(.+)/); if (m) say(byId[decodeURIComponent(m[1])].term); }
     else if (a === 'more') { const d = dayInfo(); d.extra = (d.extra || 0) + 10; LS.set(K('day'), d); const sc = S && S.scope ? S.scope : ''; location.hash = sc ? '#study=' + sc : '#study'; route(); }

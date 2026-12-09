@@ -61,34 +61,96 @@ window.GRVoice = (function () {
   };
   // Chrome stops long utterances after about 15 seconds, so long texts are read sentence by sentence.
   const chunks = s => s.length < 180 ? [s] : (s.match(/[^.!?…;:]+[.!?…;:]*[»”"]?\s*/g) || [s]).reduce((a, p) => { if (a.length && (a[a.length - 1] + p).length < 180) a[a.length - 1] += p; else a.push(p); return a; }, []).map(x => x.trim()).filter(Boolean);
-  let playing = null, keep = null;
+  // ---------- iPhone and iPad: sound that is heard ----------
+  // 1. The ring/silent switch mutes a page's speech unless the page asks for the media sound: navigator.audioSession
+  //    (iOS 17+) set to "playback"; older iOS gets a moment of silence through an <audio> element inside the tap.
+  // 2. WebKit only lets a page speak after it has spoken once inside a tap, so the first tap on a page speaks a silent space.
+  // 3. Safari drops speech queued straight after speechSynthesis.cancel(), so speech waits a moment when something was cut off.
+  // 4. Safari can leave the synthesizer stuck (after the app was in the background, or with a voice it can't use):
+  //    speech that hasn't started after 2.5 s is reset and tried once more with the default voice.
+  const UA = navigator.userAgent || '';
+  const IOS = /iP(hone|ad|od)/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const WEBKIT = IOS || (/Safari\//.test(UA) && !/Chrome|Chromium|CriOS|Edg|OPR|Firefox|Android/.test(UA));
+  const STANDALONE = (navigator.standalone === true) || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  let micOpen = false, hush = null, primed = false, primeLive = false;
+  function sessionType(t) { try { const a = navigator.audioSession; if (a && a.type !== t) a.type = t; } catch (e) {} }
+  function hushWav() {
+    const n = 400, dv = new DataView(new ArrayBuffer(44 + n)), w = (o, t) => [...t].forEach((c, i) => dv.setUint8(o + i, c.charCodeAt(0)));
+    w(0, 'RIFF'); dv.setUint32(4, 36 + n, true); w(8, 'WAVE'); w(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+    dv.setUint32(24, 8000, true); dv.setUint32(28, 8000, true); dv.setUint16(32, 1, true); dv.setUint16(34, 8, true); w(36, 'data'); dv.setUint32(40, n, true);
+    for (let i = 0; i < n; i++) dv.setUint8(44 + i, 128);
+    let b = ''; new Uint8Array(dv.buffer).forEach(x => { b += String.fromCharCode(x); }); return 'data:audio/wav;base64,' + btoa(b);
+  }
+  function media() {   // ask for the media sound before anything is spoken (not while the microphone is open)
+    if (!IOS || micOpen) return;
+    sessionType('playback');
+    if (!navigator.audioSession) { try { if (!hush) { hush = new Audio(hushWav()); hush.setAttribute('playsinline', ''); hush.preload = 'auto'; } hush.currentTime = 0; const p = hush.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+  }
+  function wake() {   // runs at the start of every tap, before the page's own handlers
+    if (!TTS || !IOS) return;
+    media();
+    try { if (speechSynthesis.paused) speechSynthesis.resume(); } catch (e) {}
+    if (primed) return; primed = true;
+    try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; held.add(u); primeLive = true; u.onend = u.onerror = () => { held.delete(u); primeLive = false; }; speechSynthesis.speak(u); } catch (e) { primeLive = false; }
+  }
+  ['touchend', 'click', 'keydown'].forEach(t => document.addEventListener(t, wake, { capture: true, passive: true }));
+  // the microphone is opened and closed by shared/speech.js: iOS needs "play-and-record" while it listens
+  function mic(open) { micOpen = !!open; if (IOS) sessionType(open ? 'play-and-record' : 'playback'); }
+
+  // ---------- speaking ----------
+  let playing = null, keep = null, warned = false;
+  const held = new Set();   // utterances stay referenced until they end, or the browser may drop them unheard
   function mark(btn, on) { if (btn) btn.classList.toggle('on', on); }
+  function finish(me) { if (playing !== me) return; mark(me.btn, false); playing = null; clearInterval(keep); clearTimeout(me.dog); }
+  function busy() { try { return (speechSynthesis.speaking || speechSynthesis.pending) && !(primeLive && !playing); } catch (e) { return false; } }
   function stop() {
-    if (!TTS) return;
-    try { speechSynthesis.cancel(); } catch (e) {}
-    if (playing) { mark(playing.btn, false); playing = null; }
+    if (!TTS) return false;
+    const cut = busy();
+    if (playing) { clearTimeout(playing.dog); mark(playing.btn, false); playing = null; }
+    if (cut) { try { speechSynthesis.cancel(); } catch (e) {} }
     clearInterval(keep);
+    return cut;
+  }
+  function hint(lang) {
+    if (warned || !voices(lang).length) return; warned = true;
+    const n = document.createElement('div'); n.className = 'vhint'; n.setAttribute('role', 'status');
+    n.innerHTML = `Can’t hear the voice? ${IOS ? 'Turn the volume up, close and reopen the app, or ' : ''}pick another voice in <button type="button" data-voice-open>Voice settings</button>.`;
+    document.body.appendChild(n); setTimeout(() => n.remove(), 9000);
+  }
+  function speakParts(me, parts, lang, v, rate, o, attempt) {
+    parts.forEach((p, i) => {
+      const u = new SpeechSynthesisUtterance(p), last = i === parts.length - 1;
+      u.lang = v && !attempt ? v.lang.replace('_', '-') : (LOC[lang] || lang);
+      if (v && !attempt) { try { u.voice = v; } catch (e) {} }
+      u.rate = rate; held.add(u);
+      u.onstart = () => { if (playing === me) me.started = true; };
+      // onend only when this text finished by itself (not when it was stopped or replaced), so read-aloud chains stop cleanly
+      u.onend = () => { held.delete(u); if (last && playing === me) { finish(me); if (o.onend) o.onend(); } };
+      u.onerror = e => { held.delete(u); if (last && playing === me && !/interrupted|canceled/.test((e && e.error) || '')) { if (!me.started && !attempt) retry(me, parts, lang, v, rate, o); else finish(me); } };
+      speechSynthesis.speak(u);
+    });
+    try { if (speechSynthesis.paused) speechSynthesis.resume(); } catch (e) {}
+    clearTimeout(me.dog);
+    me.dog = setTimeout(() => { if (playing !== me || me.started) return; if (!attempt) retry(me, parts, lang, v, rate, o); else { finish(me); hint(lang); } }, 2500);
+  }
+  function retry(me, parts, lang, v, rate, o) {
+    clearTimeout(me.dog);
+    try { speechSynthesis.cancel(); } catch (e) {}
+    setTimeout(() => { if (playing === me) speakParts(me, parts, lang, v, rate, o, 1); }, 150);
   }
   function say(text, lang, o) {
     o = o || {}; lang = lang || cur();
     if (!TTS) return false;
     const s = clean(text, lang); if (!s) return false;
-    stop();
+    media();
+    const cut = stop();
     const v = pick(lang), set = opts(), rate = Math.max(0.5, Math.min(1.5, (+set.rate || 1) * (+o.rate || 1) * (o.slow ? 0.7 : 1) * (lang === 'ru' || lang === 'uk' ? 0.95 : 1)));
-    const parts = chunks(s), me = { btn: o.btn || null };
+    const parts = chunks(s), me = { btn: o.btn || null, started: false };
     playing = me; mark(me.btn, true);
-    parts.forEach((p, i) => {
-      const u = new SpeechSynthesisUtterance(p);
-      u.lang = v ? v.lang.replace('_', '-') : (LOC[lang] || lang); if (v) { try { u.voice = v; } catch (e) {} } u.rate = rate;
-      if (i === parts.length - 1) {
-        // onend only when this text finished by itself (not when it was stopped or replaced), so read-aloud chains stop cleanly
-        u.onend = () => { if (playing !== me) return; mark(me.btn, false); playing = null; clearInterval(keep); if (o.onend) o.onend(); };
-        u.onerror = () => { if (playing === me) { mark(me.btn, false); playing = null; clearInterval(keep); } };
-      }
-      speechSynthesis.speak(u);
-    });
+    const go = () => { if (playing === me) speakParts(me, parts, lang, v, rate, o, 0); };
+    if (cut && WEBKIT) setTimeout(go, 120); else go();
     // Chrome on desktop pauses long queues; a resume every few seconds keeps it going
-    keep = setInterval(() => { try { if (!speechSynthesis.speaking) clearInterval(keep); else if (speechSynthesis.paused) speechSynthesis.resume(); } catch (e) { clearInterval(keep); } }, 5000);
+    keep = setInterval(() => { try { if (!speechSynthesis.speaking && !speechSynthesis.pending) clearInterval(keep); else if (speechSynthesis.paused) speechSynthesis.resume(); } catch (e) { clearInterval(keep); } }, 5000);
     return true;
   }
   function auto(text, lang) { if (opts().auto) return say(text, lang); return false; }
@@ -116,8 +178,24 @@ window.GRVoice = (function () {
 ${acc.length > 1 ? `<label class="vrow vcol"><span>Accent</span><select id="vacc">${acc.map(([c, n]) => `<option value="${c}" ${(d[L + '-acc'] || LOC[L]) === c ? 'selected' : ''}>${n}</option>`).join('')}</select></label>` : ''}
 ${vs.length ? `<label class="vrow vcol"><span>Voice</span><select id="vsel">${vs.map(x => `<option value="${esc(x.voiceURI || x.name)}" ${v && x === v ? 'selected' : ''}>${esc(x.name)}${x.lang ? ' · ' + esc(x.lang) : ''}</option>`).join('')}</select></label>` : ''}
 ${none}
+${asrRow()}
 ${TTS && vs.length ? `<p class="vbtns"><button type="button" class="btn" data-v="test">▶ Try it</button><button type="button" class="btn" data-v="slow">Slower</button></p>
 <p class="vnote">Tap <span class="vmini">${ICON}</span> next to any sentence to hear it; tap it again to hear it slowly. Voices called Premium, Enhanced or Natural sound best: on an iPhone you can download them under Settings → Accessibility → Spoken Content → Voices.</p>` : ''}`;
+  }
+  // Speaking check: Chrome and Edge recognise speech themselves; iPhone, iPad and Firefox record, and Whisper (about 40 MB,
+  // downloaded once, then on the device) checks what you said. Turned on here or from the first recording.
+  const NEEDS_ASR = IOS || !(window.SpeechRecognition || window.webkitSpeechRecognition);
+  const asrOn = () => { try { return localStorage.getItem('gr-asr') === '"on"'; } catch (e) { return false; } };
+  function asrRow() {
+    if (!NEEDS_ASR) return '';
+    return `<div class="vrow vcol"><span>Speaking check</span><p class="vnote" id="vasr" style="margin:0">${asrOn() ? 'On: what you say is checked on this device ✓' : `When you speak (Speak mode, flashcards, shadowing), the app records you. To have your words checked too, download the speech model once (about 40 MB, Wi-Fi is best). It then works offline. <button type="button" class="btn" data-v="asr" style="margin-top:6px">Download</button>`}</p></div>`;
+  }
+  function asrLoad() {
+    const n = () => pop && pop.querySelector('#vasr');
+    const go = () => window.GRASR.load(pct => { const x = n(); if (x) x.textContent = `Downloading… ${pct}%`; }).then(() => { const x = n(); if (x) x.textContent = 'On: what you say is checked on this device ✓'; }).catch(() => { const x = n(); if (x) x.textContent = 'The download didn’t work. Check the connection and try again.'; });
+    if (window.GRASR) return go();
+    const v = document.querySelector('script[src*="shared/voice.js"]'), sc = document.createElement('script');
+    sc.src = v ? v.getAttribute('src').replace('voice.js', 'speech.js') : '../shared/speech.js'; sc.onload = go; document.head.appendChild(sc);
   }
   let pop = null, anchor = null;
   function refresh() { if (pop && !pop.hidden) pop.innerHTML = panelHTML(); headerIcon(); }
@@ -139,7 +217,7 @@ ${TTS && vs.length ? `<p class="vbtns"><button type="button" class="btn" data-v=
       pop.addEventListener('click', e => {
         const b = e.target.closest('[data-v]'); if (!b) return;
         const k = b.dataset.v, L = cur();
-        if (k === 'close') close(); else if (k === 'test') say(SAMPLE[L] || 'Hello', L); else if (k === 'slow') say(SAMPLE[L] || 'Hello', L, { slow: true });
+        if (k === 'close') close(); else if (k === 'asr') { b.disabled = true; asrLoad(); } else if (k === 'test') say(SAMPLE[L] || 'Hello', L); else if (k === 'slow') say(SAMPLE[L] || 'Hello', L, { slow: true });
       });
       document.addEventListener('click', e => { if (pop && !pop.hidden && !pop.contains(e.target) && !(anchor && anchor.contains(e.target))) close(); });
       document.addEventListener('keydown', e => { if (e.key === 'Escape' && pop && !pop.hidden) close(); });
@@ -196,9 +274,11 @@ ${TTS && vs.length ? `<p class="vbtns"><button type="button" class="btn" data-v=
 .vbtns{display:flex;gap:8px;margin:10px 0 4px}
 .vnote{color:var(--mute,#6b6b72);font-size:13px;margin:8px 0 0}
 .vmini{display:inline-grid;vertical-align:-4px}
-.vsay.vex{width:28px;height:28px;margin:0 6px}.vsay.vex svg{width:15px;height:15px}`;
+.vsay.vex{width:28px;height:28px;margin:0 6px}.vsay.vex svg{width:15px;height:15px}
+.vhint{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:70;max-width:460px;margin:0 auto;background:var(--ink,#1b1b1f);color:#fff;border-radius:12px;padding:10px 14px;font:14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.vhint button{border:0;background:none;color:inherit;font:inherit;text-decoration:underline;padding:0;cursor:pointer}`;
   document.head.appendChild(css);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 
-  return { tts: TTS, say, auto, stop, btn, open, voices, pick, settings: opts, sample: l => SAMPLE[l || cur()] };
+  return { tts: TTS, say, auto, stop, btn, open, voices, pick, settings: opts, sample: l => SAMPLE[l || cur()], mic, ios: IOS, standalone: STANDALONE, speaking: () => !!playing, ready: () => !IOS || primed };
 })();

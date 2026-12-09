@@ -89,8 +89,8 @@ def multi(slug, builder, color, title, en, sub, desc, about, hide):
 multi('mix', 'buildMix', '#141414', 'Täglicher Mix', 'Daily mix', 'about 10 minutes of everything',
  'One short daily German session: grammar mistakes that are due, then the topics you most need, across every line.',
  '<h2>How the daily mix works</h2><div class="cols"><div><p>Each round starts with German grammar mistakes that are due again (they come back after 1, 3, 7 and 21 days). The rest is one recommended question from each line in turn, starting with the lines that have the most topics left to learn.</p></div><div><p>Your level filter applies here too. Answers count toward each line’s progress, your daily goal and your streak.</p></div></div>', False)
-multi('placement', 'buildPlacement', '#3d3d3d', 'Einstufungstest', 'Placement test', '16 questions, A1 to B2',
- 'Find your German grammar level in 16 questions.',
+multi('placement', 'buildPlacement', '#3d3d3d', 'Einstufungstest', 'Placement test', 'adapts to you · 3–5 minutes',
+ 'Find your German level with a test that adapts to your answers.',
  '<h2>How the test works</h2><div class="cols"><div><p>Four questions at each level from A1 to B2, easiest first, from all the German grammar lines. You pass a level with 3 of 4 right; the test places you at the highest level you pass without a gap.</p></div><div><p>If you accept the result, your German level is set to the next one up, and topics at and below your level are marked as known. Your Russian progress isn’t touched.</p></div></div>', True)
 
 # ---------- Sätze and Tabellen (shared scripts from sentences/ and tables/) ----------

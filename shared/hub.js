@@ -125,7 +125,7 @@
   }
   function suggestions(est) {
     const out = [], lvl = level(), target = lvl !== 'all' ? lvl : (est.working || 'A1'), v = vocab();
-    if (!LS.get(H.placedKey, null) && est.answers < 40) out.push({ c: '#1b1b1f', n: '?', title: 'Find your level', why: 'Placement test: 16 questions, skips what you already know', href: 'placement/' });
+    if (!LS.get(H.placedKey, null) && est.answers < 40) out.push({ c: '#1b1b1f', n: '?', title: 'Find your level', why: 'An adaptive test (3–5 minutes): grammar, listening and words', href: 'placement/' });
     const dueN = GRAM.reduce((a, L) => a + C.dueReviews(L.id).length, 0);
     const rv = reviews();
     out.push({ c: '#1b1b1f', n: '★', title: 'Daily mix', why: rv.L ? mixWhy(rv, dueN) : (dueN ? `${dueN} mistake${dueN > 1 ? 's' : ''} to review, then` : 'About 10 minutes:') + ' your weakest grammar', href: 'mix/' });
@@ -155,6 +155,9 @@
     const bx = GENUS ? LS.get(H.read + (GENUS.practice === 'harmony' ? 'uyum' : 'genus') + '-box', {}) : {}, gr = Object.values(bx).filter(b => b === 0).length;
     return { g: gm.size, gdue, f: fm.size, n: gr };
   }
+  // ---------- Listen & speak: the daily mix's spoken session (mix/#speak) ----------
+  const SPK = H.code === 'ru' ? 'speak' : H.code + '-speak';
+  const speakStep = done => ({ title: 'Listen & speak', why: 'Hear 4 sentences and say 4 aloud · about 5 minutes', href: 'mix/#speak', done: done(SPK), keys: [H.read + 'done-' + SPK] });
   // ---------- today's session: a short fixed plan, ticked off from what you did today ----------
   const withS = h => h.includes('#') ? h.replace('#', '?s=1#') : h + '?s=1';
   function session(v) {
@@ -170,6 +173,7 @@
     if (CHAL && (rv.C || rvDone(CHAL.id))) steps.push({ title: rv.C ? `Review ${plural(rv.C, 'harder task')}` : 'Harder tasks reviewed', why: 'Kinds of task due again today', href: CHAL.href + '#due', done: !rv.C, keys: [H.read + 'done-' + CHAL.id] });
     if (SENT && (rv.S || rvDone(SENT.id))) steps.push({ title: rv.S ? `Review ${plural(rv.S, 'sentence')}` : 'Sentences reviewed', why: 'Sentences due again today', href: SENT.href + '#due', done: !rv.S, keys: [H.read + 'done-' + SENT.id] });
     if (CLOZE) steps.push({ title: 'Words in context', why: '10 sentences with your words', href: CLOZE.href, done: done(CLOZE.id), keys: [H.read + 'done-' + CLOZE.id] });
+    steps.push(speakStep(done));
     const nt = nextText();
     if (READ) steps.push({ title: nt ? `Read: ${nt.title}` : 'Read a text', why: nt ? `${nt.lv} · tap any word, listen sentence by sentence` : 'Any text you like', href: nt ? `reader/#t=${encodeURIComponent(nt.id)}` : 'reader/', done: done('read') || done('dict'), keys: [H.read + 'done-read', H.read + 'done-dict'], lang: nt ? H.code : '' });
     // last: go over the mistakes, including the ones from the steps above
@@ -286,6 +290,8 @@
       rows.push({ title: `Unit ${unitNo(u)} · ${nxT}`, why: moved ? `You moved on today ✓ · ${S.done} of ${S.total} steps · carry on if you like` : `${u.title} · ${S.done} of ${S.total} steps`, href: K.stepHref(u, nx), done: moved, keep: true, unit: u, k: S.steps.indexOf(nx), lang: nx.kind === 'lesson' || nx.kind === 'read' ? H.code : '' });
       if (!moved) plan.push({ title: `Unit ${unitNo(u)} · ${nxT}`, href: K.stepHref(u, nx), keys: [K.P + 'course-day'] });
     }
+    // Listen & speak: 8 sentences from the mix, every day (hear four, say four)
+    { const sp = speakStep(k => done(H.read + 'done-' + k)); rows.push(sp); if (!sp.done) plan.push({ title: sp.title, href: sp.href, keys: sp.keys }); }
     // today's text: read today (it stays ticked), or the next one that isn't your unit's own text (that one is a unit step)
     const readToday = LS.get(H.read + 'read-today', null), tt = readToday && readToday.day === today && TEXTS.find(x => x.id === readToday.id) || nextText(u && u.read);
     if (READ && tt) {
@@ -531,7 +537,7 @@ ${wp ? `<p class="note">Working on <b>${est.working}</b>: ${wp.solid} of ${wp.to
       ['analysis/', 'Where you need help', est.answers >= 25 ? 'Your weak topics, typical mix-ups and a plan' : 'A diagnosis from all your answers'],
       ['review/', 'Weekly review', 'This week against last, and a plan'],
       [EXAM ? EXAM.href : 'exam/', `Mock exam · ${H.examName}`, exams[0] ? `Last: ${exams[0].level} · ${exams[0].pct}% ${exams[0].pass ? 'passed' : ''}` : 'Timed, A1 to C1'],
-      ['placement/', 'Placement test', LS.get(H.placedKey, null) ? 'Retake it to update your level' : 'Find your level in 16 questions'],
+      ['placement/', 'Placement test', LS.get(H.placedKey, null) ? 'Retake it to update your level' : 'Find your level: an adaptive test, 3–5 minutes'],
       ...(K ? [['mix/#checkup', 'Check-up', 'Two questions from every topic the app knows least about']] : [])
     ].map(([h, t, s]) => `<li><a class="nx" href="${h}"><span class="nt"><b>${t}</b><small>${s}</small></span><span class="chev" aria-hidden="true"></span></a></li>`).join('');
     $('map').innerHTML = ORDER.filter(c => GRAM.some(L => L.topics.some(t => t.lv === c))).map(c => `<div class="mrow"><b>${c}</b><div class="chips">${GRAM.flatMap(L => { const s = C.stats(L.id); return L.topics.filter(t => t.lv === c).map(t => { const m = C.state(L.id, t.k, s); return `<a class="chip ${m.st === 'new' ? '' : m.st}" href="${L.href}#${t.k}" data-level="${c}">${esc(short(t.name))}</a>`; }); }).join('')}</div></div>`).join('');

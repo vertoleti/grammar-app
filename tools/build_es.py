@@ -96,8 +96,8 @@ def multi(slug, builder, color, title, en, sub, desc, about, hide):
 multi('mix', 'buildMix', '#141414', 'Mezcla del día', 'Daily mix', 'about 10 minutes of everything',
  'One short daily Spanish session: grammar mistakes that are due, then the topics you most need, across every line.',
  '<h2>How the daily mix works</h2><div class="cols"><div><p>Each round starts with Spanish grammar mistakes that are due again (they come back after 1, 3, 7 and 21 days). The rest is one recommended question from each line in turn, starting with the lines that need it most.</p></div><div><p>Every answer counts towards the topic it comes from, so the mix moves your level and your skill map like any other exercise.</p></div></div>', False)
-multi('placement', 'buildPlacement', '#3d3d3d', 'Prueba de nivel', 'Placement test', '16 questions, A1 to B2',
- 'Find your Spanish grammar level in 16 questions.',
+multi('placement', 'buildPlacement', '#3d3d3d', 'Prueba de nivel', 'Placement test', 'adapts to you · 3–5 minutes',
+ 'Find your Spanish level with a test that adapts to your answers.',
  '<h2>How the test works</h2><div class="cols"><div><p>Four questions at each level from A1 to B2, easiest first, from all the Spanish grammar lines. You pass a level with 3 of 4 right; the test places you at the highest level you pass without a gap.</p></div><div><p>Your result sets your level on the home page; exercises and flashcards then start there. You can change it any time.</p></div></div>', True)
 
 

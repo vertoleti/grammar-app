@@ -48,7 +48,7 @@ T='''<!DOCTYPE html>
     <aside class="ctrls" data-sheet>
       <section class="grp" data-all="All levels" data-fmt="Level {{v}}"><h3>Level</h3><div class="seg segctl" id="lvls" role="group" aria-label="Level"></div></section>
       <section class="grp" data-all="All topics"><h3>Topic</h3><div class="seg list" id="topics" role="group" aria-label="Topic"></div></section>
-      <section class="grp" data-fmt="{{v}} the form"><h3>Answer by</h3><div class="seg segctl" id="modes" role="group" aria-label="Answer mode"><button id="m-pick" data-m="pick">Choose</button><button id="m-type" data-m="type">Type</button><button id="m-listen" data-m="listen">Listen</button></div></section>
+      <section class="grp" data-fmt="{{v}} the form"><h3>Answer by</h3><div class="seg segctl" id="modes" role="group" aria-label="Answer mode"><button id="m-pick" data-m="pick">Choose</button><button id="m-type" data-m="type">Type</button><button id="m-listen" data-m="listen">Listen</button><button id="m-say" data-m="say">Speak</button></div></section>
       <section class="grp" data-fmt="Translation {{v}}"><h3>Translation</h3><div class="seg segctl" id="ens" role="group" aria-label="Translation"><button id="e-after" data-e="after">after answering</button><button id="e-always" data-e="always">always</button></div></section>
       <section class="grp" data-fmt="{{v}}"><h3>Steps</h3><div class="seg segctl" id="steps" role="group" aria-label="Steps"><button id="s-one" data-s="one">One step</button><button id="s-two" data-s="two">Two steps</button></div></section>
       <section class="grp" data-fmt="{{v}} per round" data-all="Every question"><h3>Questions per round</h3><div class="seg segctl" id="sizes" role="group" aria-label="Questions per round"></div></section>
@@ -177,8 +177,8 @@ def multi(slug,builder,color,title,en,sub,desc,about,hide):
 multi('mix','buildMix','#141414','Ежедневная смесь','Daily mix','about 10 minutes of everything',
  'One short daily session: grammar mistakes that are due, then the topics you most need, across every line.',
  '<h2>How the daily mix works</h2><div class="cols"><div><p>Each round starts with grammar mistakes that are due again (they come back after 1, 3, 7 and 21 days). The rest is one recommended question from each line in turn, starting with the lines that have the most topics left to learn.</p></div><div><p>Your level filter applies here too. Answers count toward each line’s progress, your daily goal and your streak, exactly as if you had practised on that line’s page.</p></div></div>',False)
-multi('placement','buildPlacement','#3d3d3d','Тест на уровень','Placement test','16 questions, A1 to B2',
- 'Find your Russian grammar level in 16 questions.',
+multi('placement','buildPlacement','#3d3d3d','Тест на уровень','Placement test','adapts to you · 3–5 minutes',
+ 'Find your Russian level with a test that adapts to your answers.',
  '<h2>How the test works</h2><div class="cols"><div><p>Four questions at each level from A1 to B2, easiest first, drawn from all the grammar lines. You pass a level with 3 of 4 right; the test places you at the highest level you pass without a gap.</p></div><div><p>At the end you can accept the result: your level is set to the next one up, and topics at and below your level are marked as known so the coach doesn’t send you back to them. You can retake it any time.</p></div></div>',True)
 print('multi ok')
 
