@@ -1,7 +1,7 @@
 // Offline support for Venn: every page and data file is kept on the device, for every language.
 // FILES and VERSION are written by tools/build_sw.py (run by tools/build.py); don't edit them by hand.
 // An update copies unchanged files from the old cache and downloads only the files that changed.
-const APP = 'v85';
+const APP = 'v86';
 // FILES START
 const FILES = [
 ["./", "d37328fa76", 12938],
@@ -283,7 +283,7 @@ const FILES = [
 ["fr/phrases/data.js", "1f91a5d34f", 19648],
 ["fr/placement/", "5f9b080ec4", 6240],
 ["fr/plus/", "a84c772a34", 7785],
-["fr/plus/data.js", "b7ccd12276", 21344],
+["fr/plus/data.js", "5e07b653dd", 21323],
 ["fr/prep/", "dae16ec456", 6175],
 ["fr/prep/data.js", "c213c324f1", 14841],
 ["fr/pron/", "a904e5dcf9", 6182],
@@ -371,7 +371,7 @@ const FILES = [
 ["it/aggettivi/", "932592994d", 6829],
 ["it/aggettivi/data.js", "a8fda05aa3", 12166],
 ["it/altro/", "b94d5e32ce", 8315],
-["it/altro/data.js", "ea6d290ecf", 21950],
+["it/altro/data.js", "7e40518bb6", 21926],
 ["it/analysis/", "33902f63de", 4396],
 ["it/articoli/", "3b091843dc", 6524],
 ["it/articoli/data.js", "362a79ddd6", 11970],
@@ -455,8 +455,8 @@ const FILES = [
 ["shared/catalog-vi.js", "6fce3ed126", 9288],
 ["shared/catalog.js", "ff1051bb25", 13659],
 ["shared/challenge.css", "1b3c6405da", 1994],
-["shared/challenge.js", "3e5a1357e0", 21448],
-["shared/cloze.js", "2ad0917b49", 7245],
+["shared/challenge.js", "e1395c93bf", 21519],
+["shared/cloze.js", "b20838d31e", 7372],
 ["shared/coach.js", "6880f94c5d", 17855],
 ["shared/config.js", "2643e234d6", 499],
 ["shared/course.css", "fbc93f0faf", 9126],
@@ -464,12 +464,12 @@ const FILES = [
 ["shared/curric.js", "24e25d5ffe", 10411],
 ["shared/dictionary.js", "bf247b5b8e", 10830],
 ["shared/engine.css", "fc45602317", 11538],
-["shared/engine.js", "640bd250af", 39392],
+["shared/engine.js", "4f5958fba6", 39517],
 ["shared/errors.js", "4669308b52", 22878],
 ["shared/exam.js", "6a8048e73e", 18734],
 ["shared/extra.css", "1b4e302c05", 21943],
-["shared/flash.css", "b06c4f3a43", 22948],
-["shared/flash.js", "ff4416d67d", 68853],
+["shared/flash.css", "37d02f6c8b", 23503],
+["shared/flash.js", "710bdc835f", 73195],
 ["shared/guide-map.js", "bc93b52c90", 46726],
 ["shared/guide.css", "e16364b867", 3409],
 ["shared/hub.css", "1550039e1a", 43793],
@@ -484,8 +484,8 @@ const FILES = [
 ["shared/phrases.js", "2bce1d8ba4", 10272],
 ["shared/progress.js", "0b38e8fe6a", 34038],
 ["shared/pron.js", "d4369b87b6", 9634],
-["shared/reader.css", "8ba35c8c6a", 10637],
-["shared/reader.js", "11ae4d6004", 21055],
+["shared/reader.css", "e9e77146a6", 11576],
+["shared/reader.js", "cf8a4a046d", 22719],
 ["shared/reading.js", "2f8a735706", 16387],
 ["shared/review.js", "ef06b3e1ba", 8101],
 ["shared/search-ar.js", "20e3d28bf4", 55659],
@@ -505,7 +505,7 @@ const FILES = [
 ["shared/tree.js", "014b3d000a", 8974],
 ["shared/ui.css", "3af1d620dc", 11032],
 ["shared/ui.js", "d8e235f3d2", 4744],
-["shared/voice.js", "b3a636a1ac", 17552],
+["shared/voice.js", "fd9a6b3fdb", 19465],
 ["shared/writing.js", "141d91dd5e", 6493],
 ["tables/", "ca7fa2d28b", 4834],
 ["tables/app.js", "0386001136", 12898],
@@ -515,7 +515,7 @@ const FILES = [
 ["tr/", "ec31f2bfb2", 12481],
 ["tr/analysis/", "f90eb47c0a", 4396],
 ["tr/be/", "aa71966920", 6069],
-["tr/be/data.js", "22d34d018c", 14558],
+["tr/be/data.js", "03bb8a94ff", 14552],
 ["tr/cases/", "1c3ca36e07", 6179],
 ["tr/cases/data.js", "7e74d8b311", 17132],
 ["tr/clause/", "3020a7dcd7", 5976],
@@ -655,7 +655,7 @@ const FILES = [
 ["writing/", "686dcd8a2c", 2651],
 ["writing/tasks.js", "75c468589a", 21143]
 ];
-const VERSION = 'grammar-34dbd09c0d';
+const VERSION = 'grammar-511418a12a';
 // FILES END
 const META = '__venn-files.json';
 const BYTES = FILES.reduce((n, f) => n + f[2], 0);

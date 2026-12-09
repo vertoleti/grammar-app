@@ -107,6 +107,7 @@
     const q = cur(), gs = q.gaps.map((g, k) => Object.assign({ f: st.picks[k] }, judge(g, st.picks[k])));
     const spotOk = q.kind !== 'fix' || st.spot === 'ok';
     const ok = gs.every(x => x.ok) && spotOk;
+    if (window.GRVoice && GRVoice.sfx) GRVoice.sfx(ok ? 'ok' : 'bad');
     st.res[st.i] = { ok, gs, spotOk };
     st.phase = 'done';
     if (SRS) { const g = q.gaps.length + (q.kind === 'fix' ? 1 : 0); st.srsR = SRS.answer(cardOf(q), ok, SRS.speed(Date.now() - st.t0, 9000 * g, 35000 * g)); }

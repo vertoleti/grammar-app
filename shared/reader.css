@@ -95,3 +95,13 @@ body.lr-page .cbar{position:static}
 .lr-stat button.kn,.lr-stat button.ig{padding:0 10px;font-size:14px}
 .lr-chip2{font:600 13px Inter,sans-serif;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
 .lr-deck .lr-btn.sm{white-space:nowrap}
+
+/* Repeat after me: the sentence to say is outlined and a bar above the player runs down */
+.lr-turn{position:absolute;left:12px;right:12px;bottom:calc(100% + 6px);display:flex;align-items:center;gap:10px;padding:6px 12px;border-radius:999px;background:var(--ink);color:var(--surface);font:600 13px Inter,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.lr-turn[hidden]{display:none}
+.lr-turn i{flex:1;height:4px;border-radius:2px;background:color-mix(in srgb,var(--surface) 30%,transparent);overflow:hidden;position:relative}
+.lr-turn i::after{content:"";position:absolute;inset:0;background:var(--surface);transform-origin:left;transform:scaleX(1)}
+.lr-turn.run i::after{animation:lrturn var(--turn,3s) linear forwards}
+@keyframes lrturn{to{transform:scaleX(0)}}
+#lrtext .lr-s.turn{outline:2px dashed var(--ok,#2e7d4f);outline-offset:3px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){.lr-turn.run i::after{animation:none}}

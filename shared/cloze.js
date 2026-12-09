@@ -49,7 +49,7 @@ ${done ? `<div class="fb"><p class="verdict ${st.ans === q.a ? 'ok' : 'bad'}">${
 </section>`;
   }
   function pick(v) {
-    const q = st.round[st.i]; st.ans = v; st.at = Date.now(); const ok = v === q.a; if (ok) st.right++;
+    const q = st.round[st.i]; st.ans = v; st.at = Date.now(); const ok = v === q.a; if (ok) st.right++; if (window.GRVoice && GRVoice.sfx) GRVoice.sfx(ok ? 'ok' : 'bad');
     if (C) C.record(ID, 'cloze', ok, q.id);
     const seen = LS.get(P + 'cloze-seen', []); seen.push(q.id + q.s); LS.set(P + 'cloze-seen', seen.slice(-150));
     try { localStorage.setItem('gr-taphint', (+localStorage.getItem('gr-taphint') || 0) + 1); } catch (e) {}
@@ -59,6 +59,7 @@ ${done ? `<div class="fb"><p class="verdict ${st.ans === q.a ? 'ok' : 'bad'}">${
   function next() { st.i++; st.ans = null; render(); window.scrollTo(0, 0); }
   function end() {
     const pct = Math.round(st.right / (st.round.length || 1) * 100);
+    if (window.GRVoice && GRVoice.sfx) GRVoice.sfx('done');
     if (C) LS.set(P + 'done-' + ID, C.dkey());
     $('main').innerHTML = `<section class="xcard cz"><div class="xdone"><p class="big">${pct}%</p><p>${st.right} of ${st.round.length} right.</p>
 <div class="seg segctl" id="sz" role="group" aria-label="Round size" style="justify-content:center;margin:12px 0">${[10, 20].map(n => `<button data-n="${n}" aria-pressed="${st.size === n}">${n} sentences</button>`).join('')}</div>

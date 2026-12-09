@@ -2,6 +2,16 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v86 · Sound and speech; tests that can fail (December 2026)
+
+- **Answer sounds.** A short rising tone for a right answer, a soft low one for a wrong answer and a little arpeggio when a round ends, in grammar drills, mixes, checkpoints, words in context, harder tasks and typed flashcards. They are made on the spot with Web Audio (nothing to download) and switch off under Voice → “Answer sounds”. On Android a wrong answer also gives a tiny vibration.
+- **Repeat after me** in Read & listen (🗣 in the player): after each sentence the player waits about as long as the sentence took, with “Your turn: say it” and the sentence outlined, then plays the next one. Works with ⟲ to practise one sentence over and over, and on every device, since it needs no speech recognition. The choice is remembered.
+- **Say the answer on flashcards.** EN → target cards get a “🎤 Say it” button where the browser has speech recognition (Chrome, Edge, Safari): what you say is checked like a typed answer (German nouns need der, die or das) and the rating is suggested.
+- **Listen to a word list hands-free.** Flashcards → Browse → “▶ Listen to these” plays each word in the list, a pause to recall it, then the English (optional). It does not touch your reviews and stops when you leave the list.
+- **Fixes:** the words-in-context build put words in a different order on every run, so every release made installed apps download five decks again; signal words that weren’t in the sentence (six Italian, three French, one Turkish).
+- **Checks.** `tools/run_tests.py` runs every data check and browser test (four at a time, starting a local server if needed) and fails clearly; tests now check results instead of only printing them (`tools/testkit.py`). `tools/validate_all.js` checks the grammar lines of every language (7,254 sentences). Six out-of-date tests were brought up to date with the course layout and the one-step drills, and the speech-recognition test no longer downloads a 40 MB model. A GitHub workflow (`.github/workflows/checks.yml`) rebuilds the site, makes sure the committed files match, and runs everything on each push.
+- Tests: `tools/test_sound.py`.
+
 ## v85 · Spanish and Italian courses; works fully offline (December 2026)
 
 - **Spanish now has a written course**, like German: 16 units from A1 to C1 (`es/curriculum.js`), 62 lessons built from every grammar line, and the Today · Course · Read · Review · Me home page. Every unit has a can-do goal, a words theme, a text with a culture note and a checkpoint badge; most also have a dialogue, a writing task and a pronunciation set.

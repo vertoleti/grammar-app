@@ -355,6 +355,7 @@ function srsKey(q) {
   return COACH.srs.keys.line(line, q.ot || q.t, rule);
 }
 function track(q, ok) {
+  if (window.GRVoice && GRVoice.sfx) GRVoice.sfx(ok ? 'ok' : 'bad');
   if (COACH) COACH.record(q.ex || EX.id, q.ot || q.t, ok, q.ru);
   if (COACH && COACH.srs) { const typed = st.mode === 'type', k = ONE() ? 1 : 1.5; st.srsR = COACH.srs.answer(srsKey(q), ok, COACH.srs.speed(Date.now() - (st.t0 || 0), (typed ? 12000 : 8000) * k, (typed ? 40000 : 25000) * k), q.lv || (EX.levels || {})[q.ot || q.t]); }
   if (COACH && COACH.logErr && !ok) { const d = diagnose(q); if (d) COACH.logErr(Object.assign({ l: q.ex || EX.id, t: q.ot || q.t, lv: q.lv, ru: q.ru, r: q.rule || '' }, d)); }
@@ -397,7 +398,7 @@ function next() {
     st.busy = false; st.i++; st.srsEasy = null; enterQ(); st.fx = 'card'; render();
     const top = card.getBoundingClientRect().top;
     if (top < 0 || top > innerHeight * 0.5) window.scrollBy({ top: top - 16, behavior: RM.matches ? 'auto' : 'smooth' });
-    if (st.i >= st.round.length) { const a = $('again'); if (a) a.focus({ preventScroll: true }); if (COACH) LS.set((LG.P || 'gr-') + 'done-' + (EX.doneId || EX.id), COACH.dkey()); if (window.GRSession) GRSession.offer($('card')); }
+    if (st.i >= st.round.length) { if (window.GRVoice && GRVoice.sfx) GRVoice.sfx('done'); const a = $('again'); if (a) a.focus({ preventScroll: true }); if (COACH) LS.set((LG.P || 'gr-') + 'done-' + (EX.doneId || EX.id), COACH.dkey()); if (window.GRSession) GRSession.offer($('card')); }
   };
   if (RM.matches) go(); else { card.classList.remove('enter'); card.classList.add('leave'); setTimeout(go, 170); }
 }

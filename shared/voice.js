@@ -3,7 +3,8 @@
    - GRVoice.auto(text, lang)                        speak if “Read sentences aloud” is on (after an answer)
    - GRVoice.btn(text, lang)                         HTML for a small speaker button; a second tap within a few seconds repeats it slowly
    - GRVoice.open()                                  the voice settings (also the speaker button in the page header)
-   Settings: gr-voice = { auto, rate } (synced with the rest of the progress), vn-voice = the voice and accent chosen
+   - GRVoice.sfx('ok' | 'bad' | 'done')              a short sound for a right or wrong answer, or a finished round (if “Answer sounds” is on)
+   Settings: gr-voice = { auto, rate, sfx } (synced with the rest of the progress), vn-voice = the voice and accent chosen
    on this device (voices differ from device to device, so this one is not synced).
    Uses the browser’s own voices (speechSynthesis); nothing is sent anywhere. */
 window.GRVoice = (function () {
@@ -25,7 +26,7 @@ window.GRVoice = (function () {
   const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const cur = () => (window.GR_L && window.GR_L.code) || window.GR_LANG || 'ru';
-  const opts = () => Object.assign({ auto: true, rate: 1 }, LS.get('gr-voice', {}));
+  const opts = () => Object.assign({ auto: true, rate: 1, sfx: true }, LS.get('gr-voice', {}));
   const dev = () => LS.get('vn-voice', {});
   const tag = v => String(v.lang || '').replace('_', '-').toLowerCase();
 
@@ -93,6 +94,30 @@ window.GRVoice = (function () {
   }
   function auto(text, lang) { if (opts().auto) return say(text, lang); return false; }
 
+  // ---------- answer sounds ----------
+  // Made with Web Audio on the spot (no sound files): two rising notes for right, a soft low pair for wrong,
+  // a short arpeggio for a finished round. Quiet, under half a second, and off with one switch in the settings.
+  const ACx = window.AudioContext || window.webkitAudioContext;
+  let actx = null;
+  const NOTES = { ok: [[659.25, 0, 0.11], [880, 0.09, 0.16]], bad: [[220, 0, 0.14], [174.6, 0.12, 0.2]], done: [[523.25, 0, 0.12], [659.25, 0.1, 0.12], [783.99, 0.2, 0.12], [1046.5, 0.3, 0.26]] };
+  function sfx(kind) {
+    if (!opts().sfx || !ACx || !NOTES[kind]) return false;
+    try {
+      if (!actx) actx = new ACx();
+      if (actx.state === 'suspended') actx.resume();
+      const t0 = actx.currentTime + 0.01, out = actx.createGain();
+      out.gain.value = kind === 'bad' ? 0.11 : 0.09; out.connect(actx.destination);
+      NOTES[kind].forEach(([f, at, len]) => {
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = kind === 'bad' ? 'triangle' : 'sine'; o.frequency.value = f;
+        g.gain.setValueAtTime(0.0001, t0 + at); g.gain.exponentialRampToValueAtTime(1, t0 + at + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t0 + at + len);
+        o.connect(g); g.connect(out); o.start(t0 + at); o.stop(t0 + at + len + 0.02);
+      });
+      if (kind === 'bad' && navigator.vibrate) { try { navigator.vibrate(25); } catch (e) {} }
+      return true;
+    } catch (e) { return false; }
+  }
+
   // ---------- buttons ----------
   const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="w1" d="M15.5 9a4 4 0 0 1 0 6"/><path class="w2" d="M18.3 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
   const MUTE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
@@ -112,6 +137,7 @@ window.GRVoice = (function () {
       : !vs.length ? `<p class="vnote">No ${NAME[L] || ''} voice is installed on this device yet. iPhone and iPad: Settings → Accessibility → Spoken Content → Voices → ${NAME[L] || 'the language'}. Android: Settings → System → Languages → Text-to-speech. Windows: Settings → Time &amp; language → Speech → Add voices. Then reload this page.</p>` : '';
     return `<div class="vhead"><h3>Voice${NAME[L] ? ' · ' + NAME[L] : ''}</h3><button type="button" class="vx" data-v="close" aria-label="Close">×</button></div>
 <label class="vrow"><input type="checkbox" id="vauto" ${set.auto ? 'checked' : ''}><span>Read each sentence aloud after I answer</span></label>
+<label class="vrow"><input type="checkbox" id="vsfx" ${set.sfx ? 'checked' : ''}><span>Answer sounds: a short tone for right and wrong</span></label>
 <label class="vrow vcol"><span>Speed <output id="vrateo">${(+set.rate || 1).toFixed(2).replace(/0$/, '')}×</output></span><input type="range" id="vrate" min="0.6" max="1.3" step="0.05" value="${+set.rate || 1}"></label>
 ${acc.length > 1 ? `<label class="vrow vcol"><span>Accent</span><select id="vacc">${acc.map(([c, n]) => `<option value="${c}" ${(d[L + '-acc'] || LOC[L]) === c ? 'selected' : ''}>${n}</option>`).join('')}</select></label>` : ''}
 ${vs.length ? `<label class="vrow vcol"><span>Voice</span><select id="vsel">${vs.map(x => `<option value="${esc(x.voiceURI || x.name)}" ${v && x === v ? 'selected' : ''}>${esc(x.name)}${x.lang ? ' · ' + esc(x.lang) : ''}</option>`).join('')}</select></label>` : ''}
@@ -128,6 +154,7 @@ ${TTS && vs.length ? `<p class="vbtns"><button type="button" class="btn" data-v=
       pop.addEventListener('change', e => {
         const L = cur(), d = dev(), s = opts();
         if (e.target.id === 'vauto') { s.auto = e.target.checked; LS.set('gr-voice', s); headerIcon(); }
+        else if (e.target.id === 'vsfx') { s.sfx = e.target.checked; LS.set('gr-voice', s); if (s.sfx) sfx('ok'); }
         else if (e.target.id === 'vsel') { d[L] = e.target.value; LS.set('vn-voice', d); say(SAMPLE[L] || 'Hello', L); }
         else if (e.target.id === 'vacc') { d[L + '-acc'] = e.target.value; delete d[L]; LS.set('vn-voice', d); pop.innerHTML = panelHTML(); say(SAMPLE[L] || 'Hello', L); }
       });
@@ -200,5 +227,5 @@ ${TTS && vs.length ? `<p class="vbtns"><button type="button" class="btn" data-v=
   document.head.appendChild(css);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 
-  return { tts: TTS, say, auto, stop, btn, open, voices, pick, settings: opts, sample: l => SAMPLE[l || cur()] };
+  return { tts: TTS, say, auto, stop, btn, open, voices, pick, settings: opts, sfx, sample: l => SAMPLE[l || cur()] };
 })();
