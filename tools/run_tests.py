@@ -95,7 +95,9 @@ def main(argv):
             if not ok:
                 failed.append(t)
                 with open(os.path.join(LOGS, t + '.log'), 'w') as f: f.write(out)
-                for b in (bad or out.strip().splitlines()[-5:])[:8]: print('      ' + b[:240])
+                for b in [x for x in bad if not x.startswith('Traceback')][:8]: print('      ' + b[:240])
+                if 'Traceback' in out or not bad:   # the end of the error says what went wrong
+                    for b in out.strip().splitlines()[-6:]: print('      | ' + b[:240])
     try:
         with ThreadPoolExecutor(jobs) as ex: list(ex.map(one, tests))
     finally:

@@ -10,6 +10,8 @@ async def main():
         b=await p.chromium.launch(args=["--no-sandbox"])
         c=await b.new_context(viewport={"width":390,"height":844},device_scale_factor=2,is_mobile=True,has_touch=True)
         for h in ["https://fonts.googleapis.com/**","https://fonts.gstatic.com/**"]: await c.route(h,lambda r:r.fulfill(status=200,body=""))
+        # the same result online and offline: word lookups don't reach the dictionary sites
+        await c.route(lambda u: not u.startswith(B), lambda r: r.abort())
         pg=await c.new_page(); e=[]; pg.on("pageerror",lambda x:e.append(str(x))); pg.on("dialog",lambda d:asyncio.ensure_future(d.accept()))
         for lang,u in [("ru","reading/"),("de","de/reading/")]:
             await pg.goto(B+u); await pg.wait_for_timeout(500)
