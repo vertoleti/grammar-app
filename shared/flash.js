@@ -189,13 +189,13 @@
       const learn = keys.filter(k => srs[k].q === 'relearn' && srs[k].due <= now).sort((a, b) => srs[a].due - srs[b].due);
       const review = keys.filter(k => !learn.includes(k) && !(srs[k].q === 'relearn' && srs[k].due > now)).sort((a, b) => (srs[b].lap || 0) - (srs[a].lap || 0));
       const ahead = keys.filter(k => srs[k].q === 'relearn' && srs[k].due > now).sort((a, b) => srs[a].due - srs[b].due);
-      return { learn, review, newCards: [], ahead, locked: 0, counts: { n: 0, l: learn.length + ahead.length, r: review.length }, nextDue: Infinity };
+      return { learn, review, newCards: [], ahead, locked: 0, later: 0, counts: { n: 0, l: learn.length + ahead.length, r: review.length }, nextDue: Infinity };
     }
     const end = endOfDay(), day = dayInfo();
     // new words (recognition); a unit's theme deck has no daily limit, so its Words step can always be finished
     const newLeft = scope && scope.startsWith('theme:') ? Infinity : Math.max(0, cfg.perDay + (day.extra || 0) - day.n);
     const prodLeft = Math.max(0, cfg.perDay + (day.extra || 0) - (day.np || 0));              // newly unlocked production cards
-    const learn = [], review = [], fresh = [], freshP = [], ahead = []; let learnToday = 0, locked = 0;
+    const learn = [], review = [], fresh = [], freshP = [], ahead = []; let later = 0, locked = 0;
     const touchedToday = id => ['r', 'p'].some(d => { const s = srs[id + '|' + d]; return s && s.m && new Date(s.m).toDateString() === new Date(now).toDateString(); });
     cards.forEach(c => { if (!inScope(c, scope) || isRet(c)) return; dirs().forEach(d => {
       const k = c.id + '|' + d, s = srs[k];
@@ -204,7 +204,7 @@
         if (!touchedToday(c.id)) (d === 'p' && cfg.dir !== 'p' ? freshP : fresh).push(k);
         return;
       }
-      if (s.q === 'learn' || s.q === 'relearn') { if (s.due <= end) learnToday++; if (s.due <= now) learn.push(k); else if (s.due <= now + 20 * MIN) ahead.push(k); }
+      if (s.q === 'learn' || s.q === 'relearn') { if (s.due <= now) learn.push(k); else if (s.due <= now + 20 * MIN) ahead.push(k); else if (s.due <= end) later++; }
       else if (s.due <= end) review.push(k);
     }); });
     const by = (a, b) => srs[a].due - srs[b].due; learn.sort(by); review.sort(by); ahead.sort(by);
@@ -224,7 +224,9 @@
     const pFirst = np.length && (!nr.length || day.n >= 2 * ((day.np || 0) + 1));
     if (pFirst) newCards.push(np.shift());
     while (nr.length || np.length) { if (nr.length) newCards.push(nr.shift()); if (nr.length) newCards.push(nr.shift()); if (np.length) newCards.push(np.shift()); }
-    return { learn, review, newCards, ahead, locked, counts: { n: newCards.length, l: learnToday, r: review.length }, nextDue: Object.values(srs).filter(s => s.due > now).reduce((m, s) => Math.min(m, s.due), Infinity) };
+    // the counts are what this sitting holds: learning cards due within 20 minutes (as on the home page), reviews due today,
+    // today's new cards; learning cards due later today are counted apart (later) and named on the Done screen
+    return { learn, review, newCards, ahead, locked, later, counts: { n: newCards.length, l: learn.length + ahead.length, r: review.length }, nextDue: Object.values(srs).filter(s => s.due > now).reduce((m, s) => Math.min(m, s.due), Infinity) };
   }
   function status(c) {
     if (isRet(c)) return 'retired';
@@ -377,7 +379,7 @@ ${actions ? `<span class="fc-tr"><button class="fc-ret" data-act="retire" title=
         }
       }
       // what happens next with the cards: learning cards come back later today, the rest on later days
-      const later = q.counts.l, nextIn = isFinite(q.nextDue) ? fmt(q.nextDue - Date.now()) : '';
+      const later = q.later + q.counts.l, nextIn = isFinite(q.nextDue) ? fmt(q.nextDue - Date.now()) : '';
       const why = later ? `${later} card${later > 1 ? 's are' : ' is'} still being learned and come${later > 1 ? '' : 's'} back later today${nextIn ? ` (the first in ${nextIn})` : ''}. They’ll show up under Review on Today.`
         : nextIn ? `The next card is due in ${nextIn}.` : '';
       frame('study', '', `<div class="fc-empty"><p class="fc-big">${S.done ? 'Done for now' : 'Nothing to study right now'}</p>
@@ -407,10 +409,24 @@ ${c.notes ? `<div class="fc-sec fc-notes"><p>${String(c.notes).split(/<br\s*\/?>
 <div class="fc-front">${front}</div>${back}<span class="fc-flash" aria-hidden="true"></span></article>
 ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe right Good, left Again' : 'Tap the card to see the answer · double-tap if you knew it'}</p>` : ''}
 <div class="fc-bottom">${S.shown ? `<div class="fc-rates">${btn(1, 'again', 'Again')}${btn(2, 'hard', 'Hard')}${btn(3, 'good', 'Good')}${btn(4, 'easy', 'Easy')}</div>` : (REC && d === 'p' ? '<div class="fc-row2"><button class="fc-show" data-act="show">Show answer</button><button class="fc-mic" data-act="sayit" type="button">🎤 Say it</button></div>' : '<button class="fc-show" data-act="show">Show answer</button>')}</div>`, { bare: true, head: studyHead(q, state === 'new' ? 'n' : state === 'review' ? 'r' : 'l', true) });
+    sizeCard();
     if (cfg.auto && !S.shown && d === 'r') say(c.term);
     if ($('fans')) setTimeout(() => $('fans').focus(), 50);
     bindSwipe();
   }
+  // One card size for the whole session: the space between the banner and the answer buttons, less room for the hint line,
+  // between 300 and 640 px. Front and back use the same height; a longer back side scrolls inside the card.
+  function sizeCard() {
+    const el = $('fcard'); if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY, bar = document.querySelector('.fc-bottom'), bot = bar ? bar.offsetHeight : 90;
+    const h = Math.round(Math.max(300, Math.min(640, window.innerHeight - top - bot - 44)));
+    document.documentElement.style.setProperty('--fc-h', h + 'px');
+    // a soft fade at the bottom edge while there is more of the back side to scroll to
+    const fade = () => el.classList.toggle('more', el.scrollHeight - el.scrollTop - el.clientHeight > 4);
+    fade(); el.onscroll = fade; el.addEventListener('toggle', fade, true);
+  }
+  addEventListener('resize', () => { if (document.body.dataset.view === 'study') sizeCard(); });
+  addEventListener('gr-font', () => { if (document.body.dataset.view === 'study') sizeCard(); });
   // typed answers (production cards): compare, ignoring stress marks, ё/е, ß/ss and letter case
   const tnorm = t => fold(t).replace(/[.!?,;:]/g, '').replace(/\s+/g, ' ').trim();
   function typedView(c) {
@@ -441,12 +457,12 @@ ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe 
     if (u.ret) {   // a word retired during study comes back with its old schedule
       ['r', 'p'].forEach(d => { const k = u.ret + '|' + d; if (u.prev[d]) srs[k] = Object.assign({}, u.prev[d], { m: now }); });
       const gone = ['r', 'p'].filter(d => !u.prev[d]).map(d => u.ret + '|' + d); saveSrs(); if (gone.length) forget(gone);
-      S.cur = u.k; S.shown = false; viewStudy(); return;
+      S.cur = u.k; S.shown = false; S.q = queue(S.scope); viewStudy(); return;
     }
     if (u.prev) { srs[u.k] = Object.assign({}, u.prev, { m: now }); saveSrs(); } else forget([u.k]);
     if (u.wasNew) { const d = dayInfo(); if (u.dir === 'p' && cfg.dir !== 'p') d.np = Math.max(0, (d.np || 0) - 1); else d.n = Math.max(0, d.n - 1); LS.set(K('day'), d); }
     const log = LS.get(K('log'), {}), x = log[dk()]; if (x) { x.r = Math.max(0, x.r - 1); LS.set(K('log'), log); }
-    S.done = Math.max(0, S.done - 1); S.cur = u.k; S.shown = true; viewStudy();
+    S.done = Math.max(0, S.done - 1); S.cur = u.k; S.shown = true; S.q = queue(S.scope); viewStudy();
   }
   // Retire the word on screen: both directions, until you bring it back (Browse, Retired)
   function retireCur() {

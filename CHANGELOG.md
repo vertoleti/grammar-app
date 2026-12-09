@@ -2,6 +2,12 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v88 · Flashcards: one card size, a counter you can trust (December 2026)
+
+- **Every flashcard is the same size**, front and back, and from one word to the next: the card fills the space between the banner and the answer buttons (300 to 640 px), so the buttons and the word don't jump when you turn it. A long back side (a full table of forms, notes) scrolls inside the card, with a soft fade at the bottom while there is more. "Show answer" and the rating buttons are now the same height.
+- **The counter is fixed.** Undo didn't update the new · learning · due numbers (they stayed one answer behind until the next card). And “learning” counted every learning card due before midnight, including recall cards on their one-hour step that you couldn't study yet, so the banner could say “3 learning” on the Done screen and disagree with the home page. It now counts the cards due within 20 minutes, the same rule the home page uses; cards due later today are named on the Done screen instead.
+- Tests: `tools/test_flash_counter.py`.
+
 ## v87 · Russian gets its own folder; text size; quicker word lookup (December 2026)
 
 - **Russian lives in `ru/`** like every other language. The site root now opens the language you used last (or lists them all), and every old Russian address (`cases/`, `vocabulary/#study`, `reading/?s=1#t=…`, `?ru#course`, `#me`) forwards to its new place, so bookmarks and installed home-screen apps keep working. Saved progress is untouched: Russian keeps its `gr-` keys.
