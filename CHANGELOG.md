@@ -2,6 +2,15 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v85.1 · A tidier answer card (December 2026)
+
+- **Long answers stay in the sentence.** A filled gap now wraps with the text, so “Sie besteht auf einem schriftlichen Vertrag.” reads as one sentence instead of a centred block with the full stop on a line of its own.
+- **Long choices go one per row** (`.opts.long`, any choice over 14 characters) instead of three-line tiles.
+- **One row after an answer:** review date, Too easy, Explain and a flag for Report. The guide link moved into Explain. A long right answer isn’t repeated in the verdict, since it’s in the sentence already.
+- **The pinned Next button** sits on a fade of the card, so buttons scrolling under it no longer show through.
+- **Phones:** the settings bar is just a small Settings button; the chips only repeated the page title and settings. The question counter can no longer break over two lines.
+- The German topic “Andere Präposition, andere Bedeutung” is labelled “same verb, different preposition” (it said “denken an or nachdenken über” on every sentence, including bestehen auf).
+
 ## v85 · Spanish and Italian courses; works fully offline (December 2026)
 
 - **Spanish now has a written course**, like German: 16 units from A1 to C1 (`es/curriculum.js`), 62 lessons built from every grammar line, and the Today · Course · Read · Review · Me home page. Every unit has a can-do goal, a words theme, a text with a culture note and a checkpoint badge; most also have a dialogue, a writing task and a pronunciation set.

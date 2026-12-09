@@ -9,7 +9,7 @@ buildLine({
     ueber: 'über · nachdenken über, sich ärgern über',
     akk: 'für, um, gegen, in · sich kümmern um',
     dat: 'mit, von, vor, zu, nach, aus, bei',
-    bed: 'Andere Präposition, andere Bedeutung · denken an or nachdenken über',
+    bed: 'Andere Präposition, andere Bedeutung · same verb, different preposition',
     dawo: 'darüber, daran, worauf · da- and wo-words'
   },
   levels: { an: 'B1', auf: 'B1', ueber: 'B1', akk: 'B1', dat: 'A2', bed: 'B2', dawo: 'B1' },

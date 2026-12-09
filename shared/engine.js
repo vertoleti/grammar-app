@@ -222,7 +222,7 @@ function qHTML() {
   if (st.step >= 2) {
     let body;
     if (st.mode !== 'type') {
-      body = `<div class="opts">${st.fo.map((f, k) => { let c = ''; if (st.step === 3) { if (f === ans || isAlso(q, f, one)) c = 'ok'; else if (f === st.pickF) c = 'bad'; } if (fx === 'f' && f === st.pickF) c += fxc(r.f); return `<button class="opt ${c}" data-act="f" data-k="${esc(f)}" ${st.step === 3 ? 'aria-disabled="true"' : ''}><kbd>${k + 1}</kbd>${f}</button>`; }).join('')}</div>`;
+      body = `<div class="opts${st.fo.some(f => String(f).length > 14) ? ' long' : ''}">${st.fo.map((f, k) => { let c = ''; if (st.step === 3) { if (f === ans || isAlso(q, f, one)) c = 'ok'; else if (f === st.pickF) c = 'bad'; } if (fx === 'f' && f === st.pickF) c += fxc(r.f); return `<button class="opt ${c}" data-act="f" data-k="${esc(f)}" ${st.step === 3 ? 'aria-disabled="true"' : ''}><kbd>${k + 1}</kbd>${f}</button>`; }).join('')}</div>`;
     } else if (st.step === 2) {
       body = `<form class="type" id="tf"><input id="ans" lang="${LG.code}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="${LG.typeHint}" aria-label="Your answer"><button class="btn go" type="submit">Check</button></form><p class="note">${LG.typeNote}</p>`;
     } else body = `<p class="quick ${r.f ? 'ok' : 'bad'}">${r.f ? 'Right: ' : `You wrote “${esc(st.pickF)}”. Correct: `}${ans}.</p>`;
@@ -264,16 +264,16 @@ function qHTML() {
     const others = [ans, ...alsoOK(q, one)].filter(x => !alsoPicked || norm(x) !== norm(st.pickF));
     const alsoLine = (q.also || []).length ? `<p class="also">${ok ? 'Also right here' : 'Also correct'}: <b lang="${LG.code}">${others.filter(x => ok || norm(x) !== norm(ans)).join('</b>, <b lang="' + LG.code + '">')}</b>.${q.alsoNote ? ' ' + q.alsoNote : ''}</p>` : '';
     exp = `<div class="fb ${fx === 'f' ? 'in' : ''}" id="exp">
-${ok ? `<p class="verdict ok">✓ Correct: <b lang="${LG.code}">${rightShown}</b>${one && rightKind ? ` <span class="kind">${rightKind}</span>` : ''}</p>`
+${ok ? `<p class="verdict ok">✓ Correct${one && String(rightShown).length > 14 ? '' : `: <b lang="${LG.code}">${rightShown}</b>`}${one && rightKind ? ` <span class="kind">${rightKind}</span>` : ''}</p>`
   : `<p class="verdict bad">✗ Not correct</p>
 <dl class="cmp"><dt>You answered</dt><dd class="yours" lang="${LG.code}">${yourShown || '—'}${one && yourKind ? ` <span class="kind">${yourKind}</span>` : ''}</dd><dt>Correct</dt><dd class="right" lang="${LG.code}">${rightShown}${one && rightKind ? ` <span class="kind">${rightKind}</span>` : ''}</dd></dl>
 <p class="why"><b>The mistake:</b> ${mistake}</p>`}
-${alsoLine}${srsLine()}<p class="links"><button id="more" type="button" data-act="more" aria-expanded="${open}" aria-controls="panel"><span>${open ? 'Hide' : (ok ? 'Explain' : 'Why?')}</span></button><a href="${guideHref(q)}" target="_blank" rel="noopener">Guide: ${esc(guideTitle(q))} →</a>${window.GRReport ? '<button type="button" class="repbtn" data-act="report">Report</button>' : ''}</p></div>
+${alsoLine}<div class="links">${srsLine()}<button id="more" type="button" data-act="more" aria-expanded="${open}" aria-controls="panel"><span>${open ? 'Hide' : (ok ? 'Explain' : 'Why?')}</span></button>${window.GRReport ? '<button type="button" class="repbtn" data-act="report" aria-label="Report a problem with this sentence" title="Report a problem"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg></button>' : ''}</div></div>
 <div class="panel ${open ? 'open' : ''}" id="panel" ${open ? '' : 'inert'}><div><div class="exp">
 <section><h3>In this sentence</h3>${reason ? `<p>${reason}</p>` : ''}<p class="idn">${q.en}</p>${q.tr ? `<p class="idn tr">${q.tr}</p>` : ''}</section>
 ${R[0] ? `<section><h3>The rule: ${R[0]}</h3><p>${R[1]}</p>${R[2] ? `<p class="idn">Example: <span lang="${LG.code}">${R[2]}</span></p>` : ''}</section>` : ''}
 ${q.o1.length > 1 ? `<section><h3>The choices</h3><ul class="nots">${q.o1.map((o, k) => `<li>${k === q.a1 ? '✓ ' : k === st.p1 ? '✗ ' : ''}<b>${optLabel(o)}</b>${o.label && opt(o).name !== o.label ? ` (${opt(o).name})` : ''}${useOf(o) ? ': ' + useOf(o) : ''}</li>`).join('')}</ul></section>` : ''}
-<section class="formgrid"><div><h3>The form</h3><p>${q.fnote || ''}</p></div>${table}</section></div></div></div>
+<section class="formgrid"><div><h3>The form</h3><p>${q.fnote || ''}</p></div>${table}</section><p class="guidelink"><a href="${guideHref(q)}" target="_blank" rel="noopener">Guide: ${esc(guideTitle(q))} →</a></p></div></div></div>
 <div class="dock">${(+localStorage.getItem('gr-taphint')||0) <= 5 ? '<span class="taphint">Or tap your answer again</span>' : `<span>${st.i + 1} / ${st.round.length}</span>`}<button class="btn go" id="next" data-act="next">${st.i + 1 < st.round.length ? 'Next' : 'See results'}</button></div>`;
   }
   const L = (window.CEFR || []).find(l => l.code === q.lv);
@@ -385,10 +385,10 @@ function pickF(f) {
 function srsLine() {
   const R = st.srsR; if (!R || !COACH || !COACH.srs) return '';
   const when = COACH.srs.when(R.card), ok = R.card.ok;
-  if (st.srsEasy) return `<p class="srsline">↻ Too easy: this rule comes back ${when}. <button type="button" class="srsbtn" data-act="easyundo">Undo</button></p>`;
-  if (!ok) return `<p class="srsline bad">↻ This rule comes back ${when === 'today' ? 'later today' : when} in your reviews.</p>`;
+  if (st.srsEasy) return `<span class="srsline" title="Too easy: this rule comes back ${when}">↻ Review ${when}</span><button type="button" class="srsbtn" data-act="easyundo">Undo</button>`;
+  if (!ok) return `<span class="srsline bad" title="This rule comes back in your reviews">↻ Review ${when === 'today' ? 'later today' : when}</span>`;
   const below = R.card.lvb > 1 && !R.ahead ? ` (later than usual: it’s below your level, ${COACH.myLevel ? COACH.myLevel() : ''})` : '';
-  return `<p class="srsline">↻ Next review of this rule: ${when}${below}. <button type="button" class="srsbtn" data-act="easy" title="Push this rule at least two months away">Too easy</button></p>`;
+  return `<span class="srsline" title="Next review of this rule: ${when}${below}">↻ Review ${when}</span><button type="button" class="srsbtn" data-act="easy" title="Push this rule at least two months away">Too easy</button>`;
 }
 function next() {
   if (st.busy) return; st.busy = true;

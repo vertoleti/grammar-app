@@ -116,7 +116,7 @@ const FILES = [
 ["de/pronunciation/", "17ecc04df5", 2841],
 ["de/pronunciation/data.js", "d7eab12769", 13993],
 ["de/pverb/", "139728789c", 6349],
-["de/pverb/data.js", "8ea1218272", 45919],
+["de/pverb/data.js", "0fd7323c93", 45922],
 ["de/reader/", "ad8993603d", 2101],
 ["de/reading/", "3f36d3c97e", 2888],
 ["de/reading/course.js", "93a44f4e92", 18215],
@@ -444,7 +444,7 @@ const FILES = [
 ["shared/account.js", "c0b4287be0", 5289],
 ["shared/analysis.js", "2918ef1684", 27700],
 ["shared/catalog-ar.js", "d216d19e75", 13210],
-["shared/catalog-de.js", "6bd809d4fd", 28222],
+["shared/catalog-de.js", "aa18e5461e", 28225],
 ["shared/catalog-es.js", "2ec337483f", 28928],
 ["shared/catalog-fi.js", "3b14179de0", 14930],
 ["shared/catalog-fr.js", "5df639092f", 26531],
@@ -464,7 +464,7 @@ const FILES = [
 ["shared/curric.js", "24e25d5ffe", 10411],
 ["shared/dictionary.js", "bf247b5b8e", 10830],
 ["shared/engine.css", "fc45602317", 11538],
-["shared/engine.js", "640bd250af", 39392],
+["shared/engine.js", "07537415f7", 39889],
 ["shared/errors.js", "4669308b52", 22878],
 ["shared/exam.js", "6a8048e73e", 18734],
 ["shared/extra.css", "1b4e302c05", 21943],
@@ -501,7 +501,7 @@ const FILES = [
 ["shared/search-vi.js", "b7da35f94a", 22324],
 ["shared/search.js", "d772ae8fc8", 6562],
 ["shared/speech.js", "add2dae59d", 15672],
-["shared/theme.css", "b143256cde", 34160],
+["shared/theme.css", "a6d356db3c", 36640],
 ["shared/tree.js", "014b3d000a", 8974],
 ["shared/ui.css", "3af1d620dc", 11032],
 ["shared/ui.js", "d8e235f3d2", 4744],
@@ -655,7 +655,7 @@ const FILES = [
 ["writing/", "686dcd8a2c", 2651],
 ["writing/tasks.js", "75c468589a", 21143]
 ];
-const VERSION = 'grammar-061aa5c5e6';
+const VERSION = 'grammar-c9d812214e';
 // FILES END
 const META = '__venn-files.json';
 const BYTES = FILES.reduce((n, f) => n + f[2], 0);

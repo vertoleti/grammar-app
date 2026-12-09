@@ -914,7 +914,7 @@ window.CATALOG = [
    },
    {
     "k": "bed",
-    "name": "Andere Präposition, andere Bedeutung · denken an or nachdenken über",
+    "name": "Andere Präposition, andere Bedeutung · same verb, different preposition",
     "lv": "B2",
     "count": 17,
     "subs": [

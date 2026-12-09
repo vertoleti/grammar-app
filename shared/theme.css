@@ -454,3 +454,37 @@ p[lang="ar"],div[lang="ar"],li[lang="ar"],h1[lang="ar"],h2[lang="ar"],h3[lang="a
 
 /* Arabic transliteration under a sentence (A1) */
 .en.tr,.idn.tr{font-style:italic;color:var(--muted,#6b6b6b);margin-top:2px}
+
+/* ---------- long answers stay in the sentence ----------
+   A filled gap flows like ordinary text, so a long answer wraps with the sentence instead of becoming a centred block
+   that pushes the full stop onto a line of its own. The empty gap keeps its width. */
+.gap.ok,.gap.bad{display:inline;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* the counter never breaks into "7 /" and "49" */
+.meta>span:first-child{min-width:0}
+.meta>span:last-child{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* long choices (a whole phrase) go one per row instead of three-line tiles */
+.opts.long{grid-template-columns:minmax(0,1fr)}
+.opts.long .opt{font-size:16px;min-height:44px;line-height:1.3;padding:8px 14px}
+/* the pinned Next button sits on a fade of the card, so the buttons scrolling under it don't show through */
+.dock{bottom:0;padding:18px 0 max(12px,env(safe-area-inset-bottom));margin:0 0 -12px;background:linear-gradient(to bottom,transparent,var(--surface) 18px)}
+/* after an answer: one row with the review note, Too easy, Explain and Report (the guide link is inside Explain) */
+.fb .links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;font-size:14px}
+.fb .links .srsline{display:inline;margin:0;font-size:13px;white-space:nowrap}
+.fb .links .srsbtn{font-size:13px;padding:4px 10px;min-height:32px}
+.fb .links #more{margin-left:auto}
+.fb .links .repbtn{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;padding:0!important;margin:0;border-radius:999px!important;color:var(--mute)!important;text-decoration:none}
+.fb .verdict .kind{white-space:nowrap}
+.exp .guidelink{margin:14px 0 0;font-size:14px}
+.exp .guidelink a{color:var(--ink)}
+/* phones: the settings bar is just the Settings button; the chips only repeated the page and settings */
+.setbar .sumchips{display:none}
+.setbar{justify-content:flex-end}
+.fb .links{gap:6px}
+.fb .links .repbtn{width:28px;height:32px;border:0!important;background:none}
+.fb .links #more{padding:4px 12px!important}
+.setbar .setbtn{min-height:34px;padding:4px 12px 4px 10px;font-size:14px;background:var(--sunk);color:var(--ink);border:1px solid var(--line)}
+.setbar .setbtn svg{width:16px;height:16px}
+.fb .links .srsbtn,.fb .links #more{padding:3px 10px!important;font-size:14px;min-height:32px}
+.fb .links .srsline{font-size:13px}
+.fb .links .srsbtn,.fb .links #more{font-size:13px!important}
+.fb .links .srsline{letter-spacing:-.01em}
