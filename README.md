@@ -86,7 +86,7 @@ python3 tools/run_tests.py course reader   # only tests whose file name contains
 
 - Data: `node tools/validate_all.js` (every language's grammar lines), plus the stricter `node tools/validate.js` (Russian), `node tools/validate_de.js` (German) and `node tools/check_vom.js` (verbs of motion).
 - Browser tests are `tools/test_*.py`. A test fails when it exits with an error, prints a line starting with ✗ or prints page errors; new tests use `check()` and `done()` from `tools/testkit.py`. Logs of failed tests go to `tools/test-logs/`. Set `GR_CHROME` to use another Chrome binary.
-- On GitHub, `.github/workflows/checks.yml` runs on every push: it rebuilds the site, fails if that changed any committed file (run `tools/build.py` and commit), then runs `tools/run_tests.py`.
+- On GitHub, `.github/workflows/checks.yml` runs on every push to main and every pull request: it rebuilds the site, fails if that changed any committed file (run `tools/build.py` and commit), then runs `tools/run_tests.py`.
 
 ## Adding things
 

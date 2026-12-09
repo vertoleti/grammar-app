@@ -1,9 +1,10 @@
-# On every push and pull request: rebuild the site and make sure nothing changed (the built pages and sw.js
+# On every push to main and every pull request: rebuild the site and make sure nothing changed (the built pages and sw.js
 # match their sources), check every language's data, then run every browser test.
 name: Checks
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
