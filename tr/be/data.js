@@ -74,7 +74,7 @@ q|Üzgün ___?|Are you sad?|üzgün + ?|mı;mi;mu;mü|mü|mısın;misin;musun;m�
 q|Biz geç ___?|Are we late?|geç + ?|mı;mi;mu;mü|mi|mıyız;miyiz;muyuz;müyüz||q_mi|geç||
 q|Burada sigara içebilir ___?|Can I smoke here?|içebilir + ?|mı;mi;mu;mü|mi|mıyım;miyim;muyum;müyüm||q_mi|içebilir||
 q|Bu otobüs Kadıköy’e gider ___?|Does this bus go to Kadıköy?|gider + ?|mı;mi;mu;mü|mi|mı;mi;mu;mü||q_mi|gider||
-neg|Ben ___.|I’m not a student.|öğrenci (not)|degil;yok;ma|degil|öğrenci değilim;öğrenci yokum;öğrencimiyorum||neg_degil|öğrenci||
+neg|Ben ___.|I’m not a student.|öğrenci (not)|degil;yok;ma|degil|öğrenci değilim;öğrenci yokum;öğrencimiyorum||neg_degil|Ben||
 neg|Evde ___.|There’s no bread at home.|ekmek (not)|degil;yok;ma|yok|ekmek değil;ekmek yok;ekmek yemiyor||neg_yok|Evde||
 neg|Bugün işe ___.|I’m not going to work today.|gitmek (not)|degil;yok;ma|ma|gitmek değilim;gidiş yok;gitmiyorum||neg_ma|işe||
 neg|Bugün ___.|I haven’t got time today.|vaktim (not)|degil;yok;ma|yok|vaktim değil;vaktim yok;vakitmiyorum||neg_yok|Bugün|Having and not having: vaktim var, vaktim yok.|

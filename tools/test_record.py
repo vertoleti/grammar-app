@@ -3,7 +3,7 @@ from playwright.async_api import async_playwright
 B="http://localhost:8765/"
 async def main():
     async with async_playwright() as p:
-        b=await p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox","--use-fake-ui-for-media-stream","--use-fake-device-for-media-stream"])
+        b=await p.chromium.launch(args=["--no-sandbox","--use-fake-ui-for-media-stream","--use-fake-device-for-media-stream"])
         c=await b.new_context(viewport={"width":393,"height":852},device_scale_factor=2,is_mobile=True,has_touch=True,permissions=["microphone"])
         await c.add_init_script("delete window.webkitSpeechRecognition; delete window.SpeechRecognition;")
         pg=await c.new_page(); e=[]; pg.on("pageerror",lambda x:e.append(str(x))); pg.on("dialog",lambda d:(e.append("DIALOG "+d.message), asyncio.ensure_future(d.dismiss())))

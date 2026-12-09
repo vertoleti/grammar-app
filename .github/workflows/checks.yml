@@ -1,0 +1,47 @@
+# On every push and pull request: rebuild the site and make sure nothing changed (the built pages and sw.js
+# match their sources), check every language's data, then run every browser test.
+name: Checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: tools/requirements.txt
+      - name: Install Playwright
+        run: |
+          pip install -r tools/requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Build
+        run: python3 tools/build.py
+      - name: Built files are up to date
+        run: |
+          if ! git diff --quiet; then
+            echo "::error::Running tools/build.py changed these files. Run it locally and commit the result."
+            git status --short
+            exit 1
+          fi
+
+      - name: Data checks and browser tests
+        run: python3 tools/run_tests.py -j 4
+      - name: Keep logs of failed tests
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-logs
+          path: tools/test-logs/
+          if-no-files-found: ignore

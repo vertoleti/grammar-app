@@ -55,7 +55,7 @@ The German practice folders use the same names as Russian and Spanish (`sentence
 | `pron.js` | pronunciation sets |
 | `lr.js`, `reader.js`, `reader.css` | Read & listen: word statuses (new, learning 1–4, known), the library, and the reader with tap-a-word and sentence-by-sentence audio (`<lang>/reader/`, built by `tools/build_reader.py`) |
 | `reading.js`, `phrases.js`, `writing.js`, `exam.js`, `cloze.js`, `flash.js`, `dictionary.js`, `review.js`, `analysis.js` | the other practice pages |
-| `speech.js`, `voice.js` | reading aloud and the speaking check (speech recognition, or Whisper on the phone) |
+| `speech.js`, `voice.js` | reading aloud and the speaking check (speech recognition, or Whisper on the phone); `GRVoice.sfx` plays the answer sounds |
 | `catalog*.js`, `search*.js`, `guide-map.js` | generated: line lists, the search index, exercise → guide section |
 | `theme.css`, `extra.css`, `guide.css` | look |
 
@@ -77,8 +77,16 @@ The last step, `tools/build_sw.py`, writes every served file with a content hash
 
 ## Checking
 
-- Data: `node tools/validate.js` (Russian), `node tools/validate_de.js` (German), `node tools/check_vom.js` (verbs of motion).
-- Browser tests (Playwright) need a local server: `python3 -m http.server 8765`, then `python3 tools/test_<name>.py`. German: `test_de.py` and `test_course.py`. Course checks for French, Spanish, Italian and Russian: `test_fr_course.py`, `test_es_it_course.py`, `test_ru_course.py`. Others: `test_es.py`, `test_fr.py`, `test_reviews.py`, `test_reading.py`, `test_writing.py` and more in `tools/`.
+```
+pip install -r tools/requirements.txt   # Playwright for the browser tests (once)
+python3 tools/run_tests.py              # every data check and browser test; starts a local server if needed
+python3 tools/run_tests.py --data       # only the data checks (a second, no browser)
+python3 tools/run_tests.py course reader   # only tests whose file name contains one of these words
+```
+
+- Data: `node tools/validate_all.js` (every language's grammar lines), plus the stricter `node tools/validate.js` (Russian), `node tools/validate_de.js` (German) and `node tools/check_vom.js` (verbs of motion).
+- Browser tests are `tools/test_*.py`. A test fails when it exits with an error, prints a line starting with ✗ or prints page errors; new tests use `check()` and `done()` from `tools/testkit.py`. Logs of failed tests go to `tools/test-logs/`. Set `GR_CHROME` to use another Chrome binary.
+- On GitHub, `.github/workflows/checks.yml` runs on every push: it rebuilds the site, fails if that changed any committed file (run `tools/build.py` and commit), then runs `tools/run_tests.py`.
 
 ## Adding things
 

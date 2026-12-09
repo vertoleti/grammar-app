@@ -580,7 +580,7 @@ q|Üzgün ___?|Are you sad?|üzgün|1|q_mi|üzgün
 q|Biz geç ___?|Are we late?|geç|3|q_mi|geç
 q|Burada sigara içebilir ___?|Can I smoke here?|içebilir|0|q_mi|içebilir
 q|Bu otobüs Kadıköy’e gider ___?|Does this bus go to Kadıköy?|gider|x|q_mi|gider
-neg|Ben ___.|I’m not a student.|öğrenci (not)|degil|öğrenci değilim;öğrenci yokum;öğrencimiyorum|neg_degil|öğrenci
+neg|Ben ___.|I’m not a student.|öğrenci (not)|degil|öğrenci değilim;öğrenci yokum;öğrencimiyorum|neg_degil|Ben
 neg|Evde ___.|There’s no bread at home.|ekmek (not)|yok|ekmek değil;ekmek yok;ekmek yemiyor|neg_yok|Evde
 neg|Bugün işe ___.|I’m not going to work today.|gitmek (not)|ma|gitmek değilim;gidiş yok;gitmiyorum|neg_ma|işe
 neg|Bugün ___.|I haven’t got time today.|vaktim (not)|yok|vaktim değil;vaktim yok;vakitmiyorum|neg_yok|Bugün|Having and not having: vaktim var, vaktim yok.

@@ -19,7 +19,7 @@ async def answer_round(pg, n, tag):
     return True
 async def main():
     async with async_playwright() as p:
-        b=await p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])
+        b=await p.chromium.launch(args=["--no-sandbox"])
         for vp,mob in [({"width":390,"height":844},True),({"width":1280,"height":900},False)]:
             tag="phone" if mob else "desktop"
             ctx=await b.new_context(viewport=vp,device_scale_factor=2,is_mobile=mob,has_touch=mob)
