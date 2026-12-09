@@ -65,12 +65,13 @@ with sync_playwright() as pw:
     ok = 0
     for i in range(3):
         if pg.locator('#card button[data-act="a"]').count() and not pg.locator('#card button[data-act="f"]').count():
-            pg.locator('#card button[data-act="a"]').first.click(); pg.wait_for_timeout(80)
+            pg.locator('#card button[data-act="a"]').first.click(); pg.wait_for_selector('#card button[data-act="f"]')
         want = pg.evaluate("window.__gr && window.__gr.answer()")
         ks = pg.locator('#card button[data-act="f"]').evaluate_all("bs=>bs.map(b=>b.dataset.k)")
         if want in ks:
-            pg.locator('#card button[data-act="f"]').nth(ks.index(want)).click(); pg.wait_for_timeout(120); ok += 1
-            pg.click('#next'); pg.wait_for_timeout(150)
+            pg.locator('#card button[data-act="f"]').nth(ks.index(want)).click(); ok += 1
+            pg.wait_for_selector('#next'); pg.click('#next')
+            pg.wait_for_selector('#card button[data-act="a"]:not([aria-disabled="true"]), #card button[data-act="f"]:not([aria-disabled="true"])')
     check(ok == 3 and not errs, f'у меня есть: answered {ok} of 3 {errs[:2]}')
     pg.close()
     pg, errs = opened('pronunciation/', 1000)
