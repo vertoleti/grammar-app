@@ -18,7 +18,7 @@ async def main():
             check(abs(box["y"]+box["height"]-vp["height"])<2, f"{name}: tab bar stays at the bottom after scrolling", box)
             if name=="ip":
                 await pg.select_option("#langsel","ru"); await pg.wait_for_timeout(800)
-                check(pg.url.split("#")[0].split("?")[0]==B, "language menu switches to Russian", pg.url)
+                check(pg.url.split("#")[0].split("?")[0]==B+"ru/", "language menu switches to Russian", pg.url)
                 await pg.goto(B+"de/vocabulary/#study"); await pg.wait_for_timeout(1200)
                 await pg.locator("#fcard").click(); await pg.wait_for_timeout(450)
                 check(await pg.locator(".fc-rate").count()>0, "a single tap turns the card")
