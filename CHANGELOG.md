@@ -2,6 +2,14 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v88 · Flashcards: one card size, no empty scrolling (December 2026)
+
+- The card now fills the room between the banner and the buttons, and keeps that size when you turn it. It only grows when the back holds more than fits (a long forms table, say).
+- The word stays in place when you turn the card: its area on top has the same height on the front and the back.
+- The study screen no longer scrolls when the card fits. It used to be one screen tall plus the banner and 150 px of padding, so it always scrolled.
+- The Show answer and rating bars, and the hint under the card, now have the same height, so the room for the card is the same on both sides.
+- Test: `tools/test_fccard.py` (120 cards on four phone sizes, both directions).
+
 ## v87 · The drill card stays still when you answer (December 2026)
 
 - Answering no longer moves the answers, so tapping a right answer twice reliably goes on to the next sentence. Measured on 156 right answers on 360, 390 and 430 px wide phones in eight languages, one and two steps: nothing moves now (it was up to 80 px).

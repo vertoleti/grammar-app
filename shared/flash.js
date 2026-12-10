@@ -388,8 +388,22 @@ ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe 
     if (cfg.auto && !S.shown && d === 'r' && (!window.GRVoice || !GRVoice.ready || GRVoice.ready())) say(c.term);   // iPhone: not before the first tap on the page
     if (cfg.speak && !window.GRSpeech) needSpeech().then(() => { if (document.body.dataset.view === 'study' && S.cur && !document.querySelector('[data-act="mic"]') && SPEAKABLE()) viewStudy(); });
     if ($('fans')) setTimeout(() => $('fans').focus(), 50);
-    bindSwipe();
+    bindSwipe(); fitStudy();
   }
+  // The card fills the room between the banner and the buttons at the bottom, the same on the front and the back, so
+  // nothing scrolls and the card doesn't shrink when you turn it. It only grows when the back holds more than fits.
+  // The room is the largest seen (front and back bars differ a little), so it never changes between the two sides.
+  const FIT = { bar: 0, after: 0, w: 0, h: 0 };
+  function fitStudy() {
+    const card = $('fcard'); if (!card) return;
+    if (FIT.w !== innerWidth || Math.abs(FIT.h - innerHeight) > 120) { FIT.bar = 0; FIT.after = 0; FIT.w = innerWidth; FIT.h = innerHeight; }   // rotated, or a new window size
+    const bar = document.querySelector('.fc-bottom'), R = document.documentElement.style;
+    let after = 0; for (let e = card.nextElementSibling; e; e = e.nextElementSibling) { const cs = getComputedStyle(e); if (cs.position !== 'fixed' && cs.display !== 'none') after += e.offsetHeight + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom); }
+    FIT.bar = Math.max(FIT.bar, bar ? bar.offsetHeight : 0, 84); FIT.after = Math.max(FIT.after, after);
+    R.setProperty('--fcTop', Math.round(card.getBoundingClientRect().top + scrollY) + 'px');
+    R.setProperty('--fcBar', FIT.bar + 'px'); R.setProperty('--fcAfter', Math.ceil(FIT.after) + 'px');
+  }
+  addEventListener('resize', () => { if (document.body.dataset.view === 'study') fitStudy(); });
   // ---------- speaking: say the word aloud (EN → target cards before the answer, the other cards after it) ----------
   // Recognition (Chrome, Edge) or Whisper on the phone checks it and suggests a rating; with a recording only you compare by ear.
   let speechP = null;

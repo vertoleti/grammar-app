@@ -261,3 +261,12 @@ body[data-view=study] .fc-main{padding-top:14px}
 .fc-saymsg{margin:6px 0 0;min-height:1em;text-align:center;font-size:13px;color:var(--mute)}.fc-saymsg:empty{display:none}
 .fc-me,.fc-link{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;font:600 13px Inter,sans-serif;min-height:32px;padding:0 12px;cursor:pointer;margin-left:4px}
 .fc-link{border:0;background:none;text-decoration:underline;color:var(--mute);font-weight:500}
+/* study: one card size on both sides, and no scrolling when it fits (flash.js fitStudy sets the three measures) */
+body[data-view=study] .fc-main{min-height:0;padding-bottom:calc(var(--fcBar,110px) + 14px)}
+body[data-view=study] .fc-card{min-height:max(280px,calc(100vh - var(--fcTop,150px) - var(--fcBar,110px) - var(--fcAfter,0px) - 16px));min-height:max(280px,calc(100dvh - var(--fcTop,150px) - var(--fcBar,110px) - var(--fcAfter,0px) - 16px))}
+body[data-view=study] .fc-card .fc-front,body[data-view=study] .fc-card:not(.shown) .fc-front{min-height:min(28dvh,240px);justify-content:center}
+/* front and back bars, and the hint under the card, take the same height, so the card's room is the same on both sides */
+body[data-view=study] .fc-show,body[data-view=study] .fc-sayrow .fc-mic,body[data-view=study] .fc-rate{min-height:60px}
+body[data-view=study] .fc-hint{min-height:2.7em}
+body[data-view=study] .fc-card .fc-front,body[data-view=study] .fc-card:not(.shown) .fc-front{min-height:min(24dvh,220px)}
+body[data-view=study] .fc-hint{line-height:1.5;min-height:3em}
