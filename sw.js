@@ -1,7 +1,7 @@
 // Offline support for Venn: every page and data file is kept on the device, for every language.
 // FILES and VERSION are written by tools/build_sw.py (run by tools/build.py); don't edit them by hand.
 // An update copies unchanged files from the old cache and downloads only the files that changed.
-const APP = 'v90';
+const APP = 'v91';
 // FILES START
 const FILES = [
 ["./", "d37328fa76", 12938],
@@ -139,7 +139,7 @@ const FILES = [
 ["de/verbs/data.js", "938904855f", 30632],
 ["de/vocabulary/", "fd5c874552", 2557],
 ["de/vocabulary/decks/de-cloze.json", "ea6f4845c2", 98235],
-["de/vocabulary/decks/de-core.tsv", "c35028bfa6", 84198],
+["de/vocabulary/decks/de-core.tsv", "c0609bcc60", 172318],
 ["de/vocabulary/decks/de-forms.json", "3d2dcfeac7", 129667],
 ["de/vocabulary/decks/de-notion.tsv", "9114ae9bb1", 1060],
 ["de/writing/", "3a5a4cca52", 2739],
@@ -468,7 +468,7 @@ const FILES = [
 ["shared/errors.js", "4669308b52", 22878],
 ["shared/exam.js", "6a8048e73e", 18734],
 ["shared/extra.css", "1b4e302c05", 21943],
-["shared/flash.css", "e657c4f2cc", 26890],
+["shared/flash.css", "70d0084221", 26978],
 ["shared/flash.js", "cf70ffa709", 79476],
 ["shared/guide-map.js", "bc93b52c90", 46726],
 ["shared/guide.css", "e16364b867", 3409],
@@ -655,7 +655,7 @@ const FILES = [
 ["writing/", "686dcd8a2c", 2651],
 ["writing/tasks.js", "75c468589a", 21143]
 ];
-const VERSION = 'grammar-11af8a08cc';
+const VERSION = 'grammar-0a7063f4f1';
 // FILES END
 const META = '__venn-files.json';
 const BYTES = FILES.reduce((n, f) => n + f[2], 0);

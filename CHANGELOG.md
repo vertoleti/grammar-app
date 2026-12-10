@@ -2,6 +2,10 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v91 · More example sentences (German) (December 2026)
+
+- Every German flashcard (452 words and phrases) has two more example sentences with translations, under “More examples” on the back, each with ▶. They show the word in other situations and constructions; adverbs and connectives (*deshalb, trotzdem, folglich, demnach, gleichwohl* …) come with the sentence before them, so the meaning is clear, and five context-free main examples of such adverbs were rewritten. The same sentences are in the Anki deck (vertoleti/anki-decks, field `examples_more`).
+
 ## v90 · Sentence cards tidied, an accent colour you pick (December 2026)
 
 - **Sentences:** the task comes first (small, at the top), then the sentence to work with, big and in the accent colour. The word tiles are smaller and closer together. “Not every word belongs” and “Tap or drag the words here” only show for your first three rounds.
