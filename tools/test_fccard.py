@@ -34,7 +34,18 @@ async def main():
                         if fits and bk['over'] > 0: bad.append(f"page scrolls {bk['over']} px (back)")
                         if bk['h'] < f['h'] - 1: bad.append('card shrank')
                         if bad: fails.append(f'{w}x{h} {lang} {d} #{i}: ' + ', '.join(bad)); print('FAIL', fails[-1])
+                        if d == 'r' and lang == 'de' and i == 0:
+                            col = await pg.evaluate("getComputedStyle(document.querySelector('.fc-back-side > .fc-mean')).color")
+                            if col not in ('rgb(106, 63, 200)',): fails.append(f'{w}x{h}: answer not purple ({col})')
                         await pg.locator('.fc-rate.good').click(); await pg.wait_for_timeout(300)
+                        st = await pg.locator('.fc-streak').inner_text() if await pg.locator('.fc-streak').count() else ''
+                        if i >= 1 and str(i + 1) not in st: fails.append(f'{w}x{h} {lang} {d}: streak shows {st!r} after {i + 1} Good'); print('FAIL', fails[-1])
+                    if await pg.locator('#fcard').count():
+                        await pg.locator('.fc-show').click(); await pg.wait_for_timeout(200); await pg.locator('.fc-rate.again').click(); await pg.wait_for_timeout(250)
+                        if await pg.locator('.fc-streak').count(): fails.append(f'{w}x{h} {lang} {d}: Again doesn\'t reset the streak')
+                        await pg.locator('.fc-shead [data-act="undo"]').click(); await pg.wait_for_timeout(250)
+                        st = await pg.locator('.fc-streak').inner_text() if await pg.locator('.fc-streak').count() else ''
+                        if '5' not in st and '6' not in st: fails.append(f'{w}x{h} {lang} {d}: undo doesn\'t bring the streak back ({st!r})'); print('FAIL', fails[-1])
             if errs: fails.append(f'{w}x{h} script errors {errs[:2]}')
             await c.close()
         await b.close()

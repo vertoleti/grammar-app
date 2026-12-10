@@ -2,6 +2,13 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v89 · Flashcards: streak, purple answers, a card that looks like a card (December 2026)
+
+- **Streak** in the card's top corner: 🔥 and the number of right answers in a row this session (Good or Easy add one, Hard keeps it, Again starts again). It bumps when it grows, turns into “5 in a row!” at 5, 10, 15, 20, 30 … and says “today’s best!” when you beat your best of the day. Undo brings the streak back too.
+- **The answer is purple** on the back of the card.
+- **Smaller card** with a little room around it, so it reads as a card.
+- **No scrolling or bounce:** the study screen measures what is still taller than the screen (iPhone bars, rounding) and takes it off the card, and the rubber-band bounce is off on that screen.
+
 ## v88 · Flashcards: one card size, no empty scrolling (December 2026)
 
 - The card now fills the room between the banner and the buttons, and keeps that size when you turn it. It only grows when the back holds more than fits (a long forms table, say).

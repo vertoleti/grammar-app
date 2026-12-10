@@ -263,10 +263,22 @@ body[data-view=study] .fc-main{padding-top:14px}
 .fc-link{border:0;background:none;text-decoration:underline;color:var(--mute);font-weight:500}
 /* study: one card size on both sides, and no scrolling when it fits (flash.js fitStudy sets the three measures) */
 body[data-view=study] .fc-main{min-height:0;padding-bottom:calc(var(--fcBar,110px) + 14px)}
-body[data-view=study] .fc-card{min-height:max(280px,calc(100vh - var(--fcTop,150px) - var(--fcBar,110px) - var(--fcAfter,0px) - 16px));min-height:max(280px,calc(100dvh - var(--fcTop,150px) - var(--fcBar,110px) - var(--fcAfter,0px) - 16px))}
+body[data-view=study] .fc-card{margin:4px 6px 0;min-height:max(260px,calc(100vh - var(--fcTop,150px) - var(--fcBar,110px) - var(--fcAfter,0px) - var(--fcFix,0px) - 44px));min-height:max(260px,calc(100dvh - var(--fcTop,150px) - var(--fcBar,110px) - var(--fcAfter,0px) - var(--fcFix,0px) - 44px))}   /* a little smaller than the room, so it reads as a card */
 body[data-view=study] .fc-card .fc-front,body[data-view=study] .fc-card:not(.shown) .fc-front{min-height:min(28dvh,240px);justify-content:center}
 /* front and back bars, and the hint under the card, take the same height, so the card's room is the same on both sides */
 body[data-view=study] .fc-show,body[data-view=study] .fc-sayrow .fc-mic,body[data-view=study] .fc-rate{min-height:60px}
 body[data-view=study] .fc-hint{min-height:2.7em}
 body[data-view=study] .fc-card .fc-front,body[data-view=study] .fc-card:not(.shown) .fc-front{min-height:min(24dvh,220px)}
 body[data-view=study] .fc-hint{line-height:1.5;min-height:3em}
+/* no rubber-band bounce on the study screen */
+html.fc-studying,html.fc-studying body{overscroll-behavior:none}
+/* the answer in purple */
+:root{--fc-ans:light-dark(#6a3fc8,#b9a2ff)}
+.fc-back-side>.fc-mean,.fc-back-side>.fc-term{color:var(--fc-ans)}
+/* streak in the card's corner */
+.fc-mr{display:flex;align-items:center;gap:8px}
+.fc-streak{display:inline-flex;align-items:center;gap:3px;padding:2px 9px 2px 6px;border-radius:999px;background:color-mix(in srgb,#ff8a00 14%,var(--surface));color:light-dark(#b35300,#ffb066);font-weight:700;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fc-streak.up{animation:fcbump .45s cubic-bezier(.3,1.6,.5,1)}
+.fc-streak.big{background:linear-gradient(90deg,#ff8a00,#ff4d6d);color:#fff}
+@keyframes fcbump{40%{transform:scale(1.25)}}
+@media(prefers-reduced-motion:reduce){.fc-streak.up{animation:none}}

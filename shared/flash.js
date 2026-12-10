@@ -273,7 +273,7 @@
     return `${esc(LNAME)} · ${[n && `<b class="n">${n}</b> new`, l && `<b class="l">${l}</b> learning`, r && `<b class="r">${r}</b> to review`].filter(Boolean).join(' · ')}`;
   }
   function frame(view, title, body, opts = {}) {
-    document.body.dataset.view = view;
+    document.body.dataset.view = view; document.documentElement.classList.toggle('fc-studying', view === 'study');
     $('app').innerHTML = `${opts.bare ? '' : `<header class="fc-head"><div class="fc-w fc-hrow"><a class="fc-back" href="${homeHref()}" aria-label="${inSession() ? 'Back to today’s session' : COURSE ? 'Back to Review' : 'Back to Words'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><div class="fc-brand"><span class="fc-tile" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="7" width="12.5" height="13" rx="2.2"/><path d="M8 4h10.3A2.2 2.2 0 0 1 20.5 6.2V16"/></svg></span><div><h1>${VC.name}</h1><p class="fc-hsub">${headSub()}</p></div></div>${opts.right || ''}</div>
 <nav class="fc-w fc-tabs" aria-label="Flashcards">${NAV.map(([k, n]) => `<a href="#${k}" ${view === k ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</nav></header>`}
 ${opts.head || ''}<main class="fc-w fc-main">${body}</main>
@@ -381,27 +381,34 @@ ${c.notes ? `<div class="fc-sec fc-notes"><p>${String(c.notes).split(/<br\s*\/?>
     const sug = S.shown && d === 'p' && S.spoken && S.spoken.ok ? S.spoken.ok : S.typed !== undefined && S.typed !== null && S.shown ? S.typedOk : 0;
     const btn = (r, cls, label) => `<button class="fc-rate ${cls}${sug === r ? ' sug' : ''}" data-act="rate" data-r="${r}"><b>${label}</b><small>${fmt(next(s, r, now, d, boostOf(c)).due - now)}</small></button>`;
     const hint = (+localStorage.getItem('gr-vtaps') || 0) < 6;
-    frame('study', '', `<article class="fc-card${S.shown ? ' shown' : ''}" id="fcard"><div class="fc-meta"><span>${c.level}${c.theme && THEMES[c.theme] ? ' · ' + esc(String(THEMES[c.theme]).split(' · ').pop()) : ''}</span><span>${d === 'r' ? `${TL} → EN · recognise` : `EN → ${TL} · recall`}</span></div>
+    frame('study', '', `<article class="fc-card${S.shown ? ' shown' : ''}" id="fcard"><div class="fc-meta"><span>${c.level}${c.theme && THEMES[c.theme] ? ' · ' + esc(String(THEMES[c.theme]).split(' · ').pop()) : ''}</span><span class="fc-mr">${streakChip()}<span>${d === 'r' ? `${TL} → EN` : `EN → ${TL}`}</span></span></div>
 <div class="fc-front">${front}</div>${back}<span class="fc-flash" aria-hidden="true"></span></article>
 ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe right Good, left Again' : 'Tap the card to see the answer · double-tap if you knew it'}</p>` : ''}
 <div class="fc-bottom">${S.shown ? `<div class="fc-rates">${btn(1, 'again', 'Again')}${btn(2, 'hard', 'Hard')}${btn(3, 'good', 'Good')}${btn(4, 'easy', 'Easy')}</div>` : d === 'p' && cfg.speak && SPEAKABLE() ? `<div class="fc-sayrow">${micB('fc-mic', 'Say it')}<button class="fc-show" data-act="show">Show answer</button></div><p class="fc-saymsg" id="fsaymsg" aria-live="polite"></p>` : '<button class="fc-show" data-act="show">Show answer</button>'}</div>`, { bare: true, head: studyHead(q, state === 'new' ? 'n' : state === 'review' ? 'r' : 'l', true) });
     if (cfg.auto && !S.shown && d === 'r' && (!window.GRVoice || !GRVoice.ready || GRVoice.ready())) say(c.term);   // iPhone: not before the first tap on the page
     if (cfg.speak && !window.GRSpeech) needSpeech().then(() => { if (document.body.dataset.view === 'study' && S.cur && !document.querySelector('[data-act="mic"]') && SPEAKABLE()) viewStudy(); });
     if ($('fans')) setTimeout(() => $('fans').focus(), 50);
-    bindSwipe(); fitStudy();
+    bindSwipe(); fitStudy(); S.streakUp = false;
   }
   // The card fills the room between the banner and the buttons at the bottom, the same on the front and the back, so
   // nothing scrolls and the card doesn't shrink when you turn it. It only grows when the back holds more than fits.
   // The room is the largest seen (front and back bars differ a little), so it never changes between the two sides.
-  const FIT = { bar: 0, after: 0, w: 0, h: 0 };
+  const FIT = { bar: 0, after: 0, w: 0, h: 0, fix: 0 };
   function fitStudy() {
     const card = $('fcard'); if (!card) return;
-    if (FIT.w !== innerWidth || Math.abs(FIT.h - innerHeight) > 120) { FIT.bar = 0; FIT.after = 0; FIT.w = innerWidth; FIT.h = innerHeight; }   // rotated, or a new window size
+    if (FIT.w !== innerWidth || Math.abs(FIT.h - innerHeight) > 120) { FIT.bar = 0; FIT.after = 0; FIT.fix = 0; FIT.w = innerWidth; FIT.h = innerHeight; }   // rotated, or a new window size
     const bar = document.querySelector('.fc-bottom'), R = document.documentElement.style;
     let after = 0; for (let e = card.nextElementSibling; e; e = e.nextElementSibling) { const cs = getComputedStyle(e); if (cs.position !== 'fixed' && cs.display !== 'none') after += e.offsetHeight + parseFloat(cs.marginTop) + parseFloat(cs.marginBottom); }
     FIT.bar = Math.max(FIT.bar, bar ? bar.offsetHeight : 0, 84); FIT.after = Math.max(FIT.after, after);
     R.setProperty('--fcTop', Math.round(card.getBoundingClientRect().top + scrollY) + 'px');
-    R.setProperty('--fcBar', FIT.bar + 'px'); R.setProperty('--fcAfter', Math.ceil(FIT.after) + 'px');
+    R.setProperty('--fcBar', FIT.bar + 'px'); R.setProperty('--fcAfter', Math.ceil(FIT.after) + 'px'); R.setProperty('--fcFix', FIT.fix + 'px');
+    // whatever still makes the page taller than the screen (iPhone bars, rounding) is taken off the card, while the card is at its
+    // minimum size; a card whose back holds more than fits may still scroll
+    requestAnimationFrame(() => {
+      const c2 = $('fcard'); if (!c2) return;
+      const over = Math.ceil(document.documentElement.scrollHeight - innerHeight);
+      if (over > 0 && c2.offsetHeight <= parseFloat(getComputedStyle(c2).minHeight) + 1 && FIT.fix < 400) { FIT.fix += over; R.setProperty('--fcFix', FIT.fix + 'px'); }
+    });
   }
   addEventListener('resize', () => { if (document.body.dataset.view === 'study') fitStudy(); });
   // ---------- speaking: say the word aloud (EN → target cards before the answer, the other cards after it) ----------
@@ -466,19 +473,33 @@ ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe 
   }
   function check() { const i = $('fans'); S.typed = i ? i.value.trim() : ''; S.shown = true; viewStudy(); }
   function show() { if (!S.cur || S.shown) return; if (cfg.type && S.cur.endsWith('|p') && $('fans')) { check(); return; } S.shown = true; viewStudy(); const c = byId[S.cur.split('|')[0]]; if (cfg.auto && S.cur.endsWith('|p')) say(c.term); }
+  // ---------- streak: right answers in a row this session (Good or Easy +1, Hard keeps it, Again starts again) ----------
+  const MILE = [5, 10, 15, 20, 30, 40, 50, 75, 100];
+  function streakChip() {
+    const n = S.streak || 0; if (n < 2) return '';
+    const best = LS.get(K('streak-best'), {}), rec = best.d === dk() && n > 5 && n === best.n && S.streakUp;
+    const msg = S.streakUp && MILE.includes(n) ? `${n} in a row!` : rec ? `${n} · today’s best!` : n;
+    return `<span class="fc-streak${S.streakUp ? ' up' : ''}${S.streakUp && (MILE.includes(n) || rec) ? ' big' : ''}" title="Right answers in a row" aria-label="${n} right in a row"><span aria-hidden="true">🔥</span>${msg}</span>`;
+  }
+  function streakAfter(r) {
+    const was = S.streak || 0;
+    S.streak = r >= 3 ? was + 1 : r === 1 ? 0 : was; S.streakUp = S.streak > was;
+    const best = LS.get(K('streak-best'), {}); if (best.d !== dk() || S.streak > (best.n || 0)) LS.set(K('streak-best'), { d: dk(), n: Math.max(S.streak, best.d === dk() ? best.n || 0 : 0) });
+  }
   function rate(r) {
     if (!S.cur) return;
+    const streak0 = S.streak || 0;
     const now = Date.now(), wasNew = !srs[S.cur];
     if (S.scope === 'miss' && r !== 1) {
       S.missDone = S.missDone || new Set(); S.missDone.add(S.cur);
-      if (srs[S.cur] && srs[S.cur].due > now && srs[S.cur].q === 'review') { logReview(r, false); if (C) C.logCard(); S.done++; pickNext(); viewStudy(); return; }   // early extra practice: schedule unchanged
+      if (srs[S.cur] && srs[S.cur].due > now && srs[S.cur].q === 'review') { logReview(r, false); if (C) C.logCard(); S.done++; streakAfter(r); pickNext(); viewStudy(); return; }   // early extra practice: schedule unchanged
     }
-    S.undo.push({ k: S.cur, prev: srs[S.cur] ? Object.assign({}, srs[S.cur]) : null, wasNew, dir: S.cur.split('|')[1] });
+    S.undo.push({ k: S.cur, prev: srs[S.cur] ? Object.assign({}, srs[S.cur]) : null, wasNew, dir: S.cur.split('|')[1], streak: streak0 });
     const dir = S.cur.split('|')[1];
     srs[S.cur] = next(srs[S.cur], r, now, dir, boostOf(byId[S.cur.split('|')[0]])); LS.set(K('srs'), srs);
     if (wasNew) { const d = dayInfo(); if (dir === 'p' && cfg.dir !== 'p') d.np = (d.np || 0) + 1; else d.n++; LS.set(K('day'), d); }
     logReview(r, wasNew); if (C) C.logCard();
-    S.done++; pickNext(); viewStudy();
+    S.done++; streakAfter(r); pickNext(); viewStudy();
   }
   function undo() {
     const u = S.undo.pop(); if (!u) return;
@@ -491,6 +512,7 @@ ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe 
     if (u.prev) { srs[u.k] = Object.assign({}, u.prev, { m: now }); saveSrs(); } else forget([u.k]);
     if (u.wasNew) { const d = dayInfo(); if (u.dir === 'p' && cfg.dir !== 'p') d.np = Math.max(0, (d.np || 0) - 1); else d.n = Math.max(0, d.n - 1); LS.set(K('day'), d); }
     const log = LS.get(K('log'), {}), x = log[dk()]; if (x) { x.r = Math.max(0, x.r - 1); LS.set(K('log'), log); }
+    if (u.streak !== undefined) { S.streak = u.streak; S.streakUp = false; }
     S.done = Math.max(0, S.done - 1); S.cur = u.k; S.shown = true; viewStudy();
   }
   // Retire the word on screen: both directions, until you bring it back (Browse, Retired)
