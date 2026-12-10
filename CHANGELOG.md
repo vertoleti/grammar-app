@@ -2,6 +2,15 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v87 · The drill card stays still when you answer (December 2026)
+
+- Answering no longer moves the answers, so tapping a right answer twice reliably goes on to the next sentence. Measured on 156 right answers on 360, 390 and 430 px wide phones in eight languages, one and two steps: nothing moves now (it was up to 80 px).
+  - The gap in the sentence is as wide before the answer as after: it holds the hint, every choice and the answer in one cell, one visible (so its width gives nothing away). An answered gap no longer turns into running text with a different padding.
+  - Room is kept for what only appears after answering: the speaker button, the topic name above the sentence, the translation (hidden behind “Show translation”), the tag in a two-step heading and the coach notes on the first question. Marking the clue word no longer widens the line.
+  - A right answer doesn't scroll the page any more (a wrong one still brings the explanation into view).
+- Double tap: a right answer tapped again moves on after 0.12 s (it was 0.4 s, so a quick double tap was ignored). After a wrong answer it is still 0.4 s, so the explanation isn't skipped by accident. A tap on the bar at the bottom, where it lies over the lowest answer, counts as tapping the answer.
+- Tests: `tools/test_steady.py`; `tools/test_tap_next.py` updated.
+
 ## v86 · Listening and speaking everywhere; sound and microphone on iPhone (December 2026)
 
 - **Sound on iPhone.** Read-aloud was often silent on iPhone, above all in the home-screen app. The voice now plays through the silent switch (`navigator.audioSession` set to playback, or a silent `<audio>` moment on older iOS), the synthesizer is woken on the first tap of every page, speech waits a moment after cutting off other speech (Safari dropped it), and speech that never starts is retried once with the default voice, then a hint points to Voice settings.

@@ -6,21 +6,21 @@ async def main():
         b=await p.chromium.launch(executable_path="/usr/bin/google-chrome",args=["--no-sandbox"])
         c=await b.new_context(viewport={"width":390,"height":844},is_mobile=True,has_touch=True)
         pg=await c.new_page(); e=[]; pg.on("pageerror",lambda x:e.append(str(x)))
-        for u in ["cases/","de/cases/","verbs-of-motion/","mix/"]:
-            await pg.goto(B+u); await pg.wait_for_timeout(600)
-            before=await pg.locator("#card .meta span").last.inner_text()
-            opt=pg.locator("#card .opt").first
-            # two-step pages: keep tapping the first enabled option until marked
-            for _ in range(2):
-                if await pg.locator("#next").count(): break
-                await pg.locator('#card .opt:not([aria-disabled="true"])').first.click(); await pg.wait_for_timeout(150)
-            fast=await pg.locator("#next").count()
-            await pg.locator('#card .opt[aria-disabled="true"]').last.click(force=True); await pg.wait_for_timeout(100)
-            same=await pg.locator("#card .meta span").last.inner_text()
-            await pg.wait_for_timeout(450)
-            await pg.locator('#card .opt[aria-disabled="true"]').last.click(force=True); await pg.wait_for_timeout(250)
-            after=await pg.locator("#card .meta span").last.inner_text()
-            print(u, before, "| marked:", bool(fast), "| quick double-tap ignored:", same==before, "| tap again →", after)
+        # A right answer tapped again moves on even straight away (a double tap); after a wrong answer a tap within 0.4 s is ignored
+        for u in ["cases/","de/cases/","es/mix/","mix/"]:
+            for right in (True, False):
+                await pg.goto(B+u); await pg.evaluate("localStorage.setItem('gr-steps', JSON.stringify('one'))"); await pg.reload(); await pg.wait_for_timeout(600)
+                before=await pg.locator("#card .meta > span").last.inner_text()
+                ans=await pg.evaluate("window.__gr.answer()")
+                ks=await pg.locator('#card .opt[data-act="f"]').evaluate_all("bs=>bs.map(b=>b.dataset.k)")
+                i=ks.index(ans) if right else next(j for j,k in enumerate(ks) if k!=ans)
+                o=pg.locator('#card .opt[data-act="f"]').nth(i)
+                await o.click(); await pg.wait_for_timeout(180); await o.click(force=True); await pg.wait_for_timeout(250)
+                after=await pg.locator("#card .meta > span").last.inner_text()
+                print(u, "right" if right else "wrong", "| double tap:", before, "→", after, "| ok:", (after!=before)==right)
+                if not right:
+                    await pg.wait_for_timeout(300); await o.click(force=True); await pg.wait_for_timeout(250)
+                    print(u, "wrong, tapped again later →", await pg.locator("#card .meta > span").last.inner_text())
         await pg.goto(B+"de/genus/"); await pg.wait_for_timeout(500)
         n=await pg.evaluate("window.__gr.noun()"); wrong=[g for g in "mfn" if g!=n["g"]][0]
         await pg.click(f'.art[data-g="{wrong}"]'); await pg.wait_for_timeout(500)

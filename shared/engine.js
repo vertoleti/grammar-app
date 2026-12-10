@@ -218,6 +218,10 @@ function qHTML() {
   let gap = q.hint ? `<span class="hint">${q.hint}</span>` : '?', gc = '';
   const alsoPicked = st.step === 3 && r.f && st.pickF && isAlso(q, st.pickF, one);
   if (st.step === 3) { gap = alsoPicked ? (one ? st.pickF : (GP(q) ? optLabel(right1) + ' ' : '') + st.pickF) : full(q); gc = (r.f ? 'ok' : 'bad') + (fx === 'f' ? ' pop' : ''); }
+  // The gap holds every text it can show (the hint, each choice, the answer) in one grid cell, only one of them visible:
+  // it is as wide before the answer as after, so the sentence doesn't re-wrap and the choices stay where they were.
+  const shown = gap, ghosts = [q.hint ? `<span class="hint">${q.hint}</span>` : '?', full(q), ...(one ? st.fo : q.forms), ...alsoOK(q, one)].filter((x, i, A) => x && A.indexOf(x) === i && x !== shown);
+  gap = `<span class="gv">${shown}</span>${ghosts.map(x => `<span class="gg" aria-hidden="true">${x}</span>`).join('')}`;
   const fxc = ok => ok ? ' pop' : ' shake';
   const b1 = st.o1.map((k, n) => {
     const o = q.o1[k]; let c = '';
@@ -235,7 +239,7 @@ function qHTML() {
     } else if (st.step === 2) {
       body = `<form class="type" id="tf"><input id="ans" lang="${LG.code}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="${LG.typeHint}" aria-label="Your answer"><button class="btn go" type="submit">Check</button></form><p class="note">${LG.typeNote}</p>`;
     } else body = `<p class="quick ${r.f ? 'ok' : 'bad'}">${r.f ? 'Right: ' : `You wrote “${esc(st.pickF)}”. Correct: `}${ans}.</p>`;
-    s2 = one ? `<div class="step one" id="s2">${body}</div>` : `<div class="step ${fx === 'a' ? 'in' : ''}" id="s2"><h2><b>2</b> Choose the form${q.hint ? ` of <em>${q.hint}</em>` : ''}${q.tag && st.step === 3 ? `<span class="tag">${q.tag}</span>` : ''}</h2>${body}</div>`;
+    s2 = one ? `<div class="step one" id="s2">${body}</div>` : `<div class="step ${fx === 'a' ? 'in' : ''}" id="s2"><h2><b>2</b> Choose the form${q.hint ? ` of <em>${q.hint}</em>` : ''}${q.tag ? `<span class="tag${st.step === 3 ? '' : ' veil'}"${st.step === 3 ? '' : ' aria-hidden="true"'}>${q.tag}</span>` : ''}</h2>${body}</div>`;
   }
   if (st.step === 3) {
     const R = EX.rules[q.rule] || ['', '', ''], open = st.open;
@@ -286,12 +290,13 @@ ${q.o1.length > 1 ? `<section><h3>The choices</h3><ul class="nots">${q.o1.map((o
 <div class="dock">${(+localStorage.getItem('gr-taphint')||0) <= 5 ? '<span class="taphint">Or tap your answer again</span>' : `<span>${st.i + 1} / ${st.round.length}</span>`}<button class="btn go" id="next" data-act="next">${st.i + 1 < st.round.length ? 'Next' : 'See results'}</button></div>`;
   }
   const L = (window.CEFR || []).find(l => l.code === q.lv);
-  const first = st.i === 0 && st.step === (one ? 2 : 1);
+  const first = st.i === 0 && (st.step === (one ? 2 : 1) || st.step === 3);   // kept after answering, so nothing jumps up
   const up = (first && st.note ? `<p class="coachline rep">${st.note}</p>` : '') + (first && st.topic === 'smart' && st.frontier && st.frontier.up ? `<p class="coachline">${st.frontier.base} is solid here, so this round adds ${st.frontier.up} sentences.</p>` : '') +
     (first && st.reviewN ? `<p class="coachline rep">↻ ${st.reviewN} of these ${st.round.length} are sentences you got wrong before. Mistakes keep coming back in your grammar reviews until you get them right.</p>` : '');
-  const enLine = st.step === 3 || st.en === 'always' || st.showEn ? `<p class="en">${q.en}</p>${q.tr && st.step === 3 ? `<p class="en tr">${q.tr}</p>` : ''}` : `<button class="entog" type="button" data-act="en">Show translation</button>`;
-  return `${up}<div class="meta"><span>${st.wasMiss ? '<b class="repbadge">↻ Missed before</b> ' : ''}${st.step === 3 ? (EX.label ? EX.label(q) : (NAMES[q.t] || TOP[q.t])) + ' · ' + q.lv : ''}</span><span>${st.i + 1} / ${st.round.length}</span></div>
-${M() === 'listen' && st.step < 3 && TTS ? `<div class="listen"><button class="btn go" data-act="say">${LG.listen}</button><button class="btn" data-act="slow">Slower</button><span class="note">Pick the form you hear. The sentence appears after you answer.</span></div>` : `<p class="ru" lang="${LG.code}">${mark(a)}<span class="gap ${gc}">${gap}</span>${mark(b)}${st.step === 3 && window.GRVoice ? GRVoice.btn(spoken(q), LG.code) : ''}</p>${enLine}${M() === 'listen' && TTS ? `<p><button class="btn" data-act="say">Listen again</button></p>` : ''}`}
+  const trL = q.tr ? `<p class="en tr${st.step === 3 ? '' : ' veil'}"${st.step === 3 ? '' : ' aria-hidden="true"'}>${q.tr}</p>` : '';
+  const enLine = st.step === 3 || st.en === 'always' || st.showEn ? `<p class="en">${q.en}</p>${trL}` : `<div class="enwrap"><p class="en veil" aria-hidden="true">${q.en}</p>${trL}<button class="entog" type="button" data-act="en">Show translation</button></div>`;
+  return `${up}<div class="meta"><span>${st.wasMiss ? '<b class="repbadge">↻ Missed before</b> ' : ''}<span class="${st.step === 3 ? '' : 'veil'}"${st.step === 3 ? '' : ' aria-hidden="true"'}>${(EX.label ? EX.label(q) : (NAMES[q.t] || TOP[q.t])) + ' · ' + q.lv}</span></span><span>${st.i + 1} / ${st.round.length}</span></div>
+${M() === 'listen' && st.step < 3 && TTS ? `<div class="listen"><button class="btn go" data-act="say">${LG.listen}</button><button class="btn" data-act="slow">Slower</button><span class="note">Pick the form you hear. The sentence appears after you answer.</span></div>` : `<p class="ru" lang="${LG.code}">${mark(a)}<span class="gap ${gc}">${gap}</span>${mark(b)}${window.GRVoice && GRVoice.tts ? (st.step === 3 ? GRVoice.btn(spoken(q), LG.code) : '<span class="vsay vph" aria-hidden="true"></span>') : ''}</p>${enLine}${M() === 'listen' && TTS ? `<p><button class="btn" data-act="say">Listen again</button></p>` : ''}`}
 ${one ? '' : `<div class="step"><h2><b>1</b> ${q.s1 || EX.step1}</h2><div class="opts">${b1}</div>${quick}</div>`}${s2}${exp}`;
 }
 
@@ -461,7 +466,9 @@ function pickF(f) {
   render();
   if (window.GRVoice && M() !== 'listen') { if (M() === 'say') GRVoice.say(spoken(q), LG.code); else GRVoice.auto(spoken(q), LG.code); }   // hear the whole sentence; after speaking it, always   // hear the whole sentence once it is answered
   const nx = $('next'); if (nx) nx.focus({ preventScroll: true });
-  reveal($('exp'));
+  // A right answer doesn't scroll, so the second tap on it lands where the first did (the bar at the bottom says ✓ Correct).
+  // After a wrong one the explanation is brought into view.
+  if (!(st.res[st.i].a && st.res[st.i].f)) reveal($('exp'));
 }
 // "↻ Next review of this rule: in 4 days · Too easy"
 function srsLine() {
@@ -503,9 +510,16 @@ function setTopic(t) {
 }
 
 $('card').addEventListener('click', e => {
+  // the bar at the bottom can lie over the lower answers on a short screen: a tap on it counts as tapping the answer again
+  if (st.step === 3 && e.target.closest('.dock') && !e.target.closest('button')) { const r = st.res[st.i] || {}; if (Date.now() - (st.doneAt || 0) > (r.a && r.f ? 120 : 400)) next(); return; }
   const b = e.target.closest('button[data-act]'); if (!b || b.disabled) return;
   // tapping an answer again once it is marked moves on (instead of the Next button)
-  if (b.getAttribute('aria-disabled') === 'true') { if (st.step === 3 && Date.now() - (st.doneAt || 0) > 400) next(); return; }
+  if (b.getAttribute('aria-disabled') === 'true') {
+    // a double tap on a right answer moves on (0.12 s is enough to ignore one tap counted twice); after a wrong answer, wait 0.4 s
+    const r = st.res[st.i] || {}, wait = r.a && r.f ? 120 : 400;
+    if (st.step === 3 && Date.now() - (st.doneAt || 0) > wait) next();
+    return;
+  }
   const a = b.dataset.act;
   if (a === 'a' && st.step === 1) pickA(+b.dataset.k);
   else if (a === 'f' && st.step === 2) pickF(b.dataset.k);
