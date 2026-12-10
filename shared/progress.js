@@ -7,6 +7,15 @@
    Load it before any other script on the page. */
 /* Appearance: gr-theme = 'light' | 'dark' | absent (follow the phone). Applied before the page draws. */
 try { const t = JSON.parse(localStorage.getItem('gr-theme') || 'null'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
+// accent colour (Me → Appearance, or flashcard settings): prompts, answers and highlights on every page use var(--acc)
+window.GR_ACCENTS = { purple: ['#6a3fc8', '#b9a2ff'], blue: ['#2c5aa0', '#94b6ec'], teal: ['#0f766e', '#5eead4'], green: ['#2f7d5b', '#92d3b4'], orange: ['#c2410c', '#fdba74'], pink: ['#be185d', '#f9a8d4'], ink: ['#16191d', '#eceef0'] };
+window.GRAccent = function () { try { const k = JSON.parse(localStorage.getItem('gr-accent') || 'null'); return window.GR_ACCENTS[k] ? k : 'purple'; } catch (e) { return 'purple'; } };
+window.GRSetAccent = function (k) {   // no argument: apply the saved one
+  const A = window.GR_ACCENTS, a = A[k] ? k : window.GRAccent();
+  if (A[k]) { try { localStorage.setItem('gr-accent', JSON.stringify(a)); } catch (e) {} }
+  document.documentElement.style.setProperty('--acc', `light-dark(${A[a][0]}, ${A[a][1]})`); return a;
+};
+window.GRSetAccent();
 window.GRSetTheme = function (t) { try { if (t === 'light' || t === 'dark') { localStorage.setItem('gr-theme', JSON.stringify(t)); document.documentElement.dataset.theme = t; } else { localStorage.removeItem('gr-theme'); delete document.documentElement.dataset.theme; } } catch (e) {} };
 (function () {
   const PREFIXES = ['vom-', 'cases-', 'aspect-', 'numbers-', 'advanced-', 'prep-', 'compare-', 'voc-', 'gr-', 'mix-', 'placement-', 'sent-', 'tables-', 'gov-', 'pron-', 'chal-', 'de-', 'tr-', 'vi-', 'it-', 'fr-', 'uk-', 'fi-', 'en-', 'es-', 'he-', 'time-', 'basics-', 'ar-'];

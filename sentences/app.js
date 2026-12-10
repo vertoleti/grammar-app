@@ -187,19 +187,20 @@ function render(anim) {
 }
 function qHTML() {
   const q = cur(), r = st.result;
-  const meta = `<div class="meta"><span>${q.lv}${r ? ' · ' + MODES[q.m].split(' · ')[1] : ''}</span><span>${st.i + 1} / ${st.round.length}</span></div>`;
+  const meta = `<div class="meta"><span>${q.lv}${r && String(MODES[q.m]).split(' · ')[1] ? ' · ' + String(MODES[q.m]).split(' · ')[1] : ''}</span><span>${st.i + 1} / ${st.round.length}</span></div>`;
   let body = '', fb = '';
   if (q.m === 'tr') {
-    body = `<p class="en big-en">${esc(q.en)}</p><h2 class="ask">Translate into ${LG.en || 'Russian'}</h2>` + (r ? '' : `<form class="type" id="f"><input id="ans" lang="${LG.code}" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="${LG.t ? LG.t.translateTo : 'Напишите по-русски…'}" value="${esc(st.typed)}"><button class="btn go">Check</button></form>`);
+    body = `<h2 class="ask">Translate into ${LG.en || 'Russian'}</h2><p class="en big-en">${esc(q.en)}</p>` + (r ? '' : `<form class="type" id="f"><input id="ans" lang="${LG.code}" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="${LG.t ? LG.t.translateTo : 'Напишите по-русски…'}" value="${esc(st.typed)}"><button class="btn go">Check</button></form>`);
   } else if (q.m === 'dict') {
-    body = `<div class="listen"><button class="btn go" data-act="say">${LG.listen}</button><button class="btn" data-act="slow">Slower</button></div><h2 class="ask">Write what you hear</h2>` + (r ? '' : `<form class="type" id="f"><input id="ans" lang="${LG.code}" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="${LG.t ? LG.t.write : 'Пишите…'}"><button class="btn go">Check</button></form>`);
+    body = `<h2 class="ask">Write what you hear</h2><div class="listen"><button class="btn go" data-act="say">${LG.listen}</button><button class="btn" data-act="slow">Slower</button></div>` + (r ? '' : `<form class="type" id="f"><input id="ans" lang="${LG.code}" autocomplete="off" autocapitalize="sentences" spellcheck="false" placeholder="${LG.t ? LG.t.write : 'Пишите…'}"><button class="btn go">Check</button></form>`);
   } else if (q.m === 'order') {
     if (!st.bank) { const t = q.ru.replace(/[.,!?¿¡]/g, '').split(/\s+/).filter(w => w && !/^[—–-]$/.test(w)); if (LG.code === 'tr' ? !/^(Ali|Ayşe|Anna|Ahmet|Mehmet|Elif|İstanbul|Ankara|İzmir|Türk|Bodrum|Antalya)/.test(t[0]) : LG.code === 'fi' ? !/^(Matti|Liisa|Pekka|Anna|Mikko|Laura|Juha|Sanna|Ville|Helsinki|Helsingissä|Helsinkiin|Tampere|Tampereella|Turku|Turussa|Suomi|Suomessa|Suomeen|Lappi|Lapissa|Oulu|Oulussa)$/.test(t[0]) : LG.code === 'uk' ? !/^(Олена|Андрій|Тарас|Оксана|Марія|Іван|Наталія|Петро|Софія|Дмитро|Київ|Києві|Львів|Львові|Одеса|Одесі|Харків|Україна|Україні|Дніпро|Карпати|Карпатах)$/.test(t[0]) : LG.code === 'es' ? !/^(Ana|Anna|Pedro|Lucía|Juan|Luis|Pablo|Marta|Sara|Carmen|Javier|Elena|Laura|Daniel|Madrid|Barcelona|Sevilla|Valencia|Granada|Málaga|Toledo|Bilbao|España|México|Colombia|Argentina|Chile|Perú|Lima)$/.test(t[0]) : LG.code === 'fr' ? !/^(Paul|Marie|Julie|Pierre|Sophie|Thomas|Claire|Lucas|Léa|Camille|Antoine|Nicolas|Paris|Lyon|Marseille|Nice|Bordeaux|Lille|Toulouse|France|Montréal|Bruxelles|Genève)$/.test(t[0]) : LG.code === 'it' ? !/^(Marco|Giulia|Luca|Anna|Paolo|Sara|Roma|Milano|Napoli|Firenze|Venezia|Torino|Bologna|Italia|Francesca|Giorgio|Elena)$/.test(t[0]) : LG.code === 'vi' ? !/^(Hà|Sài|Huế|Việt|Đà|Hội|Nha|Mai|Lan|Nam|Minh|Hoa|Tết|Anh|Pháp|Mỹ|Nhật|Hùng|Linh)$/.test(t[0]) : DE ? DE_LOWER.has(t[0].toLowerCase()) : !/^(Анна|Москв|Санкт|Петербург|Россия)/.test(t[0])) t[0] = LG.low ? LG.low(t[0]) : t[0].toLowerCase(); let b; do { b = shuf(t.map((w, i) => ({ w, i }))); } while (t.length > 2 && b.every((x, k) => x.i === k)); st.need = t.length; st.bank = shuf([...b, ...decoys(t, q).map(w => ({ w, i: -1, x: true }))]); }
     const used = new Set(st.ans);
-    body = `<p class="en big-en">${esc(q.en)}</p><h2 class="ask">Put the words in order</h2>${r ? '' : '<p class="note ordhint">Not every word belongs in the sentence.</p>'}
-<div class="build${r ? '' : ' live'}" id="build" aria-label="Your sentence">${st.ans.length ? st.ans.map(i => `<button class="tile" data-act="out" data-i="${i}" ${r ? 'disabled' : ''}>${esc(st.bank[i].w)}</button>`).join('') : '<span class="ph">Tap or drag the words here</span>'}</div>
+    const hintN = +(localStorage.getItem('gr-ordhint') || 0);
+    body = `<h2 class="ask">Put the words in order</h2><p class="en big-en">${esc(q.en)}</p>${r || hintN >= 3 ? '' : '<p class="note ordhint">Not every word belongs in the sentence.</p>'}
+<div class="build${r ? '' : ' live'}" id="build" aria-label="Your sentence">${st.ans.length ? st.ans.map(i => `<button class="tile" data-act="out" data-i="${i}" ${r ? 'disabled' : ''}>${esc(st.bank[i].w)}</button>`).join('') : (hintN >= 3 ? '<span class="ph"></span>' : '<span class="ph">Tap or drag the words here</span>')}</div>
 ${r ? '' : `<div class="bank">${st.bank.map((x, i) => `<button class="tile" data-act="in" data-i="${i}" ${used.has(i) ? 'disabled aria-hidden="true"' : ''}>${esc(x.w)}</button>`).join('')}</div>
-<div class="row"><button class="btn" data-act="clear">Clear</button><button class="btn go" data-act="check" ${st.ans.length === (st.need || st.bank.length) ? '' : 'disabled'}>Check</button></div>`}`;
+<div class="row"><button class="btn" data-act="clear">Clear</button><button class="btn go" data-act="check" ${st.ans.length ? '' : 'disabled'}>Check</button></div>`}`;
   } else {
     body = `<h2 class="ask">Tap the word with the mistake</h2><p class="ru errline" lang="${LG.code}">${q.toks.map((t, i) => `<button class="wtok ${r ? (i === q.bad ? 'bad' : i === st.pick ? 'miss' : '') : ''}" data-act="w" data-i="${i}" ${r ? 'disabled' : ''}>${esc(t)}</button>`).join(' ')}</p>${r ? '' : `<p class="note">Exactly one word is wrong. ${q.lv === 'A1' || q.lv === 'A2' ? 'Look at agreement and case endings.' : ''}</p>`}`;
   }
@@ -242,7 +243,7 @@ document.addEventListener('click', e => {
   if (a === 'in') { if (st.need && st.ans.length >= st.need) { const bd = $('build'); if (bd) { bd.classList.remove('full'); void bd.offsetWidth; bd.classList.add('full'); } return; } st.ans.push(+b.dataset.i); render(); }
   else if (a === 'out') { st.ans = st.ans.filter(i => i !== +b.dataset.i); render(); }
   else if (a === 'clear') { st.ans = []; render(); }
-  else if (a === 'check') submit(st.ans.map(i => st.bank[i].w).join(' '));
+  else if (a === 'check') { if (!st.ans.length) return; try { localStorage.setItem('gr-ordhint', (+(localStorage.getItem('gr-ordhint') || 0)) + 1); } catch (er) {} submit(st.ans.map(i => st.bank[i].w).join(' ')); }
   else if (a === 'w') pickWord(+b.dataset.i);
   else if (a === 'say') say(q.ru);
   else if (a === 'slow') say(q.ru, true);
@@ -254,7 +255,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Enter' && st.result && !st.done && e.target.tagName !== 'BUTTON') { e.preventDefault(); next(); }
-  else if (e.key === 'Enter' && cur() && cur().m === 'order' && !st.result && st.bank && st.ans.length === (st.need || st.bank.length)) submit(st.ans.map(i => st.bank[i].w).join(' '));
+  else if (e.key === 'Enter' && cur() && cur().m === 'order' && !st.result && st.bank && st.ans.length) submit(st.ans.map(i => st.bank[i].w).join(' '));
 });
 $('topics').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return; st.topic = b.dataset.t; LS.set(ID + '-prefs', { topic: st.topic === 'due' ? 'smart' : st.topic }); history.replaceState(null, '', '#' + st.topic); newRound(); });
 $('lvls').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st.level = b.dataset.l; LS.set(LG.levelKey, st.level); newRound(); });

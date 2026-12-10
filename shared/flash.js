@@ -33,6 +33,10 @@
   let cards = [], byId = {}, forms = null;
   let srs = LS.get(K('srs'), {});
   let cfg = Object.assign({ levels: LV.slice(), theme: 'all', dir: 'both', perDay: 20, auto: false, type: false, follow: true, speak: true }, LS.get(K('settings'), {}));
+  // accent colour (shared by every page, shared/progress.js): the prompt on the front, the answer on the back
+  const ACCENTS = window.GR_ACCENTS || { purple: ['#6a3fc8', '#b9a2ff'] };
+  cfg.accent = window.GRAccent ? GRAccent() : 'purple';
+  function applyAccent() { if (window.GRSetAccent) GRSetAccent(cfg.accent); }
   const saveCfg = () => LS.set(K('settings'), cfg);
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; };
   const endOfDay = () => { const d = new Date(); d.setHours(23, 59, 59, 999); return d.getTime(); };
@@ -54,7 +58,7 @@
       const level = LV.includes((c.cefr || '').toUpperCase()) ? c.cefr.toUpperCase() : tagLevel || fallbackLevel;
       const theme = src === 'import' ? 'imported' : (tags.find(t => THEMES[t]) || 'general');
       out.push({ id: c.id || 'imp-' + hash(c.term + '|' + c.meaning_en), term: c.term, kind: c.kind || 'word', cat: c.category || '', gender: c.gender || '', forms: c.forms || '', grammar: c.grammar || '',
-        meaning: strip(c.meaning_en), ex: c.example_target || '', exEn: c.example_en || '', mistake: c.common_mistake || '', notes: c.notes || '', ipa: c.ipa || '', level, theme, src, raw: cols ? c : null });
+        meaning: strip(c.meaning_en), ex: c.example_target || '', exEn: c.example_en || '', more: c.examples_more || '', mistake: c.common_mistake || '', notes: c.notes || '', ipa: c.ipa || '', level, theme, src, raw: cols ? c : null });
       // Arabic: example sentences lose vowel marks as the level rises (the word itself keeps them); A1 words show a transliteration
       if (L === 'ar' && window.GR_AR) { const o = out[out.length - 1]; o.ex = GR_AR.fade(o.ex, level); if (level === 'A1' && !o.ipa) o.ipa = GR_AR.tr(o.term); }
     });
@@ -373,7 +377,7 @@ ${upn}<div class="fc-row fc-quiet"><a class="fc-btn" href="#decks">All decks</a>
     const back = !S.shown ? '' : `<div class="fc-back-side">
 ${d === 'r' ? `<p class="fc-mean">${esc(c.meaning)}</p>${cfg.speak ? `<div class="fc-sayback">${micB('fc-mic sm', 'Say it')}</div>` : ''}${spokenView()}` : `<p class="fc-term" lang="${L}">${esc(c.term)}</p><div class="fc-sayback">${TTS ? `<button class="fc-say" data-act="say" aria-label="Listen">▶</button>` : ''}${cfg.speak && !S.spoken ? micB('fc-mic sm', 'Say it') : ''}</div>${spokenView()}`}
 ${formTable(c)}
-${c.ex ? `<div class="fc-sec fc-ex"><h4>Example${TTS ? ` <button class="fc-say sm" data-act="sayex" aria-label="Listen to the example">▶</button>` : ''}</h4><p lang="${L}">${esc(strip(c.ex))}</p>${c.exEn ? `<p class="fc-en">${esc(strip(c.exEn))}</p>` : ''}</div>` : ''}
+${c.ex ? `<div class="fc-sec fc-ex"><h4>Example${TTS ? ` <button class="fc-say sm" data-act="sayex" aria-label="Listen to the example">▶</button>` : ''}</h4><p lang="${L}">${esc(strip(c.ex))}</p>${c.exEn ? `<p class="fc-en">${esc(strip(c.exEn))}</p>` : ''}</div>` : ''}${moreEx(c)}
 ${c.grammar || c.mistake || c.notes ? `<details class="fc-more"${LS.get(K('more-open'), false) ? ' open' : ''}><summary>${[c.grammar && 'Grammar', c.mistake && 'Watch out', c.notes && (/culture/i.test(c.notes) ? 'Culture note' : 'Note')].filter(Boolean).join(' · ')}</summary>
 ${c.grammar ? `<div class="fc-sec"><h4>Grammar</h4><p>${esc(c.grammar)}</p></div>` : ''}
 ${c.mistake ? `<div class="fc-sec"><h4>Watch out</h4><p>${esc(strip(c.mistake))}</p></div>` : ''}
@@ -411,6 +415,12 @@ ${hint ? `<p class="fc-hint">${S.shown ? 'Double-tap the card for Good · swipe 
     });
   }
   addEventListener('resize', () => { if (document.body.dataset.view === 'study') fitStudy(); });
+  // more example sentences (column examples_more, the same HTML as in the Anki decks: <p>sentence<br><i>translation</i></p>…)
+  function moreEx(c) {
+    const xs = [...String(c.more || '').matchAll(/<p>([\s\S]*?)<br>\s*<i>([\s\S]*?)<\/i><\/p>/g)].map(m => [strip(m[1]), strip(m[2])]);
+    if (!xs.length) return '';
+    return `<div class="fc-sec fc-ex fc-more-ex"><h4>More examples</h4>${xs.map(([t, e]) => `<p lang="${L}">${esc(t)}${TTS ? ` <button class="fc-say sm" data-act="saytext" data-t="${esc(t)}" aria-label="Listen">▶</button>` : ''}</p><p class="fc-en">${esc(e)}</p>`).join('')}</div>`;
+  }
   // ---------- speaking: say the word aloud (EN → target cards before the answer, the other cards after it) ----------
   // Recognition (Chrome, Edge) or Whisper on the phone checks it and suggests a rating; with a recording only you compare by ear.
   let speechP = null;
@@ -660,6 +670,7 @@ ${ret ? `<p class="fc-note">Retired ${dueDate(Math.max(...['r', 'p'].map(d => (s
 <label class="fc-lab">Theme</label><select id="sth" class="fc-select"><option value="all">All themes</option>${Object.keys(THEMES).filter(t => themeCounts[t]).map(t => `<option value="${t}" ${cfg.theme === t ? 'selected' : ''}>${esc(String(THEMES[t]).split(' · ').pop())} (${themeCounts[t]})</option>`).join('')}</select>
 <label class="fc-check"><input type="checkbox" id="stype" ${cfg.type ? 'checked' : ''}> Type the answer on EN → ${TL} cards</label>
 <label class="fc-check"><input type="checkbox" id="sauto" ${cfg.auto ? 'checked' : ''}> Read ${LNAME} words aloud automatically</label>
+<div class="fc-acc"><span>Accent colour</span><div class="fc-sw" role="radiogroup" aria-label="Accent colour">${Object.keys(ACCENTS).map(k => `<button type="button" role="radio" aria-checked="${cfg.accent === k}" aria-label="${k}" data-acc="${k}" style="--c:light-dark(${ACCENTS[k][0]}, ${ACCENTS[k][1]})"></button>`).join('')}</div></div>
 <label class="fc-check"><input type="checkbox" id="sspeak" ${cfg.speak ? 'checked' : ''}> Say the words aloud: a 🎤 button on EN → ${TL} cards before the answer, and on the other cards after it</label>
 <p class="fc-note"><b>${TL} → EN (recognise)</b> is the easier direction: steps 1 and 10 minutes, then 1 day, “Easy” 4 days. <b>EN → ${TL} (recall)</b> is harder, so it has an extra 1-hour step, starts with a lower ease, “Easy” gives 3 days and intervals grow a little more slowly. A word’s EN → ${TL} card only appears once you recognise it reliably (its ${TL} → EN card is due in ${UNLOCK} days or more).</p></section>
 <section class="fc-panel"><h3>Words that are too easy</h3><p class="fc-note">Retire every word of a level you haven’t started yet: they stop coming up in Study and count as known. Retire single words from a card (Retire) or from Browse; the Retired filter in Browse brings them back.</p>
@@ -686,6 +697,7 @@ ${ret ? `<p class="fc-note">Retired ${dueDate(Math.max(...['r', 'p'].map(d => (s
     });
     $('sauto').addEventListener('change', () => { cfg.auto = $('sauto').checked; saveCfg(); });
     $('sspeak').addEventListener('change', () => { cfg.speak = $('sspeak').checked; saveCfg(); });
+    document.querySelectorAll('[data-acc]').forEach(b => b.addEventListener('click', () => { cfg.accent = b.dataset.acc; saveCfg(); applyAccent(); document.querySelectorAll('[data-acc]').forEach(x => x.setAttribute('aria-checked', x === b)); }));
     $('stype').addEventListener('change', () => { cfg.type = $('stype').checked; saveCfg(); });
     let st2 = null;
     $('at').addEventListener('input', () => { clearTimeout(st2); const w = $('at').value.trim(); if (w.length < 2 || !window.GRMeanings) { $('asug').innerHTML = ''; return; } st2 = setTimeout(() => { if (!$('asug')) return; $('asug').innerHTML = '<span class="lk-wait">Finding meanings…</span>'; GRMeanings.suggest(L, w, []).then(r => { if ($('at') && $('asug') && $('at').value.trim() === w) GRMeanings.chips($('asug'), r, m => { $('am').value = m; }, lemma => { $('at').value = lemma; $('at').dispatchEvent(new Event('input')); }); }); }, 600); });
@@ -707,7 +719,7 @@ ${ret ? `<p class="fc-note">Retired ${dueDate(Math.max(...['r', 'p'].map(d => (s
     });
     document.querySelectorAll('[data-x]').forEach(b => b.addEventListener('click', () => exportAnki(b.dataset.x)));
   }
-  const XCOLS = ['term', 'language', 'kind', 'category', 'article', 'gender', 'forms', 'grammar', 'meaning_en', 'example_target', 'example_en', 'common_mistake', 'register', 'cefr', 'frequency', 'notes', 'ipa', 'image', 'audio', 'audio_sentence', 'voice', 'headword', 'partner_word', 'id', 'tags'];
+  const XCOLS = ['term', 'language', 'kind', 'category', 'article', 'gender', 'forms', 'grammar', 'meaning_en', 'example_target', 'example_en', 'common_mistake', 'register', 'cefr', 'frequency', 'notes', 'ipa', 'image', 'audio', 'audio_sentence', 'voice', 'headword', 'partner_word', 'id', 'examples_more', 'tags'];
   function exportAnki(which) {
     const rows = [];
     cards.forEach(c => {
@@ -715,12 +727,12 @@ ${ret ? `<p class="fc-note">Retired ${dueDate(Math.max(...['r', 'p'].map(d => (s
       if (which === 'mine' ? !isMine(c) : !ss.length) return;
       const hard = hardCard(c), learned = ss.length && ss.every(s => s.q === 'review');
       if (which === 'hard' && !hard) return;
-      const r = Object.assign({ term: c.term, language: L, kind: c.kind, category: c.cat, gender: c.gender, forms: c.forms, grammar: c.grammar, meaning_en: c.meaning, example_target: c.ex, example_en: c.exEn, common_mistake: c.mistake, register: '', cefr: c.level, notes: c.notes, ipa: c.ipa, voice: DE ? 'de_DE' : 'ru_RU', id: c.id }, c.raw || {});
+      const r = Object.assign({ term: c.term, language: L, kind: c.kind, category: c.cat, gender: c.gender, forms: c.forms, grammar: c.grammar, meaning_en: c.meaning, example_target: c.ex, example_en: c.exEn, examples_more: c.more || '', common_mistake: c.mistake, register: '', cefr: c.level, notes: c.notes, ipa: c.ipa, voice: DE ? 'de_DE' : 'ru_RU', id: c.id }, c.raw || {});
       r.tags = [...new Set(String(r.tags || '').split(/\s+/).filter(Boolean).concat(['grammar-app', learned ? 'learned' : ss.length ? 'learning' : 'new'], hard ? ['hard'] : []))].join(' ');
       rows.push(XCOLS.map(k => String(r[k] == null ? '' : r[k]).replace(/[\t\n\r]+/g, ' ')).join('\t'));
     });
     if (!rows.length) { $('xmsg').textContent = which === 'hard' ? 'No hard words yet.' : which === 'mine' ? 'You haven’t added any cards yet.' : 'Study some cards first: only cards you’ve seen are exported.'; return; }
-    const head = ['#separator:tab', '#html:true', '#notetype:Vocab', '#deck:Languages::' + LNAME, '#guid column:24', '#tags column:25', '#columns:' + XCOLS.join('\t')];
+    const head = ['#separator:tab', '#html:true', '#notetype:Vocab', '#deck:Languages::' + LNAME, '#guid column:24', '#tags column:26', '#columns:' + XCOLS.join('\t')];
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([head.concat(rows).join('\n') + '\n'], { type: 'text/tab-separated-values' }));
     a.download = `${LNAME.toLowerCase()}-${which}-${dk()}.tsv`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
     $('xmsg').textContent = `Exported ${rows.length} card${rows.length > 1 ? 's' : ''}.`;
@@ -761,6 +773,7 @@ ${ret ? `<p class="fc-note">Retired ${dueDate(Math.max(...['r', 'p'].map(d => (s
     else if (a === 'retire') retireCur();
     else if (a === 'say' && c) say(c.term);
     else if (a === 'mic') mic(b);
+    else if (a === 'saytext') say(b.dataset.t);
     else if (a === 'asr') checkRec();
     else if (a === 'me' && S.spoken && S.spoken.url) { if (window.GRVoice) GRVoice.stop(); const au = S.spokenAudio || (S.spokenAudio = new Audio(S.spoken.url)); au.setAttribute('playsinline', ''); au.currentTime = 0; au.play().catch(() => {}); }
     else if (a === 'sayex' && c) say(c.ex);

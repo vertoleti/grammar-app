@@ -2,6 +2,13 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v90 · Sentence cards tidied, an accent colour you pick (December 2026)
+
+- **Sentences:** the task comes first (small, at the top), then the sentence to work with, big and in the accent colour. The word tiles are smaller and closer together. “Not every word belongs” and “Tap or drag the words here” only show for your first three rounds.
+- **Check always works** once there is a word in the sentence. It used to stay off until you had used exactly as many words as the answer has, while still looking like a button you could press; a sentence with a word missing is now simply marked and corrected.
+- **Accent colour:** Me → Appearance (and Flashcards → Settings) has seven colours. It colours the prompt on sentence cards, the prompt on EN → target flashcards and the answer on the back of flashcards.
+- Flashcards show **More examples** when a word has them (column `examples_more`, the same as in the Anki decks).
+
 ## v89 · Flashcards: streak, purple answers, a card that looks like a card (December 2026)
 
 - **Streak** in the card's top corner: 🔥 and the number of right answers in a row this session (Good or Easy add one, Hard keeps it, Again starts again). It bumps when it grows, turns into “5 in a row!” at 5, 10, 15, 20, 30 … and says “today’s best!” when you beat your best of the day. Undo brings the streak back too.

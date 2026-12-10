@@ -1,7 +1,7 @@
 // Offline support for Venn: every page and data file is kept on the device, for every language.
 // FILES and VERSION are written by tools/build_sw.py (run by tools/build.py); don't edit them by hand.
 // An update copies unchanged files from the old cache and downloads only the files that changed.
-const APP = 'v89';
+const APP = 'v90';
 // FILES START
 const FILES = [
 ["./", "d37328fa76", 12938],
@@ -439,7 +439,7 @@ const FILES = [
 ["reading/texts.js", "8320080124", 23594],
 ["review/", "9988cb80d7", 2994],
 ["sentences/", "173d3bf8bc", 4466],
-["sentences/app.js", "a8f9f3246d", 30561],
+["sentences/app.js", "0433b42bf8", 30804],
 ["sentences/data.js", "527cfd6d18", 17414],
 ["shared/account.js", "c0b4287be0", 5289],
 ["shared/analysis.js", "2918ef1684", 27700],
@@ -468,12 +468,12 @@ const FILES = [
 ["shared/errors.js", "4669308b52", 22878],
 ["shared/exam.js", "6a8048e73e", 18734],
 ["shared/extra.css", "1b4e302c05", 21943],
-["shared/flash.css", "1368bb231e", 26230],
-["shared/flash.js", "ae0c78fbb3", 77826],
+["shared/flash.css", "e657c4f2cc", 26890],
+["shared/flash.js", "cf70ffa709", 79476],
 ["shared/guide-map.js", "bc93b52c90", 46726],
 ["shared/guide.css", "e16364b867", 3409],
 ["shared/hub.css", "1550039e1a", 43793],
-["shared/hub.js", "5891fbb2f9", 70558],
+["shared/hub.js", "c3c9fc6baf", 71360],
 ["shared/lang.js", "f2f91b9d94", 23650],
 ["shared/levels.js", "c08801b5f9", 4177],
 ["shared/lines.js", "362e8a50f6", 2708],
@@ -482,7 +482,7 @@ const FILES = [
 ["shared/me.js", "3f6e3e4515", 12038],
 ["shared/multi.js", "feb0ec29e7", 26479],
 ["shared/phrases.js", "2bce1d8ba4", 10272],
-["shared/progress.js", "0b38e8fe6a", 34038],
+["shared/progress.js", "0bb176afff", 34941],
 ["shared/pron.js", "d4369b87b6", 9634],
 ["shared/reader.css", "3bf34dd3b1", 12288],
 ["shared/reader.js", "250eef1983", 28897],
@@ -501,7 +501,7 @@ const FILES = [
 ["shared/search-vi.js", "b7da35f94a", 22324],
 ["shared/search.js", "d772ae8fc8", 6562],
 ["shared/speech.js", "97db9649fc", 19670],
-["shared/theme.css", "a6d356db3c", 36640],
+["shared/theme.css", "76f515720b", 37801],
 ["shared/tree.js", "014b3d000a", 8974],
 ["shared/ui.css", "3af1d620dc", 11032],
 ["shared/ui.js", "d8e235f3d2", 4744],
@@ -655,7 +655,7 @@ const FILES = [
 ["writing/", "686dcd8a2c", 2651],
 ["writing/tasks.js", "75c468589a", 21143]
 ];
-const VERSION = 'grammar-b716ccd1e3';
+const VERSION = 'grammar-11af8a08cc';
 // FILES END
 const META = '__venn-files.json';
 const BYTES = FILES.reduce((n, f) => n + f[2], 0);

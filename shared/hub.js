@@ -563,6 +563,12 @@ ${wp ? `<p class="note">Working on <b>${est.working}</b>: ${wp.solid} of ${wp.to
   // settings: appearance, backup, sync, install
   const box = document.querySelector('.themepick');
   if (box) { const cur = () => document.documentElement.dataset.theme || 'auto'; const mark = () => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.th === cur())); mark(); box.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; window.GRSetTheme(b.dataset.th); mark(); }); }
+  // accent colour, next to the theme: prompts, answers and highlights on every page
+  if (box && window.GR_ACCENTS && !document.querySelector('.accpick')) {
+    const A = window.GR_ACCENTS;
+    box.insertAdjacentHTML('afterend', `<div class="accpick" role="radiogroup" aria-label="Accent colour"><span>Accent colour</span>${Object.keys(A).map(k => `<button type="button" role="radio" data-acc="${k}" aria-label="${k}" aria-checked="${GRAccent() === k}" style="--c:light-dark(${A[k][0]}, ${A[k][1]})"></button>`).join('')}</div>`);
+    document.querySelector('.accpick').addEventListener('click', e => { const b = e.target.closest('[data-acc]'); if (!b) return; GRSetAccent(b.dataset.acc); document.querySelectorAll('.accpick [data-acc]').forEach(x => x.setAttribute('aria-checked', x === b)); });
+  }
   // sync status: a dot on the profile button, and a line on Today when something needs doing
   function syncUI() {
     const P2 = window.GRProgress, A = window.GRAccount, s = P2 && P2.status ? P2.status() : {}, a = A ? A.status() : { enabled: false };

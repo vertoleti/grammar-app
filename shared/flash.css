@@ -273,7 +273,7 @@ body[data-view=study] .fc-hint{line-height:1.5;min-height:3em}
 /* no rubber-band bounce on the study screen */
 html.fc-studying,html.fc-studying body{overscroll-behavior:none}
 /* the answer in purple */
-:root{--fc-ans:light-dark(#6a3fc8,#b9a2ff)}
+:root{--fc-ans:var(--acc,light-dark(#6a3fc8,#b9a2ff))}
 .fc-back-side>.fc-mean,.fc-back-side>.fc-term{color:var(--fc-ans)}
 /* streak in the card's corner */
 .fc-mr{display:flex;align-items:center;gap:8px}
@@ -282,3 +282,9 @@ html.fc-studying,html.fc-studying body{overscroll-behavior:none}
 .fc-streak.big{background:linear-gradient(90deg,#ff8a00,#ff4d6d);color:#fff}
 @keyframes fcbump{40%{transform:scale(1.25)}}
 @media(prefers-reduced-motion:reduce){.fc-streak.up{animation:none}}
+/* accent colour: the prompt on the front of EN → target cards is as big as a word, in the accent colour */
+body[data-view=study] .fc-front .fc-mean{font-size:clamp(24px,6.5vw,34px);font-weight:700;line-height:1.15;letter-spacing:-.015em;color:var(--fc-ans);text-wrap:balance}
+.fc-acc{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0}
+.fc-sw{display:flex;gap:8px;flex-wrap:wrap}
+.fc-sw button{width:30px;height:30px;border-radius:50%;border:2px solid var(--surface);background:var(--c);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.fc-sw button[aria-checked=true]{box-shadow:0 0 0 2px var(--ink)}

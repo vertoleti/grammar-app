@@ -488,3 +488,16 @@ p[lang="ar"],div[lang="ar"],li[lang="ar"],h1[lang="ar"],h2[lang="ar"],h3[lang="a
 .fb .links .srsline{font-size:13px}
 .fb .links .srsbtn,.fb .links #more{font-size:13px!important}
 .fb .links .srsline{letter-spacing:-.01em}
+/* ---------- sentence exercises (sentences/app.js): task on top, then the prompt, big and in the accent colour ---------- */
+.card .ask{font:600 12px/1.3 Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.07em;color:var(--mute);margin:10px 0 6px}
+.card .en.big-en{font:700 clamp(21px,5.6vw,27px)/1.25 Inter,system-ui,sans-serif;letter-spacing:-.01em;color:var(--acc,var(--ink));margin:0 0 14px;text-wrap:balance}
+.card .listen{margin:4px 0 14px}
+.ordhint{margin:-6px 0 8px;font-size:13px}
+/* smaller word tiles, closer together */
+.card .tile{font-size:15.5px;min-height:38px;padding:2px 11px;border-radius:9px}
+.card .build{min-height:50px;gap:6px;padding:4px 0 10px}
+.card .bank{gap:6px;margin-top:10px}
+.card .row .btn[disabled]{opacity:.35;cursor:default}
+.accpick{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.accpick span{font-size:14px;color:var(--mute);margin-right:4px}
+.accpick button{width:28px;height:28px;border-radius:50%;border:2px solid var(--surface);background:var(--c);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.accpick button[aria-checked=true]{box-shadow:0 0 0 2px var(--ink)}
