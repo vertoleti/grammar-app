@@ -2,6 +2,10 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v92 · More example sentences (Russian) (December 2026)
+
+- Every Russian flashcard (1,113 words and phrases in the core, level and extra decks) has two more example sentences with translations, under “More examples” on the back, each with ▶. They show the word in other cases, aspects and situations; adverbs, particles and connectives (*впрочем, между тем, тем временем, зато, вряд ли, якобы* …) come with the sentence before them, so the meaning is clear. Ten main examples were rewritten: four connectives that made little sense on their own and six words that had no example at all. The 300 Russian Anki cards (vertoleti/anki-decks) have the same sentences.
+
 ## v91 · More example sentences (German) (December 2026)
 
 - Every German flashcard (452 words and phrases) has two more example sentences with translations, under “More examples” on the back, each with ▶. They show the word in other situations and constructions; adverbs and connectives (*deshalb, trotzdem, folglich, demnach, gleichwohl* …) come with the sentence before them, so the meaning is clear, and five context-free main examples of such adverbs were rewritten. The same sentences are in the Anki deck (vertoleti/anki-decks, field `examples_more`).

@@ -1,7 +1,7 @@
 // Offline support for Venn: every page and data file is kept on the device, for every language.
 // FILES and VERSION are written by tools/build_sw.py (run by tools/build.py); don't edit them by hand.
 // An update copies unchanged files from the old cache and downloads only the files that changed.
-const APP = 'v91';
+const APP = 'v92';
 // FILES START
 const FILES = [
 ["./", "d37328fa76", 12938],
@@ -648,14 +648,14 @@ const FILES = [
 ["vi/xungho/data.js", "9f0dcc69e4", 12719],
 ["vocabulary/", "fbbfebf7ab", 2352],
 ["vocabulary/decks/ru-cloze.json", "acbb9c3b43", 118769],
-["vocabulary/decks/ru-core.tsv", "4590217f52", 80784],
+["vocabulary/decks/ru-core.tsv", "bc9c92908f", 151169],
 ["vocabulary/decks/ru-forms.json", "74fc68cbd8", 282952],
-["vocabulary/decks/ru-levels.tsv", "b943eb42e1", 41175],
-["vocabulary/decks/ru-notion.tsv", "0f74ce4fd4", 169314],
+["vocabulary/decks/ru-levels.tsv", "01f6f92bee", 83548],
+["vocabulary/decks/ru-notion.tsv", "04822a9267", 313354],
 ["writing/", "686dcd8a2c", 2651],
 ["writing/tasks.js", "75c468589a", 21143]
 ];
-const VERSION = 'grammar-0a7063f4f1';
+const VERSION = 'grammar-484bfd13c6';
 // FILES END
 const META = '__venn-files.json';
 const BYTES = FILES.reduce((n, f) => n + f[2], 0);

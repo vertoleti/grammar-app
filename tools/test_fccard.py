@@ -5,8 +5,8 @@ import asyncio, sys
 from playwright.async_api import async_playwright
 B = "http://localhost:8765/"
 M = """(() => { const c = document.getElementById('fcard'), t = c && c.querySelector('.fc-front .fc-term, .fc-front .fc-mean');
-  const r = c.getBoundingClientRect(), ct = [...c.children].reduce((a, e) => Math.max(a, e.getBoundingClientRect().bottom), 0) - r.top;
-  return { h: Math.round(r.height), top: Math.round(r.top), term: t ? Math.round(t.getBoundingClientRect().top) : null, over: document.documentElement.scrollHeight - innerHeight, content: Math.round(ct) } })()"""
+  const r = c.getBoundingClientRect(), mh = c.style.minHeight; c.style.minHeight = '0px'; const ct = c.getBoundingClientRect().height - 22; c.style.minHeight = mh;
+  return { h: Math.round(r.height), top: Math.round(r.top), term: t ? Math.round(t.getBoundingClientRect().top) : null, over: document.documentElement.scrollHeight - innerHeight, content: Math.ceil(ct) } })()"""
 async def main():
     fails = []; n = 0
     async with async_playwright() as p:
@@ -26,7 +26,7 @@ async def main():
                         await pg.locator('.fc-show').click(); await pg.wait_for_timeout(350)
                         bk = await pg.evaluate(M)
                         n += 1
-                        fits = bk['content'] + 22 <= f['h'] + 2   # the back fits in the front's card (22 px: the card's bottom padding)
+                        fits = bk['content'] + 22 <= f['h'] + 2   # the back fits in the front's card (content = the card's height without its minimum, less its 22 px bottom padding)
                         bad = []
                         if fits and abs(bk['h'] - f['h']) > 1: bad.append(f"card {f['h']}→{bk['h']} px")
                         if f['term'] is not None and bk['term'] is not None and abs(bk['term'] - f['term']) > 1: bad.append(f"word moved {bk['term'] - f['term']} px")
