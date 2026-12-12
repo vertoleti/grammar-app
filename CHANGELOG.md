@@ -2,6 +2,11 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v95 · The card no longer jumps when you answer (December 2026)
+
+- The dashed box from v94 is gone: the gap is a thin light line with the hint in small italics, and after the answer the same box shows the answer in green or red. Padding, border and height are identical in both states, so the sentence and the choices stay exactly where they were (measured: 0 px movement over 24 answers in three drills; v94 moved the choices 5–170 px every time).
+- The gap is now as wide as the hint or the answer, whichever is longer, instead of the longest wrong choice, so it fits beside the words more often. Its width can hint at the answer's length a little.
+
 ## v94 · A tidier blank in drill sentences (December 2026)
 
 - The empty gap in a drill sentence is now a soft dashed box with the hint in italics, so it reads as "fill this in" instead of an empty form field with faint text on a thick line. Answered gaps look as before.

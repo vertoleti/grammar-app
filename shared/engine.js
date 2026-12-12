@@ -218,9 +218,10 @@ function qHTML() {
   let gap = q.hint ? `<span class="hint">${q.hint}</span>` : '?', gc = '';
   const alsoPicked = st.step === 3 && r.f && st.pickF && isAlso(q, st.pickF, one);
   if (st.step === 3) { gap = alsoPicked ? (one ? st.pickF : (GP(q) ? optLabel(right1) + ' ' : '') + st.pickF) : full(q); gc = (r.f ? 'ok' : 'bad') + (fx === 'f' ? ' pop' : ''); }
-  // The gap holds every text it can show (the hint, each choice, the answer) in one grid cell, only one of them visible:
-  // it is as wide before the answer as after, so the sentence doesn't re-wrap and the choices stay where they were.
-  const shown = gap, ghosts = [q.hint ? `<span class="hint">${q.hint}</span>` : '?', full(q), ...(one ? st.fo : q.forms), ...alsoOK(q, one)].filter((x, i, A) => x && A.indexOf(x) === i && x !== shown);
+  // The gap holds every text it can show (the hint, the answer, any other accepted answer) in one grid cell, only one
+  // of them visible: it is as wide before the answer as after, so the sentence doesn't re-wrap and the card doesn't move.
+  // (Not every choice: that made the gap as wide as the longest wrong form and pushed it onto a line of its own.)
+  const shown = gap, ghosts = [q.hint ? `<span class="hint">${q.hint}</span>` : '?', full(q), ...alsoOK(q, one), ...(q.also || []).map(x => (GP(q) ? optLabel(right1) + ' ' : '') + x)].filter((x, i, A) => x && A.indexOf(x) === i && x !== shown);
   gap = `<span class="gv">${shown}</span>${ghosts.map(x => `<span class="gg" aria-hidden="true">${x}</span>`).join('')}`;
   const fxc = ok => ok ? ' pop' : ' shake';
   const b1 = st.o1.map((k, n) => {
