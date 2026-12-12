@@ -501,3 +501,11 @@ p[lang="ar"],div[lang="ar"],li[lang="ar"],h1[lang="ar"],h2[lang="ar"],h3[lang="a
 .accpick{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 4px}.accpick span{font-size:14px;color:var(--mute);margin-right:4px}
 .accpick button{width:28px;height:28px;border-radius:50%;border:2px solid var(--surface);background:var(--c);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
 .accpick button[aria-checked=true]{box-shadow:0 0 0 2px var(--ink)}
+
+/* ---------- the empty gap in a drill sentence (engine.js qHTML) ----------
+   A soft dashed box with the hint in italics, so it reads as "fill this in" rather than as an empty form field.
+   The punctuation right after the gap sits in the same no-wrap span, so the full stop never ends up alone. */
+.gapw{white-space:nowrap}
+.gapw>.gap{white-space:normal}
+.gapw>.gap:not(.ok):not(.bad){border:1.5px dashed color-mix(in srgb,var(--ink) 30%,transparent);border-radius:10px;background:color-mix(in srgb,var(--ink) 4%,transparent);padding:1px 12px 3px;margin:2px 2px 6px;color:var(--mute);line-height:1.25;align-items:center}
+.gapw>.gap:not(.ok):not(.bad) .hint{font-size:.72em;font-style:italic;font-weight:500;color:var(--mute)}

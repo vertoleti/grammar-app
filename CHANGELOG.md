@@ -2,6 +2,11 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v94 · A tidier blank in drill sentences (December 2026)
+
+- The empty gap in a drill sentence is now a soft dashed box with the hint in italics, so it reads as "fill this in" instead of an empty form field with faint text on a thick line. Answered gaps look as before.
+- Punctuation right after the gap (. ! ? , …) stays on the same line as the gap, so a full stop no longer floats on its own.
+
 ## v93 · Sound check; no more silent taps (December 2026)
 
 - **Sound check** (`soundcheck/`, linked from Voice settings and from the “Can’t hear the voice?” hint): five tests that find out where read-aloud and the microphone stop on a device. Voice and microphone are each tried the plain browser way and the Venn way (`shared/voice.js` and `shared/speech.js` load only for the Venn tests, so the plain ones are really plain), plus a beep through an `<audio>` element. Every step is logged with its time and the audio-session type, the learner says whether they heard each one, and Copy report / Share sends the log.

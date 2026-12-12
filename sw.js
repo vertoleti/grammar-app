@@ -1,7 +1,7 @@
 // Offline support for Venn: every page and data file is kept on the device, for every language.
 // FILES and VERSION are written by tools/build_sw.py (run by tools/build.py); don't edit them by hand.
 // An update copies unchanged files from the old cache and downloads only the files that changed.
-const APP = 'v93';
+const APP = 'v94';
 // FILES START
 const FILES = [
 ["./", "d37328fa76", 12938],
@@ -464,7 +464,7 @@ const FILES = [
 ["shared/curric.js", "24e25d5ffe", 10411],
 ["shared/dictionary.js", "bf247b5b8e", 10830],
 ["shared/engine.css", "950d98a3f8", 14463],
-["shared/engine.js", "2ebe1d4d6b", 50267],
+["shared/engine.js", "7cd42b8783", 50404],
 ["shared/errors.js", "4669308b52", 22878],
 ["shared/exam.js", "6a8048e73e", 18734],
 ["shared/extra.css", "1b4e302c05", 21943],
@@ -501,7 +501,7 @@ const FILES = [
 ["shared/search-vi.js", "b7da35f94a", 22324],
 ["shared/search.js", "d772ae8fc8", 6562],
 ["shared/speech.js", "9c3dff2c55", 20249],
-["shared/theme.css", "76f515720b", 37801],
+["shared/theme.css", "7a8fdf282f", 38531],
 ["shared/tree.js", "014b3d000a", 8974],
 ["shared/ui.css", "3af1d620dc", 11032],
 ["shared/ui.js", "d8e235f3d2", 4744],
@@ -656,7 +656,7 @@ const FILES = [
 ["writing/", "686dcd8a2c", 2651],
 ["writing/tasks.js", "75c468589a", 21143]
 ];
-const VERSION = 'grammar-80b6ac9101';
+const VERSION = 'grammar-8d791cf8aa';
 // FILES END
 const META = '__venn-files.json';
 const BYTES = FILES.reduce((n, f) => n + f[2], 0);
