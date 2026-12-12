@@ -2,6 +2,12 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v93 · Sound check; no more silent taps (December 2026)
+
+- **Sound check** (`soundcheck/`, linked from Voice settings and from the “Can’t hear the voice?” hint): five tests that find out where read-aloud and the microphone stop on a device. Voice and microphone are each tried the plain browser way and the Venn way (`shared/voice.js` and `shared/speech.js` load only for the Venn tests, so the plain ones are really plain), plus a beep through an `<audio>` element. Every step is logged with its time and the audio-session type, the learner says whether they heard each one, and Copy report / Share sends the log.
+- **The microphone always answers.** Tapping 🎤 shows “Opening the microphone…” at once; if iOS neither opens nor refuses the microphone within 10 seconds, it says so instead of doing nothing.
+- **The voice hint always comes.** Speech that never starts now ends in a hint even when no voice for the language is installed (it then says so and links to how to add one); the hint links to the Sound check.
+
 ## v92 · More example sentences (Russian) (December 2026)
 
 - Every Russian flashcard (1,113 words and phrases in the core, level and extra decks) has two more example sentences with translations, under “More examples” on the back, each with ▶. They show the word in other cases, aspects and situations; adverbs, particles and connectives (*впрочем, между тем, тем временем, зато, вряд ли, якобы* …) come with the sentence before them, so the meaning is clear. Ten main examples were rewritten: four connectives that made little sense on their own and six words that had no example at all. The 300 Russian Anki cards (vertoleti/anki-decks) have the same sentences.

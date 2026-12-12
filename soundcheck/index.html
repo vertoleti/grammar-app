@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sound check · Venn</title>
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Venn">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<!-- Sound check: finds out where read-aloud and the microphone stop on this device.
+     Each test is tried the plain browser way first and then the way the rest of Venn does it (shared/voice.js and
+     shared/speech.js, loaded only when a Venn test is tapped, so the plain tests are really plain).
+     Everything that happens is written to a report the learner can copy and send. -->
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1b1b1f;--mute:#6b6b72;--line:#e3e3df;--acc:#2f5fc4;--ok:#1d7a46;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#121214;--card:#1d1d21;--ink:#ececef;--mute:#9a9aa3;--line:#2e2e34;--acc:#7c9cf0;--ok:#5cc08a;--bad:#f08a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+header a{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:999px;background:var(--card);color:var(--ink);text-decoration:none;font-size:20px;border:1px solid var(--line)}
+h1{font-size:22px;margin:0}
+.lead{color:var(--mute);margin:4px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 12px}
+.card h2{font-size:16px;margin:0 0 2px}
+.card p{margin:4px 0 10px;color:var(--mute);font-size:14px}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.go{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:600}
+.go:disabled{opacity:.5}
+.res{margin-top:10px;font-size:14px;white-space:pre-wrap;word-break:break-word}
+.res:empty{display:none}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.heard{display:none;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+.heard.show{display:flex}
+.heard button{min-height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.heard button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+label.sel{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+select{font:inherit;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 8px}
+textarea{width:100%;min-height:180px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:12px/1.4 ui-monospace,Menlo,monospace;padding:10px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+audio{width:100%;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a href="../" aria-label="Back to Venn">‹</a><h1>Sound check</h1></header>
+<p class="lead">Five short tests. Do them from top to bottom, say for each one whether you heard it, then tap <b>Copy report</b> and send it.</p>
+
+<div class="card"><label class="sel">Language <select id="lang"></select></label></div>
+
+<div class="card" id="t1"><h2>1 · Voice, plain</h2><p>Reads a sentence with the phone's voice, without any of Venn's tricks.</p><button class="go" data-run="plainVoice">▶ Read aloud</button><div class="res"></div></div>
+<div class="card" id="t2"><h2>2 · Beep</h2><p>Plays a short tone like a sound file. Tells us whether the page may make sound at all.</p><button class="go" data-run="beep">▶ Play beep</button><div class="res"></div></div>
+<div class="card" id="t3"><h2>3 · Microphone, plain</h2><p>Asks for the microphone, records 3 seconds (say something), then plays it back.</p><button class="go" data-run="plainMic">🎤 Record 3 s</button><div class="res"></div></div>
+<div class="card" id="t4"><h2>4 · Voice, the Venn way</h2><p>The same sentence through Venn's own read-aloud, as on every speaker button.</p><button class="go" data-run="vennVoice">▶ Read aloud</button><div class="res"></div></div>
+<div class="card" id="t5"><h2>5 · Microphone, the Venn way</h2><p>Records 3 seconds through Venn's own 🎤 code, then plays it back.</p><button class="go" data-run="vennMic">🎤 Record 3 s</button><div class="res"></div></div>
+
+<div class="card"><h2>Report</h2><p>Tap Copy report and paste it into the chat with Claude.</p><textarea id="rep" readonly></textarea><div class="row"><button class="go" id="copy">Copy report</button><button class="go" id="share" hidden>Share…</button></div><div class="res" id="copymsg"></div></div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var LANGS = { de: ['German', 'de-DE', 'Hallo! Ich lese dir diesen Satz vor.'], ru: ['Russian', 'ru-RU', 'Привет! Я читаю тебе это предложение.'], es: ['Spanish', 'es-ES', 'Hola, te leo esta frase.'], fr: ['French', 'fr-FR', 'Bonjour, je te lis cette phrase.'], it: ['Italian', 'it-IT', 'Ciao, ti leggo questa frase.'], uk: ['Ukrainian', 'uk-UA', 'Привіт! Я читаю тобі це речення.'], tr: ['Turkish', 'tr-TR', 'Merhaba, sana bu cümleyi okuyorum.'], fi: ['Finnish', 'fi-FI', 'Hei, luen sinulle tämän lauseen.'], vi: ['Vietnamese', 'vi-VN', 'Xin chào, tôi đọc câu này cho bạn.'], he: ['Hebrew', 'he-IL', 'שלום, אני קורא לך את המשפט הזה.'], ar: ['Arabic', 'ar-SA', 'مرحبا، أقرأ لك هذه الجملة.'] };
+  var $ = function (id) { return document.getElementById(id); };
+  var t0 = Date.now(), lines = [], heard = {};
+  var sel = $('lang');
+  Object.keys(LANGS).forEach(function (k) { var o = document.createElement('option'); o.value = k; o.textContent = LANGS[k][0]; sel.appendChild(o); });
+  try { sel.value = localStorage.getItem('vn-soundcheck-lang') || 'de'; } catch (e) { sel.value = 'de'; }
+  sel.addEventListener('change', function () { try { localStorage.setItem('vn-soundcheck-lang', sel.value); } catch (e) {} log('language ' + sel.value); });
+  var L = function () { return sel.value || 'de'; };
+
+  function ms() { return ((Date.now() - t0) / 1000).toFixed(2) + 's'; }
+  function render() {
+    var h = Object.keys(heard).sort().map(function (k) { return k + ': ' + heard[k]; });
+    $('rep').value = 'Venn sound check\n' + lines.join('\n') + (h.length ? '\n--- heard\n' + h.join('\n') : '');
+  }
+  function log(s) { lines.push(ms() + ' ' + s); render(); }
+  function out(card, s, cls) { var r = $(card).querySelector('.res'); var d = document.createElement('div'); if (cls) d.className = cls; d.textContent = s; r.appendChild(d); log('[' + card + '] ' + s); }
+  function ask(card, q) {
+    var c = $(card), box = c.querySelector('.heard');
+    if (!box) { box = document.createElement('div'); box.className = 'heard'; c.appendChild(box); }
+    box.innerHTML = '<span>' + (q || 'Did you hear it?') + '</span><button type="button" data-h="yes">Yes</button><button type="button" data-h="no">No</button>';
+    box.classList.add('show');
+    box.onclick = function (e) { var b = e.target.closest('[data-h]'); if (!b) return; heard[card] = b.dataset.h; box.querySelectorAll('[data-h]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); render(); };
+  }
+  function clear(card) { $(card).querySelector('.res').innerHTML = ''; var h = $(card).querySelector('.heard'); if (h) h.classList.remove('show'); }
+  function sess() { try { return navigator.audioSession ? navigator.audioSession.type : 'none'; } catch (e) { return 'error'; } }
+  function errText(e) { return e ? ((e.name || '') + ' ' + (e.message || e.error || '')).trim() || String(e) : 'unknown'; }
+
+  // ---------- about this device ----------
+  (function about() {
+    var ua = navigator.userAgent || '', ios = (ua.match(/OS (\d+)[_.](\d+)/) || []).slice(1).join('.');
+    var std = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+    var tts = 'speechSynthesis' in window;
+    log('device: ' + (/iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) ? 'iPad' : /Android/.test(ua) ? 'Android' : navigator.platform) + (ios ? ' iOS ' + ios : '') + ' · ' + (std ? 'home-screen app' : 'browser tab'));
+    log('ua: ' + ua);
+    log('secure page ' + window.isSecureContext + ' · audioSession ' + sess() + ' · speechSynthesis ' + tts + ' · SpeechRecognition ' + !!(window.SpeechRecognition || window.webkitSpeechRecognition));
+    log('getUserMedia ' + !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) + ' · MediaRecorder ' + (window.MediaRecorder ? ['audio/mp4', 'audio/webm', 'audio/ogg'].filter(function (m) { try { return MediaRecorder.isTypeSupported(m); } catch (e) { return false; } }).join(',') || 'yes, no types' : 'no'));
+    log('offline worker ' + (navigator.serviceWorker && navigator.serviceWorker.controller ? 'on' : 'off'));
+    if (window.caches && caches.keys) caches.keys().then(function (k) { log('caches (app versions): ' + (k.join(', ') || 'none')); }).catch(function () {});
+    if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({ name: 'microphone' }).then(function (p) { log('microphone permission: ' + p.state); }).catch(function () { log('microphone permission: unknown'); });
+    if (tts) {
+      var vs = function () { try { return speechSynthesis.getVoices() || []; } catch (e) { return []; } };
+      var show = function (why) { var all = vs(), mine = all.filter(function (v) { return String(v.lang).replace('_', '-').toLowerCase().indexOf(L()) === 0; }); log('voices (' + why + '): ' + all.length + ' in all, ' + mine.length + ' for ' + L() + (mine.length ? ': ' + mine.slice(0, 6).map(function (v) { return v.name + (v.localService === false ? ' (online)' : ''); }).join(', ') : '')); };
+      show('at start');
+      try { speechSynthesis.addEventListener('voiceschanged', function () { show('changed'); }); } catch (e) {}
+      setTimeout(function () { show('after 1.5 s'); }, 1500);
+    }
+  })();
+
+  // ---------- 1. plain voice ----------
+  var keep = [];
+  function speakWatched(card, text, extra) {
+    var u = new SpeechSynthesisUtterance(text), started = false; u.lang = LANGS[L()][1]; keep.push(u);
+    u.onstart = function () { started = true; out(card, 'speech started ✓', 'ok'); };
+    u.onend = function () { out(card, 'speech ended'); };
+    u.onerror = function (e) { out(card, 'speech error: ' + (e && e.error), 'bad'); };
+    out(card, 'speak() called · speaking ' + speechSynthesis.speaking + ', pending ' + speechSynthesis.pending + ', paused ' + speechSynthesis.paused + ' · session ' + sess() + (extra || ''));
+    try { speechSynthesis.speak(u); } catch (e) { out(card, 'speak() threw: ' + errText(e), 'bad'); }
+    setTimeout(function () { if (!started) out(card, 'after 4 s speech has not started (speaking ' + speechSynthesis.speaking + ', pending ' + speechSynthesis.pending + ')', 'bad'); }, 4000);
+  }
+  var T = {};
+  T.plainVoice = function (card) {
+    if (!('speechSynthesis' in window)) return out(card, 'This browser has no read-aloud.', 'bad');
+    speakWatched(card, LANGS[L()][2]);
+    ask(card);
+  };
+
+  // ---------- 2. beep ----------
+  function beepWav() {
+    var rate = 22050, n = Math.round(rate * 0.5), dv = new DataView(new ArrayBuffer(44 + n * 2));
+    var w = function (o, t) { for (var i = 0; i < t.length; i++) dv.setUint8(o + i, t.charCodeAt(i)); };
+    w(0, 'RIFF'); dv.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+    dv.setUint32(24, rate, true); dv.setUint32(28, rate * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); w(36, 'data'); dv.setUint32(40, n * 2, true);
+    for (var i = 0; i < n; i++) { var env = Math.min(1, i / 600, (n - i) / 600); dv.setInt16(44 + i * 2, Math.sin(2 * Math.PI * 660 * i / rate) * 0.5 * env * 0x7fff, true); }
+    return URL.createObjectURL(new Blob([dv], { type: 'audio/wav' }));
+  }
+  function playWatched(card, url, what) {
+    var a = new Audio(url); a.setAttribute('playsinline', ''); keep.push(a);
+    a.onplaying = function () { out(card, what + ' playing ✓', 'ok'); };
+    a.onended = function () { out(card, what + ' ended'); };
+    a.onerror = function () { out(card, what + ' error: ' + (a.error ? a.error.code + ' ' + (a.error.message || '') : '?'), 'bad'); };
+    var p; try { p = a.play(); } catch (e) { out(card, 'play() threw: ' + errText(e), 'bad'); return; }
+    if (p && p.then) p.then(function () { out(card, 'play() accepted · session ' + sess()); }, function (e) { out(card, 'play() refused: ' + errText(e), 'bad'); });
+    return a;
+  }
+  T.beep = function (card) { playWatched(card, beepWav(), 'beep'); ask(card, 'Did you hear a beep?'); };
+
+  // ---------- 3. plain microphone ----------
+  function recordFrom(card, stream, done) {
+    var tr = (stream.getAudioTracks ? stream.getAudioTracks() : stream.getTracks())[0];
+    out(card, 'microphone open ✓ · ' + (tr ? 'track ' + tr.readyState + (tr.muted ? ', muted' : '') + (tr.label ? ', ' + tr.label : '') : 'no audio track') + ' · session ' + sess(), 'ok');
+    if (!window.MediaRecorder) { stream.getTracks().forEach(function (t) { t.stop(); }); return out(card, 'No MediaRecorder in this browser.', 'bad'); }
+    var mime = ['audio/mp4', 'audio/webm', 'audio/ogg'].filter(function (m) { try { return MediaRecorder.isTypeSupported(m); } catch (e) { return false; } })[0];
+    var rec, chunks = [];
+    try { rec = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined); } catch (e) { stream.getTracks().forEach(function (t) { t.stop(); }); return out(card, 'MediaRecorder failed: ' + errText(e), 'bad'); }
+    rec.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+    rec.onerror = function (e) { out(card, 'recorder error: ' + errText(e.error || e), 'bad'); };
+    rec.onstop = function () {
+      stream.getTracks().forEach(function (t) { t.stop(); });
+      var size = chunks.reduce(function (a, c) { return a + c.size; }, 0);
+      out(card, 'recorded ' + size + ' bytes (' + (rec.mimeType || mime || '?') + ')', size > 1000 ? 'ok' : 'bad');
+      if (done) done();
+      if (!size) return;
+      var url = URL.createObjectURL(new Blob(chunks, { type: rec.mimeType || mime || 'audio/mp4' }));
+      var a = document.createElement('audio'); a.controls = true; a.src = url; a.setAttribute('playsinline', ''); $(card).querySelector('.res').appendChild(a);
+      playWatched(card, url, 'playback');
+      ask(card, 'Did you hear yourself?');
+    };
+    rec.start(); out(card, 'recording… say something');
+    setTimeout(function () { try { rec.stop(); } catch (e) { out(card, 'stop failed: ' + errText(e), 'bad'); } }, 3000);
+  }
+  T.plainMic = function (card, btn) {
+    if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) return out(card, 'No microphone access in this browser (getUserMedia missing).', 'bad');
+    out(card, 'asking for the microphone… · session ' + sess());
+    var settled = false;
+    setTimeout(function () { if (!settled) out(card, 'after 8 s the microphone has neither opened nor been refused', 'bad'); }, 8000);
+    btn.disabled = true;
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (s) { settled = true; try { recordFrom(card, s, function () { btn.disabled = false; }); } catch (e) { btn.disabled = false; out(card, 'recording crashed: ' + errText(e), 'bad'); } }, function (e) { settled = true; btn.disabled = false; out(card, 'microphone refused: ' + errText(e), 'bad'); });
+  };
+
+  // ---------- 4 and 5: the Venn way (shared/voice.js and shared/speech.js) ----------
+  function need(src) {
+    return new Promise(function (res, rej) {
+      if (document.querySelector('script[src="' + src + '"]')) return res();
+      var s = document.createElement('script'); s.src = src; s.onload = function () { res(); }; s.onerror = function () { rej(new Error('could not load ' + src)); }; document.head.appendChild(s);
+    });
+  }
+  var watching = false;
+  function watchSynth(card) {   // log what Venn's read-aloud asks the synthesizer to do
+    if (watching || !('speechSynthesis' in window)) return; watching = true;
+    var sp = speechSynthesis.speak.bind(speechSynthesis), cn = speechSynthesis.cancel.bind(speechSynthesis);
+    speechSynthesis.speak = function (u) {
+      var txt = String(u.text).trim() ? '“' + String(u.text).slice(0, 24) + '”' : '(silent primer)';
+      log('[venn] speak ' + txt + ' voice ' + (u.voice ? u.voice.name : 'default') + ' lang ' + u.lang + ' volume ' + (u.volume == null ? 1 : u.volume) + ' · session ' + sess());
+      try { u.addEventListener('start', function () { log('[venn] started ' + txt); }); u.addEventListener('end', function () { log('[venn] ended ' + txt); }); u.addEventListener('error', function (e) { log('[venn] error ' + txt + ': ' + e.error); }); } catch (e) {}
+      return sp(u);
+    };
+    speechSynthesis.cancel = function () { log('[venn] cancel'); return cn(); };
+  }
+  T.vennVoice = function (card) {
+    if (!('speechSynthesis' in window)) return out(card, 'This browser has no read-aloud.', 'bad');
+    out(card, 'loading Venn’s read-aloud…');
+    need('../shared/voice.js').then(function () {
+      watchSynth(card);
+      var V = window.GRVoice;
+      if (!V) return out(card, 'Venn’s read-aloud did not load.', 'bad');
+      var v = V.pick(L());
+      out(card, 'voice chosen: ' + (v ? v.name + ' (' + v.lang + ')' : 'none for ' + L()) + ' · settings ' + JSON.stringify(V.settings()));
+      out(card, 'note: this first tap loaded Venn’s code, so tap ▶ once more if nothing is heard (Venn wakes the voice on a tap)');
+      var started = Date.now(), ok = false;
+      var r = V.say(LANGS[L()][2], L(), { onend: function () { ok = true; out(card, 'Venn read-aloud finished ✓ after ' + ((Date.now() - started) / 1000).toFixed(1) + ' s', 'ok'); } });
+      out(card, 'GRVoice.say returned ' + r);
+      setTimeout(function () { if (!ok) out(card, 'after 6 s Venn’s read-aloud has not finished · speaking ' + speechSynthesis.speaking + ', pending ' + speechSynthesis.pending, 'bad'); }, 6000);
+      ask(card);
+    }, function (e) { out(card, errText(e), 'bad'); });
+  };
+  T.vennMic = function (card, btn) {
+    out(card, 'loading Venn’s microphone code…');
+    need('../shared/voice.js').then(function () { return need('../shared/speech.js'); }).then(function () {
+      var S = window.GRSpeech;
+      if (!S) return out(card, 'Venn’s microphone code did not load.', 'bad');
+      out(card, 'mode: ' + S.mode() + ' · ' + S.diag() + ' · session ' + sess());
+      var dummy = document.createElement('button'); dummy.type = 'button'; dummy.textContent = '🎤'; dummy.className = 'go'; dummy.style.marginTop = '8px';
+      $(card).querySelector('.res').appendChild(dummy);
+      var settled = false; setTimeout(function () { if (!settled) out(card, 'after 12 s Venn’s microphone has neither recorded nor given an error', 'bad'); }, 12000);
+      btn.disabled = true;
+      S.capture(dummy, L(), { max: 3000, onState: function (s) { log('[venn] state ' + s + ' · session ' + sess()); } }).then(function (r) {
+        settled = true; btn.disabled = false;
+        if (!r) return out(card, 'capture returned nothing', 'bad');
+        out(card, 'Venn recorded ' + (r.blob ? r.blob.size + ' bytes' : 'no audio') + ' via ' + r.via + (r.alts ? ' · heard: ' + r.alts.join(' / ') : '') + ' · session ' + sess(), r.blob && r.blob.size > 1000 || r.alts ? 'ok' : 'bad');
+        if (r.url) { var a = document.createElement('audio'); a.controls = true; a.src = r.url; a.setAttribute('playsinline', ''); $(card).querySelector('.res').appendChild(a); playWatched(card, r.url, 'playback'); ask(card, 'Did you hear yourself?'); }
+      }, function (e) { settled = true; btn.disabled = false; out(card, 'Venn microphone error: ' + errText(e), 'bad'); });
+    }, function (e) { out(card, errText(e), 'bad'); });
+  };
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-run]'); if (!b) return;
+    var card = b.closest('.card').id; clear(card);
+    log('— tap: ' + b.dataset.run);
+    try { T[b.dataset.run](card, b); } catch (err) { out(card, 'the test crashed: ' + errText(err), 'bad'); }
+  });
+  window.addEventListener('error', function (e) { log('page error: ' + e.message + ' (' + String(e.filename || '').split('/').pop() + ':' + e.lineno + ')'); });
+  window.addEventListener('unhandledrejection', function (e) { log('unhandled: ' + errText(e.reason)); });
+
+  $('copy').addEventListener('click', function () {
+    var t = $('rep').value, m = $('copymsg');
+    var fallback = function () { var r = $('rep'); r.removeAttribute('readonly'); r.focus(); r.select(); try { r.setSelectionRange(0, t.length); } catch (e) {} var ok = false; try { ok = document.execCommand('copy'); } catch (e) {} r.setAttribute('readonly', ''); m.textContent = ok ? 'Copied ✓' : 'Select the text above and copy it.'; };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { m.textContent = 'Copied ✓ Now paste it in the chat.'; }, fallback); else fallback();
+  });
+  if (navigator.share) { $('share').hidden = false; $('share').addEventListener('click', function () { navigator.share({ title: 'Venn sound check', text: $('rep').value }).catch(function () {}); }); }
+})();
+</script>
+</body>
+</html>

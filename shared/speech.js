@@ -152,9 +152,14 @@ window.GRSpeech = (function () {
   // One recording: the first tap starts it, a tap on the same button (or 20 s) ends it. o.keep: leave the button's text alone.
   function recordTake(btn, o = {}) {
     return new Promise(async (res, rej) => {
-      let stream;
+      let stream, late = false;
+      // say at once that something is happening: on iPhone the microphone can take a moment, or never answer at all
+      if (!o.quiet) note(btn, 'Opening the microphone…');
+      const slow = setTimeout(() => { late = true; micDone(null); rej(new Error('The microphone didn’t open. Close Venn completely and open it again; if it still doesn’t work, open Voice settings → Sound check.')); }, 10000);
       try { stream = await getMic(); }
-      catch (e) { micDone(null); return rej(new Error(/NotAllowed|Permission|denied/i.test(e.name + e.message) ? MIC_BLOCKED : 'The microphone couldn’t be opened: ' + (e.message || e.name))); }
+      catch (e) { clearTimeout(slow); if (late) return; micDone(null); return rej(new Error(/NotAllowed|Permission|denied/i.test(e.name + e.message) ? MIC_BLOCKED : 'The microphone couldn’t be opened: ' + (e.message || e.name))); }
+      clearTimeout(slow);
+      if (late) { try { stream.getTracks().forEach(t => t.stop()); } catch (e) {} return; }
       let rec; try { rec = makeRecorder(stream); } catch (e) { micDone(stream); return rej(new Error('Recording isn’t possible in this browser ' + diag())); }
       const finish = async () => {
         clearTimeout(timer); active = null;

@@ -111,10 +111,14 @@ window.GRVoice = (function () {
     clearInterval(keep);
     return cut;
   }
+  // the sound check page (soundcheck/), found from where this script was loaded
+  const CHECK = (() => { const sc = document.querySelector('script[src*="shared/voice.js"]'); return sc ? sc.getAttribute('src').replace(/shared\/voice\.js.*$/, 'soundcheck/') : '/soundcheck/'; })();
   function hint(lang) {
-    if (warned || !voices(lang).length) return; warned = true;
+    if (warned) return; warned = true;
     const n = document.createElement('div'); n.className = 'vhint'; n.setAttribute('role', 'status');
-    n.innerHTML = `Can’t hear the voice? ${IOS ? 'Turn the volume up, close and reopen the app, or ' : ''}pick another voice in <button type="button" data-voice-open>Voice settings</button>.`;
+    n.innerHTML = !voices(lang).length
+      ? `No ${NAME[lang] || ''} voice on this device, so nothing can be read aloud. <button type="button" data-voice-open>How to add one</button>`
+      : `Can’t hear the voice? ${IOS ? 'Turn the volume up, close and reopen the app, or ' : ''}pick another voice in <button type="button" data-voice-open>Voice settings</button>. Still nothing? <a href="${CHECK}">Sound check</a>`;
     document.body.appendChild(n); setTimeout(() => n.remove(), 9000);
   }
   function speakParts(me, parts, lang, v, rate, o, attempt) {
@@ -180,7 +184,8 @@ ${vs.length ? `<label class="vrow vcol"><span>Voice</span><select id="vsel">${vs
 ${none}
 ${asrRow()}
 ${TTS && vs.length ? `<p class="vbtns"><button type="button" class="btn" data-v="test">▶ Try it</button><button type="button" class="btn" data-v="slow">Slower</button></p>
-<p class="vnote">Tap <span class="vmini">${ICON}</span> next to any sentence to hear it; tap it again to hear it slowly. Voices called Premium, Enhanced or Natural sound best: on an iPhone you can download them under Settings → Accessibility → Spoken Content → Voices.</p>` : ''}`;
+<p class="vnote">Tap <span class="vmini">${ICON}</span> next to any sentence to hear it; tap it again to hear it slowly. Voices called Premium, Enhanced or Natural sound best: on an iPhone you can download them under Settings → Accessibility → Spoken Content → Voices.</p>` : ''}
+<p class="vnote">No sound, or the microphone does nothing? <a href="${CHECK}">Sound check</a> finds out where it stops.</p>`;
   }
   // Speaking check: Chrome and Edge recognise speech themselves; iPhone, iPad and Firefox record, and Whisper (about 40 MB,
   // downloaded once, then on the device) checks what you said. Turned on here or from the first recording.
@@ -276,7 +281,7 @@ ${TTS && vs.length ? `<p class="vbtns"><button type="button" class="btn" data-v=
 .vmini{display:inline-grid;vertical-align:-4px}
 .vsay.vex{width:28px;height:28px;margin:0 6px}.vsay.vex svg{width:15px;height:15px}
 .vhint{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:70;max-width:460px;margin:0 auto;background:var(--ink,#1b1b1f);color:#fff;border-radius:12px;padding:10px 14px;font:14px/1.4 Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.vhint button{border:0;background:none;color:inherit;font:inherit;text-decoration:underline;padding:0;cursor:pointer}`;
+.vhint button,.vhint a{border:0;background:none;color:inherit;font:inherit;text-decoration:underline;padding:0;cursor:pointer}`;
   document.head.appendChild(css);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount); else mount();
 
