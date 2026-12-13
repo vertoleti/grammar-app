@@ -1,7 +1,7 @@
 // Offline support for Venn: every page and data file is kept on the device, for every language.
 // FILES and VERSION are written by tools/build_sw.py (run by tools/build.py); don't edit them by hand.
 // An update copies unchanged files from the old cache and downloads only the files that changed.
-const APP = 'v95';
+const APP = 'v96';
 // FILES START
 const FILES = [
 ["./", "d37328fa76", 12938],
@@ -116,7 +116,7 @@ const FILES = [
 ["de/pronunciation/", "17ecc04df5", 2841],
 ["de/pronunciation/data.js", "d7eab12769", 13993],
 ["de/pverb/", "90bb038a22", 6395],
-["de/pverb/data.js", "0fd7323c93", 45922],
+["de/pverb/data.js", "81584398d3", 51188],
 ["de/reader/", "ad8993603d", 2101],
 ["de/reading/", "3f36d3c97e", 2888],
 ["de/reading/course.js", "93a44f4e92", 18215],
@@ -656,7 +656,7 @@ const FILES = [
 ["writing/", "686dcd8a2c", 2651],
 ["writing/tasks.js", "75c468589a", 21143]
 ];
-const VERSION = 'grammar-09875300a1';
+const VERSION = 'grammar-b1201cfe94';
 // FILES END
 const META = '__venn-files.json';
 const BYTES = FILES.reduce((n, f) => n + f[2], 0);

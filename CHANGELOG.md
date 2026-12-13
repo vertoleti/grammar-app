@@ -2,6 +2,12 @@
 
 Newest first. The README describes how the app is put together; this file keeps the notes on what each version added.
 
+## v96 · Explanations that explain (German verbs with für, um, gegen, in) (December 2026)
+
+- **One rule per preposition.** The für, um, gegen and in sentences all showed one rule, titled “für, um, gegen, in + accusative”, that was mostly a list of für/um verbs and gave *Ich kümmere mich um den Hund* as the example for every sentence. Each sentence now shows the rule for its own preposition, with what the preposition means and an example that uses it. The in rule explains why it takes the accusative here (getting into a new state, as with movement into a place) and that the case stays in *in jemanden verliebt sein*.
+- **Notes that say why**, not just which. All 24 sentences have a note that names the trap (English “in love with” → not *mit*; *sorgen für* vs *sich sorgen um*; *interessiert an* + dative), what the wrong case would mean (*in der Stadt verliebt* = in love while in the city), and which part of the form shows the case. For n-nouns like *Nachbar*, it says the -n is on every form, so only the article (*meinen*, not *meinem*) shows the accusative.
+- The choices list says what *in + Akkusativ* and *in + Dativ* mean (into / where), not only which verbs take them.
+
 ## v95 · The card no longer jumps when you answer (December 2026)
 
 - The dashed box from v94 is gone: the gap is a thin light line with the hint in small italics, and after the answer the same box shows the answer in green or red. Padding, border and height are identical in both states, so the sentence and the choices stay exactly where they were (measured: 0 px movement over 24 answers in three drills; v94 moved the choices 5–170 px every time).
